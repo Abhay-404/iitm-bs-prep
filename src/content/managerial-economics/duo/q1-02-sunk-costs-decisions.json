@@ -1,0 +1,268 @@
+{
+  "id": "me-q1-sunk-costs-decisions",
+  "title": "Gone for good",
+  "sub": "sunk = paid − recoverable · opportunity cost · sell or return · empty threats",
+  "marks": "12 marks · asked in 4 of 5 sittings",
+  "glyph": "💸",
+  "appearances": 10,
+  "terms": ["sunk cost", "opportunity cost", "sunk-cost fallacy", "backward induction", "SPE", "Nash equilibrium"],
+  "gloss": {
+    "sunk cost": ["SUNK COST — money already spent that NO future choice can bring back", "Only the unrecoverable slice is sunk: sunk = what you paid MINUS whatever you can still get back."],
+    "opportunity cost": ["OPPORTUNITY COST — the value of the best alternative you give up by choosing this", "What the road not taken would have paid you — never the historic price, never the deal's own revenue."],
+    "sunk-cost fallacy": ["SUNK-COST FALLACY — letting money that is already gone steer today's choice", "'I paid so much, I can't stop now' — the exam's favourite wrong answer."],
+    "backward induction": ["BACKWARD INDUCTION — solve a game tree from the LAST decision backwards", "Ask what the last mover actually prefers there, then fold that answer back one level at a time."],
+    "SPE": ["SPE — Subgame Perfect Equilibrium: strategies that are best at EVERY node, even nodes never reached", "A plan that survives checking every branch — no empty threats allowed."],
+    "Nash equilibrium": ["NASH EQUILIBRIUM — no player gains by changing strategy alone", "Everyone's move is a best reply to the others' — but it may quietly rest on a threat nobody would ever carry out."]
+  },
+  "scenarios": {
+    "FRITOS1": "Your campus snack-delivery business (the paper's long preamble). Last week you bought **five large cases of Fritos** for a customer who refused delivery. You paid **\\$100**. Your grocers pay **\\$0.25 for each dollar** of returned merchandise. A campus fraternity will buy the five cartons for **\\$55** — and will pick them up from your apartment, so no delivery petrol or time. (Givens restated from the paper.)",
+    "FRITOS2": "Same snack-business story, new digits: you paid **\\$200** for the five cases; the grocers refund **\\$0.50 for each dollar** of returned merchandise; the fraternity offers **\\$125** and still collects the cartons themselves. (Givens restated from the paper.)",
+    "ENTRY": "A firm (player 1) weighs entering an industry with one incumbent (player 2). Player 1 picks **E** (enter) or **N** (not enter); after E, player 2 picks **A** (accommodate) or **F** (fight a price war). Player 1: best outcome = entering with no fight, worst = entering with a fight. Player 2: best = no entry, worst = entry plus fight. Encode each player's ranking as ordinal payoffs — ranks, not rupees: **2** = best, **1** = middle, **0** = worst — giving (P1, P2): N → (**1, 2**) · E,A → (**2, 1**) · E,F → (**0, 0**)."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you paid ₹300 for a crate of mangoes that's going soft — nobody's buying. Does that ₹300 matter to what you do with the crate now?",
+      "opts": ["Yes — I have to earn it back", "No — it's spent either way"],
+      "ans": 1,
+      "expl": "If you said yes, you're with most of the class — and the paper knows it. The ₹300 is gone whichever way you turn; only what the crate can STILL fetch matters. This lesson builds that reflex, then aims it at four sittings' worth of questions."
+    },
+    {
+      "t": "story",
+      "title": "Gone for good",
+      "text": "Some money is just gone. The banner you had painted for a stall you're closing, the ticket for a show you missed — no decision you make today brings it back.\n\nEconomics gives that money a name: [[sunk cost]]. And it comes with a scalpel: only the part NO action can recover is sunk. If the shop takes returns, the refundable slice was never sunk at all — sunk = what you paid MINUS what you can still get back.\n\nThe exam's favourite version: you bought Fritos for a customer who vanished. This act learns to slice the bill; the next two decide what to do with the cartons."
+    },
+    {
+      "t": "taps",
+      "hint": "You're closing your juice stall this month. **Tap every rupee that is beyond rescue — no action can bring it back.**",
+      "items": [
+        { "txt": "🎨 ₹4,000 custom-painted banner with your stall's name", "ok": true },
+        { "txt": "🏦 ₹3,000 security deposit, refundable at handover", "ok": false },
+        { "txt": "🥛 ₹450 of milk that spoiled yesterday", "ok": true },
+        { "txt": "🏪 ₹2,000 rent for NEXT month, not yet paid", "ok": false },
+        { "txt": "🛵 delivery scooter — resells for ₹15,000", "ok": false }
+      ],
+      "expl": "Banner and spoiled milk: spent AND unrecoverable — [[sunk cost]]. The deposit is spent but comes back, next month's rent isn't spent yet, and the scooter holds resale value — none are sunk. The test is two-part: already paid, and no way back."
+    },
+    {
+      "t": "worked",
+      "h": "Slice the bill",
+      "intro": "You printed ₹800 of posters for an event that got cancelled. The print shop buys back unused stock at ₹0.10 per rupee.",
+      "steps": [
+        {
+          "prompt": "The recoverable slice —",
+          "opts": ["0.10 × 800 = ₹80", "nothing — the posters are printed"],
+          "ans": 0,
+          "reveal": "Whatever a live option can still fetch is NOT sunk — the buy-back desk pays ₹80."
+        },
+        {
+          "prompt": "So the sunk cost —",
+          "opts": ["800 − 80 = ₹720", "₹800 — you paid it, it's sunk"],
+          "ans": 0,
+          "reveal": "Sunk = paid − recoverable. Quoting the whole bill overstates it — the exam grades exactly this subtraction."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q212"],
+      "scenario": "FRITOS1",
+      "q": "Your [[sunk cost]] of doing business is (in \\$) —",
+      "ans": 75,
+      "unit": "\\$",
+      "hints": ["Sunk = paid − recoverable", "How much of the \\$100 can the grocer deal still claw back?"],
+      "expl": "Recoverable = 0.25 × 100 = \\$25, so sunk = 100 − 25 = **\\$75**. Answering **100** overstates it — a quarter of that money is still on the table; **25** is the non-sunk, recoverable slice. Only the unrecoverable part is sunk."
+    },
+    {
+      "t": "story",
+      "title": "The road not taken",
+      "text": "Now decide what to DO with those cartons. Every choice carries the price tag economics cares about: not what you paid once upon a time, but what the best OTHER option would pay you now. That is [[opportunity cost]] — the value of the road not taken.\n\nFor the Fritos there are exactly two live roads: sell to the fraternity, or return to the grocer for a part-refund. Choose the fraternity and the refund is what you give up — THAT is the cost of selling. The historic price never enters; neither does the sale money itself (that's the benefit, not the cost).\n\nOne watch-point: the frat collects the cartons, so no petrol, no half-hour — nothing extra sneaks into the cost."
+    },
+    {
+      "t": "contrast",
+      "hint": "Cancelled fest: tickets cost ₹1,600; office refund ₹400; friends offer ₹900. **Tap the opportunity cost of selling to the friends.**",
+      "a": { "txt": "🎫 the ₹400 refund you walk away from", "ok": true },
+      "b": { "txt": "🧾 the ₹1,600 you paid last week", "ok": false },
+      "expl": "[[opportunity cost]] = the best forgone alternative — the ₹400 the office would still pay. The ₹1,600 is history: no choice revives it, so it prices nothing. And the ₹900 is the benefit side, never the cost."
+    },
+    {
+      "t": "classify",
+      "hint": "Same ticket story. Sort each item: **what role does it play in the sell-to-friends decision?**",
+      "buckets": ["ignore — changes nothing now", "cost of selling (forgone)", "gain from selling"],
+      "items": [
+        { "txt": "💸 ₹1,200 of ticket money no refund can touch", "k": 0 },
+        { "txt": "⏳ the half-day you spent queueing to buy them", "k": 0 },
+        { "txt": "🎫 ₹400 the office pays on return", "k": 1 },
+        { "txt": "🤝 ₹900 the friends hand over", "k": 2 },
+        { "txt": "⛽ petrol to deliver — the friends collect from your room", "k": 0 }
+      ],
+      "expl": "The forgone refund (₹400) is the only [[opportunity cost]]; the ₹900 sits on the benefit side. Sunk money AND sunk time are ignored, and the petrol never happens — collection kills it, exactly like the fraternity picking up the Fritos. Cost of a choice = best alternative forgone, nothing else."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-May · 2 marks", "2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q174", "managerial-economics-quiz-1-2025-jan-q210"],
+      "scenario": "FRITOS1",
+      "q": "What is the [[opportunity cost]] of filling this order (i.e., selling these cartons to the fraternity), in \\$?",
+      "ans": 25,
+      "unit": "\\$",
+      "hints": ["Which live road do you give up by selling?"],
+      "expl": "Selling to the frat forgoes the grocer refund: 0.25 × 100 = **\\$25**. **100** is the sunk historic price, **55** is the benefit of the chosen road, **75** is the sunk slice — none is the cost of THIS choice. They collect the cartons, so no petrol or time joins the 25."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q259", "managerial-economics-quiz-1-2026-jan-q24"],
+      "scenario": "FRITOS2",
+      "q": "What is the [[opportunity cost]] of filling this order (i.e., selling these cartons to the fraternity), in \\$?",
+      "ans": 100,
+      "unit": "\\$",
+      "expl": "Same recipe, flipped digits: refund = 0.50 × 200 = **\\$100**. The papers alternate v1 (paid 100, rate 0.25, offer 55) with v2 (200, 0.50, 125) — read which numbers YOUR sitting carries before computing. **200** is the sunk price, **125** the benefit; **25** here would be the net gain, a different question."
+    },
+    {
+      "t": "story",
+      "title": "Only the future votes",
+      "text": "The sale decision now takes one line: does the fraternity's cash beat the refund you'd give up? Benefit against [[opportunity cost]] — nothing else gets a vote.\n\nThe wrong voice in your head compares the offer with what you PAID and whispers \"selling books a loss — refuse\". That is the [[sunk-cost fallacy]]: the loss was locked in the moment the customer vanished; refusing the sale doesn't undo it, it just leaves you poorer.\n\nWhichever way the paper flips the numbers, the test is the same two figures: offer versus refund. Everything sunk sits on both sides and cancels."
+    },
+    {
+      "t": "worked",
+      "h": "The two-number decision",
+      "intro": "You paid ₹600 printing club handouts; the event died. A junior offers ₹350 for the lot; the print shop buys back at ₹0.30 per rupee.",
+      "steps": [
+        {
+          "prompt": "The two numbers that decide —",
+          "opts": ["350 vs 0.30 × 600 = 180", "350 vs the ₹600 you paid"],
+          "ans": 0,
+          "reveal": "Offer versus best alternative (the ₹180 buy-back). The ₹600 is sunk — it lost its vote."
+        },
+        {
+          "prompt": "Decision, and the margin —",
+          "opts": ["sell — you finish ₹170 ahead of returning", "refuse — selling books a ₹250 loss on the printing"],
+          "ans": 0,
+          "reveal": "350 − 180 = 170 in favour of selling. The ₹250 'loss' against the printing bill is real but already locked in — refusing doesn't shrink it, it just swaps ₹350 for ₹180."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A classmate reasons through the junior's offer. **Tap the wrong step.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "the handouts cost ₹600 to print", "ok": false },
+        { "txt": "the junior offers ₹350", "ok": false },
+        { "txt": "selling means a ₹250 loss on the printing", "ok": true },
+        { "txt": "so refuse the offer", "ok": false }
+      ],
+      "expl": "Step 3 measures the offer against sunk money — the [[sunk-cost fallacy]]. The honest comparison is ₹350 against the ₹180 buy-back; the ₹250 'loss' exists under EVERY option, so it can't rank them. On the paper, this exact whisper is the 'No' option."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q175", "managerial-economics-quiz-1-2025-jan-q211"],
+      "scenario": "FRITOS1",
+      "q": "Should you sell the Fritos to the fraternity?",
+      "opts": ["Yes", "No"],
+      "ans": 0,
+      "expl": "55 beats the 25 refund — **Yes**, and you finish \\$30 ahead of returning. 'No' is the [[sunk-cost fallacy]] option: it compares 55 with the sunk 100 and calls it a \\$45 loss — a loss that exists whichever way you turn."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q260", "managerial-economics-quiz-1-2026-jan-q25"],
+      "scenario": "FRITOS2",
+      "q": "Should you sell the Fritos to the fraternity?",
+      "opts": ["Yes", "No"],
+      "ans": 0,
+      "expl": "125 beats the 100 refund — **Yes**, a \\$25 margin. The 'No' whisper compares 125 with the sunk 200 and sees a \\$75 loss; that 75 is gone under every option. Same recipe as v1, new digits — and the frat still collects, so nothing extra dents the margin."
+    },
+    {
+      "t": "story",
+      "title": "Threats that cost the threatener",
+      "text": "One more place where only the future counts: strategy. An incumbent shopkeeper growls \"enter my market and I'll start a price war\". Scary — until you notice that once you HAVE entered, the war hurts him too. His threat asks him to burn his own profit over a fight already begun.\n\nThe tool is [[backward induction]]: start at the LAST decision, ask what that player actually prefers there, then fold the answer back one level. A plan that is best at every single node is a [[SPE]] — while a mere [[Nash equilibrium]] can quietly rest on a threat nobody would ever carry out.\n\nBuild the reflex on a fresh tree, then take the exam's entry game."
+    },
+    {
+      "t": "contrast",
+      "graph": {
+        "nodes": [
+          { "id": "RIVAL", "x": 0, "y": 1 },
+          { "id": "OUT", "x": 2, "y": 0, "h": "(0, 8)" },
+          { "id": "YOU", "x": 2, "y": 2 },
+          { "id": "SHARE", "x": 4, "y": 1, "h": "(5, 4)" },
+          { "id": "SLASH", "x": 4, "y": 3, "h": "(−2, −1)" }
+        ],
+        "edges": ["RIVAL>OUT", "RIVAL>YOU", "YOU>SHARE", "YOU>SLASH"],
+        "start": "YOU"
+      },
+      "hint": "Tree drawn — payoffs (rival, you) in ₹ lakh. The rival has already entered. **Tap the move you actually make at YOU.**",
+      "a": { "txt": "SHARE the market", "ok": true },
+      "b": { "txt": "SLASH prices to punish the entry", "ok": false },
+      "expl": "Read YOUR coordinate — the second number: share pays 4, slash pays −1. The price war punishes the punisher, so at your node it's share, whatever you growled beforehand. A threat you would never carry out is an empty threat — hold that thought."
+    },
+    {
+      "t": "worked",
+      "h": "Fold the tree backwards",
+      "graph": {
+        "nodes": [
+          { "id": "RIVAL", "x": 0, "y": 1 },
+          { "id": "OUT", "x": 2, "y": 0, "h": "(0, 8)" },
+          { "id": "YOU", "x": 2, "y": 2 },
+          { "id": "SHARE", "x": 4, "y": 1, "h": "(5, 4)" },
+          { "id": "SLASH", "x": 4, "y": 3, "h": "(−2, −1)" }
+        ],
+        "edges": ["RIVAL>OUT", "RIVAL>YOU", "YOU>SHARE", "YOU>SLASH"],
+        "start": "RIVAL"
+      },
+      "intro": "Same drawn tree — payoffs (rival, you) in ₹ lakh. Solve the whole game with [[backward induction]].",
+      "steps": [
+        {
+          "prompt": "Where does the folding start?",
+          "opts": ["at YOU — the last mover", "at RIVAL — the first mover"],
+          "ans": 0,
+          "reveal": "Always start at the end: what the last mover will actually do decides what every earlier threat is worth."
+        },
+        {
+          "prompt": "The rival folds your answer back — entering pays the rival:",
+          "opts": ["5 — because you will SHARE", "−2 — because you threatened to SLASH"],
+          "ans": 0,
+          "reveal": "The rival prices entry using what you WILL do (share → 5), not what you threaten. 5 beats staying out at 0, so the rival enters."
+        },
+        {
+          "prompt": "So the tree's prediction —",
+          "opts": ["(enter, share)", "(stay out, slash)"],
+          "ans": 0,
+          "reveal": "(stay out, slash) is still a [[Nash equilibrium]] on paper — the threat is never tested — but it fails at the YOU node, so it is not [[SPE]]. Only plans best at EVERY node survive."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q164"],
+      "scenario": "ENTRY",
+      "graph": {
+        "nodes": [
+          { "id": "P1", "x": 0, "y": 1 },
+          { "id": "N", "x": 2, "y": 0, "h": "(1, 2)" },
+          { "id": "P2", "x": 2, "y": 2 },
+          { "id": "A", "x": 4, "y": 1, "h": "(2, 1)" },
+          { "id": "F", "x": 4, "y": 3, "h": "(0, 0)" }
+        ],
+        "edges": ["P1>N", "P1>P2", "P2>A", "P2>F"],
+        "start": "P2"
+      },
+      "q": "What is the subgame perfect equilibrium in this game?",
+      "opts": ["(N, F)", "(E, A)", "Both (N, F) and (E, A)", "None"],
+      "ans": 1,
+      "hints": ["Start at player 2's node — the entry is already history there"],
+      "expl": "At player 2's node A pays 1 and F pays 0, so the fight never happens; folding back, E gives player 1 a payoff of 2 > 1 → **(E, A)**. (N, F) IS a [[Nash equilibrium]] — the threat is never tested — but it breaks at the after-entry node, so 'Both' catches whoever stops at Nash. 'None' fails too: a finite tree with no ties always yields an SPE, and here it is unique.",
+      "why": {
+        "q": "Why isn't the answer 'Both'?",
+        "opts": ["(N, F) rests on F, which player 2 would never actually play", "(N, F) gives lower total payoffs than (E, A)"],
+        "ans": 0,
+        "txt": "Exactly — [[SPE]] checks every node; at the after-entry node F (0) loses to A (1), so (N, F) dies there."
+      }
+    }
+  ]
+}

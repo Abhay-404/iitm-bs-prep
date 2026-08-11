@@ -1,0 +1,288 @@
+{
+  "id": "se-q2-functional-nonfunctional-and-smart-stories",
+  "title": "What it does vs how well it does it",
+  "sub": "FR vs NFR · inconsistency · user stories · SMART",
+  "marks": "8 marks/sitting · asked in all 5 papers",
+  "glyph": "🎯",
+  "appearances": 10,
+  "terms": ["requirement", "functional requirement", "non-functional requirement", "reliability", "robustness", "inconsistent", "user story", "SMART", "iteration"],
+  "gloss": {
+    "requirement": ["REQUIREMENT — a written-down promise about the software", "One sentence in the wishlist the system is built and tested against."],
+    "functional requirement": ["FUNCTIONAL REQUIREMENT — states WHAT the system must do", "A capability: 'the user can…'. Remove it and a feature disappears."],
+    "non-functional requirement": ["NON-FUNCTIONAL REQUIREMENT (NFR) — bounds HOW WELL it must be done", "A quality bound: speed, load, uptime, reliability. Usually a number with a unit."],
+    "reliability": ["RELIABILITY — behaves consistently and correctly over time", "Same request, same correct answer, month after month."],
+    "robustness": ["ROBUSTNESS — copes with invalid input or stress without collapsing", "Bad input in, graceful recovery out — never a crash."],
+    "inconsistent": ["INCONSISTENT — two requirements that cannot both hold", "Each sentence is crisp on its own; together they contradict."],
+    "user story": ["USER STORY — an agile requirement on one card", "As a ⟨role⟩, I want ⟨feature⟩, so that ⟨benefit⟩ — who wants what, and why."],
+    "SMART": ["SMART — Specific, Measurable, Achievable, Relevant, Time-boxed", "The five-point audit a user story must pass."],
+    "iteration": ["ITERATION (sprint) — a fixed 1–2 week work window in agile", "The timebox: whatever the team ships, it ships inside this window."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "What it does vs how well",
+      "text": "Before anyone writes code, someone writes down what the software must do. Each written promise is a [[requirement]] — and the exam loves one question: sort them into two piles.\n\nA [[functional requirement]] names a capability: 'a student can download the admit card'. A [[non-functional requirement]] bounds a quality of service: 'the download finishes within 10 seconds'. Same feature — different sentence job.\n\nThe working test is almost syntactic: **scan for a number with a unit** (seconds, users, %) that bounds *how well*, not *what*. A few quality bounds skip the number and use a quality word instead — [[reliability]], [[robustness]]. We'll meet those too."
+    },
+    {
+      "t": "taps",
+      "hint": "A campus food app's wishlist. **Tap every requirement that bounds how well** rather than adding a capability.",
+      "items": [
+        { "txt": "🛵 a rider can accept a delivery job", "ok": false },
+        { "txt": "⏱️ the menu loads within 2 seconds", "ok": true },
+        { "txt": "👥 the app survives 200 students ordering at once", "ok": true },
+        { "txt": "🧾 a student can download the bill as a PDF", "ok": false },
+        { "txt": "🔔 the app notifies the student when food is picked up", "ok": false }
+      ],
+      "expl": "The two with numbers — **2 seconds, 200 students** — bound how well: non-functional. The notification is the classic plant: no threshold attached, it is simply something the app *does*, so it stays functional."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same feature, two sentences. **Tap the non-functional one.**",
+      "a": { "txt": "🏸 a student can book a badminton slot online", "ok": false },
+      "b": { "txt": "⏱️ a booking is confirmed within 8 seconds", "ok": true },
+      "expl": "'Can book' adds a capability — remove it and the feature disappears. 'Within 8 seconds' adds nothing new to do; it only bounds speed. Delete the bound and booking still exists, just slower — that is the acid test."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort. One test every time: **does a threshold bound how well?**",
+      "buckets": ["functional", "non-functional"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "🔐 supports 900 simultaneous logins", "k": 1 },
+        { "txt": "📅 a patient can view free appointment slots", "k": 0 },
+        { "txt": "💳 a payment completes within 6 seconds", "k": 1 },
+        { "txt": "🔔 the app alerts the user when a seat frees up", "k": 0 },
+        { "txt": "🕐 the site stays up 99.9% of the month", "k": 1 },
+        { "txt": "🗺️ a rider can share a live trip link", "k": 0 }
+      ],
+      "expl": "900 logins, 6 seconds, 99.9% — numbers bounding how well → non-functional. The alert is the exam's favourite plant: 'notify' sounds performance-flavoured but carries no threshold, so it is functional."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q4"],
+      "q": "A school portal has two requirements.\n**Requirement 1:** the portal should allow **bulk upload** of the students' marks.\n**Requirement 2:** the portal should allow a student to download his or her marksheet **within 30 seconds**.\nWhich statement is true?",
+      "opts": [
+        "Requirement 1 is a functional requirement, whereas Requirement 2 is a non-functional requirement.",
+        "Requirement 2 is a functional requirement, whereas Requirement 1 is a non-functional requirement.",
+        "Both requirements are functional requirements.",
+        "Both requirements are non-functional requirements."
+      ],
+      "ans": 0,
+      "expl": "Scan for the number: '**within 30 seconds**' bounds how well the download must perform → non-functional. Bulk upload names a capability with no threshold → functional. 'Both functional' is the trap for readers who skip the timing clause.",
+      "why": {
+        "q": "Quick why-check — Requirement 2 is the non-functional one because:",
+        "opts": ["a number bounds how well, not what", "downloading is not a real feature"],
+        "ans": 0,
+        "txt": "exactly — the download capability alone would be functional; the 30-second ceiling is the quality bound."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q7"],
+      "q": "A mobile banking app has two requirements.\n**Requirement 1:** the app must complete a fund transfer transaction **within 3 seconds**.\n**Requirement 2:** the app must allow users to view their account balance and transaction history.\nWhich statement is true?",
+      "opts": [
+        "Requirement 1 is a functional requirement, whereas Requirement 2 is a non-functional requirement.",
+        "Requirement 2 is a functional requirement, whereas Requirement 1 is a non-functional requirement.",
+        "Both requirements are functional requirements.",
+        "Both the requirements are non-functional requirements."
+      ],
+      "ans": 1,
+      "expl": "Same recipe, new nouns: the **3-second** bound makes Requirement 1 the non-functional one; viewing balance and history is a plain capability. Seeing the word 'transaction' and calling Requirement 1 functional is the planted read — the sentence demands a speed, not a feature."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q60"],
+      "q": "A mobile app lets users book and manage appointments at a healthcare clinic.\n**Requirement 1:** must support at least **500 simultaneous user logins**.\n**Requirement 2:** must allow users to view the available doctors and their appointment slots.\n**Requirement 3:** must notify users when an appointment is successfully booked.\n**Requirement 4:** must process payments for appointments **within 3 seconds**.\nWhich statement is true?",
+      "opts": [
+        "Requirements 1, 2, and 3 are functional requirements, whereas requirement 4 is a non-functional requirement.",
+        "Requirements 2 and 3 are functional requirements, whereas requirements 1 and 4 are non-functional requirements.",
+        "Requirements 1 and 4 are functional requirements, whereas requirements 2 and 3 are non-functional requirements.",
+        "Requirement 2 is a functional requirement, whereas requirements 1, 3, and 4 are non-functional requirements."
+      ],
+      "ans": 1,
+      "hints": ["Scan all four for numbers with units.", "Two carry thresholds; notifying carries none."],
+      "expl": "Two numbers — **500 logins** (capacity) and **3 seconds** (speed) — mark requirements 1 and 4 as non-functional. Viewing doctors and sending a booking notification are things the app *does* → functional. The option demoting requirement 3 is the plant: no threshold is attached to the notification."
+    },
+    {
+      "t": "contrast",
+      "hint": "No numbers anywhere. **Tap the non-functional requirement.**",
+      "a": { "txt": "📚 a librarian can renew a member's book", "ok": false },
+      "b": { "txt": "🧯 the system keeps working when fed invalid input", "ok": true },
+      "expl": "Not every quality bound carries a number. Surviving bad input is [[robustness]] — a quality of service, so non-functional even with no threshold. The renewal line is actor + verb: a capability."
+    },
+    {
+      "t": "taps",
+      "hint": "Four requirements, no numbers. **Tap the only functional one.**",
+      "items": [
+        { "txt": "⚖️ gives the same correct result for the same request, month after month", "ok": false },
+        { "txt": "🧯 degrades gracefully when a form is submitted half-filled", "ok": false },
+        { "txt": "🛂 a warden can approve a guest pass from the dashboard", "ok": true },
+        { "txt": "🔁 stays responsive after 24 hours of continuous use", "ok": false }
+      ],
+      "expl": "Only the warden line names an actor doing something new — functional. Consistency over time is [[reliability]]; graceful handling of bad input is [[robustness]] — qualities, not capabilities."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q25"],
+      "q": "Which of the following are non-functional requirements? (Select all that apply)",
+      "opts": [
+        "The system must display new products within 5 seconds",
+        "The system should behave consistently over time",
+        "The seller can update product prices",
+        "The system should recover from invalid input"
+      ],
+      "ans": [0, 1, 3],
+      "expl": "Consistent behaviour is [[reliability]] and recovering from bad input is [[robustness]] — quality words, no number needed — and **5 seconds** is a performance bound. The only actor-plus-verb line, 'the seller can update product prices', is functional. **Partial marking**: a missed correct or an extra wrong both cost — apply the test to every line."
+    },
+    {
+      "t": "story",
+      "title": "When two crisp rules collide",
+      "text": "You can now sort requirements one at a time. But a requirements document is judged as a set, and sets have their own diseases.\n\n**Incomplete** — something needed was never written down. **Ambiguous** — one sentence, two honest readings ('the system shall respond quickly'). **Implicit** — the customer assumed it, so nobody wrote it. And the sneakiest: [[inconsistent]] — two requirements, each crisp and measurable on its own, that cannot both hold. Nothing is missing, nothing is vague; they simply contradict.\n\nThe exam plants 'ambiguous' next to every contradiction. Your test: is the problem inside **one** sentence, or **between two**?"
+    },
+    {
+      "t": "contrast",
+      "hint": "One defect per card. **Tap the inconsistent one.**",
+      "a": { "txt": "'The search should return results quickly.'", "ok": false },
+      "b": { "txt": "'Logs are kept for 5 years.' + 'All user data is deleted after 1 year.'", "ok": true },
+      "expl": "Card A is one sentence with no fixed meaning — ambiguous. Card B is two crystal-clear sentences that cannot both hold, since logs are user data. Inconsistency is a **between-sentences** disease; ambiguity lives inside one."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each snippet by its disease. Test: **missing, two readings, or contradiction?**",
+      "buckets": ["incomplete", "ambiguous", "inconsistent"],
+      "items": [
+        { "txt": "'On invalid login the system shall —' (nothing follows)", "k": 0 },
+        { "txt": "'The teacher or the admin may delete a record.'", "k": 1 },
+        { "txt": "'Backups run every hour.' + 'The disk may be written at most once per day.'", "k": 2 },
+        { "txt": "'Passwords expire monthly.' + 'Users are never forced to change passwords.'", "k": 2 },
+        { "txt": "'The report should load fast.'", "k": 1 }
+      ],
+      "expl": "Both contradictions were pairs of perfectly crisp sentences — that is the tell. 'Teacher or admin' has two readings (either may? both must agree?) — ambiguous, not inconsistent."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May"],
+      "qids": ["software-engineering-quiz-2-2025-may-q96"],
+      "q": "One stakeholder wants user passwords to expire every **30 days**. Another insists users must not be forced to change passwords more than **once a year**. What kind of requirement issue is this?",
+      "opts": ["Incomplete", "Ambiguous", "Inconsistent", "Implicit"],
+      "ans": 2,
+      "expl": "A 30-day expiry forces about 12 changes a year; the other rule allows at most 1 — both crisp, nothing missing, they simply cannot both hold → **inconsistent**. Ambiguous is the plant: ambiguity lives inside ONE sentence with two readings, and each of these is perfectly clear. Implicit would mean assumed-but-unstated; both demands are loudly on the record."
+    },
+    {
+      "t": "story",
+      "title": "Requirements, agile style",
+      "text": "A document big enough to contradict itself is big enough to go stale. Agile's cure is to shrink the unit: each requirement becomes a [[user story]] — one index-card sentence with three fixed slots:\n\n**As a** ⟨role⟩, **I want** ⟨feature⟩, **so that** ⟨benefit⟩.\n\nRole says who. Feature says what. Benefit says why — the slot teams most often drop, and the one that lets a product owner prioritise. Read the slots in order and you get the template's name: **Role–Feature–Benefit**.\n\nDo not confuse it with **Given–When–Then** — that is how BDD (behaviour-driven development) writes a *scenario* to test a story, not the story itself. The exam checks whether you can tell the card from its test."
+    },
+    {
+      "t": "chunks",
+      "hint": "A fresh story. **Tap the slot that carries the benefit.**",
+      "multi": false,
+      "chunks": [
+        { "txt": "As a hostel warden,", "ok": false },
+        { "txt": "I want a digital visitor log,", "ok": false },
+        { "txt": "so that I can trace entries during an incident.", "ok": true }
+      ],
+      "expl": "'So that…' is the benefit — the why. Cut it and the sentence still works, but the product owner can no longer weigh this card's value against the others."
+    },
+    {
+      "t": "build",
+      "hint": "Name the template. **Fill the three slots in order.**",
+      "pre": "As a ⟨…⟩, I want ⟨…⟩, so that ⟨…⟩ =",
+      "slots": 3,
+      "sep": " – ",
+      "bank": ["Role", "Feature", "Benefit", "Time", "Module", "Input"],
+      "ans": ["Role", "Feature", "Benefit"],
+      "expl": "**Role–Feature–Benefit**, read straight off the card. The exam's wrong options graft in Time, Module or Deadline — dates belong to sprint planning, never inside the story."
+    },
+    {
+      "t": "contrast",
+      "hint": "One is the story, one is its test. **Tap the Given–When–Then scenario.**",
+      "a": { "txt": "As a buyer, I want to track my parcel, so that I can plan my day.", "ok": false },
+      "b": { "txt": "Given a parcel has shipped, When the buyer opens the app, Then a map shows its location.", "ok": true },
+      "expl": "Given–When–Then is BDD's *scenario* — an executable test of one concrete situation. The story itself stays Role–Feature–Benefit; the exam asks for the story template and plants scenario-flavoured options beside it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q7"],
+      "q": "Which of the following is a correct user story template as per BDD?",
+      "opts": ["Feature–Role–Time", "Input–Process–Output", "Role–Feature–Benefit", "Task–Module–Deadline"],
+      "ans": 2,
+      "expl": "As a ⟨role⟩, I want ⟨feature⟩, so that ⟨benefit⟩ reads off as **Role–Feature–Benefit**. Input–Process–Output describes a program, not a person's need; the other two smuggle in deadlines, which stories deliberately avoid. Given–When–Then would be the *scenario* template, not the story."
+    },
+    {
+      "t": "story",
+      "title": "Five letters, three traps",
+      "text": "A story can be well-formed and still useless — too big, too vague, endless. Teams audit stories against [[SMART]]: **S**pecific (clear what and who), **M**easurable (a tester can say pass or fail), **A**chievable (fits one [[iteration]] — a fixed 1–2 week work window), **R**elevant (worth doing), **T**ime-boxed (has a deadline).\n\nThe exam's sharpest fork: the stem says 'the story was improved' — and the letter depends on **what changed**. Split a too-big story → Achievable. Put a number where an adjective was → Measurable. Name a missing deadline → Time-boxed. Each right answer sits beside its own tempting rival. Let's walk into all three."
+    },
+    {
+      "t": "classify",
+      "hint": "For each edit, ask only: **what changed?** Sort by the SMART letter earned.",
+      "buckets": ["Achievable", "Measurable", "Time-boxed"],
+      "items": [
+        { "txt": "one oversized story cut into three, each finishable in a sprint", "k": 0 },
+        { "txt": "'loads fast' rewritten as 'loads within 2 seconds'", "k": 1 },
+        { "txt": "'deliver by end of Sprint 4' added to a dateless story", "k": 2 },
+        { "txt": "'build the whole payments flow' split into card entry, verification, receipt", "k": 0 },
+        { "txt": "'easy to sign up' replaced by 'signup completes in under 3 minutes'", "k": 1 },
+        { "txt": "the demo day's date written into a story that named none", "k": 2 }
+      ],
+      "expl": "Splits earn **Achievable** — the work now fits the box. Numbers-for-adjectives earn **Measurable**. Naming a date earns **Time-boxed**. That is the whole fork; the letters never trade places."
+    },
+    {
+      "t": "contrast",
+      "hint": "A story is too big for one iteration, so the team splits it. **Tap the letter the split earns.**",
+      "a": { "txt": "Achievable", "ok": true },
+      "b": { "txt": "Time-boxed", "ok": false },
+      "expl": "The [[iteration]] was 1–2 weeks before the split and after it — the timebox never changed. What changed is that the work now *fits* it: **Achievable**. Time-boxed is the rival planted in both papers that ask this."
+    },
+    {
+      "t": "contrast",
+      "hint": "'Search feels snappy' becomes 'results appear within 2 seconds'. **Tap what the story gained.**",
+      "a": { "txt": "Measurable", "ok": true },
+      "b": { "txt": "Specific", "ok": false },
+      "expl": "The story already said who and what — it was specific. The edit added only a metric a tester can time and grade pass/fail: **Measurable**. Specific is the rival the paper plants beside it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q21"],
+      "q": "An online gift shop lets customers select gifts and place orders. A user story describes **Feature 1: search catalog and place order** — but implementing Feature 1 is **not possible within one agile iteration**. So it is subdivided: **Feature 1a: search catalog** and **Feature 1b: place order**. Which SMART characteristic is fulfilled by the refinement?",
+      "opts": ["Specific", "Measurable", "Achievable", "Relevant", "Time-bound"],
+      "ans": 2,
+      "expl": "The split's stated reason is duration — each half now fits one [[iteration]], so the story became **Achievable**. Time-bound is the planted rival: the iteration (the timebox) never changed; it is the constraint that exposed the problem, not what the split earned. Specific fails too — the story was never vague, only big."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q56"],
+      "q": "In an agile project, a user story cannot be completed within **one iteration (1–2 weeks)**, so the team subdivides it into smaller, more manageable ones. What does this approach make the user story?",
+      "opts": ["Specific", "Measurable", "Achievable", "Relevant", "Timeboxed"],
+      "ans": 2,
+      "expl": "Same recipe, new nouns: split-to-fit-the-sprint = **Achievable**. The 1–2 week box existed before and after the split — Timeboxed is again the plant. Subdivision also adds no acceptance criteria, so Measurable gains nothing."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May"],
+      "qids": ["software-engineering-quiz-2-2025-may-q99"],
+      "q": "The following user story is proposed:\n`As a seller, I want to get suggestions on bundling products based on previous buyer behavior, so that I can increase cross-selling opportunities.`\nThe team agrees it's a valuable feature, but the Scrum Master notes that the story **lacks a deadline or timeframe**. Which SMART criterion is lacking?",
+      "opts": ["Measurable", "Specific", "Time-boxed", "Relevant"],
+      "ans": 2,
+      "expl": "Map the complaint onto the acronym: 'deadline or timeframe' is exactly **T — Time-boxed**. Relevant is ruled out in the stem ('valuable feature'), and role, feature and benefit are all named, so Specific isn't the gap. This is the fork's third branch: nothing was split, nothing was quantified — a date is missing."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q8"],
+      "q": "A ride-sharing app's user story:\n**Feature:** Find nearby drivers.\nAs a rider, I want to search for available drivers, so that I can see driver details, estimated fare and arrival time **within a reasonable time**. Results must be displayed with clear sorting and filtering options.\nThe phrase 'within a reasonable time' is modified to '**within 4 seconds**'. It makes the user story more __________.",
+      "opts": ["Specific", "Measurable", "Achievable", "Relevant", "Timeboxed"],
+      "ans": 1,
+      "hints": ["What changed — the actor, the feature, or a metric?", "A stopwatch can now grade the story pass/fail."],
+      "expl": "'Reasonable' cannot be tested; '**4 seconds**' gives a stopwatch pass/fail check → **Measurable**. Specific is the planted rival — rider, search and the data shown were already specific; only a metric was added. Timeboxed would be a deadline for the *work*; 4 seconds is a property of the running software."
+    }
+  ]
+}

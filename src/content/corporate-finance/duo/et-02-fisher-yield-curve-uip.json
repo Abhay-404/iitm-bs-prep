@@ -1,0 +1,355 @@
+{
+  "id": "cf-et-fisher-yield-curve-uip",
+  "title": "Rates in disguise, no free lunches",
+  "sub": "exact Fisher · curve slope · quote = price · UIP sign",
+  "marks": "35 marks · asked in all 5 papers",
+  "glyph": "💱",
+  "appearances": 14,
+  "terms": ["Fisher equation", "yield curve", "UIP", "trilemma"],
+  "gloss": {
+    "nominal rate": ["NOMINAL RATE i — the quoted interest rate: how fast the rupee NUMBERS grow", "The bank's sticker rate, before inflation eats any of it."],
+    "real rate": ["REAL RATE r — the growth of PURCHASING POWER: (1+i)/(1+π) − 1", "What your money can actually buy next year, versus today."],
+    "inflation": ["INFLATION π — the rate at which prices rise", "Every rupee quietly buys a little less each year."],
+    "Fisher equation": ["FISHER EQUATION — (1 + i) = (1 + r)(1 + π), exactly (Quiz-1's relation, now graded in decimals)", "Nominal = real compounded with inflation; adding and subtracting is only an eyeball check."],
+    "yield curve": ["YIELD CURVE — one borrower's yields plotted against maturity (introduced in Quiz-1)", "Same government, different loan lengths; the slope is the message."],
+    "maturity": ["MATURITY — how long until the bond repays", "The loan's length: 1-year, 10-year…"],
+    "depreciated": ["DEPRECIATED — the currency lost value against another", "It now takes MORE rupees to buy the same dollar."],
+    "UIP": ["UIP — UNCOVERED INTEREST PARITY: expected appreciation of the home currency = (1 + i*)/(1 + i) − 1", "Currencies are expected to move so that nobody's deposits are a free lunch."],
+    "trilemma": ["FINANCIAL TRILEMMA — financial stability, full national control, free capital mobility: any two, never all three", "Open the borders and one of the other two must give — Schoenmaker's pick-two rule."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: your savings account paid **7%** this year — and prices also rose **7%**. Did your money grow?",
+      "opts": ["yes — 7% is 7%, the balance is bigger", "no — prices ate it; I can buy nothing extra"],
+      "ans": 1,
+      "expl": "The rupee COUNT grew 7%, but every rupee buys 7% less stuff: your purchasing power went exactly nowhere (1.07 ÷ 1.07 = 1). Every interest rate hides this split — the number the bank quotes, and the growth you actually keep. This chapter grades the split to two decimal places."
+    },
+    {
+      "t": "story",
+      "title": "One rate is really two",
+      "text": "A bank quotes 12%. Prices quietly rise 5%. How much richer do you get? Quiz-1 met this split; the End-Term grades it in decimals.\n\nThe quoted number is the [[nominal rate]] i — how fast the rupees multiply. The [[real rate]] r is how fast your buying power grows. [[inflation]] π links them multiplicatively: money grows ×(1+i), prices grow ×(1+π), so buying power grows ×(1+i)/(1+π). That is the [[Fisher equation]], and it runs in two directions: MULTIPLY (1+r)(1+π) to build a nominal; DIVIDE (1+i)/(1+π) to recover the real.\n\nAdding and subtracting is only an eyeball check — and when every option ends in .04%, the paper is telling you it wants the exact form."
+    },
+    {
+      "t": "worked",
+      "h": "Two directions, one law",
+      "intro": "Fresh numbers: a deposit quotes **12%** while inflation runs **5%**. Then the reverse trip.",
+      "steps": [
+        {
+          "prompt": "Your buying power grows by 1.12 ÷ 1.05 − 1 = —",
+          "opts": ["6.67% — divide the growth factors", "12 − 5 = 7% exactly"],
+          "ans": 0,
+          "reveal": "Rupees ×1.12, prices ×1.05 → purchasing power ×1.0667. The real rate is 6.67%, a shade UNDER the 7% eyeball."
+        },
+        {
+          "prompt": "Why does the honest answer sit below 12 − 5?",
+          "opts": ["inflation also eats the interest you earned — the cross-term", "rounding in the calculator"],
+          "ans": 0,
+          "reveal": "The 12% of interest is itself paid in inflated rupees. Subtraction ignores that bite; division charges it."
+        },
+        {
+          "prompt": "Reverse trip: to deliver a REAL 6% under 2% inflation, a bank must quote 1.06 × 1.02 − 1 = —",
+          "opts": ["8.12%", "6 + 2 = 8% exactly"],
+          "ans": 0,
+          "reveal": "Building a nominal COMPOUNDS the real with inflation: 8.12%, a shade ABOVE the 8% eyeball. Multiply forward, divide back."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Which direction of the [[Fisher equation]]? **Sort each ask.**",
+      "buckets": ["multiply the factors", "divide the factors"],
+      "mode": "tap",
+      "items": [
+        { "txt": "💰 given the real rate and inflation, find the quoted rate", "k": 0 },
+        { "txt": "🧾 given the quoted rate and inflation, find the real rate", "k": 1 },
+        { "txt": "📈 your salary rose 15% while prices rose 5% — how much better off are you?", "k": 1 },
+        { "txt": "🏦 a bank wants to deliver a 5% real return under 3% inflation — what rate must it quote?", "k": 0 }
+      ],
+      "expl": "Building a nominal compounds the real with inflation — multiply (1+r)(1+π); recovering what you actually keep strips inflation out — divide (1+i)/(1+π). The salary line is a real-rate ask in disguise: 'better off' always means AFTER prices. Spot the disguise first, then pick the direction."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q16"],
+      "q": "The real interest rate in the UK is **2%**, and the expected UK inflation rate is **2%**. What is the nominal interest rate in the US (in percent)?",
+      "opts": ["3.04%", "4.04%", "5.04%", "6.04%"],
+      "ans": 1,
+      "hints": ["every option ends in .04% — the paper wants the EXACT Fisher form", "(1.02)(1.02) − 1"],
+      "expl": "Real → nominal is the multiply direction: 1.02 × 1.02 = 1.0404 → **4.04%**; the eyeball 2 + 2 = 4% plus the cross-term 0.02 × 0.02 = 0.04% every option waves at. 3.04/5.04/6.04 would need input pairs summing to 3, 5 or 6 — not the stated 2-and-2. Exam-intel: the stem says 'US' after giving only UK data — a paper typo; whether read as UK or as equal real rates across countries, the computation is identical."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q16"],
+      "q": "The real interest rate in the US is **4%**, and the expected US inflation rate is **1%**. What is the nominal interest rate in the US (in percent)?",
+      "opts": ["3.04%", "4.04%", "5.04%", "6.04%"],
+      "ans": 2,
+      "hints": ["same recipe as the last one, new digits", "(1.04)(1.01) − 1"],
+      "expl": "1.04 × 1.01 = 1.0504 → **5.04%** — the 4 + 1 = 5% eyeball plus the 0.04% cross-term. 3.04% SUBTRACTS the 1% (that direction recovers a real rate, not a nominal); 6.04% doubles the inflation input. Same option list as the twin sitting, different key — re-derive, never remember."
+    },
+    {
+      "t": "compare",
+      "q": "Inflation is positive. Compare:",
+      "a": "the nominal rate i",
+      "b": "the real rate r",
+      "ans": ">",
+      "expl": "Multiplying by (1 + π) > 1 always lifts the nominal above the real — under positive inflation, i > r with no arithmetic at all. A statement whose 'nominal' sits BELOW its own stated 'real' rate is dead on arrival. Keep this free check loaded."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q2"],
+      "q": "If the real interest rate is **15.5%** and the expected inflation rate is **10.2%**, the nominal interest rate is **4.81%**.",
+      "ans": false,
+      "expl": "The free check kills it instantly: with +10.2% inflation the nominal must EXCEED the real, and 4.81 < 15.5. The true nominal is 1.155 × 1.102 − 1 = **27.28%** (eyeball 25.7%). The 4.81% is a REAL rate wearing the wrong label — it is what 1.155/1.102 − 1 gives when 15.5% is the NOMINAL."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q2"],
+      "q": "If the nominal interest rate is **15.5%** and the expected inflation rate is **10.2%**, the real interest rate is **27.3%**.",
+      "ans": false,
+      "expl": "Nominal → real is the divide direction: 1.155/1.102 − 1 = **4.81%** (eyeball 15.5 − 10.2 = 5.3%); the claimed 27.3% is the MULTIPLY direction misfiring — 1.155 × 1.102 − 1 = 27.28% ≈ 27.3, the nominal these inputs would build, served as the real they hide. A real rate above its own nominal is possible only under deflation, and inflation here is +10.2%. One word swapped from the twin statement, verdict re-derived — never remembered."
+    },
+    {
+      "t": "story",
+      "title": "The curve with a message",
+      "text": "Fix the borrower, vary the LOAN LENGTH: a government pays one rate to borrow for a year, another for ten. Plot yield against [[maturity]] and you get the [[yield curve]] — Quiz-1 drew it first.\n\nIts slope is its message. UPWARD — long rates above short — is the normal shape: lenders want paying for the longer wait. DOWNWARD (inverted) — long rates BELOW short — says markets expect rates to fall, and it has preceded recessions often enough to be read as a warning light.\n\nThe exam never asks you to plot it. It hands you one sentence with 'upward' or 'downward' and quietly swaps the ends — your whole job is to keep slope and message glued the right way round."
+    },
+    {
+      "t": "classify",
+      "hint": "Slope or message — every card belongs to one shape. **Sort them.**",
+      "buckets": ["upward (normal) curve", "downward (inverted) curve"],
+      "mode": "tap",
+      "items": [
+        { "txt": "📈 long-term rates sit ABOVE short-term rates", "k": 0 },
+        { "txt": "📉 the 10-year yields LESS than the 1-year", "k": 1 },
+        { "txt": "⚠️ the shape markets read as a recession warning", "k": 1 },
+        { "txt": "⏳ lenders demand extra yield for locking money away longer", "k": 0 }
+      ],
+      "expl": "Up = long above short: the everyday shape, paying for the longer wait. Down = long BELOW short: inverted, the warning light. The slope word and the ends comparison are the same fact in two costumes — the papers swap one and keep the other."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two yield boards. **Tap the recession-signal shape.**",
+      "a": { "txt": "📉 1-year: 7% · 10-year: 5%", "ok": true },
+      "b": { "txt": "📈 1-year: 5% · 10-year: 7%", "ok": false },
+      "expl": "Long below short — the curve slopes DOWN: inverted, the warning shape. Numbers beat adjectives: compare the two ends first, then attach the word. The papers hand you the adjective and swap the ends; rebuild the comparison from whichever half they give."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q3"],
+      "q": "A downward-sloping yield curve indicates that long-term interest rates are higher than short-term interest rates.",
+      "ans": false,
+      "expl": "Downward means what it draws: the long end sits BELOW the short end — long rates lower, the inverted, recession-warning shape. 'Higher' is the upward curve's property glued onto the wrong slope. One word decides the verdict — compare the ends, not the vibe."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q3"],
+      "q": "An upward-sloping yield curve indicates that long-term interest rates are lower than short-term interest rates.",
+      "ans": false,
+      "expl": "Upward-sloping means yields RISE with [[maturity]] — long rates ABOVE short, the normal shape that pays lenders for the longer wait. 'Lower' belongs to the inverted curve. Same trap as the twin statement, mirrored: slope and message must stay glued."
+    },
+    {
+      "t": "story",
+      "title": "A quote is a price",
+      "text": "₹90 per dollar is not a mystery code — it is a PRICE: what one dollar costs in rupees. Read every exchange-rate sentence through that lens.\n\nIf the quote climbs 90 → 95, the DOLLAR got dearer. Paying more rupees for the same dollar means the rupee lost value: it [[depreciated]]. And since American goods are priced in dollars, dearer dollars make imports dearer — a fixed rupee budget buys FEWER American goods. The mirror: Indian exports look cheaper to Americans.\n\nThe exam bolts two claims into one sentence — 'depreciated, and buys more/fewer'. A compound is true only if EVERY limb is; check each limb against the price logic separately."
+    },
+    {
+      "t": "worked",
+      "h": "Follow the price of a dollar",
+      "intro": "Fresh board: the quote moves from **₹70 to ₹77 per dollar**. Trace what changed.",
+      "steps": [
+        {
+          "prompt": "The dollar's rupee price rose. The RUPEE has —",
+          "opts": ["depreciated — it takes more rupees to buy one dollar", "appreciated — the number got bigger"],
+          "ans": 0,
+          "reveal": "The quote prices the DOLLAR; when that price rises, the rupee is what weakened. Bigger number = weaker rupee, on this quote."
+        },
+        {
+          "prompt": "A \\$100 American gadget cost ₹7,000. Now it costs —",
+          "opts": ["₹7,700 — imports got dearer", "₹6,300 — imports got cheaper"],
+          "ans": 0,
+          "reveal": "Dollar goods keep their dollar price; your rupees fetch fewer dollars. A fixed rupee budget now buys FEWER American goods — and Indian exports look cheaper from the other side."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "Same board — the quote moved **₹70 → ₹77 per dollar**. Tap every TRUE statement.",
+      "items": [
+        { "txt": "💵 the dollar became more expensive in rupees", "ok": true },
+        { "txt": "🇮🇳 the rupee appreciated", "ok": false },
+        { "txt": "📱 a \\$200 phone now costs more rupees", "ok": true },
+        { "txt": "🛒 a fixed rupee budget buys more American goods", "ok": false },
+        { "txt": "🚢 Indian exports became cheaper for American buyers", "ok": true }
+      ],
+      "expl": "Price of the dollar UP = rupee [[depreciated]] — never appreciated. Dollar-priced goods get dearer in rupees (the \\$200 phone: ₹14,000 → ₹15,400), so a fixed budget buys FEWER of them, while Indian goods look cheaper from the American side. Every exam sentence about quotes decomposes into these little price facts."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q4"],
+      "q": "If the exchange rate changes from **90 Rupees per Dollar** to **95 Rupees per Dollar**, then the Rupee has depreciated, and it buys **more** American goods.",
+      "ans": false,
+      "expl": "Limb 1 holds: a dearer dollar (90 → 95) means the rupee [[depreciated]]. Limb 2 breaks: a \\$100 American good climbs from ₹9,000 to ₹9,500, so a fixed rupee budget buys FEWER American goods, not more. One false limb sinks the whole compound."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q4"],
+      "q": "If the exchange rate changes from **90 Rupees per Dollar** to **95 Rupees per Dollar**, then the Rupee has depreciated, and it buys **fewer** American goods.",
+      "ans": true,
+      "expl": "Both limbs hold this time: more rupees per dollar = the rupee [[depreciated]], and dollar-priced goods now cost more rupees (₹9,000 → ₹9,500 for a \\$100 item), so the same budget buys fewer of them — **True**. The twin statement swapped one word and died on it. Check every limb, every time."
+    },
+    {
+      "t": "story",
+      "title": "No free lunch across borders",
+      "text": "If deposits pay 1% at home and 8% abroad, why doesn't the whole world lend abroad? Because currencies move. [[UIP]] — uncovered interest parity — says capital flows until the EXPECTED currency change exactly offsets the rate gap.\n\nThe ledger: expected appreciation of the HOME currency = (1 + i*)/(1 + i) − 1, with the FOREIGN rate on top. So the HIGH-rate currency is the one expected to DEPRECIATE — its fat yield is handed back through the expected slide. Eyeball check: i* − i gives the sign and rough size.\n\nFree-moving capital also carries a price for nations: with open borders, a country cannot ALSO keep financial stability and full national control of financial policy — the financial [[trilemma]]. Pick two; the third must go."
+    },
+    {
+      "t": "worked",
+      "h": "Who must be expected to move?",
+      "intro": "Fresh pair: home deposits pay **3%**, foreign deposits pay **10%**. Run the [[UIP]] ledger.",
+      "steps": [
+        {
+          "prompt": "Foreign pays 7 points more. For anyone to still hold HOME money, the home currency must be expected to —",
+          "opts": ["appreciate — a currency gain must offset the yield gap", "depreciate — weak rate, weak currency"],
+          "ans": 0,
+          "reveal": "If home money ALSO weakened, nobody would hold it: borrow home, lend abroad, free lunch. The low-rate currency must be the expected gainer."
+        },
+        {
+          "prompt": "Exact size: (1 + i*)/(1 + i) − 1 = 1.10/1.03 − 1 = —",
+          "opts": ["+6.80%", "−6.80%"],
+          "ans": 0,
+          "reveal": "Foreign rate on TOP: 1.0680 → +6.80%, close to the 7-point eyeball. Positive = home appreciates."
+        },
+        {
+          "prompt": "Flip the fraction — 1.03/1.10 − 1 = −6.36% — and you have computed —",
+          "opts": ["the FOREIGN currency's expected move", "the same number, either order works"],
+          "ans": 0,
+          "reveal": "Inverting the ratio answers the OTHER currency's question — that is exactly how the papers build the sign-flipped option."
+        },
+        {
+          "prompt": "Sanity law: the currency paying the HIGHER rate is expected to —",
+          "opts": ["depreciate — the yield edge is given back", "appreciate — strength attracts money"],
+          "ans": 0,
+          "reveal": "High rate, expected slide; low rate, expected climb. This one law fixes the SIGN on every option list before any division."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "The [[UIP]] ledger. **Build the ratio — which rate goes on top?**",
+      "pre": "1 + \\text{(expected appreciation of home)} =",
+      "slots": 2,
+      "sep": " \\div ",
+      "bank": ["(1 + i^*)", "(1 + i)", "(i^* - i)", "E_t"],
+      "ans": ["(1 + i^*)", "(1 + i)"],
+      "render": "math",
+      "expl": "FOREIGN gross rate on top, home below: the home currency's expected rise is what closes the yield gap. Flipping the fraction answers the foreign currency's question instead — exactly how the ± twin is built wherever an option list carries both signs. Eyeball with i* − i, then refine with the division."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q5"],
+      "q": "If the interest rate in the home country ($i_t$) is **1%** and the interest rate in the foreign country ($i^*_t$) is **5%**, what is the home country's expected rate of appreciation of the exchange rate, $(E^e_{t+1} - E_t)/E_t$, according to the uncovered interest parity condition?",
+      "opts": ["0.94%", "5.05%", "3.96%", "1.94%"],
+      "ans": 2,
+      "hints": ["appreciation of HOME = (1 + i*)/(1 + i) − 1", "eyeball first: i* − i = 4% — which option refines it?"],
+      "expl": "Foreign on top: 1.05/1.01 − 1 = **3.96%** — home pays 4 points less, so the home currency must be expected to appreciate by roughly that gap. 5.05% is 0.05 × 1.01, the raw 5-point differential wrongly grossed up by the home factor; 0.94% divides the wrong pieces. The exact answer sits just under the eyeball 4% because the (1 + i) base deflates the differential.",
+      "why": {
+        "q": "Why-check — home's expected appreciation is POSITIVE here because:",
+        "opts": ["home pays the LOWER rate, so its currency must be the expected gainer", "appreciation rates are always positive"],
+        "ans": 0,
+        "txt": "exactly — the high-rate currency pays you in yield and takes it back in expected depreciation; the low-rate currency is the one expected to climb."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q5"],
+      "q": "If the interest rate in the home country ($i_t$) is **3%** and the interest rate in the foreign country ($i^*_t$) is **6%**, what is the home country's expected rate of appreciation of the exchange rate, $(E^e_{t+1} - E_t)/E_t$, according to the uncovered interest parity condition?",
+      "opts": ["2.91%", "0.91%", "5.94%", "7.94%"],
+      "ans": 0,
+      "hints": ["same ledger, new digits: (1.06)/(1.03) − 1", "eyeball: 6 − 3 = 3% — pick its exact refinement"],
+      "expl": "1.06/1.03 − 1 = **2.91%**, the exact refinement of the 6 − 3 = 3% eyeball — positive because home pays the lower rate. 0.91%, 5.94% and 7.94% follow from no correct parity step on 3% and 6%; when stray options scatter, trust the eyeball differential and take its refinement. Same recipe as the twin sitting, new digits."
+    },
+    {
+      "t": "compare",
+      "q": "[[UIP]] world, home rate 3%, foreign rate 10%. Compare:",
+      "a": "the foreign (high-rate) currency's expected value next year",
+      "b": "its value today",
+      "ans": "<",
+      "expl": "The high-rate currency is expected to DEPRECIATE — here by 6.36% — so its 7-point yield edge is exactly eaten by the expected slide: no free lunch. This law fixes your answer's sign before the calculator wakes up — and on lists carrying both signs it kills half the cards at sight."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q19"],
+      "q": "The interest rate at a point in time in the domestic economy is **5%**, and the interest rate in the foreign economy at that point in time is **8%**. What is the expected rate of appreciation of the domestic exchange rate at that point in time?",
+      "opts": ["-4.81%", "-2.86%", "2.86%", "4.81%"],
+      "ans": 2,
+      "hints": ["domestic pays less — sign first, size second", "(1.08)/(1.05) − 1"],
+      "expl": "1.08/1.05 − 1 = 0.03/1.05 = **+2.86%**: domestic pays 3 points less, so the domestic currency is the expected gainer — positive, killing both negative options at sight. −2.86% is the flip: the foreign currency's expected move quoted as home's. ±4.81% comes from a different rate pair entirely (1.09/1.04), not from 8% and 5%."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q19"],
+      "q": "The interest rate at a point in time in the domestic economy is **4%**, and the interest rate in the foreign economy at that point in time is **9%**. What is the expected rate of appreciation of the domestic exchange rate at that point in time?",
+      "opts": ["-4.81%", "-2.86%", "2.86%", "4.81%"],
+      "ans": 3,
+      "hints": ["same option list as the twin — different digits, re-derive", "(1.09)/(1.04) − 1"],
+      "expl": "1.09/1.04 − 1 = 0.05/1.04 = **+4.81%** — the 5-point gap refined by the (1 + i) base, positive because the LOW-rate domestic currency is the expected gainer. −4.81% is the sign flip (the foreign currency's expected slide quoted as home's). ±2.86% belongs to the 8%-and-5% pair (1.08/1.05), not to these numbers."
+    },
+    {
+      "t": "contrast",
+      "hint": "'Expected appreciation of THB to CNY.' **Tap the currency that plays HOME in the UIP ratio.**",
+      "a": { "txt": "🇹🇭 THB — the currency whose move is being measured", "ok": true },
+      "b": { "txt": "🇨🇳 CNY — the currency the answer is quoted in", "ok": false },
+      "expl": "The currency being MEASURED is home: its rate goes in the denominator, and the OTHER country's rate rides on top — appreciation of THB = (1 + i_CNY)/(1 + i_THB) − 1. Get the casting wrong and your sign flips with it. Read the phrase 'appreciation of X' and put X's rate below."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q56"],
+      "q": "The interest rate at a point of time in Thailand is **9%**, and the interest rate at that point of time in China is **4%**. What is the expected rate of appreciation of the **THB to CNY** exchange rate at that point of time? (Note: currency of Thailand is THB and currency of China is CNY.)",
+      "opts": ["-4.59%", "-2.85%", "2.85%", "4.59%"],
+      "ans": 0,
+      "hints": ["THB is being measured — its 9% goes in the denominator", "sanity: Thailand pays the HIGH rate — which sign must the answer carry?"],
+      "expl": "THB is home, so its own 9% sits below: 1.04/1.09 − 1 = **−4.59%** — Thailand pays the HIGH rate, so the THB is expected to DEPRECIATE (eyeball: 4 − 9 = −5%). +4.59% is the same magnitude with the sign dropped — the depreciation quoted as an appreciation. ±2.85% follows from no correct parity step on 9% and 4%."
+    },
+    {
+      "t": "classify",
+      "hint": "The [[trilemma]]: pick two, never three. **Sort each national recipe.**",
+      "buckets": ["can hold together", "impossible trio"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🌐 free capital + SHARED (joint) supervision + financial stability", "k": 0 },
+        { "txt": "🌐 free capital + FULL national control + financial stability", "k": 1 },
+        { "txt": "🚧 capital controls + full national control + financial stability", "k": 0 },
+        { "txt": "🎲 free capital + full national control, stability left to luck", "k": 0 }
+      ],
+      "expl": "Only the full trio is forbidden: when capital crosses borders freely, a failure spills across them too, so keeping stability demands SHARED safeguards — purely national control under-provides them. Any two corners can coexist: close the borders, or pool the supervision, or accept instability. That pick-two law is the financial [[trilemma]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "The euro area kept free capital AND financial stability. **Tap what it surrendered.**",
+      "a": { "txt": "🏛️ full national control — supervision pooled into a banking union", "ok": true },
+      "b": { "txt": "💥 financial stability — crises accepted as the price of openness", "ok": false },
+      "expl": "Europe's banking union — a single supervisor and resolution mechanism — is the trilemma played live: national control was the corner surrendered so stability and open capital could coexist. Whichever two a nation keeps, the third goes; there is no clever fourth option."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q51"],
+      "q": "Financial trilemma states that an economy cannot achieve financial stability, total national control over financial safeguard policy and free capital mobility simultaneously.",
+      "ans": true,
+      "expl": "**TRUE** — that is the financial [[trilemma]] stated straight: any two of {stability, national control, free capital} are attainable, never all three, because freely-crossing capital makes stability a shared problem that purely national safeguards under-provide. The banking union is the live example — control surrendered to keep the other two. Don't confuse it with Mundell's macro trilemma (fixed exchange rate, capital mobility, independent monetary policy): different trio, same pick-two logic."
+    }
+  ]
+}

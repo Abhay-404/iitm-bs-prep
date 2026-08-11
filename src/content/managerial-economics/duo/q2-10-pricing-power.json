@@ -1,0 +1,200 @@
+{
+  "id": "me-q2-pricing-power",
+  "title": "The five-times markup",
+  "sub": "markup rule · Lerner · sunk R&D · patent expiry · peak-load flip",
+  "marks": "7 marks bank-wide · 3 of 5 sittings",
+  "glyph": "💊",
+  "appearances": 6,
+  "terms": ["markup rule", "Lerner index", "sunk cost", "price discrimination", "peak-load pricing"],
+  "gloss": {
+    "monopoly": ["MONOPOLY — a single seller, here created by a patent", "No rivals means no race to cost: the seller picks the price using the markup rule."],
+    "elasticity of demand": ["ELASTICITY OF DEMAND — |e_d|: the % fall in quantity when price rises 1%", "Above 1 = elastic (buyers flee). More close substitutes → higher |e_d|."],
+    "marginal cost": ["MARGINAL COST — MC, the cost of producing ONE more unit", "The only cost that belongs in the pricing rule — bills already paid don't."],
+    "marginal revenue": ["MARGINAL REVENUE — MR, the revenue gained from selling one more unit", "For a price-setter MR = P(1 − 1/|e_d|): part of the price is eaten by shading it down for everyone."],
+    "markup rule": ["MARKUP RULE — set P(1 − 1/|e_d|) = MC, i.e. P = MC × |e_d|/(|e_d| − 1)", "Monopoly pricing in one line: the closer |e_d| is to 1, the wilder the markup."],
+    "Lerner index": ["LERNER INDEX — (P − MC)/P, the markup's share of the price", "At the profit-max price it equals exactly 1/|e_d| — the standard cross-check."],
+    "sunk cost": ["SUNK COST — money already spent that no current decision can recover", "It appears in neither MR nor MC, so it can never move the profit-max price."],
+    "price discrimination": ["PRICE DISCRIMINATION — selling the same good at different prices to different buyers", "Segments split by identity, quantity, or time — each priced against its own elasticity."],
+    "peak-load pricing": ["PEAK-LOAD PRICING — a high price in high-demand hours, a low price off-peak", "Discrimination by TIME, with a twist: serving the peak genuinely costs more."]
+  },
+  "scenarios": {
+    "AGELESS": "After **10 years** and **\\$1.5 billion**, your firm has FDA approval for **Ageless**, a patented anti-aging wonder drug — you are the only legal seller. Market research: the [[elasticity of demand]] is **1.25 at all points** on the demand curve. The [[marginal cost]] of making and selling one more dose is **MC = \\$1**. (Data restated from the paper.)"
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a chemist stocks paracetamol (a dozen identical brands) and a new patented cancer drug (no substitute exists). Which price sits further above its production cost?",
+      "opts": ["the patented drug's", "the paracetamol's"],
+      "ans": 0,
+      "expl": "The patented drug — its buyers cannot switch, so the seller can mark up hugely, while paracetamol buyers flee to a clone over a rupee's difference. Your gut already runs the markup rule; this lesson turns it into the exam's 2-mark formula and the two questions that ride on it."
+    },
+    {
+      "t": "story",
+      "title": "Price is a dial on elasticity",
+      "text": "A patent makes you the only legal seller — a [[monopoly]]. Competitive reflexes die here: price does NOT fall to cost.\n\nWhat replaces them? Sell one more dose and two things happen: you pocket the price, but you also shade the price down a little for every other dose. The net is [[marginal revenue]], MR = P(1 − 1/|e_d|), where [[elasticity of demand]] measures how fast buyers flee a price rise. Profit peaks where MR meets [[marginal cost]] — and that rearranges into the [[markup rule]]: P = MC × |e_d|/(|e_d| − 1). Its receipt-check is the [[Lerner index]], (P − MC)/P — at the optimum it equals exactly 1/|e_d|.\n\nRead its soul: elasticity barely above 1 → a denominator near zero → an enormous markup. The exam's drug sits exactly on that edge."
+    },
+    {
+      "t": "worked",
+      "h": "The mark-up machine",
+      "intro": "Fresh drug, fresh digits: constant |e_d| = 2, MC = ₹6. Find the profit-max price.",
+      "steps": [
+        {
+          "prompt": "MR = P(1 − 1/|e_d|) = P(1 − 1/2) =",
+          "opts": ["0.5P", "2P"],
+          "ans": 0,
+          "reveal": "With |e_d| = 2, only half of each rupee of price survives as marginal revenue — the rest is eaten by shading the price down."
+        },
+        {
+          "prompt": "Profit peaks at MR = MC: 0.5P = 6, so P =",
+          "opts": ["₹12", "₹6"],
+          "ans": 0,
+          "reveal": "P = 6 ÷ 0.5 = 12 — twice MC. The markup factor is |e|/(|e| − 1) = 2/1 = 2."
+        },
+        {
+          "prompt": "Cross-check with the [[Lerner index]]: (P − MC)/P = (12 − 6)/12 =",
+          "opts": ["0.5 — exactly 1/|e_d| ✓", "6"],
+          "ans": 0,
+          "reveal": "At the optimum the markup's share of price always equals 1/|e_d| — two routes, one answer."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same machine, new dials. **Fill the profit-max price** using P = MC × |e|/(|e| − 1).",
+      "cols": ["|e_d|", "MC", "P"],
+      "rows": [
+        ["2", "₹6", "₹12"],
+        ["4", "₹6", { "ans": 8 }],
+        ["1.5", "₹2", { "ans": 6 }]
+      ],
+      "bank": ["8", "6", "24", "9"],
+      "expl": "|e| = 4: factor 4/3, so P = 6 × 4/3 = 8 — elastic demand, slim markup. |e| = 1.5: factor 1.5/0.5 = 3, so P = 2 × 3 = 6 — barely-elastic demand triples cost. The closer |e_d| sits to 1, the wilder the markup."
+    },
+    {
+      "t": "compare",
+      "q": "Two patented drugs, identical MC. The markup factor |e|/(|e| − 1) when:",
+      "a": "|e_d| = 1.1",
+      "b": "|e_d| = 6",
+      "ans": ">",
+      "expl": "1.1/0.1 = 11× cost, versus 6/5 = 1.2× cost. Low elasticity IS the monopoly power — fewer substitutes, bigger markup."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Jan · 2 marks", "2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q238", "managerial-economics-quiz-2-2025-jan-q221"],
+      "scenario": "AGELESS",
+      "q": "What is the profit-maximizing price per dose of Ageless (in \\$)?",
+      "ans": 5,
+      "unit": "\\$",
+      "hints": [
+        "Set P(1 − 1/1.25) = MC — the R&D bill never enters.",
+        "1/1.25 = 0.8, so only 0.2 of the price survives as MR."
+      ],
+      "expl": "P(1 − 1/1.25) = 1 → P × 0.2 = 1 → **P = \\$5**, five times MC, because demand is only just elastic (markup factor 1.25/0.25 = 5). **\\$1** is the competitive reflex P = MC — a patent-holder is a monopolist; **\\$1.25** is MC × |e_d|, a formula that doesn't exist. The \\$1.5 billion never appears: sunk. Wording-identical in 2024-Jan and 2025-Jan — same digits, same \\$5."
+    },
+    {
+      "t": "story",
+      "title": "What the price ignores — and what kills it",
+      "text": "Two management lessons ride along with the \\$5, and the exam sells them as one MCQ, twice.\n\nFirst: the \\$1.5 billion of R&D is a [[sunk cost]] — spent, unrecoverable, present in neither MR nor MC. 'Price it to recover the R&D' is the classic fallacy: the markup price already extracts everything the market allows, so loading more on top only shrinks profit. The optimal price is the same whether R&D cost \\$1.5 billion or \\$15 billion.\n\nSecond: the markup lives and dies by substitutes. The day the patent expires, generics flood in, buyers can switch, [[elasticity of demand]] rises — and the [[markup rule]] grinds the price down toward MC. Power is temporary, and the formula says exactly how."
+    },
+    {
+      "t": "taps",
+      "hint": "You price by MR = MC. **Tap everything that actually changes the profit-max price.**",
+      "items": [
+        { "txt": "⚙️ marginal cost per dose rises", "ok": true },
+        { "txt": "🧾 the development bill turns out twice as large", "ok": false },
+        { "txt": "📉 close substitutes appear — demand turns more elastic", "ok": true },
+        { "txt": "🏦 the loan that funded the research is refinanced", "ok": false },
+        { "txt": "🕰️ the research money was spent five years ago, not ten", "ok": false }
+      ],
+      "expl": "Only the two levers inside the rule move the price: MC and |e_d|. The development bill, its financing, its timing — the same [[sunk cost]] dressed three ways; the pricing machine never sees any of them. 'Recover the R&D in the price' is the fallacy both papers bait."
+    },
+    {
+      "t": "order",
+      "hint": "**Put the patent-expiry chain in order.**",
+      "items": [
+        "The patent expires — generic makers may now enter",
+        "Close substitutes flood the market",
+        "[[elasticity of demand]] rises — buyers can switch away",
+        "The markup (P − MC)/P = 1/|e_d| shrinks",
+        "Price slides down toward MC"
+      ],
+      "render": "text",
+      "expl": "Substitutes are the hinge: they are what elasticity measures, and elasticity is what the markup obeys. This one chain is the exam's second statement — and the real reason drug prices crash the day a patent dies."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 1 mark", "2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q239", "managerial-economics-quiz-2-2025-jan-q222"],
+      "scenario": "AGELESS",
+      "q": "Choose the correct alternative.",
+      "opts": [
+        "R&D costs are sunk costs so do not enter the pricing decision",
+        "The elasticity of demand you face for Ageless is going to rise when your patent expires as many close substitutes to Ageless would be available",
+        "Both R&D costs are sunk costs so do not enter the pricing decision and The elasticity of demand you face for Ageless is going to rise when your patent expires as many close substitutes to Ageless would be available",
+        "None"
+      ],
+      "ans": 2,
+      "hints": [
+        "You practised both statements — test each limb on its own."
+      ],
+      "expl": "Both hold: the \\$5 came from MC = \\$1 and |e_d| = 1.25 alone (the \\$1.5 billion is sunk), and expiry brings substitutes, raising |e_d| and grinding the markup toward MC. Picking a single statement discards a true one — compound options reward checking each limb independently. Wording-identical in both sittings."
+    },
+    {
+      "t": "story",
+      "title": "Charging by the clock",
+      "text": "Now aim the same elasticity logic at the clock. Electricity at 7 pm, cabs in the rain, trains at Diwali: demand peaks strain the SAME capacity, and serving one more peak unit genuinely costs more.\n\n[[peak-load pricing]] answers with two prices: high at the peak, low off-peak. Same good, buyers separated only by WHEN they buy — a form of [[price discrimination]], by time.\n\nIts welfare punchline is the exam's favourite flip: unlike textbook discrimination, peak-load pricing LOWERS the off-peak price and steers scarce capacity to the hours that value it most, so consumers can end up BETTER off. Two sittings ask this with one word changed — better/worse — and the key flips with that word. Read statement II letter by letter."
+    },
+    {
+      "t": "classify",
+      "hint": "Same good, different prices. **Sort each scheme: priced by TIME, or something else?**",
+      "buckets": ["peak-load — priced by time", "not peak-load"],
+      "mode": "tap",
+      "items": [
+        { "txt": "⚡ electricity dearer from 6–10 pm than at 3 am", "k": 0 },
+        { "txt": "🚕 cab surge fare in the evening rush", "k": 0 },
+        { "txt": "🎬 matinee ticket cheaper than the night show", "k": 0 },
+        { "txt": "🎓 student discount on the same ticket", "k": 1 },
+        { "txt": "📦 bulk discount for buying twelve at once", "k": 1 }
+      ],
+      "expl": "Peak-load pricing segments buyers by WHEN they buy — and a 6 pm unit can't be stored for 3 am, so the segments can't trade with each other. Student discounts split by identity, bulk discounts by quantity: still [[price discrimination]], just not peak-load. One extra ingredient makes peak-load special: serving the peak genuinely costs more."
+    },
+    {
+      "t": "contrast",
+      "hint": "A cinema replaces its single ₹250 ticket with ₹150 matinee / ₹300 evening. **Tap the true statement.**",
+      "a": { "txt": "matinee-goers are clearly better off — their price fell", "ok": true },
+      "b": { "txt": "every consumer is worse off — discrimination always hurts buyers", "ok": false },
+      "expl": "Discrimination by time CUTS the off-peak price: matinee-goers save ₹100 a ticket, and the hall's scarce evening seats flow to those who value them most, so total surplus rises. 'Discrimination always hurts consumers' is the reflex the exam baits — peak-load is the standard counter-example."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q235"],
+      "q": "Consider the following two statements. I. Peak load pricing is a form of price discrimination. II. It makes consumers better off. Choose the True statements:",
+      "opts": ["I", "II", "Both I and II", "None"],
+      "ans": 2,
+      "expl": "I is the definition — segmentation by time of purchase; II is peak-load's special feature — off-peak prices fall and capacity flows to its highest-value hours, so consumers gain overall → **Both I and II**. The reflex 'discrimination hurts consumers' fails exactly here. 2024-May re-asks this pair with II negated — treat them as a pair, never as one memorised key."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-may-q106"],
+      "q": "Consider the following two statements: I. Peak load pricing is a form of price discrimination. II. It makes consumers worse off. Choose the True statements:",
+      "opts": ["I", "II", "I and II both", "None of these"],
+      "ans": 0,
+      "hints": [
+        "Statement II changed one word since 2024-Jan — re-read it."
+      ],
+      "expl": "Statement I is unchanged and true — discrimination by time; but II now claims consumers are WORSE off, which is false (off-peak prices fall, capacity is better used), so only **I** survives. A learner who memorised 'Both' from 2024-Jan walks straight into this. One negated word flips the key — read statement II letter by letter, every sitting.",
+      "why": {
+        "q": "Why did the key flip from 'Both' (2024-Jan) to 'I only' here?",
+        "opts": [
+          "statement II was negated — 'better off' became 'worse off', so the false limb drops out",
+          "peak-load pricing stopped counting as price discrimination"
+        ],
+        "ans": 0,
+        "txt": "Exactly — same facts, negated wording. Never carry a remembered key across sittings; re-read statement II every time."
+      }
+    }
+  ]
+}

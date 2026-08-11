@@ -1,0 +1,284 @@
+{
+  "id": "st-q1-why-we-test",
+  "title": "One bug, three names",
+  "sub": "fault · error · failure · test case vs TR · maturity levels",
+  "marks": "40 marks · asked in all 5 sittings",
+  "glyph": "🐞",
+  "appearances": 8,
+  "terms": ["fault", "error", "failure", "test case", "test requirement", "maturity level"],
+  "gloss": {
+    "fault": ["FAULT — a static defect in the code", "The mistake written on the page — a wrong or missing line, there even if the program never runs."],
+    "error": ["ERROR — an incorrect internal state at run time", "A variable holding a wrong value while the program runs — the fault fired, but nobody outside can see it yet."],
+    "failure": ["FAILURE — externally visible wrong behaviour", "The wrong output, crash or effect the user can actually observe — the only one of the three visible from outside."],
+    "RIP chain": ["RIP — Reach, Infect, Propagate", "A fault shows up as a failure only if a test REACHES it, it INFECTS the state, and the bad state PROPAGATES to the output."],
+    "test case": ["TEST CASE — test inputs PLUS expected outputs, decided in advance", "What you feed in, plus what the spec says should come out — both written before you run anything."],
+    "expected output": ["EXPECTED OUTPUT — what the spec says should happen", "Decided BEFORE the run, from the requirements. It is the judge of the run."],
+    "actual output": ["ACTUAL OUTPUT — what the program really produced", "Known only AFTER running. It cannot judge itself — it needs an expected output to be compared against."],
+    "test requirement": ["TEST REQUIREMENT (TR) — a coverage obligation a test must satisfy", "A box to tick, like 'try every payment method once'. An obligation, not something you can run."],
+    "maturity level": ["MATURITY LEVEL — Beizer's 0–4 ladder of WHY an organisation tests", "L0 testing=debugging · L1 show it works · L2 show it breaks · L3 cooperate to reduce risk · L4 mental discipline, measure and improve quality."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a developer left a buggy line in an app. You run the app once. Must the screen show something wrong?",
+      "opts": ["Yes — run the bug, see the bug", "No — it can stay invisible"],
+      "ans": 1,
+      "expl": "A bug can run and still show nothing wrong — the bad value may never reach the screen. Why that happens, and the three precise words hiding inside the lazy word 'bug', is where this chapter starts."
+    },
+    {
+      "t": "story",
+      "title": "Three words for one bug",
+      "text": "Everyday speech says *bug* for everything. Testing cannot afford that — it must separate the mistake, its effect inside the machine, and what the user sees.\n\nA [[fault]] is the defect sitting in the code — there even if nobody ever runs it. Run that line and a variable goes wrong inside: that is an [[error]]. Only when the bad value reaches the outside — a wrong bill on screen — is it a [[failure]].\n\nThe chain can break at any link. A test must **reach** the fault, the fault must **infect** the state, the bad state must **propagate** to the output — the [[RIP chain]]. Miss one link and the bug runs invisibly, which is exactly what your gut call was about."
+    },
+    {
+      "t": "classify",
+      "hint": "One delivery-app bug, six snapshots. **Sort each by where it lives: on the page, in memory, or on the screen.**",
+      "buckets": ["fault", "error", "failure"],
+      "items": [
+        { "txt": "line 42 subtracts the discount twice — the app is not even running", "k": 0 },
+        { "txt": "mid-run, the variable `total` holds ₹90 where the spec says ₹120", "k": 1 },
+        { "txt": "the final bill on screen reads ₹90 instead of ₹120", "k": 2 },
+        { "txt": "the coupon-check function was never written at all", "k": 0 },
+        { "txt": "`isPaid` is true in memory though no payment happened; nothing shown yet", "k": 1 },
+        { "txt": "tapping Pay crashes the app", "k": 2 }
+      ],
+      "expl": "Static text in the code = [[fault]] — a missing function counts too. A wrong value in memory that nobody has seen = [[error]]. Anything observable from outside, including a crash, = [[failure]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is already a [[failure]]. **Tap it.**",
+      "a": { "txt": "in the app's memory, delivery fee = ₹0 on a paid order; the screen is still loading", "ok": false },
+      "b": { "txt": "the printed receipt shows delivery fee ₹0 on a paid order", "ok": true },
+      "expl": "Printed on the receipt = externally visible = [[failure]]. The ₹0 still sitting in memory is an [[error]] — one propagation step short. The exam's matcher hangs on exactly these words: *internal state* vs *external behaviour*."
+    },
+    {
+      "t": "order",
+      "hint": "**Put the life of a bug in order** — from silent to seen.",
+      "items": [
+        "a test input reaches the faulty line",
+        "the line runs and corrupts a variable — an error",
+        "the bad value propagates to the output — a failure",
+        "the tester checks the output against the spec and reports the bug"
+      ],
+      "expl": "Reach, infect, propagate — the [[RIP chain]]. Break any link and the fault never surfaces: that is why running 100% of the lines can still miss bugs."
+    },
+    {
+      "t": "match",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q25"],
+      "q": "Match the following regarding software testing terminologies.",
+      "left": ["Fault", "Error", "Failure"],
+      "right": [
+        "A static defect in the software — it could be a missing function or a wrong function in code",
+        "An incorrect internal state that is the manifestation of some fault",
+        "An external, incorrect behavior with respect to the requirements or other description of the expected behavior"
+      ],
+      "expl": "Anchor words decide it: *static defect* → fault, *internal state* → error, *external behavior* → failure. The tempting wrong pairing reads fault as the internal state — but that description says 'manifestation of some fault', and a fault cannot be its own manifestation."
+    },
+    {
+      "t": "story",
+      "title": "Who judges the run?",
+      "text": "Suppose a test runs and prints ₹210. Correct? You cannot tell — a number cannot judge itself. Someone must have decided, *before* the run, what the spec says should appear.\n\nThat is why a [[test case]] is defined as test inputs **plus** [[expected output]]s, both written in advance. The [[actual output]] arrives only after running, and pass/fail is the comparison of the two.\n\nOne more split the whole course stands on: a [[test requirement]] is an obligation — 'every button must be tapped at least once' — while a test case is a concrete run that ticks such obligations off. Requirements say *what must be covered*; test cases *do the covering*."
+    },
+    {
+      "t": "taps",
+      "hint": "You are writing a test case for the bill screen. **Tap everything you can write down BEFORE running the app.**",
+      "items": [
+        { "txt": "🧾 the cart you will feed in: 2 pizzas + 1 coke", "ok": true },
+        { "txt": "📋 the total the spec demands for that cart: ₹560", "ok": true },
+        { "txt": "🖥️ the total the app actually printed", "ok": false },
+        { "txt": "✅ whether the test passed", "ok": false },
+        { "txt": "⏱️ how long the run took", "ok": false }
+      ],
+      "expl": "Inputs and the [[expected output]] exist before any run — that pair IS the [[test case]]. The [[actual output]] and the verdict exist only afterwards. Record the actual output as if it were expected, and every test passes by construction."
+    },
+    {
+      "t": "classify",
+      "hint": "**Sort: decided in advance, or known only after the run?**",
+      "buckets": ["in advance", "after the run"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "the input values you feed in", "k": 0 },
+        { "txt": "the output the spec demands", "k": 0 },
+        { "txt": "the output the program printed", "k": 1 },
+        { "txt": "the pass/fail verdict", "k": 1 },
+        { "txt": "which line the program crashed on", "k": 1 },
+        { "txt": "the obligation 'some test must use a negative quantity'", "k": 0 }
+      ],
+      "expl": "Everything a [[test case]] needs sits on the *in advance* side. 'Inputs and actual outputs' is the exam's favourite wrong option — actual outputs live strictly after the run."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q193"],
+      "q": "Which of the following are required to create a test case?",
+      "opts": [
+        "Test inputs and actual outputs",
+        "Test inputs and expected outputs",
+        "Actual outputs and expected outputs",
+        "Test inputs only"
+      ],
+      "ans": 1,
+      "expl": "Inputs give you something to run; [[expected output]]s give you the judge — both written in advance. 'Inputs and **actual** outputs' is the classic wrong pick: the actual output is a result of the run, not an ingredient of the test. Inputs alone can only detect crashes, never wrong answers."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is a [[test requirement]], not a test case. **Tap it.**",
+      "a": { "txt": "every payment method must be exercised at least once", "ok": true },
+      "b": { "txt": "pay ₹100 by UPI, expect the message 'payment received'", "ok": false },
+      "expl": "'Must be exercised at least once' is an obligation — a [[test requirement]]. The UPI run has inputs and an expected output: a [[test case]] that helps discharge it. One run can tick off many requirements at once."
+    },
+    {
+      "t": "classify",
+      "hint": "**Obligation or execution?** Sort each one.",
+      "buckets": ["test requirement", "test case"],
+      "items": [
+        { "txt": "every error message must be triggered at least once", "k": 0 },
+        { "txt": "enter age -5, expect the message 'invalid age'", "k": 1 },
+        { "txt": "the path login → cart → pay must be covered", "k": 0 },
+        { "txt": "add 3 items, remove 1, expect cart count 2", "k": 1 },
+        { "txt": "each discount rule must fire in some test", "k": 0 },
+        { "txt": "some test must use a cart worth over ₹1000", "k": 0 }
+      ],
+      "expl": "The tell: requirements say *must be covered*; test cases carry concrete inputs **and** an expected output. 'Cart over ₹1000' has a number but no expected output and no run — still an obligation."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q4"],
+      "q": "Which of the following options best describes the difference between test requirements and test cases?",
+      "opts": [
+        "Test requirements define specific input values, while test cases define test objectives.",
+        "Test requirements represent the required coverage criteria, whereas test cases define an execution to satisfy one or more of those requirements.",
+        "Test requirements are created after executing test cases to measure test effectiveness.",
+        "Test cases and test requirements are interchangeable terms used at different stages of the testing process."
+      ],
+      "ans": 1,
+      "expl": "Requirements are obligations from a coverage criterion; a test case is an execution that satisfies one or more of them — a many-to-many relation, so the two are never interchangeable. The 'specific input values' option is a pure swap of the definitions. 'Created after executing' reverses the order: what you compute after running is the coverage level, not the requirements."
+    },
+    {
+      "t": "story",
+      "title": "Five attitudes to testing",
+      "text": "Two organisations can run the same tests and still be worlds apart, because *why* they test differs. Beizer ranks that attitude on a ladder of [[maturity level]]s.\n\nLevel 0: testing is just debugging. Level 1: show the software **works**. Level 2: show it **does not** — testers hunt failures and turn adversarial. Level 3: nobody is proving anything; testers and developers **cooperate to reduce risk**, weighing consequences. Level 4: testing becomes a **mental discipline** for everyone — quality is measured and improved.\n\nEvery paper hands you a scenario and asks for a level. Watch the direction of the ask: usually the **minimum** level that explains all the behaviour — but one paper flips it to **maximum**. Read that word before you answer."
+    },
+    {
+      "t": "order",
+      "hint": "**Climb the ladder** — least mature attitude first.",
+      "items": [
+        "testing and debugging are the same thing",
+        "testing exists to show the software works",
+        "testing exists to show the software does NOT work",
+        "testing exists to reduce the risk of using the software",
+        "testing is a mental discipline that raises everyone's quality"
+      ],
+      "expl": "Level 0 up to Level 4. The pivot is Level 3: the goal stops being proof (either way) and becomes risk — which is also where testers and developers stop being enemies."
+    },
+    {
+      "t": "classify",
+      "hint": "Scenario drill. **Which level's mindset is each card describing?**",
+      "buckets": ["Level 2", "Level 3", "Level 4"],
+      "items": [
+        { "txt": "testers score a point for every crash; developers dread the test team", "k": 0 },
+        { "txt": "both teams rank possible failures by consequence and cut the biggest risks first", "k": 1 },
+        { "txt": "test engineers track quality metrics and push them up every release", "k": 2 },
+        { "txt": "testers hunt failures — and sit with developers to weigh and reduce risks", "k": 1 },
+        { "txt": "the test team's stated goal: prove this build is broken", "k": 0 },
+        { "txt": "test-first thinking shapes the design before any code is written", "k": 2 }
+      ],
+      "expl": "The 'hunt failures — and weigh risks together' card is the exam's planted bait: hunting failures shouts Level 2, but cooperation over risk exists only from Level 3 up, so the minimum explaining BOTH behaviours is 3. Adversarial = 2; risk + cooperation = 3; measure-and-improve quality = 4."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q19"],
+      "q": "In an organization, software developers and testers are cooperating with each other in order to reduce risks in using the software product. Considering this scenario, identify the minimum process maturity level of this organization.",
+      "opts": ["Level 1", "Level 2", "Level 3", "Level 4"],
+      "ans": 2,
+      "expl": "Cooperation plus risk reduction are the two defining markers of Level 3, almost verbatim. A Level 4 shop would also cooperate, but nothing here mentions measuring and improving quality — and the ask is the **minimum**, so Level 3."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q2"],
+      "q": "In an organization, software teams understand that the objective of testing is to reduce risks. Due to this, the developers and testers are cooperating with each other to help fix issues and reduce risks. Considering this scenario, identify the minimum process maturity level of this organization.",
+      "opts": ["Level 1", "Level 2", "Level 3", "Level 4"],
+      "ans": 2,
+      "expl": "Same recipe, new wording: 'the objective of testing is to reduce risks' is the literal Level 3 definition, and cooperation is its behavioural signature. Minimum asked → the lowest level covering all the evidence → Level 3."
+    },
+    {
+      "t": "worked",
+      "h": "Reading a maturity scenario",
+      "intro": "Fresh scenario: a ticket-booking startup's testers try hard to crash the app before release, and both teams rank bugs by the money each could cost, fixing the riskiest first.",
+      "steps": [
+        {
+          "prompt": "'try hard to crash the app' is which mindset?",
+          "opts": ["Level 2 — show it does not work", "Level 1 — show it works"],
+          "ans": 0,
+          "reveal": "Hunting failures is the Level 2 slogan."
+        },
+        {
+          "prompt": "'rank bugs by cost, fix the riskiest first' is —",
+          "opts": ["Level 3 — consequence-weighted risk", "still Level 2"],
+          "ans": 0,
+          "reveal": "Risk with different consequences is pure Level 3 language."
+        },
+        {
+          "prompt": "asked the MINIMUM level, you take —",
+          "opts": ["the highest behaviour shown: Level 3", "the lowest behaviour shown: Level 2"],
+          "ans": 0,
+          "reveal": "Levels are cumulative — only Level 3 explains ALL the evidence."
+        },
+        {
+          "prompt": "if a purely adversarial shop is asked for the MAXIMUM, you take —",
+          "opts": ["Level 2 — from Level 3 up, the hostility is gone", "Level 4 — you cannot rule it out"],
+          "ans": 0,
+          "reveal": "Maximum = highest level still consistent; cooperation kills the adversarial split from Level 3 up."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "One word can flip this whole family. **Tap the word that changes the recipe.**",
+      "chunks": [
+        { "txt": "Identify the", "ok": false },
+        { "txt": "maximum", "ok": true },
+        { "txt": "process maturity level", "ok": false },
+        { "txt": "of this organization.", "ok": false }
+      ],
+      "expl": "'Maximum' flips the recipe: stop hunting the level that explains the evidence, and take the **highest level the evidence still allows**. Exactly one sitting flipped it — from here on, read the ask word before you touch the options."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q28"],
+      "q": "An organization is developing an automated hydroponic system. The main objective of testing is to show the presence of failures. Testers and developers cooperate to reduce the risks associated with using the system, which can have different levels of consequences. Choose the minimum process maturity level of the organization, considering its testing goals.",
+      "opts": ["Level 1", "Level 2", "Level 3", "Level 4"],
+      "ans": 2,
+      "why": {
+        "q": "Quick why-check — not Level 2, even though its slogan is quoted, because:",
+        "opts": ["risk-cooperation cannot be explained at Level 2", "finding failures already requires Level 3"],
+        "ans": 0,
+        "txt": "exactly — Level 2 is adversarial and risk-blind; only Level 3 covers both sentences."
+      },
+      "expl": "'Show the presence of failures' is the planted Level 2 bait. But cooperating to reduce consequence-weighted risk is Level 3 territory, and the minimum level must explain every sentence of the scenario. Level 3."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q2"],
+      "q": "In an organization, software quality is regarded as an important aspect. Therefore, test engineers carefully measure and improve software quality. Identify the minimum process maturity level of this organization.",
+      "opts": ["Level 1", "Level 2", "Level 3", "Level 4"],
+      "ans": 3,
+      "expl": "Measuring and improving quality itself is the Level 4 mindset — testing as a mental discipline that raises quality, beyond bug-hunting (2) and risk reduction (3). No risk wording appears, so Level 3 undershoots: the minimum that explains the behaviour is 4."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q191"],
+      "q": "In an organization, software testers always look for failures in the software product, due to which they have an adversarial relationship with the software developers. Considering this scenario, identify the maximum process maturity level of this organization.",
+      "opts": ["Level 1", "Level 2", "Level 3", "Level 4"],
+      "ans": 1,
+      "expl": "The one sitting that asks for the **maximum**: take the highest level still consistent with the story. From Level 3 up the adversarial split disappears (risk becomes a shared goal), so failure-hunting hostility caps at Level 2. Answering Level 3 on minimum-reflex is the trap here."
+    }
+  ]
+}

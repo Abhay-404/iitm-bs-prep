@@ -1,0 +1,312 @@
+{
+  "id": "se-q2-interfaces-encapsulation-and-uml",
+  "title": "Contracts and pictures",
+  "sub": "interface · encapsulation · UML diagrams · relationships",
+  "marks": "41 marks · asked in all 5 sittings",
+  "glyph": "📐",
+  "appearances": 10,
+  "terms": ["interface", "encapsulation", "UML", "activity diagram", "sequence diagram", "inheritance", "composition", "dependency"],
+  "gloss": {
+    "interface": ["INTERFACE — the published contract of a module: operations offered, inputs accepted, output format", "The menu card of a module — what you can ask for and what you get back, never how it's cooked."],
+    "module": ["MODULE — a self-contained piece of a program with one job", "One building block of the software, usually built and owned by one team."],
+    "implementation": ["IMPLEMENTATION — the internal code that actually does the work", "The kitchen behind the menu — algorithms, storage, language. Free to change."],
+    "coupling": ["COUPLING — how much modules depend on each other's internals", "How tangled two modules are. Low coupling = one can change without breaking the other."],
+    "encapsulation": ["ENCAPSULATION — bundling data with its methods and blocking direct outside access to the data", "A class keeps its fields private; outsiders must go through its public methods."],
+    "private": ["PRIVATE — a member that only the class's own code may touch", "Sealed inside the class. No outside class can read or write it directly."],
+    "public": ["PUBLIC — a member any other class may call", "The open door — a class's public methods are its tiny interface."],
+    "UML": ["UML — Unified Modeling Language, the standard notation for drawing software designs", "The picture-book: standard diagrams every developer reads the same way."],
+    "class diagram": ["CLASS DIAGRAM — static structure: classes, attributes, operations, and the relationships between them", "A map of boxes and lines — what the system IS. No time, no flow."],
+    "state machine diagram": ["STATE MACHINE DIAGRAM — one object's states and the events that move it between them", "Follows a single object's life: placed → packed → delivered."],
+    "activity diagram": ["ACTIVITY DIAGRAM (activity view) — flow of control among computational activities", "UML's flowchart: steps with decisions, forks and joins."],
+    "interaction diagram": ["INTERACTION DIAGRAM — the family of diagrams showing messages exchanged between participants", "Who sends what to whom. Sequence and communication diagrams both live here."],
+    "sequence diagram": ["SEQUENCE DIAGRAM — messages between objects with time flowing down the page", "Lifelines across the top, arrows for messages, time on the vertical axis."],
+    "inheritance": ["INHERITANCE (generalisation) — is-a; solid line with a hollow triangle pointing at the parent", "The child is a kind of the parent and can stand in for it anywhere."],
+    "association": ["ASSOCIATION — a plain solid line: two classes know and can reach each other", "A lasting link, like Customer to Order. No ownership implied."],
+    "aggregation": ["AGGREGATION — has-a with a HOLLOW diamond at the whole end", "Whole and part, but the part can outlive the whole — a player leaving a team."],
+    "composition": ["COMPOSITION — has-a with a FILLED diamond at the whole end; the part dies with the whole", "Strong ownership: delete the Order and its Items go with it."],
+    "dependency": ["DEPENDENCY — a dashed line: one class merely uses another", "The weakest link — a passing use. Implementing an interface (realization) is a special kind."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The broken promise",
+      "text": "Two developers build two modules of an e-commerce site. One quietly changes a function's parameters. The other's code — written against the old signature — breaks overnight. Nobody wrote a bug; there was just no agreement to break.\n\nTeams prevent this with an [[interface]]: the published contract of a [[module]], naming the operations it offers, the inputs it accepts and the format of its outputs — and deliberately never how any of it is implemented. Agree the contract before coding, and separate teams can build in parallel, trusting the paper instead of each other's code. That is low [[coupling]].\n\nThe payoff clause the exam loves: once the interface is fixed, the [[implementation]] may change freely — and nobody who uses the module ever notices."
+    },
+    {
+      "t": "taps",
+      "hint": "A canteen menu card is a contract. **Tap everything that belongs ON the card** — not in the kitchen.",
+      "items": [
+        { "txt": "🍽️ the dishes you can order", "ok": true },
+        { "txt": "₹ the price of each dish", "ok": true },
+        { "txt": "🥡 how the order is handed over — plate or parcel", "ok": true },
+        { "txt": "🧅 which mandi the onions come from", "ok": false },
+        { "txt": "👨‍🍳 the cook's secret masala recipe", "ok": false },
+        { "txt": "🔥 gas stove or induction behind the counter", "ok": false }
+      ],
+      "expl": "Dishes, prices and the hand-over format are the deal — customers see them, so they belong on the card. Mandis, recipes and stoves are the kitchen's business: swap them tomorrow and your order still works. A [[module]]'s [[interface]] is exactly this menu card."
+    },
+    {
+      "t": "classify",
+      "hint": "A team ships an `OTPService` module. Sort each fact — the test: **could callers see it without opening the code?**",
+      "buckets": ["on the contract", "hidden inside"],
+      "items": [
+        { "txt": "`sendOTP(phone)` returns true or false", "k": 0 },
+        { "txt": "accepts only a 10-digit phone number", "k": 0 },
+        { "txt": "OTPs are cached in Redis for 5 minutes", "k": 1 },
+        { "txt": "the reply is JSON with fields `id` and `status`", "k": 0 },
+        { "txt": "written in Python", "k": 1 },
+        { "txt": "sorts pending OTPs with quicksort internally", "k": 1 }
+      ],
+      "expl": "Operation name, allowed input, output format — visible to callers, so on the contract. Language, storage and algorithm are [[implementation]], free to change any day. **'Written in Python' is a planted exam trap**: an interface never fixes the programming language."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q3"],
+      "q": "Two developers are working on different modules of an e-commerce system. One developer modifies a function's parameters, causing the other developer's code to break. Which concept would have helped prevent this issue?",
+      "opts": ["Unit testing", "Interface definition", "Acceptance testing", "Code refactoring"],
+      "ans": 1,
+      "hints": ["Which option is an **agreement made before coding**?"],
+      "expl": "An agreed [[interface]] freezes the parameter list — neither developer may change it unilaterally, so the break never happens. Unit testing only *detects* a break afterwards, and an isolated test of the new signature would even pass. Acceptance testing comes far too late, and refactoring offers no agreement at all — prevention needs the contract."
+    },
+    {
+      "t": "chunks",
+      "hint": "This MSQ option is false. **Tap the single word that kills it.**",
+      "chunks": [
+        { "txt": "It", "ok": false },
+        { "txt": "eliminates", "ok": true },
+        { "txt": "the need for", "ok": false },
+        { "txt": "documentation, since the code is self-explanatory", "ok": false }
+      ],
+      "expl": "*eliminates* — absolute words like **eliminates, ensures, always, only, solely** mark false MSQ options in this exam almost every time. An interface is itself documentation, and it removes nothing. True options hedge: 'helps', 'allows'."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q4"],
+      "q": "In a distributed project, multiple teams work on different modules; each module exposes an interface so other teams can interact with it. Which statement(s) correctly describe the purpose of an interface definition? (select all)",
+      "opts": [
+        "It specifies what actions a function or module can perform.",
+        "It explains how the function or module is implemented internally.",
+        "It defines the allowed inputs, requests, and format of the outputs.",
+        "Once the interface is defined, the underlying implementation can change without affecting other modules."
+      ],
+      "ans": [0, 2, 3],
+      "expl": "What the module offers, what goes in and comes out, and the payoff clause — the implementation may change without affecting other modules — are all true. 'How it is implemented internally' is the one thing an interface deliberately **hides**. Partial marking: a missed correct and an extra wrong both cost, so test each line, never spray."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q112"],
+      "q": "In a distributed software development environment, why is it important to define interfaces clearly before implementing components? (select all)",
+      "opts": [
+        "It ensures that all teams use the same programming language for implementation.",
+        "It helps maintain consistent communication between components developed by different team members.",
+        "It allows the internal implementation of a component to change without affecting others.",
+        "It eliminates the need for documentation, since the code is self-explanatory."
+      ],
+      "ans": [1, 2],
+      "expl": "Consistent communication between teams, and internals free to change — the same two truths as the last question. 'Ensures the same language' is backwards (a contract lets a Java module talk to a Python one), and you already killed 'eliminates the need for documentation' at the word *eliminates*. Partial marking: exactly two ticks."
+    },
+    {
+      "t": "story",
+      "title": "The same trick, inside one class",
+      "text": "Interfaces guard the border between modules. Zoom into a single class, and the same trick has its own name: [[encapsulation]].\n\nData like `price` and `name` is declared [[private]] — no outside class can touch it directly. Access flows only through [[public]] methods like `getPrice()` and `setPrice()`. Those getters and setters ARE the class's tiny interface; the private fields are its hidden kitchen.\n\nWhy bother? The class can now reject a negative price, or silently switch from storing rupees to paise, and no caller ever breaks — because no caller was ever allowed inside."
+    },
+    {
+      "t": "chunks",
+      "hint": "A `Wallet` class. **Tap every piece an outside class may call.**",
+      "render": "code",
+      "multi": true,
+      "chunks": [
+        { "txt": "private int balance;", "ok": false },
+        { "txt": "private String owner;", "ok": false },
+        { "txt": "public int getBalance()", "ok": true },
+        { "txt": "public void deposit(int amt)", "ok": true }
+      ],
+      "expl": "Only the `public` methods are callable from outside — they are the class's tiny [[interface]]. The `private` fields are sealed, so every change must pass through `deposit()`, which can refuse a nonsense amount. That guard is the point of [[encapsulation]]."
+    },
+    {
+      "t": "taps",
+      "hint": "Four class designs. **Tap the one showing encapsulation.**",
+      "items": [
+        { "txt": "`Book` extends `Product`, reusing its fields", "ok": false },
+        { "txt": "`Account` declares `balance` private; outsiders only call `getBalance()`", "ok": true },
+        { "txt": "`Order` stores a link to the `Customer` who placed it", "ok": false },
+        { "txt": "`Report` briefly uses a `Printer` passed in as a parameter", "ok": false }
+      ],
+      "expl": "Hiding `balance` behind `getBalance()` — private data, public accessor — is [[encapsulation]], one class guarding its own fields. The other three each link TWO classes: extends is [[inheritance]], a stored link is [[association]], a passing use is [[dependency]] — the exam's exact distractor pool, mapped fully in the next act."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q18"],
+      "q": "A developer designs a `Product` class with private data like `price` and `name`, and allows access only through methods such as `getPrice()` and `setPrice()`. This describes which object-oriented programming concept?",
+      "opts": ["Inheritance", "Encapsulation", "Association", "Dependency"],
+      "ans": 1,
+      "hints": ["How many **classes** does this scenario actually contain?"],
+      "expl": "Private fields plus public getters/setters is the exam's canonical signature of [[encapsulation]] — one class controlling access to its own data. The other three — [[inheritance]], [[association]], [[dependency]] — are relationships that need a *second* class, and only `Product` appears here."
+    },
+    {
+      "t": "story",
+      "title": "Pictures of the plan",
+      "text": "Contracts and classes need to be drawn, so the whole team reads the same design. [[UML]] — Unified Modeling Language — is that standard picture-book, and the exam keeps asking one thing: *which diagram?*\n\nFour regulars. A [[class diagram]] shows static structure — boxes and lines, no time. A [[state machine diagram]] follows ONE object through its states as events hit it. An [[activity diagram]] shows flow of control among computational activities — steps, decisions, forks, joins: UML's flowchart. The [[interaction diagram]] family — starring the [[sequence diagram]] — shows messages exchanged between participants, time flowing down the page.\n\nNear-identical option pools return paper after paper with different keys. The discriminating noun is **activities** vs **messages** vs **messages over time**."
+    },
+    {
+      "t": "chunks",
+      "hint": "An exam-style stem. **Tap the word that decides the diagram.**",
+      "chunks": [
+        { "txt": "This diagram models", "ok": false },
+        { "txt": "flow of control", "ok": false },
+        { "txt": "among computational", "ok": false },
+        { "txt": "activities", "ok": true }
+      ],
+      "expl": "*activities* — steps of a computation → [[activity diagram]], with decisions, forks and joins. Had the noun been *messages*, you'd be in the [[interaction diagram]] family instead. One noun decides the whole answer."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each exam phrase by its **discriminating noun**.",
+      "buckets": ["activity diagram", "interaction family", "sequence diagram"],
+      "items": [
+        { "txt": "workflow of steps with decisions, forks and joins", "k": 0 },
+        { "txt": "which messages pass between parts of a system", "k": 1 },
+        { "txt": "message exchanges over time among objects", "k": 2 },
+        { "txt": "flow of control among computational activities", "k": 0 },
+        { "txt": "lifelines with time flowing down the page", "k": 2 },
+        { "txt": "messages numbered on links between objects, no time axis", "k": 1 }
+      ],
+      "expl": "Steps and workflows → [[activity diagram]]; messages → the [[interaction diagram]] family; messages with a time axis → its star, the [[sequence diagram]]. On the exam, pick the most specific name offered: if a stem says 'sequence of messages' but only 'interaction diagram' is listed, the family name wins."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q5"],
+      "q": "Which of the following UML diagrams models flow of control among computational activities?",
+      "opts": ["Class diagram", "State machine view", "Activity view", "Interaction view"],
+      "ans": 2,
+      "hints": ["Find the **discriminating noun** in the stem."],
+      "expl": "The noun is *activities* → [[activity diagram]] (activity view), UML's flowchart of steps, decisions, forks and joins. Interaction view would need *messages*; state machine needs one object's *states*; a class diagram has no flow at all. This exact pool returns in 2025-Jan keyed differently — read the noun, not the pool."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q49"],
+      "q": "Which of the following diagrams models the sequence of message exchanges among parts of a system?",
+      "opts": ["Class diagram", "State machine diagram", "Activity diagram", "Interaction diagram"],
+      "ans": 3,
+      "expl": "*Message exchanges* → the [[interaction diagram]] family (sequence + communication diagrams). [[activity diagram]] is the planted trap — it also shows order, but it orders *steps of a process*, not messages between participants. No 'sequence diagram' is offered here, so the family name is the key."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q17"],
+      "q": "Which UML diagram is used to model message exchanges over time among objects?",
+      "opts": ["Class diagram", "Sequence diagram", "Activity diagram", "Use-case diagram"],
+      "ans": 1,
+      "why": {
+        "q": "Quick why-check — sequence, not activity, because the stem says:",
+        "opts": ["messages over time", "flow of steps"],
+        "ans": 0,
+        "txt": "exactly — messages plus a time axis is the sequence diagram's whole job."
+      },
+      "expl": "*Messages over time* → [[sequence diagram]]: objects across the top, lifelines dropping down, time on the vertical axis. Third paper of this family, third key — *activities*, *messages*, *messages over time* gave activity, interaction, sequence. When 'over time' appears and sequence diagram is offered, take the specific over the family."
+    },
+    {
+      "t": "story",
+      "title": "Reading the lines",
+      "text": "Back to the [[class diagram]] — the boxes are easy, but the marks hide in the lines.\n\nA solid line with a hollow triangle at the parent is [[inheritance]] (generalisation): is-a, and the child can stand in for the parent anywhere. A plain solid line is [[association]]: the classes simply know each other. Add a diamond and it becomes has-a — hollow diamond = [[aggregation]], the part can outlive the whole; filled diamond = [[composition]], the part dies with the whole. A dashed line is [[dependency]]: one class merely uses another.\n\nAnd when a class *implements* an interface, UML calls it realization — officially a special kind of dependency, which is why it too is drawn dashed. That one clause decides a 5-mark question."
+    },
+    {
+      "t": "classify",
+      "hint": "Forget the arrows for now — sort each pair by the **relationship word**.",
+      "buckets": ["is-a", "has-a", "uses"],
+      "items": [
+        { "txt": "🥟 a samosa, and the snacks section of the menu", "k": 0 },
+        { "txt": "📱 a SIM card inside a phone", "k": 1 },
+        { "txt": "🛺 an auto driver scanning whichever UPI app the rider opens", "k": 2 },
+        { "txt": "🚂 a train engine and its train — scrapped together", "k": 1 },
+        { "txt": "👩‍⚕️ a surgeon, and doctors as a whole", "k": 0 },
+        { "txt": "🖨️ a report sent to whichever printer is free", "k": 2 }
+      ],
+      "expl": "is-a = category membership, and the member can stand in for the category. has-a = part-of; uses = a passing need. In UML: is-a → [[inheritance]] triangle, has-a → a diamond ([[composition]] or [[aggregation]]), uses → dashed [[dependency]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is **is-a**. Tap it.",
+      "a": { "txt": "`class Book extends Product`", "ok": true },
+      "b": { "txt": "`class Book { Author author; }`", "ok": false },
+      "expl": "`extends` makes every Book *a* Product — substitutable wherever a Product is expected, which only is-a promises. A stored field is ownership: that Book **has an** author. The exam plants has-a and uses against is-a every single time."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q16"],
+      "q": "If class `Book` inherits from class `Product`, which statement is true?",
+      "opts": ["Book has-a Product", "Book uses Product", "Book is-a Product", "Product is part of Book"],
+      "ans": 2,
+      "hints": ["Could a Book stand in **wherever a Product is expected**?"],
+      "expl": "Inherits = [[inheritance]] = **is-a**: every Book is a Product and can be used wherever a Product is expected. 'has-a' and 'part of' describe [[composition]]/[[aggregation]] — a diamond, not a triangle — and 'uses' is a dashed [[dependency]]. None of those is what inheriting means."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap the connector that means composition** — the part dies with the whole.",
+      "items": [
+        { "txt": "solid line, hollow triangle at one end", "ok": false },
+        { "txt": "solid line, filled diamond at the whole end", "ok": true },
+        { "txt": "solid line, hollow diamond at the whole end", "ok": false },
+        { "txt": "plain solid line with an open arrowhead", "ok": false },
+        { "txt": "dashed line with an open arrowhead", "ok": false }
+      ],
+      "expl": "Filled diamond = [[composition]] — delete the whole and the parts go too. The hollow diamond is the trap: [[aggregation]], where the part survives the whole. Triangle = [[inheritance]], plain line = [[association]], dashed = [[dependency]] — the diamond's fill is the whole game."
+    },
+    {
+      "t": "taps",
+      "hint": "A real exam diagram. Find the **filled diamond** — tap the pair of classes it joins.",
+      "img": "/duo-assets/software-engineering/2025T3-Quiz2_p8_e627f5d7f4.png",
+      "items": [
+        { "txt": "Customer — Order", "ok": false },
+        { "txt": "Order — Item", "ok": true },
+        { "txt": "ExpressOrder — Order", "ok": false },
+        { "txt": "Customer — Item", "ok": false }
+      ],
+      "expl": "The filled diamond sits at the **Order** end of the Order—Item line: an Order owns its Items. Now scan the other connectors — Customer→Order carries only an open arrowhead, ExpressOrder→Order a hollow triangle, and Customer—Item has no line at all. You grade all three next."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q15"],
+      "q": "Consider the class diagram given below. Which of the following is/are true about the class diagram? (select all)",
+      "opts": [
+        "There is an association relation between Customer and Order.",
+        "There is a composition relation between Order and Item.",
+        "There is an inheritance relation between Order and ExpressOrder.",
+        "There is an aggregation relation between Customer and Order.",
+        "There is a composition relation between Customer and Order.",
+        "There is an inheritance relation between Item and Order."
+      ],
+      "ans": [0, 1, 2],
+      "hints": ["Check each named line for its **actual symbol** first."],
+      "expl": "Customer→Order is an arrowed solid line = [[association]]; the filled diamond at Order on Order—Item = [[composition]]; the hollow triangle from ExpressOrder to Order = [[inheritance]]. The Customer—Order line carries **no diamond at all**, so the aggregation and composition claims about it are both false, and Item—Order's connector is a diamond, not a triangle. Partial marking: grade each line by its actual symbol, three ticks exactly."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these UML links is drawn **dashed**. Tap it.",
+      "a": { "txt": "`Seller` calls `Inventory.viewInventory(sellerID)` through a stored link", "ok": false },
+      "b": { "txt": "`Inventory` implements the contract `InventoryInterface`", "ok": true },
+      "expl": "Implementing an interface is *realization*, and UML's metamodel makes realization a special kind of [[dependency]] — that is exactly why it is drawn dashed. A stored, navigated link between two live classes is a solid-line [[association]]."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q110"],
+      "q": "In an online seller portal, the `Seller` class uses the `Inventory` class's `viewInventory(sellerID)` method to fetch the list of products. Additionally, `Inventory` implements an interface `InventoryInterface` that defines standard inventory operations. Which of the following relationships can be identified? (select all)",
+      "opts": [
+        "Seller and Inventory have an association relationship",
+        "Inventory and InventoryInterface have a dependency relationship",
+        "Seller and InventoryInterface have a composition relationship"
+      ],
+      "ans": [0, 1],
+      "expl": "Seller keeps a link to an Inventory object and calls it — a solid-line [[association]]. Inventory implementing InventoryInterface is realization, which UML's metamodel classes as a special kind of [[dependency]] — that is why the key is right, and why realization arrows are dashed. [[composition]] would need Seller to own the interface as a part with a filled diamond, but an interface is a type, not a part. Partial marking: two ticks (the paper's first option was blank in the source and is dropped)."
+    }
+  ]
+}

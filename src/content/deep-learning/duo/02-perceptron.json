@@ -1,0 +1,599 @@
+{
+  "id": "dl-q1-perceptron",
+  "title": "The fence that fixes itself",
+  "sub": "w·x+b · ≥0 tie rule · PLA by hand · two dialects · convergence",
+  "marks": "38 marks across all 5 papers · biggest Quiz-1 cluster",
+  "glyph": "⚖️",
+  "appearances": 17,
+  "terms": ["perceptron", "weight", "bias", "dot product", "decision boundary", "tie rule", "PLA", "epoch", "convergence", "norm"],
+  "gloss": {
+    "perceptron": ["PERCEPTRON — a neuron with learnable weights: predicts 1 when w·x + b ≥ 0, else 0", "The MP neuron's upgrade: each input gets its own importance number, and the machine can LEARN those numbers."],
+    "weight": ["WEIGHT wᵢ — the importance multiplier attached to input xᵢ", "How loudly that input's vote counts — big weight, big sway; negative weight, a vote against."],
+    "bias": ["BIAS b (also written w₀) — the constant added to w·x before comparing with 0", "The old threshold θ in disguise: it shifts how easy firing is, and it can be learned too."],
+    "dot product": ["DOT PRODUCT w·x = w₁x₁ + w₂x₂ + … — multiply matching entries, then add", "The neuron's total score: each input times its weight, summed up."],
+    "decision boundary": ["DECISION BOUNDARY — the set of points where w·x + b = 0", "The fence itself: one side predicts 1, the other 0, and points ON it go to 1."],
+    "tie rule": ["TIE RULE — a score of exactly 0 predicts class 1, because the rule is ≥ 0", "Landing on the fence counts as a YES. Half this cluster's traps live on that one sign."],
+    "PLA": ["PLA — Perceptron Learning Algorithm: visit points; on each mistake add the missed 1-point to w, or subtract the falsely accepted 0-point", "Start anywhere, let every mistake nudge the fence, stop after one clean pass."],
+    "epoch": ["EPOCH — one full pass through every training point", "Seeing the whole dataset once. Visits ≠ updates: a correct point costs a visit but changes nothing."],
+    "convergence": ["CONVERGENCE — a full pass with zero mistakes; the weights stop changing", "The loop's finish line: every point classified correctly, nothing left to fix."],
+    "norm": ["NORM ‖x‖ = √(x₁² + x₂²) — the length of a vector", "How long the arrow is, by Pythagoras."],
+    "linearly separable": ["LINEARLY SEPARABLE — one straight line (hyperplane) puts all 1-points on one side, all 0-points on the other", "If a single straight fence can split the two classes, the perceptron can represent it."],
+    "MP neuron": ["MP (McCulloch–Pitts) NEURON — last lesson's cell: counts 1-inputs against a threshold θ, no weights", "Every input worth exactly one vote; fires when the count reaches the pass mark."],
+    "NAND": ["NAND — NOT-AND: outputs 0 only when every input is 1", "The opposite of AND — (1,1) is its lone 0."],
+    "AND": ["AND — outputs 1 only when every input is 1", "One missing 1 and the output is 0."],
+    "OR": ["OR — outputs 1 when at least one input is 1", "Only the all-zeros input gives 0."],
+    "XOR": ["XOR — outputs 1 when the two inputs differ", "1 for (0,1) and (1,0); 0 for (0,0) and (1,1). Famously has NO separating line."]
+  },
+  "scenarios": {
+    "NANDSET": "[[NAND]] on two binary inputs — output 0 only at (1,1): (0,0)→**1** · (0,1)→**1** · (1,0)→**1** · (1,1)→**0**. Perceptron: f(x) = 1 if w₀x₀ + w₁x₁ + w₂x₂ ≥ **0**, else 0, with x₀ = **1**.",
+    "J25W": "2025-Jan setup (data restated from the paper): **4** binary features; the dataset is all **16** distinct vectors of {0,1}⁴. w = (**1**, **1**, **−1**, **−1**), no bias; ŷ = 1 if w·x ≥ 0, else 0. Given: the number of misclassifications on this dataset is **zero** — so true labels equal predictions.",
+    "PLACODE": "2025-Sep pseudocode (restated from the paper; x₀ = 1 is the bias input, so sums run from i = 0 to n):\n`1: P ← inputs with label 1`\n`2: N ← inputs with label 0`\n`3: initialize w randomly`\n`4: while !convergence do`\n`5:    pick random x ∈ P ∪ N`\n`6:    if x ∈ P and ⟨a⟩ then`\n`7:        ⟨b⟩`\n`8:    if x ∈ N and ⟨c⟩ then`\n`9:        ⟨d⟩`\n`10: end while`\nIt converges when all inputs are classified correctly.",
+    "J25PLA": "2025-Jan setup (data restated from the paper) — points visited top to bottom, repeatedly: (**1**, **1**) → y = **1** · (**−1**, **1**) → y = **1** · (**1**, **−1**) → y = **0**. Start w = (**0**, **0**), no bias. Rule: ŷ = 1 if w·x ≥ 0, else 0. Update only on a mistake: w ← w + x when y = 1, w ← w − x when y = 0. k counts weight UPDATES, not visits.",
+    "J26PLA": "2026-Jan setup: data in order (**2**, **1**) → y = +1 · (**−1**, **−2**) → y = −1 · (**1**, **3**) → y = +1 · (**−2**, **−1**) → y = −1. Initial w₀ = (**0**, **0**), no bias. Rule: ŷ = +1 if wᵀx ≥ 0, else −1. On a mistake: w ← w + y·x.",
+    "M26PLA": "2026-May setup: w = (**2**, **−1**), b = **0**. Predict +1 if wᵀx + b ≥ 0, else −1. On a misclassified (xᵢ, yᵢ) with yᵢ ∈ {−1, +1}: w ← w + yᵢxᵢ and b ← b + yᵢ. Points processed once, in order: A(**3**, **1**) y = +1 · B(**2**, **0**) y = −1 · C(**1**, **2**) y = −1 · D(**4**, **4**) y = +1."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Not all clues weigh the same",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 0, "y": 0, "h": "+" },
+          { "id": "B", "x": 1, "y": 1, "h": "+" },
+          { "id": "C", "x": 4, "y": 3, "h": "−" },
+          { "id": "D", "x": 5, "y": 2, "h": "−" },
+          { "id": "L", "x": 0, "y": 3 },
+          { "id": "M", "x": 5, "y": 0 }
+        ],
+        "edges": ["L-M"]
+      },
+      "text": "Yesterday's [[MP neuron]] counted votes — every input worth exactly 1. But real evidence isn't equal: \"did it rain?\" should sway a traffic prediction far more than \"is it Tuesday?\".\n\nThe [[perceptron]]'s fix: give every input its own [[weight]], and replace the threshold θ with a [[bias]] b. A point's score is the [[dot product]] w·x plus b; the points scoring exactly zero form the [[decision boundary]] — a straight fence through the plane, like the line drawn above between + and −.\n\nOne convention earns marks all by itself: the [[tie rule]]. Score ≥ 0 — including exactly 0 — predicts class 1. Landing ON the fence is a yes.\n\nFirst job: read a fence someone else built. Then we ask who builds it."
+    },
+    {
+      "t": "taps",
+      "hint": "Gatekeeper neuron: w = (1, −1), b = 0. **Tap every point it fires on — score w·x + b ≥ 0.**",
+      "items": [
+        { "txt": "📍 (2, 0)", "ok": true },
+        { "txt": "📍 (0, 3)", "ok": false },
+        { "txt": "📍 (1, 1)", "ok": true },
+        { "txt": "📍 (−1, 2)", "ok": false },
+        { "txt": "📍 (3, −2)", "ok": true }
+      ],
+      "expl": "Score = x₁ − x₂: the five points give 2, −3, 0, −3, 5. The battleground is **(1, 1)** — its score is exactly 0, and the [[tie rule]] fires it. Every sitting in this cluster plants at least one mark on that sign."
+    },
+    {
+      "t": "worked",
+      "h": "Audition the weights",
+      "intro": "[[AND]] on two inputs fires only at (1,1). Fix w₁ = w₂ = 1 and audition two biases against every row — the [[tie rule]] does the judging.",
+      "steps": [
+        {
+          "prompt": "Candidate w₀ = −2. Row (1,1): s = 1 + 1 − 2 = 0. Output —",
+          "opts": ["1 — ties fire", "0 — it isn't positive"],
+          "ans": 0,
+          "reveal": "s = 0 → ŷ = 1 by the ≥ 0 rule, and AND wants 1 here — the tie SAVES this candidate. Rows (0,0), (0,1), (1,0) score −2, −1, −1 → all 0, also correct."
+        },
+        {
+          "prompt": "Now audition w₀ = −1. Row (0,1): s = 1 − 1 = 0. Verdict on this candidate —",
+          "opts": ["rejected — that tie fires where AND wants 0", "accepted — 0 is not a firing score"],
+          "ans": 0,
+          "reveal": "s = 0 → ŷ = 1, but AND(0,1) = 0. One boundary row kills a whole candidate: EVERY row must pass, and s = 0 rows always go to class 1."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "graph": {
+        "nodes": [
+          { "id": "00", "x": 1, "y": 3, "h": "NAND 1" },
+          { "id": "01", "x": 1, "y": 1, "h": "NAND 1" },
+          { "id": "10", "x": 3, "y": 3, "h": "NAND 1" },
+          { "id": "11", "x": 3, "y": 1, "h": "NAND 0" },
+          { "id": "f", "x": 1, "y": 0 },
+          { "id": "g", "x": 4, "y": 3 }
+        ],
+        "edges": ["f-g"]
+      },
+      "hint": "The [[NAND]] board with fence x₁ + x₂ = 1.5 drawn. **Tap every corner on the fence's 1-side: 1.5 − x₁ − x₂ ≥ 0.**",
+      "items": [
+        { "txt": "corner (0,0)", "ok": true },
+        { "txt": "corner (0,1)", "ok": true },
+        { "txt": "corner (1,0)", "ok": true },
+        { "txt": "corner (1,1)", "ok": false }
+      ],
+      "expl": "1.5 − x₁ − x₂ gives +1.5, +0.5, +0.5, −0.5 — the 1-side holds exactly the three corners NAND labels 1. One straight line, lone 0-corner cut off: that is [[linearly separable]], shown by construction. The function with NO such line is [[XOR]], whose 1s sit on crossing diagonals."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q8"],
+      "scenario": "NANDSET",
+      "q": "Is the [[NAND]] function [[linearly separable]]?",
+      "opts": ["Yes", "No"],
+      "ans": 0,
+      "expl": "You just drew the proof: only corner (1,1) is a 0, and the fence x₁ + x₂ = 1.5 cuts that single corner off. The tempting 'No' comes from confusing NAND with [[XOR]] — the real no-line function. Negating a separable function (AND → NAND) just flips all the signs; it stays separable."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q9"],
+      "scenario": "NANDSET",
+      "q": "Which choice of weights (w₀, w₁, w₂) makes the perceptron compute [[NAND]] on all four rows? (options re-typeset from the paper)",
+      "opts": [
+        "w₀ = 2, w₁ = −1, w₂ = −1",
+        "w₀ = 1, w₁ = −1, w₂ = −1",
+        "w₀ = −2, w₁ = −1, w₂ = −1",
+        "w₀ = 0.5, w₁ = −0.25, w₂ = −0.25"
+      ],
+      "ans": 1,
+      "expl": "Audition each: w₀ = 2 and its scaled twin w₀ = 0.5 both score exactly **0** at (1,1) — the [[tie rule]] fires 1 where NAND demands 0, so both die on that boundary row. w₀ = −2 scores every row negative: the constant-0 machine. Only w₀ = 1 keeps (1,1) strictly below 0 while its ties at (0,1), (1,0) fire 1 — exactly NAND.",
+      "why": {
+        "q": "Quick why-check — B survives because:",
+        "opts": ["only B keeps (1,1) strictly below 0", "B has the smallest positive bias"],
+        "ans": 0,
+        "txt": "A and D score exactly 0 at (1,1), and ties fire 1 — NAND wants 0 there. B scores −1: safely below."
+      }
+    },
+    {
+      "t": "worked",
+      "h": "One row, one demand",
+      "intro": "Force [[OR]] with NEGATIVE weights w₁ = w₂ = −2 (fresh numbers). Each truth-table row now files its own demand on the bias w₀.",
+      "steps": [
+        {
+          "prompt": "Row (0,0), y = 0: score s = w₀. The demand —",
+          "opts": ["w₀ < 0, strictly — a score of 0 would fire", "w₀ ≤ 0"],
+          "ans": 0,
+          "reveal": "To output 0 the score must be STRICTLY negative: s = 0 outputs 1 by the tie rule. 0-rows always write strict inequalities."
+        },
+        {
+          "prompt": "Row (1,1), y = 1: s = w₀ − 4. The demand —",
+          "opts": ["w₀ ≥ 4", "w₀ > −4"],
+          "ans": 0,
+          "reveal": "w₀ − 4 ≥ 0 → w₀ ≥ 4. With negative weights, every 1-row pushes the bias UP — (0,1) and (1,0) demand w₀ ≥ 2 the same way."
+        },
+        {
+          "prompt": "All demands at once: w₀ < 0 and w₀ ≥ 4 —",
+          "opts": ["no w₀ exists", "w₀ = 2 splits the difference"],
+          "ans": 0,
+          "reveal": "(−∞, 0) ∩ [4, ∞) = ∅. Both weights negative makes (0,0) the HIGHEST scorer, but OR needs it to be the only 0 — impossible. Intersect ALL rows before you answer anything."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "Same drill, new target: [[AND]] with weights w₁ = w₂ = 2. **Tap every demand some row files on w₀.**",
+      "items": [
+        { "txt": "w₀ < 0", "ok": true },
+        { "txt": "w₀ < −2", "ok": true },
+        { "txt": "w₀ ≥ −4", "ok": true },
+        { "txt": "w₀ ≥ 0", "ok": false },
+        { "txt": "w₀ ≤ −4", "ok": false }
+      ],
+      "expl": "The three 0-rows file strict demands — (0,0) wants w₀ < 0, and (0,1), (1,0) want w₀ + 2 < 0 — because a tie fires 1. The lone 1-row (1,1) files w₀ + 4 ≥ 0, so w₀ ≥ −4. This time the demands overlap: any w₀ in [−4, −2) works, −3 for instance. Sometimes the intersection is a range, sometimes empty — intersect ALL four rows before answering."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q45"],
+      "q": "Perceptron ŷ = 1 iff wᵀx ≥ 0 with x = (1, x₁, x₂), w = (w₀, w₁, w₂). Given w₁ = **−2**, w₂ = **−1** and the [[OR]] data (0,0)→0, (0,1)→1, (1,0)→1, (1,1)→1: which range of the [[bias]] w₀ classifies ALL points correctly? (options re-typeset from the paper)",
+      "opts": [
+        "w₀ ∈ (−∞, 0)",
+        "w₀ ∈ (1, ∞)",
+        "w₀ ∈ (1, 3]",
+        "w₀ ∈ [3, ∞)",
+        "No possible value of w₀"
+      ],
+      "ans": 4,
+      "hints": ["Each row files one demand on w₀", "Row (0,0) wants w₀ < 0; row (1,1) wants w₀ ≥ 3"],
+      "expl": "Row (0,0) demands w₀ < 0 strictly; rows (0,1), (1,0), (1,1) demand w₀ ≥ 1, 2, **3** — and (−∞,0) ∩ [3,∞) is empty, so **no value** exists. [3, ∞) is the planted trap: it satisfies the three 1-rows and silently drops (0,0). With both weights negative, (0,0) scores highest, yet OR needs it lowest."
+    },
+    {
+      "t": "tablefill",
+      "hint": "New ask — count a fence's yes-votes: w = (1, 1, −1) on all 8 of {0,1}³ predicts 1 ⇔ A ≥ x₃. **Fill pairs = ways(A) × ways(x₃ ≤ A).**",
+      "cols": ["A = x₁+x₂", "ways(A)", "ways(x₃ ≤ A)", "pairs"],
+      "rows": [
+        ["0", "1", "1  (x₃ = 0)", { "ans": 1 }],
+        ["1", "2", "2  (x₃ = 0 or 1)", { "ans": 4 }],
+        ["2", "1", "2", { "ans": 2 }]
+      ],
+      "bank": ["1", "2", "3", "4", "6"],
+      "expl": "1 + 4 + 2 = 7 of the 8 vectors are predicted 1 — only (0,0,1) scores negative. 'x₃ ≤ A' includes x₃ = A: those are the score-0 ties, and ≥ hands them to class 1. This ways-table replaces listing vectors by hand — next it scales to 4 features, A = x₁+x₂ against B = x₃+x₄, each 0/1/2 in 1/2/1 ways."
+    },
+    {
+      "t": "worked",
+      "h": "Scale the table to four bits",
+      "intro": "Fresh weights on all 16 vectors of {0,1}⁴: w = (1, 1, −2, −2), so predict 1 ⇔ A ≥ 2B, where A = x₁+x₂ and B = x₃+x₄ each take value 0/1/2 in 1/2/1 ways.",
+      "steps": [
+        {
+          "prompt": "Row A = 2 allows which B values, in how many ways —",
+          "opts": ["B ≤ 1 → 1 + 2 = 3 ways", "B ≤ 2 → 4 ways"],
+          "ans": 0,
+          "reveal": "2 ≥ 2B forces B ≤ 1: one pattern for B = 0 plus two for B = 1. The ways column is CUMULATIVE — every allowed B value, summed."
+        },
+        {
+          "prompt": "Row A = 1: 2B ≤ 1 allows B = 0 only, so pairs = ways(A) × ways(B) —",
+          "opts": ["2 × 1 = 2", "2 × 3 = 6"],
+          "ans": 0,
+          "reveal": "Two patterns for A = 1, one for B = 0. Grand total 1 + 2 + 3 = 6 of 16 predicted 1 — and the 2025-Jan pair runs this exact table with the gentler compare A ≥ B."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q251"],
+      "scenario": "J25W",
+      "q": "How many of the **16** data-points have true label **1**?",
+      "ans": 11,
+      "hints": ["Zero misclassifications ⇒ true label = prediction", "Count vectors with x₁+x₂ ≥ x₃+x₄ — the ways-table from last slide"],
+      "expl": "Predicted 1 ⇔ x₁+x₂ ≥ x₃+x₄, and zero misclassifications makes predictions the true labels: 1×1 + 2×3 + 1×4 = **11**. The 6 tie vectors (0000, 0101, 0110, 1001, 1010, 1111) score exactly 0 and belong to class 1 by ≥. Treating ties as class 0 is the planted slip."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q252"],
+      "scenario": "J25W",
+      "q": "How many of the **16** data-points have true label **0**?",
+      "ans": 5,
+      "expl": "Label 0 needs a STRICTLY negative score: x₁+x₂ < x₃+x₄ gives 1×3 + 2×1 = **5**. Sanity check: 11 + 5 = 16. Counting the ties into class 0 produces the mirror-error 11."
+    },
+    {
+      "t": "story",
+      "title": "Nobody sets the weights — mistakes do",
+      "text": "So who chooses w? Nobody. The [[PLA]] starts anywhere — even w = all zeros — and lets errors do the tuning.\n\nVisit points one by one. Correct? Touch nothing. Wrong? Two cases only: a true-1 point you rejected — pull w toward it, w ← w + x. A true-0 point you accepted — push w away, w ← w − x.\n\nLoop until one full pass — an [[epoch]] — makes zero mistakes: that clean pass is [[convergence]]. And k, the number the exam loves, counts weight UPDATES, never visits.\n\nRemember the tie: with w = (0,0) every score is 0, so the ≥ rule makes the newborn perceptron shout \"1\" at everyone. Its first mistakes are always wrongly-accepted 0-points."
+    },
+    {
+      "t": "classify",
+      "hint": "Score s = w·x and true label shown. Same test each time: **is the prediction (s ≥ 0 → 1) equal to the label?**",
+      "buckets": ["w ← w + x", "w ← w − x", "no update"],
+      "items": [
+        { "txt": "y = 1, s = −2", "k": 0 },
+        { "txt": "y = 0, s = 0", "k": 1 },
+        { "txt": "y = 1, s = 0", "k": 2 },
+        { "txt": "y = 0, s = −1", "k": 2 },
+        { "txt": "y = 1, s = 3", "k": 2 },
+        { "txt": "y = 0, s = 2", "k": 1 }
+      ],
+      "expl": "Predict first (s ≥ 0 → 1), touch w only on a mismatch: missed 1 → add, false 1 → subtract. The two s = 0 rows split: y = 1 at s = 0 is CORRECT (no update), while y = 0 at s = 0 is wrong — the [[tie rule]] again. Correct points never move w, however close to the fence they sit."
+    },
+    {
+      "t": "build",
+      "hint": "PLA's negative-point branch, as one line of pseudocode. **Fill the test, then the fix.**",
+      "pre": "if x ∈ N and",
+      "slots": 2,
+      "sep": " then ",
+      "bank": ["Σ wᵢxᵢ ≥ 0", "Σ wᵢxᵢ < 0", "Σ wᵢ ≥ 0", "w ← w − x", "w ← w + x"],
+      "ans": ["Σ wᵢxᵢ ≥ 0", "w ← w − x"],
+      "expl": "A 0-labelled point is wrong exactly when the model says 1 — score ≥ 0, ties included — and the fix pushes w away by subtracting. The Σ wᵢ chip ignores the point entirely: a test that never reads x can't see a mistake. The positive branch mirrors this: test < 0, fix w ← w + x."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q57"],
+      "scenario": "PLACODE",
+      "q": "Line 6 tests a point from P (true label 1). Which condition replaces **a**? (options transcribed from the paper's images)",
+      "opts": [
+        "$\\sum_{i=0}^{n} w_i x_i < 0$",
+        "$\\sum_{i=0}^{n} x_i < 0$",
+        "$\\sum_{i=0}^{n} w_i > 0$",
+        "$\\sum_{i=0}^{n} w_i < 0$"
+      ],
+      "ans": 0,
+      "expl": "A positive point is wrong exactly when its score $\\sum w_i x_i$ dips below 0 — that, and only that, should trigger line 7. A mistake test must use BOTH w and x: the $\\sum x_i$ and $\\sum w_i$ decoys ignore one of them, so they can't see what the model got wrong."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q58"],
+      "scenario": "PLACODE",
+      "q": "Line 7 fixes that missed positive. Which update replaces **b**? (options transcribed from the paper's images)",
+      "opts": [
+        "$w = w + x$",
+        "$w = w - x$",
+        "$w = w - \\eta \\nabla_{w} \\mathcal{L}$",
+        "$w = w - \\eta \\nabla_{x} \\mathcal{L}$"
+      ],
+      "ans": 0,
+      "expl": "Missed 1 → pull w toward the point: w ← w + x, which raises that point's score by x·x > 0 on the next visit. Subtracting is the other branch's job. The $\\eta \\nabla \\mathcal{L}$ options are gradient descent — [[PLA]] has no loss function and no learning rate."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q59"],
+      "scenario": "PLACODE",
+      "q": "Line 8 tests a point from N (true label 0). Which condition replaces **c**? (options transcribed from the paper's images)",
+      "opts": [
+        "$\\sum_{i=0}^{n} w_i x_i \\ge 0$",
+        "$\\sum_{i=0}^{n} x_i > 0$",
+        "$\\sum_{i=0}^{n} w_i > 0$",
+        "$\\sum_{i=0}^{n} w_i < 0$"
+      ],
+      "ans": 0,
+      "expl": "A 0-point is wrong exactly when the model says 1: $\\sum w_i x_i \\ge 0$ — the exact negation of blank a, with the = case rightly counted as a 1-prediction (the [[tie rule]] in pseudocode form). Weights-only or inputs-only sums can't test a prediction at all."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q60"],
+      "scenario": "PLACODE",
+      "q": "Line 9 fixes that wrongly-accepted negative. Which update replaces **d**? (options transcribed from the paper's images)",
+      "opts": [
+        "$w = w + x$",
+        "$w = w - x$",
+        "$w = w - \\eta \\nabla_{w} \\mathcal{L}$",
+        "$w = w - \\eta \\nabla_{x} \\mathcal{L}$"
+      ],
+      "ans": 1,
+      "expl": "False 1 → push w away: w ← w − x, dropping that point's score by x·x. The +x option is blank b recycled — the classic mirror trap, because b and d must carry OPPOSITE signs. Memory aid: score too low, add; score too high, subtract."
+    },
+    {
+      "t": "worked",
+      "h": "Run the loop by hand",
+      "intro": "Fresh {0,1} run: data (1,2) → y=1, (2,−1) → y=0, (−2,1) → y=1, visited in order, looping; start w = (0,0), ŷ = 1 iff w·x ≥ 0. Missed 1 → w + x; false 1 → w − x.",
+      "steps": [
+        {
+          "prompt": "Point (1,2), y = 1: w·x = 0. Prediction and action —",
+          "opts": ["ŷ = 1 — correct, no update", "ŷ = 0 — update w to (1,2)"],
+          "ans": 0,
+          "reveal": "0 ≥ 0 → the tie fires 1, matching y. The all-zero w starts out predicting 1 for EVERYONE — positives pass for free."
+        },
+        {
+          "prompt": "Point (2,−1), y = 0: w·x = 0 → ŷ = 1. Wrong. New w —",
+          "opts": ["(−2, 1)", "(2, −1)"],
+          "ans": 0,
+          "reveal": "Wrongly ACCEPTED negative → subtract: (0,0) − (2,−1) = (−2, 1). Update #1. Then (−2,1), y = 1 scores 4+1 = 5 → correct."
+        },
+        {
+          "prompt": "Pass 2 begins. Point (1,2): w·x = −2 + 2 = 0 —",
+          "opts": ["ŷ = 1 — still correct", "ŷ = 0 — another update"],
+          "ans": 0,
+          "reveal": "The tie reappears in the verification pass and ≥ keeps it a 1. Points (2,−1) and (−2,1) score −5 and 5 — both correct too."
+        },
+        {
+          "prompt": "A whole pass with zero mistakes. Total updates k —",
+          "opts": ["k = 1", "k = 6 — count every visit"],
+          "ans": 0,
+          "reveal": "Converged, w* = (−2, 1). k counts WEIGHT CHANGES, not data visits — visits were 6, updates 1."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q255"],
+      "scenario": "J25PLA",
+      "q": "Which is a possible value of w* when the algorithm converges? You must faithfully follow the perceptron learning algorithm.",
+      "opts": ["(0, 0)", "(0, 1)", "(−1, 1)", "(1, 1)"],
+      "ans": 2,
+      "expl": "Both positives already pass at w = (0,0) — ties fire 1 — so the only mistake is (1,−1), y = 0: w = (0,0) − (1,−1) = **(−1, 1)**, and pass 2 is clean. (0, 1) also separates this data, but PLA never produces it from this start: the algorithm finds ITS line, not every line. (0,0) can't be final — it misclassifies (1,−1)."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q256"],
+      "scenario": "J25PLA",
+      "q": "What is the value of k?",
+      "ans": 1,
+      "hints": ["k = weight updates, not visits — replay the trace"],
+      "expl": "One weight change ever happens — the third point (1,−1), wrongly accepted at w = (0,0) — so k = **1**. Answers 3 or 6 count visits; answer 2 comes from treating the w·x = 0 ties as class 0 and 'fixing' a positive that was never wrong."
+    },
+    {
+      "t": "contrast",
+      "hint": "Back to our PRACTICE trace — not the exam's — which ended at w* = (−2, 1). **Tap the rule that trained perceptron now applies.**",
+      "a": { "txt": "predict 1 exactly when −2x₁ + x₂ ≥ 0", "ok": true },
+      "b": { "txt": "predict 1 exactly when x₁ + x₂ ≥ 0", "ok": false },
+      "expl": "The learned rule IS w*: score −2x₁ + x₂ against 0, ties to 1. The sum x₁ + x₂ belongs to w = (1,1) — the impostor weights a mis-run trace produces. 'Classified correctly' then means only this: the true label matches this rule's output."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q257"],
+      "scenario": "J25PLA",
+      "q": "A test point ((x₁, x₂), y) is classified CORRECTLY by the converged perceptron (w* = (−1, 1)). Which are true? (select all; options restated from the paper's images)",
+      "opts": [
+        "x₂ − x₁ ≥ 0 and y = 1",
+        "x₂ − x₁ < 0 and y = 0",
+        "x₁ + x₂ ≥ 0 and y = 1",
+        "x₁ + x₂ < 0 and y = 0"
+      ],
+      "ans": [0, 1],
+      "expl": "The learned score is −x₁ + x₂, so correct means: score ≥ 0 forces y = 1, score < 0 forces y = 0 — the first two statements. The x₁ + x₂ pair is the w = (1,1) impostor — exactly what a trace that treats ties as 0 would learn. Partial marking: a stray extra tick costs real marks."
+    },
+    {
+      "t": "story",
+      "title": "Same loop, second dialect",
+      "graph": {
+        "nodes": [
+          { "id": "O", "x": 0, "y": 3 },
+          { "id": "x", "x": 4, "y": 3, "h": "x, y = +1" },
+          { "id": "w", "x": 1, "y": 0, "h": "w before" },
+          { "id": "w2", "x": 5, "y": 0, "h": "w + x after" }
+        ],
+        "edges": ["O>x", "O>w", "O>w2"]
+      },
+      "text": "Papers write this one loop in two dialects. You've seen labels y ∈ {0,1} with w ← w ± x. Other sittings use y ∈ {−1, +1} and compress both cases into ONE line: w ← w + y·x (and, when a bias is learned, b ← b + y). Same algorithm — so read the stem's update rule before tracing a single point.\n\nThe geometry earns marks too: adding y·x rotates w TOWARD a missed positive (drawn above) and AWAY from an accepted negative. \"Toward\" and \"away\" are measured by the angle θ between w and x: cos θ = w·x ÷ (‖w‖·‖x‖), where the [[norm]] ‖x‖ is the vector's length. Positive dot product: under 90°. Negative: past it."
+    },
+    {
+      "t": "classify",
+      "hint": "New dialect: y ∈ {−1,+1}, one rule w ← w + y·x on mistakes. **Sort by the action each visit triggers.**",
+      "buckets": ["w ← w + x", "w ← w − x", "no update"],
+      "items": [
+        { "txt": "y = +1, w·x + b = −3", "k": 0 },
+        { "txt": "y = −1, w·x + b = 0", "k": 1 },
+        { "txt": "y = +1, w·x + b = 0", "k": 2 },
+        { "txt": "y = −1, w·x + b = 4", "k": 1 },
+        { "txt": "y = +1, w·x + b = 5", "k": 2 }
+      ],
+      "expl": "Mistake ⇒ add y·x: that's +x for a missed +1 and −x for an accepted −1 — the {0,1} table you already own, compressed into one formula. Ties still predict +1, so y = −1 at score 0 updates while y = +1 at 0 doesn't. When the stem also learns a [[bias]]: b ← b + y in the same breath."
+    },
+    {
+      "t": "worked",
+      "h": "Trace with a live bias",
+      "intro": "Fresh numbers: w = (1, −2), b = 0; predict +1 iff w·x + b ≥ 0; on a mistake w ← w + y·x and b ← b + y. Data once, in order: (1,1) y = +1 · (−2,0) y = −1 · (0,3) y = −1.",
+      "steps": [
+        {
+          "prompt": "Point (1,1), y = +1: score = 1(1) + (−2)(1) + 0 = −1. Action —",
+          "opts": ["w → (2, −1), b → 1", "no update"],
+          "ans": 0,
+          "reveal": "−1 < 0 predicts −1; label is +1: mistake. w = (1,−2) + (1,1) = (2,−1), and the bias moves WITH it: b = 0 + 1 = 1."
+        },
+        {
+          "prompt": "Point (−2,0), y = −1 — score it with the CURRENT parameters —",
+          "opts": ["2(−2) + (−1)(0) + 1 = −3 → correct, no update", "1(−2) + (−2)(0) + 0 = −2 → correct, no update"],
+          "ans": 0,
+          "reveal": "Always score with the freshest w and b — reusing stale ones is the exam's favourite way to conjure a phantom update. −3 → −1 = y."
+        },
+        {
+          "prompt": "Point (0,3), y = −1: score = 2(0) + (−1)(3) + 1 = −2. Final tally —",
+          "opts": ["1 update · w = (2, −1) · b = 1", "2 updates · b = 0"],
+          "ans": 0,
+          "reveal": "−2 → −1, correct, nothing moves. One [[epoch]], one update — and b only ever changes when w does, by exactly the label's sign."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q10"],
+      "scenario": "J26PLA",
+      "q": "What will be the updated weight vector after one [[epoch]]? (options re-typeset from the paper)",
+      "opts": ["$[3, 4]^T$", "$[1, 2]^T$", "$[1, 3]^T$", "$[-2, -1]^T$"],
+      "ans": 1,
+      "hints": ["w = (0,0) scores every point 0 — what does ≥ predict?"],
+      "expl": "At w = (0,0) the first point scores 0 → predicted +1 = its label, so NO update — updating there anyway is the road to [3,4]. Only (−1,−2) is wrong: w = (0,0) + (−1)(−1,−2) = **(1, 2)**; points 3 and 4 then score +7 and −4, both correct. [−2,−1] is w − y·x — the flipped-sign trap."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q11"],
+      "scenario": "J26PLA",
+      "q": "After that epoch, your friend claims the weights no longer need updating — the model has converged.",
+      "ans": true,
+      "expl": "w = (1,2) scores the four points +4, −5, +7, −4 — every sign matches its label, so a second [[epoch]] changes nothing: that is [[convergence]]. It's defined by one clean pass, not by 'enough epochs elapsed'."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q10"],
+      "scenario": "M26PLA",
+      "q": "Which statements are correct? (select all; options restated from the paper)",
+      "opts": [
+        "The first weight update occurs after processing point B",
+        "The second weight update occurs after processing point C",
+        "The final bias equals −1",
+        "The perceptron performs exactly two weight updates"
+      ],
+      "ans": [0, 3],
+      "expl": "A scores +5 (correct); B scores +4 with y = −1 → update #1, giving w = (0,−1), b = −1; C under the NEW parameters scores −3 → correct; D scores −5 with y = +1 → update #2, w = (4,3), b back to 0. 'Second update at C' is the stale-weights phantom — with the old w, C scores 0 and looks wrong. Final b = −1 + 1 = 0: the two updates carry opposite labels and cancel. Partial marking: every stray tick costs."
+    },
+    {
+      "t": "worked",
+      "h": "Measure the turn",
+      "intro": "Fresh numbers: w = (1, 2), x = (2, 1), y = −1, learning rate η = 1 — misclassified, since w·x = 4 → +1. One update, then measure the angle.",
+      "steps": [
+        {
+          "prompt": "w_new = w + y·x = w − x —",
+          "opts": ["(−1, 1)", "(3, 3)"],
+          "ans": 0,
+          "reveal": "y = −1 flips the sign: (1,2) − (2,1) = (−1, 1). Adding instead of subtracting is the classic dropped-sign slip."
+        },
+        {
+          "prompt": "New dot product w_new·x = (−1)(2) + (1)(1) —",
+          "opts": ["−1", "+1"],
+          "ans": 0,
+          "reveal": "−2 + 1 = −1. Negative score: x now sits on the reject side — exactly what pushing w away was for."
+        },
+        {
+          "prompt": "cos θ_new = −1 ÷ (‖w_new‖·‖x‖) = −1/(√2·√5). So θ_new is —",
+          "opts": ["past 90°", "under 90°"],
+          "ans": 0,
+          "reveal": "Negative cosine ⇔ angle beyond 90°. Norms are lengths — ‖(−1,1)‖ = √2, ‖(2,1)‖ = √5 — always positive; only the DOT PRODUCT carries the sign."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "An update leaves w_new·x = −1, with ‖w_new‖ = 2 and ‖x‖ = 1. Compare θ, the angle between them, against 90°:",
+      "a": "θ",
+      "b": "90°",
+      "ans": ">",
+      "expl": "cos θ = −1 ÷ (2 × 1) = −0.5, so θ = 120° — past the right angle. [[norm]]s are always positive, so the dot product's sign alone decides which side of 90° you land on."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q6"],
+      "q": "PLA on 2-D data (stem re-typeset from the paper): w = (**3**, **4**); the misclassified example x = (**4**, **3**) has true label y = **−1**, learning rate η = **1**, so the update is w_new = w − x. Let θ_new be the angle between w_new and x. Which equals θ_new?",
+      "opts": [
+        "$\\cos^{-1}\\left(\\frac{24}{5\\sqrt{2}}\\right)$",
+        "$\\cos^{-1}\\left(\\frac{1}{5\\sqrt{2}}\\right)$",
+        "$\\cos^{-1}\\left(\\frac{-1}{5\\sqrt{2}}\\right)$",
+        "0°"
+      ],
+      "ans": 2,
+      "hints": ["Update first: w_new = w − x", "cos θ = dot ÷ product of norms — keep the sign"],
+      "expl": "w_new = (3,4) − (4,3) = (−1, 1); dot with x: −4 + 3 = **−1**; [[norm]]s √2 and 5, so cos θ_new = −1/(5√2), θ ≈ 98°. The +1/(5√2) option dropped the sign (added instead of subtracting); 24/(5√2) mixes the OLD dot product with new norms — it exceeds 1, an impossible cosine. Past 90° is the whole point: w was pushed away from a negative example."
+    },
+    {
+      "t": "story",
+      "title": "It always lands — if a line exists",
+      "text": "Does this loop ever stop? The perceptron convergence theorem says: if the data is [[linearly separable]] — one straight fence works — [[PLA]] reaches a working w in finitely many updates. Guaranteed, from any start.\n\nAnd if no line exists? PLA circles forever, fixing one point and breaking another. That's not a dead end, though: you can MOVE the data instead. A feature map like (x₁, x₂) → (x₁², x₂) can turn a curved boundary in the old plane into a straight line in the new one — and straight is all a perceptron ever needs.\n\nOne last board: plusses trapped between minuses. Watch the fold straighten it."
+    },
+    {
+      "t": "worked",
+      "h": "Bend the space",
+      "graph": {
+        "nodes": [
+          { "id": "N1", "x": 0, "y": 1, "h": "−" },
+          { "id": "P1", "x": 2, "y": 1, "h": "+" },
+          { "id": "P2", "x": 3, "y": 1, "h": "+" },
+          { "id": "N2", "x": 5, "y": 1, "h": "−" },
+          { "id": "N3", "x": 2, "y": 3, "h": "−" },
+          { "id": "N4", "x": 3, "y": 3, "h": "−" }
+        ],
+        "edges": []
+      },
+      "intro": "Drawn above: plusses sandwiched between minuses — the shape of 2025-May's parabola data D1. The fix is a feature map, not a better line.",
+      "steps": [
+        {
+          "prompt": "One straight fence putting both + on one side and every − on the other —",
+          "opts": ["impossible on this board", "a vertical line works"],
+          "ans": 0,
+          "reveal": "Along the middle row the pattern reads −, +, +, −: any line that keeps both plusses also swallows a minus. PLA would loop here forever."
+        },
+        {
+          "prompt": "Map (x₁, x₂) → (x₁², x₂): the point (−2, 1) lands at —",
+          "opts": ["(4, 1)", "(−4, 1)"],
+          "ans": 0,
+          "reveal": "Square the FIRST coordinate only: (−2)² = 4. Both flanks (−2,1) and (2,1) land on (4,1) — squaring folds left onto right."
+        },
+        {
+          "prompt": "The curved boundary x₂ = x₁² becomes —",
+          "opts": ["the straight line z₂ = z₁", "still a curve"],
+          "ans": 0,
+          "reveal": "Write z₁ = x₁²: the curve reads z₂ = z₁ — a line. Curved fence in the old space, straight fence in the new one; the convergence guarantee switches on."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "A dataset has NO separating line. **Tap what [[PLA]] does on it.**",
+      "a": { "txt": "cycles forever — every fix breaks another point", "ok": true },
+      "b": { "txt": "settles on the least-bad line and stops", "ok": false },
+      "expl": "The guarantee is an IF: [[linearly separable]] → finitely many updates. With no line, every full pass still contains a mistake, so the stop condition — one clean pass — can never trigger. PLA has no least-bad mode: it stops clean or not at all."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q40"],
+      "q": "D1 (figure): + points inside the parabola x₂ = x₁², − points wrapped around it. D2 is D1 after (x₁, x₂) → (x₁², x₂). Which statements are true? (select all)",
+      "opts": [
+        "D2 is linearly separable",
+        "The perceptron learning algorithm will converge on D2",
+        "D1 is linearly separable",
+        "The perceptron learning algorithm will converge on D1"
+      ],
+      "ans": [0, 1],
+      "expl": "D1's plusses live INSIDE the parabola with minuses on both flanks — no straight line, so PLA never converges there. Squaring x₁ folds the flanks together and the boundary becomes z₂ = z₁: a line, so D2 is [[linearly separable]] and the [[convergence]] theorem guarantees PLA lands. Separable and converge stand or fall TOGETHER — that pairing is the whole question. Partial marking: tick both D2 facts, neither D1 one."
+    }
+  ]
+}

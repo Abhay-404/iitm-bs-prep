@@ -1,0 +1,339 @@
+{
+  "id": "dl-et-attention",
+  "title": "The bottleneck and the fix",
+  "sub": "encoder–decoder · attention score · softmax α · context blend",
+  "marks": "20 marks · 3 of 5 papers",
+  "glyph": "🎯",
+  "appearances": 7,
+  "terms": ["encoder", "decoder", "bottleneck", "attention", "attention score", "attention weight", "context vector"],
+  "gloss": {
+    "encoder": ["ENCODER — the network that reads the input and compresses it into vectors", "The reader: a CNN or RNN that turns an image or sentence into numbers."],
+    "decoder": ["DECODER — the network that generates the output one step at a time", "The writer: an RNN that produces the caption or translation word by word."],
+    "bottleneck": ["BOTTLENECK — one fixed-size vector must carry everything the encoder saw", "Squeeze a whole sentence into one small vector and the early details get crushed."],
+    "attention": ["ATTENTION — lets the decoder look back at ALL encoder states, every step", "Instead of one crushed summary, the decoder asks: which input part matters NOW?"],
+    "attention score": ["ATTENTION SCORE — score(s, h_j) = Vᵀ tanh(U s + W h_j), one number per encoder state", "A relevance rating: how useful is encoder state h_j to the decoder right now?"],
+    "attention weight": ["ATTENTION WEIGHT α — the softmaxed scores: non-negative, sum to 1", "The scores turned into percentages of attention."],
+    "context vector": ["CONTEXT VECTOR — c_t = Σ α_j h_j, the weighted blend the decoder reads", "A mix of all encoder states, heavy on the relevant ones."],
+    "softmax": ["SOFTMAX — exponentiate each score, divide each by the sum of the exponentials", "Turns any list of numbers into positive weights that sum to 1, keeping their order."],
+    "tanh": ["tanh(x) = (e^{2x} − 1)/(e^{2x} + 1), applied ELEMENTWISE on vectors", "An S-curve squashing each entry into (−1, 1); big inputs saturate near 1."],
+    "convex combination": ["CONVEX COMBINATION — a mix with weights ≥ 0 that sum to 1", "A weighted average: the result can never escape the range of its ingredients."],
+    "CNN": ["CNN — convolutional neural network (owned by earlier lessons)", "The image network; conv parameters = filters × (kernel × kernel × in-channels)."],
+    "RNN": ["RNN — recurrent net: s_t = σ(U x_t + W s_{t−1} + b) (owned by earlier lessons)", "The sequence network; ONE shared U, W, b reused at every time step."],
+    "global average pooling": ["GLOBAL AVERAGE POOLING — average each feature map down to one number", "Turns 2 feature maps into a length-2 vector; owns ZERO parameters."],
+    "hidden state": ["HIDDEN STATE — the vector an RNN carries from step to step", "The network's running memory."]
+  },
+  "scenarios": {
+    "MDATA": "**2025-May attention group.** Encoder states **h₁ = (1, 0)**, **h₂ = (0, 1)**, **h₃ = (1, 1)**; previous decoder state $s_{t-1}$ = **(1, 2)**. Score function $V_{att}^{\\top}\\tanh(U_{att}s_{t-1} + W_{att}h_j)$ with **V = (1, 1)** and **U = W = I** (identity).",
+    "SFDATA": "**2025-Sep FN attention group.** Encoder states **h₁ = (2, 0)**, **h₂ = (0, 2)**, **h₃ = (1, 3)**; previous decoder state $s_{t-1}$ = **(2, 1)**. Same score function $V_{att}^{\\top}\\tanh(U_{att}s_{t-1} + W_{att}h_j)$ with **V = (1, 1)**, **U = W = I**."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "One vector carries the picture",
+      "text": "Two earlier lessons built two machines: a [[CNN]] that sees, an [[RNN]] that speaks. Image captioning glues them: the CNN [[encoder]] crushes the whole image into ONE vector, and that vector is handed to the RNN [[decoder]] as its starting [[hidden state]] s₀ — then the RNN talks, word by word.\n\nThe exam's favourite question about this glue: count its parameters. You already own both counting recipes — conv filters on one side, U/W/b on the other. The only new joint is the handover: the number of conv filters BECOMES the RNN's hidden size.",
+      "graph": {
+        "nodes": [
+          { "id": "img", "x": 0, "y": 1 },
+          { "id": "CNN", "x": 1.5, "y": 1 },
+          { "id": "s0", "x": 3, "y": 1 },
+          { "id": "RNN", "x": 4.5, "y": 1 },
+          { "id": "word", "x": 6, "y": 1 }
+        ],
+        "edges": ["img>CNN", "CNN>s0", "s0>RNN", "RNN>word"]
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "A captioning network has these blocks. **Tap every block that holds trainable parameters.**",
+      "items": [
+        { "txt": "🔲 conv layer — 2 filters of 3×3 on a grayscale image", "ok": true },
+        { "txt": "🌊 global average pooling over each feature map", "ok": false },
+        { "txt": "🎁 s₀ — the vector handed over from the encoder", "ok": false },
+        { "txt": "🔁 the RNN cell — its U, W and bias b", "ok": true },
+        { "txt": "📖 output softmax layer onto the vocabulary", "ok": true },
+        { "txt": "🖼️ the input image's 28×28 pixels", "ok": false }
+      ],
+      "expl": "[[global average pooling]] just averages — **zero parameters** — and s₀ arrives free from the encoder, never learned. Parameters live only where weights live: the conv filters, the RNN's U/W/b, and the output layer."
+    },
+    {
+      "t": "worked",
+      "h": "Count a mini-captioner",
+      "intro": "Fresh numbers: grayscale image → **3 filters of 2×2** (no bias) → global average pooling → RNN with input dim **2** (bias on) → output to a **2**-word vocabulary (bias on).",
+      "steps": [
+        {
+          "prompt": "conv parameters =",
+          "opts": ["3 × (2×2×1) = 12", "12 + 3 biases = 15"],
+          "ans": 0,
+          "reveal": "CNN bias is excluded here. Filters × (kernel × kernel × in-channels) — stride and padding never touch the weight count."
+        },
+        {
+          "prompt": "after global average pooling, the RNN's hidden size is",
+          "opts": ["3 — one number per filter", "depends on the image size"],
+          "ans": 0,
+          "reveal": "Pooling averages each feature map to ONE number: a length-3 vector, which becomes s₀ for free. All spatial size is erased."
+        },
+        {
+          "prompt": "RNN cell (input dim 2, hidden 3, bias on) =",
+          "opts": ["6 + 9 + 3 = 18", "6 + 9 = 15"],
+          "ans": 0,
+          "reveal": "U: 3×2 = 6, W: 3×3 = 9, b: 3. The RNN's bias IS included — read each block's bias rule separately."
+        },
+        {
+          "prompt": "output layer to the 2-word vocabulary =",
+          "opts": ["2×3 + 2 = 8", "3×2 = 6"],
+          "ans": 0,
+          "reveal": "Weights 2×3 = 6 plus 2 biases. Grand total: 12 + 18 + 8 = 38."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-an-q10"],
+      "q": "Image captioner: grayscale input (**1** channel) → conv layer with **2** filters of **3×3**, stride **1**, padding **0**, **no bias** → global average pooling → vanilla RNN with input dimension **4**, recurrence $s_t = \\sigma(Ux_t + Ws_{t-1} + b)$ (**bias on**) → fully connected softmax layer to a vocabulary of size **3** (**bias on**). Total trainable parameters in the whole architecture?",
+      "ans": 41,
+      "hints": ["the filter count fixes the **hidden size** = 2", "count three blocks: conv, RNN (U, W, b), output"],
+      "expl": "CNN: 2 × (3×3×1) = **18**, bias excluded. RNN with hidden size 2 (one per filter): U 2×4 = 8, W 2×2 = 4, b 2 → **14**. Output: 3×2 + 3 = **9**; total 18 + 14 + 9 = **41**. Adding conv biases gives **43** — the planted trap — and the image's resolution never enters: [[global average pooling]] erased it."
+    },
+    {
+      "t": "story",
+      "title": "One vector forgets",
+      "text": "That handover is also a flaw. ONE fixed vector must carry everything the [[encoder]] saw — a 40-word sentence, a busy image. Early details get overwritten: this is the [[bottleneck]].\n\nThe fix is [[attention]]. Keep ALL the encoder's hidden states h₁ … hₙ, and at every decoding step let the [[decoder]] ask: which state matters NOW? A tiny scoring network answers, one arrow per state:\n\n$\\text{score}(s_{t-1}, h_j) = V_{att}^{\\top}\\tanh(U_{att}s_{t-1} + W_{att}h_j)$\n\nHigh score = look here. Next: learn to compute one [[attention score]] without falling into the exam's favourite hole.",
+      "graph": {
+        "nodes": [
+          { "id": "h1", "x": 0, "y": 0 },
+          { "id": "h2", "x": 2, "y": 0 },
+          { "id": "h3", "x": 4, "y": 0 },
+          { "id": "s", "x": 2, "y": 2 }
+        ],
+        "edges": ["s>h1", "s>h2", "s>h3"],
+        "start": "s"
+      }
+    },
+    {
+      "t": "chunks",
+      "hint": "The decoder scores h₁, h₂, h₃ in turn. One piece changes between those three computations. **Tap it.**",
+      "pre": "score =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "V^{\\top}", "ok": false },
+        { "txt": "\\tanh(", "ok": false },
+        { "txt": "U s_{t-1}", "ok": false },
+        { "txt": "+ W h_j", "ok": true },
+        { "txt": ")", "ok": false }
+      ],
+      "expl": "At one decoding step, $s_{t-1}$, U, W, V are all frozen — only **$h_j$** swaps as the decoder scans the encoder states. Three states in, three scores out, one per arrow."
+    },
+    {
+      "t": "worked",
+      "h": "Score one state",
+      "intro": "Fresh numbers: $s_{t-1}$ = **(1, 1)**, h₁ = **(0, 1)**, U = W = I (identity), V = **(1, 1)**.",
+      "steps": [
+        {
+          "prompt": "inside the tanh: U·s + W·h₁ =",
+          "opts": ["(1, 2)", "(1, 3)"],
+          "ans": 0,
+          "reveal": "Identity matrices change nothing: (1,1) + (0,1) = (1, 2). Still a VECTOR — keep it as one."
+        },
+        {
+          "prompt": "tanh of the vector (1, 2) means",
+          "opts": ["each entry separately: tanh(1) = 0.762, tanh(2) = 0.964", "the total: tanh(1+2) = tanh(3) = 0.995"],
+          "ans": 0,
+          "reveal": "tanh is ELEMENTWISE — a vector goes in, a vector comes out. Never collapse it to one number first."
+        },
+        {
+          "prompt": "the score, Vᵀ · (0.762, 0.964) with V = (1, 1), is",
+          "opts": ["0.762 + 0.964 = 1.73", "tanh(3) = 0.995 ≈ 1.00"],
+          "ans": 0,
+          "reveal": "V = (1,1) makes the score the SUM of the tanh entries: 1.73. The tanh-of-sum route lands near 1.00 — remember that number."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student scored h = (3, 0) against s = (0, 3), with U = W = I, V = (1, 1). **Tap the wrong step.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "U·s + W·h = (3, 3)", "ok": false },
+        { "txt": "tanh(3 + 3) = tanh(6) = 0.99999", "ok": true },
+        { "txt": "score = 1 × 0.99999 ≈ 1.00", "ok": false }
+      ],
+      "expl": "Line 2 collapsed the vector: [[tanh]] is elementwise, so (3, 3) → (0.995, 0.995) and the score is 0.995 + 0.995 = **1.99**. The tanh-of-sum habit saturates and lands on **1.00** — exactly the wrong answer the paper wants you to type."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-may-an-q108"],
+      "scenario": "MDATA",
+      "q": "Compute the [[attention score]] for **h₁ = (1, 0)**. Submit to two decimal places.",
+      "ans": 1.93,
+      "range": [1.89, 1.96],
+      "hints": ["U = W = I, so the pre-tanh vector is just **s + h₁**", "tanh each entry, then sum (V = (1,1))"],
+      "expl": "s + h₁ = (2, 2); tanh elementwise gives (0.964, 0.964); V = (1,1) sums them: **1.93**. tanh of the summed entries — tanh(4) = 0.9993 — lands on **1.00**, the planted trap. Stopping before the final Vᵀ leaves 0.96, also wrong."
+    },
+    {
+      "t": "story",
+      "title": "Scores become a blend",
+      "text": "Raw scores are arbitrary numbers — they don't sum to anything useful. To mix encoder states we need weights: non-negative, summing to 1. [[softmax]] delivers: exponentiate every score, divide each by the sum. Those are the [[attention weight]]s α.\n\nThen the decoder reads ONE [[context vector]]: c_t = Σ αⱼhⱼ — a weighted average of the encoder states.\n\nAverages obey laws. Softmax keeps order: biggest score → biggest α, smallest score → smallest α. And a weighted average can never escape its ingredients: sum(c) stays between the smallest and largest h-sums. These two free sanity checks will, later in this lesson, catch a printed exam key lying.",
+      "graph": {
+        "nodes": [
+          { "id": "h1", "x": 0, "y": 0 },
+          { "id": "h2", "x": 2, "y": 0 },
+          { "id": "h3", "x": 4, "y": 0 },
+          { "id": "c", "x": 2, "y": 2 }
+        ],
+        "edges": ["h1>c", "h2>c", "h3>c"],
+        "goal": "c"
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Scores → weights",
+      "intro": "Fresh scores from three encoder states: **1, 2 and 3**. Turn them into weights.",
+      "steps": [
+        {
+          "prompt": "step one is",
+          "opts": ["exponentiate: e¹ = 2.72, e² = 7.39, e³ = 20.09", "divide each score by 1 + 2 + 3 = 6"],
+          "ans": 0,
+          "reveal": "Exponentiate FIRST. Dividing raw scores (1/6 = 0.17) is the exam's planted non-softmax — sometimes close, never right."
+        },
+        {
+          "prompt": "α for score 1 =",
+          "opts": ["2.72 / 30.19 = 0.09", "2.72 / 20.09 = 0.14"],
+          "ans": 0,
+          "reveal": "Divide by the sum of ALL exponentials: 2.72 + 7.39 + 20.09 = 30.19. The weights 0.09, 0.24, 0.67 sum to 1."
+        },
+        {
+          "prompt": "score 1 was the smallest of the three — before computing anything, its α had to be",
+          "opts": ["below 1/3", "below 1, but otherwise anything"],
+          "ans": 0,
+          "reveal": "Softmax keeps order: smallest score → smallest of three weights that sum to 1 → forced UNDER 1/3. A free sanity check."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Scores at one decoder step: 2.1, 1.4, 1.9. After [[softmax]], the weight α on the **1.4** state vs **1/3**:",
+      "a": "α on the 1.4 state",
+      "b": "1/3",
+      "ans": "<",
+      "expl": "Smallest of three scores → smallest of three weights summing to 1 → forced under 1/3 (it is 0.21). No exponentials needed — monotonicity answers instantly."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-end-term-2025-may-an-q109"],
+      "scenario": "MDATA",
+      "q": "[[softmax]] the three attention scores into weights $\\alpha_t$. Submit **α₁** — the first element of the α vector — to two decimal places.",
+      "ans": 0.35,
+      "range": [0.30, 0.38],
+      "hints": ["you need **all three scores**: h₂ → (1, 3), h₃ → (2, 3) pre-tanh", "e^score each, divide by the total of the three exponentials"],
+      "expl": "Scores: 1.928 (h₁), 1.757 (h₂), 1.959 (h₃); exponentials 6.876, 5.793, 7.093 sum to 19.762. α₁ = 6.876 / 19.762 = **0.35**. Normalising the raw scores gives 0.34 — accidentally close here, still not softmax. Check: 0.35 + 0.29 + 0.36 = 1."
+    },
+    {
+      "t": "worked",
+      "h": "Blend the states",
+      "intro": "Fresh numbers: weights α = **(0.5, 0.3, 0.2)** on h₁ = **(1, 0)**, h₂ = **(2, 1)**, h₃ = **(0, 2)**. Build c and its element-sum.",
+      "steps": [
+        {
+          "prompt": "first entry of c =",
+          "opts": ["0.5(1) + 0.3(2) + 0.2(0) = 1.1", "1 + 2 + 0 = 3"],
+          "ans": 0,
+          "reveal": "Each state enters scaled by its weight — never added raw. Second entry: 0.5(0) + 0.3(1) + 0.2(2) = 0.7."
+        },
+        {
+          "prompt": "sum of c's entries — the shortcut:",
+          "opts": ["0.5·1 + 0.3·3 + 0.2·2 = 1.8", "1 + 3 + 2 = 6"],
+          "ans": 0,
+          "reveal": "Summing is linear: weight each h's OWN element-sum (1, 3, 2). Same 1.8 as 1.1 + 0.7 — two routes, one answer."
+        },
+        {
+          "prompt": "before any arithmetic, sum(c) was guaranteed to lie",
+          "opts": ["between 1 and 3", "anywhere ≥ 0"],
+          "ans": 0,
+          "reveal": "c is a convex combination of the h's, so its sum lives between the smallest h-sum (1) and the largest (3). Instant sanity check."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Weights (0.40, 0.35, 0.25) on encoder states with element-sums **1, 1, 2**. The element-sum of the blend c vs **2**:",
+      "a": "sum(c)",
+      "b": "2",
+      "ans": "<",
+      "expl": "sum(c) = 0.40(1) + 0.35(1) + 0.25(2) = 1.25. Hitting 2 needs ALL weight on the sum-2 state; softmax weights are strictly positive, so a [[convex combination]] stays strictly inside the [1, 2] band."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-may-an-q110"],
+      "scenario": "MDATA",
+      "q": "Compute the [[context vector]] $c_t = \\sum_j \\alpha_{tj} h_j$ and submit the **sum of all its elements**, to two decimal places.",
+      "ans": 1.36,
+      "range": [1.32, 1.40],
+      "hints": ["reuse α from the last question: **0.348, 0.293, 0.359**", "shortcut: sum(c) = Σ αⱼ · sum(hⱼ)"],
+      "expl": "Shortcut: the h-sums are 1, 1, 2, so sum(c) = 0.348(1) + 0.293(1) + 0.359(2) = 1.359 ≈ **1.36**. Long route: c = (0.707, 0.652) — same total. Bound check: a blend of sums {1, 1, 2} must land in [1, 2], and 1.36 does."
+    },
+    {
+      "t": "story",
+      "title": "Catch the examiner",
+      "text": "2025-Sep FN asked the SAME three sub-questions with new digits: h₁ = (2, 0), h₂ = (0, 2), h₃ = (1, 3), s_{t−1} = (2, 1), same U = W = I, V = (1, 1).\n\nOne twist: the official answer key for this group was misprinted — and your two sanity checks can PROVE it. The smallest score's α must sit under 1/3; the blend's sum must stay between the h-sums. The printed key breaks both.\n\nRun the recipe on the printed data. The grading bands here are re-centred on the printed-data answers — same recipe, new board, and this time you catch the examiner.",
+      "graph": {
+        "nodes": [
+          { "id": "h1", "x": 0, "y": 0 },
+          { "id": "h2", "x": 2, "y": 0 },
+          { "id": "h3", "x": 4, "y": 0 },
+          { "id": "s", "x": 2, "y": 2 }
+        ],
+        "edges": ["s>h1", "s>h2", "s>h3"],
+        "start": "s"
+      }
+    },
+    {
+      "t": "tablefill",
+      "hint": "New board: s = (2, 1). With U = W = I the pre-tanh vector is just s + hⱼ. **Fill the missing entries.**",
+      "cols": ["state", "s+h entry 1", "s+h entry 2"],
+      "rows": [
+        ["h₁ = (2, 0)", { "ans": 4 }, { "ans": 1 }],
+        ["h₂ = (0, 2)", "2", "3"],
+        ["h₃ = (1, 3)", { "ans": 3 }, "4"]
+      ],
+      "expl": "Pre-activations: (4, 1), (2, 3), (3, 4). h₁ owns the smallest entry **1** — tanh(1) = 0.762 is far from saturation, so h₁'s score will be the smallest of the three. Hold that thought for the softmax step."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q16"],
+      "scenario": "SFDATA",
+      "q": "Compute the [[attention score]] for **h₁ = (2, 0)**. Submit to two decimal places.",
+      "ans": 1.76,
+      "range": [1.72, 1.80],
+      "hints": ["pre-tanh vector: **(4, 1)**", "tanh(4) = 0.9993, tanh(1) = 0.7616 — then sum"],
+      "expl": "s + h₁ = (4, 1) → tanh(4) + tanh(1) = 0.9993 + 0.7616 = **1.76**. Exam-intel: the official key printed 1.84–1.92, but with these integer entries tanh(a) + tanh(b) can only reach 1.76 or jump to 1.93 — the band is a misprint. The graded band here is re-centred on the printed-data answer 1.76."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q17"],
+      "scenario": "SFDATA",
+      "q": "Normalize the attention scores with [[softmax]] to get weights $\\alpha_t$. Submit **α₁** — the first element of the α vector — to two decimal places.",
+      "ans": 0.29,
+      "range": [0.25, 0.33],
+      "hints": ["the other pre-tanh vectors: **(2, 3)** and **(3, 4)** → scores 1.96 and 1.99", "smallest score → its α must be under 1/3"],
+      "expl": "Scores 1.761, 1.959, 1.994 → exponentials 5.818, 7.093, 7.348, sum 20.258; α₁ = 5.818 / 20.258 = **0.29**. Sanity check: h₁'s score is the smallest, so α₁ MUST sit under 1/3. Exam-intel: the official band 0.39–0.47 lies entirely above 1/3 — impossible from any softmax on these scores — so the graded band is re-centred on 0.29."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q18"],
+      "scenario": "SFDATA",
+      "q": "Compute the [[context vector]] $c_t = \\sum_j \\alpha_{tj} h_j$ and submit the **sum of all its elements**, to two decimal places.",
+      "ans": 2.73,
+      "range": [2.68, 2.76],
+      "hints": ["α = **(0.287, 0.350, 0.363)** from the last question", "shortcut: h-sums are **2, 2, 4** → sum(c) = 2 + 2α₃"],
+      "expl": "The h-sums are 2, 2, 4, so sum(c) = 2(α₁ + α₂) + 4α₃ = 2 + 2α₃ = 2 + 2(0.363) ≈ **2.73**. Long route: c = (0.937, 1.788) — same total. Exam-intel: a [[convex combination]] of {2, 2, 4} can never leave [2, 4], so the official band 1.68–1.76 is impossible whatever the score function — the graded band is re-centred on 2.73."
+    }
+  ]
+}

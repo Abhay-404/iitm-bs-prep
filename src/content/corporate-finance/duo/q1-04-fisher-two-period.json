@@ -1,0 +1,247 @@
+{
+  "id": "cf-q1-fisher-two-period",
+  "title": "Real vs nominal: what rupees can buy",
+  "sub": "Fisher exact vs approx · budget line slope −(1+r)",
+  "marks": "32 marks bank-wide · 8 marks in every sitting",
+  "glyph": "🧺",
+  "appearances": 8,
+  "terms": ["nominal interest rate", "real interest rate", "Fisher equation", "budget line"],
+  "gloss": {
+    "nominal interest rate": ["NOMINAL INTEREST RATE i — the rate the bank quotes, counted in rupees", "How many extra rupees you get per rupee lent. It says nothing about what those rupees will buy."],
+    "real interest rate": ["REAL INTEREST RATE r — the growth of PURCHASING POWER", "The rate left after inflation is stripped out: exactly (1+i)/(1+π) − 1, roughly i − π."],
+    "inflation": ["INFLATION π — the % rise in the price level, measured against the STARTING level (L3)", "π = (new − old) ÷ old. Always divide by the initial level, never the new one."],
+    "Fisher equation": ["FISHER EQUATION — (1 + i) = (1 + r)(1 + π)", "Nominal factor = real factor × inflation factor. Divide the factors for the exact answer; subtract the rates for the quick estimate."],
+    "budget line": ["INTERTEMPORAL BUDGET LINE — every consumption plan (C₁, C₂) your income can pay for", "The straight line C₂ = (1+r)(Y₁ − C₁) + Y₂: slope −(1+r), corners at the PV and FV of lifetime income."],
+    "present value": ["PRESENT VALUE (PV) — a future amount expressed in today's rupees (L1)", "PV = FV ÷ (1+r): tomorrow's money is worth less today, because today's rupees could grow at r."]
+  },
+  "scenarios": {
+    "CHAI": "Teaching board — Chaiville: today's price level is **100**, expected to reach **116** next year; the bank quotes a [[nominal interest rate]] of **19%**.",
+    "MEERA": "Teaching board — Meera earns **₹3,000** this summer and **₹4,200** next summer; consumption prices are the same in both periods, and she can borrow or lend at **r = 5%**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: your bank pays **7%** this year, and prices rise **11%**. Did your savings really grow?",
+      "opts": [
+        "Yes — 7% more rupees is 7% more money",
+        "No — the extra rupees buy less than inflation took away"
+      ],
+      "ans": 1,
+      "expl": "Your rupee count grew 7%, but every rupee buys about 11% less — you can afford LESS than last year. Rupee growth is the nominal rate; purchasing-power growth is the real rate, and this exam pays 16 marks for telling them apart, then 16 more where that same rate prices your whole future."
+    },
+    {
+      "t": "story",
+      "title": "Rupees lie",
+      "text": "L3 taught you to measure rising prices. Now connect prices to interest. A bank quotes the [[nominal interest rate]] — how fast your RUPEES grow. But you live on what rupees BUY, and that grows at the [[real interest rate]]. The bridge is the [[Fisher equation]]: (1 + i) = (1 + r)(1 + π) — nominal factor = real factor × [[inflation]] factor.\n\nTwo working forms. Divide the factors for the exact answer, or subtract the rates — r ≈ i − π — for a quick estimate that always overstates a little.\n\nThis exam deliberately runs BOTH, and the stem's wording plus the option list tells you which one it wants. Learn the machine first, then that selection rule."
+    },
+    {
+      "t": "worked",
+      "h": "What a Chaiville saver really earns",
+      "scenario": "CHAI",
+      "intro": "Prices head from 100 to 116 while the bank pays 19%. Strip the illusion in four moves.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "[[inflation]] first: π = —",
+          "opts": ["(116 − 100)/100 = 16%", "(116 − 100)/116 = 13.79%"],
+          "ans": 0,
+          "reveal": "Measure the rise against the STARTING level — the basket you could buy today. Dividing by the new level is the planted wrong base."
+        },
+        {
+          "prompt": "Quick estimate: r ≈ i − π = —",
+          "opts": ["19 − 16 = 3%", "19 + 16 = 35% — inflation adds to returns"],
+          "ans": 0,
+          "reveal": "The linear Fisher form SUBTRACTS what inflation eats. Rising prices can never add to a real return."
+        },
+        {
+          "prompt": "Exact: 1 + r = (1 + i)/(1 + π) = 1.19/1.16 ≈ 1.0259, so r = —",
+          "opts": ["2.59% — a shade BELOW the 3% estimate", "3% — same thing, stop fussing"],
+          "ans": 0,
+          "reveal": "The linear form always overstates r slightly (it ignores the r·π cross-term). Check: 1.16 × 1.0259 ≈ 1.19."
+        },
+        {
+          "prompt": "Exam day — which number do you submit?",
+          "opts": ["read the stem and options: 'approximately' with 3% offered → 3%; only 2.59% offered → 2.59%", "always the exact 2.59% — it is more correct"],
+          "ans": 0,
+          "reveal": "This exam runs BOTH conventions; the wording plus the option list picks the formula. That selection rule is the whole game."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Which Fisher form does the paper want? **Sort each exam situation.**",
+      "buckets": ["linear: r ≈ i − π", "exact: r = (1+i)/(1+π) − 1"],
+      "mode": "tap",
+      "items": [
+        { "txt": "stem ends '…real interest rate is (approximately)?' and 3% sits in the options", "k": 0 },
+        { "txt": "stem asks 'what is the real interest rate?' — 2.59% is offered, 3% is not", "k": 1 },
+        { "txt": "the i − π value is absent from the option list", "k": 1 },
+        { "txt": "stem says 'approximately' and the subtraction answer is right there in the list", "k": 0 }
+      ],
+      "expl": "Wording plus OPTION LIST picks the formula: 'approximately' with the linear value present → subtract; exact-only lists → divide the factors. This exam has run both — one sitting keys the linear form, two others deliberately leave it out of the options. Read the options BEFORE computing."
+    },
+    {
+      "t": "build",
+      "hint": "The exact form, once and for all. **Build the Fisher division.**",
+      "pre": "1 + r =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["1 + i", "1 + π", "i − π", "1 − π"],
+      "ans": ["1 + i", "1 + π"],
+      "render": "math",
+      "expl": "1 + r = (1 + i) ÷ (1 + π), then subtract the 1. The '1 − π' chip mirrors a real planted option — the deflator is one PLUS inflation, always; 'i − π' is the quick-estimate tool, which lives in a different formula entirely."
+    },
+    {
+      "t": "compare",
+      "q": "Neighbouring Dumville: the bank pays i = **2%** while prices are expected to rise π = **5%**. Compare:",
+      "a": "Dumville's [[real interest rate]]",
+      "b": "zero",
+      "ans": "<",
+      "expl": "r ≈ 2 − 5 = −3% (exact: 1.02/1.05 − 1 ≈ −2.86%) — inflation outran the bank, so savers LOSE purchasing power. Run this sign check first on every Fisher question: π > i forces r < 0, and that alone deletes every positive option the paper offers."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q53"],
+      "q": "If expected inflation equals the nominal interest rate, then the real interest rate is",
+      "opts": ["Positive", "Negative", "Zero", "One"],
+      "ans": 2,
+      "expl": "Exact form: 1 + r = (1+i)/(1+π) = 1 when π = i, so r = **0** — rupees grew, basket prices grew identically, purchasing power stood still. 'One' confuses the rate with the gross factor 1 + r; Positive needs i > π and Negative needs π > i, neither of which is given. Four free marks for owning the definition."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q268"],
+      "q": "The current average price level in the economy of Godzilla is **80** units and the prevailing nominal interest rate is **10%**. If the expected price level next period is **90** units, then the real interest rate in the economy is (approximately)",
+      "opts": ["8.89%", "12.5%", "-2.5%", "-1.11%"],
+      "ans": 2,
+      "expl": "Inflation against the STARTING level: (90 − 80)/80 = 12.5%; 'approximately' plus a linear option in the list ⇒ r ≈ 10 − 12.5 = **−2.5%**. Sign check first: π > i forces a negative real rate, which kills 8.89% and 12.5% instantly; −1.11% measured inflation against 90 — the wrong base. The exact −2.22% is absent, confirming the linear form.",
+      "why": {
+        "q": "Why-check — the linear form was right here because:",
+        "opts": ["the stem said 'approximately' AND the linear value was in the options", "linear is always right when the answer is negative"],
+        "ans": 0,
+        "txt": "exactly — wording plus option list picks the formula, every single time."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q7"],
+      "q": "In the country of Westeros, the nominal interest rate is **10%** and the expected inflation rate is **4%**. What is the real interest rate in Westeros?",
+      "opts": ["6.23%", "5.77%", "14.00%", "9.60%"],
+      "ans": 1,
+      "expl": "No 'approximately', and the linear 6% is missing from the options — the paper wants exact: r = 1.10/1.04 − 1 = **5.77%** (check: 1.04 × 1.0577 ≈ 1.10). 14% ADDS inflation; 9.60% is 0.10 × 0.96; 6.23% deflates by (1 − π) — the deflator is always one PLUS inflation. Exact always lands a shade under the linear guess."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q126"],
+      "q": "In 2024, the nominal interest rate in the economy of Gondwana is **12%** and the real rate of interest is reported as **8%**. What is the expected inflation rate for 2025 in Gondwana?",
+      "opts": ["3.70%", "5.42%", "7.60%", "11.61%"],
+      "ans": 0,
+      "expl": "Same exact machine, solved for inflation: π = (1+i)/(1+r) − 1 = 1.12/1.08 − 1 = **3.70%**; check 1.08 × 1.0370 = 1.1200. The linear guess 12 − 8 = 4% is not offered — the option list says exact again, and 3.70% sits just under it because the linear form always overstates. The far options fail a sanity check: 1.12/1.1161 would leave a real rate near zero, not 8%."
+    },
+    {
+      "t": "story",
+      "title": "The price of waiting",
+      "text": "Same 1 + r, new costume: it is also the PRICE of moving consumption across time. Skip ₹1 of spending today and the bank hands you (1 + r) tomorrow; spend ₹1 extra today by borrowing and it COSTS you (1 + r) tomorrow.\n\nPlot every affordable plan (C₁, C₂) for someone earning (Y₁, Y₂) and you get the intertemporal [[budget line]]: C₂ = (1 + r)(Y₁ − C₁) + Y₂. Its slope is −(1 + r), always. Its corners are L1's machines: spend-all-today = Y₁ plus the [[present value]] of Y₂; spend-all-tomorrow = Y₁ grown at r plus Y₂.\n\nIncomes only PLACE the line; r alone tilts it. Four questions, sixteen marks, one straight line.",
+      "graph": {
+        "nodes": [
+          { "id": "C2*", "x": 0, "y": 0, "h": "all-tomorrow corner (FV)" },
+          { "id": "C1*", "x": 4, "y": 4, "h": "all-today corner (PV)" },
+          { "id": "Y", "x": 2, "y": 2, "h": "endowment (Y₁, Y₂)" },
+          { "id": "m", "x": 1, "y": 1, "h": "slope −(1+r)" }
+        ],
+        "edges": ["C2*-C1*"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Meera's two summers",
+      "scenario": "MEERA",
+      "intro": "Build Meera's whole menu of consumption plans from one line.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Whatever she doesn't spend now rides forward: C₂ = —",
+          "opts": ["4200 + (3000 − C₁) × 1.05", "4200 + (3000 − C₁) ÷ 1.05"],
+          "ans": 0,
+          "reveal": "Unspent period-1 rupees GROW at (1 + r) — L1's FV move applied to the leftover. Dividing goes the wrong way in time."
+        },
+        {
+          "prompt": "So the line's slope is —",
+          "opts": ["−(1 + r) = −1.05", "−1/(1 + r) ≈ −0.95"],
+          "ans": 0,
+          "reveal": "One rupee less today buys 1.05 tomorrow — the gross rate IS the steepness; minus, because it's a trade-off. The reciprocal is the axes-swapped imposter."
+        },
+        {
+          "prompt": "Spend-it-all-TODAY corner: max C₁ = —",
+          "opts": ["3000 + 4200/1.05 = 3000 + 4000 = 7000", "3000 + 4200 = 7200"],
+          "ans": 0,
+          "reveal": "Borrowed rupees carry interest: next summer's ₹4,200 is worth only its [[present value]] today. Raw addition is the planted slip."
+        },
+        {
+          "prompt": "Spend-it-all-NEXT-SUMMER corner: max C₂ = —",
+          "opts": ["3000 × 1.05 + 4200 = 3150 + 4200 = 7350", "7000 — corners must match"],
+          "ans": 0,
+          "reveal": "Same wealth, different period's rupees: 7350/1.05 = 7000 ✓ — the two corners always agree through (1 + r)."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "scenario": "MEERA",
+      "hint": "Meera's market rate jumps to **40%**. Fill the new line's numbers.",
+      "cols": ["rate", "slope", "max C₁ (₹)"],
+      "rows": [
+        ["r = 5% (the worked line)", "-1.05", "7000"],
+        ["r = 40%", { "ans": -1.4 }, { "ans": 6000 }]
+      ],
+      "bank": ["-1.4", "-0.71", "6000", "7200"],
+      "expl": "Slope = −(1 + r) = −1.4 — only r tilts the line. Max C₁ = 3000 + 4200/1.4 = 3000 + 3000 = 6000: the borrow-everything corner SHRANK because borrowing got dearer. −0.71 is the axes-swapped reciprocal; 7200 forgets that borrowed rupees carry interest."
+    },
+    {
+      "t": "contrast",
+      "hint": "A classmate's plot shows a [[budget line]] with slope **−1.35**, incomes unknown. Tap what you can conclude.",
+      "a": { "txt": "r = 35% — read it straight off −(1 + r) = −1.35", "ok": true },
+      "b": { "txt": "nothing yet — you need the two incomes first", "ok": false },
+      "expl": "The slope alone pins the rate: 1 + r = 1.35 → r = 35%. Incomes place the line's corners but never touch its tilt — so 'insufficient information' is exactly wrong, and the paper knows you'll reach for it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q267"],
+      "q": "Shyam earns Rs **10,000** in period 1 and Rs **12,000** in period 2, spending his earnings on consumption in both periods. Prices of consumption are the same in both periods (equal to 1). If the prevailing interest rate is **10%**, then the slope of the intertemporal budget constraint is",
+      "opts": ["1.10", "0.91", "-0.91", "-1.10"],
+      "ans": 3,
+      "expl": "C₂ = 12,000 + (10,000 − C₁)(1.10), so slope = −(1 + r) = **−1.10**. Positive 1.10 would mean more consumption in BOTH periods at once — impossible for a budget line; ±0.91 is the reciprocal 1/1.10, the axes-swap. The incomes never enter the slope — they only place the line."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q125"],
+      "q": "Ramesh earns Rs **100** in period 1 and Rs **150** in period 2, spending on consumption in both periods. Prices of the consumption good are the same in both periods (equal to 1). If the prevailing interest rate is **25%**, then the slope of the intertemporal budget constraint is",
+      "opts": ["1.25", "0.80", "-0.80", "-1.25"],
+      "ans": 3,
+      "expl": "Same recipe, new digits: slope = −(1 + r) = **−1.25**. ±0.80 is the reciprocal −1/1.25 — the axes-swapped imposter again — and +1.25 fails the more-of-both test. The 100 and 150 are scenery; only r tilts the line."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q59"],
+      "q": "Two periods; prices of the consumption good are the same (equal to 1) in both. You earn Rs **10,000** in period 1 and Rs **12,000** in period 2, and each period's spending equals that period's earnings. If the slope of the intertemporal budget constraint is **−1.12**, what is the prevailing interest rate?",
+      "opts": ["10%", "12%", "15%", "Insufficient information"],
+      "ans": 1,
+      "expl": "Run the slope backwards: −(1 + r) = −1.12 → r = **12%**. The incomes are planted scenery — the ratio 1.2 and the gap 2,000 invite fake arithmetic, but the slope ALONE pins r, so 'Insufficient information' is precisely wrong. 10% and 15% would need slopes of −1.10 and −1.15."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q16"],
+      "q": "Sahil earns Rs **50,000** in period 1 and Rs **60,000** in period 2. The interest rate is **20%**. What is the maximum consumption Sahil can have in period 1 (if he consumes nothing in period 2)?",
+      "opts": ["Rs 1,10,000", "Rs 1,00,000", "Rs 95,000", "Rs 50,000"],
+      "ans": 1,
+      "expl": "The borrow-everything corner: max C₁ = Y₁ + Y₂/(1 + r) = 50,000 + 60,000/1.20 = 50,000 + 50,000 = **Rs 1,00,000**. 1,10,000 adds the incomes raw — but borrowed rupees carry interest, so ₹60,000 tomorrow is only ₹50,000 today; 50,000 pretends no borrowing exists. Check: he'd owe 50,000 × 1.20 = 60,000, exactly his period-2 income — nothing left, as the stem demands."
+    }
+  ]
+}

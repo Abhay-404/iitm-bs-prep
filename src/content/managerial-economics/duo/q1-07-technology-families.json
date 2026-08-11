@@ -1,0 +1,264 @@
+{
+  "id": "me-q1-technology-families",
+  "title": "Swap rates, roots, and p + q",
+  "sub": "technology families · MP from exponents · returns to scale",
+  "marks": "9 marks over 4 of 5 sittings · all 1-mark MCQs",
+  "glyph": "🏭",
+  "appearances": 9,
+  "terms": ["isoquant", "MRTS", "perfect substitutes", "Leontief", "Cobb-Douglas", "returns to scale"],
+  "gloss": {
+    "production function": ["PRODUCTION FUNCTION — q = F(L, K): the recipe turning labour L and capital K into the maximum output q", "Feed in workers and machines; it tells you how much you can make. From L5."],
+    "isoquant": ["ISOQUANT — the curve of ALL (L, K) mixes that produce the same output", "Iso = same, quant = quantity: every point on one curve bakes the same number of biscuits."],
+    "MRTS": ["MRTS — MARGINAL RATE OF TECHNICAL SUBSTITUTION: how much K you can give up per extra unit of L, output held fixed (the isoquant's slope)", "The swap rate between inputs. Fixed swap rate = straight isoquant; changing swap rate = curved."],
+    "perfect substitutes": ["PERFECT SUBSTITUTES / LINEAR — q = aL + bK: inputs trade at ONE fixed rate everywhere; straight-line isoquants", "Either input does the job at a fixed exchange rate — like solar units and grid units."],
+    "Leontief": ["LEONTIEF / PERFECT COMPLEMENTS — q = min(aL, bK): inputs used in a rigid recipe; L-shaped isoquants", "One driver per auto: an extra unit of either input ALONE adds zero output."],
+    "Cobb-Douglas": ["COBB-DOUGLAS — q = A·L^a·K^b: smooth substitution whose swap rate CHANGES along the isoquant", "The in-between: you can swap, but each swap costs more than the last — curved isoquants."],
+    "marginal product": ["MARGINAL PRODUCT (MP_L, MP_K) — the extra output from ONE more unit of one input, the other held fixed (from L5)", "Add one worker, count the extra plates — machines untouched."],
+    "returns to scale": ["RETURNS TO SCALE — what output does when ALL inputs are scaled by the same factor t", "Double the whole factory: output exactly doubles (constant), more (increasing), or less (decreasing)?"]
+  },
+  "scenarios": {},
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a tiffin van needs exactly one driver. The owner hires a SECOND driver for the same van, same shift. Do daily deliveries rise?",
+      "opts": ["Yes — two drivers, more trips", "No — the second driver just rides along"],
+      "ans": 1,
+      "expl": "One van, one steering wheel — the extra driver adds zero. Some technologies are rigid recipes; others let inputs cover for each other. The exam hands you one sentence about a firm and asks which world it lives in — and this chapter's nine marks span four of the five sittings."
+    },
+    {
+      "t": "story",
+      "title": "Three factory personalities",
+      "text": "L5 measured one worker's [[marginal product]]. This chapter asks a different question about the [[production function]]: can inputs REPLACE each other?\n\nDraw one [[isoquant]] — every (L, K) mix yielding the same output. Its slope is the [[MRTS]]: the swap rate between inputs. Three personalities exist. A swap rate fixed EVERYWHERE → straight isoquants, [[perfect substitutes]]: $q = aL + bK$. A rigid recipe with no swaps at all → L-shaped isoquants, [[Leontief]]: $q = \\min(aL, bK)$. And the smooth in-between, [[Cobb-Douglas]] $q = A\\,L^{a}K^{b}$, where swapping works but the rate changes as you slide along the curve.\n\nThe exam gives one sentence about a firm and asks which personality fits. A single word — 'always', 'exactly' — decides.",
+      "graph": {
+        "nodes": [
+          { "id": "s1", "x": 0, "y": 0.2 },
+          { "id": "s2", "x": 1.6, "y": 2, "h": "linear — straight" },
+          { "id": "l1", "x": 2.6, "y": 0.2 },
+          { "id": "l2", "x": 2.6, "y": 1.4, "h": "Leontief — L-shape" },
+          { "id": "l3", "x": 4, "y": 1.4 },
+          { "id": "c1", "x": 4.8, "y": 0.2 },
+          { "id": "c2", "x": 5.2, "y": 1.2 },
+          { "id": "c3", "x": 6, "y": 2, "h": "Cobb-Douglas — curved" }
+        ],
+        "edges": ["s1-s2", "l1-l2", "l2-l3", "c1-c2", "c2-c3"]
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "Five setups. **Tap every one where inputs can replace each other at all.**",
+      "items": [
+        { "txt": "🫖 the house blend accepts 2 kg of tea for 1 kg of coffee, in any amounts", "ok": true },
+        { "txt": "🛺 one driver per auto — a second driver just waits", "ok": false },
+        { "txt": "⚡ the plant runs on any mix of solar and grid units", "ok": true },
+        { "txt": "🧵 each sewing machine needs exactly two tailors", "ok": false },
+        { "txt": "👨‍🍳 cooks can cover for a tandoor, but each extra swap costs more cooks", "ok": true }
+      ],
+      "expl": "The blend and the power mix swap at one fixed rate — [[perfect substitutes]]. The cooks-for-tandoor deal also swaps, but at a worsening rate — [[Cobb-Douglas]] territory. The auto and the sewing machines are rigid recipes: [[Leontief]], where an extra unit of one input alone adds ZERO."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each factory. The test: **does the swap rate stay fixed, change, or not exist?**",
+      "buckets": ["linear — fixed swap rate", "Cobb-Douglas — changing swap rate", "Leontief — no swaps"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🥤 3 helpers always replace 1 juicer machine, at any staffing level", "k": 0 },
+        { "txt": "🖨️ every printer needs exactly one operator", "k": 2 },
+        { "txt": "🏭 machines can be swapped for workers, but each removal costs more workers than the last", "k": 1 },
+        { "txt": "🚜 diesel and electric tractors do the same job at one fixed rate", "k": 0 },
+        { "txt": "🍽️ two dishwashers per sink — no other combination produces", "k": 2 },
+        { "txt": "🧮 the trade-off depends on how many workers you already employ", "k": 1 }
+      ],
+      "expl": "Fixed rate anywhere = linear; changing rate = [[Cobb-Douglas]]; no rate at all = [[Leontief]]. 'Always' and 'at any level' are the linear fingerprints; 'exactly N per machine' is the recipe fingerprint. A rate that depends on where you stand is the [[MRTS]] moving — Cobb-Douglas can never honour an 'always'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q167", "managerial-economics-quiz-1-2026-jan-q3"],
+      "q": "A firm can always trade **three units of labour** for **one unit of capital** and still keep output constant. The production technology for this firm can most suitably be represented by",
+      "opts": ["Cobb-Douglas production function", "Leontief production function", "Linear production function", "None of these"],
+      "ans": 2,
+      "expl": "'ALWAYS three-for-one' pins the [[MRTS]] at a constant — straight isoquants, [[perfect substitutes]]: linear, e.g. q = L + 3K. [[Cobb-Douglas]]'s swap rate changes along the curve, so it can never honour 'always'; [[Leontief]] forbids swapping entirely. Word-for-word repeat across 2024-May and 2026-Jan."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q168", "managerial-economics-quiz-1-2026-jan-q4"],
+      "q": "A firm finds that it requires **exactly two full-time workers** to operate **each piece of machinery** in the factory. The production technology for this firm can most suitably be represented by",
+      "opts": ["Cobb-Douglas production function", "Leontief production function", "Linear production function", "None of these"],
+      "ans": 1,
+      "expl": "A rigid 2:1 recipe means NO substitution: $q = \\min(L/2, K)$, L-shaped isoquants — [[Leontief]]. A seventh worker on three machines adds zero: min(3.5, 3) = 3. Linear would let workers alone produce with no machines; [[Cobb-Douglas]] would allow smooth swapping. Paired with the 3-for-1 linear twin in both sittings."
+    },
+    {
+      "t": "story",
+      "title": "Read the exponent, not the story",
+      "text": "Same functions, second dial: add one more unit of ONE input and watch its [[marginal product]].\n\nYou never need the whole function — only the EXPONENT that input carries. Power 1 (a linear term like 2K): constant MP, every unit adds its coefficient. Power between 0 and 1 (like $L^{1/2}$): positive but DIMINISHING — each unit adds less than the last. Power above 1: increasing MP.\n\nThe papers weaponise this with a variable swap: one sitting hangs the square root on L, the next hangs it on K — over the SAME option list. Find which input carries the root before you read a single option."
+    },
+    {
+      "t": "chunks",
+      "hint": "Fresh function. **Tap the term whose input has a diminishing marginal product.**",
+      "pre": "q =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "10L^{1/2}", "ok": true },
+        { "txt": "+\\; 2K", "ok": false }
+      ],
+      "expl": "The ½ power is the flattener: each extra L adds less — MP falls as L grows. The 2K term hands over exactly 2 per unit, forever: power 1, constant [[marginal product]]. Below 1 diminishes; exactly 1 stays flat; above 1 grows."
+    },
+    {
+      "t": "worked",
+      "h": "The exponent machine",
+      "intro": "Fresh function: $q = 10L^{1/2} + 2K$. A [[marginal product]] is just: what does ONE more unit add?",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "MP of the $10L^{1/2}$ term — bring the power down:",
+          "opts": ["$10 \\times \\tfrac{1}{2}\\, L^{-1/2} = 5/\\sqrt{L}$", "$10\\, L^{-1/2} = 10/\\sqrt{L}$"],
+          "ans": 0,
+          "reveal": "Multiply by the old power (½), then drop the power by one: MP_L = 5/√L."
+        },
+        {
+          "prompt": "So at L = 1, 4, 25, MP_L reads —",
+          "opts": ["5, 2.5, 1 — shrinking", "5, 5, 5 — flat"],
+          "ans": 0,
+          "reveal": "√L grows, so 5/√L falls. A power between 0 and 1 always means diminishing MP."
+        },
+        {
+          "prompt": "The 2K term: MP_K is —",
+          "opts": ["2, at every K", "falling as K grows"],
+          "ans": 0,
+          "reveal": "Power 1 = constant MP: each unit of K adds exactly its coefficient, 2."
+        },
+        {
+          "prompt": "Swap the root: $q = 10K^{1/2} + 2L$. The falling MP now belongs to —",
+          "opts": ["K", "L"],
+          "ans": 0,
+          "reveal": "Whichever input CARRIES the root owns the diminishing MP — the papers flip this between sittings."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "One term at a time. **Sort by the exponent the input carries.**",
+      "buckets": ["constant MP", "diminishing MP", "increasing MP"],
+      "mode": "tap",
+      "items": [
+        { "txt": "input enters as $7L$", "k": 0 },
+        { "txt": "input enters as $L^{0.5}$", "k": 1 },
+        { "txt": "input enters as $K^{2}$", "k": 2 },
+        { "txt": "input enters as $K^{0.9}$", "k": 1 },
+        { "txt": "input enters as $3K$", "k": 0 }
+      ],
+      "expl": "Power 1 → constant; between 0 and 1 → diminishing; above 1 → increasing. $K^{0.9}$ is the planted one — 0.9 flirts with 1, but any power below 1 still diminishes. Coefficients never vote; only the exponent speaks."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q166"],
+      "q": "For the production function $q = 4L^{1/2} + 4K$ —",
+      "opts": ["Both MPL and MPK are constant", "MPL is increasing but MPK is constant", "MPL is decreasing and MPK is constant", "Both MPL and MPK are decreasing"],
+      "ans": 2,
+      "expl": "The root rides on L: MP_L = 2/√L — 2, 1, 0.5 at L = 1, 4, 16, shrinking. K enters at power 1, so MP_K sits flat at 4. Diminishing needs a power below 1; constant needs exactly 1."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-jan-q2"],
+      "q": "For the production function $q = 4K^{1/2} + 4L$ —",
+      "opts": ["Both MPL and MPK are constant", "MPK is decreasing but MPL is constant", "MPL is decreasing and MPK is constant", "Both MPL and MPK are decreasing"],
+      "ans": 1,
+      "expl": "The root moved to K: MP_K = 2/√K falls while MP_L stays flat at 4 — the mirror verdict of 2024-May. That sitting's correct sentence ('MPL decreasing, MPK constant') still sits in this list — now as the trap. Read which input CARRIES the root, then answer."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q2"],
+      "q": "For the production function $q = 5L^{1/2}K^{1/2}$ —",
+      "opts": ["Both MPL and MPK are constant", "MPL is increasing but MPK is constant", "MPL is decreasing and MPK is constant", "Both MPL and MPK are decreasing"],
+      "ans": 3,
+      "expl": "Now BOTH inputs carry the ½ power: MP_L = 2.5√(K/L) and MP_K = 2.5√(L/K) each fall as their own input grows. The half-right option — 'MPL decreasing and MPK constant' — dies because K's exponent is also below 1. Park one fact for the next act: those exponents sum to 1."
+    },
+    {
+      "t": "story",
+      "title": "Scale everything, then read p + q",
+      "text": "Final dial: [[returns to scale]] — scale ALL inputs at once by a factor t.\n\nFor [[Cobb-Douglas]] $F(K, L) = K^{p}L^{q}$ the algebra collapses to one number: $F(tK, tL) = t^{p+q}\\, F(K, L)$. The exponent SUM is the whole verdict. p + q = 1: output scales exactly with inputs — constant returns. p + q > 1: increasing. p + q < 1: decreasing.\n\nKeep the dials apart: returns to scale move ALL inputs together; a [[marginal product]] moves ONE input alone. p = q = ½ delivers constant returns AND diminishing marginal products — no contradiction. The exam's wrong options are built by fusing the two dials or flipping an inequality."
+    },
+    {
+      "t": "worked",
+      "h": "Double everything",
+      "intro": "Fresh function: $F(K, L) = K^{0.3}L^{0.7}$. Scale EVERYTHING by t and watch what factors out.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "$F(tK, tL) = (tK)^{0.3}(tL)^{0.7}$ collects into —",
+          "opts": ["$t^{0.3} \\cdot t^{0.7} = t^{1}$ times F", "$t^{0.3 \\times 0.7} = t^{0.21}$ times F"],
+          "ans": 0,
+          "reveal": "Exponents ADD when powers of t multiply: t^{p+q}. The sum p + q is the whole verdict."
+        },
+        {
+          "prompt": "p + q = 1, so doubling every input (t = 2) —",
+          "opts": ["exactly doubles output", "more than doubles output"],
+          "ans": 0,
+          "reveal": "t¹ = t: constant returns to scale. More than double needs p + q > 1; less needs p + q < 1."
+        },
+        {
+          "prompt": "Check it: at K = L = 1, F = 1. At K = L = 2, F = —",
+          "opts": ["$2^{0.3} \\cdot 2^{0.7} = 2$", "$4$"],
+          "ans": 0,
+          "reveal": "2^{0.3+0.7} = 2^1 = 2. Doubled inputs, exactly doubled output."
+        },
+        {
+          "prompt": "Same function, K frozen, L alone rising: MP_L —",
+          "opts": ["falls — 0.7 is below 1", "stays constant — the function is CRS"],
+          "ans": 0,
+          "reveal": "Scale verdicts (ALL inputs) and MP verdicts (ONE input) are separate dials — this function has both CRS and diminishing MPs."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Add the exponents. **Sort each function by p + q against 1.**",
+      "buckets": ["constant returns", "increasing returns", "decreasing returns"],
+      "mode": "tap",
+      "items": [
+        { "txt": "$K^{0.25}L^{0.75}$", "k": 0 },
+        { "txt": "$K^{0.3}L^{0.4}$", "k": 2 },
+        { "txt": "$K^{0.6}L^{0.6}$", "k": 1 },
+        { "txt": "$K^{1.2}L^{0.3}$", "k": 1 },
+        { "txt": "$K^{0.5}L^{0.4}$", "k": 2 }
+      ],
+      "expl": "Sums: 0.25+0.75 = 1 (constant); 0.6+0.6 = 1.2 and 1.2+0.3 = 1.5 (increasing); 0.3+0.4 = 0.7 and 0.5+0.4 = 0.9 (decreasing). Sums below 1 are DECREASING — the papers love planting 'increasing if p + q < 1'. The split between p and q is noise; only the sum votes."
+    },
+    {
+      "t": "contrast",
+      "hint": "One is a returns-to-scale fact, one a marginal-product fact. **Tap the returns-to-scale one.**",
+      "a": { "txt": "🏭 double BOTH machines and workers — output exactly doubles", "ok": true },
+      "b": { "txt": "👷 machines fixed; each extra worker adds less than the one before", "ok": false },
+      "expl": "Doubling BOTH inputs is a [[returns to scale]] statement — every dial turned together. The fixed-machines line is a [[marginal product]] statement — one input moves alone. p = q = ½ makes both true at once, which is why exam options fusing the two dials can't be judged by feel."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q3"],
+      "q": "The [[Cobb-Douglas]] production function $F(K, L) = K^{p}L^{q}$",
+      "opts": ["Never exhibits decreasing returns to scale", "Shows constant returns to scale if p+q=1", "Shows increasing returns to scale if p+q<1", "Has constant marginal product of capital"],
+      "ans": 1,
+      "expl": "$F(tK, tL) = t^{p+q}F(K, L)$, so p + q = 1 scales output exactly with inputs: constant returns. 'Increasing if p + q < 1' flips the inequality — sums below 1 are DECREASING; 'never decreasing' dies at p = q = 0.3; constant MP_K would need p = 1. The sum decides scale; single exponents decide MPs."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q226"],
+      "q": "The Cobb-Douglas production function $F(K, L) = K^{p}L^{q}$",
+      "opts": ["May exhibit constant returns to scale", "Shows Increasing returns to scale if p + q = 1", "Has constant marginal product of labour", "Has constant marginal product of capital"],
+      "ans": 0,
+      "expl": "p and q are free, so the function MAY hit constant returns — exactly when p + q = 1; nothing stronger can be claimed. 'Increasing returns if p + q = 1' is the planted flip: that sum gives CONSTANT returns. Constant MP_L or MP_K would need q = 1 or p = 1, never asserted — the hedged option beats every unconditional one.",
+      "why": {
+        "q": "Why-check — 'MAY exhibit constant returns' wins because:",
+        "opts": ["with p + q = 1 it can — nothing guarantees it always does", "Cobb-Douglas always has constant returns to scale"],
+        "ans": 0,
+        "txt": "exactly — the hedge matches the freedom left in p and q."
+      }
+    }
+  ]
+}

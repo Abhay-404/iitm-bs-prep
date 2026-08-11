@@ -1,0 +1,330 @@
+{
+  "id": "st-q2-inactive-clause-pairs",
+  "title": "When a clause cannot matter",
+  "sub": "ICC mirror · GICC vs RICC · the infeasible side",
+  "marks": "5–6 marks/Q · asked in all 5 papers",
+  "glyph": "🎭",
+  "appearances": 6,
+  "terms": [
+    "inactive clause coverage",
+    "GICC",
+    "RICC",
+    "infeasible"
+  ],
+  "gloss": {
+    "predicate": [
+      "PREDICATE — the whole true/false expression a decision tests",
+      "Clauses glued with ∧ (and), ∨ (or), ¬ (not) — like (a ∧ c) ∨ ¬b."
+    ],
+    "clause": [
+      "CLAUSE — one atomic condition inside a predicate",
+      "a, x < y, z == 0 — a piece with no ∧, ∨ or ¬ of its own."
+    ],
+    "major clause": [
+      "MAJOR CLAUSE — the clause currently under the spotlight",
+      "Each clause takes a turn being tested; the one on duty is the major."
+    ],
+    "minor clause": [
+      "MINOR CLAUSE — every other clause while one is major",
+      "The supporting cast: you set THEIR values to stage the test."
+    ],
+    "determination": [
+      "DETERMINATION (p_x = T) — clause x determines p: flipping x flips p",
+      "With the minors held still, x is in charge. Papers print this as the p_a, p_b, p_c columns."
+    ],
+    "active clause coverage": [
+      "ACC — minors chosen so the major DETERMINES p, then the major flips",
+      "Prove the clause matters: flip it and p flips. CACC and RACC live there."
+    ],
+    "inactive clause coverage": [
+      "ICC — minors chosen so the major does NOT determine p (p_x = F)",
+      "Prove the clause can't matter: flip it while masked and p must not move."
+    ],
+    "GICC": [
+      "GICC — General ICC: the minor clauses MAY change across a pair",
+      "Only rules: major masked in both rows, major flips, p as required."
+    ],
+    "RICC": [
+      "RICC — Restricted ICC: minors take the SAME values in both rows of a pair",
+      "Freeze everything but the major. Flip only it; p must hold."
+    ],
+    "infeasible": [
+      "INFEASIBLE — a test requirement no input can ever satisfy",
+      "The logic itself forbids it: masking a clause can force p, emptying one whole side."
+    ]
+  },
+  "scenarios": {
+    "MASK": "Fresh practice predicate:\n`p = (a ∧ b) ∨ c`\n`#  a  b  c |  p  p_a  p_c`\n`1  T  T  T |  T   F    F`\n`2  T  T  F |  T   T    F`\n`3  T  F  T |  T   F    T`\n`4  T  F  F |  F   F    T`\n`5  F  T  T |  T   F    T`\n`6  F  T  F |  F   T    T`\n`7  F  F  T |  T   F    T`\n`8  F  F  F |  F   F    T`"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Prove it can't matter",
+      "text": "Last lesson, [[active clause coverage]] proved a [[clause]] matters: flip it, and the [[predicate]] p flips too. [[inactive clause coverage]] is the mirror — prove the clause CANNOT matter. Set the [[minor clause]]s so the [[major clause]] is masked ([[determination]] switched off: its $p_x$ column reads F), flip the major, and p must sit still.\n\nOne masked flip isn't enough: ICC wants it witnessed twice — once while p = T, and once while p = F.\n\nTwo flavours split on the minors. [[RICC]] — restricted — freezes them: same minor values in both rows, only the major moves. [[GICC]] — general — lets them drift. Five sittings out of five pay 5–6 marks for reading this off a truth table."
+    },
+    {
+      "t": "tablefill",
+      "hint": "p = (a ∧ b) ∨ c. Partner rows flip only c (1↔2, 3↔4). p changed ⇒ c determines. **Fill the p_c cells.**",
+      "cols": ["#", "a", "b", "c", "p", "$p_c$"],
+      "rows": [
+        ["1", "T", "T", "T", "T", { "ans": "F" }],
+        ["2", "T", "T", "F", "T", { "ans": "F" }],
+        ["3", "T", "F", "T", "T", { "ans": "T" }],
+        ["4", "T", "F", "F", "F", "T"],
+        ["5", "F", "T", "T", "T", "T"],
+        ["6", "F", "T", "F", "F", "T"],
+        ["7", "F", "F", "T", "T", "T"],
+        ["8", "F", "F", "F", "F", "T"]
+      ],
+      "bank": ["T", "F", "T", "F"],
+      "expl": "Flip c and p never moved across rows 1–2, so $p_c$ = F there — c is masked. Across rows 3–4 it dragged p from T to F, so $p_c$ = T. Only rows 1 and 2 mask c — remember that duo, every ICC question starts by finding it."
+    },
+    {
+      "t": "taps",
+      "hint": "Same predicate p = (a ∧ b) ∨ c, no $p_c$ column now. **Tap every row where c is masked** — flipping c can't move p.",
+      "items": [
+        { "txt": "row 1 — a=T, b=T, c=T", "ok": true },
+        { "txt": "row 2 — a=T, b=T, c=F", "ok": true },
+        { "txt": "row 3 — a=T, b=F, c=T", "ok": false },
+        { "txt": "row 5 — a=F, b=T, c=T", "ok": false },
+        { "txt": "row 8 — a=F, b=F, c=F", "ok": false }
+      ],
+      "expl": "c is masked exactly when the other disjunct a ∧ b is already T — rows 1 and 2 only, where p = T whatever c does. Row 3 is the bait: a = T alone is no mask — b = F kills a ∧ b, so c decides p there ($p_c$ = T). That 'looks masked' row is the exam's favourite plant."
+    },
+    {
+      "t": "contrast",
+      "scenario": "MASK",
+      "hint": "Full table now visible. Major clause c. **Tap the genuine RICC pair.**",
+      "a": { "txt": "rows (1, 2)", "ok": true },
+      "b": { "txt": "rows (3, 4)", "ok": false },
+      "expl": "(3,4) flips c with minors frozen — but $p_c$ = T there and p moves T→F: that is an ACTIVE pair, RACC bait dressed as ICC. A [[RICC]] pair starts at $p_c$ = F: rows 1 and 2, minors a=b=T frozen, p steady at T."
+    },
+    {
+      "t": "classify",
+      "scenario": "MASK",
+      "hint": "Major a now, p = T pairs only. Minors frozen → restricted; minors moved → general only. **Sort each pair.**",
+      "buckets": ["RICC", "GICC-only"],
+      "mode": "tap",
+      "items": [
+        { "txt": "(1, 5)", "k": 0 },
+        { "txt": "(1, 7)", "k": 1 },
+        { "txt": "(3, 7)", "k": 0 },
+        { "txt": "(3, 5)", "k": 1 }
+      ],
+      "expl": "Read b and c: (1,5) holds them at T,T and (3,7) at F,T — frozen, restricted. (1,7) and (3,5) let b drift mid-pair — legal for [[GICC]], never for [[RICC]]. Every restricted pair is also general; assuming the reverse is the exam's trap."
+    },
+    {
+      "t": "story",
+      "title": "The side that cannot exist",
+      "text": "Here is this chapter's signature move. To mask a clause you must rig the minors — and the rigging grips p itself.\n\nRoot ∨: masking a major that stands alone in its disjunct (a, or ¬a) needs some OTHER disjunct true. A true disjunct fires the whole ∨ — p is pinned T for as long as the mask holds, so 'masked, with p = F' describes a row that cannot exist. That requirement is [[infeasible]].\n\nRoot ∧: the mirror. The mask needs some other conjunct false, a false conjunct kills the ∧, and p is pinned F — now the p = T side is the empty one.\n\nEvery sitting hangs 5–6 marks here: say which side has pairs and which side is provably empty. For these lone majors, the root operator is the whole answer."
+    },
+    {
+      "t": "worked",
+      "h": "Forcing the mask",
+      "intro": "Masking a clause means rigging the minors — and the rigging grips p itself. Watch it on the two smallest predicates.",
+      "steps": [
+        {
+          "prompt": "p = a ∨ b, major a. a is masked only when —",
+          "opts": ["b = T — the other disjunct already wins", "b = F — the other disjunct steps aside"],
+          "ans": 0,
+          "reveal": "In an ∨, a determines p only when every other disjunct is F. Masked is the opposite: some other disjunct is T."
+        },
+        {
+          "prompt": "So b = T is forced. Then p = a ∨ T = —",
+          "opts": ["T, whatever a does", "it still depends on a"],
+          "ans": 0,
+          "reveal": "The mask pins p = T. 'Masked a with p = F' asks for a row that cannot exist — infeasible."
+        },
+        {
+          "prompt": "Mirror: p = a ∧ b, major a. The mask forces b = F, so p = —",
+          "opts": ["F, whatever a does", "T, whatever a does"],
+          "ans": 0,
+          "reveal": "An ∧ root pins p = F while the mask holds — the empty side flips with the root operator."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Mask the named major clause. **Which side of p stays feasible?**",
+      "buckets": ["only p = T pairs exist", "only p = F pairs exist"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "p = a ∨ b · major a", "k": 0 },
+        { "txt": "p = a ∧ b · major b", "k": 1 },
+        { "txt": "p = (a ∧ b) ∨ c · major c", "k": 0 },
+        { "txt": "p = a ∧ (b ∨ c) · major a", "k": 1 },
+        { "txt": "p = ¬a ∨ b · major b", "k": 0 }
+      ],
+      "expl": "Read the root: under ∨ the mask needs another disjunct T, which fires the ∨ — p pinned T; under ∧ it needs another conjunct F, which kills the ∧ — p pinned F. The ¬ on the last card changes nothing: masking b needs ¬a = T, and a true disjunct fires the ∨ all the same. Root first, everything else second."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 6 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q33"],
+      "q": "The method `compute(x, y, z)` sets `t = (x < y)`, then runs `if (t || z == 0) return x - y; else return x - z;`. Rewriting t in terms of inputs, find test sets satisfying RICC for p = (t || z == 0). Which statement is true?",
+      "opts": [
+        "Some feasible pairs exist when p = (t || z == 0) is true, and also some when p is false",
+        "We get some feasible pairs when p = (t || z == 0) is true, but no feasible pairs when p is false",
+        "We get some feasible pairs when p = (t || z == 0) is false, but no feasible pairs when p is true",
+        "No feasible pairs when p is true, and none when p is false"
+      ],
+      "ans": 1,
+      "hints": ["**Root is ∨** — masking either clause makes the other disjunct true", "A true disjunct pins p = T — which side goes empty?"],
+      "expl": "Root ∨: masking t forces z == 0 true, masking z == 0 forces t true — either way p is pinned T, so pairs exist only on the T side, like (x,y,z) = (1,2,0) with (2,1,0). p = F needs both clauses F — but then each clause determines p, nothing is masked, and the F side is [[infeasible]]. The 'only when false' option is what an ∧ root would give — the reversal trap."
+    },
+    {
+      "t": "worked",
+      "h": "Reading the paper's table",
+      "img": "/duo-assets/software-testing/2025T3-Quiz2_p7_e29f440635.jpeg",
+      "intro": "2025-Sep prints p = (b ∧ ¬c) ∨ ¬a with this table, many cells left blank. On these papers a blank cell means F.",
+      "steps": [
+        {
+          "prompt": "Row 1 has a=b=c=T and a blank p cell. So at row 1, p =",
+          "opts": ["F — blank means false", "unknown — the cell is missing"],
+          "ans": 0,
+          "reveal": "Check it: (T ∧ ¬T) ∨ ¬T = F ∨ F = F. Blanks are answers, not gaps."
+        },
+        {
+          "prompt": "Row 3 (a=T, b=F, c=T) shows $p_a$ = T. Flipping a there —",
+          "opts": ["flips p — a is ACTIVE, useless for ICC", "leaves p alone — a is masked"],
+          "ans": 0,
+          "reveal": "For ICC, hunt the rows whose $p_a$ cell is BLANK — those are the masked rows."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q38"],
+      "q": "p = (b ∧ ¬c) ∨ ¬a with the truth table above (blank = F). Which of the following is a RICC pair for clause a?",
+      "opts": [
+        "(1, 3) for p = F, no feasible pair for p = T",
+        "(1, 4) for p = F, no feasible pair for p = T",
+        "(2, 4) for p = T, no feasible pair for p = F",
+        "(2, 6) for p = T, no feasible pair for p = F"
+      ],
+      "ans": 3,
+      "hints": ["Filter first: rows where the **$p_a$ cell is blank**", "The mask needs b = T, c = F — pair those rows"],
+      "expl": "$p_a$ is blank only in rows 2 and 6 — there b = T, c = F, the disjunct b ∧ ¬c fires and a is masked. They flip a, keep minors b=T, c=F frozen, and hold p = T twice: a genuine RICC pair. The ∨ root pins the masked side to p = T, so no p = F pair can exist. Every other option contains a $p_a$ = T row — active bait."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q12"],
+      "q": "p = ¬c ∨ (a ∧ ¬b) with its truth table (blank = F). Which of the following is a RICC pair for clause c?",
+      "opts": [
+        "(2, 4) for p = T, no feasible pair for p = F",
+        "(3, 4) for p = T, no feasible pair for p = F",
+        "(1, 3) for p = F, no feasible pair for p = T",
+        "(1, 4) for p = F, no feasible pair for p = T"
+      ],
+      "ans": 1,
+      "hints": ["**$p_c$ = F** needs the other disjunct a ∧ ¬b true", "a = T, b = F — only two rows qualify"],
+      "expl": "Same recipe, new digits: $p_c$ = F only where a = T, b = F — rows 3 and 4. c flips between them, minors frozen, p = T in both; masking c fires the disjunct a ∧ ¬b, so the p = F side is empty. Row 2 has $p_c$ = T — the (2,4) option dies at the filter, and the p = F options claim the impossible side."
+    },
+    {
+      "t": "taps",
+      "scenario": "MASK",
+      "hint": "Major a again — ICC also demands the masked flip at p = F. **Tap every genuine RICC pair with p = F.**",
+      "items": [
+        { "txt": "(4, 8)", "ok": true },
+        { "txt": "(4, 6)", "ok": false },
+        { "txt": "(6, 8)", "ok": false },
+        { "txt": "(2, 6)", "ok": false }
+      ],
+      "expl": "Only (4,8): $p_a$ = F in both, a flips T→F, minors frozen at b=F, c=F, and p = F twice. Row 6 is active ($p_a$ = T) — (4,6) and (6,8) die at the filter, and (6,8) never even flips a. Here the p = F side EXISTS: a is not a whole arm of this ∨ — it hides inside a ∧ b — so the root rule stays silent, and the side must be derived from the table, never assumed."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q27"],
+      "q": "p = a ∧ ¬b ∧ (a ∨ c) with its truth table (blank = F). Identify the option that covers ALL the RICC pairs for clause a.",
+      "opts": [
+        "(3,7), (3,8), (4,7), (4,8)",
+        "No feasible pairs for p = T and (1,5), (1,6), (2,5), (2,6) for p = F",
+        "(3,4) for p = T and (1,2), (5,6), (7,8) for p = F",
+        "No feasible pairs for p = T and (1,5), (2,6) for p = F"
+      ],
+      "ans": 3,
+      "hints": ["**∧ root** — this time the mask pins p = F", "Masked rows are 1, 2, 5, 6 — now freeze the minors"],
+      "expl": "The ∧ root flips the feasible side: a ∧ ¬b ∧ (a ∨ c) simplifies to a ∧ ¬b, and masking a needs b = T — which kills ¬b and pins p = F. Masked rows are 1, 2, 5, 6; freeze the minors and only (1,5) and (2,6) survive. The four-pair option is [[GICC]] bait — (1,6) and (2,5) move c, which restricted forbids. The (3,…)/(4,…) rows carry $p_a$ = T — active bait."
+    },
+    {
+      "t": "story",
+      "title": "One pair, two names — a knife",
+      "text": "2025-May pulls a sly one: first it asks for a GICC pair, then for ALL RICC pairs — same predicate (a ∧ c) ∨ ¬b, same clause b. Different answers? No. Masking b forces a = c = T, so the mask pins every minor by itself: only two rows qualify, their minors already match, and the lone general pair is automatically restricted. **When the mask fixes all the minors, GICC = RICC.**\n\nAnd carry this knife into every ICC question: option lists adore ACTIVE rows. Read the $p_x$ column FIRST and strike any pair touching a $p_x$ = T row — half the list dies before you think. Filter, then pair, then feasibility."
+    },
+    {
+      "t": "compare",
+      "scenario": "MASK",
+      "q": "Major c on the practice table — its masked rows are 1 and 2 only. Count the p = T pairs:",
+      "a": "GICC p = T pairs",
+      "b": "RICC p = T pairs",
+      "ans": "=",
+      "expl": "Both counts are 1 — the only possible pair is (1,2), and its minors are already frozen (a=b=T in both), so the general pair is automatically restricted. The mask c needed — a ∧ b = T — pinned every minor. That is exactly when [[GICC]] = [[RICC]]."
+    },
+    {
+      "t": "taps",
+      "scenario": "MASK",
+      "hint": "Option-killing drill for major a: **tap only the pairs where BOTH rows have $p_a$ = F.**",
+      "items": [
+        { "txt": "(1, 5)", "ok": true },
+        { "txt": "(2, 6)", "ok": false },
+        { "txt": "(4, 8)", "ok": true },
+        { "txt": "(1, 2)", "ok": false }
+      ],
+      "expl": "Rows 2 and 6 carry $p_a$ = T, so (2,6) and (1,2) are dead before minors or p are even read. (1,5) and (4,8) survive the filter — and (4,8) is a p = F pair, which THIS predicate happens to allow. On the real paper this one move deletes half the options in seconds."
+    },
+    {
+      "t": "chunks",
+      "hint": "2025-May's predicate. **Tap the piece that must be TRUE to mask b.**",
+      "pre": "p =",
+      "multi": false,
+      "chunks": [
+        { "txt": "(a ∧ c)", "ok": true },
+        { "txt": "∨", "ok": false },
+        { "txt": "¬b", "ok": false }
+      ],
+      "expl": "b lives in ¬b, so b is masked when the OTHER disjunct a ∧ c is T — which also fires the ∨ and pins p = T. The mask forces a = c = T: every minor pinned, and the p = F side is dead before you even open the table."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q26"],
+      "q": "p = (a ∧ c) ∨ ¬b with the truth table above (blank = F). Which of the following is a GICC pair for clause b?",
+      "opts": [
+        "(1, 3) for p = T, no feasible pair for p = F",
+        "(1, 4) for p = T, no feasible pair for p = F",
+        "(2, 5) for p = F, no feasible pair for p = T",
+        "(2, 6) for p = F, no feasible pair for p = T"
+      ],
+      "ans": 0,
+      "hints": ["Mask b: **a ∧ c must be T**", "Only rows 1 and 3 have a = c = T"],
+      "expl": "$p_b$ = F only where a ∧ c = T — rows 1 and 3; b flips between them and p = T in both. The ∨ root pins the masked side to p = T, so the two p = F options are backwards. Row 4 carries $p_b$ = T — (1,4) dies at the filter. General lets minors roam, but with only two masked rows there is nowhere to roam."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q27"],
+      "q": "p = (a ∧ c) ∨ ¬b, same truth table (blank = F). Identify ALL the RICC pairs for clause b.",
+      "opts": [
+        "(2, 6) for p = F, no feasible pair for p = T",
+        "(1, 4) for p = T, no feasible pair for p = F",
+        "(1, 3) for p = T, no feasible pair for p = F",
+        "(2, 5) for p = F, no feasible pair for p = T"
+      ],
+      "ans": 2,
+      "hints": ["Same masked rows as before — **do the minors differ at all?**"],
+      "expl": "Only rows 1 and 3 have $p_b$ = F, and their minors already match — a = c = T was forced by the mask — so the restriction adds nothing: (1,3) again, p = T only. Restricted equals general whenever the mask pins every minor. The p = F options recycle active rows 2, 5, 6 — the $p_x$ filter kills them on sight.",
+      "why": {
+        "q": "Quick why-check — GICC and RICC agreed here because:",
+        "opts": [
+          "the mask forced a = c = T, leaving no minor free to differ",
+          "GICC and RICC always give the same pairs"
+        ],
+        "ans": 0,
+        "txt": "exactly — when the mask pins every minor, restricted = general. 2025-Jan's a ∧ ¬b left c free, and there they differed."
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+---
+id: q1-l6-mrts
+title: MRTS — the isoquant slope
+exam: Quiz-1
+week: 5
+order: 6
+marksPerSitting: 0.2
+recurs: "1/5"
+concept: mrts
+prereqs: [q1-l5-technology-families]
+questionIds:
+  - managerial-economics-quiz-1-2026-jan-q19
+glossary:
+  - term: MRTS
+    gloss: How much capital you can drop when you add one more worker, output unchanged.
+  - term: isoquant
+    gloss: A line joining every input combination that makes the same output.
+  - term: marginal product
+    gloss: The extra output from one more unit of an input, everything else unchanged.
+  - term: diminishing MRTS
+    gloss: Each extra worker lets you release less capital than the worker before did.
+---
+
+<Hook>
+The cooking gas agency delivers cylinders to the fourth floor. It has two loaders
+and one hand-trolley on hire. Put one more loader on the job and you can send
+part of the trolley back — same cylinders delivered, less rent paid. *How much*
+trolley you can send back is the whole idea of this lesson.
+</Hook>
+
+<Idea>
+<T>MRTS</T> is the swap rate between two inputs that keeps output exactly where
+it is, and it is nothing more than the ratio of the two marginal products:
+$$MRTS_{L,K} = -\frac{\Delta K}{\Delta L} = \frac{MP_L}{MP_K}$$
+It is also the steepness of the <T>isoquant</T>. This lesson is worth about a
+fifth of a mark on its own — and it is the hinge of cost minimisation, which is
+worth seven. Getting it upside down there costs the whole block.
+</Idea>
+
+<Recipe title="MRTS without turning it upside down">
+1. Read the phrase in the stem: "MRTS **of A for B**". A is the input you are
+   *adding*, B is the one you are *giving up*.
+2. The first-named input's <T>marginal product</T> goes on **top**. So
+   $MRTS_{L,K} = MP_L / MP_K$ — labour named first, MPL upstairs.
+3. Rearrange for whichever piece is missing: $MP_K = MP_L / MRTS$, or
+   $MP_L = MRTS \times MP_K$.
+4. Check on the isoquant before you write the answer. Adding one unit of A gains
+   $MP_A$ of output; giving up $MRTS$ units of B loses $MRTS \times MP_B$. Those
+   two must cancel, or you have left the isoquant.
+5. Read the number as a sentence: $MRTS = 1/4$ says one extra labour-hour buys
+   back only a quarter of a machine-hour, so machines are the more productive
+   input here.
+6. Its behaviour names the technology, backwards from the last lesson: constant
+   MRTS is linear, zero-or-infinite is Leontief, <T>diminishing MRTS</T> is
+   Cobb-Douglas.
+7. **The bridge.** At the cost-minimising input mix, $MRTS = w/r$ — the swap rate
+   the technology offers you equals the swap rate the market charges you. Every
+   cost-minimisation question starts from that line.
+</Recipe>
+
+<Worked qid="managerial-economics-quiz-1-2026-jan-q19">
+The stem: the marginal product of labour in producing chips is 50 kg per hour,
+and the MRTS **of hours of labour for hours of machine capital** is $1/4$. Find
+MPK in kg per hour.
+
+**Step 1.** Labour is named first, so labour's marginal product goes on top:
+$$MRTS_{L,K} = \frac{MP_L}{MP_K}$$
+
+**Step 2.** Substitute the two given numbers.
+$$\frac{1}{4} = \frac{50}{MP_K}$$
+
+**Step 3.** Solve. $MP_K = 50 \div \tfrac14 = 50 \times 4 = \mathbf{200}$.
+
+**Step 4.** Run the isoquant check from the recipe. Add one labour-hour: output
+rises by 50 kg. Give up $1/4$ of a machine-hour: output falls by
+$\tfrac14 \times 200 = 50$ kg. Net change zero — you are still on the same
+isoquant, so 200 is right.
+
+Answer: **200** kg of chips per machine-hour.
+</Worked>
+
+<Trap>
+This one is a fill-in-the-blank, so the wrong answer is not printed for you — you
+write it yourself, and it is almost always **12.5**, from $50 \times \tfrac14$.
+Multiplying instead of dividing.
+
+It is tempting for a specific reason: the course notes write MRTS as
+$-MP_1/MP_2$ with the subscripts never explained, so which marginal product sits
+on top genuinely looks like a coin toss, and 12.5 comes out of a clean-looking
+calculation. Fix the orientation once — *the input named first in "MRTS of X for
+Y" is the one whose MP is on top* — and then let step 4 catch you anyway: if MPK
+were 12.5, giving up a quarter of a machine-hour would cost only 3.125 kg while
+the extra labour-hour added 50 kg. Output would leap by nearly 47 kg, so you
+would not be on one isoquant at all, and the question said output is held
+constant.
+
+The same inversion reappears in cost minimisation as $MRTS = r/w$ instead of
+$w/r$. It produces a confident, tidy, ten-times-wrong input bundle. Learn it here
+where it costs one mark, not there where it costs seven.
+</Trap>
+
+<Practice />

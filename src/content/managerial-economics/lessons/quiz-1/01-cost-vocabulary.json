@@ -1,0 +1,303 @@
+{
+  "id": "q1-l1-cost-vocabulary",
+  "title": "Cost vocabulary & sunk cost",
+  "exam": "Quiz-1",
+  "week": 1,
+  "order": 1,
+  "marksPerSitting": 4,
+  "recurs": "5/5",
+  "concept": "cost-vocabulary",
+  "prereqs": [],
+  "glossary": [
+    {
+      "term": "explicit cost",
+      "gloss": "Money that actually leaves your pocket and goes to somebody else."
+    },
+    {
+      "term": "implicit cost",
+      "gloss": "What a resource you already own could have earned you somewhere else."
+    },
+    {
+      "term": "opportunity cost",
+      "gloss": "The value of the best thing you gave up in order to do this instead."
+    },
+    {
+      "term": "sunk cost",
+      "gloss": "Money already spent that no future choice can bring back."
+    },
+    {
+      "term": "salvage value",
+      "gloss": "The part of an old spend you can still recover if you want to."
+    },
+    {
+      "term": "accounting profit",
+      "gloss": "Revenue minus explicit costs — the number a CA writes down."
+    },
+    {
+      "term": "economic profit",
+      "gloss": "Accounting profit minus implicit costs — the number an economist wants."
+    },
+    {
+      "term": "forgone earnings",
+      "gloss": "The pay you turned down by choosing this work over the other work."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "big": "4.0",
+      "text": "You run a snack delivery business on campus: students order online, you buy at the grocer, you deliver. To do it you turned down a dining-hall job paying 6 an hour. It ends in an argument about whether you made money."
+    },
+    {
+      "kind": "teach",
+      "text": "First, the bills. 500 a month leases the web server. 300 goes on the car, 100 on insurance, 50 cents of petrol per order, plus whatever you hand the grocer. Money leaves your account for each. That pile is your **[explicit cost](g)**."
+    },
+    {
+      "kind": "check",
+      "prompt": "Each delivery eats half an hour of your time. Which of these costs you nothing?",
+      "options": [
+        "The 500 server lease",
+        "That half hour of your time",
+        "Neither — both cost you something"
+      ],
+      "answer": 2,
+      "why": "No cheque is written for your half hour. But the dining hall would have paid you 6 an hour, so that half hour quietly costs 3."
+    },
+    {
+      "kind": "teach",
+      "text": "That is an **[implicit cost](g)**: a resource you already own, used here so it cannot earn there. Nobody bills you. You are poorer by 6 an hour anyway — economists call it your **[forgone earnings](g)**."
+    },
+    {
+      "kind": "check",
+      "prompt": "The SUV is yours. So is the 300 monthly car payment explicit or implicit?",
+      "options": [
+        "Implicit — you already own the SUV",
+        "Explicit — the cheque still goes out"
+      ],
+      "answer": 1,
+      "why": "Owning the asset changes nothing; you still write that cheque. The implicit cost of the SUV would be the rent it could earn parked elsewhere."
+    },
+    {
+      "kind": "trap",
+      "text": "That is the printed bait. For *\"your explicit costs include…\"*, **All of these** is correct. One question later, *\"your implicit cost will be…\"* offers **All of these** again, now wrong: the car payment and insurance are cheques you sign."
+    },
+    {
+      "kind": "teach",
+      "text": "Years later, same you, a bigger business. Staying open next year costs 100,000 in wages and 80,000 in supplies. It also eats 80 hours a week of you — hours a corporation would pay 75,000 for."
+    },
+    {
+      "kind": "check",
+      "prompt": "The paper asks first: what is the explicit cost of staying open?",
+      "options": [
+        "100,000",
+        "180,000",
+        "255,000"
+      ],
+      "answer": 1,
+      "why": "Wages plus supplies: 100,000 and 80,000, both money actually paid out. The corporation's 75,000 never reaches your account either way."
+    },
+    {
+      "kind": "check",
+      "prompt": "Same block, next question: what is the implicit cost of staying open?",
+      "options": [
+        "180,000",
+        "75,000",
+        "255,000"
+      ],
+      "answer": 1,
+      "why": "The 75,000 the corporation would have paid you for the same 80-hour weeks. Nobody hands it over; you simply never receive it."
+    },
+    {
+      "kind": "trap",
+      "text": "Did you pick 180,000 again? That was your own answer to the question before, reprinted as a wrong option. The three arrive as one block — explicit, implicit, opportunity cost — and each answer becomes the next question's bait."
+    },
+    {
+      "kind": "check",
+      "prompt": "Third in the block: what is the opportunity cost of continuing for the year?",
+      "options": [
+        "180,000",
+        "255,000",
+        "105,000"
+      ],
+      "answer": 1,
+      "why": "Both piles, added. You pay out 180,000 and give up 75,000, so continuing really costs 255,000. 105,000 is what subtracting the two gets you."
+    },
+    {
+      "kind": "formula",
+      "lead": "So that sum you just did has a name.",
+      "tex": "\\text{Opportunity cost} = \\text{Explicit} + \\text{Implicit}",
+      "where": [
+        {
+          "sym": "Explicit",
+          "say": "money out",
+          "means": "what actually left the bank: 100,000 in wages plus 80,000 in supplies"
+        },
+        {
+          "sym": "Implicit",
+          "say": "money forgone",
+          "means": "the 75,000 those 80-hour weeks would have earned you somewhere else"
+        },
+        {
+          "sym": "Opportunity cost",
+          "say": "the real price",
+          "means": "both piles added — 255,000, the true cost of one more year"
+        }
+      ]
+    },
+    {
+      "kind": "reveal",
+      "front": "Your accountant says the year was profitable. An economist says shut it. Who is wrong?",
+      "back": "Neither. The accountant subtracted the 180,000 you paid out — that is **[accounting profit](g)**. The economist also subtracted the 75,000 you gave up — **[economic profit](g)**. One business, two subtractions."
+    },
+    {
+      "kind": "check",
+      "prompt": "Accounting profit is positive but economic profit is negative. What does that mean?",
+      "options": [
+        "The business loses money on every sale",
+        "Your 80 hours would earn more elsewhere"
+      ],
+      "answer": 1,
+      "why": "Cash in beats cash out, so the books look fine. But the 75,000 you gave up beats what the business left you."
+    },
+    {
+      "kind": "teach",
+      "text": "Every cost so far was still ahead of you — you could avoid it by closing. Now one that is behind you. Back on campus, you paid 100 for five cases of Fritos and the customer refused delivery."
+    },
+    {
+      "kind": "check",
+      "prompt": "Your grocer refunds 25 cents per dollar of returned goods. How much of the 100 is recoverable?",
+      "options": [
+        "25",
+        "75",
+        "100"
+      ],
+      "answer": 0,
+      "why": "A quarter of every dollar comes back, so 25 of the 100 is still reachable. That reachable part is the [salvage value](g)."
+    },
+    {
+      "kind": "reveal",
+      "front": "So how much of that 100 is gone for good?",
+      "back": "25 is still reachable at the grocer, so only 75 can never come back. **75 is the [sunk cost](g)** — and 75 is what the paper wants, not 100."
+    },
+    {
+      "kind": "check",
+      "prompt": "A fraternity offers 55 for the five cartons, and they collect. Do you sell?",
+      "options": [
+        "No — 55 does not cover the 100 you paid",
+        "Yes — 55 beats the 25 the grocer pays"
+      ],
+      "answer": 1,
+      "why": "The 100 is spent under both choices, so it cancels. The live choice is 55 from the fraternity against 25 from the grocer."
+    },
+    {
+      "kind": "trap",
+      "text": "If you refused, you just paid the sunk-cost fallacy. **75 is gone in every future**, so it cannot separate two futures. Only what still changes counts: 55 against 25. \"Getting my money back\" is not a reason."
+    },
+    {
+      "kind": "check",
+      "prompt": "You sell to the fraternity for 55. What did that choice cost you?",
+      "options": [
+        "100 — what you paid for them",
+        "25 — the refund you gave up",
+        "55 — what changed hands"
+      ],
+      "answer": 1,
+      "why": "Opportunity cost is the road not taken. Selling means forgoing the grocer's 25. The 100 is sunk, and 55 is the benefit, not the cost."
+    },
+    {
+      "kind": "check",
+      "prompt": "Other sittings swap the digits: paid 200, refund 50 cents per dollar, offer 125. Opportunity cost?",
+      "options": [
+        "200",
+        "125",
+        "100"
+      ],
+      "answer": 2,
+      "why": "Half of 200 comes back, so returning them is worth 100 — that is what selling gives up. Same wording, different digits: recompute, never recall."
+    },
+    {
+      "kind": "recipe",
+      "title": "The drill, item by item",
+      "lines": [
+        "Money actually left a bank account for this? → **explicit**, whoever owns the asset.",
+        "Something you already own that could be earning elsewhere? → **implicit**, valued at that best alternative.",
+        "[opportunity cost](g) = explicit + implicit. Always add the two piles. Never subtract.",
+        "Already spent? Sunk = what you paid minus whatever you can still recover.",
+        "Deciding now? Delete the sunk part, then compare only the offers still open.",
+        "Selling something you own? Its opportunity cost is the best other offer, never its price."
+      ]
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q22"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q23"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q258"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q6"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q7"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q8"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q24"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q25"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q210"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q212"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q174"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q257"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q259"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q260"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q208"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q209"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q211"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q175"
+    }
+  ]
+}

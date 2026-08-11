@@ -1,0 +1,393 @@
+{
+  "id": "st-q2-concolic-dart",
+  "title": "Steering the search: DART",
+  "sub": "abort-path PC · run direction · negate the last branch",
+  "marks": "6–10 marks/sitting · asked in all 5 papers",
+  "glyph": "🎯",
+  "appearances": 8,
+  "terms": [
+    "concolic testing",
+    "DART",
+    "symbolic value",
+    "path constraint",
+    "negation"
+  ],
+  "gloss": {
+    "concolic testing": [
+      "CONCOLIC TESTING — CONCrete + symbOLIC execution at the same time",
+      "Run the program on real numbers, while noting down in algebra what the input had to satisfy at each if."
+    ],
+    "DART": [
+      "DART — Directed Automated Random Testing, the classic concolic technique",
+      "Throw one random input, watch the path it takes, then steer the next input toward a new path."
+    ],
+    "symbolic value": [
+      "SYMBOLIC VALUE — a placeholder like a₀ standing for 'whatever input a held'",
+      "Not one number — a symbol that stands for every possible starting value of that variable."
+    ],
+    "path constraint": [
+      "PATH CONSTRAINT (PC) — the AND of all branch conditions along one executed path, written over symbolic values",
+      "The recipe an input must satisfy to travel exactly that path — every if-decision on the way, joined by AND."
+    ],
+    "equivalence class": [
+      "EQUIVALENCE CLASS — a set of inputs the program treats identically",
+      "Every input in the set follows the same path — test one and you have tested them all."
+    ],
+    "negation": [
+      "NEGATION (¬) — the condition that is true exactly when the original is false",
+      "Flip it fully: ¬(t < 0) is t ≥ 0 — the boundary t = 0 swaps sides."
+    ],
+    "abort": [
+      "ABORT — the crash / error statement the tester is trying to reach",
+      "The buried bug: the test campaign succeeds when some input makes the program hit it."
+    ]
+  },
+  "scenarios": {
+    "CHECK": "Fresh practice code — DART's target:\n`int sq(int n)  { return n * n; }`\n`int dbl(int n) { return 2 * n; }`\n`int check(int p, int q) {`\n`  int t1 = sq(p);`\n`  int t2 = dbl(q);`\n`  if (p < q) {`\n`    if (t1 - t2 >= 0) {`\n`      abort();   // the crash`\n`    }`\n`  }`\n`  return t2;`\n`}`\nSymbolic inputs: p₀, q₀.",
+    "MEANSQ": "The 2025-Sep target:\n`int mean(int a, int b) { return (a + b)/2; }`\n`int square(int n) { return n * n; }`\n`int process(int a, int b) {`\n`  int t1 = mean(a, b);`\n`  int t2 = square(t1) - (a * b);`\n`  if (t2 <= 0) {   // LINE-1`\n`    abort();       // LINE-2`\n`  }`\n`  return t2;`\n`}`\na₀ and b₀ are the symbolic values of a and b in `process`.",
+    "ANLZ": "The 2026-Jan target:\n`int mul(int n)  { return 3 * n; }`\n`int cube(int n) { return n * n * n; }`\n`int analyze(int x, int y, int z) {`\n`  int t1 = cube(y);`\n`  int t2 = x * mul(z);`\n`  if (x > z) {`\n`    if (t1 - t2 < 0) {   // LINE-1`\n`      abort();           // LINE-2`\n`    }`\n`    // ... other statements`\n`  }`\n`  return z;`\n`}`\nSymbolic inputs: x₀, y₀, z₀.",
+    "PROC": "The 2025-May target:\n`int prod(int n)   { return 4 * n; }`\n`int square(int n) { return n * n; }`\n`int process(int a, int b, int c) {`\n`  int t1 = square(b);`\n`  int t2 = a * prod(c);`\n`  if (a > c) {`\n`    if (t1 - t2 <= 0) {   // LINE-1`\n`      abort();            // LINE-2`\n`    }`\n`    // ... other statements`\n`  }`\n`  return c;`\n`}`\nSymbolic inputs: a₀, b₀, c₀.",
+    "EVAL": "The 2024-Sep target:\n`int incr(int x)   { return x + 1; }`\n`int square(int x) { return x * x; }`\n`int decr(int x)   { return x - 1; }`\n`int evaluate(int a, int b, int c) {`\n`  int t1 = incr(a);`\n`  int t2 = decr(b);`\n`  if (t1 < c) {`\n`    if (square(c) >= t1 * t2) {   // LINE-1`\n`      abort;                      // LINE-2: Error`\n`    }`\n`  }`\n`  return t2;`\n`}`\nSymbolic inputs: a₀, b₀, c₀.",
+    "FXY": "The 2025-Jan target:\n`public int g(int n) { return 3 * n; }`\n`public int h(int n) { return n * n; }`\n`public int f(int x, int y) {`\n`  if (x != y) {            // LINE-1`\n`    return -1;`\n`  } else {`\n`    if (g(x) + 10 < h(y)) {`\n`      abort(x);            // LINE-2`\n`    } else {`\n`      // do something`\n`      return 0;`\n`    }`\n`  }`\n`}`\nSymbolic inputs: x₀, y₀."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "A crash hides behind `if (x == 5387)` in code taking one integer input. You fire **1,000 random inputs** at it. Do you likely hit the crash?",
+      "opts": [
+        "Probably — 1,000 tries is a lot",
+        "Almost certainly not"
+      ],
+      "ans": 1,
+      "expl": "Exactly one value out of about 4 billion ints trips it — a thousand blind darts essentially never land there. Random testing is cheap but blind; [[DART]] throws one random dart, then **steers** every next throw. That steering trick is worth 10 marks in recent papers."
+    },
+    {
+      "t": "story",
+      "title": "A robot with a notebook",
+      "text": "[[DART]] does [[concolic testing]]: it runs your program on real numbers — *concrete* — while a notebook records, in symbols, what those numbers had to satisfy at every `if` — *symbolic*.\n\nThe input becomes a [[symbolic value]]: a₀ means 'whatever `a` started as'. Helper calls are inlined — if `square(b)` feeds a test, the notebook writes b₀·b₀. Every branch on the path adds one condition, and all of them ANDed together form the [[path constraint]] (PC).\n\nThe payoff: **every** input satisfying a path's PC travels exactly that path. So the PC of the path reaching [[abort]] is the [[equivalence class]] of ALL crashing inputs — the exam's favourite question, asked in all five papers."
+    },
+    {
+      "t": "chunks",
+      "scenario": "CHECK",
+      "render": "code",
+      "multi": true,
+      "hint": "Fresh code above. **Tap every test that must pass** for `abort()` to run.",
+      "chunks": [
+        { "txt": "int t1 = sq(p); int t2 = dbl(q);", "ok": false },
+        { "txt": "if (p < q)", "ok": true },
+        { "txt": "if (t1 - t2 >= 0)", "ok": true },
+        { "txt": "abort();", "ok": false },
+        { "txt": "return t2;", "ok": false }
+      ],
+      "expl": "`abort()` sits inside BOTH ifs, so the path needs `p < q` true AND `t1 - t2 >= 0` true. Assignments compute values but never gate the path. Two gates → the [[path constraint]] will carry two conditions."
+    },
+    {
+      "t": "worked",
+      "scenario": "CHECK",
+      "h": "The notebook writes the PC",
+      "intro": "Derive the [[path constraint]] of the abort path, with [[symbolic value]]s p₀ and q₀.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "t1 = sq(p) — the notebook writes t1 as",
+          "opts": ["p₀ · p₀", "p₀"],
+          "ans": 0,
+          "reveal": "Helpers are INLINED: sq squares its argument, so t1 = p₀·p₀. Never leave a call un-expanded."
+        },
+        {
+          "prompt": "t2 = dbl(q) — the notebook writes t2 as",
+          "opts": ["2 · q₀", "q₀"],
+          "ans": 0,
+          "reveal": "dbl doubles: t2 = 2·q₀. Every helper on the path gets substituted the same way."
+        },
+        {
+          "prompt": "the abort path's PC is",
+          "opts": [
+            "(p₀ < q₀) ∧ (p₀·p₀ − 2·q₀ ≥ 0)",
+            "(p₀·p₀ − 2·q₀ ≥ 0)"
+          ],
+          "ans": 0,
+          "reveal": "Both gates, in path order, ANDed — the inner test t1 − t2 ≥ 0 substitutes to p₀·p₀ − 2·q₀ ≥ 0."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "scenario": "CHECK",
+      "hint": "Which is the [[equivalence class]] of **ALL inputs that reach abort** — no more, no less? Tap it.",
+      "a": { "txt": "⟨ p₀·p₀ − 2·q₀ ≥ 0 ⟩", "ok": false },
+      "b": { "txt": "⟨ (p₀ < q₀) ∧ (p₀·p₀ − 2·q₀ ≥ 0) ⟩", "ok": true },
+      "expl": "Drop the outer gate and (p₀, q₀) = (5, 1) sneaks in: 25 − 2 = 23 ≥ 0 ✓, yet 5 < 1 fails, so the run never reaches the inner if — no abort. A lone conjunct over-approximates the [[equivalence class]]. Every paper plants both single-conjunct options."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q45"],
+      "scenario": "MEANSQ",
+      "q": "DART tests `process` (code above). Identify the [[path constraint]] that represents an [[equivalence class]] of input vectors containing **all** inputs that lead to the `abort()` call at LINE-2.",
+      "opts": [
+        "$\\langle \\frac{a_0+b_0}{2} - a_0 \\cdot b_0 < 0 \\rangle$",
+        "$\\langle \\frac{a_0+b_0}{2} \\cdot \\frac{a_0+b_0}{2} - a_0 \\cdot b_0 \\le 0 \\rangle$",
+        "$\\langle (a_0+b_0) \\cdot (a_0+b_0) - a_0 \\cdot b_0 < 0 \\rangle$",
+        "$\\langle \\frac{a_0+b_0}{2} \\cdot \\frac{a_0+b_0}{2} - a_0 \\cdot b_0 > 0 \\rangle$"
+      ],
+      "ans": 1,
+      "hints": [
+        "Inline the helpers first — what is t2 in symbols?",
+        "One gate only: `t2 <= 0`, operator copied exactly"
+      ],
+      "expl": "Inline: t1 = (a₀+b₀)/2 and t2 = t1·t1 − a₀·b₀, so the single gate `t2 <= 0` is the whole PC — operator kept as ≤. The < variants quietly drop the t2 = 0 inputs, which DO abort. The > 0 option is the path that skips abort. The (a₀+b₀)·(a₀+b₀) option forgot that mean divides by 2.",
+      "why": {
+        "q": "Quick why-check — the ≤ survives (not <) because:",
+        "opts": [
+          "the code's guard is t2 <= 0 — equality aborts too",
+          "path constraints always use non-strict operators"
+        ],
+        "ans": 0,
+        "txt": "exactly — the PC copies the code's operator, and t2 = 0 crashes as well."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q19"],
+      "scenario": "ANLZ",
+      "q": "DART tests `analyze` (code above). Identify the [[path constraint]] that represents an [[equivalence class]] of input vectors containing **all** inputs that lead to the `abort()` call at LINE-2.",
+      "opts": [
+        "$\\langle (x_0 \\ge z_0) \\land (y_0^3 - 3 x_0 z_0 < 0) \\rangle$",
+        "$\\langle (x_0 > z_0) \\land (y_0^3 - 3 x_0 z_0 > 0) \\rangle$",
+        "$\\langle (x_0 > z_0) \\land (y_0^3 - 3 x_0 z_0 < 0) \\rangle$",
+        "$\\langle (x_0 \\ge z_0) \\land (y_0^3 - 3 x_0 z_0 \\le 0) \\rangle$"
+      ],
+      "ans": 2,
+      "hints": [
+        "Two gates: outer `x > z`, inner `t1 - t2 < 0` — inline t1, t2"
+      ],
+      "expl": "cube(y) inlines to y₀³ and x·mul(z) to 3·x₀·z₀; both gates taken true, operators copied exactly. The ≥ options admit x₀ = z₀, which takes the false branch and never even reaches LINE-1. The > 0 option is the skip-abort branch."
+    },
+    {
+      "t": "chunks",
+      "scenario": "CHECK",
+      "render": "text",
+      "hint": "A student derives the abort PC for the same `check` code. **Tap the wrong step.**",
+      "chunks": [
+        { "txt": "t1 = sq(p) → p₀", "ok": true },
+        { "txt": "t2 = dbl(q) → 2·q₀", "ok": false },
+        { "txt": "PC = (p₀ < q₀) ∧ (t1 − t2 ≥ 0)", "ok": false }
+      ],
+      "expl": "sq(p) multiplies p by itself, so t1 = p₀·p₀, never bare p₀. Dropping a helper's effect is a standing planted option — 2025-May offers b₀ − 4a₀c₀ where square(b) demands b₀·b₀. Inline every call before you even look at the options."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q31"],
+      "scenario": "PROC",
+      "q": "DART is applied to `process` (code above). Identify the [[path constraint]] that represents an [[equivalence class]] of input vectors containing **all** inputs that lead to the `abort()` call at LINE-2.",
+      "opts": [
+        "$\\langle (a_0 \\ge c_0) \\land (b_0 - 4 a_0 c_0 < 0) \\rangle$",
+        "$\\langle (a_0 > c_0) \\land (b_0 \\cdot b_0 - 4 a_0 c_0 > 0) \\rangle$",
+        "$\\langle (a_0 > c_0) \\land (b_0 \\cdot b_0 - 4 a_0 c_0 \\le 0) \\rangle$",
+        "$\\langle (a_0 \\ge c_0) \\land (b_0 \\cdot b_0 - 4 a_0 c_0 < 0) \\rangle$"
+      ],
+      "ans": 2,
+      "hints": [
+        "t1 = b₀·b₀, t2 = 4·a₀·c₀ — then copy both operators exactly"
+      ],
+      "expl": "square(b) → b₀·b₀ and a·prod(c) → 4·a₀·c₀, with both gates copied exactly: strict > outside, non-strict ≤ inside — t1 − t2 = 0 DOES abort. The bare-b₀ option drops the squaring; the ≥/< combo loses those boundary aborts. You may recognise b² − 4ac: a discriminant in disguise."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 6 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q36"],
+      "scenario": "EVAL",
+      "q": "Suppose the DART technique is applied for testing `evaluate` (code above). Identify the [[path constraint]] that represents an [[equivalence class]] of input vectors that contain **all** input values that lead to the `abort` statement at LINE-2.",
+      "opts": [
+        "$\\langle a_0 + 1 < c_0 \\rangle$",
+        "$\\langle c_0 \\cdot c_0 \\ge (a_0+1) \\cdot (b_0-1) \\rangle$",
+        "$\\langle (a_0 + 1 < c_0) \\land (c_0 \\cdot c_0 < (a_0+1) \\cdot (b_0-1)) \\rangle$",
+        "$\\langle (a_0 + 1 < c_0) \\land (c_0 \\cdot c_0 \\ge (a_0+1) \\cdot (b_0-1)) \\rangle$"
+      ],
+      "ans": 3,
+      "hints": [
+        "incr(a) → a₀+1, decr(b) → b₀−1 — then AND both gates"
+      ],
+      "expl": "incr(a) → a₀+1, decr(b) → b₀−1, square(c) → c₀·c₀; the abort needs both gates true, ANDed. Each single-conjunct option admits inputs the missing gate rejects — over-approximation again. The version with < flipped is the no-abort path that returns t2. Exam-intel: the paper's figure literally prints `return x--;` — real C post-decrement hands back the OLD b₀, but the key grades decr(b) as b₀ − 1, so read it as minus-one."
+    },
+    {
+      "t": "story",
+      "title": "Record what happened, not what's written",
+      "text": "A [[path constraint]] is not copied off the page — it is recorded from a RUN. [[DART]] starts with a random input, and at every `if` it writes the condition **in the direction the run took**: true side → as written; false side → flipped.\n\nThat matters even for the abort hunt. When the crash hides inside an `else`, the path must make the test FALSE — so the PC records the flip. Given `if (x != y) { return -1; } else { ... }`, any path into the else carries x₀ = y₀, never x₀ ≠ y₀.\n\nSame notebook, one new rule: the direction taken decides the form recorded."
+    },
+    {
+      "t": "worked",
+      "scenario": "CHECK",
+      "h": "Trace a random dart",
+      "intro": "DART's first random throw at `check`: (p, q) = (**3, 5**). Run it, recording each branch as taken.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "t1 = sq(3) and t2 = dbl(5) —",
+          "opts": ["t1 = 9, t2 = 10", "t1 = 6, t2 = 25"],
+          "ans": 0,
+          "reveal": "sq squares: 9; dbl doubles: 10. Concrete arithmetic runs alongside the symbols."
+        },
+        {
+          "prompt": "outer if: 3 < 5 is true — the notebook records",
+          "opts": ["p₀ < q₀", "p₀ ≥ q₀"],
+          "ans": 0,
+          "reveal": "True side taken → the condition goes in as written."
+        },
+        {
+          "prompt": "inner if: t1 − t2 = 9 − 10 = −1 — is the branch taken?",
+          "opts": ["no — record p₀·p₀ − 2·q₀ < 0", "yes — record p₀·p₀ − 2·q₀ ≥ 0"],
+          "ans": 0,
+          "reveal": "−1 ≥ 0 is FALSE: abort is skipped and the notebook writes the FLIP. This run's PC: (p₀ < q₀) ∧ (p₀·p₀ − 2·q₀ < 0)."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "One branch per card, with how the run went. Sort each: **recorded as written, or flipped?**",
+      "buckets": ["as written", "flipped"],
+      "items": [
+        { "txt": "if (a > c) — the run entered the block", "k": 0 },
+        { "txt": "if (x != y) — the run went to the else", "k": 1 },
+        { "txt": "if (t2 <= 0) — abort() fired", "k": 0 },
+        { "txt": "if (t1 - t2 < 0) — the run fell through past it", "k": 1 },
+        { "txt": "if (x == y) — the run entered the block", "k": 0 },
+        { "txt": "if (r >= 0) — the run skipped the block", "k": 1 }
+      ],
+      "expl": "The notebook tracks the RUN, not the source: true edge → condition verbatim, false edge → its [[negation]]. An abort inside an else therefore starts its PC with the flipped test — x₀ = y₀ out of `if (x != y)`."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q32"],
+      "scenario": "PROC",
+      "q": "Same `process` code. DART generates a random input: {a₀ = **4**, b₀ = **8**, c₀ = **2**}. Which [[path constraint]] (PC) is generated for **this** execution at LINE-1?",
+      "opts": [
+        "$\\langle (a_0 \\ge c_0) \\land (b_0 - 4 a_0 c_0 < 0) \\rangle$",
+        "$\\langle (a_0 > c_0) \\land (b_0 \\cdot b_0 - 4 a_0 c_0 > 0) \\rangle$",
+        "$\\langle (a_0 > c_0) \\land (b_0 \\cdot b_0 - 4 a_0 c_0 \\le 0) \\rangle$",
+        "$\\langle (a_0 \\ge c_0) \\land (b_0 \\cdot b_0 - 4 a_0 c_0 < 0) \\rangle$"
+      ],
+      "ans": 1,
+      "hints": [
+        "Run it: t1 = 64, t2 = 32 — did the run reach abort()?"
+      ],
+      "expl": "Trace (4, 8, 2): t1 = 64, t2 = 4·(4·2) = 32; outer 4 > 2 is true → record a₀ > c₀. Then 64 − 32 = 32, so `t1 - t2 <= 0` is FALSE → record the flip, b₀·b₀ − 4a₀c₀ > 0. The ≤ 0 option is the abort branch this run did NOT take — the trap for copying the source instead of the run."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q28"],
+      "scenario": "FXY",
+      "q": "With DART applied to `f` (code above), identify the [[path constraint]] representing the [[equivalence class]] of **all** input vectors that lead to the `abort` statement at LINE-2.",
+      "opts": [
+        "$\\langle 3 x_0 + 10 < y_0 \\cdot y_0 \\rangle$",
+        "$\\langle (x_0 \\ne y_0) \\land (3 x_0 + 10 < y_0 \\cdot y_0) \\rangle$",
+        "$\\langle (x_0 = y_0) \\land (3 x_0 + 10 < y_0 \\cdot y_0) \\rangle$",
+        "$\\langle (x_0 = y_0) \\land (3 x_0 + 10 \\ge y_0 \\cdot y_0) \\rangle$"
+      ],
+      "ans": 2,
+      "hints": [
+        "The abort sits in the ELSE — which way must `x != y` go?"
+      ],
+      "expl": "The abort lives in the ELSE of `if (x != y)`, so the path needs that test false — record the flip, x₀ = y₀. Then g(x)+10 < h(y) inlines to 3x₀ + 10 < y₀·y₀, taken true. The ≠ option returns −1 at LINE-1 and can never abort; the lone-conjunct option admits (0, 6), which also exits at LINE-1."
+    },
+    {
+      "t": "story",
+      "title": "Steering the next throw",
+      "text": "One throw lit up one path — the other side of LINE-1 is still dark. [[DART]] doesn't throw blindly again. It builds the next run's PC from the current one: **keep every earlier condition (the prefix), negate only the LAST branch**, and hand the new PC to a solver. Whatever input comes back is guaranteed to retrace the path — and turn the other way at the end.\n\nOne precision point decides the marks: the [[negation]] of `t < 0` is `t ≥ 0`. The boundary t = 0 must cross sides. An option offering `t > 0` is the strict impostor — not the negation — and the 2026 paper planted exactly that."
+    },
+    {
+      "t": "worked",
+      "scenario": "CHECK",
+      "h": "Aim the second dart",
+      "intro": "The (3, 5) run recorded PC = (p₀ < q₀) ∧ (p₀·p₀ − 2·q₀ < 0). Build the next run's PC.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "which part gets negated?",
+          "opts": ["only the last branch: p₀·p₀ − 2·q₀ < 0", "both conditions"],
+          "ans": 0,
+          "reveal": "Keep the prefix so the next run returns to the same spot; flip only the final turn."
+        },
+        {
+          "prompt": "¬(p₀·p₀ − 2·q₀ < 0) =",
+          "opts": ["p₀·p₀ − 2·q₀ ≥ 0", "p₀·p₀ − 2·q₀ > 0"],
+          "ans": 0,
+          "reveal": "'not less than 0' includes equal-to-0 — the boundary point crosses sides."
+        },
+        {
+          "prompt": "PC_next =",
+          "opts": [
+            "(p₀ < q₀) ∧ (p₀·p₀ − 2·q₀ ≥ 0)",
+            "(p₀ ≥ q₀) ∧ (p₀·p₀ − 2·q₀ ≥ 0)"
+          ],
+          "ans": 0,
+          "reveal": "Prefix untouched, last branch flipped. A solver returns e.g. (4, 5): 16 − 10 ≥ 0 and 4 < 5 — the next run hits abort()."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Negate each condition. Ask: **which side does the boundary case land on?**",
+      "buckets": ["… ≥ 0", "… > 0", "… ≤ 0"],
+      "items": [
+        { "txt": "¬(t < 0)", "k": 0 },
+        { "txt": "¬(t ≤ 0)", "k": 1 },
+        { "txt": "¬(t > 0)", "k": 2 },
+        { "txt": "false edge of if (t < 0)", "k": 0 },
+        { "txt": "false edge of if (t > 0)", "k": 2 },
+        { "txt": "¬(u − 7 ≤ 0)", "k": 1 }
+      ],
+      "expl": "Strict flips to non-strict and back — the boundary always crosses sides. ¬(t < 0) = t ≥ 0, never t > 0; dropping the = 0 case is 2026-Jan's planted option."
+    },
+    {
+      "t": "contrast",
+      "hint": "A run's last recorded branch was `w - 9 < 0`. **Tap the correct final piece of PC_next.**",
+      "a": { "txt": "w − 9 > 0", "ok": false },
+      "b": { "txt": "w − 9 ≥ 0", "ok": true },
+      "expl": "w = 9 makes `w - 9 < 0` false, so w = 9 must SATISFY the [[negation]] — only w − 9 ≥ 0 keeps it. The strict > 0 is the impostor that drops the boundary. Spot it and the 2026 PYQ becomes a giveaway."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q20"],
+      "scenario": "ANLZ",
+      "q": "Same `analyze` code. DART generates a random input: {x₀ = **5**, y₀ = **2**, z₀ = **3**}. Which [[path constraint]] (PC) is generated for the **next** execution at LINE-1? (Paper's hint: DART negates the current execution's path constraint to get the next one.)",
+      "opts": [
+        "$\\langle (x_0 < z_0) \\land (y_0^3 - 3 x_0 z_0 < 0) \\rangle$",
+        "$\\langle (x_0 > z_0) \\land (y_0^3 - 3 x_0 z_0 \\ge 0) \\rangle$",
+        "$\\langle (x_0 \\ge z_0) \\land (y_0^3 - 3 x_0 z_0 \\le 0) \\rangle$",
+        "$\\langle (x_0 > z_0) \\land (y_0^3 - 3 x_0 z_0 > 0) \\rangle$"
+      ],
+      "ans": 1,
+      "hints": [
+        "Did (5, 2, 3) abort? Run it: t1 = 8, t2 = 45",
+        "Keep x₀ > z₀; negate the LAST branch — boundary included"
+      ],
+      "expl": "Run (5, 2, 3): 5 > 3 ✓, then t1 = 8, t2 = 45, and 8 − 45 = −37 < 0 ✓ — this run ABORTED with PC (x₀ > z₀) ∧ (y₀³ − 3x₀z₀ < 0). Keep the prefix, negate only the last: y₀³ − 3x₀z₀ ≥ 0. The > 0 option is the strict impostor that drops = 0; the x₀ < z₀ option negated the wrong (outer) branch."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q46"],
+      "scenario": "MEANSQ",
+      "q": "Back to the mean/square `process` (code above). DART generates a random input: {a₀ = **6**, b₀ = **4**}. Which [[path constraint]] (PC) is generated for the **next** execution at LINE-1? (Paper's hint: DART negates the current execution's path constraint to get the next one.)",
+      "opts": [
+        "$\\langle \\frac{a_0+b_0}{2} \\cdot \\frac{a_0+b_0}{2} - a_0 \\cdot b_0 > 0 \\rangle$",
+        "$\\langle (a_0+b_0) \\cdot (a_0+b_0) - a_0 \\cdot b_0 < 0 \\rangle$",
+        "$\\langle \\frac{a_0+b_0}{2} \\cdot \\frac{a_0+b_0}{2} - a_0 \\cdot b_0 \\le 0 \\rangle$",
+        "$\\langle \\frac{a_0+b_0}{2} \\cdot \\frac{a_0+b_0}{2} - a_0 \\cdot b_0 < 0 \\rangle$"
+      ],
+      "ans": 2,
+      "hints": [
+        "Run (6, 4): t1 = 5, t2 = 25 − 24 = 1 — abort or not?",
+        "Recorded > 0; ¬(> 0) keeps the boundary: ≤ 0"
+      ],
+      "expl": "Run (6, 4): t1 = (6+4)/2 = 5 and t2 = 25 − 24 = 1, so `t2 <= 0` is FALSE — abort missed, and PC_current is the flip, ⟨… > 0⟩. Negate for the next run: ¬(> 0) = ≤ 0, boundary included, so the strict < option fails — the ≤ form is exactly Q45's abort class. Exam-intel: this paper's key and two option images were lost in the source; the constraint is certain from the derivation."
+    }
+  ]
+}

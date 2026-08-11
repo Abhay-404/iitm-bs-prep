@@ -1,0 +1,372 @@
+{
+  "id": "dl-q2-architectures",
+  "title": "Big nets on a small bill",
+  "sub": "1×1 conv · bottleneck · Inception wiring · ResNet skip",
+  "marks": "21 marks over 3 sittings · 10 in 2025-Jan alone",
+  "glyph": "🏗️",
+  "appearances": 12,
+  "terms": ["1×1 conv", "bottleneck", "Inception module", "depth concatenation", "skip connection", "residual"],
+  "gloss": {
+    "1×1 conv": ["1×1 CONVOLUTION — a filter of size 1×1 that spans the full input depth; K of them remap C_in channels to K", "A learned per-pixel channel remixer: it changes how DEEP the tensor is, never how wide or tall."],
+    "bottleneck": ["BOTTLENECK — a 1×1 conv placed in SERIES before an expensive conv, to shrink that conv's input depth", "Squeeze the channels first, so the big filter that follows pays for 32 channels instead of 256."],
+    "Inception module": ["INCEPTION MODULE (GoogLeNet) — parallel branches (1×1, 3×3, 5×5, pooling) reading one input; outputs stacked along depth", "Can't pick a filter size? Run several side by side and glue all the answers into one deep output."],
+    "depth concatenation": ["DEPTH CONCATENATION — stacking feature maps along the channel axis; needs matching W×H", "Same width and height, depths add: a 32-deep and a 128-deep map stack into 160. Zero parameters."],
+    "skip connection": ["SKIP CONNECTION — a wire carrying a block's input x straight to its output: y = F(x) + x", "The shortcut around the block. The input is ADDED to the output, element by element."],
+    "residual": ["RESIDUAL F(x) — what a ResNet block actually learns: the CHANGE to apply on top of x", "The block only learns the correction. If no correction is needed, it learns zero — easy."],
+    "channels": ["CHANNELS / DEPTH (C_in, D) — how many stacked maps deep a tensor is", "An RGB image is 3 deep; mid-network tensors run 128–256 deep. Depth is what makes convs expensive."],
+    "weight sharing": ["WEIGHT SHARING — one filter's weights are reused at every spatial position", "Why the parameter bill ignores 28×28: sliding to a new pixel costs no new weights."],
+    "max-pooling": ["MAX-POOLING — slide a window over EACH channel, keep only the biggest value", "Zero weights, and it works channel by channel — so the depth passes through unchanged."],
+    "same padding": ["\"SAME\" PADDING — P = (F−1)/2 zeros around the edge, so output W×H equals input W×H", "A 3×3 needs P=1, a 5×5 needs P=2; then 28×28 stays 28×28 and branches can be stacked."],
+    "vanishing gradient": ["VANISHING GRADIENT — the backprop signal shrinks toward zero as it crosses many layers", "Deep layers learn, early layers starve. The classic reason very deep plain nets refuse to train."]
+  },
+  "scenarios": {
+    "J25MOD": "The **2025-Jan Inception module**: input **28×28×256**, stride **1** everywhere, biases ignored, all branch outputs depth-concatenated. Branch 1: **1×1**, 128 filters (P=0) → **3×3**, 192 filters (P=1). Branch 2: **1×1**, 32 filters (P=0) → **5×5**, 96 filters (P=2). Branch 3: **3×3 max-pool** (S=1, P=1) → **1×1**, 64 filters. Branch 4: **1×1**, 128 filters (P=0).",
+    "AB": "Two modules read an input of **28×28×128**. **Module A — serial bottleneck:** a 1×1 conv, **32 filters**, whose output FEEDS a 3×3 conv, **128 filters**. **Module B — parallel, Inception-style:** the same two convs, but both read the module input directly; their outputs are depth-concatenated. Stride **1**, \"same\" padding, **no biases**."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Depth is the bill",
+      "text": "Quiz-2's conv formula left you a bill: one conv layer costs $F \\times F \\times C_{in} \\times K$ weights — filter area × input [[channels]] × filter count. The picture's width and height never appear: [[weight sharing]] reuses each filter at every pixel.\n\nSo depth is what makes a conv expensive. A 3×3 filter over 256 channels pays 9 × 256 weights — per filter.\n\nThis chapter's hero is the smallest filter possible: the [[1×1 conv]], a learned per-pixel channel projector. It sees no neighbours; all it does is remix a pixel's 200 channels into, say, 50 — for just 1×1×200×50 weights. Cheap depth surgery. GoogLeNet's Inception module and ResNet — the exam's two favourite architectures — are built on this one trick."
+    },
+    {
+      "t": "taps",
+      "hint": "One conv layer, fixed design. **Tap every knob that changes its parameter count.**",
+      "items": [
+        { "txt": "📐 filter size F", "ok": true },
+        { "txt": "🎚️ input depth C_in", "ok": true },
+        { "txt": "🔢 number of filters K", "ok": true },
+        { "txt": "🖼️ input width and height", "ok": false },
+        { "txt": "👟 stride", "ok": false },
+        { "txt": "🧱 padding", "ok": false }
+      ],
+      "expl": "Only the three in the bill: F × F × C_in × K. Width, stride and padding shape the OUTPUT SIZE, never the weight count — the same filter slides everywhere ([[weight sharing]]). Multiplying by 28×28 is the exam's universal wrong answer: it counts operations, not weights."
+    },
+    {
+      "t": "worked",
+      "h": "One 1×1, traced and priced",
+      "intro": "The size rule: $W_{out} = \\frac{W_{in} - F + 2P}{S} + 1$, and output depth always equals K, the filter count. Feed **32×32×200** through a [[1×1 conv]], **50 filters**, S=1, P=0.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Output width: (32 − 1 + 0)/1 + 1 = ?",
+          "opts": ["32", "31"],
+          "ans": 0,
+          "reveal": "32 − 1 + 1 = 32. A 1×1 filter shaves nothing off the edges — spatial size untouched."
+        },
+        {
+          "prompt": "Output depth?",
+          "opts": ["50", "200"],
+          "ans": 0,
+          "reveal": "Depth out = K = 50. Each filter reads all 200 input channels and writes exactly ONE output channel."
+        },
+        {
+          "prompt": "Parameters (no biases)?",
+          "opts": ["1×1×200×50 = 10,000", "32×32×200×50 ≈ 10 million"],
+          "ans": 0,
+          "reveal": "10,000 — one 200→50 remix table, shared by all 1,024 pixel positions. The spatial size never enters the bill."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q82"],
+      "q": "A [[1×1 conv]] with **128 filters** (stride **1**, padding **0**) runs on an input of **28×28×256**. The paper defines feature-map volume as W × H × D, one number. Volume of the output?",
+      "ans": 100352,
+      "hints": ["A 1×1 keeps 28×28; **output depth = filter count**"],
+      "expl": "Output = 28×28×128: F=1 keeps 28×28, and depth = K = 128. Volume = 784 × 128 = **100,352**. Writing 28×28×256 = 200,704 keeps the INPUT depth — output depth is always the filter count."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q83"],
+      "q": "Same layer — [[1×1 conv]], **128 filters**, input **28×28×256**. How many learnable parameters? (Biases ignored.)",
+      "ans": 32768,
+      "hints": ["The bill is **F × F × C_in × K** — no 28×28 anywhere"],
+      "expl": "1×1×256×128 = **32,768** — a 256→128 projection shared by all 784 pixels. Multiplying in the 28×28 gives 25,690,112: that counts compute, not weights. Adding the 128 biases (32,896) is the other slip — the stem says ignore them."
+    },
+    {
+      "t": "story",
+      "title": "Don't choose a filter — run them all",
+      "text": "Which filter size is right — 1×1, 3×3, 5×5, or pooling? GoogLeNet refuses to choose. An [[Inception module]] runs branches in PARALLEL on the same input, gives every conv \"same\" padding so all outputs keep the input's 28×28, then stacks the results by [[depth concatenation]].\n\nOne catch: a 3×3 or 5×5 reading 256 channels raw is exactly the expensive conv we feared. So each big filter gets a [[1×1 conv]] in front — a [[bottleneck]] that shrinks the depth BEFORE the big filter pays. Inside a branch, the second conv sees the bottleneck's output, never the module's 256.\n\nBelow: 2025-Jan's actual module. The lone 1×1 you just priced is its Branch 4.",
+      "graph": {
+        "nodes": [
+          { "id": "in", "x": 0, "y": 1.5, "h": "28×28×256" },
+          { "id": "A1", "x": 2, "y": 0, "h": "1×1 · 128f" },
+          { "id": "A2", "x": 4, "y": 0, "h": "3×3 · 192f" },
+          { "id": "B1", "x": 2, "y": 1, "h": "1×1 · 32f" },
+          { "id": "B2", "x": 4, "y": 1, "h": "5×5 · 96f" },
+          { "id": "C1", "x": 2, "y": 2, "h": "maxpool 3×3" },
+          { "id": "C2", "x": 4, "y": 2, "h": "1×1 · 64f" },
+          { "id": "D", "x": 3, "y": 3, "h": "1×1 · 128f" },
+          { "id": "cat", "x": 6, "y": 1.5, "h": "depth concat" }
+        ],
+        "edges": ["in>A1", "A1>A2", "A2>cat", "in>B1", "B1>B2", "B2>cat", "in>C1", "C1>C2", "C2>cat", "in>D", "D>cat"]
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "2025-Jan's module, drawn above. **Tap every conv whose OWN input is 256 channels deep.**",
+      "graph": {
+        "nodes": [
+          { "id": "in", "x": 0, "y": 1.5, "h": "28×28×256" },
+          { "id": "A1", "x": 2, "y": 0, "h": "1×1 · 128f" },
+          { "id": "A2", "x": 4, "y": 0, "h": "3×3 · 192f" },
+          { "id": "B1", "x": 2, "y": 1, "h": "1×1 · 32f" },
+          { "id": "B2", "x": 4, "y": 1, "h": "5×5 · 96f" },
+          { "id": "C1", "x": 2, "y": 2, "h": "maxpool 3×3" },
+          { "id": "C2", "x": 4, "y": 2, "h": "1×1 · 64f" },
+          { "id": "D", "x": 3, "y": 3, "h": "1×1 · 128f" },
+          { "id": "cat", "x": 6, "y": 1.5, "h": "depth concat" }
+        ],
+        "edges": ["in>A1", "A1>A2", "A2>cat", "in>B1", "B1>B2", "B2>cat", "in>C1", "C1>C2", "C2>cat", "in>D", "D>cat"]
+      },
+      "items": [
+        { "txt": "Branch 1's 1×1 (128 f)", "ok": true },
+        { "txt": "Branch 1's 3×3 (192 f)", "ok": false },
+        { "txt": "Branch 2's 1×1 (32 f)", "ok": true },
+        { "txt": "Branch 2's 5×5 (96 f)", "ok": false },
+        { "txt": "Branch 3's 1×1 (64 f), after the max-pool", "ok": true },
+        { "txt": "Branch 4's lone 1×1 (128 f)", "ok": true }
+      ],
+      "expl": "Every branch's FIRST conv reads the module input — including the 1×1 AFTER the pool, because [[max-pooling]] has no filters and depth slides through at 256. The inner 3×3 sees the [[bottleneck]]'s 128; the inner 5×5 sees 32. Feeding them 256 is the mistake that torches 2025-Sep's 4-marker."
+    },
+    {
+      "t": "worked",
+      "h": "Pricing one branch",
+      "intro": "Fresh numbers: a branch takes **14×14×64** into a [[1×1 conv]], **8 filters**, then a **5×5 conv, 32 filters** (P=2). Price it with F×F×C_in×K, no biases.",
+      "steps": [
+        {
+          "prompt": "The 5×5's C_in — the depth it actually receives?",
+          "opts": ["8", "64"],
+          "ans": 0,
+          "reveal": "The 1×1 already remixed 64 → 8. Inside a branch, C_in = the PREVIOUS conv's filter count."
+        },
+        {
+          "prompt": "The 1×1's bill: 1×1×64×8 = ?",
+          "opts": ["512", "4,096"],
+          "ans": 0,
+          "reveal": "64 × 8 = 512 weights — the squeeze costs almost nothing."
+        },
+        {
+          "prompt": "The 5×5's bill?",
+          "opts": ["5×5×8×32 = 6,400", "5×5×64×32 = 51,200"],
+          "ans": 0,
+          "reveal": "25 × 8 × 32 = 6,400. Using 64 gives 51,200 — eight times the bill, the exact mistake the bottleneck exists to prevent."
+        },
+        {
+          "prompt": "Branch total?",
+          "opts": ["6,912", "51,712"],
+          "ans": 0,
+          "reveal": "512 + 6,400 = 6,912 for a 5×5 branch on a 64-deep input. Bottleneck first, big filter second — every Inception branch is priced this way."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same branch, plus a pool stage. **Fill the outputs** using $W_{out}=\\frac{W-F+2P}{S}+1$.",
+      "cols": ["layer (all S=1)", "W×H out", "depth out"],
+      "rows": [
+        ["1×1 · 8 f · P=0, on 14×14×64", "14×14", "8"],
+        ["5×5 · 32 f · P=2, on 14×14×8", { "ans": "14×14" }, { "ans": 32 }],
+        ["3×3 max-pool · P=1, on 14×14×64", "14×14", { "ans": 64 }]
+      ],
+      "bank": ["14×14", "10×10", "8", "32", "64", "1"],
+      "expl": "(14−5+4)/1+1 = 14: P=(F−1)/2 is exactly [[same padding]], so every branch's map stays 14×14 and can be concatenated. A conv's depth out is its filter count, 32. The pool row is the walk-in: no filters means depth is UNTOUCHED — 64 in, 64 out, zero parameters."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q84"],
+      "scenario": "J25MOD",
+      "q": "**Branch 1**: the 1×1 (**128 f**) then the 3×3 (**192 f**, P=1). Volume (W × H × D) of the branch output?",
+      "ans": 150528,
+      "hints": ["P=1 on a 3×3 is **'same'** — the map stays 28×28"],
+      "expl": "The 1×1 keeps 28×28 at depth 128; the 3×3 with P=1 is 'same': (28−3+2)/1+1 = 28, depth = K = 192. Volume = 784 × 192 = **150,528**. Forgetting P=1 gives 26×26×192 = 129,792 — a branch that could no longer be concatenated; dragging 256 along as the depth is the other slip."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q86"],
+      "scenario": "J25MOD",
+      "q": "**Branch 2**: the 1×1 (**32 f**) then the 5×5 (**96 f**, P=2). Output feature map of the branch?",
+      "opts": ["28 X 28 X 96", "24 X 24 X 96", "28 X 28 X 128", "32 X 32 X 128"],
+      "ans": 0,
+      "expl": "(28−5+4)/1+1 = 28 — P=2 is exactly 'same' for a 5×5 — and depth = K = 96, so **28×28×96**. 24×24 is the forgot-the-padding trap; 128 steals Branch 1's filter count; with 'same' padding the map can never GROW to 32."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q88"],
+      "scenario": "J25MOD",
+      "q": "**Branch 3, first stage**: the 3×3 max-pool (S=**1**, P=**1**) applied to the module input. Its output?",
+      "opts": ["3 X 3 X 256", "28 X 28 X 1", "26 X 26 X 64", "28 X 28 X 256", "Insufficient Information"],
+      "ans": 3,
+      "expl": "(28−3+2)/1+1 = 28, and pooling works per channel with zero filters, so depth stays **256**: output 28×28×256. 26×26 drops the padding; ×64 borrows the NEXT layer's filters; ×1 pretends pooling merges channels. That bulky 256 is exactly why a 1×1·64 follows before the concat."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q85"],
+      "scenario": "J25MOD",
+      "q": "Learnable parameters in **Branch 1** (1×1, **128 f** → 3×3, **192 f**)? Biases ignored.",
+      "ans": 253952,
+      "hints": ["The 3×3's C_in is **128**, not 256"],
+      "expl": "1×1×256×128 = 32,768; then the 3×3 sees the bottleneck's 128: 3×3×128×192 = 221,184. Total = **253,952**. Feeding the 3×3 the full 256 gives 442,368 — the exact bill the [[bottleneck]] was hired to dodge (43% saved)."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q87"],
+      "scenario": "J25MOD",
+      "q": "Learnable parameters in **Branch 2** (1×1, **32 f** → 5×5, **96 f**)? Biases ignored.",
+      "ans": 84992,
+      "hints": ["The 5×5's C_in is **32**"],
+      "expl": "1×1×256×32 = 8,192; then 5×5×**32**×96 = 76,800; total **84,992**. A raw 5×5·96 on 256 channels would cost 614,400 — 25 weights per channel pair is why the 5×5 branch gets the hardest squeeze, 256 → 32. Same recipe as Branch 1, new digits."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q82"],
+      "q": "An [[Inception module]] takes **28×28×192**. Branch 1: 1×1, **64 f**. Branch 2: 1×1, **96 f** → 3×3, **128 f**. Branch 3: 1×1, **16 f** → 5×5, **32 f**. Branch 4: 3×3 max-pool → 1×1, **32 f**. Stride 1, no biases. Total learnable parameters in the module?",
+      "graph": {
+        "nodes": [
+          { "id": "in", "x": 0, "y": 1.5, "h": "28×28×192" },
+          { "id": "b1", "x": 3, "y": 0, "h": "1×1 · 64f" },
+          { "id": "b2", "x": 2, "y": 1, "h": "1×1 · 96f" },
+          { "id": "b3", "x": 4, "y": 1, "h": "3×3 · 128f" },
+          { "id": "b4", "x": 2, "y": 2, "h": "1×1 · 16f" },
+          { "id": "b5", "x": 4, "y": 2, "h": "5×5 · 32f" },
+          { "id": "b6", "x": 2, "y": 3, "h": "maxpool 3×3" },
+          { "id": "b7", "x": 4, "y": 3, "h": "1×1 · 32f" },
+          { "id": "cat", "x": 6, "y": 1.5, "h": "depth concat" }
+        ],
+        "edges": ["in>b1", "in>b2", "b2>b3", "in>b4", "b4>b5", "in>b6", "b6>b7", "b1>cat", "b3>cat", "b5>cat", "b7>cat"]
+      },
+      "ans": 163328,
+      "hints": ["**Every branch's first op** sees 192 channels", "Inner convs: the 3×3 sees **96**, the 5×5 sees **16**; the pool adds 0"],
+      "expl": "First ops all see 192: 12,288 + 18,432 + 3,072 + 0 + 6,144; the inner convs see their bottleneck: 3×3×**96**×128 = 110,592 and 5×5×**16**×32 = 12,800. Sum = **163,328**. Using 192 throughout plants 221,184 and 153,600 — and note the pool hands its 1×1 the FULL 192: free, but fat."
+    },
+    {
+      "t": "story",
+      "title": "Same parts, two wirings",
+      "text": "2026-Jan hands you the same two parts twice: a 1×1 with 32 filters and a 3×3 with 128 filters, input 28×28×128.\n\nModule A wires them in SERIES — the 1×1's output FEEDS the 3×3. That's the [[bottleneck]] again: the 3×3 pays for 32 channels instead of 128.\n\nModule B wires them in PARALLEL — both convs read the full 128-channel input, and the outputs are glued by [[depth concatenation]] into 32 + 128 = 160 channels. Inception wiring: here the 1×1 is just another branch, and it saves nothing.\n\nSame parts, wildly different bills. Before touching a calculator, read the wiring: **does the 1×1 feed the 3×3, or sit beside it?**",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 0, "y": 0, "h": "in 28×28×128" },
+          { "id": "A1", "x": 2, "y": 0, "h": "1×1 · 32f" },
+          { "id": "A2", "x": 4, "y": 0, "h": "3×3 · 128f" },
+          { "id": "B", "x": 0, "y": 2.5, "h": "in 28×28×128" },
+          { "id": "B1", "x": 2, "y": 1.8, "h": "1×1 · 32f" },
+          { "id": "B2", "x": 2, "y": 3.2, "h": "3×3 · 128f" },
+          { "id": "cat", "x": 4, "y": 2.5, "h": "concat → 160" }
+        ],
+        "edges": ["A>A1", "A1>A2", "B>B1", "B>B2", "B1>cat", "B2>cat"]
+      }
+    },
+    {
+      "t": "classify",
+      "hint": "Six facts about a module built from one 1×1 and one 3×3. **Sort each fact by the wiring it betrays.**",
+      "buckets": ["serial — bottleneck", "parallel — Inception"],
+      "mode": "tap",
+      "items": [
+        { "txt": "the 1×1's output is exactly what the 3×3 receives", "k": 0 },
+        { "txt": "both convs read the module input directly", "k": 1 },
+        { "txt": "output depth = the two filter counts ADDED together", "k": 1 },
+        { "txt": "the 3×3's bill uses C_in = 32", "k": 0 },
+        { "txt": "a depth-concatenation block sits at the end", "k": 1 },
+        { "txt": "the 1×1's job is to make the OTHER conv cheaper", "k": 0 }
+      ],
+      "expl": "Serial = feeding: the 1×1 squeezes depth, so the 3×3's C_in drops to 32 and the whole module gets cheap. Parallel = side by side: the 3×3 still eats the full input, and concat stacks 32 + 128 = 160 output channels. One read of the arrows decides the whole bill."
+    },
+    {
+      "t": "compare",
+      "q": "Input **30×30×64**; one 1×1 (**16 f**) and one 3×3 (**64 f**), no biases. Total parameters:",
+      "a": "wired in series — the 1×1 feeds the 3×3",
+      "b": "wired in parallel — outputs concatenated",
+      "ans": "<",
+      "expl": "Series: 1,024 + 3×3×16×64 = 1,024 + 9,216 = 10,240. Parallel: 1,024 + 3×3×64×64 = 1,024 + 36,864 = 37,888 — nothing shrank the 3×3's input. Same parts, 3.7× apart; only the arrows moved."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q14"],
+      "scenario": "AB",
+      "q": "**Module A** — the serial design: 1×1, **32 f**, feeding the 3×3, **128 f**. Total learnable parameters?",
+      "ans": 40960,
+      "hints": ["Serial: the 3×3 receives only **32** channels"],
+      "expl": "1×1×128×32 = 4,096; the 3×3 receives the squeezed 32 channels: 3×3×32×128 = 36,864; total **40,960**. Handing the 3×3 the full 128 gives 147,456 — that is Module B's life, not A's. The wiring read was the whole question."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q15"],
+      "scenario": "AB",
+      "q": "**Module B** — the parallel design: the same 1×1 (**32 f**) and 3×3 (**128 f**), outputs depth-concatenated. Total learnable parameters?",
+      "ans": 151552,
+      "hints": ["Parallel: the 3×3 still sees the full **128**"],
+      "expl": "Nothing squeezes this 3×3 — it reads all 128 channels: 3×3×128×128 = 147,456, plus the 1×1's 4,096 = **151,552**. The concat adds 0 parameters and outputs 28×28×160. Reusing A's 36,864 here is the walk-in trap: no bottleneck feeds a parallel branch."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q16"],
+      "scenario": "AB",
+      "q": "What is the **primary functional advantage** of the 1×1 conv in Module A, compared to its role in a standard [[Inception module]]?",
+      "opts": [
+        "It increases the spatial resolution of the feature map.",
+        "It acts as a bottleneck layer to reduce the computational cost of the subsequent convolution.",
+        "It allows the network to learn parallel features at different scales.",
+        "It is only used to add non-linearity and does not affect the parameter count."
+      ],
+      "ans": 1,
+      "expl": "'The SUBSEQUENT convolution' is the tell: only in serial A is the 1×1 upstream of the 3×3, cutting that layer 147,456 → 36,864. 'Parallel features at different scales' is precisely its Inception role — the thing the question asks you to contrast AWAY from. And it owns 4,096 weights while reshaping the next layer's bill, so 'does not affect the parameter count' fails twice.",
+      "why": {
+        "q": "Module A's 3×3 got 4× cheaper because:",
+        "opts": ["its input depth was squeezed 128 → 32 first", "3×3 kernels carry fewer weights than 1×1 kernels"],
+        "ans": 0,
+        "txt": "exactly — the bottleneck shrinks C_in, and C_in is what makes big filters expensive."
+      }
+    },
+    {
+      "t": "story",
+      "title": "The +I highway",
+      "text": "One enemy remains, and it isn't cost. Very deep plain nets train WORSE than shallow ones: the [[vanishing gradient]] — the learning signal fades as it flows back, and early layers starve.\n\nResNet's fix is wiring, not a new optimiser. A [[skip connection]] carries a block's input x around the block, and the output is $y = F(x) + x$: elementwise ADDITION, same shape in, same shape out. The block now learns only the [[residual]] F(x) — the change. If the best move is 'change nothing', it just drives F to zero.\n\nThe gradient shows why it trains: $\\frac{\\partial y}{\\partial x} = \\frac{\\partial F}{\\partial x} + I$. That +I is a highway — a full-strength signal crosses every block. Optimisers, regularisers, and now the architecture itself: everything serves trainability."
+    },
+    {
+      "t": "contrast",
+      "hint": "x and F(x) each carry 64 channels. **Tap the combine that keeps the output at 64 channels.**",
+      "a": { "txt": "➕ add x and F(x), element by element", "ok": true },
+      "b": { "txt": "📚 stack x and F(x) along the depth axis", "ok": false },
+      "expl": "Addition merges in place: 64 stays 64 — that is ResNet's y = F(x) + x. Stacking is [[depth concatenation]]: 64 + 64 = 128 channels, a growing pile (DenseNet's move, and 2025-Jan's favourite wrong option). Inception concatenates; ResNet ADDS."
+    },
+    {
+      "t": "chunks",
+      "hint": "y = F(x) + x, so the gradient has two terms. **Tap the term the skip wire itself contributes.**",
+      "pre": "\\frac{\\partial y}{\\partial x} \\; =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "\\frac{\\partial F}{\\partial x}", "ok": false },
+        { "txt": "+\\; I", "ok": true }
+      ],
+      "expl": "Differentiating the bare x on the [[skip connection]] gives the identity I. Even where ∂F/∂x has faded toward 0, the +I carries a gradient of at least 1 straight through every block — [[vanishing gradient]] beaten by architecture, not by an optimiser."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q70"],
+      "q": "How do **skip connections** in ResNet work?",
+      "opts": [
+        "By incorporating element-wise addition of the input of a layer to its output",
+        "By concatenating the input and output of a layer",
+        "By multiplying the input and output of a layer",
+        "By removing the input from the output"
+      ],
+      "ans": 0,
+      "notSure": true,
+      "expl": "y = F(x) + x — the input is ADDED, elementwise, keeping the channel count and opening the +I gradient highway. Concatenation is DenseNet and grows depth; multiplication is Highway-style gating that can re-shrink gradients; nothing subtracts its own input. Three marks for one plus sign."
+    }
+  ]
+}

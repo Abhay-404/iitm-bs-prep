@@ -1,0 +1,394 @@
+{
+  "id": "st-q1-defs-uses-du-pairs",
+  "title": "Follow the value",
+  "sub": "def · use · c-use vs p-use · du-pair · du-path · All-Uses",
+  "marks": "~9.5 marks/sitting · 4 of 5 papers",
+  "glyph": "⇢",
+  "appearances": 7,
+  "terms": ["def", "use", "c-use", "p-use", "def-clear", "du-pair", "du-path", "All-Defs", "All-Uses"],
+  "gloss": {
+    "data flow graph": ["DATA FLOW GRAPH — the program's flow chart annotated with where each variable is written and read", "The program drawn as circles and arrows, with every variable's writes and reads marked on it."],
+    "def": ["DEF — a location where a variable is WRITTEN (given a value)", "The left side of `=`, or an input read — the variable gets a fresh value here."],
+    "use": ["USE — a location where a variable's value is READ", "Anywhere the current value is looked at: right side of `=`, inside a condition, inside a print."],
+    "c-use": ["C-USE (computation use) — a use inside a node: right-hand side, print, arithmetic", "The value feeds a calculation or an output; it belongs to the node it sits in."],
+    "p-use": ["P-USE (predicate use) — a use inside a branch condition, counted once on EACH edge leaving the decision", "The value decides which arrow fires — so every outgoing arrow of that decision carries one p-use."],
+    "predicate": ["PREDICATE — the true/false condition inside a decision", "The test like `x < y` that picks which arrow the program follows next."],
+    "def-clear": ["DEF-CLEAR PATH — a route from a def to a use with NO new def of that variable strictly in between", "Nothing overwrites the value on the way, so the write actually arrives at the read."],
+    "du-pair": ["DU-PAIR — an ordered pair (def location, use location) linked by at least one def-clear path", "One write matched with one read it can genuinely reach — counted on locations, never on routes."],
+    "du-path": ["DU-PATH — a simple, def-clear path from a def of a variable to a use of it", "An actual route: starts at the write, ends at the read, nothing overwrites in between, no node repeats."],
+    "simple path": ["SIMPLE PATH — a path in which no node repeats (only first = last is allowed)", "No going round in circles: every stop on the route is visited once."],
+    "All-Defs": ["ALL-DEFS COVERAGE — each def must reach at least one use", "Every write gets tested to SOME read — one is enough per write."],
+    "All-Uses": ["ALL-USES COVERAGE — each def must reach every possible use (one requirement per du-pair)", "Every write gets tested to EVERY read it can reach — the whole du-pair list."]
+  },
+  "scenarios": {
+    "PQ": "2025-May's data-flow graph (figure below). Statements sit beside their nodes — node 2: `p = a; q = b; r = length` · node 4: `r++; p = q`, looping back to 3 · node 6: `q = r` · node 7: `r++; q = p`, looping back to 6. The branch conditions `p < q`, `p >= q` (node 3's exits) and `q >= p`, `q < p` (node 6's exits) are written ON the edges. Nodes 1 and 5 carry no statements; node 8 is the exit.",
+    "AB": "Practice graph (drawn below): node 1 runs `a = m; b = n`, then branches — the edge to node 2 fires on `a > b`, the edge to node 3 on `a <= b`. Node 2 runs `b = a`, then flows on to node 3. Node 3 runs `print(a)`.",
+    "XYZ": "2025-Jan's x/y/z graph (drawn below): node 1 runs `x = a; y = b; z = c`; its three exits are guarded — to node 2 on `x < y`, to node 3 on `x == y`, to node 4 on `x > y`. Node 2 runs `y = z`, then flows to node 3. Node 3 runs `z = x`, then flows to node 4. Node 4 runs `print(x); print(y); print(z)`.",
+    "W": "Practice graph (drawn below): node 1 runs `w = 5`. Node 2 runs `v = w`, then branches; both branch conditions read only v. Node 3 runs `w = 0`. Node 4 runs `print(w)`."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Coverage that forgets the data",
+      "text": "Your tests can walk every node and every edge of a program and still miss the bug that matters: a value computed early that is overwritten, or checked nowhere, before someone reads it. Structural coverage watches where the program GOES; it never watches what the data DOES.\n\nData-flow testing fixes that. On a [[data flow graph]], every variable is tracked between two kinds of moments: a [[def]] — the variable is WRITTEN (left side of `=`, or an input) — and a [[use]] — its value is READ (right side, a condition, a print).\n\nOne line, two roles: in `q = p`, q is written and p is read. A def of q, a use of p — never the other way round. Most marks in this chapter are earned by reading `=` correctly."
+    },
+    {
+      "t": "taps",
+      "hint": "Five lines of code. **Tap every line that writes the variable `s`** — a def of s.",
+      "items": [
+        { "txt": "`s = 0`", "ok": true },
+        { "txt": "`n = 5`", "ok": false },
+        { "txt": "`s = s + n`", "ok": true },
+        { "txt": "`t = s`", "ok": false },
+        { "txt": "`print(s)`", "ok": false }
+      ],
+      "expl": "A [[def]] is the LEFT side of `=`. `t = s` is the exam's favourite bait: s appears, but only its value is read — that line defs t and USES s. And `s = s + n` is both at once: it reads the old s, then writes the new one."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each line. One test every time: **is x on the left of `=`?**",
+      "buckets": ["def of x", "use of x"],
+      "items": [
+        { "txt": "`x = 42`", "k": 0 },
+        { "txt": "`y = x`", "k": 1 },
+        { "txt": "`if (x > 9)`", "k": 1 },
+        { "txt": "`x = y + 1`", "k": 0 },
+        { "txt": "`print(x)`", "k": 1 },
+        { "txt": "`x = input()`", "k": 0 }
+      ],
+      "expl": "Left of `=` (or an input read into x) → [[def]]; anywhere x's value is read → [[use]]. `y = x` mirrors `x = y + 1` — the side x sits on flips the verdict. Conditions like `x > 9` are uses too; they get a special name next act."
+    },
+    {
+      "t": "contrast",
+      "img": "/duo-assets/software-testing/2025T2-Quiz1_p12_ec67ddc7f3.jpeg",
+      "hint": "A real paper's graph above. Find the condition `p < q`. **Tap where it is written.**",
+      "a": { "txt": "on the edge from node 3 to node 4", "ok": true },
+      "b": { "txt": "inside node 3's circle", "ok": false },
+      "expl": "Statements sit beside nodes (`p = a` lives at node 2); conditions sit ON the edges leaving a decision — node 3's two exits carry `p < q` and `p >= q`. That placement is a course convention with marks attached — hold the thought. Also read the loops: node 4 returns to 3, node 7 returns to 6."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q33"],
+      "scenario": "PQ",
+      "q": "How many definitions ([[def]]s) are there for the variable **p**?",
+      "ans": 2,
+      "hints": ["A def needs p on the **left** of `=`.", "Node 7's `q = p` writes **q**, not p."],
+      "expl": "Only node 2 (`p = a`) and node 4 (`p = q`) write p → **2**. The trap answer 3 also counts node 7's `q = p` — but there p is on the right, being read. Stopping at the initialisation and missing node 4's re-write gives the under-count 1."
+    },
+    {
+      "t": "story",
+      "title": "A use has an address",
+      "text": "Where exactly does a use live? When the value feeds a computation — `q = p`, `print(z)` — that is a [[c-use]], and it belongs to the node it sits in.\n\nA [[predicate]] like `p < q` is different: its whole job is to pick which arrow fires next. So its use is pinned to the arrows, not the circle — EACH edge leaving the decision carries one [[p-use]]. Two exits, two p-uses, from one condition.\n\nWhy so generous? A test that only ever takes the true exit has not really tested the decision. Counting the use on every out-edge forces tests down both. That is why the papers write conditions ON the edges — and the per-edge count is where their marks hide."
+    },
+    {
+      "t": "worked",
+      "h": "The use-counting machine",
+      "scenario": "AB",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0, "h": "a=m; b=n" },
+          { "id": "2", "x": 0, "y": 2, "h": "b=a" },
+          { "id": "3", "x": 4, "y": 2, "h": "print(a)" }
+        ],
+        "edges": ["1>2", "1>3", "2>3"],
+        "start": "1"
+      },
+      "intro": "Fresh practice graph above — count every use of **a**, location by location.",
+      "steps": [
+        {
+          "prompt": "Edge 1→2 carries `a > b`. For a, that is —",
+          "opts": ["one p-use, on that edge", "not a use — it computes nothing"],
+          "ans": 0,
+          "reveal": "A condition READS a to pick the exit: a [[p-use]], attached to the edge itself."
+        },
+        {
+          "prompt": "Edge 1→3 carries `a <= b`, the same decision's other exit. Count —",
+          "opts": ["one more p-use", "nothing — one decision, one use"],
+          "ans": 0,
+          "reveal": "p-uses are counted per OUTGOING EDGE. Per-decision counting is the exam's planted wrong answer."
+        },
+        {
+          "prompt": "Node 2, `b = a`: for a this is —",
+          "opts": ["a c-use, in the node", "a def of a"],
+          "ans": 0,
+          "reveal": "a sits on the right of `=` — its value is read into b. Defs and uses split one line."
+        },
+        {
+          "prompt": "With `print(a)` at node 3, total uses of a =",
+          "opts": ["4", "2"],
+          "ans": 0,
+          "reveal": "2 p-uses (edges) + 2 c-uses (nodes 2 and 3) = 4. Counting only c-uses gives the trap 2."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "scenario": "AB",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0, "h": "a=m; b=n" },
+          { "id": "2", "x": 0, "y": 2, "h": "b=a" },
+          { "id": "3", "x": 4, "y": 2, "h": "print(a)" }
+        ],
+        "edges": ["1>2", "1>3", "2>3"],
+        "start": "1"
+      },
+      "hint": "Same graph, new target variable. **Tap every location that USES b.**",
+      "items": [
+        { "txt": "edge 1→2 — carries `a > b`", "ok": true },
+        { "txt": "edge 1→3 — carries `a <= b`", "ok": true },
+        { "txt": "node 1 — `b = n`", "ok": false },
+        { "txt": "node 2 — `b = a`", "ok": false },
+        { "txt": "node 3 — `print(a)`", "ok": false }
+      ],
+      "expl": "Both edge labels read b → 2 p-uses, and nothing else does. Node 2's `b = a` is the trap: b sits on the LEFT — that line defs b and c-uses a. Uses of b = **2**."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q34"],
+      "scenario": "PQ",
+      "q": "How many uses ([[use]]s) are there for the variable **p**?",
+      "ans": 5,
+      "hints": ["Conditions count **once per outgoing edge** — nodes 3 and 6 each have two exits.", "Then find the single **c-use**: where is p read inside a node?"],
+      "expl": "Four edge labels read p (`p < q`, `p >= q`, `q >= p`, `q < p`) → 4 p-uses, plus the c-use at node 7 (`q = p`) → **5**. Counting per decision node instead of per edge gives the planted 3. Exam-intel: this paper printed no key — 5 follows the course's own edge convention, the one the 2025-Jan and 2026 papers grade by."
+    },
+    {
+      "t": "taps",
+      "scenario": "XYZ",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1, "h": "x=a;y=b;z=c" },
+          { "id": "2", "x": 2, "y": 0, "h": "y=z" },
+          { "id": "3", "x": 2, "y": 2, "h": "z=x" },
+          { "id": "4", "x": 4, "y": 1, "h": "print x,y,z" }
+        ],
+        "edges": ["1>2", "1>3", "1>4", "2>3", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "hint": "2025-Jan's graph, redrawn. First, read it: **tap every location that WRITES z.**",
+      "items": [
+        { "txt": "node 1 — `z = c`", "ok": true },
+        { "txt": "edge 1→3 — carries `x == y`", "ok": false },
+        { "txt": "node 2 — `y = z`", "ok": false },
+        { "txt": "node 3 — `z = x`", "ok": true },
+        { "txt": "node 4 — `print(z)`", "ok": false }
+      ],
+      "expl": "z is written at node 1 (`z = c`) and node 3 (`z = x`) — z on the LEFT of `=` both times: two defs. `y = z` and `print(z)` only put z on the reading side of a line. And edge labels never write anything — a condition like `x == y` can only read. Hold the graph: 2025-Jan's next ask flips to the reads."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q37"],
+      "scenario": "XYZ",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1, "h": "x=a;y=b;z=c" },
+          { "id": "2", "x": 2, "y": 0, "h": "y=z" },
+          { "id": "3", "x": 2, "y": 2, "h": "z=x" },
+          { "id": "4", "x": 4, "y": 1, "h": "print x,y,z" }
+        ],
+        "edges": ["1>2", "1>3", "1>4", "2>3", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "q": "How many [[use]]s are there for the variable **z**?",
+      "ans": 2,
+      "hints": ["Scan every node AND every edge label for a **read** of z.", "`z = c` and `z = x` are **defs** — left side."],
+      "expl": "c-uses at node 2 (`y = z`) and node 4 (`print(z)`), and zero p-uses — no condition reads z → **2**. Counting the defs at nodes 1 and 3 as uses gives the trap 4. A use is a location: count it once, however many paths reach it."
+    },
+    {
+      "t": "story",
+      "title": "Does the write reach the read?",
+      "text": "You can count writes and you can count reads. The chapter's real question joins them: does the value written HERE ever arrive THERE?\n\nIt arrives only if some route from the def to the use is [[def-clear]] — no one re-writes the variable strictly in between. A second def on the way KILLS the first: the read sees the new value, and the old write dies untested. Bugs love hiding in exactly those dead writes.\n\nEach (def location, use location) couple that survives is a [[du-pair]]. Notice what it is made of: two LOCATIONS. If three different routes join the same def to the same use, that is still ONE du-pair. Routes get their turn next act — first, count pairs."
+    },
+    {
+      "t": "contrast",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0, "h": "k=1" },
+          { "id": "2", "x": 2, "y": 0, "h": "k=9" },
+          { "id": "3", "x": 4, "y": 0, "h": "print(k)" }
+        ],
+        "edges": ["1>2", "2>3"],
+        "start": "1"
+      },
+      "hint": "One straight road, two writes to k. **Tap the def that actually reaches the print.**",
+      "a": { "txt": "the def at node 1 — `k = 1`", "ok": false },
+      "b": { "txt": "the def at node 2 — `k = 9`", "ok": true },
+      "expl": "The print shows 9: node 2's write overruns node 1's on the only road, so 1→2→3 is not [[def-clear]] for k. (node 1, node 3) is a dead couple — no [[du-pair]]. (node 2, node 3) is the pair that survives."
+    },
+    {
+      "t": "worked",
+      "h": "The pair-counting machine",
+      "scenario": "AB",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0, "h": "a=m; b=n" },
+          { "id": "2", "x": 0, "y": 2, "h": "b=a" },
+          { "id": "3", "x": 4, "y": 2, "h": "print(a)" }
+        ],
+        "edges": ["1>2", "1>3", "2>3"],
+        "start": "1"
+      },
+      "intro": "Same practice graph — now count [[du-pair]]s, def by def.",
+      "steps": [
+        {
+          "prompt": "a: one def (node 1), the four uses you counted, and a is never rewritten. Du-pairs for a —",
+          "opts": ["4 — one pair per use", "5 — print(a) is reachable two ways"],
+          "ans": 0,
+          "reveal": "Routes 1→3 and 1→2→3 both reach node 3 — two ROUTES, one location, ONE pair. Pairs count locations."
+        },
+        {
+          "prompt": "b's def at node 2 (`b = a`): b's only uses sit on the edges leaving node 1. Pairs from this def —",
+          "opts": ["0 — the flow never runs back up to node 1", "2 — those labels read b"],
+          "ans": 0,
+          "reveal": "A def pairs only with uses DOWNSTREAM of it. A write nobody ever reads: 0 pairs — papers ask for exactly this."
+        },
+        {
+          "prompt": "b's def at node 1 (`b = n`) reaches both edge labels with nothing in between. Total du-pairs for b —",
+          "opts": ["2", "4"],
+          "ans": 0,
+          "reveal": "2 pairs from node 1's def + 0 from node 2's = 2. Def by def, then add — that is the whole recipe."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q35"],
+      "scenario": "XYZ",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1, "h": "x=a;y=b;z=c" },
+          { "id": "2", "x": 2, "y": 0, "h": "y=z" },
+          { "id": "3", "x": 2, "y": 2, "h": "z=x" },
+          { "id": "4", "x": 4, "y": 1, "h": "print x,y,z" }
+        ],
+        "edges": ["1>2", "1>3", "1>4", "2>3", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "q": "How many [[du-pair]]s are there for the variable **x**?",
+      "ans": 5,
+      "hints": ["x has **one def** (node 1) and is never rewritten — every reachable use pairs with it.", "Count x's uses: **edges first**, then nodes."],
+      "expl": "def(x) = {node 1} and x is never rewritten, so nothing is killed; uses = 3 p-uses (edges 1→2, 1→3, 1→4) + c-uses at nodes 3 and 4 → **5** pairs. Counting only the c-uses gives the trap 2. Counting routes — [1,4] and [1,3,4] both reach node 4 — double-counts one pair: pairs are locations."
+    },
+    {
+      "t": "story",
+      "title": "The route that proves it",
+      "text": "A [[du-pair]] only claims a def-clear route EXISTS. To test the pair you must drive one: a [[du-path]] — a route that starts AT the def, ends AT the use, stays [[def-clear]] in between, and is a [[simple path]] (no node repeats). Direction matters: def at the start vi, use at the end vj, never backwards. And one interior re-write disqualifies the route — even when it is a perfectly legal walk through the graph.\n\nFrom here the course names its checklists. [[All-Defs]]: each def must reach at least ONE use. [[All-Uses]]: each def must reach EVERY use it can — one requirement per du-pair. Same words, different quantifiers — the exam swaps them and watches who notices."
+    },
+    {
+      "t": "classify",
+      "scenario": "W",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0, "h": "w=5" },
+          { "id": "2", "x": 2, "y": 0, "h": "v=w" },
+          { "id": "3", "x": 1, "y": 2, "h": "w=0" },
+          { "id": "4", "x": 4, "y": 2, "h": "print(w)" }
+        ],
+        "edges": ["1>2", "2>3", "2>4", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "hint": "Five routes. Sort each: **is it a du-path for w?** Check start, end, and the road between.",
+      "buckets": ["du-path for w", "not a du-path"],
+      "items": [
+        { "txt": "[1, 2]", "k": 0 },
+        { "txt": "[1, 2, 4]", "k": 0 },
+        { "txt": "[1, 2, 3, 4]", "k": 1 },
+        { "txt": "[3, 4]", "k": 0 },
+        { "txt": "[2, 3, 4]", "k": 1 }
+      ],
+      "expl": "[1,2,3,4] dies at node 3: `w = 0` re-writes w mid-route — a legal walk, not a [[du-path]]. [2,3,4] fails at the START: node 2 writes v, not w — no def of w there. The three survivors each run def → use on a clean road."
+    },
+    {
+      "t": "build",
+      "hint": "Build the exam's definition. **Start, end, road — in that order.**",
+      "pre": "du-path vi → vj for x:",
+      "slots": 3,
+      "sep": " · ",
+      "bank": ["def of x at vi", "use of x at vj", "def-clear in between", "def of x at vj", "use of x at vi", "any route will do"],
+      "ans": ["def of x at vi", "use of x at vj", "def-clear in between"],
+      "expl": "Def at the START vi, use at the END vj, and the road [[def-clear]]. The reversed chips are 2025-Sep's wrong options; 'any route will do' is the other — mere reachability lets an interior re-write kill the value."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q200"],
+      "q": "In a [[data flow graph]], a path from vertex vi to vertex vj is a **du-path for variable x** if x is ________.",
+      "opts": [
+        "defined at vi, used at vj, and there exists a path to reach vj from vi",
+        "defined at vi, used at vj, and there exists a def-clear path to reach vj from vi",
+        "defined at vj, used at vi, and there exists a def-clear path to reach vj from vi",
+        "defined at vj, used at vi, and there exists a path to reach vj from vi"
+      ],
+      "ans": 1,
+      "expl": "Two checks: direction (def at the source vi, use at the sink vj — the two reversed options contradict themselves) and def-clearness (a mere path lets an interior re-write kill the value en route). Only one option passes both. Exam-intel: the paper served these options as images; the wording above is the verified text."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q36"],
+      "scenario": "XYZ",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1, "h": "x=a;y=b;z=c" },
+          { "id": "2", "x": 2, "y": 0, "h": "y=z" },
+          { "id": "3", "x": 2, "y": 2, "h": "z=x" },
+          { "id": "4", "x": 4, "y": 1, "h": "print x,y,z" }
+        ],
+        "edges": ["1>2", "1>3", "1>4", "2>3", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "q": "Which of the following is **not** a valid [[du-path]] for the variable **y**?",
+      "opts": ["[1, 4]", "[2, 3, 4]", "[1, 2, 3, 4]", "[1, 3, 4]"],
+      "ans": 2,
+      "expl": "Node 2 runs `y = z` — an interior re-def of y — so [1,2,3,4] is not def-clear: node 1's write dies before `print(y)`. Legal test path, yes; du-path, no. [1,4] and [1,3,4] carry node 1's def cleanly to node 4, and [2,3,4] carries node 2's own def there."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is [[All-Uses]] coverage. **Tap it.**",
+      "a": { "txt": "each def of x must reach at least one use", "ok": false },
+      "b": { "txt": "each def of x must reach every possible use", "ok": true },
+      "expl": "'Every possible use' is the [[All-Uses]] promise — one requirement per [[du-pair]]. 'At least one use' is the lighter [[All-Defs]]. One quantifier apart; the exam prints both and watches."
+    },
+    {
+      "t": "classify",
+      "hint": "Name the criterion. Watch the **quantifiers**: each? every? at least one?",
+      "buckets": ["All-Defs", "All-Uses"],
+      "items": [
+        { "txt": "each def reaches at least one use", "k": 0 },
+        { "txt": "each def reaches every use it can", "k": 1 },
+        { "txt": "one test requirement per du-pair", "k": 1 },
+        { "txt": "one def-clear route per def is enough", "k": 0 }
+      ],
+      "expl": "[[All-Defs]]: per def, ANY one use will do. [[All-Uses]]: per def, EVERY reachable use — exactly the du-pair list. Swapping 'each def' for 'at least one def' names nothing standard — that swap is 2026-May's planted option."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q11"],
+      "q": "Which of the following options correctly describes the [[All-Uses]] coverage criterion for a variable **x**?",
+      "opts": [
+        "At least one definition of x must reach at least one use.",
+        "Each definition of x must reach at least one possible use.",
+        "At least one definition of x must reach every possible use.",
+        "Each definition of x must reach every possible use."
+      ],
+      "ans": 3,
+      "why": {
+        "q": "Quick why-check — All-Uses demands, for each def of x:",
+        "opts": ["a def-clear path to every use reachable from it", "just one def-clear path to some use"],
+        "ans": 0,
+        "txt": "each def × every reachable use = the full du-pair list — that is All-Uses."
+      },
+      "expl": "**Each** def, **every** use — both quantifiers maximal → cover every du-pair. 'Each definition … at least one use' is [[All-Defs]] in disguise; 'at least one definition … every use' swaps the quantifiers into nothing standard. Exam-intel: the paper's options lost the variable glyph — it is x throughout."
+    }
+  ]
+}

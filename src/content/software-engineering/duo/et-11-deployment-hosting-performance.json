@@ -1,0 +1,303 @@
+{
+  "id": "se-et-deployment-hosting-performance",
+  "title": "Ship it, and keep it fast",
+  "sub": "canary vs blue-green · hosting ladder · caching vs task queues",
+  "marks": "48 marks · asked in all 5 papers",
+  "glyph": "🚀",
+  "appearances": 13,
+  "terms": ["canary deployment", "blue-green deployment", "versioned deployment", "shadow deployment", "IaaS", "PaaS", "bare metal", "caching", "task queue"],
+  "gloss": {
+    "canary deployment": ["CANARY DEPLOYMENT — release to a small percentage of users, monitor, then widen gradually", "Like the mine canary: a few users test the air first. A bad release hurts only the small slice."],
+    "blue-green deployment": ["BLUE-GREEN DEPLOYMENT — two identical production environments; one router flip moves ALL users; flipping back is an instant rollback", "The old stack stays running while the new one takes over — one switch undoes everything."],
+    "versioned deployment": ["VERSIONED DEPLOYMENT — several versions stay live side by side; users choose when to migrate", "v1 and v2 both stay up. Users pick; the team maintains them all."],
+    "shadow deployment": ["SHADOW DEPLOYMENT — a copy of live traffic is mirrored to the new version; its responses are discarded", "The new build sees real traffic but never answers users — pure testing, nothing to roll back."],
+    "rollback": ["ROLLBACK — returning users to the previous working version after a bad release", "The undo button for a release."],
+    "shared hosting": ["SHARED HOSTING — many customers on one server, no root access, strict resource caps", "The cheapest, slowest rung: you share one box with strangers."],
+    "PaaS": ["PaaS — Platform-as-a-Service: you push code; the provider manages the hardware, OS and runtime", "You bring the app; the platform brings everything under it (Heroku-style)."],
+    "IaaS": ["IaaS — Infrastructure-as-a-Service: rent virtual machines pay-as-you-go; you install and control the whole software layer", "The provider owns the hardware; the OS, stack and everything above are yours."],
+    "SaaS": ["SaaS — Software-as-a-Service: a finished application you just log into", "Gmail-style: no hardware, no software stack, just an account."],
+    "bare metal": ["BARE METAL — a dedicated physical server: no hypervisor, no co-tenants, complete control, high upfront cost", "The whole machine is yours — fastest and most controllable, priciest to start."],
+    "hypervisor": ["HYPERVISOR — the software layer that slices one physical machine into virtual machines", "The invisible landlord under every VM — you can never tune below it."],
+    "caching": ["CACHING — storing the result of an expensive operation in memory so repeat requests skip the work", "Compute once, serve from RAM many times."],
+    "task queue": ["TASK QUEUE — slow jobs are enqueued for background workers; the web request returns immediately", "A to-do list for machines: park slow work the user is not waiting on."],
+    "load balancing": ["LOAD BALANCING — spreading incoming requests across several servers", "More counters at the same shop — it shares the work, it never avoids it."],
+    "Memcached": ["MEMCACHED — an in-memory key-value store used for caching", "A RAM shelf for hot data. Caching is its only job."],
+    "Redis": ["REDIS — an in-memory key-value store used for caching (and sometimes as a queue broker)", "A RAM store like Memcached — but it moonlights as a task-queue messenger."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Launch day",
+      "text": "Your team is about to push a new version to two lakh live users. Every deployment strategy answers the same two questions: how many users does a bad release hit — the blast radius — and how fast can you undo it?\n\n[[canary deployment]]: send the build to a tiny slice first, say 5%, watch the dashboards, then widen. [[blue-green deployment]]: keep two identical production environments; one router flip moves everyone at once — and flipping back is an instant all-user [[rollback]]. [[versioned deployment]]: keep several versions alive side by side and let users choose when to migrate. [[shadow deployment]]: mirror live traffic to the new build and discard its answers — pure testing, nothing to roll back.\n\nThe exam rotates these four. Learn each one's signature move."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two rollouts of the same update. **Tap the [[canary deployment]].**",
+      "a": { "txt": "🐤 new build goes to 5% of users; dashboards watched; share widened 5% → 25% → 100%", "ok": true },
+      "b": { "txt": "🔀 new build installed on a second identical environment; one router flip moves ALL users", "ok": false },
+      "expl": "A percentage ramp with monitoring = canary — the blast radius stays small. The router-flip twin is [[blue-green deployment]]: everyone moves at once, but flipping back is an instant all-user [[rollback]]. Gradual-subset vs all-at-once-flip is the rotation in every deployment MCQ this exam asks."
+    },
+    {
+      "t": "classify",
+      "hint": "Name the strategy. Test: **how many users see the new build, and how do you undo it?**",
+      "buckets": ["canary", "blue-green", "versioned"],
+      "items": [
+        { "txt": "🐤 2% of users get the new build; error rates look clean, so exposure is raised", "k": 0 },
+        { "txt": "🖥️ update installed on a fresh identical stack; a single switch moves every user onto it", "k": 1 },
+        { "txt": "🧾 api.shop.com/v1 and /v2 both live; old apps keep calling v1 until they choose to migrate", "k": 2 },
+        { "txt": "↩️ release misbehaves; the router flips back and every user is on the old version in seconds", "k": 1 },
+        { "txt": "📈 5%, then 25%, then 50% — widening only while the dashboards stay green", "k": 0 }
+      ],
+      "expl": "Percentage ramp = [[canary deployment]]; duplicate environment with a one-switch cutover (or cut-back) = [[blue-green deployment]]; coexisting versions users pick between = [[versioned deployment]]. Note versioned's price: several versions to host and patch at once — the exam asks for exactly that trade-off."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these strategies has **nothing to roll back**. Tap it.",
+      "a": { "txt": "🪞 a copy of live traffic is sent to the new build; its responses are thrown away", "ok": true },
+      "b": { "txt": "🔀 all users are moved to the new build by a router flip", "ok": false },
+      "expl": "Mirrored traffic with discarded responses = [[shadow deployment]] — users never receive its output, so there is no [[rollback]] to perform. It is a testing technique, and it sits in exam option lists purely to distract. The router flip is [[blue-green deployment]] — its whole selling point IS the rollback."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q4"],
+      "q": "Which deployment strategy gradually rolls out changes to a small subset of users?",
+      "opts": ["Blue/Green Deployment", "Canary Deployment", "Versioned Deployment", "None of these"],
+      "ans": 1,
+      "expl": "Gradual rollout to a small subset is the textbook [[canary deployment]] signature. Blue/Green is the planted twin — also low-risk, but its safety comes from an instant flip-back, not from limiting exposure: ALL users switch at once. [[versioned deployment]] keeps versions side by side for users to pick — nobody ramps percentages."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q5"],
+      "q": "A company releases a new version of its website to only **5%** of users first, monitors its behavior, and later rolls it out to everyone. Which strategy is this?",
+      "opts": ["Blue-green deployment", "Canary deployment", "Version deployment", "None of these"],
+      "ans": 1,
+      "expl": "Same recipe, new story: **5%** first, monitor, then everyone — the percentage ramp is [[canary deployment]]. Blue-green has no 5% phase; it flips the whole population in one switch. Here 'Version deployment' is a fake name planted beside canary — real [[versioned deployment]] lets users choose a version, it never ramps traffic."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks", "2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q19", "software-engineering-end-term-2025-sep-fn-q21"],
+      "q": "Your team deploys a major update to a **new server setup**. If anything breaks, they want to **instantly switch all users back** to the older version. Which deployment strategy enables this type of rollback?",
+      "opts": ["Canary Deployment", "Blue-Green Deployment", "Version Deployment", "Shadow Deployment"],
+      "ans": 1,
+      "hints": ["Instant, ALL users, switch back — who keeps a second full environment?", "Shadow's responses are discarded — nothing to roll back."],
+      "expl": "New server setup + instant all-user switch-back = [[blue-green deployment]]: the old environment stays warm, so [[rollback]] is one router flip. Canary rolls back only its small slice, gradually. [[shadow deployment]] discards its responses — users never saw it, so there is nothing to switch back from. This exact stem appeared word-for-word in BOTH 2025-Sep sittings."
+    },
+    {
+      "t": "taps",
+      "hint": "An API team adopts [[versioned deployment]]. **Tap everything that is now true for them.**",
+      "items": [
+        { "txt": "👥 a user on v1 stays on v1 until they decide to move", "ok": true },
+        { "txt": "🔧 the team hosts, monitors and patches several versions at the same time", "ok": true },
+        { "txt": "🗑️ v1 is deleted the moment v2 ships", "ok": false },
+        { "txt": "⬆️ every user is force-moved to the newest build overnight", "ok": false }
+      ],
+      "expl": "Versioned deployment means versions COEXIST — users choose when to move (the benefit), the team hosts and patches every live version (the cost). Both wrong items describe only one version surviving, which is an in-place upgrade, not versioned. The exam's MSQ pairs the benefit with the cost — expect to tick both halves."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q57"],
+      "q": "Which of the following statements about Versioned Deployment are true?",
+      "opts": ["Users can choose which version they want", "Only the latest version is kept alive", "Older versions are removed immediately after an update", "Requires maintaining multiple versions"],
+      "ans": [0, 3],
+      "hints": ["Versioned = versions coexist. Which two lines describe coexistence?"],
+      "expl": "The two TRUE lines are the benefit and the cost of one property — versions coexist: users choose (benefit), the team maintains them all (cost). Both FALSE lines claim only one version survives, which is an in-place upgrade — the opposite strategy. **Partial marking**: a missed correct or an extra wrong both cost, so tick exactly the coexistence pair."
+    },
+    {
+      "t": "story",
+      "title": "Renting the stack",
+      "text": "Deployed code needs a machine to live on. Hosting options form a ladder — each rung up buys more control and more performance, and hands you more work.\n\nBottom rung: [[shared hosting]] — many customers on one server, no root access, slow and cheap. Next, [[PaaS]]: you push code; the platform owns the OS and runtime. Then [[IaaS]]: the provider owns the hardware, you rent virtual machines pay-as-you-go and install everything on them yourself. Top: [[bare metal]] — a whole physical machine with no [[hypervisor]] and no neighbours; maximum performance, complete control, heavy upfront cost.\n\nThe exam hands you a wish-list and asks for the rung. One clause always decides.",
+      "graph": {
+        "nodes": [
+          { "id": "Shared", "x": 0, "y": 3, "h": "no root · slowest" },
+          { "id": "PaaS", "x": 2, "y": 2, "h": "you: code only" },
+          { "id": "IaaS", "x": 4, "y": 1, "h": "you: OS + stack" },
+          { "id": "Metal", "x": 6, "y": 0, "h": "whole machine" }
+        ],
+        "edges": ["Shared>PaaS", "PaaS>IaaS", "IaaS>Metal"],
+        "start": "Shared",
+        "goal": "Metal"
+      }
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each setup onto its rung. Test: **who owns the hardware, and who installs the software?**",
+      "buckets": ["PaaS", "IaaS", "bare metal"],
+      "items": [
+        { "txt": "☕ startup rents a VM and installs its own web server (nginx) and database (PostgreSQL)", "k": 1 },
+        { "txt": "🚀 team just pushes code; the platform supplies the runtime and a managed database", "k": 0 },
+        { "txt": "🔬 lab owns the whole physical machine — kernel, BIOS, GPUs, no other tenants", "k": 2 },
+        { "txt": "📊 analytics firm spins virtual machines up and down with demand, billed per hour", "k": 1 },
+        { "txt": "🧱 one dedicated box, no hypervisor between the code and the hardware", "k": 2 }
+      ],
+      "expl": "Rent VIRTUAL machines and install your own stack → [[IaaS]]. Push code onto a managed runtime → [[PaaS]]. Own the physical machine, kernel to BIOS → [[bare metal]]. The words 'virtual' vs 'physical' do most of the work — read for them."
+    },
+    {
+      "t": "chunks",
+      "hint": "An exam wish-list, four clauses. **Tap the clause that rules out [[PaaS]].**",
+      "pre": "wanted:",
+      "multi": false,
+      "chunks": [
+        { "txt": "scales with fluctuating workloads", "ok": false },
+        { "txt": "pay-as-you-go pricing", "ok": false },
+        { "txt": "no managing the underlying hardware", "ok": false },
+        { "txt": "control of the software layer", "ok": true }
+      ],
+      "expl": "[[PaaS]] scales, bills per use and hides hardware — three of the clauses fit it perfectly. But the platform owns the OS and runtime, so 'control of the software layer' kills it: that clause is the exact PaaS/[[IaaS]] boundary. Meanwhile 'no managing hardware' kills [[bare metal]] — only IaaS survives all four."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q5"],
+      "q": "You are planning to deploy a **data-intensive analytics application**. Your main priority is **scalability** for fluctuating workloads, and you prefer a **pay-as-you-go** pricing model **without managing the underlying hardware** — but you want **control of the software layer**. Which hosting option is most suitable?",
+      "opts": ["Bare metal servers", "Infrastructure-as-a-service", "Platform-as-a-service", "Software-as-a-service"],
+      "ans": 1,
+      "hints": ["Which clause kills PaaS?"],
+      "expl": "'Control of the software layer' kills [[PaaS]]; 'without managing hardware' plus pay-as-you-go kills [[bare metal]] — the only rung satisfying all four clauses is [[IaaS]]. [[SaaS]] is a finished app you merely configure — no layer is yours. This is the IaaS boundary sentence; the exam reuses it almost verbatim."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q6"],
+      "q": "A startup rents a **virtual machine** with **2 CPU cores** and **8 GB RAM** from AWS and **installs its own web server and database**. This is an example of:",
+      "opts": ["Bare-metal server", "Platform as a Service", "Infrastructure as a Service", "Software as a Service"],
+      "ans": 2,
+      "expl": "The provider supplies a VIRTUAL machine; the startup installs its own web server and database — that split is [[IaaS]]. 'Virtual machine' alone rules out [[bare metal]], and self-installing the stack rules out [[PaaS]], where the platform would supply it. Rule of thumb: you manage the OS and stack → IaaS; you only push code → PaaS; you just log in → [[SaaS]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "Money is no object; they demand **maximum performance and complete control**. Tap the hosting that delivers.",
+      "a": { "txt": "🖥️ IaaS — root access on a rented virtual machine, pay-as-you-go", "ok": false },
+      "b": { "txt": "🧱 bare metal — the entire physical machine, single tenant", "ok": true },
+      "expl": "Root on a VM still sits on a [[hypervisor]] you cannot tune, sharing hardware with noisy neighbours — good control, not COMPLETE. [[bare metal]] removes the hypervisor and the co-tenants, so it wins both axes. [[IaaS]] is the planted runner-up in every bare-metal question; 'complete/full control' is the phrase that disqualifies it."
+    },
+    {
+      "t": "compare",
+      "q": "Peak, predictable performance for the same workload:",
+      "a": "on an [[IaaS]] virtual machine",
+      "b": "on a [[bare metal]] server",
+      "ans": "<",
+      "expl": "The VM pays a [[hypervisor]] tax and shares its physical host with noisy neighbours; bare metal has neither. Second giveaway the papers use: IaaS is pay-as-you-go with LOW upfront cost, so a stem that happily accepts a HIGH upfront cost is pointing above IaaS. Control ladder: [[shared hosting]] < [[PaaS]] < IaaS < bare metal."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q37"],
+      "q": "A growing e-commerce startup is looking for an infrastructure solution that provides the **highest performance** for its online store. **Cost is not a concern**, but they need **complete control** over their servers. Which hosting option should they choose?",
+      "opts": ["Bare Metal Servers", "Infrastructure-as-a-Service (IaaS)", "Platform-as-a-Service (PaaS)", "None of these"],
+      "ans": 0,
+      "expl": "Highest performance + complete control + cost no object is the [[bare metal]] signature — no [[hypervisor]] tax, no co-tenants. [[IaaS]] is the planted runner-up: root on a VM is good control, not COMPLETE control, and virtualisation shaves performance. When money stops mattering, climb to the top rung."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q20"],
+      "q": "A research institute wants to deploy a **high-performance computing** web application. It requires **maximum speed**, **full system control**, and does not mind paying a **high upfront cost**. Which hosting option is most appropriate for their needs?",
+      "opts": ["Platform as a Service (PaaS)", "Infrastructure as a Service (IaaS)", "Shared Hosting", "Bare Metal Server"],
+      "ans": 3,
+      "hints": ["'Full control' + 'high upfront cost' — which rung has no hypervisor?"],
+      "expl": "Same recipe, new story: maximum speed + full system control + high upfront cost accepted → [[bare metal]]. [[IaaS]] fails twice — a VM sits on a [[hypervisor]] it cannot tune, and IaaS pricing is pay-as-you-go with LOW upfront cost. [[shared hosting]] is the bottom rung: shared box, no root — the opposite of every requirement."
+    },
+    {
+      "t": "story",
+      "title": "Must the user wait?",
+      "text": "Launch survived, hosting chosen — now the site is slow under load. Thousands of users, one database, every page recomputed from scratch. Two rescue tools exist, and one question picks between them: **must the user wait for this result?**\n\nIf the same expensive result is requested again and again — yes, they're waiting, but it's identical every time — compute it once and keep it in RAM. That is [[caching]], the home of [[Memcached]] and [[Redis]].\n\nIf the work is slow and the user does not need the answer inside this request — bulk emails, huge database updates — park it for background workers and return at once. That is a [[task queue]] (Celery, RabbitMQ).\n\n[[load balancing]] merely adds servers: it spreads work, never avoids it."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two performance problems. **Tap the one a cache fixes.**",
+      "a": { "txt": "🛒 the same product page is requested thousands of times a minute, each hit re-running the query", "ok": true },
+      "b": { "txt": "📣 50,000 push notifications must go out after tonight's sale", "ok": false },
+      "expl": "The product page is the same expensive result, requested repeatedly, with a user waiting — compute once, keep it in RAM, serve repeats: [[caching]]. The notification blast is slow work nobody waits on — background workers via a [[task queue]]. One deciding question splits every exam item: must the user wait for THIS result?"
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each job. Ask: **must the user wait — and is it the same result every time?**",
+      "buckets": ["cache it", "queue it", "serve it inline"],
+      "items": [
+        { "txt": "📰 the site's top article, fetched from the database on every single visit", "k": 0 },
+        { "txt": "📧 a bulk email to every registered user", "k": 1 },
+        { "txt": "🖼️ the static homepage a visitor just clicked", "k": 2 },
+        { "txt": "🗃️ recomputing sales aggregates across millions of rows", "k": 1 },
+        { "txt": "💳 a payment confirmation the buyer is watching for", "k": 2 },
+        { "txt": "🔎 the same expensive search result, asked hundreds of times an hour", "k": 0 }
+      ],
+      "expl": "Repeated identical result with a waiting user → cache it. Slow, bulky, nobody waiting → queue it. Fast AND the user is waiting → serve it inline; queueing a page render hands the visitor silence. The exam's wrong options are always inline jobs dressed up as queue jobs."
+    },
+    {
+      "t": "taps",
+      "hint": "Four tools from the chapter. **Tap every tool whose home strategy is [[caching]].**",
+      "items": [
+        { "txt": "Memcached", "ok": true },
+        { "txt": "Redis", "ok": true },
+        { "txt": "Celery", "ok": false },
+        { "txt": "RabbitMQ", "ok": false }
+      ],
+      "expl": "[[Memcached]] and [[Redis]] are in-memory key-value stores — the canonical caching pair; Celery and RabbitMQ run [[task queue]]s. The planted subtlety: Redis moonlights as a queue broker, so alone it is ambiguous. Memcached is not — a stem naming Memcached AND Redis together can only mean caching."
+    },
+    {
+      "t": "contrast",
+      "hint": "Thousands of users request the SAME page. **Tap the fix that avoids re-running the query** instead of spreading it.",
+      "a": { "txt": "⚖️ add three more servers and split the incoming requests among them", "ok": false },
+      "b": { "txt": "🧠 keep the query's result in RAM and serve repeats from memory", "ok": true },
+      "expl": "[[load balancing]] shares the work — every server still runs the same expensive query, just less often each. [[caching]] avoids the work: one computation, many serves from RAM. When a stem says 'stores the result in memory', load balancing is the planted distractor beside it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q6"],
+      "q": "Which of the following strategies uses tools like **Memcached and Redis** to improve the performance of web applications?",
+      "opts": ["Caching", "Task queues", "Loading and rendering pages", "Monitoring"],
+      "ans": 0,
+      "expl": "The pairing is the giveaway: both tools are in-memory key-value stores, and the only strategy both implement is [[caching]]. 'Task queues' tempts because [[Redis]] can broker one — but [[Memcached]] has no queue role at all. Monitoring (Prometheus, Grafana) finds slowness; it does not fix it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q18"],
+      "q": "A blog site has frequent visitors for its **top articles**. The team serves previously fetched articles **directly from memory** rather than querying the database every time. Which type of optimization is being applied?",
+      "opts": ["Code minification", "Browser-based rendering", "Caching", "Asynchronous task queue"],
+      "ans": 2,
+      "expl": "A previously fetched result served from memory instead of re-querying the database — reuse of a stored result is [[caching]]. The [[task queue]] is the planted cousin, but nothing here is deferred: the reader is waiting, and the answer is reused, not postponed. Minification shrinks downloads; it never touches database load."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q7"],
+      "q": "A website responds very slowly when **thousands of users request the same product page**. The team **stores the result of this query in memory** so that future requests are served faster. Which technique is being used?",
+      "opts": ["Compression", "Caching", "Task queue", "Load balancing"],
+      "ans": 1,
+      "expl": "'Stores the result in memory so future requests are served faster' = [[caching]]. [[load balancing]] is the trap — more servers would each still run the same expensive query; only the cache avoids the work. A [[task queue]] cannot help: the shopper needs the page NOW.",
+      "why": {
+        "q": "Quick why-check — it's caching because:",
+        "opts": ["the stored result is reused, so the query never re-runs", "the requests get spread across more machines"],
+        "ans": 0,
+        "txt": "exactly — caching avoids the work; spreading it is load balancing."
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every job you would push to a [[task queue]].**",
+      "items": [
+        { "txt": "🖼️ resize 10,000 freshly uploaded photos", "ok": true },
+        { "txt": "🛒 render the checkout page a shopper just clicked", "ok": false },
+        { "txt": "🔎 rebuild the search index across the whole catalogue", "ok": true },
+        { "txt": "💬 answer a live chat message", "ok": false }
+      ],
+      "expl": "Photo resizing and re-indexing are slow, bulky, and nobody is waiting — enqueue them, return 'started', let workers grind. The checkout page and the chat reply must come back inside the request; a queue would hand the user nothing. 'Real-time' or 'the user is waiting' in a stem disqualifies the [[task queue]] instantly."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q58"],
+      "q": "Which of the following tasks are best suited for task queues?",
+      "opts": ["Sending bulk notifications to users", "Rendering a webpage with static content", "Processing large database updates asynchronously", "Executing HTTP requests in real-time"],
+      "ans": [0, 2],
+      "hints": ["Must the user wait for it? If yes, never queue it."],
+      "expl": "Ask the deciding question: must the user wait? Bulk notifications and large asynchronous updates — nobody is waiting and the work is slow → queue them. A static page render and a real-time HTTP request must return inside the request — a queue would hand the user silence. **Partial marking**: exactly the two deferred jobs, nothing more."
+    }
+  ]
+}

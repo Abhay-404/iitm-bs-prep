@@ -1,0 +1,323 @@
+{
+  "id": "me-et-stackelberg-leadership",
+  "title": "Move first, take the bigger half",
+  "sub": "backward induction · reaction rule · 2:1 split · speed board",
+  "marks": "16 marks across 3 of 5 papers",
+  "glyph": "♟️",
+  "appearances": 13,
+  "terms": ["Stackelberg competition", "first-mover advantage", "reaction function", "backward induction", "residual demand"],
+  "gloss": {
+    "Stackelberg competition": ["STACKELBERG — quantity duopoly where one firm commits FIRST", "The leader announces its output publicly and irreversibly; the follower sees it, then best-responds."],
+    "Cournot competition": ["COURNOT — both firms choose quantities SIMULTANEOUSLY (from L7)", "Each guesses the other's output; equilibrium where both guesses are best replies. No one gets to commit."],
+    "reaction function": ["REACTION FUNCTION — a firm's best output for each possible rival output", "Set the firm's MR (with the rival's Q inside) equal to MC and solve: the follower's entire rulebook."],
+    "backward induction": ["BACKWARD INDUCTION — solve the LAST mover first", "Work out the follower's rule, then let the leader choose already knowing that rule."],
+    "residual demand": ["RESIDUAL DEMAND — the demand the leader faces once the follower's rule is substituted in", "Half as steep in Q₁: each committed unit displaces half a follower unit, so price falls only half as fast."],
+    "first-mover advantage": ["FIRST-MOVER ADVANTAGE — the profit gained by committing before the rival", "The big irreversible quantity forces the follower to shrink; profit shifts toward the leader."],
+    "marginal cost": ["MC — the cost of one more unit", "Constant here and equal to AC: every unit costs the same, no fixed cost."],
+    "marginal revenue": ["MR — the extra revenue from one more unit", "For linear demand P = a − bQ, MR doubles the slope: MR = a − 2bQ. The Quiz-2 monopoly move."]
+  },
+  "scenarios": {
+    "BOARD_A": "Two firms, each with constant **AC = MC = \\$5** (no fixed cost). Market demand: **Q₁ + Q₂ = 53 − P**. From L7's Cournot play: each firm made **16** at price **\\$21**. Now Firm 1 is the **Stackelberg leader** — it commits to Q₁ before Firm 2 chooses.",
+    "BOARD_B": "The 2026-Jan board: market demand **Q₁ + Q₂ = 70 − P**; both firms produce at constant **AC = MC = 10** (no fixed cost). Firm 1 is the **Stackelberg leader** — it commits to Q₁ before Firm 2 chooses."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: two chai stalls must each announce how many litres to brew daily. One stall gets to announce FIRST, publicly and irreversibly. Is going first an advantage or a handicap?",
+      "opts": ["Advantage — you stake your claim before they can", "Handicap — the rival reacts knowing your whole hand"],
+      "ans": 0,
+      "expl": "In quantity competition, committing first WINS: the big early claim forces the rival to shrink around it. Showing your hand only hurts when you can still be undercut move-for-move — an irreversible commitment cannot be. Three papers price this advantage to the rupee, and also price what it costs the firm that moves second."
+    },
+    {
+      "t": "story",
+      "title": "Commit, then solve backwards",
+      "text": "In L7 both firms guessed simultaneously — [[Cournot competition]] — and split this market 16–16. Now change one thing: Firm 1 signs contracts and builds capacity FIRST, publicly and irreversibly. Firm 2 watches, then decides.\n\nThis is [[Stackelberg competition]], and it is solved by [[backward induction]] — start with the LAST mover. The follower's best reply to any committed Q₁ is a rule: its [[reaction function]]. The leader knows that rule, substitutes it into its own profit, and maximises what remains — its [[residual demand]].\n\nThe punchline: on a linear board the leader ends up producing the full MONOPOLY quantity, because every extra unit it commits pushes the follower half a unit out of the way."
+    },
+    {
+      "t": "order",
+      "hint": "**Put the Stackelberg recipe in order** — the leader is solved LAST.",
+      "items": [
+        "Derive the follower's reaction function: its MR (rival's Q inside) = MC",
+        "Substitute that rule into the leader's demand → the residual demand",
+        "Leader's MR = MC on the residual demand → Q₁*",
+        "Feed Q₁* back into the follower's rule → Q₂*, then price and profits"
+      ],
+      "expl": "Backwards means the follower's RULE exists before the leader moves a muscle — the leader optimises against the rule, not against a guess. Everything downstream (price, both profits) hangs off Q₁*, so the substitution order is the whole method."
+    },
+    {
+      "t": "worked",
+      "h": "Lead on a fresh board",
+      "intro": "Fresh board: demand P = 65 − Q₁ − Q₂, both firms at MC = ₹9. Firm 1 commits first — so solve Firm 2 first.",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 0, "y": 0.5, "h": "Q₂ = 28" },
+          { "id": "B", "x": 4, "y": 3.5, "h": "Q₁ = 56, Q₂ = 0" },
+          { "id": "S", "x": 2, "y": 2, "h": "leader lands here" }
+        ],
+        "edges": ["A-B"],
+        "start": "S"
+      },
+      "steps": [
+        {
+          "prompt": "Follower's rule — set its MR = MC: 65 − Q₁ − 2Q₂ = 9. Solve for Q₂:",
+          "opts": ["Q₂ = 28 − Q₁/2", "Q₂ = 56 − Q₁"],
+          "ans": 0,
+          "reveal": "[[marginal revenue]] doubles the follower's own Q; then halve everything: Q₂ = (56 − Q₁)/2. That line — drawn above — is the follower's entire strategy."
+        },
+        {
+          "prompt": "The leader substitutes the rule into demand: P = 65 − Q₁ − (28 − Q₁/2) =",
+          "opts": ["37 − Q₁/2", "37 − 3Q₁/2"],
+          "ans": 0,
+          "reveal": "−Q₁ + Q₁/2 = −Q₁/2: each committed unit displaces HALF a follower unit, so price falls half as fast. That is the [[residual demand]]."
+        },
+        {
+          "prompt": "Leader's MR doubles the residual slope: 37 − Q₁ = MC = 9 →",
+          "opts": ["Q₁* = 28", "Q₁* ≈ 18.7 — a third of the market"],
+          "ans": 0,
+          "reveal": "37 − 9 = 28 — the monopoly quantity for this board. Cournot thinking gives 56/3 ≈ 18.7; commitment beats it."
+        },
+        {
+          "prompt": "The follower answers the commitment: Q₂ = 28 − 28/2 =",
+          "opts": ["14", "28 — it matches the leader"],
+          "ans": 0,
+          "reveal": "Half the leader, always (linear demand, equal costs). The board splits 2:1 — the ringed point on the drawn rule is exactly (28, 14)."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Firm 1 commits first on the fresh board. **Tap what the leader treats as given.**",
+      "a": { "txt": "the follower's rule: Q₂ = 28 − Q₁/2", "ok": true },
+      "b": { "txt": "one guessed number for Q₂", "ok": false },
+      "expl": "A leader takes the RULE as given and steers it — every extra committed unit walks the follower down its own curve. Guessing a fixed Q₂ is Cournot thinking: it returns 56/3 ≈ 18.7, not 28. Commitment pays only because the rule must answer it."
+    },
+    {
+      "t": "tablefill",
+      "scenario": "BOARD_A",
+      "hint": "The exam board, before any commitment. **Fill L7's Cournot anchors.**",
+      "cols": ["Cournot anchor", "value"],
+      "rows": [
+        ["each firm's output", "16"],
+        ["market price", "\\$21"],
+        ["each firm's profit: (21 − 5) × 16", { "ans": 256 }],
+        ["industry profit", { "ans": 512 }]
+      ],
+      "bank": ["256", "512", "336", "272"],
+      "expl": "(21 − 5) × 16 = 256 each, 512 together — the benchmarks every Stackelberg answer gets compared against. Keep both in view: the leader is about to beat 256, and the industry is about to fall short of 512."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q276"],
+      "scenario": "BOARD_A",
+      "q": "Firm 1 is the Stackelberg leader (it decides before Firm 2). Calculate the equilibrium quantity for firm 1: $Q_1^*$ = ___",
+      "ans": 24,
+      "expl": "Follower's rule: 53 − Q₁ − 2Q₂ = 5 → Q₂ = 24 − Q₁/2; substitute: P = 29 − Q₁/2, so MR = 29 − Q₁ = 5 → **Q₁* = 24** — the monopoly quantity, because each committed unit shoves half a follower unit aside. Answering 16 keeps the leader on its own Cournot reaction curve: a firm that takes Q₂ as given never actually led."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q277"],
+      "scenario": "BOARD_A",
+      "q": "Firm 1 leads with $Q_1^* $ committed. Calculate the equilibrium quantity for firm 2: $Q_2^*$ = ___",
+      "ans": 12,
+      "expl": "The follower just runs its rule at the commitment: Q₂ = 24 − 24/2 = **12**, half the leader — the general (a−c)/4b. Not 16: symmetry died the moment moves became sequential."
+    },
+    {
+      "t": "story",
+      "title": "The market gets more competitive",
+      "text": "What did commitment do to the MARKET? The leader grew from 16 to 24; the follower shrank only from 16 to 12. The expansion beats the contraction — total output rises past Cournot's 32, so the price must fall below Cournot's \\$21.\n\nHold the ladder: monopoly (least output, highest price) → Cournot → Stackelberg → perfect competition (most output, price at cost). Sequential play sits between simultaneous duopoly and competition, because the leader's aggression is real extra production.\n\nSo consumers quietly love a Stackelberg leader. The papers now ask for the new total and the new price — one addition, then one subtraction off demand."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Fresh board: leader 28, follower 14. **Finish the market outcome.**",
+      "cols": ["quantity", "value"],
+      "rows": [
+        ["total output", { "ans": 42 }],
+        ["price: 65 − total", { "ans": 23 }]
+      ],
+      "bank": ["42", "23", "51", "14"],
+      "expl": "42 units clear at 65 − 42 = ₹23. Price uses the TOTAL — feeding only the leader's units into demand overprices the market at the monopoly level. Same two moves run the exam board."
+    },
+    {
+      "t": "compare",
+      "q": "Same linear board, same costs, two ways to play. Compare —",
+      "a": "total output under Stackelberg",
+      "b": "total output under Cournot",
+      "ans": ">",
+      "expl": "The leader's expansion outweighs the follower's retreat (fresh board: 42 vs ≈37.3; exam board: +8 against −4) — commitment adds real production, so price falls below the Cournot level. Ladder: monopoly < Cournot < Stackelberg < competition in output."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q338"],
+      "scenario": "BOARD_A",
+      "q": "Firm 1 leads. Calculate the equilibrium quantity for both the firms together: $Q_1^* + Q_2^*$ = ___",
+      "ans": 36,
+      "expl": "24 + 12 = **36** — above Cournot's 32, below the competitive 48. 24 alone is only the leader (and, on this board, the old monopoly total); 12 alone is only the follower. The figure asks for the SUM."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q278"],
+      "scenario": "BOARD_A",
+      "q": "Firm 1 leads. Calculate the equilibrium market price: $P^*$ = ___",
+      "ans": 17,
+      "expl": "P* = 53 − 36 = **17**. Feeding only the leader's 24 into demand gives 29 — the monopoly price, wrong because the follower's 12 units also press on price. Cournot's 21 is the other stale answer."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q339"],
+      "scenario": "BOARD_A",
+      "q": "Firm 1 leads. Calculate the equilibrium market price: $P^*$ = ___",
+      "ans": 17,
+      "expl": "Same board, second paper: total 36 → P* = 53 − 36 = **17**, down from Cournot's 21. One market, one price — identical product means the leader and follower sell at the same 17. Commitment made the market MORE competitive; consumers pocket the price cut."
+    },
+    {
+      "t": "story",
+      "title": "A 2:1 split of a smaller pie",
+      "text": "Profits are margin times quantity — and both firms sell at the SAME price with the SAME cost, so they share one margin. The leader simply sells twice the follower's units: profits split exactly **2 : 1**.\n\nTwo closed forms carry every linear board: leader = (a−c)²∕8b, follower = (a−c)²∕16b.\n\nAgainst Cournot the leader gains — the [[first-mover advantage]] — but the follower loses MORE than the leader gains, so industry profit falls. Sequencing redistributes the pie leader-ward while shrinking it; consumers pocket the difference. The papers grade each profit, then the shrinkage itself — and its sign follows the order the paper writes the subtraction."
+    },
+    {
+      "t": "worked",
+      "h": "Price the fresh margins",
+      "intro": "Fresh board totals: Q = 28 + 14 = 42, so P = 65 − 42 = ₹23; MC = ₹9.",
+      "steps": [
+        {
+          "prompt": "One margin serves both firms: P − MC =",
+          "opts": ["23 − 9 = 14", "23 — the price itself"],
+          "ans": 0,
+          "reveal": "Profit per unit is price MINUS cost; revenue alone flatters everyone."
+        },
+        {
+          "prompt": "Leader's profit = margin × its own units:",
+          "opts": ["14 × 28 = 392", "23 × 28 = 644"],
+          "ans": 0,
+          "reveal": "Closed-form check: (65 − 9)² ÷ 8 = 3136 ÷ 8 = 392 ✓."
+        },
+        {
+          "prompt": "Follower's profit:",
+          "opts": ["14 × 14 = 196", "23 × 14 = 322"],
+          "ans": 0,
+          "reveal": "Same margin, half the units → half the profit: 3136 ÷ 16 = 196. The 2:1 split in rupees."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "The racing form. **Build the Stackelberg LEADER'S profit** for demand P = a − bQ, cost c.",
+      "pre": "\\pi_{leader} =",
+      "slots": 2,
+      "sep": " \\div ",
+      "bank": ["(a-c)^2", "8b", "16b", "4b", "(a+c)^2"],
+      "ans": ["(a-c)^2", "8b"],
+      "render": "math",
+      "expl": "Leader: $(a-c)^2 / 8b$; the follower earns exactly half — $(a-c)^2 / 16b$. Fresh board (a − c = 56, b = 1): 392 and 196 ✓. Swapping 8b for 16b hands the leader the follower's pay — check which firm you were asked about before dividing."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q279"],
+      "scenario": "BOARD_A",
+      "q": "Firm 1 leads. Calculate the equilibrium profit of firm 1: $\\pi_1$ = ___",
+      "ans": 288,
+      "expl": "Margin 17 − 5 = 12, so π₁ = 12 × 24 = **288** — or 48²/8 = 2304/8. Up from Cournot's 256: +32 for moving first, even though the price fell. Extra volume beats the thinner margin."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q280"],
+      "scenario": "BOARD_A",
+      "q": "Firm 1 leads. Calculate the equilibrium profit of firm 2: $\\pi_2$ = ___",
+      "ans": 144,
+      "expl": "π₂ = 12 × 12 = **144** — half the leader's 288, or 48²/16 = 2304/16. Down from Cournot's 256: the follower pays for the leader's privilege, which is why real firms race to commit capacity first."
+    },
+    {
+      "t": "tablefill",
+      "scenario": "BOARD_A",
+      "hint": "The board's ledger against L7's Cournot. **Fill the three swings.**",
+      "cols": ["item", "value"],
+      "rows": [
+        ["Stackelberg industry profit: 288 + 144", { "ans": 432 }],
+        ["leader's gain: 288 − 256", { "ans": 32 }],
+        ["follower's loss: 256 − 144", { "ans": 112 }]
+      ],
+      "bank": ["432", "32", "112", "96"],
+      "expl": "The leader grabs +32 while the follower bleeds 112 — the pie shifted AND shrank. Industry: 432 now versus 512 under Cournot; how much was shredded is the next question, taken in the paper's own subtraction order."
+    },
+    {
+      "t": "compare",
+      "q": "Same board, two timings. Compare —",
+      "a": "industry profit when moves are simultaneous (Cournot)",
+      "b": "industry profit when the leader commits first (Stackelberg)",
+      "ans": ">",
+      "expl": "Sequencing shreds joint profit: the follower's loss exceeds the leader's gain, and consumers pocket the difference through the lower price. So the Cournot total stands higher — subtracting in the paper's written order (Cournot first) must come out POSITIVE."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q340"],
+      "scenario": "BOARD_A",
+      "q": "$(\\pi_1 + \\pi_2)_{Cournot} - (\\pi_1 + \\pi_2)_{Stackelberg}$ = ___",
+      "ans": 80,
+      "expl": "512 − 432 = **80**, positive because Cournot is written first and is the larger total. 32 is only the leader's gain and 112 only the follower's loss; 80 = 112 − 32 is the joint-profit shred. Writing −80 reverses the order the figure itself fixes."
+    },
+    {
+      "t": "story",
+      "title": "Same recipe, new board",
+      "text": "2026-Jan reruns the entire act on a new board: demand Q₁ + Q₂ = 70 − P, both costs 10 — so a − c = 60, b = 1. Nothing else changes.\n\nThe closed forms carry everything: leader (a−c)∕2b, follower (a−c)∕4b, price c + (a−c)∕4b, profits (a−c)²∕8b and (a−c)²∕16b. Five blanks — Q₁, Q₂, P, π₁, π₂ — and the paper asks exactly those five.\n\nYou have run this recipe twice, on two boards. This time it is a race: same recipe, new digits."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q11"],
+      "scenario": "BOARD_B",
+      "q": "Firm 1 leads. Calculate the leader's equilibrium quantity: $Q_1^*$ = ___",
+      "ans": 30,
+      "speed": true,
+      "expl": "Follower's rule: Q₂ = 30 − Q₁/2; residual demand P = 40 − Q₁/2; MR = 40 − Q₁ = 10 → **Q₁* = 30** = (70 − 10)/2. 20 is the Cournot answer — the no-commitment number."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q12"],
+      "scenario": "BOARD_B",
+      "q": "Firm 1 leads. Calculate the follower's equilibrium quantity: $Q_2^*$ = ___",
+      "ans": 15,
+      "speed": true,
+      "expl": "Feed the commitment into the rule: Q₂ = 30 − 30/2 = **15** — half the leader, always on a linear board. The symmetric 20 dies the moment Q₁ = 30 is irreversible."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q13"],
+      "scenario": "BOARD_B",
+      "q": "Firm 1 leads. Calculate the equilibrium market price: $P^*$ = ___",
+      "ans": 25,
+      "speed": true,
+      "expl": "Total 45 → P* = 70 − 45 = **25**. The TOTAL goes into demand, never the leader's 30 alone; 30 is also Cournot's price and 40 the cartel's — both stale here."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q14"],
+      "scenario": "BOARD_B",
+      "q": "Firm 1 leads. Calculate the leader's equilibrium profit: $\\pi_1$ = ___",
+      "ans": 450,
+      "speed": true,
+      "expl": "Margin 25 − 10 = 15, so π₁ = 15 × 30 = **450** = 60²/8. Cournot gave 400 — the +50 is this board's first-mover advantage."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q15"],
+      "scenario": "BOARD_B",
+      "q": "Firm 1 leads. Calculate the follower's equilibrium profit: $\\pi_2$ = ___",
+      "ans": 225,
+      "speed": true,
+      "expl": "π₂ = 15 × 15 = **225** = 60²/16 — exactly half the leader's 450. Moving second costs 175 versus Cournot's 400: the follower would always rather the game were simultaneous."
+    }
+  ]
+}

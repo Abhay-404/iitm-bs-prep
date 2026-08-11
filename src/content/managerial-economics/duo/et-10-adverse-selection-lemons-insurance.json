@@ -1,0 +1,313 @@
+{
+  "id": "me-et-adverse-selection-lemons-insurance",
+  "title": "The seller knows; you don't",
+  "sub": "lemons check · premium filter · surplus conventions · AS vs MH",
+  "marks": "17 marks · asked in all 5 papers",
+  "glyph": "🍋",
+  "appearances": 12,
+  "terms": ["asymmetric information", "adverse selection", "moral hazard", "expected value", "reservation price", "WTP", "consumer surplus", "premium"],
+  "gloss": {
+    "asymmetric information": ["ASYMMETRIC INFORMATION — one side of a deal knows something the other cannot see", "The seller knows the car's true state; the buyer sees only shine and paint."],
+    "adverse selection": ["ADVERSE SELECTION — hidden TYPE before the contract: the informed side self-selects, so the pool that shows up is worse than average", "The riskiest customers are the keenest buyers — the wrong PEOPLE sign up."],
+    "moral hazard": ["MORAL HAZARD — hidden ACTION after the contract: being covered changes behaviour", "Once insured, the careful get careless — the deal itself changes what people do."],
+    "expected value": ["EXPECTED VALUE — the probability-weighted average: Σ (chance × value)", "A 50-50 shot at ₹80 or ₹20 is worth 0.5×80 + 0.5×20 = ₹60 to a risk-neutral buyer."],
+    "reservation price": ["RESERVATION PRICE — the seller's walk-away number: below it, they keep the good", "The good-car owner's 'not a rupee less'. The market's survival hangs on clearing it."],
+    "WTP": ["WTP — WILLINGNESS TO PAY: the buyer's ceiling for the deal", "Above this price they walk; at or below it, they buy."],
+    "consumer surplus": ["CONSUMER SURPLUS — the buyers' gain: WTP − price, summed over those who actually buy", "Paying 1,020 for cover you value at 1,140 leaves 120 of gain."],
+    "premium": ["PREMIUM — the price of an insurance policy", "The one number the insurer posts — and the filter the whole town self-selects through."]
+  },
+  "scenarios": {
+    "LEMONS": "Used-car market (2025-May FN, data restated): **200** cars for sale — **100 good, 100 lemons**. Lemon owners will sell for **\\$500**; good-car owners sell only above **\\$1,100**, else they keep the car. Many buyers will pay **\\$600** for a lemon and **\\$1,700** for a good car. Buyers can't tell good from bad; owners know.",
+    "INS1": "A town has **50 low-risk** people (average medical cost **\\$500**/yr, [[WTP]] for insurance **\\$800**) and **50 high-risk** people (cost **\\$1,200**/yr, WTP **\\$1,500**). Insurers cannot tell who is who — one price for all. (2025 board, data restated.)",
+    "INS2": "A town has **40 low-risk** people (cost **\\$1,500**/yr, [[WTP]] **\\$1,800**) and **60 high-risk** people (cost **\\$2,200**/yr, WTP **\\$2,600**). Insurers cannot tell who is who — one price for all. (2026-Jan board, data restated.)"
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: half the used bikes on a listings app are hidden duds. A good one is worth ₹8,000 to you, a dud ₹2,000 — and you can't tell which is which. The most you'd pay for a random one?",
+      "opts": ["around ₹5,000 — average the two", "₹8,000 — it might be a good one"],
+      "ans": 0,
+      "expl": "Your gut just computed an [[expected value]]: 0.5 × 8,000 + 0.5 × 2,000 = ₹5,000. Whether a market can LIVE on that pooled price — or collapses until only duds trade — is this lesson, and it's worth 17 marks across all five papers."
+    },
+    {
+      "t": "story",
+      "title": "The seller knows; you don't",
+      "text": "Every used-thing market runs on a secret — [[asymmetric information]]: the owner knows the machine's true type; the buyer doesn't. So a buyer can't price THE car, only the POOL: the [[expected value]] of whatever the mix might hand them.\n\nThat pooled price then faces an acid test: does it keep the GOOD sellers in? If it clears their [[reservation price]], both types trade and the pooled belief confirms itself. If it falls short, good cars leave, the pool turns all-lemon, and the price crashes — Akerlof's famous unravelling.\n\nThe exam's favourite bluff is assuming the crash — its 2-mark part grades whether THIS market survives, and only a check answers that. Two moves, then: pool the value; test participation."
+    },
+    {
+      "t": "worked",
+      "h": "Pool it, then test it",
+      "intro": "The bike bazaar: 50-50 good/dud; buyers' [[WTP]] ₹8,000 good, ₹2,000 dud. Dud owners sell from ₹1,400; good owners walk below ₹4,500.",
+      "steps": [
+        {
+          "prompt": "A random bike's worth to a buyer: 0.5 × 8,000 + 0.5 × 2,000 =",
+          "opts": ["₹5,000", "₹10,000 — add them up"],
+          "ans": 0,
+          "reveal": "Weight by probability. And note WHOSE numbers: the BUYERS' valuations — sellers' walk-away prices never enter this average."
+        },
+        {
+          "prompt": "The acid test — at ₹5,000, do good-bike owners (walk-away ₹4,500) sell?",
+          "opts": ["yes — 5,000 clears 4,500", "no — they know it's worth 8,000"],
+          "ans": 0,
+          "reveal": "An owner compares the price with THEIR OWN reservation, not with the buyer's 8,000. 5,000 > 4,500 → good bikes stay."
+        },
+        {
+          "prompt": "So this bazaar —",
+          "opts": ["all bikes trade, at ₹5,000", "only duds trade — lemons law"],
+          "ans": 0,
+          "reveal": "Both types in, so the 50-50 belief checks out and the pooled price stands. 'Lemons always drive out the good' is a bluff — the CHECK decides."
+        },
+        {
+          "prompt": "Rewind: if good owners' walk-away were ₹5,600 instead —",
+          "opts": ["they exit; price crashes to ₹2,000", "buyers pay 5,600 to keep them"],
+          "ans": 0,
+          "reveal": "5,000 < 5,600 → good bikes leave, the pool is duds only, and price falls to the dud WTP ₹2,000. THAT is unravelling — same market, one number moved."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Four mini-bazaars: pooled value vs what good sellers need. **Sort each: does the market hold, or unravel?**",
+      "buckets": ["all types trade", "unravels to duds"],
+      "mode": "tap",
+      "items": [
+        { "txt": "pool worth 3,000 · good sellers need 2,800", "k": 0 },
+        { "txt": "pool worth 3,000 · good sellers need 3,300", "k": 1 },
+        { "txt": "pool worth 750 · good sellers need 720", "k": 0 },
+        { "txt": "pool worth 750 · good sellers need 790", "k": 1 }
+      ],
+      "expl": "One comparison decides: pooled value at or above the good sellers' [[reservation price]] → they stay and the pool holds; below it → they exit, only duds remain, and the price crashes to the dud value. Nothing else in the story matters for survival."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q341"],
+      "scenario": "LEMONS",
+      "q": "The expected valuation of a car for a potential buyer will be (in \\$) —",
+      "ans": 1150,
+      "unit": "\\$",
+      "hints": ["Weight the BUYERS' two valuations by 0.5 each"],
+      "expl": "0.5 × 1,700 + 0.5 × 600 = 850 + 300 = **1,150** — the buyers' valuations, probability-weighted. Averaging the SELLERS' 500 and 1,100 gives 800 — the wrong side of the market; adding without the ½ weights gives 2,300. Pool the values buyers hold, nothing else."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q342"],
+      "scenario": "LEMONS",
+      "q": "In equilibrium, what kind of cars will be sold?",
+      "opts": ["All the good quality cars", "All the bad quality cars (Lemons)", "All 200 cars", "Cannot answer"],
+      "ans": 2,
+      "hints": ["Does the pooled 1,150 clear the good owners' 1,100?"],
+      "expl": "Run the check at the pooled 1,150: lemon owners (500) obviously sell, and good owners sell too since 1,150 > 1,100 — so **all 200 cars** trade and the 50-50 belief confirms itself. 'All the lemons' is the famous unravelling — it needs the pooled value to sit BELOW 1,100, which it doesn't. Check, don't recite the lemons slogan."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q343"],
+      "scenario": "LEMONS",
+      "q": "What will be the equilibrium price at which the buyers will buy the cars (in \\$)?",
+      "ans": 1150,
+      "unit": "\\$",
+      "hints": ["Many buyers compete — price gets bid up to the pool's worth"],
+      "expl": "With many competing buyers the price is bid up to the pool's expected value: **1,150** — deliberately the same number as the previous part. 600 is the unravelled duds-only price (needs good owners out, which the check denies); 800 is the sellers'-average slip again."
+    },
+    {
+      "t": "story",
+      "title": "The price is a filter",
+      "text": "Insurance is the lemons market with the roles flipped: now the BUYERS carry the hidden type. Low-risk people cost the insurer little and will pay only a little for cover; high-risk cost a lot and will pay a lot.\n\nOne posted [[premium]] becomes a filter: anyone whose [[WTP]] clears it enrols; everyone else walks. And the keenest to stay are exactly the costliest — the pool that shows up is worse than the town it came from. Economists call that worsening [[adverse selection]].\n\nSo never judge the insurer on the town; judge it on the filter's survivors: premiums in from them, expected claims out for them. A price can beat the town's average cost and still lose money — that trap pays marks in three sittings."
+    },
+    {
+      "t": "worked",
+      "h": "Run the filter",
+      "intro": "Fresh town: 30 low-risk (cost ₹400/yr, [[WTP]] ₹620) and 30 high-risk (cost ₹900/yr, WTP ₹1,140). The insurer can't tell them apart and posts one [[premium]]: ₹700.",
+      "steps": [
+        {
+          "prompt": "Low-risk at ₹700 —",
+          "opts": ["walk — 620 < 700", "buy — the risk-averse always insure"],
+          "ans": 0,
+          "reveal": "The filter: WTP below the premium → out. Their risk-aversion is already inside the 620; the price still beats it."
+        },
+        {
+          "prompt": "High-risk at ₹700 —",
+          "opts": ["buy — 1,140 clears 700", "walk — they can't afford claims"],
+          "ans": 0,
+          "reveal": "The costliest customers clear the filter most easily. That lopsided survival is [[adverse selection]] doing its work."
+        },
+        {
+          "prompt": "The money: 30 × 700 = 21,000 in; 30 × 900 = 27,000 out →",
+          "opts": ["a ₹6,000 loss", "profit — 700 beats the town's average cost of 650"],
+          "ans": 0,
+          "reveal": "Judge the pool that ENROLLED, not the town. The full-town spreadsheet (42,000 in, 39,000 out, +3,000) is the fantasy the exam sells."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same town, premium ₹700; each high-risk person costs ₹900/yr. **Fill the reality row — money in, money out.**",
+      "cols": ["pool", "in (premiums)", "out (claims)", "P&L"],
+      "rows": [
+        ["fantasy: whole town (60)", "42,000", "39,000", "+3,000"],
+        ["reality: filtered pool (30 high-risk)", { "ans": 21000 }, { "ans": 27000 }, "−6,000"]
+      ],
+      "expl": "Premiums only come from those who cleared the filter: 30 × 700 = 21,000 — and the claims follow the SAME 30: 30 × 900 = 27,000. The fantasy row is what a spreadsheet with no [[adverse selection]] predicts: profitable town, loss-making pool."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 2 marks", "2025-May FN · 1.5 marks"],
+      "qids": [
+        "managerial-economics-end-term-2025-jan-an-q264",
+        "managerial-economics-end-term-2025-may-fn-q344"
+      ],
+      "scenario": "INS1",
+      "q": "If the insurance provider offered medical insurance at a price of **\\$1,000** —",
+      "opts": [
+        "Everyone will enroll for the insurance irrespective of the type",
+        "The provider will lose money",
+        "Both Everyone will enroll for the insurance irrespective of the type & The provider will lose money",
+        "None of these"
+      ],
+      "ans": 1,
+      "hints": ["Filter first: whose WTP clears 1,000?", "Then P&L on the enrolled 50 only"],
+      "expl": "Low-risk [[WTP]] 800 < 1,000 → they stay out, killing 'everyone enrolls' and the 'Both' limb with it. The 50 high-risk pay in 50 × 1,000 = 50,000 but cost 50 × 1,200 = 60,000 → the provider loses **10,000**. The premium even beats the town's average cost (850) — profitable only in the fantasy where everyone joins. Asked near-verbatim in both 2025-Jan and 2025-May."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q32"],
+      "scenario": "INS2",
+      "q": "If the insurance provider offered medical insurance at a price of **\\$2,000** —",
+      "opts": [
+        "Everyone will enroll for the insurance, irrespective of the type",
+        "The provider will lose money",
+        "Both Everyone will enroll for the insurance, irrespective of the type and The provider will lose money",
+        "None of these"
+      ],
+      "ans": 1,
+      "hints": ["Same recipe, new digits: filter, then P&L on the survivors"],
+      "expl": "1,800 < 2,000 exiles all 40 low-risk; the 60 high-risk pay in 120,000 but cost 132,000 → **−12,000**. The premium beats the population average cost (1,920), so the whole-town spreadsheet promises profit — the pool that shows up delivers a loss. Only survivors count."
+    },
+    {
+      "t": "story",
+      "title": "Three gaps, one word",
+      "text": "When a trade happens, three gaps exist: the buyer's gap (worth minus price), the seller's gap (price minus cost), and the trade's whole gap (worth minus cost) — the first two stacked.\n\nThe papers call more than one of these 'total surplus'. The 2025 sittings grade the BUYERS' gap, summed over enrollees — [[consumer surplus]]. 2026-Jan grades the strict whole stack — and offers exactly one HALF of it as the printed number.\n\nSo the drill: compute the buyer half, the insurer half, and the stack. Then read the option's number and ask which of the three it is. Same words, two conventions — the number on offer tells you which convention the sitting is using."
+    },
+    {
+      "t": "worked",
+      "h": "Three gaps on one board",
+      "intro": "The fresh town again, [[premium]] raised to ₹1,020: the 30 low-risk (WTP 620) are long gone; all 30 high-risk (WTP 1,140, cost 900) still buy.",
+      "steps": [
+        {
+          "prompt": "Each buyer's gap: 1,140 − 1,020 =",
+          "opts": ["₹120", "₹240"],
+          "ans": 0,
+          "reveal": "WTP minus price — the buyer's slice. Over 30 buyers: 3,600 of [[consumer surplus]]."
+        },
+        {
+          "prompt": "The insurer's slice: 30 × (1,020 − 900) =",
+          "opts": ["₹3,600 — profitable at last", "−₹3,600 — still bleeding"],
+          "ans": 0,
+          "reveal": "Price minus cost, per policy: at this premium the insurer finally wins. Note the two slices happen to be EQUAL here."
+        },
+        {
+          "prompt": "The trade's whole gap — WTP − cost, stacked:",
+          "opts": ["30 × 240 = ₹7,200", "₹3,600 — that IS the total"],
+          "ans": 0,
+          "reveal": "Both slices together: 30 × (1,140 − 900) = 7,200. 3,600 is one HALF — and 'one half offered as the total' is precisely the 2026 exam's move."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "A paper claims 'total surplus = ₹3,600' for that ₹1,020 market. **Tap the reading that makes the claim true.**",
+      "a": { "txt": "buyers' side only — the [[consumer surplus]] of the 30 enrolled", "ok": true },
+      "b": { "txt": "strict total — WTP − cost across every trade", "ok": false },
+      "expl": "Buyers' side: 30 × 120 = 3,600 ✓; the strict total is 7,200, so the claim fails there. The 2025 sittings grade the buyers' reading; 2026-Jan grades the strict one. Same two words, two conventions — compute both, then see which number the option is offering."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 2 marks", "2025-May FN · 1.5 marks"],
+      "qids": [
+        "managerial-economics-end-term-2025-jan-an-q265",
+        "managerial-economics-end-term-2025-may-fn-q345"
+      ],
+      "scenario": "INS1",
+      "q": "If the insurance company offered medical insurance at a price of **\\$1,300** —",
+      "opts": [
+        "low-risk people would not be insured",
+        "Total surplus will be \\$10000 if the price is \\$1300",
+        "Both low-risk people would not be insured & Total surplus will be \\$10000 if the price is \\$1300",
+        "None of these"
+      ],
+      "ans": 2,
+      "hints": ["Filter first; then compute the surplus BOTH ways and see which matches 10,000"],
+      "expl": "800 < 1,300 → low-risk out: limb one true. This sitting grades 'total surplus' as the BUYERS' side: 50 × (1,500 − 1,300) = **10,000** → limb two true as keyed, so **Both**. (The insurer's slice is 50 × 100 = 5,000; the strict stack would read 15,000 — not what 2025 asks for.) 2026 flips the convention — next question."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q33"],
+      "scenario": "INS2",
+      "q": "If the insurance company offered medical insurance at a price of **\\$2,400** —",
+      "opts": [
+        "Low-risk people would not be insured",
+        "Total surplus will be \\$12000, if the price is \\$2400",
+        "Both Low-risk people would not be insured and Total surplus will be \\$12000, if the price is \\$2400",
+        "None of these"
+      ],
+      "ans": 0,
+      "hints": ["This sitting grades surplus strictly: WTP − cost", "60 × (2,600 − 2,200) = ?"],
+      "expl": "1,800 < 2,400 → low-risk out: the first limb holds. But 2026 grades surplus STRICTLY: WTP − cost = 60 × (2,600 − 2,200) = **24,000**, so the offered 12,000 is one HALF (the CS, 60 × 200 — and the insurer's profit is coincidentally also 12,000). Limb two false → only the first limb survives. Same words as 2025, opposite convention: compute both, then match the offered number."
+    },
+    {
+      "t": "story",
+      "title": "Name the disease",
+      "text": "Two diseases infect contracts, and the exam pays a mark — in three separate sittings — for telling them apart.\n\n[[adverse selection]]: the hidden thing is a TYPE that exists BEFORE the contract. The risky ones know who they are, and that is WHY they sign up. Wrong PEOPLE enrol.\n\n[[moral hazard]]: the hidden thing is an ACTION taken AFTER the contract. Cover in hand, behaviour changes. Right people, wrong BEHAVIOUR.\n\nThe tell is the causal arrow: 'buys cover BECAUSE risky' points backward to a type — selection. 'Takes risks BECAUSE covered' points forward to an action — hazard. Sort a few, then bank the free mark."
+    },
+    {
+      "t": "classify",
+      "hint": "Six contract stories. Same test: **was the hidden thing a TYPE before signing, or an ACTION after?**",
+      "buckets": ["adverse selection", "moral hazard"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🚬 hides a smoking habit, then buys life cover", "k": 0 },
+        { "txt": "🛵 stops wearing a helmet once the bike is insured", "k": 1 },
+        { "txt": "🍰 picks the unlimited health plan, knowing his sugar levels", "k": 0 },
+        { "txt": "🚗 parks carelessly since the car is covered", "k": 1 },
+        { "txt": "🏥 insured patients book extra check-ups", "k": 1 },
+        { "txt": "🧗 weekend cliff-climber signs up for the accident plan", "k": 0 }
+      ],
+      "expl": "Type-before: the smoker, the sugar-knower, the climber — they KNEW who they were and signed up because of it ([[adverse selection]]). Action-after: helmet, parking, extra visits — the cover changed behaviour ([[moral hazard]]). The exam's confuser always hides in the causal arrow."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two riders, one difference. **Tap the adverse selection.**",
+      "a": { "txt": "🚬 buys the policy BECAUSE his lifestyle is risky — and the insurer can't see it", "ok": true },
+      "b": { "txt": "🛵 rides riskier BECAUSE the policy now covers him", "ok": false },
+      "expl": "Card one: a hidden pre-existing TYPE drives the purchase — [[adverse selection]]. Card two flips the arrow: cover causes the action, after signing — [[moral hazard]]. These two sentences are, almost verbatim, the exam's correct option and its favourite confuser."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 1 mark", "2026-Jan FN · 1 mark"],
+      "qids": [
+        "managerial-economics-end-term-2025-jan-an-q302",
+        "managerial-economics-end-term-2025-may-an-q343",
+        "managerial-economics-end-term-2026-jan-fn-q36"
+      ],
+      "q": "Adverse selection occurs when —",
+      "opts": [
+        "a person takes more risks that are not known to the life insurance company because he has life insurance",
+        "a person buys life insurance because he has a risky lifestyle that is not known to the life insurance company",
+        "a person is a risk lover",
+        "pregnant women with health insurance make more doctor visits than uninsured pregnant women"
+      ],
+      "ans": 1,
+      "expl": "A risky lifestyle exists BEFORE the contract and drives the signing — hidden TYPE, [[adverse selection]]. 'Takes more risks BECAUSE insured' and the extra doctor visits reverse the arrow: behaviour after cover is [[moral hazard]]. 'Risk lover' is a preference, not hidden information. Verbatim in three sittings, each time wearing an unrelated preamble (a pizza tax, apartments, a monopolist) — ignore the costume, bank the mark.",
+      "why": {
+        "q": "Why is 'takes more risks because he has insurance' wrong?",
+        "opts": ["the behaviour changes AFTER the contract — that's moral hazard", "risk-taking can never be insured"],
+        "ans": 0,
+        "txt": "exactly — the causal arrow runs from cover to action: hidden action after signing is [[moral hazard]], not selection."
+      }
+    }
+  ]
+}

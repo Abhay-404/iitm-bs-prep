@@ -1,0 +1,307 @@
+{
+  "id": "cf-q2-frontier-and-cal",
+  "title": "The map and the best line",
+  "sub": "bullet geometry · subset chain · CAL slope = Sharpe · ride the line",
+  "marks": "34 marks · asked in all 4 sittings",
+  "glyph": "🗺️",
+  "appearances": 10,
+  "terms": ["feasible set", "minimum-variance set", "GMVP", "efficient frontier", "CAL", "Sharpe ratio", "tangency portfolio"],
+  "gloss": {
+    "feasible set": ["FEASIBLE SET — every (σ, E[r]) combination some portfolio of the assets can reach", "The whole bullet-shaped blob on the risk-return map."],
+    "minimum-variance set": ["MINIMUM-VARIANCE SET — for each return level, the lowest-σ portfolio; the bullet's left boundary", "Hug the left edge, BOTH branches: nothing feasible sits to its left."],
+    "GMVP": ["GMVP — GLOBAL MINIMUM-VARIANCE PORTFOLIO: the single leftmost point of the bullet", "The lowest risk available anywhere — the tip where the boundary's two halves meet."],
+    "efficient frontier": ["EFFICIENT FRONTIER — the upper half of the minimum-variance set, from the GMVP up", "The survivors: nothing feasible offers more return at the same risk."],
+    "risk-averse": ["RISK-AVERSE — demands extra expected return as compensation for extra risk", "Not risk-refusing: they take risk when it pays. Only INFINITE aversion parks at the GMVP."],
+    "risk-free asset": ["RISK-FREE ASSET — a sure return r_f with zero σ and zero covariance with everything", "T-bills: the anchor point (0, r_f) on the map."],
+    "CAL": ["CAL — CAPITAL ALLOCATION LINE: E[r_C] = r_f + slope·σ_C, all mixes of r_f with one risky portfolio", "A straight line from r_f through the risky point. The 2024/2025-Jan papers call it the 'budget line'."],
+    "Sharpe ratio": ["SHARPE RATIO — (E[r_p] − r_f)/σ_p: excess return per unit of risk; the CAL's slope", "Reward-to-variability. Always the EXCESS return on top, never the total."],
+    "tangency portfolio": ["TANGENCY PORTFOLIO — the risky portfolio whose CAL is steepest (it kisses the frontier)", "The best risky mix on the map. Everyone holds it; only the dose differs."],
+    "two-fund separation": ["TWO-FUND SEPARATION — every optimizer mixes the SAME two funds: r_f and the tangency portfolio", "Risk appetite picks the point ON the line, never a different risky portfolio."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: two funds both average an **11%** return. Fund P swings wildly (σ = **35%**); fund Q barely wobbles (σ = **7%**). Any reason a rational saver picks P?",
+      "opts": ["No — same reward for more pain is a dominated deal", "Yes — bigger swings mean bigger upside"],
+      "ans": 0,
+      "expl": "Same mean, more risk, nothing extra to show for it: P is DOMINATED, and every rational saver takes Q. Portfolio theory is the map of which mixes survive exactly that comparison — the survivors form one curve, then one line, and together they carry 34 marks across all four sittings."
+    },
+    {
+      "t": "story",
+      "title": "The map",
+      "graph": {
+        "nodes": [
+          { "id": "G", "x": 0.6, "y": 2, "h": "GMVP — lowest σ anywhere" },
+          { "id": "A", "x": 1.8, "y": 0.8, "h": "efficient" },
+          { "id": "B", "x": 3.4, "y": 0.2 },
+          { "id": "C", "x": 1.8, "y": 3.2, "h": "inefficient" },
+          { "id": "D", "x": 3.4, "y": 3.8 },
+          { "id": "M", "x": 2.6, "y": 2, "h": "a feasible mix, dominated" }
+        ],
+        "edges": ["G-A", "A-B", "G-C", "C-D"]
+      },
+      "text": "Quiz-2's last act draws a MAP. Every portfolio of the risky assets lands somewhere on the risk-return plane — σ across, E[r] up — and together they fill a bullet-shaped blob: the [[feasible set]].\n\nThree landmarks, drawn above. Hug the left edge — for each return level, the lowest-σ mix — and you trace the [[minimum-variance set]], both branches of it. Its leftmost tip, the lowest risk available anywhere, is the [[GMVP]]. The UPPER branch of that edge, from the tip up, is the [[efficient frontier]] — the survivors nothing dominates.\n\nThe exam grades the containment chain — point, branch, boundary, blob — from both directions, and plants one seductive lie about who should sit at the tip."
+    },
+    {
+      "t": "classify",
+      "hint": "Six descriptions from the map. **Sort each into the object it defines or belongs to.**",
+      "buckets": ["feasible set", "minimum-variance set", "efficient frontier"],
+      "items": [
+        { "txt": "🫧 every risk-return combo some mix of the assets can reach", "k": 0 },
+        { "txt": "📉 for each return level, the single lowest-σ portfolio", "k": 1 },
+        { "txt": "🏆 the left boundary's upper branch, from the GMVP up", "k": 2 },
+        { "txt": "•  an interior point of the bullet — reachable, but beaten from its left", "k": 0 },
+        { "txt": "🕳️ the boundary's LOWER branch — least σ for its return, yet dominated from above", "k": 1 },
+        { "txt": "🛡️ where nothing feasible offers more return at the same σ", "k": 2 }
+      ],
+      "expl": "Region, boundary, branch: the [[feasible set]] is everything reachable; the [[minimum-variance set]] is its left edge — BOTH branches; the [[efficient frontier]] keeps only the upper one, from the [[GMVP]] up. The lower branch is the planted confusion — minimum variance, yet dominated from directly above. Every exam statement here is a subset claim about these three."
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange from smallest to largest set.**",
+      "items": [
+        "the GMVP — a single point",
+        "the efficient frontier — the boundary's upper branch",
+        "the minimum-variance set — the whole left boundary",
+        "the feasible set — the entire bullet"
+      ],
+      "render": "text",
+      "expl": "Point inside branch inside boundary inside region: [[GMVP]] ⊂ [[efficient frontier]] ⊂ [[minimum-variance set]] ⊂ [[feasible set]]. Two papers grade this chain — one asks which subset claim is INCORRECT, the other which is correct — so own the chain, not a remembered letter."
+    },
+    {
+      "t": "contrast",
+      "hint": "What does 'risk-averse' actually mean on this map? **Tap the correct reading.**",
+      "a": { "txt": "🛡️ demands EXTRA RETURN as payment for extra risk", "ok": true },
+      "b": { "txt": "🧊 refuses risk — parks at the GMVP tip", "ok": false },
+      "expl": "[[risk-averse]] investors demand PAYMENT for risk — they still take it when the premium is right, so each one's optimum sits where their indifference curve kisses the frontier, generally ABOVE the tip. Only infinite aversion parks at the [[GMVP]]. 'Risk-averse ⇒ GMVP' is the exam's planted lie in two separate sittings."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q224"],
+      "q": "On a Mean-Standard Deviation diagram (mean on the vertical axis, standard deviation on the horizontal axis), the left boundary of the feasible set represents the:",
+      "opts": ["Efficient Frontier", "Global Minimum Variance (GMV) portfolio", "Capital Allocation Line (CAL)", "Minimum-Variance Set"],
+      "ans": 3,
+      "hints": ["Boundary = a CURVE with two branches — which object is the whole curve?"],
+      "expl": "The left boundary collects, for each return level, the lowest-σ portfolio: the [[minimum-variance set]], both branches. The [[efficient frontier]] is only its UPPER half; the [[GMVP]] is a single point, not a curve; and the [[CAL]] doesn't exist until a risk-free asset enters the map. Boundary = set, tip = point, upper branch = frontier."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q232"],
+      "q": "Which of the following statements is incorrect?",
+      "opts": [
+        "The minimum variance set is a subset of the feasible set.",
+        "The minimum variance set is the left boundary of a feasible set.",
+        "Risk-averse investors always choose the global minimum variance portfolio as their optimal portfolio.",
+        "The efficient frontier is a subset of the minimum variance set."
+      ],
+      "ans": 2,
+      "hints": ["Three statements are your subset chain; one is the tip-parking myth"],
+      "expl": "[[risk-averse]] means demanding compensation, not refusing risk — the optimum is an indifference-curve tangency on the frontier, and only INFINITE aversion sits at the [[GMVP]]: that claim is the false one. The other three restate the chain you ordered: frontier ⊂ minimum-variance set ⊂ feasible set, with the set as the left boundary. A later sitting re-asks the same chain flipped to 'which is correct' — the chain, not the letter, is what transfers."
+    },
+    {
+      "t": "story",
+      "title": "The best line",
+      "graph": {
+        "nodes": [
+          { "id": "F", "x": 0, "y": 3, "h": "r_f — zero risk" },
+          { "id": "C", "x": 1.7, "y": 1.8, "h": "your mix" },
+          { "id": "P", "x": 3.4, "y": 0.6, "h": "risky portfolio" }
+        ],
+        "edges": ["F-C", "C-P"]
+      },
+      "text": "Now add a [[risk-free asset]]: a sure r_f with zero σ. Mix it with one risky portfolio and the reachable points form a straight LINE from (0, r_f) through the risky point — drawn above.\n\nWhy straight: with fraction y in the risky asset, return = r_f + y·(E[r_p] − r_f) while risk = y·σ_p. Eliminate y and you get E[r_C] = r_f + [(E[r_p] − r_f)/σ_p]·σ_C. That slope — EXCESS return per unit of σ — is the [[Sharpe ratio]]: the price one unit of risk fetches on this line.\n\nNaming: the 2024-Sep and 2025-Jan papers say 'budget line'; later papers say [[CAL]]. Same object, same slope, one recipe in all four sittings — and it always slopes UP."
+    },
+    {
+      "t": "build",
+      "hint": "The line's slope, assembled. **Build the Sharpe ratio.**",
+      "pre": "\\text{Sharpe} =",
+      "slots": 2,
+      "sep": "\\; \\div \\;",
+      "bank": ["E[r_p] - r_f", "\\sigma_p", "E[r_p]", "\\sigma_p^2", "r_f - E[r_p]"],
+      "ans": ["E[r_p] - r_f", "\\sigma_p"],
+      "render": "math",
+      "expl": "EXCESS return — the reward above r_f — per unit of plain σ. Dividing the TOTAL return by σ is the wrong option three different sittings actually printed, and the flipped-sign numerator builds a downward line that would pay people to shed risk. Excess on top, σ below, variance nowhere."
+    },
+    {
+      "t": "worked",
+      "h": "Price one unit of risk",
+      "intro": "Fresh pair: risk-free **6%**; risky asset E[r] = **17%**, σ = **10%**. Find the line.",
+      "steps": [
+        {
+          "prompt": "The reward for bearing risk: 17 − 6 =",
+          "opts": ["11% — only the excess counts", "17% — the whole return is the reward"],
+          "ans": 0,
+          "reveal": "The first 6% was free — T-bills pay it at zero risk. Only the excess is earned BY the risk."
+        },
+        {
+          "prompt": "Slope = 11 ÷ 10 =",
+          "opts": ["1.1", "1.7 — total return ÷ σ"],
+          "ans": 0,
+          "reveal": "1.1 points of expected return per point of σ. The 1.7 is the total-return slip — the option lists love it."
+        },
+        {
+          "prompt": "Sanity: at σ_C = 10, the line reads 6 + 1.1 × 10 =",
+          "opts": ["17% — the risky asset itself sits ON the line", "the line stops short of it"],
+          "ans": 0,
+          "reveal": "The risky asset is one point of its own line; r_f anchors the other end. And it slopes UP — a negative slope would reward shedding risk."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q228"],
+      "q": "There are two assets: a risk-free asset that offers a **5%** rate of return and a risky asset with an expected rate of return of **15%** and a standard deviation of **10%**. What is the slope of the budget line of a portfolio consisting of these two assets?",
+      "opts": ["1.5", "1", "-1", "-1.5"],
+      "ans": 1,
+      "hints": ["Excess return over σ — subtract r_f first"],
+      "expl": "Slope = (15 − 5)/10 = **1** — each extra point of σ buys one point of expected return. 1.5 divides the TOTAL 15 by σ, forgetting the free 5%; the negative options import consumption theory's downward budget line, but THIS line pays you to climb. 'Budget line' here is exactly the [[CAL]] — two names, one object."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q252"],
+      "speed": true,
+      "q": "There are two assets: a risk-free asset that offers a **6%** rate of return and a risky asset with an expected rate of return of **24%** and a standard deviation of **9%**. What is the slope of the budget line of a portfolio of these two assets (standard deviation on the horizontal axis, expected return on the vertical axis)?",
+      "opts": ["2.5", "-2.5", "2", "-2"],
+      "ans": 2,
+      "expl": "(24 − 6)/9 = 18/9 = **2** — same recipe, new digits. Endpoint check: σ = 0 reads 6%, σ = 9 reads 24% ✓. The negative options would mean risk is penalised on an upward map — sign errors from writing r_f minus the return."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q226"],
+      "speed": true,
+      "q": "There are two assets: a risk-free asset with a **4%** rate of return and a risky asset with an expected rate of return of **19%** and a standard deviation of **10%**. What is the slope of the Capital Allocation Line (CAL) of a portfolio consisting of these two assets?",
+      "opts": ["1.25", "1.5", "1.75", "2.0"],
+      "ans": 1,
+      "expl": "(19 − 4)/10 = 15/10 = **1.5**. The 2.0 is 19/10 rounded — the total-return slip wearing this paper's clothes; 1.25 and 1.75 follow from nothing in the data. Excess first, always — the name changed to [[CAL]], the recipe didn't."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q9"],
+      "speed": true,
+      "q": "What is the Sharpe Ratio for a portfolio with an expected return of **15%**, a risk-free rate of **3%**, and a standard deviation of **20%**?",
+      "opts": ["0.75", "0.60", "0.40", "0.20"],
+      "ans": 1,
+      "expl": "(15 − 3)/20 = 12/20 = **0.60** — a pure number, never a percent. 0.75 is 15/20, the total-return slip yet again; 0.20 is a 12/60-style decimal slip; 0.40 corrupts the denominator. The [[Sharpe ratio]] IS the slope you've been computing — 2026 just finally used its name."
+    },
+    {
+      "t": "story",
+      "title": "Ride the line",
+      "graph": {
+        "nodes": [
+          { "id": "F", "x": 0, "y": 3, "h": "r_f" },
+          { "id": "Y", "x": 2, "y": 1.6, "h": "your dose y" },
+          { "id": "T", "x": 4, "y": 0.2, "h": "tangency portfolio" }
+        ],
+        "edges": ["F-Y", "Y-T"]
+      },
+      "text": "One line, three read-outs — 2026 alone spent 16 marks on this line.\n\nForward: E[r_C] = r_f + slope·σ_C. Dose: to hit a target return, y = (target − r_f)/(E[r_p] − r_f) — the fraction of the premium you need. Risk: σ_C = y·σ_p, exactly linear, because the risk-free leg adds no variance and no covariance.\n\nAnd the law that closes the chapter: sliding along the line NEVER changes the [[Sharpe ratio]] — so every optimizer holds the same [[tangency portfolio]] and differs only in the dose y. That is [[two-fund separation]]: risk appetite picks a point ON the line, never a different risky mix. The map has one best line, and everyone rides it."
+    },
+    {
+      "t": "worked",
+      "h": "Ride it in every direction",
+      "intro": "Fresh line: r_f = **5%**, [[tangency portfolio]] E[r] = **25%**, σ = **25%** — so the slope is (25 − 5)/25 = **0.8**.",
+      "steps": [
+        {
+          "prompt": "Forward — at σ_C = 20%: E[r_C] = 5 + 0.8 × 20 =",
+          "opts": ["21%", "16% — slope × σ alone"],
+          "ans": 0,
+          "reveal": "Start at the intercept r_f, THEN climb slope × σ. The intercept is not optional."
+        },
+        {
+          "prompt": "Dose — to TARGET exactly 21%: y = (21 − 5)/(25 − 5) =",
+          "opts": ["16/20 = 80% in the tangency mix", "21/25 = 84% — target over total"],
+          "ans": 0,
+          "reveal": "Premium needed over premium available. Check: 0.8 × 25 + 0.2 × 5 = 21 ✓."
+        },
+        {
+          "prompt": "Risk of that mix: σ_C = 0.8 × 25 =",
+          "opts": ["20% — the σ we rode from: the loop closes", "√0.8 × 25 — root the weight first"],
+          "ans": 0,
+          "reveal": "Linear, no roots: the risk-free leg has zero variance AND zero covariance. Dose 80% ⇒ σ 20 ⇒ E 21, all one point."
+        },
+        {
+          "prompt": "Sharpe of that mix: (21 − 5)/20 =",
+          "opts": ["0.8 — unchanged", "higher — the mix improved it"],
+          "ans": 0,
+          "reveal": "Sliding along the line never changes its slope — the 2026 paper's own solutions use this as the consistency check."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same fresh line — r_f 5%, slope 0.8, tangency E 25%, σ 25%. **Fill the three rides.**",
+      "cols": ["ride", "answer"],
+      "rows": [
+        ["E[r_C] (%) at σ_C = 15%", { "ans": 17 }],
+        ["y (%) to target E[r_C] = 19%", { "ans": 70 }],
+        ["σ_C (%) at dose y = 0.3", { "ans": 7.5 }]
+      ],
+      "expl": "Forward: 5 + 0.8 × 15 = 17. Dose: premium needed 14 over premium offered 20 → 70%. Risk: 0.3 × 25 = 7.5 — linear, always. Three moves, one line — 2026 asked each as its own 4-mark question."
+    },
+    {
+      "t": "contrast",
+      "hint": "A cautious aunt and a bold cousin both invest optimally. **Tap what differs between their portfolios.**",
+      "a": { "txt": "💊 only the DOSE — how much of the same tangency mix versus T-bills", "ok": true },
+      "b": { "txt": "🎛️ the risky mix itself — the aunt picks a tamer risky portfolio", "ok": false },
+      "expl": "One risky mix has the steepest line — the [[tangency portfolio]] — and every optimizer rides THAT line, choosing only y. A 'tamer' risky portfolio means a flatter line: dominated at every risk level, cautious or bold. [[two-fund separation]] — and it executes a planted option in this chapter's capstone question."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q4"],
+      "q": "If the slope of the Capital Allocation Line (CAL) is **0.5** and the risk-free rate is **4%**, what is the expected return of a portfolio on the CAL with a standard deviation of **12%**?",
+      "opts": ["2%", "4%", "8%", "10%"],
+      "ans": 3,
+      "hints": ["Start at the intercept, climb slope × σ"],
+      "expl": "E = r_f + slope × σ = 4 + 0.5 × 12 = **10%**. 4% is the intercept alone — that's the σ = 0 point, not this one; 8% forgets to add the full intercept; 2% would sit BELOW r_f, impossible on an upward line. Read-back: premium 6 over σ 12 = slope 0.5 ✓."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q11"],
+      "q": "The risk-free rate is **4%**. The optimal risky portfolio has an expected rate of return of **12%** and a standard deviation of **15%**. If an investor wants an expected return of **10%**, what weight should she put in the risky portfolio?",
+      "opts": ["25%", "50%", "75%", "100%"],
+      "ans": 2,
+      "hints": ["Premium needed ÷ premium available"],
+      "expl": "y = (10 − 4)/(12 − 4) = 6/8 = **75%**, with 25% in T-bills. Check: 0.75 × 12 + 0.25 × 4 = 9 + 1 = 10 ✓. 25% is the risk-FREE weight — the complement trap; 100% overshoots to the full 12%; 50% delivers only 8%."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q14"],
+      "q": "The risk-free rate is **4%**. The optimal risky portfolio has an expected rate of return of **12%** and a standard deviation of **15%**. If an investor invests **60%** of his wealth in the optimal risky portfolio and the remaining wealth in a risk-free asset, what will be the standard deviation of the investor's portfolio?",
+      "opts": ["15%", "12%", "9%", "6%"],
+      "ans": 2,
+      "hints": ["Risk scales with the RISKY weight, linearly"],
+      "expl": "σ_C = y × σ_p = 0.6 × 15 = **9%** — the risk-free leg contributes zero variance and zero covariance, so risk is exactly proportional. 6% uses the 40% weight (read which leg is risky); 15% forgets the dilution; 12% grabs the expected return instead. Consistency: the mix's Sharpe (8.8 − 4)/9 = 8/15 equals the tangency's (12 − 4)/15 ✓."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q245"],
+      "q": "Which of the following statements is correct?",
+      "opts": [
+        "The feasible set is a subset of the minimum variance set.",
+        "The global minimum variance portfolio is the optimal portfolio for the investor.",
+        "The efficient frontier is a subset of the minimum variance set.",
+        "Investors with varying degree of risk-aversion haver different optimal risky portfolio."
+      ],
+      "ans": 2,
+      "hints": ["Run the subset chain, then the two-fund law"],
+      "expl": "The [[efficient frontier]] is literally the upper branch of the [[minimum-variance set]] — a subset, correct. The feasible-set option runs the chain backwards (a region can't fit inside its own boundary); the [[GMVP]]-as-everyone's-optimum myth returns from 2024-Sep; and different risky portfolios for different investors is exactly what [[two-fund separation]] forbids — appetite moves the dose along the [[CAL]], never the mix. One truth, three drilled corpses.",
+      "why": {
+        "q": "Quick why-check — why do ALL optimizers hold the same risky portfolio?",
+        "opts": ["one mix has the steepest CAL; any other risky mix is dominated at every risk level", "because all investors have the same risk aversion"],
+        "ans": 0,
+        "txt": "exactly — risk aversion sets the dose y along the best line, never the identity of the risky mix."
+      }
+    }
+  ]
+}

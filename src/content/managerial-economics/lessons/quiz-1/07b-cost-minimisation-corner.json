@@ -1,0 +1,300 @@
+{
+  "id": "q1-l7b-cost-minimisation-corner",
+  "title": "Cost minimisation: corners",
+  "exam": "Quiz-1",
+  "week": 5,
+  "order": 7.5,
+  "marksPerSitting": 3.8,
+  "recurs": "5/5",
+  "concept": "cost-minimisation",
+  "prereqs": [
+    "q1-l7-cost-minimisation"
+  ],
+  "glossary": [
+    {
+      "term": "perfect substitutes",
+      "gloss": "Two inputs that trade off at a fixed rate — one always does the same job as a fixed amount of the other. The production function adds them."
+    },
+    {
+      "term": "corner solution",
+      "gloss": "An answer that uses all of one input and exactly zero of the other. The optimum sits at the end of the isoquant, not in the middle."
+    },
+    {
+      "term": "fixed proportions",
+      "gloss": "A technology where inputs must be used in one unchangeable recipe, like two workers per machine. Also called Leontief."
+    },
+    {
+      "term": "bang per buck",
+      "gloss": "Extra output bought by one more rupee spent on an input. Marginal product divided by that input's price."
+    },
+    {
+      "term": "isoquant",
+      "gloss": "A line joining every input combination that makes the same output."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "visual": "technology-shapes",
+      "text": "Lesson 7 found the cheapest point where two curves **touch**. That needs a curved [isoquant](g). Here the isoquant is a straight line — and two straight lines never just touch. There is no tangency to find. So what now?"
+    },
+    {
+      "kind": "formula",
+      "lead": "A straight-line technology, in symbols. The two inputs simply add up.",
+      "tex": "q = 10 \\cdot L + 2 \\cdot K",
+      "where": [
+        {
+          "sym": "q",
+          "say": "output",
+          "means": "units produced; the papers also write this as capital Q"
+        },
+        {
+          "sym": "Q",
+          "say": "output, capital letter",
+          "means": "the same output; papers switch between the two letters freely"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "hours of labour, or number of workers, the firm hires"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "hours of machine time, or number of machines, the firm rents"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "A straight isoquant and a straight isocost. Where does the cheapest point sit?",
+      "options": [
+        "Where the two lines **touch**",
+        "At one **end** of the isoquant"
+      ],
+      "answer": 1,
+      "why": "Two straight lines either cross or lie on top of each other; they never just touch. With nothing to be tangent to, the cheapest point slides to a [corner solution](g)."
+    },
+    {
+      "kind": "formula",
+      "lead": "So which input wins? Compare what one rupee buys from each — [bang per buck](g).",
+      "tex": "\\frac{MP_L}{w} \\quad \\text{vs} \\quad \\frac{MP_K}{r}",
+      "where": [
+        {
+          "sym": "MP",
+          "say": "marginal product",
+          "means": "extra output from one more unit of that input"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "the subscript — this one is labour's marginal product"
+        },
+        {
+          "sym": "w",
+          "say": "wage",
+          "means": "price of one unit of labour, per hour or per worker"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "the subscript — this one is capital's marginal product"
+        },
+        {
+          "sym": "r",
+          "say": "rental rate",
+          "means": "price of one unit of capital, per machine-hour"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "$q = 10L + 2K$, $w = 5$, $r = 2$. Which input wins?",
+      "options": [
+        "Labour — $10/5 = 2$ per dollar",
+        "Capital — $2/2 = 1$ per dollar"
+      ],
+      "answer": 0,
+      "why": "Capital is the cheaper input per unit and still gets nothing, because labour is five times as productive. Price alone never decides — only the ratio does."
+    },
+    {
+      "kind": "reveal",
+      "front": "For $q = 10L + 2K$, where do $MP_L$ and $MP_K$ come from?",
+      "back": "They **are** the coefficients: $MP_L = 10$ and $MP_K = 2$. No calculus needed. The paper asks for these two as their own one-mark blanks before it ever asks for the corner."
+    },
+    {
+      "kind": "teach",
+      "text": "Labour wins, so labour does the **whole** job: $10L = 200$ gives $L^* = 20$, and $K^* = 0$. Total cost is then one multiplication, $5 \\times 20 = 100$ — itself a marked blank."
+    },
+    {
+      "kind": "check",
+      "prompt": "The firm wants 200 units and labour won. Both blanks are:",
+      "options": [
+        "$L^* = 20$, $K^* = 0$",
+        "$L^* = 20$, $K^* = 20$"
+      ],
+      "answer": 0,
+      "why": "A [corner solution](g) uses all of the winner and exactly **zero** of the loser. That zero is its own separately marked blank in every sitting."
+    },
+    {
+      "kind": "trap",
+      "text": "The most wasted mark in this block: writing $K^*$ equal to $L^*$. The student gets $L^* = 20$, sees the next blank asking for $K^*$, and writes 20 again on autopilot. The key is **0**."
+    },
+    {
+      "kind": "compare",
+      "title": "Same stem, opposite corner",
+      "left": "**2025-Jan**: $q = 10L + 2K$, $w = 5$, $r = 2$. Per rupee, $2$ against $1$ — labour wins, so $L^* = 20$, $K^* = 0$.",
+      "right": "**2025-May**: $q = 5L + 2K$, same prices. Per rupee, $1$ against $1$ — a dead tie, and the key is $L^* = 0$, $K^* = 100$.",
+      "verdict": "Same words, opposite corner. Recompute the two ratios every single time; never recall the number from the last paper."
+    },
+    {
+      "kind": "check",
+      "prompt": "The two ratios tie exactly. What is still pinned down?",
+      "options": [
+        "The exact input mix",
+        "The total cost"
+      ],
+      "answer": 1,
+      "why": "Every mix on that isoquant costs the same — $200$ in the May paper. So answer the total-cost blank with confidence even while the mix itself is not unique."
+    },
+    {
+      "kind": "formula",
+      "lead": "The 2026 chair stem: one chair takes 4 hours of labour **or** machinery, in any combination. An hour of either does the same job.",
+      "tex": "MRTS = \\frac{MP_L}{MP_K} = 1 \\ne \\frac{w}{r} = \\frac{15}{30}",
+      "where": [
+        {
+          "sym": "MRTS",
+          "say": "swap rate",
+          "means": "hours of machinery that one hour of labour replaces — here exactly one"
+        },
+        {
+          "sym": "MP",
+          "say": "marginal product",
+          "means": "output from one more hour of that input — here equal for both"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "assembly-line hours, hired at fifteen dollars an hour"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "machine hours, rented at thirty dollars an hour"
+        },
+        {
+          "sym": "w",
+          "say": "wage",
+          "means": "the fifteen dollars an hour that labour costs"
+        },
+        {
+          "sym": "r",
+          "say": "rental rate",
+          "means": "the thirty dollars an hour that machinery costs"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "$MRTS = 1$ but $w/r = 1/2$. They can never meet. So the answer is:",
+      "options": [
+        "A tangency point somewhere in the middle",
+        "A corner: all of one input, none of the other"
+      ],
+      "answer": 1,
+      "why": "Both sides are constants, so they either match or they never do. Here they never do, and the cheapest point is the cheaper input per hour, taken all the way."
+    },
+    {
+      "kind": "teach",
+      "text": "An hour of either does the same job, so the cheaper hour wins outright. Labour at $15$ beats machinery at $30$, and one chair needs 4 hours: $L^* = 4$, $K^* = 0$."
+    },
+    {
+      "kind": "check",
+      "prompt": "2026-May twin: $w = 20$, $r = 30$, and a chair takes 5 hours. Then:",
+      "options": [
+        "$L^* = 5$, $K^* = 0$",
+        "$L^* = 0$, $K^* = 5$",
+        "$L^* = 2.5$, $K^* = 2.5$"
+      ],
+      "answer": 0,
+      "why": "Labour is still the cheaper hour, so it takes all five. A student who reaches for tangency gets a clean split that is sitting right there in the options."
+    },
+    {
+      "kind": "teach",
+      "visual": "technology-shapes",
+      "text": "A different family: exactly two workers per machine, written $q = \\min(2L, K)$. The technology welds that ratio in place. Set both arms equal to the output and read the two quantities straight off."
+    },
+    {
+      "kind": "check",
+      "prompt": "$q = \\min(2L, K)$ and the firm wants 100 units. Then:",
+      "options": [
+        "$L = 50$, $K = 100$",
+        "$L = 100$, $K = 50$"
+      ],
+      "answer": 0,
+      "why": "Set both arms to 100: $2L = 100$ gives $L = 50$, and $K = 100$. With [fixed proportions](g), tripling the wage would change neither number."
+    },
+    {
+      "kind": "recipe",
+      "title": "Straight isoquant: the drill",
+      "lines": [
+        "Read the coefficients straight off: they **are** $MP_L$ and $MP_K$.",
+        "Compare $MP_L/w$ against $MP_K/r$. The bigger ratio takes the entire job.",
+        "Put all the output on the winner; write **zero** for the loser.",
+        "A dead tie fixes the total cost but not the mix."
+      ]
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q19"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q20"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q11"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q12"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q13"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q181"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q220"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q221"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q222"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q271"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q272"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q273"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q182"
+    }
+  ]
+}

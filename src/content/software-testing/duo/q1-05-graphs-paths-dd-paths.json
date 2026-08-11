@@ -1,0 +1,355 @@
+{
+  "id": "st-q1-graphs-paths-dd-paths",
+  "title": "Maps, walks and corridors",
+  "sub": "graph storage · test paths · simple paths · chains · DD-paths",
+  "marks": "≈8 marks/sitting · asked in all 5 papers",
+  "glyph": "🗺️",
+  "appearances": 8,
+  "terms": ["control flow graph", "adjacency list", "adjacency matrix", "test path", "simple path", "chain", "maximal chain", "DD-path"],
+  "gloss": {
+    "control flow graph": ["CFG — CONTROL FLOW GRAPH: the program drawn as boxes and arrows", "Each node is a statement or decision; each arrow is a possible next step when the code runs."],
+    "adjacency list": ["ADJACENCY LIST — per-node list of neighbours", "Each node writes down only the nodes its arrows point to. Space grows with V + E."],
+    "adjacency matrix": ["ADJACENCY MATRIX — a V × V table of 0s and 1s", "Row u, column v holds 1 if edge u→v exists. Always V² cells, even when mostly 0."],
+    "path": ["PATH — a node sequence where every hop is a real edge", "Walk the arrows: each consecutive pair must be an actual edge of the graph."],
+    "test path": ["TEST PATH — a path from an initial node to a final node", "A complete run of the program: starts where execution starts, ends where it ends."],
+    "simple path": ["SIMPLE PATH — no node repeats, except possibly first = last", "The one allowed repeat lets a full loop still count as simple."],
+    "chain": ["CHAIN — a path whose interior vertices all have in-degree 1 and out-degree 1", "A straight corridor: no way in or out in the middle."],
+    "maximal chain": ["MAXIMAL CHAIN — a chain not contained in any longer chain", "Extend the corridor both ways until you cannot — that full stretch."],
+    "DD-path": ["DD-PATH — decision-to-decision path (Jorgensen)", "A piece of the CFG that stands alone: one special vertex, or one maximal chain."],
+    "in-degree": ["IN-DEGREE — number of arrows coming INTO a node", "Count the arrowheads pointing at the node."],
+    "out-degree": ["OUT-DEGREE — number of arrows LEAVING a node", "Count the arrows starting at the node."],
+    "initial node": ["INITIAL NODE — where execution starts (in-degree 0)", "Drawn with an incoming arrow from nowhere; a test path must start here."],
+    "final node": ["FINAL NODE — where execution ends (out-degree 0)", "Often drawn as a double circle; a test path must end here."],
+    "sparse": ["SPARSE GRAPH — few edges compared to V²", "Most possible arrows are missing; E is roughly V, not V²."],
+    "dense": ["DENSE GRAPH — edge count close to V²", "Almost every pair of nodes is connected."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Programs become maps",
+      "text": "Open any program: statements run in order until an `if` splits the road. Testers draw this as a [[control flow graph]] — a node per statement, an arrow per \"what can run next\".\n\nEverything in this half of the quiz happens on such directed graphs. But a computer cannot see a drawing — it stores the graph as an [[adjacency list]] (each node keeps a list of the nodes its arrows reach) or an [[adjacency matrix]] (one row and one column per node, so V nodes cost V × V cells of 0s and 1s).\n\nBoth store the same graph. They differ only in wasted space — and that trade-off is exactly what the exam asks first. Before you can weigh it, though, you have to read a list at all."
+    },
+    {
+      "t": "taps",
+      "hint": "This CFG is stored as adjacency lists. **Tap every node that appears in node 2's list.**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 1, "y": 2 },
+          { "id": "4", "x": 3, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "2>3", "2>4", "3>5", "4>5"]
+      },
+      "items": [
+        { "txt": "node 1", "ok": false },
+        { "txt": "node 3", "ok": true },
+        { "txt": "node 4", "ok": true },
+        { "txt": "node 5", "ok": false }
+      ],
+      "expl": "Node 2's list holds only the nodes its own arrows reach: {3, 4}. Node 1 points TO 2 — in a directed graph, direction decides membership. Node 5 is two hops away; a list stores edges, not journeys."
+    },
+    {
+      "t": "compare",
+      "q": "A CFG has **1000** nodes but only **2000** edges. Compare the storage cells needed:",
+      "a": "adjacency matrix cells",
+      "b": "adjacency list entries",
+      "ans": ">",
+      "expl": "Matrix: 1000 × 1000 = 1,000,000 cells no matter how few edges exist. Lists: about 1000 + 2000 = 3000 entries. When E is tiny next to V², the matrix is almost all zeros — that is why [[sparse]] graphs take the list."
+    },
+    {
+      "t": "classify",
+      "hint": "Pick the compact storage. Same test every time: **are most possible edges present or missing?**",
+      "buckets": ["adjacency list", "adjacency matrix"],
+      "items": [
+        { "txt": "🗺️ 1,000 nodes, 1,500 edges", "k": 0 },
+        { "txt": "🎪 a clique — almost every pair of nodes linked", "k": 1 },
+        { "txt": "📋 a CFG — every node branches to at most 2 places", "k": 0 },
+        { "txt": "🏙️ 10 nodes, 88 of the 90 possible arrows drawn", "k": 1 }
+      ],
+      "expl": "One test: [[sparse]] → list (space grows with V + E), [[dense]] → matrix (V² cells, no pointer overhead). The CFG item is the exam's favourite: branching to at most 2 places keeps E near V, so a CFG is sparse and the list is the compact pick."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q12"],
+      "q": "Which of the following statements are correct regarding the representation of graphs? (select all)",
+      "opts": [
+        "Adjacency list representation provides a compact way to represent sparse graphs.",
+        "Adjacency matrix representation cannot be used for control flow graphs.",
+        "Adjacency list representation cannot be used for control flow graphs.",
+        "Adjacency matrix representation provides a compact way to represent dense graphs."
+      ],
+      "ans": [0, 3],
+      "expl": "Compact pairs: list ↔ [[sparse]], matrix ↔ [[dense]] — both compactness statements are true. The two \"cannot be used for control flow graphs\" options are the trap: a CFG is just a directed graph, so both representations work — wasteful is not the same as impossible. **Partial marking**: a missed correct or an extra wrong both cost."
+    },
+    {
+      "t": "story",
+      "title": "Three kinds of walks",
+      "text": "A test case runs the program once; on the graph, that run traces a walk along the arrows. The exam grades three words, each stricter than the last.\n\nA [[path]]: every consecutive hop is a real edge — one fake hop and the whole sequence is disqualified.\n\nA [[test path]]: a path that starts at the [[initial node]] and ends at the [[final node]] — a run a test can actually execute end to end.\n\nA [[simple path]]: no node appears twice, except the first and last may be equal — a deliberate loophole so a full loop still counts.\n\nCheck in that order: edges, then endpoints, then repeats."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is a genuine [[path]] here. **Tap it.**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 3, "y": 1 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "3>4", "4>2", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "a": { "txt": "[1, 3, 4, 5]", "ok": true },
+      "b": { "txt": "[1, 4, 5]", "ok": false },
+      "expl": "Check each hop against the arrows: 1→3, 3→4, 4→5 all exist, so [1, 3, 4, 5] is a path. [1, 4, 5] dies at its very first hop — no edge 1→4 exists. One fake edge disqualifies the whole sequence."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each walk. Gates in order: **real edges first, then start 1 / end 5**.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 3, "y": 1 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "3>4", "4>2", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "buckets": ["test path", "path, not a test path", "not even a path"],
+      "items": [
+        { "txt": "[1, 2, 3, 4, 5]", "k": 0 },
+        { "txt": "[2, 3, 4, 5]", "k": 1 },
+        { "txt": "[1, 3, 4, 2]", "k": 1 },
+        { "txt": "[1, 2, 3, 4, 2, 3, 4, 5]", "k": 0 },
+        { "txt": "[1, 2, 4, 5]", "k": 2 }
+      ],
+      "expl": "Two gates in order: every hop a real edge, then start at 1 and end at 5. [1,2,3,4,2,3,4,5] repeats nodes and is STILL a test path — repetition is never part of the test. [1,2,4,5] dies at 2→4: that edge does not exist."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q30"],
+      "q": "On the CFG shown (initial node **1**, final node **6**), identify the valid test path(s). (select all)",
+      "opts": [
+        "[1, 2, 5, 3]",
+        "[1, 2, 5, 6]",
+        "[1, 4, 5, 3, 6]",
+        "[1, 2, 4, 5, 3, 6]"
+      ],
+      "ans": [1, 2],
+      "hints": ["First gate: is every hop an actual arrow?", "Second gate: starts at 1 AND ends at 6?"],
+      "expl": "[1,2,5,3] uses real edges but stops at 3 — a path, not a test path. [1,2,4,5,3,6] dies at 2→4: no such edge exists, so it is not even a path. [1,2,5,6] and [1,4,5,3,6] pass both gates. **Partial marking**: check every hop of every option."
+    },
+    {
+      "t": "taps",
+      "hint": "Tap every [[simple path]] — remember **the one licensed repeat**.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 3, "y": 1 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "3>4", "4>2", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "items": [
+        { "txt": "[1, 3, 4, 5]", "ok": true },
+        { "txt": "[2, 3, 4, 2]", "ok": true },
+        { "txt": "[1, 2, 3, 4, 2]", "ok": false },
+        { "txt": "[3, 4, 2, 3, 4]", "ok": false }
+      ],
+      "expl": "Rule: no repeats, except first = last. [2,3,4,2] is the full loop — first = last = 2, the licensed exception. [1,2,3,4,2] repeats 2 but that pair is not first-and-last (first is 1), and [3,4,2,3,4] repeats mid-sequence — neither is simple."
+    },
+    {
+      "t": "contrast",
+      "hint": "Exactly one of these is simple. **Tap it.**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 3, "y": 1 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "3>4", "4>2", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "a": { "txt": "[4, 2, 3, 4]", "ok": true },
+      "b": { "txt": "[2, 3, 4, 2, 3]", "ok": false },
+      "expl": "[4,2,3,4] is one full lap of the loop — its only repeat is first = last = 4, so it is simple. [2,3,4,2,3] repeats both 2 and 3, and neither repeat is a first-equals-last pair. More than one licensed repeat can never happen."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q25"],
+      "q": "Fill in the blank with the appropriate option.\nA path from node ni to nj is a _________ if no node appears more than once, except possibly the first and last node.",
+      "opts": ["simple path", "test path", "DD-path", "def-clear path"],
+      "ans": 0,
+      "expl": "\"No node twice, except possibly first = last\" defines the [[simple path]] — the exception exists precisely so a full loop still counts. A [[test path]] is about endpoints (initial → final), a [[DD-path]] about vertex degrees, and a def-clear path about a variable never being redefined. None of those three mention repetition."
+    },
+    {
+      "t": "story",
+      "title": "Corridors in the code",
+      "text": "Ten statements in a row, no `if` between them: control that enters the first is forced through all ten.\n\nJorgensen calls such a stretch a [[chain]]: a path whose interior vertices — every vertex except the two ends — each have [[in-degree]] 1 and [[out-degree]] 1. One extra arrow in the middle breaks it — out-degree 2 plants a decision (a way out), in-degree 2 plants a merge (a side entrance).\n\nA [[maximal chain]] is that corridor stretched as far as it will go: a chain not contained in any longer chain. These corridors are what the next idea condenses into single units."
+    },
+    {
+      "t": "classify",
+      "hint": "A [[chain]]'s interior needs **in-degree 1 AND out-degree 1**. Sort each vertex.",
+      "graph": {
+        "nodes": [
+          { "id": "p", "x": 0, "y": 1 },
+          { "id": "a", "x": 1, "y": 1 },
+          { "id": "b", "x": 2, "y": 1 },
+          { "id": "c", "x": 3, "y": 1 },
+          { "id": "q", "x": 4, "y": 1 },
+          { "id": "x", "x": 2, "y": 0 }
+        ],
+        "edges": ["p>a", "a>b", "b>c", "c>q", "x>b"]
+      },
+      "buckets": ["can be interior", "cannot be interior"],
+      "items": [
+        { "txt": "node a", "k": 0 },
+        { "txt": "node b", "k": 1 },
+        { "txt": "node c", "k": 0 },
+        { "txt": "node p", "k": 1 },
+        { "txt": "node q", "k": 1 }
+      ],
+      "expl": "Only a and c are 1-in-1-out. Node b has in-degree 2 — the arrow from x is a side entrance, so control could join mid-corridor. p (in-degree 0) and q (out-degree 0) can only ever be endpoints. Anything other than 1-in-1-out breaks \"one way in, one way out\"."
+    },
+    {
+      "t": "contrast",
+      "hint": "This whole CFG is straight-line code; both options are chains. **Tap the maximal chain.**",
+      "graph": {
+        "nodes": [
+          { "id": "s", "x": 0, "y": 1 },
+          { "id": "a", "x": 1, "y": 1 },
+          { "id": "b", "x": 2, "y": 1 },
+          { "id": "c", "x": 3, "y": 1 },
+          { "id": "d", "x": 4, "y": 1 },
+          { "id": "t", "x": 5, "y": 1 }
+        ],
+        "edges": ["s>a", "a>b", "b>c", "c>d", "d>t"],
+        "start": "s",
+        "goal": "t"
+      },
+      "a": { "txt": "a → b → c → d", "ok": false },
+      "b": { "txt": "s → a → b → c → d → t", "ok": true },
+      "expl": "Both are chains — every interior vertex is 1-in-1-out. But a→b→c→d still extends at both ends, so it sits inside a longer chain; **maximal** means not contained in any other chain. Hold on to that word — the next act builds its whole definition on it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q199"],
+      "q": "Fill in the blank(s) with the appropriate option.\nIn a maximal chain, the interior vertices have an indegree of i)___ and outdegree of ii)___.",
+      "opts": ["i - 1, ii - 2", "i - 0, ii - 2", "i - 1, ii - 1", "i - 1, ii - 0"],
+      "ans": 2,
+      "expl": "Interior vertices: indegree 1, outdegree 1 — no side entrances, no early exits. Outdegree 2 would plant a decision mid-chain; indegree 0 or outdegree 0 describe the graph's initial and final vertices, which sit at endpoints, never interior."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q24"],
+      "q": "Consider the following statements and select the correct option.\ni) The interior vertices in a chain can have in-degree and/or out-degree greater than 1.\nii) A maximal chain is a chain that is not a part of any other chain.",
+      "opts": [
+        "Statement (i) is true but statement (ii) is false",
+        "Statement (i) is false but statement (ii) is true",
+        "Both statements are true",
+        "Both statements are false"
+      ],
+      "ans": 1,
+      "expl": "(i) is false: an interior vertex with any degree above 1 becomes a decision or a merge, destroying the corridor. (ii) is the definition — maximal = not part of any other chain. The same \"not contained in a longer one\" wording returns later for prime paths."
+    },
+    {
+      "t": "story",
+      "title": "The five-case checklist",
+      "text": "To shrink a program graph, Jorgensen gives every vertex a home: each belongs to exactly one [[DD-path]] (decision-to-decision path).\n\nA DD-path is defined by five cases — a checklist, not a formula:\n\n(1) a single vertex with in-degree 0 — the initial vertex; (2) a single vertex with out-degree 0 — the final vertex; (3) a single vertex with in-degree ≥ 2 or out-degree ≥ 2 — a merge or a decision; (4) a single vertex with in-degree 1 and out-degree 1; (5) a [[maximal chain]] of length ≥ 1.\n\nThe exam's whole game: reprint one case with a single number changed, and wait. Learn the five numbers cold."
+    },
+    {
+      "t": "classify",
+      "hint": "Jorgensen's checklist from the story. Sort each claimed condition: **verbatim-true or doctored?**",
+      "buckets": ["one of the five cases", "doctored"],
+      "items": [
+        { "txt": "a single vertex with in-degree 0", "k": 0 },
+        { "txt": "a single vertex with out-degree 0", "k": 0 },
+        { "txt": "a single vertex with in-degree ≥ 2", "k": 0 },
+        { "txt": "a single vertex with in-degree 1 and out-degree 1", "k": 0 },
+        { "txt": "a maximal chain of length 0", "k": 1 },
+        { "txt": "two maximal chains joined at a decision vertex", "k": 1 },
+        { "txt": "any chain, whether maximal or not", "k": 1 }
+      ],
+      "expl": "Cases 1–4 each take one vertex alone: in-degree 0, out-degree 0, a degree that reaches 2 (an ordinary if is out-degree 2), or 1-in-1-out. Case 5 measures length in edges, so length 0 is a lone vertex again — already covered — and a decision always ends a corridor, never sits inside one. Drop the word maximal and every sub-corridor sneaks in."
+    },
+    {
+      "t": "build",
+      "hint": "**Fill the threshold.** Cases 1–4 already handle single vertices.",
+      "pre": "DD-path case 5: a maximal chain of length",
+      "slots": 1,
+      "bank": ["≥ 1", "≥ 2", "= 1", "= 2", "≤ 3"],
+      "ans": ["≥ 1"],
+      "render": "text",
+      "expl": "Length ≥ 1 means at least one edge, i.e. at least two nodes — single vertices are already covered by cases 1–4. There is no upper bound: ten straight statements are still one DD-path. \"= 1\", \"= 2\" and \"≤ 3\" are the doctored versions papers plant."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q26"],
+      "q": "Fill in the blank with the appropriate option.\nA DD-path consists of a maximal chain of length __________.",
+      "opts": ["equal to 1", "equal to 2", "greater than or equal to 1", "at most 3"],
+      "ans": 2,
+      "expl": "Case 5's threshold is **greater than or equal to 1**. \"Equal to 1\" would stop a 10-statement corridor from being one DD-path — condensing such runs is the whole point. \"At most 3\" invents a cap that does not exist."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q13"],
+      "q": "Which of the following options represent a valid condition for a [[DD-path]] in a control flow graph (CFG)? (select all)",
+      "opts": [
+        "It consists of a single vertex with in-degree 0 (initial vertex).",
+        "It consists of a single vertex with in-degree or out-degree ≥ 3.",
+        "It consists of a single vertex with in-degree and out-degree as 1.",
+        "It is a maximal chain of length ≥ 2."
+      ],
+      "ans": [0, 2],
+      "hints": ["Compare each option's number against the real case list"],
+      "expl": "In-degree 0 (case 1) and 1-in-1-out (case 4) are verbatim conditions. The branch/merge threshold is ≥ 2, not ≥ 3 — an ordinary if has out-degree exactly 2; and the chain case needs length ≥ 1, not ≥ 2. **Partial marking**: verify each number before ticking."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every true statement** about DD-paths.",
+      "items": [
+        { "txt": "a single vertex with in-degree 2 forms a DD-path by itself", "ok": true },
+        { "txt": "a lone vertex with in-degree 1 and out-degree 1 is a DD-path", "ok": true },
+        { "txt": "a chain sitting inside a longer chain is a DD-path", "ok": false },
+        { "txt": "a vertex must have degree ≥ 3 to form a DD-path alone", "ok": false }
+      ],
+      "expl": "In-degree 2 is a merge, and case 3 takes it alone; case 4 does the same for a lone 1-in-1-out vertex. A sub-chain fails maximality, so it is a chain that is never a DD-path. \"Degree ≥ 3\" is a doctored threshold — in-degree 0 already qualifies the initial vertex, out-degree 2 an ordinary if."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q14"],
+      "q": "Which of the following statements are true regarding a decision-to-decision (DD) path? (select all)",
+      "opts": [
+        "Every chain is also a valid DD-path.",
+        "It can be a single vertex with out-degree ≥ 2.",
+        "It cannot consist of only the final vertex.",
+        "It can consist of only the initial vertex."
+      ],
+      "ans": [1, 3],
+      "hints": ["Run each line against the five cases", "\"Every chain\" — which word is missing?"],
+      "expl": "A single vertex with out-degree ≥ 2 is case 3 (a decision alone), and the initial vertex alone is case 1 — both true. \"Every chain\" fails on maximality: a sub-chain of a longer chain is a chain but never a DD-path; and case 2 lets the final vertex stand alone, so \"cannot\" is false. **Partial marking**: judge each statement separately."
+    }
+  ]
+}

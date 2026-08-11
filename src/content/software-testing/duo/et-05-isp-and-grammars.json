@@ -1,0 +1,372 @@
+{
+  "id": "st-et-isp-and-grammars",
+  "title": "Three price tags & a string factory",
+  "sub": "ECC · ACoC · BCC · grammar languages",
+  "marks": "10 marks/paper · asked in all 5 papers",
+  "glyph": "🧮",
+  "appearances": 10,
+  "terms": ["ISP", "characteristic", "block", "ECC", "ACoC", "BCC", "base choice", "grammar", "language", "pump-and-close", "ε-rule"],
+  "gloss": {
+    "ISP": ["ISP — Input Space Partitioning", "Slice each input property into a few labelled groups, then test group-combos instead of every value."],
+    "characteristic": ["CHARACTERISTIC — one property of the input you vary", "One dial on the input: day type, seat row, snack choice."],
+    "block": ["BLOCK — one of the disjoint groups a characteristic splits into", "A dial's setting: Weekday and Weekend are the two blocks of 'Day'."],
+    "ECC": ["ECC — Each Choice Coverage: every block appears in at least one test", "The cheapest plan; its price is the MAX block count."],
+    "ACoC": ["ACoC — All Combinations Coverage: every combination of blocks", "The everything plan; its price is the PRODUCT of block counts."],
+    "BCC": ["BCC — Base Choice Coverage: one base test, then vary one characteristic at a time", "Total = 1 + Σ(blocks − 1); 'additional' drops the leading 1."],
+    "base choice": ["BASE CHOICE — the typical block picked for each characteristic", "The default combo; every other BCC test is a one-dial tweak of it."],
+    "grammar": ["GRAMMAR — production rules that generate exactly the valid strings", "A string factory: start at S, keep rewriting until only letters remain."],
+    "production rule": ["PRODUCTION RULE — X → …, one rewrite the grammar allows", "Replace the capital on the left with the right-hand side."],
+    "non-terminal": ["NON-TERMINAL — a capital placeholder (S, X) still to be rewritten", "Scaffolding: it must vanish before the string is finished."],
+    "language": ["LANGUAGE — L(G), the set of ALL strings the grammar can finish", "Everything the factory can ship, written as a set formula."],
+    "pump-and-close": ["PUMP-AND-CLOSE — apply the recursive rule k times, then the base rule once", "Pump to see the pattern, close to end it, wrap with S, re-index."],
+    "ε-rule": ["ε-RULE — X → ε, rewriting a capital to the empty string", "The only way a capital can vanish without leaving letters; no ε-rule means it always leaves something."]
+  },
+  "scenarios": {
+    "CINEMA": "Testing a **cinema ticket form**. Characteristics → blocks: **Day** = [Weekday, Weekend] · **Row** = [A, B, C, D, E, F, G, H, I, J] (**10** blocks) · **Snack** = [Veg, Non-veg].",
+    "PIZZA": "Testing a **pizza order form**: **5 characteristics** — Size, Crust, Sauce, Cheese, Delivery — **3 blocks each**. The shop's default combo (Medium, Thin, Tomato, Regular, Home) is the [[base choice]]."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "You can't test everything",
+      "text": "A ticket form takes a date, a seat, a snack order — the possible inputs run into millions, and running 500 near-identical ones buys nothing.\n\n[[ISP]] — Input Space Partitioning — is the standard answer. Choose the input's [[characteristic]]s: the dials that matter (day type, row, snack). Split each dial into [[block]]s: groups expected to behave alike, disjoint and together covering the dial.\n\nOne test = pick ONE block from EVERY characteristic, then any value inside each block.\n\nThis chapter is two skills the exam prices at 10 marks per paper: reading a block board and pricing a test plan on it — and, later, generating string inputs from a grammar. Both are pure counting once you can read the board."
+    },
+    {
+      "t": "tablefill",
+      "scenario": "CINEMA",
+      "hint": "One row per [[characteristic]]. **Count the blocks in each.**",
+      "cols": ["Characteristic", "Blocks", "How many?"],
+      "rows": [
+        ["Day", "Weekday · Weekend", "2"],
+        ["Row", "A · B · C · D · E · F · G · H · I · J", { "ans": 10 }],
+        ["Snack", "Veg · Non-veg", { "ans": 2 }]
+      ],
+      "expl": "Row has 10 blocks — one per letter — making it this board's busiest dial. A block count is per characteristic, never the grand total. Every ISP mark starts with exactly this reading step."
+    },
+    {
+      "t": "taps",
+      "scenario": "CINEMA",
+      "hint": "A test picks **one block from every characteristic**. Tap every valid test.",
+      "items": [
+        { "txt": "🎫 (Weekend, Row C, Veg)", "ok": true },
+        { "txt": "🎫 (Weekday, Row J, Non-veg)", "ok": true },
+        { "txt": "🎫 (Weekend, Veg)", "ok": false },
+        { "txt": "🎫 (Row A, Row B, Non-veg)", "ok": false },
+        { "txt": "🎫 (Weekday, Weekend, Row A, Veg)", "ok": false }
+      ],
+      "expl": "One block per characteristic — no skipping, no doubling. (Weekend, Veg) never chose a row; the other two grab TWO blocks of one dial, and blocks of the same characteristic are disjoint, so no single input can sit in both. That disjointness is what makes the counting formulas work."
+    },
+    {
+      "t": "story",
+      "title": "Three price tags",
+      "text": "How many tests does a plan demand? Three coverage plans, three price tags — this is the entire ISP exam.\n\n[[ECC]] — Each Choice: every block must appear in at least one test. A test ticks one block on every dial simultaneously, so the busiest characteristic alone sets the bill: **max block count**.\n\n[[ACoC]] — All Combinations: every combination of blocks, the full grid: **multiply the block counts**.\n\n[[BCC]] — Base Choice: run one typical [[base choice]] test, then change ONE characteristic at a time to each of its other blocks: **1 + Σ(blocks − 1)**.\n\nMax, product, one-plus-sum. The exam's only extra move is asking for the BCC bill with or without the base test — that flip comes soon."
+    },
+    {
+      "t": "worked",
+      "h": "Price the cinema plans",
+      "scenario": "CINEMA",
+      "intro": "Same board: Day (2 blocks) · Row (10) · Snack (2). Price each plan.",
+      "steps": [
+        {
+          "prompt": "[[ECC]]: every block in at least one test. Each test ticks ONE row, so Row alone forces —",
+          "opts": ["10 tests", "14 tests — one per block overall"],
+          "ans": 0,
+          "reveal": "ECC price = the busiest characteristic: max(2, 10, 2) = 10. Day's and Snack's few blocks ride along inside those 10 tests — 14 (the sum 2+10+2) buys nothing extra."
+        },
+        {
+          "prompt": "[[ACoC]]: every (Day, Row, Snack) combination —",
+          "opts": ["2 × 10 × 2 = 40", "2 + 10 + 2 = 14"],
+          "ans": 0,
+          "reveal": "ACoC multiplies — it wants the full grid of combinations. Adding block counts is never a plan."
+        },
+        {
+          "prompt": "the cinema adds Row K (11 rows). ACoC jumps to 2 × 11 × 2 = 44; ECC becomes —",
+          "opts": ["11", "44 as well"],
+          "ans": 0,
+          "reveal": "ECC just tracks the new max; ACoC swallowed a whole extra column. That explosion is why ACoC is rarely run in practice."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Three plans, three prices. **Sort each description onto its formula.**",
+      "buckets": ["max block count", "product of counts", "1 + Σ(blocks − 1)"],
+      "mode": "tap",
+      "items": [
+        { "txt": "every block shows up in at least one test", "k": 0 },
+        { "txt": "every possible combination of blocks", "k": 1 },
+        { "txt": "one typical test, then vary one characteristic at a time", "k": 2 },
+        { "txt": "the cheapest of the three plans", "k": 0 },
+        { "txt": "the bill that explodes as characteristics are added", "k": 1 },
+        { "txt": "the stem hands you a 'base choice'", "k": 2 }
+      ],
+      "expl": "[[ECC]] only needs each setting SEEN, so the busiest dial sets its price — always the cheapest. [[ACoC]] multiplies, so every added characteristic scales the whole bill. A printed base choice is the exam waving the [[BCC]] flag. Picking the formula IS the question; the arithmetic after that is one line."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q65"],
+      "q": "Consider [[ISP]] with four characteristics: [A₁, A₂, A₃, A₄], [B₁, B₂, B₃], [C₁, C₂, C₃], and [X₁, X₂]. How many tests are needed to satisfy Each Choice Coverage (ECC)?",
+      "opts": ["4", "12", "6", "8"],
+      "ans": 0,
+      "hints": ["ECC never multiplies", "the busiest characteristic sets the bill"],
+      "expl": "max(4, 3, 3, 2) = **4** — four tests can tick every block, repeating the smaller dials. 12 = 4 × 3, the multiplying reflex: products belong to ACoC (72 here) and pair-wise, never ECC; 6 and 8 are smaller partial products. The paper's stem says 'four blocks' where it means four characteristics — read the bracketed lists, not the label."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-fn-q55"],
+      "q": "Consider [[ISP]] with four characteristics: [A₁, A₂], [B₁, B₂, B₃, B₄], [C₁, C₂, C₃], and [X₁, X₂]. How many tests are needed to satisfy All Combinations Coverage (ACoC)?",
+      "opts": ["12", "24", "48", "64"],
+      "ans": 2,
+      "hints": ["all four characteristics multiply"],
+      "expl": "2 × 4 × 3 × 2 = **48** — the full grid. 24 is the product with a characteristic dropped (4×3×2), the classic slip; 12 drops two; 64 misreads C as four blocks (2×4×4×2). Count the lists before multiplying."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q10"],
+      "q": "Consider [[ISP]] with four characteristics: [S₁, S₂, S₃], [R₁, R₂, R₃], [W₁, W₂], and [X₁, X₂]. How many tests are needed to satisfy All Combinations Coverage (ACoC)?",
+      "opts": ["48", "36", "24", "12"],
+      "ans": 1,
+      "hints": ["same recipe as the last one — new digits"],
+      "expl": "3 × 3 × 2 × 2 = **36**. 24 misreads a 3-block characteristic as 2 (3×2×2×2); 12 drops a characteristic entirely (3×2×2); 48 invents an extra block (3×4×2×2). For contrast, ECC on this board would cost only max = 3."
+    },
+    {
+      "t": "worked",
+      "h": "The pizza bill",
+      "scenario": "PIZZA",
+      "intro": "Base Choice pricing on the pizza board. The default combo is the base.",
+      "steps": [
+        {
+          "prompt": "the base combo (Medium, Thin, Tomato, Regular, Home) costs —",
+          "opts": ["1 test — it runs too", "0 tests — it's only a reference"],
+          "ans": 0,
+          "reveal": "The base is a real test, and it is the leading 1 in 1 + Σ(blocks − 1)."
+        },
+        {
+          "prompt": "vary SIZE only, everything else held at base: Small and Large slot in as —",
+          "opts": ["2 extra tests", "3 — retest Medium as well"],
+          "ans": 0,
+          "reveal": "Each characteristic adds its NON-base blocks: 3 − 1 = 2. Retesting the base per dial is the double-count slip."
+        },
+        {
+          "prompt": "five characteristics, 2 extras each: total = 1 + 5 × 2 =",
+          "opts": ["11", "10"],
+          "ans": 0,
+          "reveal": "Total 11 — but strip the base and the ADDITIONAL count is 10. Papers ask for both; the stem's last sentence decides which."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "**Finish the Base Choice bill.** One chip completes it.",
+      "pre": "BCC total = 1 +",
+      "slots": 1,
+      "bank": ["Σ(Bᵢ − 1)", "Σ Bᵢ", "Π Bᵢ", "max Bᵢ", "Σ(Bᵢ + 1)"],
+      "ans": ["Σ(Bᵢ − 1)"],
+      "expl": "Each characteristic contributes its blocks minus the one already in the base. Σ Bᵢ double-counts the bases; Π Bᵢ is [[ACoC]]'s grid; max Bᵢ is [[ECC]]'s price. One formula per plan — never mix."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q8"],
+      "q": "Consider [[ISP]] with four characteristics: [A₁, A₂, A₃, A₄], [B₁, B₂], [C₁, C₂, C₃], and [D₁, D₂]. The [[base choice]] is (A₁, B₂, C₃, D₂). What is the number of TOTAL test cases to satisfy the Base Choice Coverage criterion?",
+      "opts": ["6", "7", "8", "9"],
+      "ans": 2,
+      "hints": ["1 + Σ(blocks − 1)", "the base test itself counts"],
+      "expl": "1 + (3 + 1 + 2 + 1) = **8**: the base, then 3 extras varying A, 1 for B, 2 for C, 1 for D. 7 is Σ(blocks − 1) with the base FORGOTTEN — the classic slip; 9 counts the base twice; 6 drops a characteristic. This stem asks the TOTAL, so the leading 1 stays."
+    },
+    {
+      "t": "compare",
+      "scenario": "PIZZA",
+      "q": "Same pizza board — 5 characteristics, 3 blocks each. Compare:",
+      "a": "BCC total tests",
+      "b": "BCC additional tests",
+      "ans": ">",
+      "expl": "Total 11, additional 10 — exactly one apart, and the gap is the base test itself. 2025-Sep asked for the total; 2026-Jan asks for additional. The last sentence of the stem is where this mark lives."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q10"],
+      "q": "Consider [[ISP]] with four characteristics: [A₁, A₂], [B₁, B₂, B₃], [P₁, P₂], and [Q₁, Q₂]. The base test is (A₂, B₃, P₁, Q₁). How many ADDITIONAL tests are needed to satisfy the Base Choice Coverage (BCC) criterion?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 2,
+      "hints": ["ADDITIONAL — the stem's last sentence decides", "Σ(blocks − 1), no leading 1"],
+      "expl": "Σ(blocks − 1) = 1 + 2 + 1 + 1 = **5** — the base is excluded because the stem says additional. 6 is the TOTAL, base included: the flip trap. 4 assumes one extra per characteristic, missing B's second non-base block; 3 forgets B entirely. Sep asked total, Jan asks additional — read the last sentence, every time."
+    },
+    {
+      "t": "story",
+      "title": "A factory for test strings",
+      "text": "ISP sliced simple inputs. But some inputs have STRUCTURE — dates, URLs, XML — and no block table lists 'every valid string'.\n\nSo testers write a [[grammar]]: [[production rule]]s that BUILD every valid input, one rewrite at a time. Start at S; keep replacing capital letters ([[non-terminal]]s) using the rules; when only small letters remain, a string is born. Everything the factory can finish is its [[language]] L(G).\n\nThe exam hands you three rules and four candidate languages — five papers, one method. [[pump-and-close]]: find the rule that keeps a capital alive (the pump), apply it k times, end with the rule that has no capital (the close), wrap with S's rule, re-index.\n\nFirst, learn to tell the three rules apart."
+    },
+    {
+      "t": "chunks",
+      "hint": "A derivation ends only when no capital remains. **Tap the close — the rule that finishes.**",
+      "pre": "G:",
+      "multi": false,
+      "chunks": [
+        { "txt": "S → aXb", "ok": false },
+        { "txt": "X → aXb", "ok": false },
+        { "txt": "X → c", "ok": true }
+      ],
+      "expl": "X → c is the only right side with NO capital — the close; it ends the growing. X → aXb keeps an X alive: the pump, usable again and again. S → aXb fires exactly once, at the start: the wrap. Sort every grammar's rules into these three roles before deriving anything."
+    },
+    {
+      "t": "worked",
+      "h": "Pump, then close",
+      "intro": "Same factory: `S → aXb` · `X → aXb` · `X → c`. Run it.",
+      "steps": [
+        {
+          "prompt": "start: S ⇒ aXb. One pump on the X gives —",
+          "opts": ["aaXbb", "aXbaXb"],
+          "ans": 0,
+          "reveal": "A rule rewrites the capital IN PLACE — one a joins the left wall, one b the right. Nothing duplicates."
+        },
+        {
+          "prompt": "pump once more, then close with X → c:",
+          "opts": ["aaacbbb", "aacbb"],
+          "ans": 0,
+          "reveal": "aaXbb ⇒ aaaXbbb ⇒ aaacbbb = a³cb³. After k pumps: a^(k+1) c b^(k+1) — the walls grow TOGETHER."
+        },
+        {
+          "prompt": "the shortest string this grammar can finish:",
+          "opts": ["acb", "c"],
+          "ans": 0,
+          "reveal": "Every derivation starts with the wrap, so bare c is impossible: L(G) = {aⁿ c bⁿ | n ≥ 1}, smallest acb. That bound — n ≥ 1, not n ≥ 0 — is where every paper plants its twin."
+        }
+      ]
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange the pump-and-close recipe.**",
+      "items": [
+        "Sort the rules: pump / close / wrap",
+        "Pump k times — note what each turn adds",
+        "Close with the no-capital rule",
+        "Wrap with S's rule, then re-index (n = k + 1?)",
+        "Referee check: derive the shortest string, test every option's smallest member"
+      ],
+      "expl": "Sorting the rules comes first — everything else reads off it. The referee check sits last because it grades the OPTIONS, not the grammar: the n ≥ 0 vs n ≥ 1 twin dies there."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q59"],
+      "q": "A context-free [[grammar]] G over $\\Sigma = \\{a, b\\}$ has productions `S → bXb`, `X → bXa`, `X → a`, with S the start symbol. Which set is the [[language]] generated by G?",
+      "opts": [
+        "$\\{b^n a^n b \\mid n \\ge 1\\}$",
+        "$\\{b^{n+1} a^n b \\mid n \\ge 1\\}$",
+        "$\\{b^n a^n b \\mid n \\ge 0\\}$",
+        "$\\{b^n a^{n+1} b \\mid n \\ge 0\\}$"
+      ],
+      "ans": 0,
+      "hints": ["pump X → bXa k times, close with a", "wrap, then n = k + 1"],
+      "expl": "Pump: bᵏ X aᵏ; close: bᵏ a^(k+1); wrap with bXb and set n = k + 1: **{bⁿ aⁿ b | n ≥ 1}**. The n ≥ 0 twin claims the string 'b' — underivable, since the smallest derivation is S ⇒ bXb ⇒ bab. b^(n+1) aⁿ b breaks the equal-walls pattern the pump enforces."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-fn-q49"],
+      "q": "A context-free [[grammar]] G over $\\Sigma = \\{a, b\\}$ has productions `S → aXa`, `X → aXb`, `X → b`, with S the start symbol. Which set is the [[language]] generated by G?",
+      "opts": [
+        "$\\{a^n b^n a \\mid n \\ge 1\\}$",
+        "$\\{a^{n+1} b^n a \\mid n \\ge 1\\}$",
+        "$\\{a^n b^n a \\mid n \\ge 0\\}$",
+        "$\\{a^n b^{n+1} a \\mid n \\ge 0\\}$"
+      ],
+      "ans": 0,
+      "hints": ["same recipe as the last grammar — letters swapped"],
+      "expl": "Same recipe, new letters: X gives aᵏ b^(k+1), the wrap gives a^(k+1) b^(k+1) a → **{aⁿ bⁿ a | n ≥ 1}**, smallest aba. The n ≥ 0 twin claims bare 'a' — the wrap makes that impossible. Recognising the family beats re-deriving from scratch."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q4"],
+      "q": "A context-free [[grammar]] G over $\\Sigma = \\{a, b, c\\}$ has productions `S → bX`, `X → bXa`, `X → c`, with S the start symbol. Which set is the [[language]] generated by G?",
+      "opts": [
+        "$\\{b^{n+1} c\\, a^n \\mid n \\ge 0\\}$",
+        "$\\{b^n c^{n+1} a^n \\mid n \\ge 1\\}$",
+        "$\\{b^{n+1} c^n a^n \\mid n \\ge 0\\}$",
+        "$\\{b^n c^n a^{n+1} \\mid n \\ge 1\\}$"
+      ],
+      "ans": 0,
+      "hints": ["how many c's can the factory ever print?", "smallest string: close immediately"],
+      "expl": "X pumps to bⁿ c aⁿ (n ≥ 0); the wrap adds ONE extra b and no re-index is needed: **{b^(n+1) c aⁿ | n ≥ 0}**, smallest bc. The close fires exactly once, so exactly ONE c ever appears — every option with cⁿ or c^(n+1) dies on that count alone. Count the rarest letter first; it eliminates fastest."
+    },
+    {
+      "t": "story",
+      "title": "The referee at the boundary",
+      "text": "Every grammar paper plants the same twin: two options with identical shape, split only by n ≥ 0 versus n ≥ 1 — one string apart.\n\nThe referee is the SHORTEST string. Derive it (close as early as the rules allow), write down each option's smallest member, and demand a match.\n\nTwo details decide the derivation. Can the inner capital VANISH? Only via an [[ε-rule]] — no such rule means it always leaves at least one letter behind. And what does one pump ADD? A pump dropping a letter on BOTH sides grows the string by two, locking the count's parity.\n\nThe last two grammars use exactly these two tricks."
+    },
+    {
+      "t": "contrast",
+      "hint": "G: `S → cXc` · `X → bX` · `X → b`. One card is L(G). **Tap it — try deriving cc first.**",
+      "a": { "txt": "$\\{c\\, b^n c \\mid n \\ge 1\\}$", "ok": true },
+      "b": { "txt": "$\\{c\\, b^n c \\mid n \\ge 0\\}$", "ok": false },
+      "expl": "n = 0 claims cc ∈ L(G) — but X has no [[ε-rule]] and both X-rules write at least one b, so cc is underivable: **n ≥ 1**. Shortest derivable string: S ⇒ cXc ⇒ cbc, matching the winner's smallest member. One derivation attempt settles the twin every time."
+    },
+    {
+      "t": "worked",
+      "h": "What one pump adds",
+      "intro": "Tiny factory: `X → cXc` · `X → c`. Count, don't stare.",
+      "steps": [
+        {
+          "prompt": "close immediately: c. One pump then close: X ⇒ cXc ⇒",
+          "opts": ["ccc", "cc"],
+          "ans": 0,
+          "reveal": "The pump adds TWO c's — one on each side — and the close adds one."
+        },
+        {
+          "prompt": "after k pumps the count is 2k + 1, so the block is always —",
+          "opts": ["odd", "even, once k is big"],
+          "ans": 0,
+          "reveal": "1, 3, 5, … — no derivation ever lands on an even block. Per-pump counting kills whole option families at once."
+        },
+        {
+          "prompt": "swap the close to X → cc. One pump now gives cccc, and every count is —",
+          "opts": ["even", "still odd"],
+          "ans": 0,
+          "reveal": "The CLOSE sets the parity; the pump preserves it. Base + 2-per-pump — read both rules before judging any option."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q4"],
+      "q": "A context-free [[grammar]] G over $\\Sigma = \\{a, b\\}$ has productions `S → aXa`, `X → bX`, `X → b`, with S the start symbol. Which set is the [[language]] generated by G?",
+      "opts": [
+        "$\\{a^n b\\, a^n \\mid n \\ge 1\\}$",
+        "$\\{(aba)^n \\mid n \\ge 1\\}$",
+        "$\\{a\\, b^n a \\mid n \\ge 0\\}$",
+        "$\\{a\\, b^n a \\mid n \\ge 1\\}$"
+      ],
+      "ans": 3,
+      "hints": ["can X vanish?", "derive aa — or fail trying"],
+      "expl": "X generates b, bb, bbb, … — no [[ε-rule]], so at least one b — and the wrap adds ONE a each side: **{a bⁿ a | n ≥ 1}**. The n ≥ 0 twin claims aa, underivable because X cannot vanish. {aⁿ b aⁿ} needs S to recurse (it fires once); {(aba)ⁿ} needs S to copy itself. Smallest string aba — confirm it sits in the option you pick.",
+      "why": {
+        "q": "Why-check — the n ≥ 0 option loses because:",
+        "opts": ["nothing lets X vanish, so aa can't be built", "languages never include the n = 0 case"],
+        "ans": 0,
+        "txt": "exactly — the 2025-Sep grammar DID keep n ≥ 0; the referee rules per grammar, never by habit."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q4"],
+      "q": "A context-free [[grammar]] G over $\\Sigma = \\{a, b\\}$ has productions `S → bYb`, `Y → aYa`, `Y → a`, with S the start symbol. Which set is the [[language]] generated by G?",
+      "opts": [
+        "$\\{b (aa)^n b \\mid n \\ge 0\\}$",
+        "$\\{b\\, a^{2n+1}\\, b \\mid n \\ge 1\\}$",
+        "$\\{b^n a^n b^n \\mid n \\ge 1\\}$",
+        "$\\{b\\, a^n a^n\\, b \\mid n \\ge 0\\}$"
+      ],
+      "ans": 1,
+      "hints": ["what does one pump add to the a-count?", "test baaab against each option"],
+      "expl": "Each pump adds two a's and the close adds one — an ODD block: **b a^(2n+1) b**. b(aa)ⁿb and b aⁿaⁿ b are the even-count impostors, and bⁿaⁿbⁿ needs recursive walls S never grows. Exam-intel: the derivation actually allows n = 0 (S ⇒ bYb ⇒ bab), so the printed n ≥ 1 is the paper's off-by-one — the odd-block SHAPE still makes this the only defensible option. When every option is imperfect, keep the one with the right shape."
+    }
+  ]
+}

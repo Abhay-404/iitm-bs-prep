@@ -1,0 +1,163 @@
+{
+  "id": "q1-l3-marginal-cuts-average",
+  "title": "Marginal cuts average",
+  "exam": "Quiz-1",
+  "week": 5,
+  "order": 3,
+  "marksPerSitting": 1.2,
+  "recurs": "3/5",
+  "concept": "marginal-average-relationship",
+  "prereqs": ["q1-l2-cost-algebra"],
+  "glossary": [
+    { "term": "marginal cost", "gloss": "What the very next unit adds to total cost." },
+    { "term": "average total cost", "gloss": "Total cost shared out over the units you made." },
+    { "term": "average variable cost", "gloss": "Variable cost shared out over the units you made." },
+    { "term": "marginal product", "gloss": "The extra output from one more worker, everything else unchanged." },
+    { "term": "average product", "gloss": "Total output shared out over all the workers." }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "big": "80",
+      "text": "Four papers in, your average is **80**. The fifth comes back and it is a **60**. Before you touch a calculator — which way did your average just move?"
+    },
+    {
+      "kind": "check",
+      "prompt": "Which way did the average move?",
+      "options": ["Down", "Up", "It stays at 80"],
+      "answer": 0,
+      "why": "A 60 sits below your 80, so it drags the average down — to 76. Nothing about it could push the average up."
+    },
+    {
+      "kind": "teach",
+      "text": "Had it been a **90**, the average would have climbed to 82. Every new mark drags the average **towards itself**. So somewhere between 60 and 90 there is a mark that moves it nowhere at all."
+    },
+    {
+      "kind": "check",
+      "prompt": "Which fifth mark leaves the average sitting exactly on 80?",
+      "options": ["A 76", "An 80", "An 84"],
+      "answer": 1,
+      "why": "Only a mark equal to the average pulls neither way. 320 plus 80 is 400, and 400 over five papers is 80 again."
+    },
+    {
+      "kind": "check",
+      "prompt": "Below-80 marks, then an exact 80, then higher ones. At the 80 the average is at its:",
+      "options": ["Lowest", "Highest"],
+      "answer": 0,
+      "why": "It slid down while the marks were under it, stopped dead at the 80, then got pushed up. Fell-then-rose is the bottom of a valley."
+    },
+    {
+      "kind": "teach",
+      "text": "Nothing there used marks. It used **a running average** and **the next value**. Let the running average be what a unit has cost you so far; the next value, what the next unit costs. A cheap unit is your 60."
+    },
+    {
+      "kind": "formula",
+      "lead": "Those two plain phrases are what the exam calls these. The $\\Delta$ just means \"change in\". Tap each letter.",
+      "tex": "ATC = \\frac{TC}{Q}, \\quad MC = \\frac{\\Delta TC}{\\Delta Q}",
+      "where": [
+        {
+          "sym": "ATC",
+          "say": "average total cost",
+          "means": "the running average: total cost shared over every unit made"
+        },
+        {
+          "sym": "TC",
+          "say": "total cost",
+          "means": "everything spent so far to make those units"
+        },
+        {
+          "sym": "Q",
+          "say": "quantity",
+          "means": "how many units were made"
+        },
+        {
+          "sym": "MC",
+          "say": "marginal cost",
+          "means": "the next value: what one more unit adds to cost"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "The next unit costs less than the average so far. So $ATC$ is:",
+      "options": ["Falling", "Rising", "At its minimum"],
+      "answer": 0,
+      "why": "$MC$ below $ATC$ is the 60 landing after the 80 — the average gets dragged down. It has not bottomed out yet; it is still on the way there."
+    },
+    {
+      "kind": "reveal",
+      "visual": "cost-curves",
+      "front": "So the $MC$ curve must cut $ATC$ somewhere. Where — and why can it be nowhere else?",
+      "back": "$ATC$ falls while $MC$ is under it and rises once $MC$ is over it. Falling then rising means the crossing is the **bottom**. **Minimised** — the keyed word in 3 of the last 5 papers."
+    },
+    {
+      "kind": "check",
+      "prompt": "Run the same argument on [average variable cost](g), the lower curve. $MC$ cuts it:",
+      "options": ["At its own lowest point", "At the lowest point of $ATC$"],
+      "answer": 0,
+      "why": "The argument never said **which** average. Every average curve gets cut at its own bottom — and this one bottoms earlier, because the fixed bill per unit keeps shrinking."
+    },
+    {
+      "kind": "teach",
+      "text": "Same theorem, third costume. Four workers make 40 units — 10 each. A fifth who adds **20** lifts output per worker to 12; a fifth who adds only **5** drops it to 9. Fresh hands beat the average, crowded ones drag it."
+    },
+    {
+      "kind": "check",
+      "prompt": "Output per worker climbs, then falls. Where the next worker matches the average, that average is at its:",
+      "options": ["Peak", "Bottom"],
+      "answer": 0,
+      "why": "Costs fell then rose, so their crossing was a trough. Output climbs then falls, so the same crossing is a hump. The theorem held; the **shape** flipped."
+    },
+    {
+      "kind": "formula",
+      "lead": "The papers write the worker version with these letters. The triangle just means **change in** — so it is the change in output per extra worker.",
+      "tex": "AP_L = \\frac{TP}{L}, \\quad MP_L = \\frac{\\Delta TP}{\\Delta L}",
+      "where": [
+        {
+          "sym": "AP",
+          "say": "average product",
+          "means": "output shared out over all the workers — the 10 each"
+        },
+        {
+          "sym": "MP",
+          "say": "marginal product",
+          "means": "what one more worker adds alone — the 20, or the 5"
+        },
+        {
+          "sym": "TP",
+          "say": "total product",
+          "means": "everything the workers made between them"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "the number of workers, the input being added to"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "True? \"$ATC$ is falling, so $MC$ is above it.\"",
+      "options": ["False", "True"],
+      "answer": 0,
+      "why": "A falling average needs the next one **below** it — that is the whole point. The sentence has the inequality the wrong way round, and the papers print it."
+    },
+    {
+      "kind": "trap",
+      "text": "**That reversal is the whole trap.** 2026-Jan ran three of these in a row on the worker version, keyed **False, False, True** — the first two had it backwards. And on the cost version the planted option is **maximised**: costs bottom out, only product peaks."
+    },
+    {
+      "kind": "check",
+      "prompt": "$MC = ATC$, and $MP = AP$. Which of those sits at a **maximum**?",
+      "options": ["$MP = AP$", "$MC = ATC$", "Both"],
+      "answer": 0,
+      "why": "Costs are U-shaped, so their crossing is a floor. Output per worker humps, so its crossing is a ceiling. Same theorem, opposite shapes."
+    },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2026-jan-q6" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2025-jan-q228" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2024-may-q170" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2026-jan-q7" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2026-jan-q8" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2026-jan-q9" }
+  ]
+}

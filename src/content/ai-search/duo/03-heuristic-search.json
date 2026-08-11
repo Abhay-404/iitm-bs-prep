@@ -1,0 +1,398 @@
+{
+  "id": "ai-q1-heuristic-search",
+  "title": "Search with a compass",
+  "sub": "h(x) · Best-First · Hill Climbing · local optima",
+  "marks": "~4 marks/sitting · asked in all 6 papers",
+  "glyph": "🧭",
+  "appearances": 21,
+  "terms": ["h(x)", "Best-First Search", "Hill Climbing", "local optimum", "monotonic"],
+  "gloss": {
+    "h(x)": ["h(x) — HEURISTIC VALUE: the estimated distance from node x to the goal", "A guess of how far is left from here. In these papers it comes from a distance formula or a given table."],
+    "Best-First Search": ["BEST-FIRST SEARCH — repeatedly inspect the node with the best h from the WHOLE of OPEN", "Keeps every option it has ever seen on a list, and always picks the most promising one."],
+    "Hill Climbing": ["HILL CLIMBING — move to the best neighbour only if it strictly beats the current node; otherwise stop", "Looks one step around itself. No list, no backtracking — one bad neighbourhood ends the search."],
+    "local optimum": ["LOCAL OPTIMUM — a node whose every neighbour has a worse h", "A dead end for Hill Climbing: nothing next door looks better, so it stops there."],
+    "monotonic": ["MONOTONIC (landscape) — h improves steadily as you move toward the goal, no bumps", "A smooth slope all the way down. Bumps and dips that trap a climber make it non-monotonic."],
+    "OPEN": ["OPEN — the list of nodes generated but not yet inspected", "The waiting room. Best-First picks its next node from the whole of it."],
+    "CLOSED": ["CLOSED — the list of nodes already inspected", "The done pile. Nothing in it is ever inspected again."],
+    "MoveGen": ["MoveGen(x) — returns x's neighbours, in alphabetical (or ascending) order", "The 'where can I go from here' function."],
+    "RemoveSeen": ["RemoveSeen — deletes generated neighbours already present in OPEN or CLOSED", "No duplicates: anything already seen is thrown away before it joins OPEN."],
+    "inspected": ["INSPECTED — picked up from OPEN, goal-tested, then expanded with MoveGen", "Actually picked up. A node merely generated or evaluated is NOT inspected."],
+    "Manhattan distance": ["MANHATTAN DISTANCE — |Δx| + |Δy|: blocks across plus blocks up, no diagonals", "Count grid steps like walking city streets, never the straight line."],
+    "Euclidean distance": ["EUCLIDEAN DISTANCE — √(Δx² + Δy²): the straight-line distance", "The ruler distance, as the crow flies."]
+  },
+  "scenarios": {
+    "GRID24": "A map on a grid, tiles **1×1**, locations at grid points joined by two-way edges plus some one-way (arrowed) edges. Start **S**, goal **G**. [[MoveGen]] returns neighbours alphabetically; [[RemoveSeen]] drops nodes already in [[OPEN]] or [[CLOSED]]. h = [[Manhattan distance]] to G.",
+    "GRID25": "A map on a grid, tiles **1×1**, locations at grid points, all edges two-way. Start **S**, goal **G**. [[MoveGen]] alphabetical; [[RemoveSeen]] drops nodes already in [[OPEN]] or [[CLOSED]]. h = [[Manhattan distance]] to G.",
+    "TABLE": "The figure gives [[MoveGen]] and [[h(x)]] for every node. Start **S**, goal **G**. Alphabetical tie-breaks; [[RemoveSeen]] drops nodes already in [[OPEN]] or [[CLOSED]].",
+    "PALLA": "Pallanguzhi: cups A, B, C; state \"abc\" = shells per cup. One move: empty a cup, deal its shells one-by-one round the circle starting at the next cup. Valid only if the new first digit ≥ the old first digit; [[MoveGen]] returns valid moves in ascending order. Start **123**, goal **600**, h(abc) = **a + b**.",
+    "KNIGHT": "A **4×3** chessboard, allowable positions lettered; a knight jumps across 2×3 rectangles, over obstacles. Start **A**, goal **G**. [[MoveGen]] alphabetical, alphabetical tie-breaks, [[RemoveSeen]] as usual. h = [[Euclidean distance]] between square centres.",
+    "HEX": "A gameboard of **12** hexagonal tiles A–L with unit sides; knight-style moves, e.g. MoveGen(A) = [E,L]. Start **F**, goal **C**. [[MoveGen]] alphabetical, alphabetical tie-breaks, [[RemoveSeen]] as usual. h = [[Euclidean distance]] between hex centres."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call before anything: an auto driver at every junction takes the road that points most towards the station. Will he always reach it?",
+      "opts": ["Yes — getting closer every turn must land there", "No — he can get boxed in with no closer road"],
+      "ans": 1,
+      "expl": "If you said yes, you're with most of the class. There is a number for 'looks close', and two searches that trust it — one keeps a backup list, one doesn't. The one that doesn't is about to cost a lot of students a mark."
+    },
+    {
+      "t": "taps",
+      "hint": "Four autos wait at the stand, each showing km still to go. **Tap the auto you'd send** to reach the station soonest.",
+      "items": [
+        { "txt": "🛺 Ravi — 7 km left, waiting longest", "ok": false },
+        { "txt": "🛺 Salim — 4 km left, joined just now", "ok": true },
+        { "txt": "🛺 Arun — 6 km left, name comes first", "ok": false },
+        { "txt": "🛺 Vel — 9 km left", "ok": false }
+      ],
+      "expl": "Salim: **4 km**, the smallest estimate — not Ravi (7) who waited longest, not Arun (6) whose name comes first. That km-left guess is [[h(x)]], and always sending the smallest from the whole stand is [[Best-First Search]]. Waited-longest is the old blind-search queue habit; name-first is only for ties."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two friends hunt a chai stall in a maze of lanes. **Tap the one who can escape a dead end.**",
+      "a": { "txt": "📓 Meera notes every junction she passes; when stuck, she walks back to the most promising noted one", "ok": true },
+      "b": { "txt": "🚶 Karan looks only at lanes off his current corner; if none looks closer, he stops for good", "ok": false },
+      "expl": "Meera's notebook is the [[OPEN]] list — her frontier of everything seen but not yet tried — and that is [[Best-First Search]]. Karan is [[Hill Climbing]]: no list, no backtracking, so one bad corner ends his day. Every question in this lesson lives on that single difference."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each behaviour. Same test every time: **does it remember the whole frontier?**",
+      "buckets": ["Best-First", "Hill Climbing", "neither"],
+      "items": [
+        { "txt": "keeps every generated node in [[OPEN]]", "k": 0 },
+        { "txt": "compares only the current node's neighbours", "k": 1 },
+        { "txt": "when a branch dies, resumes from the best node left on its list", "k": 0 },
+        { "txt": "stops the moment no neighbour beats the current node", "k": 1 },
+        { "txt": "guaranteed to return the SHORTEST path", "k": 2 },
+        { "txt": "picks the lowest [[h(x)]] anywhere in the frontier", "k": 0 }
+      ],
+      "expl": "'Shortest path' is **neither** — on the 2024 paper Best-First returns a 5-edge path where a 4-edge one exists, and Hill Climbing may return nothing at all. Greedy h-chasing trades quality for speed. Frontier memory is the sorting test for everything else."
+    },
+    {
+      "t": "worked",
+      "h": "The frontier auction",
+      "intro": "Fresh graph, no paper: S(h=**10**) has neighbours P(h=**8**) and Q(h=**3**); Q leads only to R(h=**9**); P leads to G(h=**0**).",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "S is inspected. OPEN = P(8), Q(3). Inspected next —",
+          "opts": ["Q — lowest h in OPEN", "P — comes first alphabetically"],
+          "ans": 0,
+          "reveal": "Best-First picks the lowest h anywhere in OPEN; alphabet only breaks ties."
+        },
+        {
+          "prompt": "Q gives R(9). OPEN = P(8), R(9). Next —",
+          "opts": ["P — old but cheapest", "R — carry on from Q"],
+          "ans": 0,
+          "reveal": "No loyalty to the current branch: the whole OPEN list competes every round."
+        },
+        {
+          "prompt": "P gives G(0); G is picked and passes the goal test. Path reported —",
+          "opts": ["S,P,G — the parent chain back from G", "S,Q,P,G — every node inspected"],
+          "ans": 0,
+          "reveal": "Path = walk the parent links back from G. Inspection order is a different answer."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q126"],
+      "scenario": "TABLE",
+      "q": "List the first **4** nodes [[inspected]] by [[Best-First Search]], in order (if it terminates early, list up to termination). Comma-separated, no spaces.",
+      "ans": "S,H,E,D",
+      "hints": ["From OPEN pick the **smallest h** — anywhere in it, every round.", "After H: OPEN = F(14), C(15), E(6). Who wins?"],
+      "expl": "S(15) opens F(14), H(10) — H wins; H opens E(6); E opens A(13), D(5), I(7); D(5) beats everything: **S,H,E,D**. F sat in OPEN from step 1 and never won an auction. Exactly the frontier auction you just ran."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q127"],
+      "scenario": "TABLE",
+      "q": "What is the path found by [[Best-First Search]]? Comma-separated node labels; enter NIL if there is no path.",
+      "ans": "S,H,E,D,B,G",
+      "hints": ["After D, OPEN's best is B(6). What does B generate?", "Parent chain: G←B←D←E←H←S, then reverse it."],
+      "expl": "D opens B(6); B wins the next pick and opens G(0); G is picked — parent chain gives **S,H,E,D,B,G**. Not S,H,E,I,G: that shorter route exists, but I(7) kept losing the auction to D(5) and then B(6). Greedy is not shortest."
+    },
+    {
+      "t": "worked",
+      "h": "The boat-burner",
+      "intro": "Same idea, new walker, fresh numbers: at S(h=**9**) the neighbours are P(h=**7**) and Q(h=**8**); P's neighbours are R(h=**7**) and S(h=**9**).",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "At S: the best neighbour is P(7). Move?",
+          "opts": ["Yes — 7 strictly beats the current 9", "No — check the rest of OPEN first"],
+          "ans": 0,
+          "reveal": "Hill Climbing has no OPEN. Only the current node's neighbours exist; move if the best one strictly beats you."
+        },
+        {
+          "prompt": "At P(7): the best neighbour is R(7). Move?",
+          "opts": ["No — 7 is not smaller than 7: stop here", "Yes — equal is good enough"],
+          "ans": 0,
+          "reveal": "Strictly better or stop. A tie ends the climb."
+        },
+        {
+          "prompt": "It stopped at P, which is not the goal. The search reports —",
+          "opts": ["failure — it never reached a goal", "S,P — the nodes it walked"],
+          "ans": 0,
+          "reveal": "Stopping short of the goal means no solution: the walk itself is not a path to G."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q128"],
+      "scenario": "TABLE",
+      "q": "List the first **4** nodes [[inspected]] by [[Hill Climbing]], in order (if it terminates early, list up to termination). Comma-separated, no spaces.",
+      "ans": "S,H,E,D",
+      "hints": ["At D (h=5): children A(13), B(6), E(6). Any strictly smaller?"],
+      "expl": "S(15)→H(10)→E(6)→D(5); at D the best child is B(6) (alphabetical over E) and 6 > 5, so it stops: **S,H,E,D**. Same four letters as Best-First, but for a local reason — each step compared only the current node's children, and the two part ways right after D. If you wrote S,H,E,D,B: B was **evaluated, never moved to** — generating is not inspecting."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q129"],
+      "scenario": "TABLE",
+      "q": "What is the path found by [[Hill Climbing]]? Comma-separated node labels; enter NIL if a path to goal is not found.",
+      "ans": "Nil",
+      "hints": ["Did any goal test ever succeed?"],
+      "expl": "It stopped at D — a [[local optimum]], not G — so no path exists: **Nil**. If you typed S,H,E,D, that is the planted bait: the inspected list is not a goal path. The paper's own instruction decides it: 'Enter NIL if a path to goal is not found.' Best-First escaped this exact spot because OPEN still held B; Hill Climbing burned that boat."
+    },
+    {
+      "t": "tablefill",
+      "img": "/duo-assets/ai-search/2024T1-Quiz1_p6_3ab584a833.jpeg",
+      "hint": "Goal G sits at (10,0). h = [[Manhattan distance]]. **Fill the missing h values.**",
+      "cols": ["node", "(x,y)", "h"],
+      "rows": [
+        ["S", "(0,6)", "16"],
+        ["B", "(3,8)", { "ans": 15 }],
+        ["I", "(4,1)", { "ans": 7 }],
+        ["E", "(8,3)", { "ans": 5 }]
+      ],
+      "bank": ["15", "7", "5", "11", "13"],
+      "expl": "|x−10| + |y−0|: B = 7+8 = **15**, I = 6+1 = 7, E = 2+3 = 5. Blocks across plus blocks up — never the straight line. These exact numbers drive the next four questions."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q29"],
+      "scenario": "GRID24",
+      "q": "List the first **4** nodes [[inspected]] by [[Best-First Search]], in order (if it terminates early, list up to termination). Comma-separated, no spaces.",
+      "ans": "S,H,I,D",
+      "hints": ["h first: B(3,8) → 15, H(1,2) → 11. Lowest wins.", "OPEN never forgets: after I, D(9) still beats waiting B(15)."],
+      "expl": "h: S16, H11, I7, D9, B15. S opens B(15), H(11) — H wins; H opens I(7); I opens D(9), and D(9) beats the waiting B(15): **S,H,I,D**. S,B,… is the alphabet trap — MoveGen lists B first, but Best-First sorts by h, not letters."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-Jan · 2 marks"],
+      "qids": ["ai-search-quiz-1-2024-jan-q30"],
+      "scenario": "GRID24",
+      "q": "What is the path found by [[Best-First Search]]? Comma-separated node labels; enter NIL if there is no path.",
+      "ans": "S,H,I,D,E,G",
+      "hints": ["From D: A(12), E(5) join OPEN. E wins — then look at its children."],
+      "expl": "D opens A(12), E(5); E(5) wins and opens C(8), F(7), G(0); G is picked next. Parent chain: **S,H,I,D,E,G** — 5 edges, while BFS would find 4 via S,B,D,E,G. Greedy never counts what it has already spent."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q31"],
+      "scenario": "GRID24",
+      "q": "List the first **4** nodes [[inspected]] by [[Hill Climbing]], in order (if it terminates early, list up to termination). Comma-separated, no spaces.",
+      "ans": "S,H,I",
+      "hints": ["At I (h=7): neighbours D(9), H(11). Strictly smaller than 7?"],
+      "expl": "S(16)→H(11)→I(7); I's neighbours D(9) and H(11) are both worse, so it stops after **three** nodes: S,H,I. Writing S,H,I,D means accepting the uphill 9 > 7 move — Hill Climbing never does. The format line S,X,Y,Z does not oblige four nodes; the question says list up to termination."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q32"],
+      "scenario": "GRID24",
+      "q": "What is the path found by [[Hill Climbing]]? Comma-separated node labels; enter NIL if there is no path.",
+      "ans": "Nil",
+      "hints": ["Where did it stop — and is that node G?"],
+      "expl": "Stopped at I, a [[local optimum]], not G, so **Nil**. The bait S,H,I is the inspected list, not a goal path; every road out of I raises h before the terrain falls again through E(5). Best-First crossed this same dip only because OPEN still held D."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q10"],
+      "scenario": "GRID25",
+      "q": "List the first **4** nodes [[inspected]] by [[Best-First Search]], in order (if it terminates early, list up to termination). Comma-separated, no spaces.",
+      "ans": "S,D,H,F",
+      "hints": ["G is at (7,5): h(B)=9, h(D)=6, h(E)=7.", "After H(2): children F(3), I(4) join OPEN. Who wins?"],
+      "expl": "S(10) opens B(9), D(6), E(7) — D wins; D opens C(6), H(2); H(2) wins and opens F(3), I(4); F(3) beats C(6): **S,D,H,F**. The optimal route starts S,E,… but h(D)=6 beat h(E)=7 at the very first auction. G would be inspected fifth."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["ai-search-quiz-1-2025-jan-q11"],
+      "scenario": "GRID25",
+      "q": "What is the path found by [[Best-First Search]]? Comma-separated node labels; enter NIL if there is no path.",
+      "ans": "S,D,H,F,G",
+      "hints": ["F opens G(0). Chain the parents back from G."],
+      "expl": "F opens G(0), which wins the next pick — parent chain **S,D,H,F,G**, four hops. The true shortest is S,E,I,G with three; Best-First lost it at move one when D(6) beat E(7). Cost already spent never enters the auction."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q12"],
+      "scenario": "GRID25",
+      "q": "List the first **4** nodes [[inspected]] by [[Hill Climbing]], in order (if it terminates early, list up to termination). Comma-separated, no spaces.",
+      "ans": "S,D,H",
+      "hints": ["At H (h=2): best child is F(3). Move or stop?"],
+      "expl": "S(10)→D(6)→H(2); H's best child F(3) is worse than 2, so it stops: **S,D,H**. S,D,H,F is the classic slip — F was *generated and evaluated* but never *moved to*, and evaluating a child is not inspecting it. Compare your Best-First answer: same board, one extra letter, different algorithm."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q13"],
+      "scenario": "GRID25",
+      "q": "What is the path found by [[Hill Climbing]]? Comma-separated node labels; enter NIL if there is no path.",
+      "ans": "NIL",
+      "hints": ["H is 2 units from G — but is there an edge H–G?"],
+      "expl": "H sits two units from G with no edge to it — a [[local optimum]] one node short, so **NIL**. Not S,D,H (the walk), not S,D,H,F,G (Best-First's answer). Getting close counts for nothing if no goal test ever succeeds."
+    },
+    {
+      "t": "worked",
+      "h": "Cups and shells",
+      "intro": "Maps done — one paper runs the same auction on a cup game, Pallanguzhi: state \"abc\" = shells in cups A, B, C. Warm up on the fresh state **132** — not on any paper.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "From 132 select cup C (2 shells). Deal one each, starting at the NEXT cup: A, then B. New state —",
+          "opts": ["240", "231"],
+          "ans": 0,
+          "reveal": "Empty the cup, then deal round the circle starting at the cup AFTER it: A gets 1, B gets 1 → 240."
+        },
+        {
+          "prompt": "Move 132 → 240: new first digit 2 ≥ old first digit 1, so the move is —",
+          "opts": ["valid — cup A never loses ground", "invalid — cup C got emptied"],
+          "ans": 0,
+          "reveal": "Validity is one test only: new first digit ≥ old first digit."
+        },
+        {
+          "prompt": "h(abc) = a + b, and the goal 600 scores h = 6 — the maximum possible. Best-First here picks the OPEN node with —",
+          "opts": ["the HIGHEST h", "the lowest h, as always"],
+          "ans": 0,
+          "reveal": "Check the goal's h first: goal at the top means chase h upward. Direction comes from the problem, not habit."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["ai-search-quiz-1-2025-may-q77"],
+      "scenario": "PALLA",
+      "q": "Use [[Best-First Search]] to find a path from **123** to **600**. List the **h-values** of the nodes on the discovered path, in order. Comma-separated; NIL if no path.",
+      "ans": "3,5,6,5,6,5,6",
+      "hints": ["Highest h wins each pick — the goal 600 has h = 6.", "The path found is 123,231,330,411,510,501,600 — now read off a + b."],
+      "expl": "Best-First (maximising) reaches 600 via 123→231→330→411→510→501→600; a+b along it reads **3,5,6,5,6,5,6**. Two traps: writing the states instead of their h-values, and sorting by lowest h out of habit. Notice the list wobbles 6→5→6 — greedy takes the best REMAINING option, not always uphill."
+    },
+    {
+      "t": "compare",
+      "img": "/duo-assets/ai-search/AI_p7_42b610868b.png",
+      "q": "Knight board, goal **G** at (1,3). Compare the two [[Euclidean distance]] heuristics:",
+      "a": "h(B)",
+      "b": "h(I)",
+      "ans": ">",
+      "expl": "B(2,1) to G: √(1² + 2²) = √5 ≈ 2.24; I(3,3) to G: √(2² + 0²) = 2.00 — so h(B) > h(I). Squares, sum, root: a ruler, not block-counting. Note what h ignores — whether a knight can actually make that trip."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q13"],
+      "scenario": "KNIGHT",
+      "q": "List the first **4** positions [[inspected]] by [[Best-First Search]], in order (if it terminates early, list up to termination). Comma-separated, no spaces.",
+      "ans": "A,H,C,E",
+      "hints": ["MoveGen(A) = [H] — the opening move is forced.", "From C, fresh E(1.00) beats stale F(3.16) and J(3.00)."],
+      "expl": "A opens H(1.00); H opens C(2.83), F(3.16) — C wins; C opens E(1.00), J(3.00); E beats everything left: **A,H,C,E**. Looks familiar? It equals this paper's DFS answer — same letters, different reason: here h did the picking, not the stack. Trust your trace."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q14"],
+      "scenario": "KNIGHT",
+      "q": "What is the path found by [[Best-First Search]]? Comma-separated positions; enter NIL if a path to the goal is not found.",
+      "ans": "A,H,C,E,I,B,G",
+      "hints": ["E opens I(2.00); I opens B(2.24), D(3.61); B opens G(0)."],
+      "expl": "Continue the auction: E→I(2.00), I→B(2.24), B→G(0), and G is picked — parent chain **A,H,C,E,I,B,G**, six moves. BFS finds four (A,H,F,B,G); writing that is the 'heuristic search must be shortest' trap. Greedy chased E's tiny h onto the long road and never looked back."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q13"],
+      "scenario": "HEX",
+      "q": "List the first **4** positions [[inspected]] by [[Best-First Search]], in order (if it terminates early, list up to termination). Comma-separated, no spaces.",
+      "ans": "F,E,A,L",
+      "hints": ["MoveGen(F) = [E, J]: h(E) = 6.000, h(J) = 6.245.", "The tiles form a ring — J stays the worst node in OPEN throughout."],
+      "expl": "F opens E(6.00), J(6.25) — E wins by 0.245; E opens A(1.73); A opens L(5.20); L beats the stranded J(6.25): **F,E,A,L**. The board is a ring, so OPEN is always just the frontier plus J, the worst node — Best-First walks the long arm exactly like DFS did here, for its own reason. Next picks continue H, G, then C."
+    },
+    {
+      "t": "taps",
+      "img": "/duo-assets/ai-search/AI_p6_6ab0537443.jpeg",
+      "hint": "Each card below gives a tile's h, then its two exits' h. **Tap every tile where both exits are worse.**",
+      "items": [
+        { "txt": "A 1.73 — exits E 6.00, L 5.20", "ok": true },
+        { "txt": "F 1.73 — exits E 6.00, J 6.25", "ok": true },
+        { "txt": "H 1.73 — exits G 4.58, L 5.20", "ok": true },
+        { "txt": "K 3.00 — exits B 4.58, J 6.25", "ok": true },
+        { "txt": "B 4.58 — exits C 0.00, K 3.00", "ok": false },
+        { "txt": "G 4.58 — exits C 0.00, H 1.73", "ok": false }
+      ],
+      "expl": "Four of six: A, F, H and K are each a [[local optimum]] — every exit climbs. Walking the ring, h bounces 1.7→6.0→1.7→6.2→3.0…, a bumpy surface, so the landscape is **non-[[monotonic]]**. A monotonic landscape would slope smoothly down to the goal; this board is built to be the opposite."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q16"],
+      "scenario": "HEX",
+      "q": "The heuristic function for the gameboard __________ (select all that apply).",
+      "opts": ["defines a maximization problem", "defines a minimization problem", "is monotonic", "is non-monotonic"],
+      "ans": [1, 3],
+      "expl": "h is distance-to-goal: C scores 0, the smallest possible, and search drives h DOWN — a **minimization** problem. You just tapped four tiles whose every exit is worse, so the landscape is **non-monotonic**. Here [[monotonic]] means the landscape's shape — the word gets a second, stricter meaning later in the course, but this paper pairs it with the Hill-Climbing trap you just saw. Partial marking: a missed correct or an extra wrong both cost — pick exactly these two."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q15"],
+      "scenario": "KNIGHT",
+      "q": "List the first **4** positions [[inspected]] by [[Hill Climbing]], in order (if it terminates early, list up to termination). Comma-separated, no spaces.",
+      "ans": "A,H",
+      "speed": true,
+      "expl": "A→H(1.00); H's neighbours A(2.00), C(2.83), F(3.16) are all worse — stop after **two** nodes: A,H. H is one square from G, but no knight move covers one square."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q16"],
+      "scenario": "KNIGHT",
+      "q": "What is the path found by [[Hill Climbing]]? Comma-separated positions; enter NIL if a path to the goal is not found.",
+      "ans": "NIL",
+      "speed": true,
+      "expl": "Stuck at H, which is not the goal: **NIL**. h whispered 'almost there'; knight geometry said otherwise — A,H is the walk, never a goal path."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q14"],
+      "scenario": "HEX",
+      "q": "What is the path found by [[Best-First Search]]? Comma-separated positions; enter NIL if a path to the goal is not found.",
+      "ans": "F,E,A,L,H,G,C",
+      "speed": true,
+      "expl": "Continue from F,E,A,L: H(1.73) wins and opens G(4.58); G opens C(0.00); C is picked — **F,E,A,L,H,G,C**. Six moves where BFS needs four (F,J,K,B,C): the 0.245 gap between E and J at step 1 locked in the long way round."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q15"],
+      "scenario": "HEX",
+      "q": "What is the path found by [[Hill Climbing]]? Comma-separated positions; enter NIL if a path to the goal is not found.",
+      "ans": "NIL",
+      "speed": true,
+      "expl": "F's only exits E(6.00) and J(6.25) are both far worse than F's own 1.73 — it never takes a single step: **NIL**. Now the pattern you have earned: in every sitting that asks for Hill Climbing's path — all **five** — the answer is NIL, and the bait is always the inspected list."
+    }
+  ]
+}

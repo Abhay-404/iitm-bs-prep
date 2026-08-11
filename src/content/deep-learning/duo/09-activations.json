@@ -1,0 +1,609 @@
+{
+  "id": "dl-q2-activations",
+  "title": "The gradient that faded away",
+  "sub": "vanishing gradients · dying ReLU · Leaky/ELU fixes · gate-product reading",
+  "marks": "35 marks bank-wide · asked in all 5 papers",
+  "glyph": "🚪",
+  "appearances": 12,
+  "terms": ["vanishing gradient", "saturation", "ReLU", "dead ReLU", "gate", "Leaky ReLU", "ELU", "tanh", "indicator function"],
+  "gloss": {
+    "vanishing gradient": ["VANISHING GRADIENT — the backward signal shrinks to ≈0", "Each layer multiplies the error by its slope; many factors below 1 make the product tiny, so early layers stop learning."],
+    "saturation": ["SATURATION — a squasher's flat tails", "When the input is far from 0, sigmoid/tanh output barely moves — slope ≈ 0, so almost no gradient passes through."],
+    "ReLU": ["ReLU — max(0, z)", "Passes positive inputs unchanged, outputs 0 for negatives. Slope: 1 when z > 0, exactly 0 when z < 0."],
+    "dead ReLU": ["DEAD ReLU — a unit stuck on the zero side", "Its pre-activation stays negative, so output = 0 and slope = 0: no gradient ever reaches its weights again."],
+    "gate": ["GATE — ReLU's derivative, 𝟙(a > 0)", "An on/off switch in the backward product: 1 if that unit's pre-activation was positive, 0 if not."],
+    "Leaky ReLU": ["LEAKY ReLU — ReLU with a 0.01 drip", "z for positive z, 0.01z for negative — the slope is never zero, so no unit can die permanently."],
+    "ELU": ["ELU — exponential linear unit", "z for z > 0, and a·eᶻ − 1 for z ≤ 0 (papers use a = 1). Negative-side slope a·eᶻ is never zero, so a stuck unit can revive."],
+    "tanh": ["TANH — the −1-to-1 squasher", "Like sigmoid but centred at 0: slope 1 − tanh²(z), at most 1 at z = 0, and ≈0 in both tails."],
+    "indicator function": ["INDICATOR 𝟙(condition) — 1 if true, 0 if false", "A yes/no written as a number: 𝟙(a > 0) equals 1 when a is positive, else 0."],
+    "backpropagation": ["BACKPROPAGATION — the backward pass", "Start at the loss, walk backwards to each weight, multiplying the local slopes you pass on the way."],
+    "chain rule": ["CHAIN RULE — effects through a chain multiply", "When a change passes through several steps, multiply each step's effect to get the total effect."],
+    "gradient": ["GRADIENT — which way the loss tilts", "The slope of the loss with respect to one weight; descent moves the weight AGAINST it, by η × its size."],
+    "sigmoid": ["SIGMOID σ — the 0-to-1 squasher", "σ(z) = 1/(1+e⁻ᶻ): any number becomes something strictly between 0 and 1; σ(0) = 0.5. Slope σ(1−σ)."],
+    "learning rate": ["LEARNING RATE η — the step-size dial", "Update = −η × gradient: doubling η doubles every step the network takes."],
+    "SGD": ["SGD — stochastic gradient descent", "Update after each single data point: w ← w − η × gradient."],
+    "pre-activation": ["PRE-ACTIVATION a — the raw weighted sum", "What a neuron computes BEFORE its activation squashes it: a = w·x (+ bias)."],
+    "softmax": ["SOFTMAX — scores → probabilities", "Exponentiate each output score and divide by their total: positive numbers that sum to 1."],
+    "error signal": ["ERROR SIGNAL — output minus target", "The gradient sitting at the output: what the net said minus what it should have said."]
+  },
+  "scenarios": {
+    "KCHAIN": "The 2025-May chain (drawn above): input x, then **n−1** hidden layers with **one [[ReLU]] neuron each**, then one **linear** output neuron whose output equals its [[pre-activation]]. No biases. Weights w₁ … wₙ: hᵢ = ReLU(wᵢhᵢ₋₁) in the hidden layers, and ŷ = hₙ = wₙhₙ₋₁.",
+    "NET121": "The 2025-Sep diamond: one input x → two hidden [[ReLU]] units → one ReLU output. Wires: **w₁₁** x→upper, **w₁₂** x→lower, **w₂₁** upper→output, **w₂₂** lower→output. Equations: a₁₁ = w₁₁x, a₁₂ = w₁₂x, a₂ = w₂₁h₁₁ + w₂₂h₁₂, ŷ = ReLU(a₂). Loss **L = (y − ŷ)²** — no ½. Initial weights: w₁₁ = **1**, w₁₂ = **0**, w₂₁ = **1**, w₂₂ = **1**."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The fading whisper",
+      "text": "Quiz-1 ended with [[backpropagation]]: blame walks backwards from the loss, multiplying one local slope per layer it crosses — that single line is all we carry forward.\n\nHere is the problem nobody planned for. Each squashing layer contributes a slope below 1. Multiply ten of them and the blame reaching the first layer is microscopic: the early layers hear nothing and quietly stop learning. Nothing is broken — the [[chain rule]] is just doing what multiplication does. That is the [[vanishing gradient]] problem, worth 35 marks across all five papers.\n\nThe plan: feel the collapse, judge every activation function by the slope it contributes, then learn to read any weight's [[gradient]] as a product you can zero out at a glance."
+    },
+    {
+      "t": "contrast",
+      "hint": "A chai order passes 5 waiters; each repeats it at **half** the volume. Tap what reaches the cook.",
+      "a": { "txt": "🔊 half the original volume", "ok": false },
+      "b": { "txt": "🔉 1/32 of the original volume", "ok": true },
+      "expl": "Five halvings multiply: (1/2)⁵ = 1/32 — shrink factors chain by multiplication, never addition. Backprop does the identical thing to the error: one slope factor per layer crossed. Keep that picture; the whole chapter is this one multiplication."
+    },
+    {
+      "t": "compare",
+      "q": "The backward signal crosses **10** layers; each multiplies it by its slope, 0.25. Compare the surviving factor with 1/1000:",
+      "a": "0.25¹⁰",
+      "b": "1/1000",
+      "ans": "<",
+      "expl": "0.25¹⁰ ≈ 0.00000095 — about one millionth, a thousand times smaller than 1/1000. Layer 1 hears nothing and stops learning: that is the [[vanishing gradient]], pure multiplication, not a bug. So the fix hunt starts with the factors themselves — the activations' slopes."
+    },
+    {
+      "t": "story",
+      "title": "Judge a function by its slope",
+      "text": "In the backward pass, an activation function IS its derivative — the slope is the only thing it multiplies into the chain. So meet the zoo through slopes, not curves.\n\nThe [[sigmoid]]'s slope σ(1−σ) peaks at 0.25 and flattens to nothing in both tails — that flatness is [[saturation]]. [[tanh]] does better at the centre (slope 1) but saturates the same way.\n\nThen the modern default: [[ReLU]] = max(0, z). Its slope is a [[gate]]: exactly 1 for positive inputs, exactly 0 for negative. Nothing fades — and nothing forgives: a unit stuck on the negative side sends back exactly zero forever, a [[dead ReLU]]. The fixes leave the gate ajar — [[Leaky ReLU]] keeps slope 0.01 there; [[ELU]] keeps slope a·eᶻ. Numbers first, verdicts later."
+    },
+    {
+      "t": "worked",
+      "h": "Pricing the sigmoid's slope",
+      "intro": "The slope reads off the output: σ′(z) = σ(z)(1 − σ(z)). Price it at three places.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "At z = 0: σ = 0.5, so σ′ = 0.5 × 0.5 = —",
+          "opts": ["0.25 — the best it ever gets", "0.5"],
+          "ans": 0,
+          "reveal": "0.25 is sigmoid's ceiling: every sigmoid layer multiplies the backward signal by AT MOST 0.25."
+        },
+        {
+          "prompt": "At z = −10: σ ≈ 0.00005, so σ′ ≈ 0.00005 × 0.99995 ≈ —",
+          "opts": ["0.00005 — the tail is flat", "0.25"],
+          "ans": 0,
+          "reveal": "Tail output near 0 → slope near 0. Same on the right tail, where σ ≈ 1 and 1 − σ ≈ 0: that flatness is [[saturation]]."
+        },
+        {
+          "prompt": "So a sigmoid unit passes real gradient only when its output h sits —",
+          "opts": ["near 0.5 — the middle", "near 0 or 1 — confident"],
+          "ans": 0,
+          "reveal": "Slope = h(1 − h): read the OUTPUT, know the gradient. Confident units (h near 0 or 1) are the frozen ones — remember this for a 4-marker later."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Two [[sigmoid]] units mid-training; slope = h(1 − h). **Tap the one that can still learn.**",
+      "a": { "txt": "unit currently outputting h = 0.5", "ok": true },
+      "b": { "txt": "unit currently outputting h = 0.999", "ok": false },
+      "expl": "0.5 × 0.5 = 0.25 versus 0.999 × 0.001 ≈ 0.001 — the confident unit is 250× quieter. You never need z: the slope reads straight off the output h. File that away: an output that rounds to 1 has a slope that rounds to 0."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q68"],
+      "q": "What is the impact of using a [[sigmoid]] activation function on the gradients when the input to the neuron is a very large negative number?",
+      "opts": [
+        "The output approaches 0 and the gradient approaches 0.",
+        "The output approaches 0.5 and the gradient approaches 0.25.",
+        "The output approaches 1 and the gradient approaches 0.",
+        "The output approaches 0 and the gradient approaches 1."
+      ],
+      "ans": 0,
+      "expl": "Deep in the left tail, σ(−10) ≈ 0.00005 and the slope σ(1−σ) ≈ 0.00005 too — output and gradient collapse together. **0.5 with 0.25 is the z = 0 centre**, the exact opposite regime. Output → 1 needs a large POSITIVE input, and no sigmoid gradient ever reaches 1 — the ceiling is 0.25."
+    },
+    {
+      "t": "classify",
+      "hint": "Slope-check each unit at its current input: **can it still learn, or is it (near-)dead?**",
+      "buckets": ["can still learn", "(near-)dead"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🌊 sigmoid unit, z = +12", "k": 1 },
+        { "txt": "🌊 sigmoid unit, z = 0", "k": 0 },
+        { "txt": "🌀 tanh unit, z = 5", "k": 1 },
+        { "txt": "⚡ ReLU unit, z = 7", "k": 0 },
+        { "txt": "⚡ ReLU unit, z = −3", "k": 1 },
+        { "txt": "💧 Leaky ReLU unit, z = −5", "k": 0 }
+      ],
+      "expl": "If folklore told you 'ReLU fixed vanishing gradients', **ReLU at z = −3** caught you: its slope there is exactly 0, the hardest vanish in the whole zoo. Saturated [[sigmoid]] and [[tanh]] tails are ≈ 0; Leaky's 0.01 is tiny but alive by design. Slope decides — nothing else does."
+    },
+    {
+      "t": "contrast",
+      "hint": "Both units are stuck at input −12. **Tap the one that can eventually crawl back** over many updates.",
+      "a": { "txt": "🌊 sigmoid unit, input −12", "ok": true },
+      "b": { "txt": "⚡ ReLU unit, input −12", "ok": false },
+      "expl": "σ′(−12) ≈ 0.000006 — pathetic, but NOT zero, so thousands of steps can still drag the unit back. ReLU′(−12) = 0 exactly: zero times anything is zero, no update ever arrives — that permanence is the [[dead ReLU]]. 'Tiny' and 'exactly zero' are different fates."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q75"],
+      "q": "Which of the following activation function(s) is (are) prone to the [[vanishing gradient]] problem? (select all)",
+      "opts": ["Logistic Sigmoid", "Tanh", "ReLU", "Leaky ReLu", "GELU", "MaxOut"],
+      "ans": [0, 1, 2],
+      "hints": ["Judge each one by its slope: can that slope be exactly, or nearly, zero?"],
+      "expl": "Sigmoid and tanh saturate in both tails, and ReLU's negative side is slope exactly 0 — **dropping ReLU is the folklore trap**; this course keys it PRONE, the hard zero being the most extreme vanish. Leaky ReLU (0.01), GELU and MaxOut were engineered to keep slopes alive. Partial marking: three picks, no more.",
+      "why": {
+        "q": "Why-check — ReLU makes the prone list because:",
+        "opts": ["its slope is exactly 0 for every negative input", "it caps every gradient at 0.25"],
+        "ans": 0,
+        "txt": "the hard zero — nothing at all flows back through a shut gate. 0.25 is sigmoid's number, not ReLU's."
+      }
+    },
+    {
+      "t": "tablefill",
+      "hint": "The zoo's slope card. **Fill it from memory** — these four numbers grade on every paper.",
+      "cols": ["unit & input", "slope there"],
+      "rows": [
+        ["sigmoid, z = 0", "0.25"],
+        ["ReLU, z = 6", { "ans": 1 }],
+        ["ReLU, z = −2", { "ans": 0 }],
+        ["Leaky ReLU, z = −2", { "ans": 0.01 }]
+      ],
+      "bank": ["0", "0.01", "0.25", "1"],
+      "expl": "ReLU's [[gate]]: 1 open, 0 shut; [[Leaky ReLU]] trades the 0 for **0.01**; sigmoid never beats 0.25. These four numbers are the whole activation zoo, backward-pass edition."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q78"],
+      "q": "What is the derivative of the [[Leaky ReLU]] activation function with respect to its input?",
+      "opts": [
+        "0 for negative inputs, 1 for positive inputs.",
+        "1 for negative inputs, 0 for positive inputs.",
+        "0.01 for negative inputs, 1 for positive inputs.",
+        "0.05 for negative inputs, 1 for positive inputs.",
+        "1 for all inputs."
+      ],
+      "ans": 2,
+      "expl": "The leak is the canonical α = 0.01 slope on the negative side; the positive side keeps slope 1. **0-for-negative is plain ReLU's derivative** — the planted trap. And 1-everywhere is the identity function: a purely linear net."
+    },
+    {
+      "t": "contrast",
+      "hint": "Early layers crawl — their gradient is tiny but alive. **Tap the lever that actually enlarges their steps.**",
+      "a": { "txt": "🔊 raise the learning rate η", "ok": true },
+      "b": { "txt": "➕ add more neurons to the output layer", "ok": false },
+      "expl": "The step is Δw = −η × gradient: doubling η doubles every step, so a small-but-alive [[gradient]] finally moves things. Output width is fixed by the number of classes and appears in no slope factor. Crude lever, but a real one."
+    },
+    {
+      "t": "compare",
+      "q": "A crawling early layer sits at gradient 0.003. Compare its next step at η = 0.2 with its step at η = 0.1:",
+      "a": "step at η = 0.2",
+      "b": "step at η = 0.1",
+      "ans": ">",
+      "expl": "Step = η × gradient: 0.2 × 0.003 = 0.0006 versus 0.0003 — double the [[learning rate]], double every step. But the lever only works on a small-but-ALIVE gradient: η × an exact 0 is still 0, so a truly [[dead ReLU]] needs the leak, not a bigger η."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q5"],
+      "q": "Deep multi-class classifier: [[softmax]] output, [[ReLU]] hidden layers. After a few training iterations, the weights in the **initial hidden layers barely get updated**. Which actions could help tackle this issue? (select all)",
+      "opts": [
+        "Replace ReLU with Leaky ReLU in the hidden layers.",
+        "Replace ReLU by tanh in the hidden layers.",
+        "Increasing the number of neurons in the output layer.",
+        "Increasing the learning rate."
+      ],
+      "ans": [0, 3],
+      "expl": "Two levers touch a stalled gradient: [[Leaky ReLU]] keeps every gate ajar (slope 0.01, dead units revive), and a larger [[learning rate]] amplifies a small-but-alive gradient into a visible step. **Swapping to tanh makes it worse** — saturating slopes ≤ 1 are the original disease. Output-layer width is fixed by the class count and touches no slope factor. Partial marking: exactly two picks."
+    },
+    {
+      "t": "story",
+      "title": "Every gradient is one product",
+      "text": "Now the skill that converts all of this into marks. Any weight's [[gradient]] is ONE product, read along the path from the loss back to that weight:\n\n(error) × (one [[gate]] per activation crossed) × (each weight crossed) × (the input feeding it).\n\nIf any factor is zero — a shut ReLU gate, a saturated sigmoid slope, a zero weight, zero error — the whole product is zero and that weight freezes this step. You don't grind arithmetic; you scan for the zero.\n\nOne reading rule before anything grades: the printed loss decides the error factor. Papers flip between ½(ŷ−y)² and (ŷ−y)² — the first differentiates to (ŷ−y), the second to 2(ŷ−y). Read the loss, then differentiate."
+    },
+    {
+      "t": "worked",
+      "h": "Scan for the zero",
+      "intro": "Fresh chain, drawn above: x = 1 feeds two [[ReLU]] units then a linear output; weights w₁ = 2, w₂ = −1, w₃ = 3, target y = 2, loss ½(ŷ − y)².",
+      "render": "math",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x = 1" },
+          { "id": "r1", "x": 1, "y": 1, "h": "ReLU · w₁=2 in" },
+          { "id": "r2", "x": 2, "y": 1, "h": "ReLU · w₂=−1 in" },
+          { "id": "out", "x": 3, "y": 1, "h": "linear · w₃=3 in" }
+        ],
+        "edges": ["x>r1", "r1>r2", "r2>out"]
+      },
+      "steps": [
+        {
+          "prompt": "a₁ = w₁x = 2. The gate 𝟙(a₁ > 0) reads —",
+          "opts": ["1 — open", "0 — shut"],
+          "ans": 0,
+          "reveal": "Positive [[pre-activation]]: the unit passes its value forward (h₁ = 2) and will pass gradient backward."
+        },
+        {
+          "prompt": "a₂ = w₂h₁ = −1 × 2 = −2. So h₂ and the gate 𝟙(a₂ > 0) are —",
+          "opts": ["h₂ = 0 and gate = 0", "h₂ = −2 and gate = 1"],
+          "ans": 0,
+          "reveal": "ReLU clips: output 0 forward, gate 0 backward. And then ŷ = w₃h₂ = 0 — a shut gate's zero is absorbing."
+        },
+        {
+          "prompt": "∂L/∂w₁ carries the factor 𝟙(a₂ > 0). This step, w₁ —",
+          "opts": ["freezes — the product is 0", "moves a little — other factors are alive"],
+          "ans": 0,
+          "reveal": "One zero factor kills the whole product — every weight upstream of the shut gate freezes. Even w₃ starves here: its own product multiplies its input h₂ = 0."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "Same chain as above — w₂ = −1 shut the middle gate. **Tap the factor that freezes w₁** this step.",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x = 1" },
+          { "id": "r1", "x": 1, "y": 1, "h": "ReLU · a₁ = 2" },
+          { "id": "r2", "x": 2, "y": 1, "h": "ReLU · a₂ = −2" },
+          { "id": "out", "x": 3, "y": 1, "h": "linear ŷ" }
+        ],
+        "edges": ["x>r1", "r1>r2", "r2>out"]
+      },
+      "pre": "∂L/∂w₁ =",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "(ŷ − y)", "ok": false },
+        { "txt": "× w₃", "ok": false },
+        { "txt": "× 𝟙(a₂ > 0)", "ok": true },
+        { "txt": "× w₂", "ok": false },
+        { "txt": "× 𝟙(a₁ > 0)", "ok": false },
+        { "txt": "× x", "ok": false }
+      ],
+      "expl": "a₂ = −2 < 0, so 𝟙(a₂ > 0) = **0** — one dead factor, whole product dead, w₁ frozen. Note the anatomy you just read: error × weights × gates × input. The error (ŷ − y) = −2 is alive and the a₁ gate is open — you scanned for the zero instead of computing. Each weight gets its own scan: w₃'s product ends in its input h₂ = 0, so it freezes too — only a blocker whose OUTPUT stays alive spares the weights after it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q81"],
+      "q": "Deep net (drawn): x →W₁→ ReLU* →W₂→ ReLU* →W₃→ [[sigmoid]] →W₄→ [[softmax]] output o, one-hot target y. Every entry of every Wᵢ is **1**, no biases; the custom ReLU*(z) = z if z ≥ **1**, else 0. Given h₂ = **[3, 2, 0, 1, 6]ᵀ**. Rounding rule: treat any value < **0.001** as 0 and any value > **0.99** as 1. Which weight matrix receives a non-zero [[gradient]]?",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1 },
+          { "id": "h1", "x": 1, "y": 1, "h": "ReLU*" },
+          { "id": "h2", "x": 2, "y": 1, "h": "ReLU* (given)" },
+          { "id": "h3", "x": 3, "y": 1, "h": "sigmoid" },
+          { "id": "o", "x": 4, "y": 1, "h": "softmax" }
+        ],
+        "edges": ["x>h1", "h1>h2", "h2>h3", "h3>o"]
+      },
+      "opts": ["W₁ only", "W₂ only", "W₃ only", "W₄ only", "Insufficient information"],
+      "ans": 3,
+      "hints": ["Every row of W₃ is ones: sum h₂, then ask what σ of that rounds to.", "A zero slope freezes everything upstream of it — who sits downstream?"],
+      "expl": "Sum h₂: 3+2+0+1+6 = 12, so every sigmoid input is 12; by the rounding rule h₃ = 1, and the sigmoid slope h₃(1 − h₃) = 1 × 0 = **0** — a shut gate between W₃ and the loss. Everything upstream of a zero factor freezes: W₃, W₂, W₁ all get exactly 0. Only **W₄** sits after the blockade; its gradient uses the [[error signal]] o − y = ±0.5 and h₃ = 1, both alive. The tempting W₃: its input h₂ ≠ 0, but its error factor is already 0."
+    },
+    {
+      "t": "worked",
+      "h": "The all-k chain, forward",
+      "intro": "Same chain shape, every weight equal: k = 2, n = 3 (two hidden [[ReLU]] units + one linear output), x = 1.",
+      "render": "math",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x = 1" },
+          { "id": "r1", "x": 1, "y": 1, "h": "ReLU · ×2" },
+          { "id": "r2", "x": 2, "y": 1, "h": "ReLU · ×2" },
+          { "id": "out", "x": 3, "y": 1, "h": "linear · ×2" }
+        ],
+        "edges": ["x>r1", "r1>r2", "r2>out"]
+      },
+      "steps": [
+        {
+          "prompt": "h₁ = ReLU(2 × 1) = —",
+          "opts": ["2", "0"],
+          "ans": 0,
+          "reveal": "k > 0 and x = 1: the gate is open, so ReLU acts as the identity here."
+        },
+        {
+          "prompt": "h₂ = ReLU(2 × 2) = 4, and the linear output ŷ = 2 × 4 = —",
+          "opts": ["8 = 2³", "4 = 2²"],
+          "ans": 0,
+          "reveal": "Every gate open → the net is a bare product of ALL n weights: ŷ = kⁿ. Forgetting the output weight gives kⁿ⁻¹ — a printed exam option."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Same all-k chain, now with **n = 4** weights, k = 0.5, x = 1. Compare:",
+      "a": "ŷ",
+      "b": "k³ = 0.125",
+      "ans": "<",
+      "expl": "Four open gates, four weights: ŷ = 0.5⁴ = 0.0625, smaller than k³ = 0.125. One factor per weight — wₙ included; stopping at kⁿ⁻¹ is the miss-one-weight trap the paper prints as an option. Notice too: with k < 1 the FORWARD signal shrinks per layer — the same multiplication disease, front side."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q243"],
+      "scenario": "KCHAIN",
+      "q": "Given x = **1** and w₁ = w₂ = … = wₙ = **k** with k > **0**, what is the network output ŷ?",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "input" },
+          { "id": "r1", "x": 1, "y": 1, "h": "ReLU" },
+          { "id": "rk", "x": 2, "y": 1, "h": "… hₙ₋₁ (n−1 ReLU in all)" },
+          { "id": "out", "x": 3, "y": 1, "h": "linear ŷ = hₙ" }
+        ],
+        "edges": ["x>r1", "r1>rk", "rk>out"]
+      },
+      "opts": ["$k^{n}$", "$0$", "$k^{n-1}$"],
+      "ans": 0,
+      "expl": "k > 0 and x = 1 keep every gate open, so the chain collapses to a bare product of all n weights: ŷ = kⁿ. **kⁿ⁻¹ stops at the last hidden layer** — but ŷ = wₙhₙ₋₁, so the output weight multiplies in too. 0 would need a shut gate, which needs a negative weight — explicitly ruled out here."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two sittings print the squared loss differently. **Tap the one whose derivative is plain (ŷ − y).**",
+      "a": { "txt": "L = ½(ŷ − y)²", "ok": true },
+      "b": { "txt": "L = (ŷ − y)²", "ok": false },
+      "expl": "The ½ exists to cancel the square's 2: with it, dL/dŷ = ŷ − y; without it, dL/dŷ = **2(ŷ − y)** — double the gradient. 2025-May and 2026-Jan print the ½; 2025-Sep does not. Read the printed loss before differentiating, every single time."
+    },
+    {
+      "t": "worked",
+      "h": "Backward through the all-k chain",
+      "intro": "Same board: k = 2, n = 3, x = 1, target y = 0, and the loss prints L = ½(ŷ − y)². We want ∂L/∂w₁.",
+      "render": "math",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x = 1" },
+          { "id": "r1", "x": 1, "y": 1, "h": "ReLU · ×2" },
+          { "id": "r2", "x": 2, "y": 1, "h": "ReLU · ×2" },
+          { "id": "out", "x": 3, "y": 1, "h": "ŷ = 8" }
+        ],
+        "edges": ["x>r1", "r1>r2", "r2>out"]
+      },
+      "steps": [
+        {
+          "prompt": "The ½ is printed, so dL/dŷ = ŷ − y = —",
+          "opts": ["8 − 0 = 8 = kⁿ", "2(8 − 0) = 16"],
+          "ans": 0,
+          "reveal": "½ printed → the square's 2 cancels. With y = 0 this half is just ŷ = kⁿ."
+        },
+        {
+          "prompt": "∂ŷ/∂w₁: strip w₁ out of ŷ = w₃w₂w₁x. What is left = —",
+          "opts": ["w₃w₂x = 4 = kⁿ⁻¹", "w₃w₂w₁x = 8 = kⁿ"],
+          "ans": 0,
+          "reveal": "Differentiating in w₁ removes exactly one k from the product: kⁿ⁻¹ survives."
+        },
+        {
+          "prompt": "Multiply the halves: ∂L/∂w₁ = 8 × 4 = 32 = —",
+          "opts": ["2⁵ = k²ⁿ⁻¹", "2⁶ = k²ⁿ"],
+          "ans": 0,
+          "reveal": "kⁿ × kⁿ⁻¹ = k²ⁿ⁻¹ — n and n−1 add to 2n−1. Each half alone (kⁿ or kⁿ⁻¹) is a planted option on the paper."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q244"],
+      "scenario": "KCHAIN",
+      "q": "Loss L = **½(ŷ − y)²**, x = **1**, y = **0**. Evaluate ∂L/∂w₁ at w₁ = w₂ = … = wₙ = **k**, k > **0**.",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "input" },
+          { "id": "r1", "x": 1, "y": 1, "h": "ReLU" },
+          { "id": "rk", "x": 2, "y": 1, "h": "… hₙ₋₁ (n−1 ReLU in all)" },
+          { "id": "out", "x": 3, "y": 1, "h": "linear ŷ = hₙ" }
+        ],
+        "edges": ["x>r1", "r1>rk", "rk>out"]
+      },
+      "opts": ["$k^{2n-1}$", "$0$", "$k^{2n}$", "$k^{n}$", "$k^{n-1}$"],
+      "ans": 0,
+      "hints": ["dL/dŷ first — the ½ is printed. Then strip w₁ from the weight product."],
+      "expl": "Two halves multiply: dL/dŷ = ŷ − y = kⁿ (the printed ½ cancelled the 2) and ∂ŷ/∂w₁ = kⁿ⁻¹ (strip w₁ from the n-weight product), giving **k²ⁿ⁻¹**. kⁿ and kⁿ⁻¹ alone are each half the chain rule — both printed as options. k²ⁿ forgets to strip w₁; 0 needs a shut gate, but k > 0 keeps every gate open."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q245"],
+      "scenario": "KCHAIN",
+      "q": "Still x = **1**. Now every wᵢ ≠ **0** (any signs), and you observe ŷ = **0**. Which must be true?",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "input" },
+          { "id": "r1", "x": 1, "y": 1, "h": "ReLU" },
+          { "id": "rk", "x": 2, "y": 1, "h": "… hₙ₋₁ (n−1 ReLU in all)" },
+          { "id": "out", "x": 3, "y": 1, "h": "linear ŷ = hₙ" }
+        ],
+        "edges": ["x>r1", "r1>rk", "rk>out"]
+      },
+      "opts": [
+        "$w_j < 0$ for some $j$ with $1 \\le j < n$",
+        "$w_j < 0$ for every $j$, $1 \\le j \\le n$",
+        "$w_j > 0$ for some $j$"
+      ],
+      "ans": 0,
+      "hints": ["wₙ only scales a number — can it manufacture a zero? Where must the zero be born?"],
+      "expl": "The output neuron is linear with wₙ ≠ 0, so the zero must be born inside the ReLU stack: the first negative weight among w₁ … wₙ₋₁ shuts its gate, and ReLU's zero is absorbing from there to the output. 'Negative for ALL j' is far too strong — one shut gate suffices (our worked chain died from w₂ = −1 alone). 'Some wⱼ > 0' fails when every weight is negative, which also outputs 0. So: some wⱼ < 0 with j < n — a [[dead ReLU]] event, guaranteed."
+    },
+    {
+      "t": "story",
+      "title": "The diamond and the revival",
+      "text": "Last board. The 2025-Sep paper wires a diamond — one input, two hidden [[ReLU]] units, one ReLU output — and asks the same thing three ways: understand ∂L/∂w₁₂. That path is single-file: x → lower unit → w₂₂ → output. The upper branch never appears in it.\n\nMind the loss: this family prints L = (y − ŷ)² with no ½, so the error factor is −2(y − ŷ).\n\nAnd one twist worth 3 marks: the initial weight w₁₂ = 0 parks the lower unit at [[pre-activation]] exactly 0, where ReLU's [[gate]] reads 0 — stuck. Swap the hidden units to [[ELU]] and the negative-side slope a·eᶻ equals 1 at zero: the stuck weight moves. A revival, on demand.",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1 },
+          { "id": "h11", "x": 2, "y": 0, "h": "upper ReLU" },
+          { "id": "h12", "x": 2, "y": 2, "h": "lower ReLU" },
+          { "id": "out", "x": 4, "y": 1, "h": "ŷ = ReLU(a₂)" }
+        ],
+        "edges": ["x>h11", "x>h12", "h11>out", "h12>out"]
+      }
+    },
+    {
+      "t": "chunks",
+      "scenario": "NET121",
+      "hint": "Four equations wire the diamond. **Tap the equation where w₁₂ first acts.**",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1 },
+          { "id": "h11", "x": 2, "y": 0, "h": "upper · w₁₁ in, w₂₁ out" },
+          { "id": "h12", "x": 2, "y": 2, "h": "lower · w₁₂ in, w₂₂ out" },
+          { "id": "out", "x": 4, "y": 1, "h": "ŷ = ReLU(a₂)" }
+        ],
+        "edges": ["x>h11", "x>h12", "h11>out", "h12>out"]
+      },
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "a₁₁ = w₁₁x", "ok": false },
+        { "txt": "a₁₂ = w₁₂x", "ok": true },
+        { "txt": "a₂ = w₂₁h₁₁ + w₂₂h₁₂", "ok": false },
+        { "txt": "ŷ = ReLU(a₂)", "ok": false }
+      ],
+      "expl": "w₁₂ acts exactly once, on the x → lower-unit wire: a₁₂ = w₁₂x. Everything it does to the loss must travel a₁₂ → h₁₂ → a₂ → ŷ — that single corridor IS the shape of its gradient. And note the output applies ReLU too: ŷ = ReLU(a₂), which is about to matter."
+    },
+    {
+      "t": "contrast",
+      "scenario": "NET121",
+      "hint": "On some input, a₂ = **−3**. Tap what the loss L = (y − ŷ)² becomes.",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1 },
+          { "id": "h11", "x": 2, "y": 0, "h": "upper ReLU" },
+          { "id": "h12", "x": 2, "y": 2, "h": "lower ReLU" },
+          { "id": "out", "x": 4, "y": 1, "h": "ŷ = ReLU(a₂)" }
+        ],
+        "edges": ["x>h11", "x>h12", "h11>out", "h12>out"]
+      },
+      "a": { "txt": "(y − 0)²", "ok": true },
+      "b": { "txt": "(y + 3)²", "ok": false },
+      "expl": "The output ReLU clips a₂ = −3 to ŷ = 0, so L = (y − 0)² — a shut output gate hides a₂ from the loss entirely. When a₂ > 0, ŷ = a₂ and L = (y − a₂)². Two branches, one loss."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q83"],
+      "scenario": "NET121",
+      "q": "Choose the option(s) which can represent the loss for a single input data point. (select all)",
+      "opts": [
+        "$L = (y-0)^2$, if $a_2 < 0$",
+        "$L = (y-1)^2$, if $a_2 > 0$",
+        "$L = (y-a_2)^2$, if $a_2 > 0$",
+        "None of these"
+      ],
+      "ans": [0, 2],
+      "expl": "Shut output gate (a₂ < 0): ŷ = 0, so L = (y − 0)²; open gate: ŷ = a₂, so L = (y − a₂)². **(y − 1)² pretends ReLU outputs a constant 1** — that is a step/threshold unit, not ReLU. Partial marking: exactly these two, nothing extra."
+    },
+    {
+      "t": "taps",
+      "scenario": "NET121",
+      "hint": "Beyond the loss slope −2(y − ŷ), **tap every factor that belongs in ∂L/∂w₁₂**.",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1 },
+          { "id": "h11", "x": 2, "y": 0, "h": "upper · w₁₁ in, w₂₁ out" },
+          { "id": "h12", "x": 2, "y": 2, "h": "lower · w₁₂ in, w₂₂ out" },
+          { "id": "out", "x": 4, "y": 1, "h": "ŷ = ReLU(a₂)" }
+        ],
+        "edges": ["x>h11", "x>h12", "h11>out", "h12>out"]
+      },
+      "items": [
+        { "txt": "𝟙(a₂ > 0)", "ok": true },
+        { "txt": "w₂₂", "ok": true },
+        { "txt": "𝟙(a₁₂ > 0)", "ok": true },
+        { "txt": "w₂₁", "ok": false },
+        { "txt": "𝟙(a₁₁ > 0)", "ok": false },
+        { "txt": "x", "ok": true }
+      ],
+      "expl": "Path factors only: output gate, w₂₂, lower gate, x — times the loss slope −2(y − ŷ) in front, five factors total. **w₂₁ and the upper gate belong to h₁₁'s branch**, which w₁₂ never touches — the swapped-weight wrong option lives there. The paper's other wrong options simply drop the two gates."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q84"],
+      "scenario": "NET121",
+      "q": "Select the [[gradient]] of the loss function with respect to weight **w₁₂**. Note: $\\mathbb{1}(\\cdot)$ represents the [[indicator function]].",
+      "opts": [
+        "$-2(y-\\hat y)$",
+        "$-2(y-\\hat y)\\cdot \\mathbb{1}(a_2>0)\\cdot w_{22}\\cdot \\mathbb{1}(a_{12}>0)\\cdot x$",
+        "$-2(y-\\hat y)\\cdot w_{22}\\cdot x$",
+        "None of these"
+      ],
+      "ans": 1,
+      "hints": ["Walk the single path: loss → output gate → w₂₂ → lower gate → x."],
+      "expl": "Five factors in wiring order: loss slope −2(y − ŷ), output gate, w₂₂, lower gate, x. **Dropping both gates gives −2(y − ŷ)·w₂₂·x** — a linear net's gradient, the tempting wrong option; the bare −2(y − ŷ) never leaves the loss. The −2 itself: this sitting prints L = (y − ŷ)² with no ½."
+    },
+    {
+      "t": "compare",
+      "scenario": "NET121",
+      "q": "With w₁₂ = 0, the lower unit is parked at [[pre-activation]] exactly 0. Compare the backward slopes there:",
+      "a": "ELU slope at z = 0 (a = 1)",
+      "b": "ReLU gate at z = 0",
+      "ans": ">",
+      "expl": "[[ELU]]'s slope for z ≤ 0 is a·eᶻ, so at 0 it is e⁰ = **1**; ReLU's gate 𝟙(z > 0) reads 0 there. Never-zero means never dead: a stuck unit still receives gradient and can revive. That single factor is the entire 3-marker coming up."
+    },
+    {
+      "t": "worked",
+      "h": "Reviving a stuck weight",
+      "intro": "Fresh diamond: w₁₁ = 2, w₁₂ = 0, w₂₁ = 1, w₂₂ = 3; hidden units [[ELU]] (a = 1), output ReLU; x = 1, y = 0, L = (y − ŷ)², η = 0.1.",
+      "render": "math",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1 },
+          { "id": "h11", "x": 2, "y": 0, "h": "ELU · w₁₁=2 in" },
+          { "id": "h12", "x": 2, "y": 2, "h": "ELU · w₁₂=0 in" },
+          { "id": "out", "x": 4, "y": 1, "h": "ReLU out" }
+        ],
+        "edges": ["x>h11", "x>h12", "h11>out", "h12>out"]
+      },
+      "steps": [
+        {
+          "prompt": "a₁₂ = 0 × 1 = 0, so h₁₂ = ELU(0) = e⁰ − 1 = —",
+          "opts": ["0", "1"],
+          "ans": 0,
+          "reveal": "Forward, nothing changes versus ReLU: ELU(0) = 0. The difference is the SLOPE there: f′(0) = a·e⁰ = 1, not 0."
+        },
+        {
+          "prompt": "Forward: h₁₁ = 2, a₂ = 1×2 + 3×0 = 2, ŷ = 2. No ½ printed, so dL/dŷ = −2(y − ŷ) = —",
+          "opts": ["−2(0 − 2) = +4", "0 − 2 = −2"],
+          "ans": 0,
+          "reveal": "No ½ → keep the 2, and mind the sign: −2 × (−2) = +4."
+        },
+        {
+          "prompt": "∂L/∂w₁₂ = 4 × 𝟙(a₂>0) × w₂₂ × f′(0) × x = 4×1×3×1×1 = 12. Step: w₁₂ = 0 − 0.1 × 12 = —",
+          "opts": ["−1.2", "+1.2"],
+          "ans": 0,
+          "reveal": "Descent SUBTRACTS. With plain ReLU the f′(0) factor is 0 and w₁₂ stays 0 forever — ELU's live slope is what moved it."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q85"],
+      "scenario": "NET121",
+      "q": "Same diamond and initial weights, but the hidden layer now uses **[[ELU]] with a = 1** (output stays ReLU). Compute the updated value of **w₁₂** after one step of [[SGD]] on the data point (x = **1**, y = **0**) with [[learning rate]] η = **0.2**. Enter the answer correct to one decimal place.",
+      "eq": "ELU: f(z) = z if z > 0; a·eᶻ − 1 if z ≤ 0 · Loss: L = (y − ŷ)²",
+      "ans": -0.4,
+      "hints": ["a₁₂ = 0, and ELU's slope there is a·e⁰ = 1 — the gate is not shut.", "No ½ printed: the error factor is −2(y − ŷ)."],
+      "expl": "Forward: h₁₁ = 1, h₁₂ = ELU(0) = 0, ŷ = ReLU(1×1 + 1×0) = 1; gradient = −2(0−1) × 𝟙(a₂>0) × w₂₂ × f′(0) × x = 2 × 1 × 1 × 1 × 1 = 2; update: w₁₂ = 0 − 0.2 × 2 = **−0.4**. The whole mark is f′(0) = a·e⁰ = 1 — plain ReLU would read 0 and w₁₂ would never move. **+0.4** is the dropped-minus trap; pulling w₂₁ instead of w₂₂ is the wrong-branch one."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q6"],
+      "q": "Simple net (figure): input x → hidden unit (**[[ReLU]]**, bias b₁) → **linear** output unit (bias b₂). a₁ = w₁x + b₁, h₁ = ReLU(a₁); a₂ = w₂h₁ + b₂; ŷ = h₂. Loss L = **½(ŷ − y)²**; [[SGD]] with η = **0.2**. Which statements are true? (select all)",
+      "opts": [
+        "$h_2 = \\mathrm{ReLU}(w_2h_1 + b_2)$",
+        "$h_2 = w_2h_1 + b_2$",
+        "$w_1$ remains unchanged after one SGD update if $w_1x + b_1 < 0$",
+        "$w_1$ remains unchanged after one SGD update if $w_2 = 0$",
+        "$w_1$ remains unchanged after one SGD update if $x > 0$ and, at the current step, $w_1 > 0$ and $b_1 > 0$",
+        "$w_1$ remains unchanged after one SGD update if $\\hat y = y$"
+      ],
+      "ans": [1, 2, 3, 5],
+      "hints": ["Write ∂L/∂w₁ = (ŷ − y) · w₂ · 𝟙(a₁ > 0) · x, then hunt zeros in each option."],
+      "expl": "Scan ∂L/∂w₁ = (ŷ − y) · w₂ · 𝟙(a₁ > 0) · x for zeros: w₁x + b₁ < 0 shuts the gate, w₂ = 0 kills a factor, ŷ = y kills the error — three true freeze conditions. **The x > 0, w₁ > 0, b₁ > 0 option is the inversion**: those keep every factor alive, so w₁ moves. The output unit is linear, so h₂ = w₂h₁ + b₂, never ReLU-wrapped. Partial marking: exactly four picks."
+    }
+  ]
+}

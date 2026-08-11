@@ -1,0 +1,222 @@
+{
+  "id": "me-q1-marginal-cuts-average",
+  "title": "The newest unit drags the average",
+  "sub": "dragging rule · MC=ATC at min · MP=AP at max",
+  "marks": "~2 marks/sitting · asked in 3 of 5 papers",
+  "glyph": "🏏",
+  "appearances": 6,
+  "terms": ["marginal", "average", "MC", "ATC"],
+  "gloss": {
+    "marginal": ["MARGINAL — the newest unit's own contribution: the next test's score, the next unit's cost, the next worker's output", "Whatever the LATEST addition brings, all by itself."],
+    "average": ["AVERAGE — total so far ÷ count so far", "Everything pooled, then shared out equally."],
+    "MC": ["MC — MARGINAL COST: the cost of producing one more unit", "What the NEXT unit alone adds to the bill."],
+    "ATC": ["ATC — AVERAGE TOTAL COST = TC ÷ q: cost per unit so far", "The whole bill shared across every unit made."],
+    "TC": ["TC — TOTAL COST of all units produced so far", "The whole bill, fixed and variable together."],
+    "MP": ["MP — MARGINAL PRODUCT: the extra output the next worker adds (met in L5)", "What the newest hire alone produces."],
+    "AP": ["AP — AVERAGE PRODUCT = output ÷ workers (met in L5)", "Output per head across the whole team."],
+    "AVC": ["AVC — AVERAGE VARIABLE COST = variable cost ÷ q (full story in L8)", "The per-unit share of only the costs that grow with output."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: your test [[average]] is 80. On the next test you score 60. Your new average is —",
+      "opts": ["below 80", "still 80"],
+      "ans": 0,
+      "expl": "The newest number always drags the average toward itself — you have used this rule your whole student life without a formula. This lesson turns that instinct into one line worth marks in three papers, in two costumes: costs first, then production."
+    },
+    {
+      "t": "story",
+      "title": "One theorem, two costumes",
+      "text": "Cricket does this to you already: your batting [[average]] is 40, you score 10 today, and you KNOW the average slips before anyone computes it. The newest innings drags the average toward itself.\n\nEconomists bottle that instinct in one line: the slope of any average = ([[marginal]] − average) ÷ count. Newest number below the average → the average falls. Above → it rises. Exactly equal → the average stands still for a moment.\n\nThis chapter is that single theorem wearing two costumes: the cost of the next unit against the average cost, then the output of the next worker against the average output. Three papers pay marks for the same line."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Ravi's chai counter, cups per day. **Fill the running total and averages.**",
+      "cols": ["day", "cups today", "total so far", "average so far"],
+      "rows": [
+        ["1", "40", "40", "40"],
+        ["2", "30", "70", "35"],
+        ["3", "20", "90", { "ans": 30 }],
+        ["4", "42", { "ans": 132 }, { "ans": 33 }]
+      ],
+      "expl": "Day 3's 20 sat below the running average 35, so the average fell to 90 ÷ 3 = 30; day 4's 42 sat above, so it rose to 132 ÷ 4 = 33. The average CHASES the newest number — down when today underperforms it, up when today beats it."
+    },
+    {
+      "t": "compare",
+      "q": "Ravi's average stands at 33 cups/day. Today he sells exactly 33. Tonight's new average vs 33:",
+      "a": "new average",
+      "b": "33",
+      "ans": "=",
+      "expl": "A [[marginal]] exactly equal to the [[average]] leaves the average standing still — no drag either way. That motionless moment is where every exam question in this lesson lives."
+    },
+    {
+      "t": "worked",
+      "h": "Reading the sign",
+      "intro": "The one-line rule: slope of average = (marginal − average) ÷ count. Read its SIGN on fresh numbers:",
+      "steps": [
+        {
+          "prompt": "average 30, newest 18: the gap (18 − 30) = −12, so the average —",
+          "opts": ["falls", "rises"],
+          "ans": 0,
+          "reveal": "Negative gap → falling average. The count you divide by is always positive — it can never flip the sign."
+        },
+        {
+          "prompt": "average 30, newest 45: the gap (45 − 30) = +15, so the average —",
+          "opts": ["rises", "falls"],
+          "ans": 0,
+          "reveal": "Positive gap → rising average. Direction is decided by the gap's sign alone."
+        },
+        {
+          "prompt": "newest = 30 = average: the gap is 0, so the average is —",
+          "opts": ["momentarily flat — a turning point", "still moving in its old direction"],
+          "ans": 0,
+          "reveal": "Flat. Whether that flat moment is a BOTTOM or a TOP depends on the curve's shape — the next act settles it."
+        }
+      ]
+    },
+    {
+      "t": "story",
+      "title": "The cost costume",
+      "text": "Costume one: costs. [[MC]] is the next unit's cost; [[ATC]] is the bill so far shared per unit — [[TC]] ÷ q.\n\nATC runs in a U. Early units spread the fixed bill thin, so the average falls; later, crowded machines make each next unit dearer, and the average climbs. The dragging rule signs the whole shape: MC sits below ATC wherever ATC falls, above it wherever ATC rises.\n\nSo the moment MC equals ATC can only be one place — the BOTTOM of the U, where the average has stopped falling and not yet begun to rise. Three sittings pay a mark for naming that point."
+    },
+    {
+      "t": "build",
+      "hint": "The theorem in cost letters. **Tap chips to build the slope of ATC.**",
+      "pre": "d(ATC)/dq =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["MC - ATC", "ATC - MC", "q", "TC"],
+      "ans": ["MC - ATC", "q"],
+      "render": "math",
+      "expl": "Slope of [[ATC]] = (MC − ATC) ÷ q. Since q is always positive, the sign of MC − ATC alone steers ATC. The reversed chip ATC − MC would flip every verdict in this chapter — falling would read as rising."
+    },
+    {
+      "t": "classify",
+      "hint": "Read each pair. **Sort by what ATC is doing.**",
+      "buckets": ["ATC falling", "ATC at its minimum", "ATC rising"],
+      "items": [
+        { "txt": "MC ₹24, ATC ₹40", "k": 0 },
+        { "txt": "MC ₹52, ATC ₹40", "k": 2 },
+        { "txt": "MC ₹40, ATC ₹40", "k": 1 },
+        { "txt": "the next unit costs less than the average so far", "k": 0 },
+        { "txt": "MC has just crossed from below ATC to above it", "k": 1 },
+        { "txt": "every extra unit now costs more than the running average", "k": 2 }
+      ],
+      "expl": "The verdict lives entirely in [[MC]] vs [[ATC]]: below → falling, above → rising, equal → the minimum. The crossing item is the picture to keep: the instant MC passes through ATC IS the bottom of the U."
+    },
+    {
+      "t": "contrast",
+      "hint": "ATC is U-shaped, and right now MC = ATC. **Tap what is true at that point.**",
+      "a": { "txt": "ATC is at its lowest value", "ok": true },
+      "b": { "txt": "ATC is at its highest value", "ok": false },
+      "expl": "A U falls, flattens, rises — so its flat moment is a BOTTOM. 'Highest' would need an inverted-U cost curve, which no standard ATC has; keep that peak in your pocket for production's AP curve, coming later."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2025-Jan · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q170", "managerial-economics-quiz-1-2025-jan-q228", "managerial-economics-quiz-1-2026-jan-q6"],
+      "q": "If marginal costs equal average total costs —",
+      "opts": [
+        "average total costs are falling",
+        "average total costs are maximized",
+        "average total costs are rising",
+        "average total costs are minimized"
+      ],
+      "ans": 3,
+      "expl": "MC = ATC is where the dragging stops — the bottom of the U: **minimized**. 'Falling' and 'rising' describe the strict-inequality regions (MC below, MC above), not the equality point; 'maximized' would need an inverted-U cost curve. Word-for-word the same question in 2024-May, 2025-Jan and 2026-Jan — a guaranteed mark.",
+      "why": {
+        "q": "Minimum — because:",
+        "opts": ["ATC falls while MC is below it and rises once MC is above — the equality sits at the bottom", "MC itself is at its own minimum there"],
+        "ans": 0,
+        "txt": "exactly — the crossing is ATC's turning point; MC's own minimum happens earlier and is a different point entirely."
+      }
+    },
+    {
+      "t": "story",
+      "title": "The production mirror",
+      "text": "Costume two: production. [[AP]] is output per worker — q ÷ L; [[MP]] is what the next hire adds (both met in L5, one line is all the bridge you need). The dragging rule is untouched: MP below AP pulls the average down, MP above pulls it up, MP = AP holds it flat.\n\nOne thing flips. ATC was a U; AP is an INVERTED U — teamwork lifts output per head at first, crowding kills it later. So AP's flat point is not a bottom but a PEAK: MP meets AP at AP's maximum.\n\n2026-Jan grades this costume as rapid True/False verdicts — read each inequality's direction like a hawk."
+    },
+    {
+      "t": "worked",
+      "h": "The 4th cook",
+      "intro": "A tiffin kitchen: 3 cooks roll 36 rotis an hour, so AP = 12 per cook. A 4th cook joins:",
+      "steps": [
+        {
+          "prompt": "the 4th adds 8 rotis (MP = 8). New AP = 44 ÷ 4 = —",
+          "opts": ["11 — the average fell", "12 — one cook can't move it"],
+          "ans": 0,
+          "reveal": "MP 8 sits below AP 12, so the average is dragged down to 11. A below-average recruit always lowers the team average."
+        },
+        {
+          "prompt": "rerun it: the 4th adds 24 instead (MP = 24). New AP = 60 ÷ 4 = —",
+          "opts": ["15 — the average rose", "13 — averages move slowly"],
+          "ans": 0,
+          "reveal": "MP 24 beats AP 12, so the average is dragged up to 15. Same rule, opposite direction."
+        },
+        {
+          "prompt": "for AP to sit exactly at its peak, the next cook must add —",
+          "opts": ["exactly the current AP — MP = AP", "zero rotis"],
+          "ans": 0,
+          "reveal": "MP = AP at AP's maximum — the mirror of MC = ATC at ATC's minimum."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "The kitchen again. **Sort by what AP is doing.**",
+      "buckets": ["AP rising", "AP falling", "AP at its peak"],
+      "items": [
+        { "txt": "MP 18, AP 12", "k": 0 },
+        { "txt": "MP 7, AP 12", "k": 1 },
+        { "txt": "MP = AP", "k": 2 },
+        { "txt": "the newest cook makes less than the team's average", "k": 1 },
+        { "txt": "the newest cook out-produces the team's average", "k": 0 }
+      ],
+      "expl": "Rising needs the [[marginal]] ABOVE the [[average]]; falling needs it BELOW; equality is the peak. Swap one inequality and a true sentence turns false — hold that thought."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same theorem, new curve. **Tap the TRUE statement.**",
+      "a": { "txt": "MP cuts AP at AP's maximum", "ok": true },
+      "b": { "txt": "MP cuts AP at AP's minimum", "ok": false },
+      "expl": "AP's arc is an inverted U — up with teamwork, down with crowding — so its flat point is a PEAK. Mirror image of costs: U-shaped ATC bottoms where MC crosses it; inverted-U AP peaks where MP crosses it."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-jan-q7"],
+      "q": "When average product is decreasing in labor, marginal product is greater than average product.",
+      "ans": false,
+      "expl": "**False** — decreasing [[AP]] needs [[MP]] BELOW AP; the statement flips the inequality. The paper's own check: 4 workers averaging 10, a 5th adds only 5 → AP slides to 45 ÷ 5 = 9. A below-average recruit can only drag the average down."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-jan-q8"],
+      "q": "When average product is increasing in labor, marginal product is less than average product.",
+      "ans": false,
+      "expl": "**False** again — rising [[AP]] needs [[MP]] ABOVE AP, and this statement flips it too. Yes, BOTH flips in this paper are false; expecting a true/false mix is exactly the burn. Check: the 5th worker adds 20 → AP climbs to 60 ÷ 5 = 12, because the newest beat the average."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-jan-q9"],
+      "q": "When average product APL is at a maximum, then marginal product is equal to average product.",
+      "ans": true,
+      "expl": "**True** — the only true one of the triple. At [[AP]]'s peak the slope (MP − AP) ÷ L is zero, which forces MP = AP — the same flat-point identity that put MC = ATC at ATC's bottom. One theorem, two costumes, six marks."
+    },
+    {
+      "t": "classify",
+      "hint": "Every crossing in one sort. **Minimum or maximum?**",
+      "buckets": ["crossing at a MINIMUM", "crossing at a MAXIMUM"],
+      "items": [
+        { "txt": "MC crosses ATC at ATC's …", "k": 0 },
+        { "txt": "MP crosses AP at AP's …", "k": 1 },
+        { "txt": "a U-shaped average's flat point", "k": 0 },
+        { "txt": "an inverted-U average's flat point", "k": 1 },
+        { "txt": "MC crosses [[AVC]] at AVC's …", "k": 0 }
+      ],
+      "expl": "Any marginal curve cuts its average curve at the average's extremum — a bottom for U-shapes ([[ATC]], [[AVC]]), a top for the inverted-U [[AP]]. The AVC crossing returns in L8 as the shutdown point — same theorem, third costume."
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "id": "dl-q1-sigmoid",
+  "title": "The cliff, the ramp, and the nudge",
+  "sub": "sigmoid · slopes · loss · GD step · Taylor",
+  "marks": "27 marks bank-wide · asked in all 5 papers",
+  "glyph": "σ",
+  "appearances": 10,
+  "terms": ["sigmoid", "pre-activation", "derivative", "loss", "gradient", "gradient descent", "learning rate", "Taylor approximation", "saturation"],
+  "gloss": {
+    "perceptron": ["PERCEPTRON — outputs 1 if w·x + b ≥ 0, else 0", "A hard yes/no switch: it fires or it doesn't, nothing in between."],
+    "sigmoid": ["SIGMOID — σ(z) = 1/(1+e⁻ᶻ)", "An S-shaped ramp that smoothly squashes any number into (0, 1)."],
+    "pre-activation": ["PRE-ACTIVATION — z = w·x + b", "The weighted sum of inputs plus the bias, computed before the squashing."],
+    "bias": ["BIAS — the constant b added to w·x", "A learnable offset that slides the neuron's ramp left or right."],
+    "derivative": ["DERIVATIVE — f′(x), the slope of f at a point", "How fast the output moves when you nudge the input up a little."],
+    "loss": ["LOSS — L, one number measuring how wrong a prediction is", "Zero when perfect, bigger the further the guess is from the truth."],
+    "gradient": ["GRADIENT — ∂L/∂w, the loss's slope with respect to a weight", "Which way (and how fast) the wrongness moves if you nudge that weight up."],
+    "gradient descent": ["GRADIENT DESCENT — w ← w − η · ∂L/∂w", "Nudge every parameter a small step against its gradient: downhill on the loss."],
+    "learning rate": ["LEARNING RATE — η (eta), the step size in gradient descent", "Multiplies the gradient to decide how big each downhill step is."],
+    "Taylor approximation": ["TAYLOR — f(w₀+Δ) ≈ f(w₀) + f′(w₀)Δ + ½f″(w₀)Δ²", "Near a point, a curve is almost its own tangent line."],
+    "saturation": ["SATURATION — the sigmoid's flat ends, where σ′ ≈ 0", "Far from z = 0 the ramp flattens, so gradients become tiny."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The cliff problem",
+      "text": "Meet the [[perceptron]]: it adds up its weighted inputs and fires — output 1 — or stays silent — output 0. Nothing in between.\n\nThat's a cliff. When the neuron is slightly wrong, it can't learn *how* wrong — only that it fell. A learner needs degrees of wrongness.\n\nSo swap the cliff for a ramp. Keep the sum $z = w \\cdot x + b$ — the [[pre-activation]], and never drop the [[bias]] — but squash it through the [[sigmoid]]: $\\sigma(z) = \\frac{1}{1+e^{-z}}$. Any $z$, however wild, lands smoothly between 0 and 1.\n\nSmooth is the whole point: a smooth curve has a slope at every point — and slopes, you will see, are how a neuron learns."
+    },
+    {
+      "t": "worked",
+      "h": "Reading the squasher",
+      "intro": "$\\sigma(z) = \\frac{1}{1+e^{-z}}$ — three probes reveal the whole shape. Predict each before it opens.",
+      "steps": [
+        {
+          "prompt": "z = 0: e⁰ = 1, so σ(0) = 1/(1+1) =",
+          "opts": ["0.5", "0"],
+          "ans": 0,
+          "reveal": "Dead centre: the sigmoid crosses 0.5 exactly where its input is zero. This anchor decides everything that follows."
+        },
+        {
+          "prompt": "z = +8: e⁻⁸ ≈ 0.0003, so σ(8) ≈",
+          "opts": ["almost 1", "almost 0"],
+          "ans": 0,
+          "reveal": "1/(1 + 0.0003) → almost 1. Big positive z = confident yes — and the curve is nearly FLAT up there."
+        },
+        {
+          "prompt": "z = −8: e⁺⁸ ≈ 2981, so σ(−8) = 1/2982 ≈",
+          "opts": ["almost 0", "almost 1"],
+          "ans": 0,
+          "reveal": "Almost 0, and note the mirror rule: σ(−z) = 1 − σ(z). Flat again at this end."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Anchor: **σ(0) = 0.5**, and the ramp only climbs. Sort each z — output above or below 0.5?",
+      "buckets": ["ŷ above 0.5", "ŷ below 0.5"],
+      "mode": "tap",
+      "items": [
+        { "txt": "z = 2.5", "k": 0 },
+        { "txt": "z = −1", "k": 1 },
+        { "txt": "z = 0.1", "k": 0 },
+        { "txt": "z = −6", "k": 1 },
+        { "txt": "z = 100", "k": 0 },
+        { "txt": "z = −0.1", "k": 1 }
+      ],
+      "expl": "Only the SIGN of z decides the half: positive climbs above 0.5, negative sinks below. z = 0.1 barely clears it (σ = 0.52) while z = 100 hugs 1 — the ends flatten out. Keep this check: computing σ(positive) and getting less than 0.5 means you dropped a minus sign."
+    },
+    {
+      "t": "worked",
+      "h": "Sliding the ramp",
+      "intro": "$f(x) = \\frac{1}{1+e^{-(x+5)}}$ — same sigmoid, but something is added inside. Where does this curve sit?",
+      "steps": [
+        {
+          "prompt": "σ hits its half-way height 0.5 when the thing inside the exponent is —",
+          "opts": ["0", "0.5"],
+          "ans": 0,
+          "reveal": "Always find the midpoint by setting the inside to zero — the anchor from two slides ago."
+        },
+        {
+          "prompt": "x + 5 = 0, so this curve's midpoint sits at x =",
+          "opts": ["−5", "+5"],
+          "ans": 0,
+          "reveal": "A +5 inside pushes the whole curve 5 units LEFT. Bigger added constant → turns on earlier."
+        },
+        {
+          "prompt": "so between f (inside: x+5) and g (inside: x+2), which curve rises further left?",
+          "opts": ["f", "g"],
+          "ans": 0,
+          "reveal": "Midpoints −5 vs −2: f wakes up first. Recipe: find each midpoint, then compare — carefully, the signs flip."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Two more sigmoids: $h(x)=\\frac{1}{1+e^{-(x+7)}}$ and $k(x)=\\frac{1}{1+e^{-(x+1)}}$. Compare where their midpoints sit on the x-axis:",
+      "a": "h's midpoint",
+      "b": "k's midpoint",
+      "ans": "<",
+      "expl": "Inside-equals-zero puts the midpoints at x = −7 and x = −1, and −7 < −1: the BIGGER constant inside sits FURTHER LEFT, waking up earlier. That flip — bigger added constant, more negative midpoint — is the exam's whole trick. Find both midpoints before touching any options."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q39"],
+      "q": "Two sigmoid functions are plotted (figure): $f(x)=\\frac{1}{1+e^{-(x+a)}}$ is the curve rising further left (already high by x = −3); $g(x)=\\frac{1}{1+e^{-(x+b)}}$ rises later, near x = 0. Which of the following is true?",
+      "opts": ["a > b", "a < b", "a = b"],
+      "ans": 0,
+      "hints": ["midpoints: f at x = −a, g at x = −b"],
+      "expl": "f's midpoint is x = −a, g's is x = −b; f sits further left, so −a < −b — and multiplying by −1 flips it to **a > b**. Answering a < b straight off −a < −b is the planted flip. a = b would draw one curve, not two."
+    },
+    {
+      "t": "story",
+      "title": "Slopes are directions",
+      "text": "A slope — the [[derivative]] — answers one question: nudge the input up a little; does the output rise or fall, and how fast?\n\nThat number is the neuron's steering wheel. Positive slope: pushing up helps. Negative: pushing up hurts. Near zero: pushing barely matters.\n\nThe sigmoid was built for this. Its slope comes free with its value — $\\sigma'(z) = \\sigma(z)(1-\\sigma(z))$ — no new computation needed. It is steepest dead centre: at $z = 0$ the slope is exactly $0.25$, and it collapses toward zero out on the flat ends.\n\nBut first, the reflex itself. Steepness at a point means: differentiate, THEN plug in the point. The papers test exactly that."
+    },
+    {
+      "t": "worked",
+      "h": "The slope machine",
+      "intro": "Fresh drill: how steep is $f(x) = x^4$ at $x = 1$ — and how does it compare to a log?",
+      "steps": [
+        {
+          "prompt": "$\\frac{d}{dx}x^4 =$",
+          "opts": ["4x³", "x³"],
+          "ans": 0,
+          "reveal": "Power rule: the power jumps down in front, then drops by one."
+        },
+        {
+          "prompt": "so f′(1) = 4(1)³ =",
+          "opts": ["4", "1"],
+          "ans": 0,
+          "reveal": "Fix the point and the slope becomes a NUMBER — 4 is the steepness of x⁴ at x = 1."
+        },
+        {
+          "prompt": "now ln(x²) — it rewrites as:",
+          "opts": ["2 ln x", "(ln x)²"],
+          "ans": 0,
+          "reveal": "Logs pull powers out front. So its derivative is 2/x — at x = 1, slope 2, despite the x² inside."
+        },
+        {
+          "prompt": "steeper at x = 1: x⁴ (slope 4) or ln(x²) (slope 2)?",
+          "opts": ["x⁴", "ln(x²)"],
+          "ans": 0,
+          "reveal": "Compare DERIVATIVES at the point, never function values — ln(1²) = 0 and 1⁴ = 1 tell you nothing about steepness."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Power-rule stress test — at x = 1, compare:",
+      "a": "the slope of $x^2$",
+      "b": "the slope of $\\sqrt[3]{x} = x^{1/3}$",
+      "ans": ">",
+      "expl": "Same rule twice: $2x \\to 2$ versus $\\tfrac{1}{3}x^{-2/3} \\to \\tfrac{1}{3}$. Fractional powers obey the power rule too — bring the power down, drop it by one — and roots come out FLAT. At x = 1, roots and logs lose the steepness race to plain powers."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q248"],
+      "q": "Which of the functions given below has the steepest slope at the point x = 1?",
+      "opts": ["$\\log_{10}(x)$", "$\\ln(x^2)$", "$\\sqrt{x}$", "$x^3$"],
+      "ans": 3,
+      "hints": ["differentiate each, then plug in x = 1"],
+      "expl": "Slopes at x = 1: $\\frac{1}{x\\ln 10} \\approx 0.43$, $\\frac{2}{x} = 2$, $\\frac{1}{2\\sqrt{x}} = 0.5$, $3x^2 = 3$ — so **x³** wins. ln(x²) is the planted distractor: the square only becomes a factor 2 out front, slope 2 < 3. The other trap is comparing function VALUES at x = 1; the question asks for slope, the first derivative."
+    },
+    {
+      "t": "worked",
+      "h": "The slope that comes free",
+      "intro": "The sigmoid never makes you differentiate from scratch: $\\sigma'(z) = \\sigma(z)(1-\\sigma(z))$ — reuse the value you already computed.",
+      "steps": [
+        {
+          "prompt": "at the centre σ(0) = 0.5, so σ′(0) = 0.5 × (1 − 0.5) =",
+          "opts": ["0.25", "0.5"],
+          "ans": 0,
+          "reveal": "0.25 — the steepest the sigmoid EVER gets, exactly at z = 0. Exam anchor: σ′(0) = 1/4."
+        },
+        {
+          "prompt": "out at z = 3, σ ≈ 0.95, so σ′(3) = 0.95 × 0.05 ≈",
+          "opts": ["0.05", "0.25"],
+          "ans": 0,
+          "reveal": "0.95 × 0.05 = 0.0475 — a fifth of the peak. Those flat ends are [[saturation]]; tiny slopes out there will bite soon."
+        }
+      ]
+    },
+    {
+      "t": "story",
+      "title": "One number for wrongness",
+      "text": "With slopes, the neuron can finally be trained.\n\nStep one: measure the damage. A [[loss]] is ONE number for how wrong a prediction is. This chapter's is squared error — $L = \\tfrac{1}{2}(y-\\hat{y})^2$ — zero when perfect, growing with distance. Some sittings print it without the $\\tfrac{1}{2}$; always read the loss as printed.\n\nStep two: steer. The [[gradient]] $\\partial L/\\partial w$ is the loss's slope with respect to a weight — which way the wrongness moves if that weight is nudged up. To shrink wrongness, step against it: $w \\leftarrow w - \\eta \\cdot \\partial L/\\partial w$, the [[learning rate]] $\\eta$ setting the step size. That step is [[gradient descent]].\n\nThe gradient reaches a weight through links — loss → ŷ → z → w — and chained slopes simply MULTIPLY. The recipe every sitting reruns: forward → loss → gradient → update."
+    },
+    {
+      "t": "compare",
+      "q": "True label y = 0, loss $L = \\tfrac{1}{2}(y-\\hat{y})^2$. Compare the damage:",
+      "a": "the loss when the neuron predicts ŷ = 0.9",
+      "b": "the loss when the neuron predicts ŷ = 0.1",
+      "ans": ">",
+      "expl": "½(0.9)² = 0.405 versus ½(0.1)² = 0.005 — confidently wrong costs 81× nearly-right. The square punishes DISTANCE from the truth, hard. One number for wrongness; shrinking it is what training will mean."
+    },
+    {
+      "t": "worked",
+      "h": "Forward, then how wrong",
+      "intro": "Fresh neuron: x = (2, 1), w = (0.5, −1), b = 0.5, true label y = 1, loss $L = \\tfrac{1}{2}(y-\\hat{y})^2$.",
+      "steps": [
+        {
+          "prompt": "$z = w \\cdot x + b =$",
+          "opts": ["0.5", "0 — the dot product alone"],
+          "ans": 0,
+          "reveal": "w·x = (0.5)(2) + (−1)(1) = 0, then ADD THE BIAS: z = 0.5. Dropping b is the papers' favourite planted answer."
+        },
+        {
+          "prompt": "$\\hat{y} = \\sigma(0.5) \\approx$",
+          "opts": ["0.62", "0.38"],
+          "ans": 0,
+          "reveal": "e⁻⁰·⁵ ≈ 0.61, so ŷ = 1/1.61 ≈ 0.62. Sanity: z > 0 forces ŷ above 0.5, so 0.38 is a sign slip."
+        },
+        {
+          "prompt": "$L = \\tfrac{1}{2}(1 - 0.62)^2 \\approx$",
+          "opts": ["0.07", "0.14"],
+          "ans": 0,
+          "reveal": "½ × (0.38)² = ½ × 0.1444 ≈ 0.07. Picking 0.14 means you ignored the printed ½ — hold that thought."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q258"],
+      "q": "A sigmoid neuron takes input x = (1, 0.5, 1) with weights w = (0.5, 1, 0.5) and bias b = 1. Calculate the value of z (correct up to two decimal places).",
+      "eq": "$z = w \\cdot x + b$",
+      "ans": 2.5,
+      "range": [2.47, 2.53],
+      "hints": ["three products, then one more addition"],
+      "expl": "w·x = 0.5 + 0.5 + 0.5 = 1.5, plus the bias: z = **2.50**. If you typed 1.50 you fell into the paper's planted trap — the dot product with the bias forgotten."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q259"],
+      "q": "Same neuron — x = (1, 0.5, 1), w = (0.5, 1, 0.5), b = 1. Compute the value of ŷ (correct up to two decimal places).",
+      "eq": "$\\hat{y} = \\sigma(z) = \\frac{1}{1+e^{-z}}$",
+      "ans": 0.92,
+      "range": [0.89, 0.95],
+      "hints": ["z = 2.5 from the last slide — squash it"],
+      "expl": "ŷ = σ(2.5) = 1/(1 + e⁻²·⁵) = 1/1.082 ≈ **0.92**. Sanity check from the sort drill: z > 0, so anything below 0.5 is a sign slip — 0.08 is σ(−2.5). Forgetting the bias cascades here too: σ(1.5) = 0.82."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q260"],
+      "q": "Same neuron — x = (1, 0.5, 1), w = (0.5, 1, 0.5), b = 1, so ŷ = σ(2.5) = 0.924. The true label is y = 0. Compute the value of loss L (correct up to two decimal places).",
+      "eq": "$L = \\tfrac{1}{2}(y - \\hat{y})^2$",
+      "ans": 0.43,
+      "range": [0.39, 0.45],
+      "expl": "L = ½ × (0 − 0.924)² = ½ × 0.854 ≈ **0.43**. 0.85 is the trap of skipping the ½ — this paper PRINTS it, so use it. The sign inside doesn't matter; the square eats it."
+    },
+    {
+      "t": "worked",
+      "h": "Backward, then the nudge",
+      "intro": "Same fresh neuron: x = (2, 1), w = (0.5, −1), b = 0.5, y = 1, ŷ = 0.62, η = 1. Which way should w₁ move?",
+      "steps": [
+        {
+          "prompt": "$L = \\tfrac{1}{2}(y-\\hat{y})^2$, so $\\frac{\\partial L}{\\partial \\hat{y}} =$",
+          "opts": ["ŷ − y = −0.38", "−2(y − ŷ) = −0.76"],
+          "ans": 0,
+          "reveal": "The printed ½ cancels the square's 2, leaving ŷ − y. No ½ printed? Then the 2 survives. Read the loss as printed."
+        },
+        {
+          "prompt": "chain through the sigmoid: multiply by ŷ(1−ŷ) = 0.62 × 0.38 ≈ 0.24, so $\\frac{\\partial L}{\\partial z} \\approx$",
+          "opts": ["−0.38 × 0.24 ≈ −0.09", "−0.38 + 0.24 = −0.14"],
+          "ans": 0,
+          "reveal": "Chained slopes MULTIPLY — each link scales the signal passing through it."
+        },
+        {
+          "prompt": "z = w₁x₁ + w₂x₂ + b and x₁ = 2, so $\\frac{\\partial L}{\\partial w_1} \\approx$",
+          "opts": ["−0.09 × 2 = −0.18", "−0.09"],
+          "ans": 0,
+          "reveal": "A weight's gradient = ∂L/∂z × its OWN input. Bare −0.09 is the BIAS's gradient — the bias's input is always 1."
+        },
+        {
+          "prompt": "one gradient-descent step: $w_1 \\leftarrow 0.5 - 1 \\times (-0.18) =$",
+          "opts": ["0.68", "0.32"],
+          "ans": 0,
+          "reveal": "Minus a negative: w₁ rises to 0.68 — sensible, since ŷ = 0.62 must climb toward y = 1. That is one full update."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Two sittings, two printed losses. **Tap the one whose gradient keeps a factor 2**: dL/dŷ = −2(y − ŷ).",
+      "a": { "txt": "$L = (y - \\hat{y})^2$", "ok": true },
+      "b": { "txt": "$L = \\tfrac{1}{2}(y - \\hat{y})^2$", "ok": false },
+      "expl": "No ½ printed → the square's 2 survives: dL/dŷ = −2(y − ŷ). With the ½ it cancels to ŷ − y. Both versions appear across sittings and the gradients differ by exactly 2× on the same recipe. First move on any chain question: read the loss as printed."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q15"],
+      "q": "A sigmoid neuron $f(x) = \\frac{1}{1+e^{-(wx+b)}}$ has training example (x, y) = (2, 0.8), evaluated at w = 0 and b = 0. The squared-error loss is $L = \\tfrac{1}{2}(f(x)-y)^2$. Find the value of $\\nabla_w L$ (round to two decimal places).",
+      "ans": -0.15,
+      "range": [-0.17, -0.13],
+      "hints": ["three links: (f − y), then f(1 − f), then x"],
+      "expl": "f = σ(0) = 0.5, so the gradient = (f − y) · f(1−f) · x = (−0.3)(0.25)(2) = **−0.15**. Dropping the sigmoid's own slope gives −0.6; ignoring the printed ½ doubles it to −0.30. Negative gradient means the update will RAISE w — toward the target 0.8."
+    },
+    {
+      "t": "worked",
+      "h": "Finish the job",
+      "intro": "Back to the fresh neuron: x = (2, 1), b = 0.5, η = 1, ∂L/∂z ≈ −0.09, and w₁ already stepped 0.5 → 0.68. Finish the update, then re-run the forward pass.",
+      "steps": [
+        {
+          "prompt": "w₂ = −1 has input x₂ = 1, so w₂ ← −1 − 1 × (−0.09 × 1) =",
+          "opts": ["−0.91", "−1.09"],
+          "ans": 0,
+          "reveal": "Every parameter uses the SAME ∂L/∂z, scaled by its own input — and minus a negative nudges w₂ up too."
+        },
+        {
+          "prompt": "the bias's input is always 1, so b ← 0.5 − 1 × (−0.09) =",
+          "opts": ["0.59", "0.5 — the bias never updates"],
+          "ans": 0,
+          "reveal": "The bias is a learnable parameter and steps like any weight. Updating w but forgetting b is a planted exam slip."
+        },
+        {
+          "prompt": "new forward pass: z = 0.68(2) + (−0.91)(1) + 0.59 =",
+          "opts": ["1.04", "0.5 — z is unchanged"],
+          "ans": 0,
+          "reveal": "1.36 − 0.91 + 0.59 = 1.04. After an update, EVERYTHING is recomputed from scratch."
+        },
+        {
+          "prompt": "ŷ = σ(1.04) ≈ 0.74, so the new $L = \\tfrac{1}{2}(1-0.74)^2 \\approx$",
+          "opts": ["0.03 — down from 0.07", "0.07 — unchanged"],
+          "ans": 0,
+          "reveal": "½ × 0.0676 ≈ 0.03: the loss fell. Forward → loss → gradient → update → forward again — the next two questions grade exactly this loop."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q261"],
+      "q": "The 2025-Jan chain, final part — x = (1, 0.5, 1), w = (0.5, 1, 0.5), b = 1, true label y = 0, loss L = ½(y − ŷ)², so z = 2.5 and ŷ = 0.924. Update the weight vector AND bias once using gradient descent with η = 2, then compute the new loss (correct up to two decimal places).",
+      "ans": 0.4,
+      "range": [0.36, 0.42],
+      "hints": ["∂L/∂z first; each parameter steps by η × ∂L/∂z × its own input", "the new z ≈ 2.08 — run the forward pass again"],
+      "expl": "∂L/∂z = (ŷ−y)·ŷ(1−ŷ) = 0.924 × 0.070 ≈ 0.065; every parameter steps downhill by 2 × 0.065 × its input, so the new z ≈ 2.08. New ŷ = σ(2.08) ≈ 0.89, and new L = ½ × (0.89)² ≈ **0.40**. The loss barely moved despite η = 2 — at z = 2.5 the sigmoid is nearly flat (σ′ ≈ 0.07), so the gradient is tiny: [[saturation]] in action."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q7"],
+      "q": "A content-engagement model uses $\\hat{y} = \\sigma(w^Tx + b)$ with squared-error loss $L = (y-\\hat{y})^2$ — no ½ this time. For input x = (1, 1), true label y = 1, w initialised to (0, 0) and b = 0, compute the loss after ONE gradient-descent update of w and b with η = 1 (correct to two decimal places).",
+      "ans": 0.1,
+      "range": [0.08, 0.12],
+      "hints": ["dL/dŷ = −2(y − ŷ) here — the 2 survives", "after the update: w = (0.25, 0.25), b = 0.25"],
+      "expl": "ŷ = σ(0) = 0.5; ∂L/∂z = −2(0.5) × 0.25 = −0.25, so w → (0.25, 0.25) and b → 0.25, giving new z = 0.75, new ŷ = σ(0.75) ≈ 0.68, and L = (1 − 0.68)² ≈ **0.10**. Keeping a ½ this paper never printed halves every step (w = b = 0.125, L ≈ 0.17) — the 2× flip in the flesh. Updating w but forgetting b is the other planted slip.",
+      "why": {
+        "q": "Quick why-check — the gradient carried a factor 2 because:",
+        "opts": ["the printed loss had no ½ to cancel it", "the learning rate was 1"],
+        "ans": 0,
+        "txt": "exactly — the printed loss decides the factor, every single time."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Slopes predict the future",
+      "text": "One last trick: a slope doesn't just steer — it predicts.\n\nStand at $w_0$ on any smooth curve. You know the height $f(w_0)$ and the slope $f'(w_0)$. For a small step $\\Delta$, the tangent's forecast is $f(w_0+\\Delta) \\approx f(w_0) + f'(w_0)\\Delta$. Want a better guess? Add the curvature term: $+\\,\\tfrac{1}{2}f''(w_0)\\Delta^2$.\n\nThat is the [[Taylor approximation]] — the same slope idea, pointed at the future. And it is a local promise: superb near $w_0$, nonsense far away, because the tangent line keeps going straight where the curve turns.\n\nDeep learning leans on this constantly — it is how you reason about what the loss will do one step ahead."
+    },
+    {
+      "t": "worked",
+      "h": "Fortune-telling with a slope",
+      "intro": "Fresh function: $f(w) = e^w$ near $w_0 = 0$ — handy because $f'(w) = e^w$ and $f''(w) = e^w$ too.",
+      "steps": [
+        {
+          "prompt": "the guess starts at the point's own height: f(0) =",
+          "opts": ["1", "0"],
+          "ans": 0,
+          "reveal": "e⁰ = 1. Zeroth order: just the value where you stand."
+        },
+        {
+          "prompt": "add the tangent: f′(0) = 1, so f(0.1) ≈ 1 + 1×(0.1) = 1.1. The true e⁰·¹ = 1.105, so the line is —",
+          "opts": ["off by only 0.005 — slopes forecast nearby", "hopeless"],
+          "ans": 0,
+          "reveal": "First order: value + slope × step. Near the point, the tangent almost IS the function."
+        },
+        {
+          "prompt": "refine with curvature: f″(0) = 1, so add ½ f″(0) Δ² = ½(1)(0.1)² =",
+          "opts": ["0.005 — landing exactly on 1.105", "0.01"],
+          "ans": 0,
+          "reveal": "Second order: + ½f″Δ². Each Taylor term is the next derivative at the point, divided by the factorial."
+        }
+      ]
+    },
+    {
+      "t": "worked",
+      "h": "The sign trap",
+      "intro": "Second run, new function: $f(w) = \\ln(1+2w)$ at $w_0 = 0$. The signs are where the marks die.",
+      "steps": [
+        {
+          "prompt": "f(0) = ln(1) =",
+          "opts": ["0", "1"],
+          "ans": 0,
+          "reveal": "The zeroth term can vanish — that does NOT make the whole answer 0; the derivative terms are still coming."
+        },
+        {
+          "prompt": "chain rule on ln(1+2w): f′(0) =",
+          "opts": ["2", "1"],
+          "ans": 0,
+          "reveal": "f′(w) = 2/(1+2w) — the inside's derivative 2 rides on top — so f′(0) = 2."
+        },
+        {
+          "prompt": "differentiate $f'(w) = 2(1+2w)^{-1}$ once more: f″(0) =",
+          "opts": ["−4", "+4"],
+          "ans": 0,
+          "reveal": "The −1 power comes down as a MINUS: f″ = −4(1+2w)⁻². Every ln curves downward, so its f″ must be negative — check that sign before any option."
+        },
+        {
+          "prompt": "assemble: $0 + 2w + \\frac{-4}{2!}w^2 =$",
+          "opts": ["2w − 2w²", "2w + 2w²"],
+          "ans": 0,
+          "reveal": "Divide f″ by 2! and KEEP its sign — a log's w² term is always negative."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q49"],
+      "q": "Let $\\mathcal{L}(w) = \\ln(1+w)$. Using $\\mathcal{L}(w) \\approx \\mathcal{L}(w_0) + \\frac{\\mathcal{L}'(w_0)}{1!}(w-w_0) + \\frac{\\mathcal{L}''(w_0)}{2!}(w-w_0)^2$, find the quadratic Taylor approximation of $\\mathcal{L}(w)$ at $w_0 = 0$.",
+      "opts": ["$0$", "$w - \\frac{w^2}{2}$", "$w + \\frac{w^2}{2}$", "$-\\infty$"],
+      "ans": 1,
+      "hints": ["L(0), L′(0), L″(0) — three numbers, then substitute"],
+      "expl": "L(0) = ln 1 = 0, L′ = 1/(1+w) → 1, L″ = −1/(1+w)² → −1, so 0 + w − w²/2. **w + w²/2** is the sign slip: differentiating (1+w)⁻¹ brings down a −1, and ln(1+w) curves downward, so the w² term must be negative. Answering 0 is stopping at the zeroth term — the derivatives never got used."
+    },
+    {
+      "t": "compare",
+      "q": "Near its centre the sigmoid's tangent guess is $\\sigma(z) \\approx \\tfrac{1}{2} + \\tfrac{z}{4}$. Way out at z = 4, compare:",
+      "a": "the tangent's guess: ½ + 4/4",
+      "b": "the true σ(4)",
+      "ans": ">",
+      "expl": "The line says 1.5; the truth is σ(4) ≈ 0.98, because the sigmoid can never leave (0, 1) — its tangent line doesn't know that. Taylor is a local promise: superb near z = 0, increasingly wrong as |z| grows. That gap is exactly what the papers test."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q12"],
+      "q": "Let $\\sigma(z) = \\frac{1}{1+e^{-z}}$ be the sigmoid activation function. Which of the following statements are true? (select all)",
+      "opts": [
+        "Using the first-order approximation $e^{-z} \\approx 1 - z$, the sigmoid near $z = 0$ can be approximated as $\\sigma(z) \\approx \\tfrac{1}{2} + \\tfrac{z}{4}$",
+        "The derivative of the sigmoid function at $z = 0$ is $\\tfrac{1}{4}$",
+        "The first-order Taylor approximation implies the sigmoid function is exactly linear for all values of $z$",
+        "As $|z|$ becomes very large, the linear approximation obtained from the Taylor series becomes increasingly inaccurate",
+        "The smooth differentiability of the sigmoid enables gradient-based learning, unlike the hard-threshold perceptron"
+      ],
+      "ans": [0, 1, 3, 4],
+      "expl": "Everything except 'exactly linear' — Taylor is local, and a bounded S-curve cannot be a line. You computed the rest yourself: σ′(0) = ¼, the tangent ½ + z/4, the z = 4 blow-up. The last true option is this whole chapter in one line: smooth means slopes, and slopes mean learning. **Partial marking**: a missed true or an extra false both cost — judge each statement on its own."
+    }
+  ]
+}

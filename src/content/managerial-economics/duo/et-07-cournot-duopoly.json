@@ -1,0 +1,357 @@
+{
+  "id": "me-et-cournot-duopoly",
+  "title": "Two firms, one price",
+  "sub": "reaction function · symmetry · benchmark ladder",
+  "marks": "13 marks bank-wide · asked in 3 of 5 papers",
+  "glyph": "⚔️",
+  "appearances": 13,
+  "terms": ["duopoly", "Cournot competition", "reaction function", "Nash equilibrium"],
+  "gloss": {
+    "duopoly": ["DUOPOLY — a market with exactly two sellers", "Two firms share one demand curve; each one's output moves the same, single price."],
+    "Cournot competition": ["COURNOT COMPETITION — both firms choose QUANTITIES simultaneously", "No peeking: each picks its own output treating the rival's output as a fixed number."],
+    "reaction function": ["REACTION FUNCTION — your best output for EACH possible rival output", "A reply rule, not a number: Q₁ = 27 − Q₂/2 style. The more they make, the less you should."],
+    "Nash equilibrium": ["NASH EQUILIBRIUM — each firm already best-replying to the other", "Nobody can earn more by changing alone, so nobody moves. Same idea as Quiz-2's matrix games."],
+    "marginal revenue": ["MARGINAL REVENUE (MR) — the revenue the NEXT unit brings in", "Less than the price: your extra unit also shaves the price on all your earlier units."],
+    "marginal cost": ["MARGINAL COST (MC) — the cost of the next unit; here constant and equal to AC", "A flat cost line: every unit costs the same, and there is no fixed cost anywhere."],
+    "monopoly": ["MONOPOLY — one seller owns the whole demand curve", "Sets MR = MC on the entire market; the top rung of the price ladder."],
+    "perfect competition": ["PERFECT COMPETITION — so many sellers that price is driven down to MC", "The bottom rung: P = MC, the biggest output, zero margin."]
+  },
+  "scenarios": {
+    "MKT53": "**2025-Jan:** two firms, each with constant **AC = MC = \\$5**. Market demand: **Q₁ + Q₂ = 53 − P** (inverse: P = 53 − Q₁ − Q₂). The firms compete as per [[Cournot competition]] — simultaneous quantity choice.",
+    "MKT53M": "**2025-May — the same market through a different door:** first a [[monopoly]] with **AC = MC = \\$5** faces **Q = 53 − P**; then a second identical firm enters and the two compete as per [[Cournot competition]]: **Q₁ + Q₂ = 53 − P**.",
+    "MKT70": "**2026-Jan rerun** (context restated in full from the official solutions): two firms, **AC = MC = \\$10** each, market demand **Q₁ + Q₂ = 70 − P**, [[Cournot competition]]. Each blank's tiny figure carries only its ask — Q₁*, Q₂*, P*, π₁ or π₂."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you and one rival sell the same masala chai. The rival suddenly DOUBLES their output. Your best response?",
+      "opts": [
+        "make LESS — their flood is dragging the one market price down",
+        "make MORE — match them or lose the market"
+      ],
+      "ans": 0,
+      "expl": "Every extra rival cup lowers the single price your cups also sell at, so some of your cups stop being worth brewing — the best reply is to CUT BACK, by half a unit per rival unit, as this lesson proves. The match-them instinct is exactly what the exam's wrong blanks monetise."
+    },
+    {
+      "t": "story",
+      "title": "One market, two throttles",
+      "text": "A [[monopoly]] owned its whole demand curve — Quiz-2 taught you its MR = MC move. Now split the market: TWO firms, one product, ONE price — a [[duopoly]] — and the price listens only to the TOTAL output. Your rival's units crowd your price.\n\nIn [[Cournot competition]] both firms pick quantities at the same moment, so all you can do is choose YOUR output treating theirs as a fixed number. Then run the monopolist's move on what is left: your own [[marginal revenue]] falls twice as fast in your own units — the rival's enter once — and MR = [[marginal cost]] hands you not a number but a rule: a [[reaction function]], one best reply for every rival output.\n\nThree papers, thirteen marks, one machine.",
+      "graph": {
+        "nodes": [
+          { "id": "M", "x": 0, "y": 0, "h": "rival at 0 → you = the monopoly output" },
+          { "id": "↓", "x": 3, "y": 3, "h": "more rival → less you" },
+          { "id": "0", "x": 6, "y": 6, "h": "rival floods → you quit" }
+        ],
+        "edges": ["M-↓", "↓-0"]
+      }
+    },
+    {
+      "t": "chunks",
+      "hint": "Fresh market: two firms, ₹9 cost each. **Tap the piece firm 1 must treat as fixed while it optimises.**",
+      "pre": "P =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "63", "ok": false },
+        { "txt": "-\\; Q_1", "ok": false },
+        { "txt": "-\\; Q_2", "ok": true }
+      ],
+      "expl": "Q₂ is the rival's dial: in [[Cournot competition]] you optimise holding it fixed, like a number someone else already wrote down. Your own Q₁ you control; the 63 nobody controls. 'Rival frozen' is the entry ticket to the reply rule."
+    },
+    {
+      "t": "worked",
+      "h": "Your reply rule",
+      "intro": "Fresh [[duopoly]]: $P = 63 - Q_1 - Q_2$, both firms at **AC = MC = ₹9**. Build firm 1's best reply.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "One more of YOUR units shaves the price — the lost revenue lands on:",
+          "opts": ["\\text{your own units: } MR_1 = 63 - 2Q_1 - Q_2", "\\text{everyone's units: } MR_1 = 63 - 2Q_1 - 2Q_2"],
+          "ans": 0,
+          "reveal": "Your revenue holds only your units, so your own Q₁ doubles (own-price damage) while the rival's Q₂ enters once, as scenery."
+        },
+        {
+          "prompt": "Set [[marginal revenue]] = [[marginal cost]]: $63 - 2Q_1 - Q_2 = 9$ ⇒",
+          "opts": ["2Q_1 = 54 - Q_2", "2Q_1 = 54 + Q_2"],
+          "ans": 0,
+          "reveal": "So Q₁ = 27 − Q₂/2 — a RULE, one best reply per rival output. That is the [[reaction function]]."
+        },
+        {
+          "prompt": "The rival commits to 8. Your best reply:",
+          "opts": ["27 - 4 = 23", "27 - 8 = 19"],
+          "ans": 0,
+          "reveal": "Halve the rival FIRST, then subtract. Skipping the halving is the exam's single richest slip."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same rule, $Q_1 = 27 - Q_2/2$. **Fill firm 1's replies.**",
+      "cols": ["rival's Q₂", "your best Q₁"],
+      "rows": [
+        ["0", "27"],
+        ["10", { "ans": 22 }],
+        ["18", { "ans": 18 }],
+        ["54", "0"]
+      ],
+      "bank": ["22", "18", "44", "36"],
+      "expl": "Halve, then subtract: 27 − 5 = 22 and 27 − 9 = 18. The 44 chip is 54 − 10, the un-halved read. And stare at the (18, 18) row: if the rival makes 18, your best answer is ALSO 18 — remember it."
+    },
+    {
+      "t": "story",
+      "title": "The point where nobody moves",
+      "text": "Your rival is no statue — they own a [[reaction function]] too, the mirror of yours. Draw both reply lines in one picture (below).\n\nExactly ONE point sits on BOTH lines: there, each firm is already making its best reply to the other, so neither gains by moving alone. That is a [[Nash equilibrium]] — Quiz-2's matrix idea, now in smooth quantities.\n\nFinding it is two lines of algebra, and a shortcut kills one of them: identical twins must end identical, so set Q₁ = Q₂ before solving. Then the price comes from the TOTAL output, and profit is margin × your own units. Every blank on all three papers is one of those three reads.",
+      "graph": {
+        "nodes": [
+          { "id": "R₁", "x": 0, "y": 0, "h": "firm 1's reply line" },
+          { "id": "a", "x": 3, "y": 6 },
+          { "id": "R₂", "x": 0, "y": 3, "h": "firm 2's reply line" },
+          { "id": "b", "x": 6, "y": 6 },
+          { "id": "⭐", "x": 2, "y": 4, "h": "both already best-replying — nobody moves" }
+        ],
+        "edges": ["R₁-a", "R₂-b"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Solve the crossing",
+      "intro": "Both fresh reply rules: $Q_1 = 27 - Q_2/2$ and $Q_2 = 27 - Q_1/2$. Find the point where both hold.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Identical twins end identical — set $Q_1 = Q_2 = q$ in $q = 27 - q/2$ ⇒",
+          "opts": ["1.5q = 27 \\Rightarrow q = 18", "q = 27 \\text{ — the halving cancels}"],
+          "ans": 0,
+          "reveal": "Bring q/2 across: 1.5q = 27, so 18 each. 27 is the MONOPOLY output — the rival-quit end of your reply line, not a shared market."
+        },
+        {
+          "prompt": "The price — demand eats the TOTAL: $P = 63 - (18 + 18)$ =",
+          "opts": ["27", "45 = 63 - 18"],
+          "ans": 0,
+          "reveal": "One market, one price: 63 − 36 = 27. Your own 18 alone prices nothing."
+        },
+        {
+          "prompt": "Firm 1's profit at P = 27, cost ₹9:",
+          "opts": ["(27 - 9) \\times 18 = 324", "27 \\times 18 = 486"],
+          "ans": 0,
+          "reveal": "Margin × own units: 18 × 18 = 324. 486 is only revenue — the ₹162 cost bill still has to leave."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q271"],
+      "scenario": "MKT53",
+      "q": "Find the equilibrium quantity for firm 1, Q₁* = ______",
+      "ans": 16,
+      "expl": "MR₁ = 53 − 2Q₁ − Q₂ = 5 gives the reply rule Q₁ = 24 − Q₂/2; twins ⇒ 1.5Q₁ = 24 → **16**, the shortcut (53 − 5)/3. **24** is the forgot-to-halve answer — the monopoly output, your reply line's rival-quit end."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q272"],
+      "scenario": "MKT53",
+      "q": "Find the equilibrium quantity for firm 2, Q₂* = ______",
+      "ans": 16,
+      "expl": "Same demand, same \\$5 cost, same moment of choice — nothing distinguishes the twins, so **16** again. Audit: 24 − 16/2 = 16 — each already best-replies to the other, the [[Nash equilibrium]] condition sealed."
+    },
+    {
+      "t": "contrast",
+      "hint": "The fresh market again, settled at 18 + 18. **Tap the price demand actually charges.**",
+      "a": { "txt": "27 — read at the market total, 36", "ok": true },
+      "b": { "txt": "45 — read at your own 18", "ok": false },
+      "expl": "The demand curve never learns whose units are whose: P = 63 − 36 = 27. Reading it at one firm's 18 invents a private price of 45 that no buyer pays — on the exam's 53 − P market the same slip prints 37, a named grave in the official solutions."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q273"],
+      "scenario": "MKT53",
+      "q": "Find the equilibrium price, P* = ______",
+      "ans": 21,
+      "unit": "\\$",
+      "expl": "P = 53 − (16 + 16) = **21**. 37 = 53 − 16 plugs one firm's output — the market has no private prices; both firms' units crowd the same demand. Margin on each unit: 21 − 5 = 16 — hold it."
+    },
+    {
+      "t": "chunks",
+      "hint": "A student finishes the fresh market's profit. **Tap the wrong line.**",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "\\text{revenue} = 27 \\times 18 = 486", "ok": false },
+        { "txt": "\\text{cost} = 9", "ok": true },
+        { "txt": "\\pi_1 = 486 - 9 = 477", "ok": false }
+      ],
+      "expl": "₹9 is the cost of ONE unit — the bill is 9 × 18 = 162, so π₁ = 486 − 162 = 324, matching (27 − 9) × 18. The 477 line follows honestly from the broken cost line above it. Margin × units skips the whole detour."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q274"],
+      "scenario": "MKT53",
+      "q": "Find the equilibrium profit for firm 1, π₁ = ______",
+      "ans": 256,
+      "unit": "\\$",
+      "expl": "(21 − 5) × 16 = **256** — margin and units both land on 16, so the square. Revenue route agrees: 336 − 80 = 256. 512 is the two firms together; the blank names firm 1 alone."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q275"],
+      "scenario": "MKT53",
+      "q": "Find the equilibrium profit for firm 2, π₂ = ______",
+      "ans": 256,
+      "unit": "\\$",
+      "expl": "Symmetric twins at one price ⇒ **256** again. Any answer with π₂ ≠ π₁ means a first mover crept in — that is Stackelberg's sequential world, where the follower keeps only 144. Simultaneous and identical means equal."
+    },
+    {
+      "t": "story",
+      "title": "The ladder",
+      "text": "The examiners' favourite audit is a ladder. Same demand, same cost, three structures: a [[monopoly]] squeezes output hardest and charges the top price; [[perfect competition]] floods the market until P = MC; your Cournot pair sits STRICTLY between on both dials.\n\n2025-May climbs it explicitly: the same 53 − P market opens under a monopolist, then a twin enters, and the last blank wants the DIFFERENCE — the monopolist's π minus ONE duopolist's π. Two rungs, one subtraction.\n\nSo any Cournot answer landing outside its rung — total below the monopoly quantity or above the competitive one, price outside the MC-to-monopoly band — is wrong before you re-check a single line of algebra.",
+      "graph": {
+        "nodes": [
+          { "id": "🅜", "x": 1, "y": 1, "h": "monopoly — least Q, top P" },
+          { "id": "🅒", "x": 3, "y": 3, "h": "Cournot pair — between" },
+          { "id": "🅟", "x": 5, "y": 5, "h": "perfect competition — most Q, P = MC" }
+        ],
+        "edges": ["🅜>🅒", "🅒>🅟"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Climb the ladder",
+      "intro": "Fresh market once more, but ONE firm owns it: $P = 63 - Q$, MC = ₹9. Then compare rungs.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "[[monopoly]]: MR doubles the slope on the WHOLE market, $63 - 2Q = 9$ ⇒",
+          "opts": ["Q = 27,\\; P = 63 - 27 = 36", "Q = 54,\\; P = 9"],
+          "ans": 0,
+          "reveal": "27 at ₹36 — the top rung. The 54-at-₹9 pair is the BOTTOM rung, [[perfect competition]]'s P = MC."
+        },
+        {
+          "prompt": "Monopoly profit:",
+          "opts": ["(36 - 9) \\times 27 = 729", "36 \\times 27 = 972"],
+          "ans": 0,
+          "reveal": "Margin 27 × units 27 = 729. Constant AC = MC means no fixed cost hides anywhere."
+        },
+        {
+          "prompt": "The May-style ask — monopolist's π minus ONE Cournot firm's π:",
+          "opts": ["729 - 324 = 405", "729 - 648 = 81"],
+          "ans": 0,
+          "reveal": "One firm's 324, not the industry's 648. Read WHOSE π the blank names before you subtract."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Fresh market, all three rungs. **Fill the ladder.**",
+      "cols": ["structure", "total Q", "P"],
+      "rows": [
+        ["monopoly", "27", "36"],
+        ["Cournot duopoly", { "ans": 36 }, { "ans": 27 }],
+        ["perfect competition (P = MC)", "54", { "ans": 9 }]
+      ],
+      "bank": ["36", "27", "9", "45"],
+      "expl": "Quantity climbs 27 → 36 → 54 while price falls 36 → 27 → 9 — the [[duopoly]] strictly between on both dials, which is your five-second audit for every Cournot answer. (Cute coincidence on this market: the duopoly's total and price swap the monopoly's two digits.)"
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q335"],
+      "scenario": "MKT53M",
+      "q": "Find the equilibrium quantity for BOTH firms together, Q₁* + Q₂* = ______",
+      "ans": 32,
+      "expl": "The ask-figure sums: 16 + 16 = **32**. 16 is one firm alone; 24 is the monopoly/cartel rung; 48 the competitive flood — the ladder's other rungs, each a planted slip in the official solution."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q336"],
+      "scenario": "MKT53M",
+      "q": "Find the equilibrium price for both of these firms, P* = ______",
+      "ans": 21,
+      "unit": "\\$",
+      "expl": "Same market, same maths: P = 53 − 32 = **21**, and the ladder holds: 29 (monopoly) > 21 > 5 (P = MC). 17 is the Stackelberg price — sequential moves, not this question."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q337"],
+      "scenario": "MKT53M",
+      "q": "Find the difference in profit of one firm compared to the monopolist case, π_monopolist − π₁ = ______",
+      "ans": 320,
+      "unit": "\\$",
+      "expl": "Top rung first: MR = 53 − 2Q = 5 → Q = 24 at P = 29, so π = 24 × 24 = 576; one Cournot firm keeps 256; **576 − 256 = 320**. 64 = 576 − 512 compares the whole INDUSTRY — the figure names one firm's π₁. Sign positive, exactly as π_monopolist − π₁ is written."
+    },
+    {
+      "t": "story",
+      "title": "Same machine, new dials",
+      "text": "2026-Jan reruns the identical question set with two new dials: demand Q₁ + Q₂ = 70 − P, cost AC = MC = 10. (On the paper, each blank shows only its tiny ask — Q₁*, P*, π₁ … — so the context above is restated in full; the numbers never change between blanks.)\n\nSo compress the machine into one pocket formula. With P = a − Q and cost c: each firm makes (a − c)/3, the price is c + (a − c)/3, and each firm's profit is the SQUARE of (a − c)/3 — margin and per-firm output land on the same number.\n\nHere a − c = 60. Five blanks, one substitution — timed run, the recipe is already yours.",
+      "graph": {
+        "nodes": [
+          { "id": "a−c", "x": 0, "y": 3, "h": "one number to extract" },
+          { "id": "÷3", "x": 2, "y": 3, "h": "each firm's Q" },
+          { "id": "+c", "x": 4, "y": 3, "h": "the price" },
+          { "id": "²", "x": 6, "y": 3, "h": "each firm's π" }
+        ],
+        "edges": ["a−c>÷3", "÷3>+c", "÷3>²"]
+      }
+    },
+    { "t": "speedintro" },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q6"],
+      "scenario": "MKT70",
+      "q": "Equilibrium quantity for firm 1, Q₁* = ______",
+      "ans": 20,
+      "speed": true,
+      "expl": "(70 − 10)/3 = **20**. Forgetting to halve the reply — or letting the rival vanish — gives 30: the monopoly/cartel total (and the Stackelberg leader's output), never a Cournot twin's."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q7"],
+      "scenario": "MKT70",
+      "q": "Equilibrium quantity for firm 2, Q₂* = ______",
+      "ans": 20,
+      "speed": true,
+      "expl": "Twins: **20** again, and the audit holds — 30 − 20/2 = 20, each already best-replying. Asymmetric pairs like 30/15 belong to Stackelberg's sequential world."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q8"],
+      "scenario": "MKT70",
+      "q": "Equilibrium price, P* = ______",
+      "ans": 30,
+      "unit": "\\$",
+      "speed": true,
+      "expl": "P = 70 − (20 + 20) = **30**, and the ladder holds: 40 (monopoly) > 30 > 10 (P = MC). 50 = 70 − 20 reads demand at one firm's output — no such price exists."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q9"],
+      "scenario": "MKT70",
+      "q": "Equilibrium profit for firm 1, π₁ = ______",
+      "ans": 400,
+      "unit": "\\$",
+      "speed": true,
+      "expl": "(30 − 10) × 20 = **400** = 20² — margin equals per-firm output, so the square. Revenue route agrees: 600 − 200 = 400."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q10"],
+      "scenario": "MKT70",
+      "q": "Equilibrium profit for firm 2, π₂ = ______",
+      "ans": 400,
+      "unit": "\\$",
+      "speed": true,
+      "expl": "Symmetry seals **400** for firm 2 as well — π₂ ≠ π₁ would mean a first mover crept in (Stackelberg: 450 leader, 225 follower). Same machine, five marks banked."
+    }
+  ]
+}

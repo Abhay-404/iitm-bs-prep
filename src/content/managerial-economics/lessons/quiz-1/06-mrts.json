@@ -1,0 +1,194 @@
+{
+  "id": "q1-l6-mrts",
+  "title": "MRTS — the isoquant slope",
+  "exam": "Quiz-1",
+  "week": 5,
+  "order": 6,
+  "marksPerSitting": 0.2,
+  "recurs": "1/5",
+  "concept": "mrts",
+  "prereqs": ["q1-l5-technology-families"],
+  "glossary": [
+    {
+      "term": "isoquant",
+      "gloss": "A line joining every input combination that makes the same output."
+    },
+    {
+      "term": "isocost",
+      "gloss": "A line joining every input combination that costs the firm the same."
+    },
+    {
+      "term": "marginal product",
+      "gloss": "The extra output from one more unit of an input, everything else unchanged."
+    },
+    {
+      "term": "diminishing MRTS",
+      "gloss": "Each extra worker lets you release less capital than the worker before did."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "big": "0.2",
+      "visual": "isoquant-isocost",
+      "text": "Worth a fifth of a mark on its own. Learn it anyway: it is the hinge of cost minimisation, the very next lesson, which is worth **7.2**."
+    },
+    {
+      "kind": "formula",
+      "lead": "Start from the piece you already have: [marginal product](g). The $\\partial$ sign just means \"change in\".",
+      "tex": "MP_L = \\frac{\\partial q}{\\partial L}",
+      "where": [
+        {
+          "sym": "MP",
+          "say": "marginal product",
+          "means": "the extra output one more unit of that input brings in"
+        },
+        {
+          "sym": "q",
+          "say": "output",
+          "means": "how much the firm makes in total"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "the people input: workers, or hours of work"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "the machine input: machines, tools, hours of equipment"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "$MP_L$ is the extra output from one more:",
+      "options": ["Worker", "Machine"],
+      "answer": 0,
+      "why": "The little letter underneath names the input you added. $MP_K$ would be one more machine instead."
+    },
+    {
+      "kind": "formula",
+      "lead": "**MRTS** is short for **marginal rate of technical substitution** — the swap rate that leaves output unchanged.",
+      "tex": "MRTS_{L,K} = \\frac{MP_L}{MP_K}",
+      "where": [
+        {
+          "sym": "MRTS",
+          "say": "the swap rate",
+          "means": "how much capital you can drop when you add one more worker"
+        },
+        {
+          "sym": "MP",
+          "say": "marginal product",
+          "means": "extra output from one more unit of that input"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "workers — named first, so labour's marginal product goes on top"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "machines — named second, so capital's marginal product sits underneath"
+        }
+      ]
+    },
+    {
+      "kind": "teach",
+      "visual": "isoquant-isocost",
+      "text": "That same number is the **steepness of the [isoquant](g)**. Walking along the curve you are trading one input for the other, and the swap rate is how steep the walk is."
+    },
+    {
+      "kind": "check",
+      "prompt": "\"MRTS of labour for capital\" — whose marginal product goes on top?",
+      "options": ["Labour's", "Capital's"],
+      "answer": 0,
+      "why": "The input named first is the one you are adding, and its marginal product sits upstairs in the fraction."
+    },
+    {
+      "kind": "formula",
+      "lead": "Same equation, rearranged for whichever letter the paper leaves blank.",
+      "tex": "MP_K = \\frac{MP_L}{MRTS_{L,K}}",
+      "where": [
+        {
+          "sym": "MP",
+          "say": "marginal product",
+          "means": "extra output from one more unit of that input"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "machines — here it is the unknown you are solving for"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "workers — here its marginal product is given to you"
+        },
+        {
+          "sym": "MRTS",
+          "say": "the swap rate",
+          "means": "machines given up per extra worker, output unchanged"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "$MP_L = 50$ and $MRTS_{L,K} = 1/4$. Then $MP_K$ is:",
+      "options": ["$200$", "$12.5$"],
+      "answer": 0,
+      "why": "$1/4 = 50/MP_K$, so $MP_K = 50 \\times 4 = 200$. Multiplying instead of dividing is what gives 12.5."
+    },
+    {
+      "kind": "trap",
+      "text": "That answer is typed into a blank, so 12.5 is never printed as an option to reject. Check it on the [isoquant](g): with $MP_K$ at 12.5, the quarter machine-hour you drop loses far less than the worker adds. Output jumps."
+    },
+    {
+      "kind": "formula",
+      "lead": "The bridge to the next lesson: the cheapest input mix is where the two swap rates meet.",
+      "tex": "MRTS_{L,K} = \\frac{w}{r}",
+      "where": [
+        {
+          "sym": "MRTS",
+          "say": "the technology's swap rate",
+          "means": "machines you can drop per extra worker, output unchanged"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "workers — the input named first, so it goes on top"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "machines — the input named second, so it goes underneath"
+        },
+        {
+          "sym": "w",
+          "say": "the wage",
+          "means": "what one unit of labour costs the firm to hire"
+        },
+        {
+          "sym": "r",
+          "say": "the rental rate",
+          "means": "what one unit of capital costs the firm to rent"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "The cheapest mix sits where the [isoquant](g) and the [isocost](g) line:",
+      "options": ["Cross each other", "Just touch"],
+      "answer": 1,
+      "why": "Touching means the two slopes are equal — the swap rate the technology offers matches the one the market charges."
+    },
+    {
+      "kind": "reveal",
+      "front": "Why does a 0.2-mark idea get a lesson of its own?",
+      "back": "Because you have just built the whole of cost minimisation. Flip that last fraction to $r/w$ and every question in the next lesson goes wrong — and those are worth 7.2 marks.",
+      "visual": "isoquant-isocost"
+    },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2026-jan-q19" }
+  ]
+}

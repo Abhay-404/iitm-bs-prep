@@ -1,0 +1,167 @@
+{
+  "id": "me-q1-boss",
+  "title": "Quiz-1 boss run",
+  "sub": "255,000 adds · empty threat · axes flip · MRTS audit · MC=ATC · p+q · 4Q vs 2Q · respectively · CES squares · knife-edge zero",
+  "marks": "the signature traps of all 5 sittings",
+  "glyph": "🏆",
+  "appearances": 16,
+  "terms": [],
+  "gloss": {
+    "SPE": ["SPE — Subgame Perfect Equilibrium: strategies that are best at EVERY node, even nodes never reached", "A plan that survives checking every branch — no empty threats allowed."],
+    "Nash equilibrium": ["NASH EQUILIBRIUM — no player gains by changing strategy alone", "Everyone's move is a best reply — but it may quietly rest on a threat nobody would ever carry out."],
+    "MRTS": ["MRTS — marginal rate of technical substitution = MPL ÷ MPK", "The swap rate between workers and machines that keeps output unchanged."],
+    "bang per buck": ["BANG PER BUCK — marginal product ÷ input price: MPL/w or MPK/r", "The extra output your last rupee buys from each input — the fair judge when MPs differ."],
+    "knife-edge": ["KNIFE-EDGE — bang per buck exactly EQUAL on both inputs: every bundle on the isoquant costs the same", "The minimum cost is unique, the input mix is not — the paper then picks a corner by convention."],
+    "corner solution": ["CORNER SOLUTION — the cheapest bundle sits at an END of the isoquant: one input only, the other at zero", "No mixing: all-in on one input, a hard 0 for the other."]
+  },
+  "scenarios": {
+    "OWN": "You own and manage your own business, deciding whether to **continue next year or close**. Staying requires **£100,000** for workers' services and **£80,000** for supplies — both avoidable if you close — plus **80 hours** of your time every week. Your best alternative: working the same number of hours in a corporation for **£75,000** per year.",
+    "ENTRY": "A firm (player 1) weighs entering an industry with one incumbent (player 2). Player 1 picks **E** (enter) or **N** (not enter); after E, player 2 picks **A** (accommodate) or **F** (fight a price war). Ordinal payoffs (**2** = best, **1** = middle, **0** = worst) as (P1, P2): N → (**1, 2**) · E,A → (**2, 1**) · E,F → (**0, 0**).",
+    "ROBIN_J": "Consider two goods, coconut and fish, with prices **Pc = 20** and **Pf = 10**. Robin has an income **I = 1000** and consumes only these two goods. His budget line is plotted taking **fish on the Y-axis** (coconut on the X-axis).",
+    "ROBIN_M": "Robin again, new sitting: prices **Pc = 10**, **Pf = 40**; income **I = 1000**. His budget line is now plotted with **coconut on the Y-axis** (fish on the X-axis).",
+    "M26B": "The short-run cost function of a company: **TC = 300 + 25Q + 2Q²**, where Q is the number of units produced.",
+    "AIRFRAME": "Airframe production follows the CES function $Q = (L^{0.5} + K^{0.5})^2$. Labour costs **\\$10** per unit and capital costs **\\$1** per unit."
+  },
+  "slides": [
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q8"],
+      "scenario": "OWN",
+      "q": "What is the opportunity cost of continuing the business over the next year?",
+      "opts": ["75,000", "180,000", "255,000", "105,000"],
+      "ans": 2,
+      "expl": "Staying sacrifices both piles: explicit 100,000 + 80,000 = 180,000, plus the implicit 75,000 salary = **255,000**. The bait, 105,000 = 180,000 − 75,000, is arithmetic with no economic meaning — the piles add, never net. Alone, 75,000 or 180,000 is half the sacrifice."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q164"],
+      "scenario": "ENTRY",
+      "graph": {
+        "nodes": [
+          { "id": "P1", "x": 0, "y": 1 },
+          { "id": "N", "x": 2, "y": 0, "h": "(1, 2)" },
+          { "id": "P2", "x": 2, "y": 2 },
+          { "id": "A", "x": 4, "y": 1, "h": "(2, 1)" },
+          { "id": "F", "x": 4, "y": 3, "h": "(0, 0)" }
+        ],
+        "edges": ["P1>N", "P1>P2", "P2>A", "P2>F"],
+        "start": "P2"
+      },
+      "q": "What is the subgame perfect equilibrium in this game?",
+      "opts": ["(N, F)", "(E, A)", "Both (N, F) and (E, A)", "None"],
+      "ans": 1,
+      "hints": ["Start at player 2's node — the entry is already history there"],
+      "expl": "At player 2's node A pays 1 and F pays 0, so the fight never happens; folding back, E gives player 1 a payoff of 2 > 1 → **(E, A)**. (N, F) IS a [[Nash equilibrium]] — the threat is never tested — but it breaks at the after-entry node, so 'Both' catches whoever stops at Nash. 'None' fails too: a finite tree with no ties always yields an [[SPE]], and here it is unique."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q178", "managerial-economics-quiz-1-2026-jan-q16"],
+      "scenario": "ROBIN_J",
+      "q": "If keeping income unchanged, price of the coconut is halved, what will be the new slope of the budget line?",
+      "opts": ["-2", "+1", "-1", "+2"],
+      "ans": 2,
+      "hints": ["Fish owns the Y-axis here — Pc sits on TOP of the fraction"],
+      "expl": "New Pc = 10, so slope = −Pc/Pf = −10/10 = **−1**: halving the numerator price halves |slope|, 2 → 1, a flatter line. −2 is the OLD slope, ignoring the news; +1 has the size right but budget lines never rise. Pc sits on top of the fraction, not underneath."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q16"],
+      "scenario": "ROBIN_M",
+      "q": "If, keeping income unchanged, the price of the coconut is halved, the new slope of the budget line is",
+      "opts": ["-2", "+2", "-8", "+8"],
+      "ans": 2,
+      "hints": ["The axes flipped this sitting — Pc is the DIVISOR now"],
+      "expl": "Coconut owns the Y-axis here, so slope = −Pf/Pc = −40/5 = **−8**: halving the Y-good's price DOUBLES |slope| and the line steepens. −2 is the reflex answer that halves the slope instead of the price — the axes flipped since the last sitting, and the divisor flipped with them. +8 has the size right and the sign impossible."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-jan-q19"],
+      "q": "The MPL in the production of chips is **50 kg** of chips per hour. The [[MRTS]] of hours of labour for hours of machine capital is **1/4**. What is the MPK, in kg per hour? (only write the number)",
+      "ans": 200,
+      "hints": ["MRTS = MPL ÷ MPK — the added input on top"],
+      "expl": "MRTS = MPL ÷ MPK → 1/4 = 50/MPK → MPK = 50 × 4 = **200**. The flipped formula gives 12.5, and the audit executes it: releasing ¼ of a 12.5-MP machine-hour returns barely 3 kg against the 50 gained — output could not stay constant. With 200: ¼ × 200 = 50, net zero, exactly as an isoquant demands."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2025-Jan · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q170", "managerial-economics-quiz-1-2025-jan-q228", "managerial-economics-quiz-1-2026-jan-q6"],
+      "q": "If marginal costs equal average total costs —",
+      "opts": [
+        "average total costs are falling",
+        "average total costs are maximized",
+        "average total costs are rising",
+        "average total costs are minimized"
+      ],
+      "ans": 3,
+      "expl": "MC = ATC is where the dragging stops — the bottom of the U: **minimized**. 'Falling' and 'rising' describe the strict-inequality regions (MC below, MC above), not the equality point; 'maximized' would need an inverted-U cost curve. Word-for-word the same question in three sittings — a guaranteed mark."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q3"],
+      "q": "The Cobb-Douglas production function $F(K, L) = K^{p}L^{q}$",
+      "opts": [
+        "Never exhibits decreasing returns to scale",
+        "Shows constant returns to scale if p+q=1",
+        "Shows increasing returns to scale if p+q<1",
+        "Has constant marginal product of capital"
+      ],
+      "ans": 1,
+      "expl": "$F(tK, tL) = t^{p+q}F(K, L)$, so p + q = 1 scales output exactly with inputs: constant returns. 'Increasing if p + q < 1' flips the inequality — sums below 1 are DECREASING; 'never decreasing' dies at p = q = 0.3; constant MP_K would need p = 1. The sum decides scale; single exponents decide MPs."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q22"],
+      "scenario": "M26B",
+      "q": "What is the marginal cost of the company at Q = **25**?",
+      "ans": 125,
+      "hints": ["the 2 in 2Q² comes down: MC = 25 + 4Q"],
+      "expl": "MC = 25 + 4Q → 25 + 100 = **125**: the power 2 multiplies the coefficient 2, giving 4Q. Writing 25 + 2Q — the un-doubled impostor — forgets that multiplication. 87 is ATC (2,175/25); 127 is the discrete step TC(25) − TC(24), and the key takes the derivative."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q23"],
+      "scenario": "M26B",
+      "q": "What is the average variable cost at Q = **25**?",
+      "ans": 75,
+      "hints": ["divide the variable pile by Q — powers step down once, no doubling"],
+      "expl": "(25Q + 2Q²)/Q = 25 + 2Q → **75**. Certificate: AFC 12 + AVC 75 = 87 = ATC ✓. MC = 125 sits well above 75 — the 4Q belongs to the derivative, never to AVC; the same board grades both moves back to back."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 2 marks", "2026-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q171", "managerial-economics-quiz-1-2026-jan-q10"],
+      "q": "A firm's production function is $q = 10L^{1/2}K^{1/2}$. A unit of labour costs **\\$20** and a unit of capital costs **\\$80**. The firm produces **100** units and has determined the cost-minimising quantities of labour and capital *respectively* —",
+      "opts": ["5, 20", "20, 5", "20, 10", "10, 20"],
+      "ans": 1,
+      "hints": ["K/L = 20/80 = 1/4 → L = 4K", "10√(LK) = 100 → LK = 100"],
+      "expl": "L = 4K and LK = 100 give **(L, K) = (20, 5)** — cost \\$800, split \\$400 + \\$400. '5, 20' is the same pair read backwards — *respectively* is doing the grading — and that bundle costs \\$1,700. '20, 10' and '10, 20' never reach 100 units at all (q = 141.4)."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q11"],
+      "scenario": "AIRFRAME",
+      "q": "The manufacturer wants to produce **121,000** airframes. The cost-minimising L* = ?",
+      "ans": 1000,
+      "hints": ["√(K/L) = w/r = 10 — then SQUARE", "substitute K = 100L into Q"],
+      "expl": "√(K/L) = 10 → K = 100L, so Q = (√L + 10√L)² = 121L = 121,000 → **L* = 1,000**. K = 10L (square forgotten) fails the tangency check, and the 121 is (1 + 10)² — the bracket must be squared. Capital at \\$1 is the cheap input, so labour takes the small seat."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q271"],
+      "q": "New function: **Q = 5L + 2K**, **w = \\$5**, **r = \\$2**, target **Q = 200 units**. Optimal input combination: $L^*$ = ____",
+      "ans": "0",
+      "hints": ["Run the test: 5/5 vs 2/2 — what happens?", "A tie → the exam keys the all-capital corner"],
+      "expl": "Test first: [[bang per buck]] 5/5 = 1 and 2/2 = 1 — **equal**, a [[knife-edge]]: every bundle on 5L + 2K = 200 carries the same bill, so no corner is derivably best. The exam's convention takes the all-capital [[corner solution]]: **$L^*$ = 0** (capital alone makes the 200). Enter the key's pair even though the honest answer is 'any point on the line'."
+    }
+  ]
+}

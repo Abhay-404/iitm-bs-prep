@@ -1,0 +1,119 @@
+{
+  "id": "dl-q2-boss",
+  "title": "Boss run: the eight marquee traps",
+  "sub": "one marquee-trap PYQ per lesson · the night-before gauntlet",
+  "marks": "25 marks of planted traps · 9 paper appearances",
+  "glyph": "🏆",
+  "appearances": 9,
+  "terms": [],
+  "gloss": {
+    "vanishing gradient": ["VANISHING GRADIENT — the backward signal shrinks to ≈0", "Each layer multiplies the error by its slope; many factors below 1 make the product tiny, so early layers stop learning."],
+    "bias correction": ["BIAS CORRECTION — divide m and v by (1 − βᵗ) to undo the zero-start underestimate", "Early averages lie low because they started at 0; this division restores them, then fades away as t grows."],
+    "ReLU": ["ReLU — max(0, x): negatives become 0, positives pass through", "A gate that deletes negative signals and lets positive ones through unchanged."],
+    "sigmoid": ["SIGMOID — σ(x) = 1/(1+e^(−x)), squashes any number into (0, 1)", "The S-curve: big input → near 1, very negative → near 0, zero → exactly 0.5."],
+    "parameters": ["PARAMETERS — the learnable numbers (weights) that gradient descent tunes", "What training changes. Window sizes and activations are NOT parameters."],
+    "kernel": ["KERNEL (filter) K — the small sliding grid of weights", "A tiny matrix (2×2 or 3×3 here) laid over each patch of the image; its entries are the network's weights."],
+    "average-pooling": ["AVERAGE-POOLING — mean of each window", "Adds the window's entries — zeros included — and divides by how many cells the WINDOW has (2×2 → 4)."],
+    "Inception module": ["INCEPTION MODULE (GoogLeNet) — parallel branches (1×1, 3×3, 5×5, pooling) reading one input; outputs stacked along depth", "Can't pick a filter size? Run several side by side and glue all the answers into one deep output."]
+  },
+  "scenarios": {
+    "S25": "The 2025-Sep block: 4×4 image $X=\\begin{bmatrix}2&0&1&3\\\\1&-1&-2&1\\\\0&1&2&-1\\\\3&0&1&2\\end{bmatrix}$, label **y = 1/4**, [[kernel]] $K=\\begin{bmatrix}1&1&0\\\\0&1&0\\\\1&0&1\\end{bmatrix}$ → conv (S = **1**, P = **0**) → [[ReLU]] → [[average-pooling]] (F = **2**, S = **2**, P = **0**) → ŷ."
+  },
+  "slides": [
+    {
+      "t": "msq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q75"],
+      "q": "Which of the following activation function(s) is (are) prone to the [[vanishing gradient]] problem? (select all)",
+      "opts": ["Logistic Sigmoid", "Tanh", "ReLU", "Leaky ReLu", "GELU", "MaxOut"],
+      "ans": [0, 1, 2],
+      "expl": "Sigmoid and tanh saturate in both tails, and ReLU's negative side is slope exactly 0 — **dropping ReLU is the folklore trap**; this course keys it PRONE, the hard zero being the most extreme vanish. Leaky ReLU (0.01), GELU and MaxOut were engineered to keep slopes alive. Partial marking: three picks, no more."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q74"],
+      "q": "Weighted moving average with **β = 0.9**, **v₋₁ = 0**, rule vₜ = β·vₜ₋₁ + (1−β)·∇wₜ. Gradient values: **∇w₀ = 5**, **∇w₁ = 3**, **∇w₂ = 4**. Compute **v₂**. (3 decimal places)",
+      "ans": 1.075,
+      "range": [1.065, 1.085],
+      "expl": "v₀ = 0.1(5) = 0.5; v₁ = 0.9(0.5) + 0.1(3) = 0.75; v₂ = 0.9(0.75) + 0.1(4) = 0.675 + 0.4 = **1.075**. It sits far below the gradients {5, 3, 4} — that is the zero-start drag, and the question wants the RAW value. Dividing by 1 − β³ = 0.271 gives 3.97 — a correct Adam-style correction, wrong answer here. Swapping β onto the news gives 3.915 — β belongs to the history."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 3 marks", "2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q69", "deep-learning-quiz-2-2025-sep-q80"],
+      "q": "Why is [[bias correction]] needed in the Adam optimizer?",
+      "opts": [
+        "To prevent the learning rate from becoming too large in the early iterations.",
+        "To correct the underestimated moving averages of the first and second moments at the beginning of training.",
+        "To increase the momentum effect for faster convergence.",
+        "To ensure the learning rate remains constant throughout training."
+      ],
+      "ans": 1,
+      "expl": "Both averages start at 0, so early m and v read far below truth — 0.1g and 0.001g² at t = 1; dividing by 1−βᵗ restores them, and the correction fades as t grows. The 'rate becoming too large' option inverts the mechanism: uncorrected v is TINY, which would make steps erratically huge, not the rate too large. Exam-intel: asked word-for-word in two papers — and if a stem wants the RAW v_t, do NOT divide; the correction lives only in m̂ and v̂."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q73"],
+      "q": "One regression architecture, three models **A, B, C** trained on three distinct subsets. Test set of size **4** with true labels y = [**1, 3, 6, 8**]. Predictions — A: [**1, 4, 7, 8**], B: [**3, 5, 6, 9**], C: [**2, 3, 5, 7**]. Calculate the variance of these models averaged over all data points (**2** decimal places).",
+      "ans": 0.67,
+      "range": [0.62, 0.72],
+      "expl": "At every point the three predictions sit at mean−1, mean, mean+1, so each per-point variance = (1+1+0)/3 = 2/3; the average of four 2/3's is **0.67**. Using the labels [1,3,6,8] computes MSE, not variance — y is pure bait. Dividing by n−1 = 2 gives 1.00, outside the accepted band."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q76"],
+      "q": "A network has **2** inputs, a hidden layer of **2** [[ReLU]] neurons, **1** [[sigmoid]] output, no biases. Weights: w₁₁₁ = **1**, w₁₁₂ = **0.5**, w₁₂₁ = **−1**, w₁₂₂ = **1**; output weights w₂₁₁ = **1**, w₂₁₂ = **1**. Dropout probability **0.5** on the hidden layer. If x = [**2**, **1**] is fed in, what is the expected output while TESTING?",
+      "opts": ["0.77", "1.25", "2.5", "0.92"],
+      "ans": 0,
+      "expl": "Hidden: 1(2) + 0.5(1) = 2.5 and −1(2) + 1(1) = −1 → ReLU → [2.5, 0]; scale by 1 − p = 0.5 → [1.25, 0]; σ(1.25) = **0.777**. Answered 0.92? That is σ(2.5) — sigmoid applied, scaling forgotten. 1.25 forgot the sigmoid; 2.5 forgot both."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q7"],
+      "q": "A **224×224×3** image feeds two separate, parallel conv layers $C_1$ and $C_2$, both with **64** filters, kernel **5×5**, stride **1**, no bias. $C_1$ uses padding **0**; $C_2$ uses padding **2**. Calculate the difference in total learnable [[parameters]] between $C_1$ and $C_2$.",
+      "ans": 0,
+      "expl": "Both layers count 5 × 5 × 3 × 64 = 4800, so the difference is **0**. Output sizes differ (220 vs 224) — that's the shape machine, worth zero weights here. Padding is not learnable."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q86"],
+      "scenario": "S25",
+      "q": "What will be the input to the Pooling Layer?",
+      "opts": [
+        "$\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$",
+        "$\\begin{bmatrix}3&0\\\\5&1\\end{bmatrix}$",
+        "$\\begin{bmatrix}3&-1\\\\5&1\\end{bmatrix}$",
+        "$\\begin{bmatrix}5&0\\\\5&1\\end{bmatrix}$"
+      ],
+      "ans": 1,
+      "expl": "The conv sums give $\\begin{bmatrix}3&-1\\\\5&1\\end{bmatrix}$ — but the block is Conv → ReLU → Pool, so pooling receives the post-[[ReLU]] map $\\begin{bmatrix}3&0\\\\5&1\\end{bmatrix}$. The pre-ReLU matrix is the planted trap: 'input to the pooling layer' means AFTER the activation. $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$ is just a chunk of the kernel; $\\begin{bmatrix}5&0\\\\5&1\\end{bmatrix}$ is a top-left arithmetic slip."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q82"],
+      "q": "An [[Inception module]] takes **28×28×192**. Branch 1: 1×1, **64 f**. Branch 2: 1×1, **96 f** → 3×3, **128 f**. Branch 3: 1×1, **16 f** → 5×5, **32 f**. Branch 4: 3×3 max-pool → 1×1, **32 f**. Stride 1, no biases. Total learnable parameters in the module?",
+      "graph": {
+        "nodes": [
+          { "id": "in", "x": 0, "y": 1.5, "h": "28×28×192" },
+          { "id": "b1", "x": 3, "y": 0, "h": "1×1 · 64f" },
+          { "id": "b2", "x": 2, "y": 1, "h": "1×1 · 96f" },
+          { "id": "b3", "x": 4, "y": 1, "h": "3×3 · 128f" },
+          { "id": "b4", "x": 2, "y": 2, "h": "1×1 · 16f" },
+          { "id": "b5", "x": 4, "y": 2, "h": "5×5 · 32f" },
+          { "id": "b6", "x": 2, "y": 3, "h": "maxpool 3×3" },
+          { "id": "b7", "x": 4, "y": 3, "h": "1×1 · 32f" },
+          { "id": "cat", "x": 6, "y": 1.5, "h": "depth concat" }
+        ],
+        "edges": ["in>b1", "in>b2", "b2>b3", "in>b4", "b4>b5", "in>b6", "b6>b7", "b1>cat", "b3>cat", "b5>cat", "b7>cat"]
+      },
+      "ans": 163328,
+      "expl": "First ops all see 192: 12,288 + 18,432 + 3,072 + 0 + 6,144; the inner convs see their bottleneck: 3×3×**96**×128 = 110,592 and 5×5×**16**×32 = 12,800. Sum = **163,328**. Using 192 throughout plants 221,184 and 153,600 — and note the pool hands its 1×1 the FULL 192: free, but fat."
+    }
+  ]
+}

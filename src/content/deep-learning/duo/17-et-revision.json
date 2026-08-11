@@ -1,0 +1,494 @@
+{
+  "id": "dl-et-revision",
+  "title": "Old weapons, exam lighting",
+  "sub": "MP counts · XOR solved · GD vs Adagrad · schedules · regularizers",
+  "marks": "29 marks over 5 sittings · asked in all 5 papers",
+  "glyph": "🔦",
+  "appearances": 11,
+  "terms": ["NCC", "shrink factor", "sign step", "first moment", "second moment", "generalisation gap"],
+  "gloss": {
+    "MP neuron": ["MP NEURON — McCulloch–Pitts unit: output 1 if Σ inputs ≥ threshold θ, else 0", "Adds its 0/1 inputs and compares the sum to a cutoff — clears it, fires a 1."],
+    "threshold": ["THRESHOLD (θ) — the cutoff a score must reach to be called class 1", "The pass mark: score at or above it → 1, below → 0."],
+    "NCC": ["NCC — Number of Correctly Classified points: rows where prediction equals target", "Count every row the neuron gets right — correct 0s count too, not just 1s."],
+    "XOR": ["XOR — exclusive OR: outputs 1 exactly when the two inputs differ", "(1,0) and (0,1) are class 1; (0,0) and (1,1) are class 0. No single straight line separates them."],
+    "ReLU": ["ReLU — max(0, z): passes positives, zeroes negatives", "A gate: positive numbers go through unchanged, negatives become 0."],
+    "gradient": ["GRADIENT (∇f) — the vector of slopes of f at the current point", "How steep the surface is in each direction; descent steps against it."],
+    "shrink factor": ["SHRINK FACTOR — (1 − η·c): what one GD step multiplies each coordinate by on a bowl with ∇f = c·x", "On a quadratic bowl every GD step rescales your position by the same number; two steps → square it."],
+    "Adagrad": ["ADAGRAD — adaptive GD: divides the step by √(accumulated squared gradients)", "Keeps a per-coordinate memory of squared slopes and shrinks each step by its square root."],
+    "sign step": ["SIGN STEP — Adagrad's first update: x₀ − η·sign(x₀), fixed length η", "Step one has length η no matter how steep the ground — only the slope's direction survives."],
+    "momentum": ["MOMENTUM — a running average of past gradients that steers the update (velocity)", "The update remembers which way it has been going and keeps rolling that way."],
+    "first moment": ["FIRST MOMENT — accumulated raw gradients: u_t = β·u_{t−1} + ∇", "An average of slopes with their signs intact — it stores DIRECTION."],
+    "second moment": ["SECOND MOMENT — accumulated squared gradients: v_t = β·v_{t−1} + ∇²", "An average of slope SIZES — squaring erased the sign, so it can only resize steps."],
+    "step decay": ["STEP DECAY — multiply η by a factor (e.g. 0.5) after every fixed number of updates", "The stride gets cut on a timer — and the timer counts updates, never epochs."],
+    "update": ["UPDATE — one application of the weight rule (one mini-batch step / iteration)", "One nudge of the weights. 100 updates per epoch means 100 nudges per pass."],
+    "epoch": ["EPOCH — one complete pass over the training set", "Every training example seen exactly once."],
+    "overfitting": ["OVERFITTING — low training error but high test error: memorised, not learned", "Great on questions it has already seen, lost on new ones."],
+    "generalisation gap": ["GENERALISATION GAP — test error minus training error", "The distance between practice-paper marks and real-exam marks; big gap = overfit."],
+    "dropout": ["DROPOUT — randomly switch units off during training", "No neuron can lean on a partner, so none can memorise — a classic regularizer."],
+    "early stopping": ["EARLY STOPPING — halt training when validation error starts rising", "Quit while you're ahead — before the memorising phase begins."],
+    "L2 regularization": ["L2 REGULARIZATION — add (λ/2)‖w‖² to the loss so weights shrink toward 0 (weight decay)", "A fine on big weights: the model stays smooth instead of contorting to memorise."],
+    "Maxout": ["MAXOUT — an activation that outputs the max of k learned linear pieces", "It ADDS parameters per unit — more capacity, not less. The exams' favourite fake regularizer."]
+  },
+  "scenarios": {
+    "XORNET": "The [[XOR]] net: $h = \\mathrm{ReLU}(W^{(1)}x)$, $\\hat{y} = W^{(2)}h$, no biases, with $W^{(1)} = \\begin{bmatrix}1 & -1\\\\ -1 & 1\\end{bmatrix}$, $W^{(2)} = [1\\;\\;1]$. Class 1: **(1,0), (0,1)** · Class 0: **(0,0), (1,1)**. Decision: $\\hat{y} \\ge$ **0.5** → class 1.",
+    "BOWL": "Minimise $f(x,y) = 3(x^2 + y^2)$ from an arbitrary start $(x_0, y_0) \\neq (0,0)$, learning rate **η = 0.1**. After two steps, ask: is $(x_2, y_2) = \\alpha\\,(x_0, y_0)$ for one constant α?"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Same weapons, new lighting",
+      "text": "Weeks ago you built the [[MP neuron]]: add the inputs, fire if the sum clears a [[threshold]]. The End-Term relights it — it no longer asks *which θ works*; it asks you to COUNT: for each θ, how many of the four points land right (the [[NCC]])?\n\nThen it picks up week 1's famous failure: [[XOR]], the four points no straight line can split. This time you are handed a two-neuron [[ReLU]] hidden layer and asked to *solve* it — run the forward pass, test outputs against a cutoff.\n\nOne reading decides both: score **≥** threshold means class 1. Equality fires. Hold that — two papers grade exactly that boundary."
+    },
+    {
+      "t": "chunks",
+      "hint": "The [[MP neuron]] rule, up close. **Tap the piece that makes an exact tie fire.**",
+      "pre": "\\hat{y} = 1 \\text{ if }",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "x_1 + x_2", "ok": false },
+        { "txt": "\\ge", "ok": true },
+        { "txt": "\\theta", "ok": false }
+      ],
+      "expl": "It is ≥, not >: when the sum EQUALS θ, the neuron fires. At θ = 0 even input (0,0) fires, because 0 ≥ 0. That one symbol decides two of the exam's six options."
+    },
+    {
+      "t": "worked",
+      "h": "Threshold sweep, fresh table",
+      "intro": "Weapon-check on **AND** (target 1 only at (1,1)) — the four input sums are 0, 1, 1, 2. Sweep θ and count the [[NCC]].",
+      "steps": [
+        {
+          "prompt": "θ = 0: the point (0,0) has sum 0. Does it fire?",
+          "opts": ["yes — 0 ≥ 0", "no — the sum is zero"],
+          "ans": 0,
+          "reveal": "≥ makes ties fire: at θ = 0 everything fires, ŷ = (1,1,1,1), and only (1,1) is right — NCC = 1."
+        },
+        {
+          "prompt": "θ = 2: ŷ = (0,0,0,1). NCC against AND's targets (0,0,0,1)?",
+          "opts": ["4", "1"],
+          "ans": 0,
+          "reveal": "Match row by row and count — correct 0s COUNT. All four agree: θ = 2 is a perfect AND."
+        },
+        {
+          "prompt": "θ = 3: nothing fires, ŷ = (0,0,0,0). NCC?",
+          "opts": ["0", "3"],
+          "ans": 1,
+          "reveal": "The three target-0 rows are correctly 0. An all-zero output almost never scores NCC = 0 — the zeros still earn matches."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same neuron, **θ = 1** — fill the two missing ŷ cells, then count matches against AND.",
+      "cols": ["x₁", "x₂", "Σx", "ŷ (θ=1)", "AND target"],
+      "rows": [
+        ["0", "0", "0", "0", "0"],
+        ["0", "1", "1", { "ans": 1 }, "0"],
+        ["1", "0", "1", "1", "0"],
+        ["1", "1", "2", { "ans": 1 }, "1"]
+      ],
+      "expl": "ŷ = (0,1,1,1) vs targets (0,0,0,1): only rows 1 and 4 match, so NCC = 2 for AND. But look at that ŷ column — (0,1,1,1) is exactly OR's truth table. θ = 1 is a *perfect* OR; carry that to the next slide."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q4"],
+      "q": "An [[MP neuron]] with two boolean inputs and no inhibitory input implements **OR**: $\\hat{y} = 1$ if $x_1 + x_2 \\ge \\theta$, else 0. Which pairs of [[threshold]] and [[NCC]] are stated correctly? (select all)",
+      "opts": [
+        "θ = 0, NCC = 4",
+        "θ = 1, NCC = 4",
+        "θ = 1, NCC = 3",
+        "θ = 2, NCC = 1",
+        "θ = 2, NCC = 2",
+        "θ = 3, NCC = 0"
+      ],
+      "ans": [1, 4],
+      "hints": ["≥ means ties fire — recheck θ = 0 on (0,0)", "an all-zeros output still gets (0,0) right"],
+      "expl": "θ = 1 reproduces OR exactly (NCC = 4); θ = 2 fires only on (1,1), matching rows (0,0) and (1,1) — NCC = 2. The traps: θ = 0 fires on (0,0) too (0 ≥ 0), so NCC = 3 not 4; θ = 3 fires nowhere yet still gets (0,0) right — NCC = 1 not 0. **Partial marking** — tick exactly two."
+    },
+    {
+      "t": "worked",
+      "h": "The mirror-pair trick",
+      "intro": "Now [[XOR]]'s cure — warm up on this net: $W^{(1)} = \\begin{bmatrix}2 & -2\\\\ -2 & 2\\end{bmatrix}$, $W^{(2)} = [1\\;\\;1]$, so $h = \\mathrm{ReLU}(W^{(1)}x)$ and $\\hat{y} = h_1 + h_2$.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "x = (1,0): W^{(1)}x = ?",
+          "opts": ["(2, -2)", "(2, 2)"],
+          "ans": 0,
+          "reveal": "Row times x: 2·1 + (−2)·0 = 2, and −2·1 + 2·0 = −2. The rows are negatives of each other, so pre-activations always come as a mirror pair (a, −a)."
+        },
+        {
+          "prompt": "h = ReLU(2, -2) = ?",
+          "opts": ["(2, 0)", "(2, -2)"],
+          "ans": 0,
+          "reveal": "[[ReLU]] zeroes the negative twin — exactly one of the mirror pair survives, so ŷ = 2 + 0 = 2."
+        },
+        {
+          "prompt": "x = (1,1): W^{(1)}x = (0,0), so ŷ = ?",
+          "opts": ["0", "4"],
+          "ans": 0,
+          "reveal": "Equal inputs cancel in both rows: (0,0) and (1,1) always collapse to ŷ = 0. That collapse is what makes XOR separable in hidden space."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "scenario": "XORNET",
+      "graph": {
+        "nodes": [
+          { "id": "x1", "x": 0, "y": 0 },
+          { "id": "x2", "x": 0, "y": 2 },
+          { "id": "h1", "x": 2, "y": 0 },
+          { "id": "h2", "x": 2, "y": 2 },
+          { "id": "y", "x": 4, "y": 1 }
+        ],
+        "edges": ["x1>h1", "x1>h2", "x2>h1", "x2>h2", "h1>y", "h2>y"]
+      },
+      "hint": "The paper's net, coefficients 1. **Fill ŷ for the three missing points.**",
+      "cols": ["x", "W⁽¹⁾x", "h", "ŷ"],
+      "rows": [
+        ["(0,0)", "(0, 0)", "(0, 0)", "0"],
+        ["(1,1)", "(0, 0)", "(0, 0)", { "ans": 0 }],
+        ["(1,0)", "(1, -1)", "(1, 0)", { "ans": 1 }],
+        ["(0,1)", "(-1, 1)", "(0, 1)", { "ans": 1 }]
+      ],
+      "expl": "Outputs land at {0, 0, 1, 1}: class-0 points score 0, class-1 points score 1. Against the 0.5 cutoff that is all four points correct — the ReLU remap made XOR linearly separable in hidden space."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-fn-q5"],
+      "scenario": "XORNET",
+      "q": "It is impossible to separate XOR's two classes with a linear boundary on $(x_1, x_2)$. Can THIS network correctly classify XOR using a threshold at **0.5**?",
+      "opts": ["Yes", "No"],
+      "ans": 0,
+      "expl": "Yes — you just computed it: ŷ = 0 on class 0 and ŷ = 1 on class 1, cleanly straddling 0.5. The hidden ReLU layer collapses (0,0) and (1,1) onto the origin, where one line separates the classes. Without ReLU the whole net would be $W^{(2)}W^{(1)}x = 0$ for every input — nothing separable."
+    },
+    {
+      "t": "contrast",
+      "scenario": "XORNET",
+      "hint": "Scale layer 2 to $W^{(2)} = [\\alpha\\;\\;\\alpha]$, so class-1 points score ŷ = α. **Tap the smallest α that still gets all four right.**",
+      "a": { "txt": "α = 0.5", "ok": true },
+      "b": { "txt": "α = 0.6", "ok": false },
+      "expl": "Class-0 points score 0 for every α — no constraint from them. 0.6 works, but so does 0.5: ŷ = 0.5 meets the ≥ cutoff and fires class 1, so equality is IN and 0.5 is the true floor. If you skipped 0.5, you assumed a strict > the paper never uses."
+    },
+    {
+      "t": "compare",
+      "q": "Scaled XOR net at exactly α = 0.5, input x = (1,0):",
+      "a": "ŷ",
+      "b": "0.5 (the cutoff)",
+      "ans": "=",
+      "expl": "ŷ = α·(1 + 0) = 0.5 — dead on the line. The rule ŷ ≥ 0.5 → class 1 sends it to class 1, so α = 0.5 itself classifies all four points. Ranges that EXCLUDE the boundary are about to appear as bait."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q10"],
+      "scenario": "XORNET",
+      "q": "Scale the second layer to $W^{(2)} = [\\alpha\\;\\;\\alpha]$. Find the range of α for which the network correctly classifies all four points using threshold **0.5**.",
+      "opts": ["$\\alpha \\ge 0.5$", "$\\alpha > 0.5$", "$\\alpha \\le 0.5$", "$\\alpha < 0.5$"],
+      "ans": 0,
+      "hints": ["class-1 points score ŷ = α; class-0 points score 0 always", "does ŷ = 0.5 exactly count as class 1?"],
+      "expl": "Class-1 points score ŷ = α, so you need α ≥ 0.5. The bait is the strict $\\alpha > 0.5$: at α = 0.5, ŷ = 0.5 still counts as class 1 under ŷ ≥ 0.5, so the boundary belongs IN the range. The ≤ and < options would let α = 0.1 misclassify both class-1 points."
+    },
+    {
+      "t": "story",
+      "title": "One bowl, two walkers",
+      "text": "Every optimizer move starts with a slope: differentiate, THEN substitute the point. The FN paper checks that bare reflex — four functions, one point, who climbs steepest?\n\nThe AN paper then drops two walkers onto one bowl, f = 3(x² + y²). Plain gradient descent steps by η × [[gradient]] — and on a bowl that MULTIPLIES your position by a fixed [[shrink factor]] each step, so the direction home never bends. [[Adagrad]] divides by its memory of squared slopes, and its first move collapses into a fixed-length [[sign step]]: size erased, direction property destroyed.\n\nMultiplies versus adds — that contrast is this whole act, and six marks."
+    },
+    {
+      "t": "worked",
+      "h": "Slope at a point",
+      "intro": "The move: differentiate FIRST, substitute SECOND. Try two curves at x = 1.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "\\text{slope of } x^2 \\text{ at } x = 1?",
+          "opts": ["2", "1"],
+          "ans": 0,
+          "reveal": "x² → 2x, then 2·1 = 2. Substituting first (1² = 1, then differentiating a constant) gives nonsense — derivative first, number second."
+        },
+        {
+          "prompt": "\\text{slope of } \\ln x \\text{ at } x = 1?",
+          "opts": ["1", "0"],
+          "ans": 0,
+          "reveal": "ln x → 1/x, and 1/1 = 1."
+        },
+        {
+          "prompt": "\\text{steeper at } x = 1?",
+          "opts": ["x^2", "\\ln x"],
+          "ans": 0,
+          "reveal": "2 > 1. Steepest means the biggest f′(x₀) — the function VALUES f(1) are irrelevant."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "At x = 1:",
+      "a": "slope of $\\sqrt{x}$",
+      "b": "slope of $\\ln(x^2)$",
+      "ans": "<",
+      "expl": "√x → 1/(2√x) = 0.5, while ln(x²) = 2 ln x → 2/x = 2. Pull the exponent OUT of the log before differentiating — that hidden 2 is where the marks die."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-fn-q4"],
+      "q": "Which of the functions given below has the steepest slope at the point **x = 1**?",
+      "opts": ["$\\log_{10}(x)$", "$\\ln(x^2)$", "$\\sqrt{x}$", "$x^3$"],
+      "ans": 3,
+      "expl": "Slopes at 1: 1/ln10 ≈ 0.43, then 2/x = 2, then 1/(2√x) = 0.5, and 3x² = 3 — the cube wins. The bait is ln(x²) at slope 2: big, but not 3. Exam-intel: the printed key is blank in the source; this answer is recomputed from the option images."
+    },
+    {
+      "t": "worked",
+      "h": "The bowl multiplies",
+      "intro": "Fresh bowl: $f(x,y) = 2(x^2 + y^2)$, η = 0.1, start anywhere.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "\\partial f/\\partial x = ?",
+          "opts": ["4x", "2x"],
+          "ans": 0,
+          "reveal": "2x² → 2·2x = 4x — the square DOUBLES the outer coefficient when it comes down. Miss that and everything downstream is wrong."
+        },
+        {
+          "prompt": "\\text{one step: } x_1 = x_0 - 0.1\\,(4x_0) = ?",
+          "opts": ["0.6\\,x_0", "0.9\\,x_0"],
+          "ans": 0,
+          "reveal": "x₀(1 − 0.4) = 0.6x₀ — one multiplication by the [[shrink factor]] (1 − η·4). The 0.9x₀ option is the missed-double slip."
+        },
+        {
+          "prompt": "\\text{two steps: } x_2 = ?",
+          "opts": ["0.36\\,x_0", "0.72\\,x_0"],
+          "ans": 0,
+          "reveal": "Factors COMPOUND: 0.6² = 0.36, never 0.6 + 0.12. Both coordinates shrink alike, so (x₂,y₂) = 0.36(x₀,y₀) — direction preserved, α exists."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student ran two GD steps on $f = 4(x^2+y^2)$, η = 0.1. **Tap the wrong line.**",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "\\nabla f = (4x,\\ 4y)", "ok": true },
+        { "txt": "x_1 = (1 - 0.1\\cdot 4)\\,x_0 = 0.6\\,x_0", "ok": false },
+        { "txt": "\\alpha = 0.6^2 = 0.36", "ok": false }
+      ],
+      "expl": "Line 1: the [[gradient]] of 4x² is **8x** — the square doubles the 4. True factor 1 − 0.8 = 0.2, so α = 0.2² = 0.04, not 0.36. On the paper's f = 3(x²+y²) the same slip gives 0.7² = 0.49; drop the coefficient entirely (∇ = x) and you get 0.9² = 0.81 — the exam's favourite wrong box."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q3"],
+      "scenario": "BOWL",
+      "q": "Run two steps of gradient descent. If $(x_2, y_2) = \\alpha\\,(x_0, y_0)$, find α correct to two decimal places.",
+      "ans": 0.16,
+      "range": [0.14, 0.18],
+      "hints": ["∇ of 3x² is 6x — the square doubles the 3", "one step multiplies by 1 − 0.6; square it for two"],
+      "expl": "∇f = (6x, 6y), so each step multiplies by 1 − 0.1·6 = 0.4; two steps give 0.4² = **0.16**, whatever the start. 0.81 is the missed-6 trap (0.9²), and 0.40 is stopping after one step."
+    },
+    {
+      "t": "chunks",
+      "hint": "[[Adagrad]]'s first step, where $v_0 = (\\nabla f)^2$ and ε = 0. **Tap the piece that erases the gradient's size.**",
+      "pre": "x_1 = x_0 \\; - ",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "\\eta", "ok": false },
+        { "txt": "\\cdot \\nabla f", "ok": false },
+        { "txt": "/\\sqrt{v_0 + \\epsilon}", "ok": true }
+      ],
+      "expl": "With v₀ = (∇f)² and ε = 0, the division gives ∇f/|∇f| = sign(∇f). So the first move is a [[sign step]]: x₁ = x₀ − 0.1·sign(x₀) — ADDITIVE and fixed-length, no matter how far out you start."
+    },
+    {
+      "t": "compare",
+      "q": "First Adagrad step length on the bowl (η = 0.1, ε = 0):",
+      "a": "starting at x₀ = 5",
+      "b": "starting at x₀ = 0.05",
+      "ans": "=",
+      "expl": "Both steps are exactly 0.1 — size was erased. So the RATIO x₁/x₀ is 0.98 at one start and −1 at the other: it depends on where you stand, and different coordinates shrink by different amounts. GD's clean scalar-multiple property is gone."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q4"],
+      "scenario": "BOWL",
+      "q": "Now [[Adagrad]]: $v_t = v_{t-1} + \\nabla f^2$, $(x_{t+1}, y_{t+1}) = (x_t, y_t) - \\eta\\,\\nabla f / \\sqrt{v_t + \\epsilon}$, with $v_{-1} = (0,0)$, **ε = 0**, **η = 0.1**. If $(x_2, y_2) = \\alpha\\,(x_0, y_0)$ must hold for an arbitrary start, does such a constant α exist? Enter α if yes; otherwise enter **0**.",
+      "ans": 0,
+      "hints": ["the first move is x₀ − 0.1·sign(x₀) — additive", "test a start like (1, 2): do both coordinates shrink alike?"],
+      "expl": "No such α exists: the first move is a fixed-length [[sign step]], so each coordinate's shrink ratio depends on its own magnitude — from (1,2), x shrinks by ≈0.83 while y shrinks by ≈0.92. Not one scalar multiple, so enter **0**. GD kept direction because it MULTIPLIED; Adagrad adds."
+    },
+    {
+      "t": "story",
+      "title": "Name the memory, count the ticks",
+      "text": "End-Term optimizer questions are taxonomy: an optimizer is named by WHAT ITS MEMORY STORES. A [[first moment]] memory averages raw gradients — sign kept, direction remembered. That is [[momentum]], and NAG, and half of Adam. A [[second moment]] memory averages *squared* gradients — sign erased, so it can only resize steps: AdaGrad, RMSProp, AdaDelta.\n\nAnd when the learning rate itself sits on a timer ([[step decay]]), the timer ticks in [[update]]s, never [[epoch]]s. The paper hands you a batch size mostly to see whether you'll spend it twice."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two memories an optimizer can keep. **Tap the one that remembers which WAY the slope pointed.**",
+      "a": { "txt": "$u_t = \\beta u_{t-1} + \\nabla$", "ok": true },
+      "b": { "txt": "$v_t = \\beta v_{t-1} + \\nabla^2$", "ok": false },
+      "expl": "Squaring kills the sign: v stores only SIZE, so it can resize steps but never steer — that is the [[second moment]]. u averages raw gradients with sign intact: the [[first moment]], i.e. [[momentum]]."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each optimizer by **what its accumulator stores**.",
+      "buckets": ["gradients (1st moment)", "squared grads (2nd moment)", "both"],
+      "mode": "tap",
+      "items": [
+        { "txt": "Momentum GD", "k": 0 },
+        { "txt": "NAG", "k": 0 },
+        { "txt": "AdaGrad", "k": 1 },
+        { "txt": "RMSProp", "k": 1 },
+        { "txt": "AdaDelta", "k": 1 },
+        { "txt": "Adam", "k": 2 }
+      ],
+      "expl": "NAG is momentum with a look-ahead peek — still a velocity method. The three A's (AdaGrad, RMSProp, AdaDelta) accumulate squares: step-size machinery only. Adam keeps one of EACH, which is why it answers to both names."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q5"],
+      "q": "Which of the following optimizers use [[momentum]] (or momentum-like mechanisms) in updating gradients? (select all)",
+      "opts": ["NAG", "AdaGrad", "RMSProp", "AdaDelta", "ADAM"],
+      "ans": [0, 4],
+      "expl": "Momentum = a [[first moment]] accumulator: NAG has it by construction, and Adam is literally momentum + RMSProp. AdaGrad, RMSProp and AdaDelta keep only squared-gradient memories — adaptive step SIZE, zero inertia. **Partial marking**: exactly two ticks."
+    },
+    {
+      "t": "worked",
+      "h": "Decay ticks in updates",
+      "intro": "Fresh schedule: η₀ = 0.2, halved every **80** [[update]]s; 50 updates per [[epoch]]; train 3 epochs.",
+      "steps": [
+        {
+          "prompt": "3 epochs = how many updates?",
+          "opts": ["150", "3"],
+          "ans": 0,
+          "reveal": "[[step decay]] ticks in UPDATES: 3 × 50 = 150. Epochs are just the wrapper around them."
+        },
+        {
+          "prompt": "halvings: ⌊150 / 80⌋ = ?",
+          "opts": ["1", "2"],
+          "ans": 0,
+          "reveal": "The second halving needs update 160 — never reached. FLOOR, never round up."
+        },
+        {
+          "prompt": "final η?",
+          "opts": ["0.1", "0.05"],
+          "ans": 0,
+          "reveal": "0.2 × 0.5¹ = 0.1. Recipe: epochs → updates, floor-divide by the period, apply the factor that many times."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "The AN paper's setup. **Tap every number the final-η calculation actually uses.**",
+      "items": [
+        { "txt": "initial η = 0.1", "ok": true },
+        { "txt": "halve every 150 updates", "ok": true },
+        { "txt": "100 updates per epoch", "ok": true },
+        { "txt": "train for 2 epochs", "ok": true },
+        { "txt": "batch size = 64", "ok": false }
+      ],
+      "expl": "Batch size 64 is the decoy — it was already spent producing the '100 updates per epoch' figure; touch it again and you invent extra updates. The other four run the recipe: epochs → updates → floor-divide → halve."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-an-q7"],
+      "q": "You train with initial learning rate **0.1** and batch size **64**, giving **100** mini-batch updates per epoch. A step-decay schedule halves the learning rate after every **150** mini-batch updates. What is the learning rate at the completion of the **second epoch**?",
+      "opts": ["0.1", "0.05", "0.025", "0.0125"],
+      "ans": 1,
+      "hints": ["2 epochs = how many UPDATES?", "⌊200 / 150⌋ halvings"],
+      "expl": "2 epochs = 200 UPDATES, and ⌊200/150⌋ = 1 halving → 0.1 × 0.5 = **0.05**. 0.025 is the one-halving-per-epoch trap — a second halving needs 300 updates, i.e. a third epoch. The schedule counts updates, never epochs."
+    },
+    {
+      "t": "story",
+      "title": "Triage: the gap is the disease",
+      "text": "Final act: the model that aced training and flunks the exam. Zero training loss proves memory, not learning — the disease is the [[generalisation gap]], test error minus train error.\n\nEvery cure the papers accept shrinks capacity or adds noise: [[dropout]], [[early stopping]], [[L2 regularization]], noise injected at the input. Every planted distractor does the opposite — [[Maxout]] and extra depth ADD capacity, while Adam and ReLU merely help you FIT, and fitting was never the problem.\n\nSort them once; it cashes in three questions across three papers."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two trained models. **Tap the one that's actually in trouble on unseen data.**",
+      "a": { "txt": "📉 train error 0% · test error 45%", "ok": true },
+      "b": { "txt": "📊 train error 9% · test error 12%", "ok": false },
+      "expl": "The perfect trainer hides a 45-point [[generalisation gap]] — it memorised. Zero training loss GUARANTEES nothing about unseen data; the honest 9/12 model generalises. Diagnose by the gap, never by the training score."
+    },
+    {
+      "t": "compare",
+      "q": "You add an L2 penalty $\\frac{\\lambda}{2}\\lVert w \\rVert^2$ to the loss and retrain. Compare:",
+      "a": "training loss (with penalty)",
+      "b": "training loss (before)",
+      "ans": ">",
+      "expl": "The penalised optimum no longer minimises pure training fit, so training loss RISES. That is the deal [[L2 regularization]] offers: pay a little training loss, stop the model chasing noise, and test error falls. Higher train loss with lower test error = working as intended."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-may-an-q104"],
+      "q": "Statement 1: A model achieving zero training loss is guaranteed to perform well on unseen data. Statement 2: Incorporating a regularization term in the loss function may lead to higher training loss but lower generalization error. Which of the following options is correct?",
+      "opts": [
+        "Both Statement 1 and Statement 2 are true.",
+        "Statement 1 is true, but Statement 2 is false.",
+        "None of these.",
+        "Statement 1 is false, but Statement 2 is true."
+      ],
+      "ans": 3,
+      "expl": "Statement 1 is false — nets can hit zero loss by memorising (even shuffled labels) and still fail unseen data. Statement 2 is the trade you just priced: penalty in, training loss up, variance down, test error down. 'None of these' loses because a listed combination does fit."
+    },
+    {
+      "t": "classify",
+      "hint": "Train error 10%, test error 56%. Sort each proposed fix: **what does it do to the model?**",
+      "buckets": ["shrinks the gap (regularizer)", "adds capacity", "just fits faster"],
+      "mode": "tap",
+      "items": [
+        { "txt": "Dropout", "k": 0 },
+        { "txt": "Early stopping", "k": 0 },
+        { "txt": "L2 penalty", "k": 0 },
+        { "txt": "Noise at the input", "k": 0 },
+        { "txt": "Maxout units", "k": 1 },
+        { "txt": "More depth", "k": 1 },
+        { "txt": "Adam", "k": 2 },
+        { "txt": "ReLU", "k": 2 }
+      ],
+      "expl": "[[Maxout]] learns k linear pieces per unit and extra depth stacks parameters — both ADD capacity, feeding the overfit. Adam and ReLU speed up FITTING, and fitting is already too good. Only the noise-adders and capacity-shrinkers close a 46-point gap."
+    },
+    {
+      "t": "taps",
+      "hint": "Five 'regularizers' on a cheat-sheet — one is an impostor. **Tap the one that doesn't belong.**",
+      "items": [
+        { "txt": "Dropout", "ok": false },
+        { "txt": "Early stopping", "ok": false },
+        { "txt": "Injecting noise at input", "ok": false },
+        { "txt": "L2 regularization", "ok": false },
+        { "txt": "Maxout", "ok": true }
+      ],
+      "expl": "[[Maxout]] is an activation function that ADDS learned parameters — capacity up, the opposite of regularizing. It is planted in BOTH 2026-Jan MSQs as bait, usually holding hands with 'increasing depth'."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q9"],
+      "q": "Which of the following techniques prevent the model from [[overfitting]]? (select all)",
+      "opts": ["Dropout", "Early stopping", "L2 regularization", "MaxOut", "Increasing model depth"],
+      "ans": [0, 1, 2],
+      "expl": "Dropout kills co-adaptation, [[early stopping]] halts before memorisation, and L2 shrinks weights — all capacity-cutters. MaxOut and extra depth ADD parameters: the capacity-increasing pair planted in both Jan papers. **Partial marking**: three ticks exactly.",
+      "why": {
+        "q": "Quick why-check — MaxOut is out because:",
+        "opts": ["it adds learned linear pieces — more capacity, not less", "it only works together with dropout"],
+        "ans": 0,
+        "txt": "exactly — k linear filters per unit means MORE parameters, and capacity up is the opposite of regularization."
+      }
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-fn-q12"],
+      "q": "After training a neural network, the training error is observed to be **10%** and the test error to be **56%**. Which of the following methods can be used to reduce the test error? (select all)",
+      "opts": ["Adam", "ReLu activation", "Injecting noise at input", "Maxout", "L2 regularization"],
+      "ans": [2, 4],
+      "expl": "A 46-point gap is [[overfitting]], so only regularizers help: input noise (to first order, equivalent to an L2 penalty) and L2 itself. Adam and ReLU improve FITTING — already too good — and Maxout adds capacity: same bait, new paper. **Partial marking**: two ticks."
+    }
+  ]
+}

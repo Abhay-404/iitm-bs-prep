@@ -1,0 +1,370 @@
+{
+  "id": "cf-q1-compounding-equation",
+  "title": "Money grows by multiplication",
+  "sub": "FV = PV(1+r)^n · solve for n · solve for r · annualized return",
+  "marks": "48 marks bank-wide · asked in all 4 sittings — the track's heaviest lesson",
+  "glyph": "🌱",
+  "appearances": 12,
+  "terms": ["FV", "PV", "compounding", "growth factor", "Rule of 72", "annualized return"],
+  "gloss": {
+    "FV": ["FV — FUTURE VALUE: what the money becomes after n years", "The ending amount, once growth has done its work."],
+    "PV": ["PV — PRESENT VALUE: the amount you start with today", "The starting amount — in most rate questions it cancels out and never matters."],
+    "compounding": ["COMPOUNDING — interest earning interest: FV = PV(1+r)^n", "Each year multiplies the money by the same factor, so the growth snowballs."],
+    "growth factor": ["GROWTH FACTOR — (1 + r): the number each year MULTIPLIES the money by", "At 6% the factor is 1.06. The base of the power is always 1 + r, never the bare rate."],
+    "Rule of 72": ["RULE OF 72 — doubling time ≈ 72 ÷ rate(%)", "A sanity anchor: at 6%, money doubles in about 72/6 = 12 years. Check answers with it; derive with logs."],
+    "annualized return": ["ANNUALIZED RETURN — the one constant yearly rate matching start and end: (FV/PV)^(1/n) − 1", "A single rate that, compounded n times, reproduces the whole journey."],
+    "growth multiple": ["GROWTH MULTIPLE — FV ÷ PV: how many times the money grew", "Compute this FIRST: ₹32,000 from ₹500 is a 64× multiple. Only the ratio matters, never the amounts."],
+    "simple interest": ["SIMPLE INTEREST — splitting the total gain evenly across the years", "Ignores interest-on-interest, so it mis-prices every multi-year question — the exam's favourite counterfeit."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: ₹1,00,000 sits in a bank at 6% per year for 2 years. Is the total interest exactly ₹12,000?",
+      "opts": ["Yes — ₹6,000 a year, twice", "No — a little more"],
+      "ans": 1,
+      "expl": "Year 2's 6% acts on ₹1,06,000, not on the original: 6,000 + 6,360 = **₹12,360**. That extra ₹360 is interest earning interest — [[compounding]] — and this whole lesson is that ₹360 scaled up across decades."
+    },
+    {
+      "t": "story",
+      "title": "Money grows by multiplication",
+      "text": "Put ₹5,000 in a bank at 6%. A year later you don't have ₹5,000 plus a tip — you have ₹5,000 × 1.06. The next year multiplies AGAIN: growth is a factor, and factors stack into powers — the drawn staircase is exactly that.\n\nThat is the whole subject in one line — [[compounding]]:\n\nFV = PV(1+r)^n\n\n[[PV]] is what you start with, [[FV]] what it becomes, r the yearly rate, n the years. The base of the power is the [[growth factor]] 1 + r — one plus the rate, never the rate alone.\n\nThe exam's first discipline is exactly that base. Its second: this one equation hides three different questions, depending on which letter it conceals.",
+      "graph": {
+        "nodes": [
+          { "id": "a", "x": 0, "y": 3, "h": "₹5,000 today" },
+          { "id": "b", "x": 2, "y": 2, "h": "×1.06 → ₹5,300" },
+          { "id": "c", "x": 4, "y": 1, "h": "×1.06 → ₹5,618" }
+        ],
+        "edges": ["a>b", "b>c"],
+        "start": "a",
+        "goal": "c"
+      }
+    },
+    {
+      "t": "worked",
+      "h": "The factor machine",
+      "intro": "₹**5,000** at **6%** per year, compounded annually. Turn the crank:",
+      "steps": [
+        {
+          "prompt": "After year 1, the money is —",
+          "opts": ["5,000 × 1.06 = ₹5,300", "5,000 × 0.06 = ₹300"],
+          "ans": 0,
+          "reveal": "One year = one multiplication by the [[growth factor]] 1.06. The ×0.06 gives only the interest slice, not the new balance."
+        },
+        {
+          "prompt": "After year 2 —",
+          "opts": ["5,300 × 1.06 = ₹5,618", "₹5,600 — add another 300"],
+          "ans": 0,
+          "reveal": "The factor acts on the NEW balance: 5,618, not 5,600. That ₹18 gap is year 2's interest on year 1's interest."
+        },
+        {
+          "prompt": "After n years —",
+          "opts": ["5,000 × (1.06)^n", "5,000 × (0.06)^n"],
+          "ans": 0,
+          "reveal": "n multiplications stack into a power of the FACTOR. (0.06)^n is a fraction powered — it shrinks toward zero."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "₹1,000 grows for n years at 4%. **Tap the expression that actually grows.**",
+      "a": { "txt": "💰 1,000 × (1.04)^n — the factor, powered", "ok": true },
+      "b": { "txt": "💸 1,000 × (0.04)^n — the rate, powered", "ok": false },
+      "expl": "0.04 powered SHRINKS: 0.04² = 0.0016, so the 'money' evaporates to paise — a fraction multiplied by itself gets smaller. The base of [[compounding]] is the whole [[growth factor]] 1 + r = 1.04, never the bare rate. Hold that: a real paper prices this exact slip."
+    },
+    {
+      "t": "build",
+      "hint": "The subject's one equation. **Assemble it.**",
+      "pre": "FV =",
+      "slots": 2,
+      "sep": " ",
+      "bank": ["PV ×", "(1+r)^n", "(r)^n", "PV +", "n(1+r)"],
+      "ans": ["PV ×", "(1+r)^n"],
+      "render": "math",
+      "expl": "FV = PV × (1+r)^n — multiply the start by the factor, n times. The (r)^n chip is the forgotten-1 trap; PV + and n(1+r) are [[simple interest]] thinking, where growth adds instead of multiplies."
+    },
+    {
+      "t": "story",
+      "title": "When n hides in the exponent",
+      "text": "Question one: how LONG? 'Double at 6%' fixes the multiple (2) and the factor (1.06) and hides n upstairs in the exponent: (1.06)^n = 2. Notice [[PV]] vanished — speak in multiples and the starting amount cancels.\n\nExponents come down by taking logs of both sides: n = log(2) ÷ log(1.06). The multiple's log on top, the factor's log below — any log base works, the ratio is identical.\n\nAnd carry a pocket anchor, the [[Rule of 72]]: doubling time ≈ 72 ÷ rate. At 6%, about 12 years. It is a sanity CHECK for the answer's neighbourhood, never the method — the marks come from the log line."
+    },
+    {
+      "t": "worked",
+      "h": "Pull n down with logs",
+      "intro": "Fresh ask: at **6%** compounded annually, how many years to **double** your money?",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Set it up. Doubling means —",
+          "opts": ["(1.06)^n = 2 — the PV cancelled", "(1.06)^n = 2 × PV"],
+          "ans": 0,
+          "reveal": "Divide both sides by PV: only the multiple survives. The amount you start with never matters."
+        },
+        {
+          "prompt": "n sits in the exponent. Take logs:",
+          "opts": ["n = \\log(2) \\div \\log(1.06)", "n = \\log(2) \\div \\log(0.06)"],
+          "ans": 0,
+          "reveal": "The base is the FACTOR 1.06. log(0.06) is negative — it would promise negative years, instant nonsense."
+        },
+        {
+          "prompt": "Evaluate: 0.6931 ÷ 0.0583 ≈ —",
+          "opts": ["11.90 \\text{ years}", "1.19 \\text{ years}"],
+          "ans": 0,
+          "reveal": "About 11.9 years — and the [[Rule of 72]] anchor 72/6 = 12 lands right beside it. Anchor agrees, answer trusted."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "Double at 6%, so (1.06)^n = 2. **Build n.**",
+      "pre": "n =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["log(2)", "log(1.06)", "log(0.06)", "1.06"],
+      "ans": ["log(2)", "log(1.06)"],
+      "render": "math",
+      "expl": "Target multiple's log on top, [[growth factor]]'s log below: n = log(2) ÷ log(1.06). The log(0.06) chip is the forgotten-1 trap — negative, so it flips the sign of time. Swapping the two logs gives a fraction of a year, absurd for doubling at 6%."
+    },
+    {
+      "t": "compare",
+      "q": "Doubling at 6% per year. Compare:",
+      "a": "the exact answer from logs",
+      "b": "the [[Rule of 72]] estimate, 72 ÷ 6",
+      "ans": "<",
+      "expl": "Logs give 11.90 years; the Rule says 12 — close, never exact. That is the anchor's job: it points at the right NEIGHBOURHOOD so you can spot the one sensible option, and then the log line earns the marks."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q46"],
+      "q": "If you want to **double** your money at **5%** annual rate of interest, how many years will it take?",
+      "opts": [
+        "log(2) / log(1.05)",
+        "log(1.05) / log(2)",
+        "log(2) / log(0.05)",
+        "log(0.05) / log(2)"
+      ],
+      "ans": 0,
+      "hints": ["Set (1.05)^n = 2, then take logs of both sides", "n = log(multiple) ÷ log(growth factor)"],
+      "expl": "(1.05)^n = 2 → n = log(2)/log(1.05) ≈ 14.21 years, and the [[Rule of 72]] anchors it: 72/5 = 14.4. log(0.05) is the forgot-the-1 trap — negative, giving negative years; the swapped ratio log(1.05)/log(2) is 0.07 years, doubling in under a month at 5%. Exam-intel: this paper printed the options as images; these are the verified transcriptions."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q14"],
+      "q": "How long will it take to **double** your money if the interest rate is **8%** per annum (compounded annually)?",
+      "opts": ["7 years", "9 years", "11 years", "13 years"],
+      "ans": 1,
+      "hints": ["Anchor first: 72 ÷ 8", "Exact: n = log 2 ÷ log 1.08"],
+      "expl": "n = log 2 ÷ log 1.08 = 9.006, and 1.08⁹ = 1.999 — doubled almost exactly: **9 years**, with the [[Rule of 72]] (72/8 = 9) spot-on. 7 years gives only 1.71× and 11 gives 2.33×. The [[simple interest]] route, 100/8 = 12.5 years, lands beside the 13 — compounding doubles you meaningfully sooner."
+    },
+    {
+      "t": "story",
+      "title": "When r hides under the power",
+      "text": "Question two: what RATE? Now the years are known and r hides inside the bracket: (1+r)^n = multiple. Undo a power with a root:\n\n1 + r = multiple^(1/n)\n\n— the one factor which, multiplied by itself n times, rebuilds the whole journey. Every year gets the same factor, and interest earns interest along the way.\n\nThe papers run this single recipe with a rotating clock — triple in 15 years, in 12, in 10 — and stock each option list with the other sittings' answers. Memory is useless here; only the fresh root survives. Take it every time."
+    },
+    {
+      "t": "worked",
+      "h": "Un-power the multiple",
+      "intro": "Fresh ask: an investment **quadruples in 4 years**. What annual rate did it earn?",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Set up: (1+r)^4 = 4, so —",
+          "opts": ["1 + r = 4^{1/4}", "1 + r = 4 \\div 4"],
+          "ans": 0,
+          "reveal": "A power is undone by a root: the fourth root of the multiple 4."
+        },
+        {
+          "prompt": "4^{1/4} = \\sqrt{2} = 1.4142, so r = —",
+          "opts": ["41.42\\%", "1.41\\%"],
+          "ans": 0,
+          "reveal": "Subtract the 1: the factor 1.4142 means 41.42% per year. Check: 1.4142² = 2, so it doubles every 2 years — 4× in 4 years. ✓"
+        },
+        {
+          "prompt": "A friend argues: 300% total gain ÷ 4 years = 75% per year. Check him:",
+          "opts": ["1.75^4 = 9.4\\times — way past 4\\times", "\\text{he is right — same thing}"],
+          "ans": 0,
+          "reveal": "The split ignores interest-on-interest, so it lands far too HIGH. That gain-÷-years counterfeit is planted in nearly every rate question ahead."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Two investments. Compare the annual rates they need:",
+      "a": "grow 9× in 10 years",
+      "b": "grow 3× in 5 years",
+      "ans": "=",
+      "expl": "9× in 10 years is (3×)·(3×) across (5+5) years — the same factor both halves: 9^(1/10) = 3^(1/5) = 1.2457, about 24.57% either way. Multiples multiply and horizons add; only the root sees that."
+    },
+    {
+      "t": "classify",
+      "hint": "Which tool? Decide from **which letter is hidden**.",
+      "buckets": ["take the n-th root", "take logs", "just power the factor"],
+      "mode": "tap",
+      "items": [
+        { "txt": "💹 money triples in 12 years — find the rate", "k": 0 },
+        { "txt": "⏳ at 6%, how many years to double?", "k": 1 },
+        { "txt": "🏦 ₹2,000 at 4% for 3 years — how much?", "k": 2 },
+        { "txt": "📜 a stamp multiplied 64× in 24 years — yearly return?", "k": 0 },
+        { "txt": "⏳ how long until ₹5,000 becomes ₹40,000 at 6%?", "k": 1 },
+        { "txt": "🏦 ₹1,000 at 5% for 2 years — end balance?", "k": 2 }
+      ],
+      "expl": "The hidden letter picks the tool: r hidden → ROOT the multiple; n hidden in the exponent → LOGS pull it down; nothing hidden → just power the [[growth factor]]. The rupee amounts never chose the tool — only which letter is missing did."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q274"],
+      "q": "What should be the rate of interest per year so that your money **triples** in **15 years**?",
+      "opts": ["5.42%", "12.50%", "7.60%", "20.00%"],
+      "ans": 2,
+      "hints": ["(1 + r)^15 = 3 — the PV cancels", "r = 3^(1/15) − 1"],
+      "expl": "3^(1/15) = 1.07599, so r = **7.60%** (check: 1.076¹⁵ ≈ 3.0). The 20.00% is the [[simple interest]] split — 300%/15 — and at a real 20% money grows 1.2¹⁵ = 15.4×, five times too far. 5.42% only doubles the money (2.21×) and 12.50% overshoots to 5.92×."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q112"],
+      "q": "What should be the rate of interest per year (annually compounded) so that your money **triples** in **10 years**?",
+      "opts": ["5.42%", "7.60%", "11.61%", "20.00%"],
+      "ans": 2,
+      "hints": ["Same recipe, n = 10", "r = 3^(1/10) − 1"],
+      "expl": "3^(1/10) = 1.11612 → **11.61%**. The planted 7.60% is the 15-year sibling's answer — at 7.6% ten years only DOUBLES the money (1.076¹⁰ = 2.08); 20.00% is the gain-÷-years split again (1.2¹⁰ = 6.19×); 5.42% crawls to 1.70×. Same recipe across sittings, new clock — recompute, never recall."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q2"],
+      "q": "Ria invested Rs **10,000** in a fund that **tripled** her investment **12 years** later. What was the approximate annual rate of interest (compounded annually) of the fund?",
+      "opts": ["6.12%", "9.59%", "11.60%", "13.05%"],
+      "ans": 1,
+      "hints": ["The 10,000 cancels — only the multiple 3 and n = 12 matter"],
+      "expl": "(1+r)¹² = 3 → r = 3^(1/12) − 1 = **9.59%** (1.0959¹² = 3.001 ✓). 11.60% is the 10-year version of this very question (3^(1/10)); 6.12% is the 'doubled' misread (2^(1/12) ≈ 5.95%); 13.05% is simple-flavoured bait. The Rs 10,000 was decoration — multiples, not amounts."
+    },
+    {
+      "t": "story",
+      "title": "The same root, in costume",
+      "text": "Question three wears a costume: 'what is the [[annualized return]]?' An antique, a sword, a painting, a fund — money went in once, came out once, n years apart. It is the same equation. Compute the [[growth multiple]] FV ÷ PV first, then the same root:\n\nr = (FV/PV)^(1/n) − 1\n\nOne habit: the rupee amounts never matter — only their ratio and the clock.\n\nAnd learn to read [[compounding]] backwards: a huge lifetime multiple over a long horizon boils down to a surprisingly modest yearly rate. Before gasping at the multiple, check the horizon. The speed round ahead is four such stories — one recipe in four costumes."
+    },
+    {
+      "t": "worked",
+      "h": "Multiple first, then root",
+      "intro": "Fresh costume: grandfather's stamp, bought for ₹**500**, sold **24 years** later for ₹**32,000**.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Step 1 — the growth multiple:",
+          "opts": ["32{,}000 \\div 500 = 64", "32{,}000 - 500 = 31{,}500"],
+          "ans": 0,
+          "reveal": "Divide, never subtract: the multiple 64 is all the equation ever sees. The amounts are now spent."
+        },
+        {
+          "prompt": "Step 2 — the root: r = 64^{1/24} − 1 = —",
+          "opts": ["18.92\\%", "2.67\\% = 64/24"],
+          "ans": 0,
+          "reveal": "64 = 2⁶, so the stamp doubled 6 times in 24 years — once every 4 years — and 2^{1/4} = 1.1892. A big multiple, a teenage rate."
+        },
+        {
+          "prompt": "The counterfeit check — total gain 6,300% ÷ 24 years =",
+          "opts": ["262.5\\% \\text{ per year — nonsense scale}", "\\text{about right}"],
+          "ans": 0,
+          "reveal": "The [[simple interest]] split fails hardest on long horizons: it can't see the 6 doublings feeding each other."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "**Compute each multiple** — FV ÷ PV, nothing else.",
+      "cols": ["story", "multiple"],
+      "rows": [
+        ["₹25 → ₹800", { "ans": 32 }],
+        ["₹150 → ₹1,200", { "ans": 8 }],
+        ["₹90 → ₹11,250", { "ans": 125 }]
+      ],
+      "expl": "800/25 = 32, 1200/150 = 8, 11250/90 = 125. The [[growth multiple]] is the only thing the root ever touches — a ₹90 trinket and a ₹90 crore estate use the identical next step. Multiple first, always."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q288"],
+      "q": "What is the annualized rate of return of an investment of **100** units that promises to return **200** units in **10 years**?",
+      "opts": ["10%", "7.18%", "5.97%", "3.76%"],
+      "ans": 1,
+      "hints": ["Multiple = 2, n = 10", "r = 2^(1/10) − 1"],
+      "expl": "2^(1/10) = 1.07177 → **7.18%**, and the [[Rule of 72]] agrees: doubling in 10 years ≈ 72/10 = 7.2%. The 10% option is the [[simple interest]] split (100% gain ÷ 10) — at a true 10% the money reaches 259 units, sailing past 200. 5.97% and 3.76% fall short at 179 and 145 units.",
+      "why": {
+        "q": "Quick why-check — a root, never gain ÷ years, because:",
+        "opts": ["later years earn interest on earlier interest", "the amounts are in units, not rupees"],
+        "ans": 0,
+        "txt": "exactly — growth is multiplicative, so only the geometric (root) rate reproduces the ending value."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q133"],
+      "q": "What is the annualized rate of return of an investment of Rs **10,000** that promises to return **20,000** in **5 years**?",
+      "opts": ["14.87%", "11.61%", "7.18%", "20.00%"],
+      "ans": 0,
+      "hints": ["Doubling in 5 — anchor with 72/5", "r = 2^(1/5) − 1"],
+      "expl": "2^(1/5) = 1.14870 → **14.87%**, anchored by 72/5 = 14.4. 20.00% is the split (100%/5) — it would deliver 1.2⁵ = 2.49×, well past double; 7.18% is the 10-year doubling rate (halve the horizon, roughly double the rate); 11.61% is the 10-year TRIPLING answer from this same paper. Sibling answers as bait, again."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q122"],
+      "q": "What is the annualized rate of return of an investment of **500** units that promises to return **800** units in **8 years**?",
+      "opts": ["60.0%", "16.0%", "8.17%", "6.05%"],
+      "ans": 3,
+      "hints": ["Multiple = 800/500 = 1.6", "r = 1.6^(1/8) − 1"],
+      "expl": "Multiple 1.6, and 1.6^(1/8) = 1.06051 → **6.05%**. 60.0% is the TOTAL return over all 8 years, never annualized; 8.17% is the arithmetic-average flavour (60%/8 nudged) — it compounds 500 to 936, too far; 16.0% misreads 1.6 as 160% gain and would reach 1,653. Small multiples still take the root."
+    },
+    {
+      "t": "speedintro"
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q280"],
+      "speed": true,
+      "q": "You discover an antique in your attic that your father purchased **30 years** ago for Rs **400**. You auction it and receive Rs **80,000** for the item today. What is the annualized rate of return that you earned?",
+      "opts": ["6.67%", "11.67%", "19.32%", "26.54%"],
+      "ans": 2,
+      "hints": ["Multiple 80,000/400 = 200, n = 30"],
+      "expl": "Multiple 200; 200^(1/30) = 1.19317 → **19.32%**. Anchor: 200 ≈ 2^7.6, so it doubled every ~4 years — 72/4 ≈ 18%, right neighbourhood. 6.67% is split-flavoured (200/30); 11.67% grows only 27×; 26.54% explodes to 1,150×."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q116"],
+      "speed": true,
+      "q": "You discover an antique in your attic that your father purchased **40 years** ago for Rs **100**. You auction it and receive Rs **50,000** for this item today. What is the annualized rate of return that is earned for the antique?",
+      "opts": ["8.32%", "12.50%", "16.81%", "50.00%"],
+      "ans": 2,
+      "hints": ["Multiple 50,000/100 = 500, n = 40"],
+      "expl": "Multiple 500; 500^(1/40) = 1.16808 → **16.81%**. 50.00% is pure number-recycling from '50,000' — at 50% for 40 years Rs 100 would top ₹100 crore; 12.50% delivers only 111× and 8.32% a mere 24×. Same costume, new digits."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q56"],
+      "speed": true,
+      "q": "While cleaning the house you find an old sword that belonged to your grandfather, purchased **60 years** ago for Rs **60**. The market says its current value is Rs **9,000**. What is the annualized rate of return that the sword has earned?",
+      "opts": ["60%", "10.87%", "8.71%", "2.50%"],
+      "ans": 2,
+      "hints": ["Multiple 9,000/60 = 150, n = 60"],
+      "expl": "Multiple 150; 150^(1/60) = 1.08710 → **8.71%**. The 10.87% is the growth FACTOR 1.087 with its digits shuffled into a rate — it would compound to 415×, far past 150×. 60% recycles the stem's 60s, and 2.50% reconciles with nothing — pure bait. Read the factor, then subtract the 1."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q21"],
+      "speed": true,
+      "q": "At a **2026** art exhibition you see a painting priced at Rs **2,00,000**. You search online and find the painting was purchased for Rs **200** by a prince in **1926**. What is the annualized rate of return that the painting has accrued?",
+      "opts": ["4.52%", "7.15%", "9.01%", "10.00%"],
+      "ans": 1,
+      "hints": ["n = 2026 − 1926 = 100; multiple = 1,000"],
+      "expl": "Multiple 1,000 over n = 100 years: 1000^(1/100) = 1.07152 → **7.15%**. Anchor: at ~7% money doubles every ~10 years, and 10 doublings = 2¹⁰ = 1,024 ≈ 1,000 ✓. The round 10.00% would compound to 13,781×. A thousand-fold century is a modest single-digit rate — compounding read backwards."
+    }
+  ]
+}

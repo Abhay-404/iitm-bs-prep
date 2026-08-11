@@ -1,0 +1,244 @@
+{
+  "id": "me-q2-interior-tangency",
+  "title": "The corner that wasn't",
+  "sub": "MU entanglement · tangency · interior check · MRS read-off",
+  "marks": "6 marks · 2026-Jan's interior twist on the corner block",
+  "glyph": "📐",
+  "appearances": 6,
+  "terms": ["marginal utility", "MRS", "tangency condition", "interior optimum", "corner solution"],
+  "gloss": {
+    "utility": ["UTILITY (U) — a score representing how much a consumer likes a bundle", "Bigger number = preferred bundle. Only the ranking matters, not the number itself."],
+    "marginal utility": ["MARGINAL UTILITY (MU) — extra utility from one more unit of a good: ∂U/∂that good", "Differentiate U with respect to that good, treating the other one as frozen."],
+    "MRS": ["MRS (x for y) — MU_x ÷ MU_y, the slope of the indifference curve", "How much y you'd give up for one more x, staying equally happy. The good named FIRST goes on top."],
+    "indifference curve": ["INDIFFERENCE CURVE — all bundles giving the SAME utility", "A contour line of happiness: walk along it and the consumer doesn't care where she stands."],
+    "budget line": ["BUDGET LINE — bundles that spend income exactly: p_F·F + p_C·C = m", "The affordability frontier — everything on it costs exactly your income."],
+    "price ratio": ["PRICE RATIO — p_F ÷ p_C, the market's swap rate (slope of the budget line)", "What the market charges, in clothing, for one more unit of food."],
+    "tangency condition": ["TANGENCY CONDITION — MRS = price ratio at an interior optimum", "The consumer's swap rate equals the market's: the indifference curve just kisses the budget line."],
+    "interior optimum": ["INTERIOR OPTIMUM — the best bundle has BOTH quantities strictly positive", "The tangency point lies inside the axes — some of each good gets bought."],
+    "corner solution": ["CORNER SOLUTION — the best bundle sits on an axis: one good gets zero", "Every rupee on one good — wins when the tangency point is infeasible or doesn't exist."]
+  },
+  "scenarios": {
+    "ANITA": "Anita's [[utility]] from food F and clothing C is **U(F, C) = FC + F**. Food costs **\\$1** a unit, clothing **\\$2** a unit. Her income is **\\$22**."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Same costume, different play",
+      "text": "The 2026 paper opens with what LOOKS like last chapter's question: Anita, [[utility]] U(F, C) = FC + F, food at \\$1, clothing at \\$2, income \\$22. Students who recycled the corner answer from memory walked into six marks of wrong.\n\nStart where every consumer problem starts: the [[marginal utility]] of each good — differentiate U by that good, freezing the other. The product term FC is the twist: it can ENTANGLE the goods, so that each good's MU moves when the OTHER good changes. Whether that happens here is the paper's very first ask — and its answer reverses last year's.\n\nInstinct first — then the derivative moves, on a fresh function."
+    },
+    {
+      "t": "guess",
+      "q": "Gut call: pocket money **₹300**, and you genuinely enjoy both momos and stickers — every extra one adds joy. Best spend?",
+      "opts": ["All ₹300 on your favourite", "A mix of both"],
+      "ans": 1,
+      "expl": "When both goods add joy and boost each other, a mix usually wins — an [[interior optimum]]. But 'usually' is not 'always': last chapter a corner — every rupee on one good — genuinely won. The math, not the vibe, decides which world you're in; this lesson is that decision procedure."
+    },
+    {
+      "t": "worked",
+      "h": "Two partial derivatives, one function",
+      "intro": "Fresh function, same shape: **U(x, y) = xy + 3y**. Differentiate one good at a time.",
+      "steps": [
+        {
+          "prompt": "$MU_x = \\partial U/\\partial x$: treat y as frozen — xy contributes y, and the 3y term contributes —",
+          "opts": ["0 — it's frozen solid", "3"],
+          "ans": 0,
+          "reveal": "3y has no x in it: a frozen constant, it dies. So MU_x = y."
+        },
+        {
+          "prompt": "$MU_y = \\partial U/\\partial y$ = —",
+          "opts": ["x + 3", "x"],
+          "ans": 0,
+          "reveal": "xy gives x, and 3y gives 3: MU_y = x + 3. The solo term sticks to ITS own good's derivative."
+        },
+        {
+          "prompt": "is $MU_x = y$ independent of the other good?",
+          "opts": ["no — it moves whenever y moves", "yes — there's no x inside it"],
+          "ans": 0,
+          "reveal": "Independence is about the OTHER good's letter. MU_x = y IS the other good — maximally entangled. 'No x inside' answers a different question."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "Each card shows one good's MU. **Tap every MU that depends on the OTHER good.**",
+      "items": [
+        { "txt": "🔗 MU_x = y + 4", "ok": true },
+        { "txt": "🧱 MU_x = 7", "ok": false },
+        { "txt": "🔗 MU_y = x", "ok": true },
+        { "txt": "🪞 MU_y = 2y", "ok": false },
+        { "txt": "🔗 MU_x = x + y", "ok": true }
+      ],
+      "expl": "Look for the PARTNER's letter: y + 4, x, and x + y all move when the other good changes. MU_x = 7 depends on nothing, and MU_y = 2y is the planted one — it depends on y, its OWN good, which independence-of-the-other allows. The exam's 'independent of' options are graded exactly on this letter-hunt."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q10"],
+      "scenario": "ANITA",
+      "q": "Choose the correct alternative.",
+      "opts": [
+        "Marginal utility of Food is independent of C",
+        "Marginal utility of Clothing is independent of F",
+        "Both Marginal utility of Food is independent of C & Marginal utility of Clothing is independent of F",
+        "None"
+      ],
+      "ans": 3,
+      "expl": "Differentiate: $MU_F = C + 1$ carries C, and $MU_C = F$ IS F — each moves with the other good, so **None**. The lonely +F term tempts the quasi-linear reflex, but quasi-linearity needs v(F) + C with NO product term; FC entangles both. The 2025 cousin (U = xy + 10x, re-paired wording) keyed 'Both' — read the subscripts, never recycle a remembered key.",
+      "why": {
+        "q": "Why does MU_F = C + 1 fail 'independent of C'?",
+        "opts": ["it changes whenever C changes", "it contains no F"],
+        "ans": 0,
+        "txt": "exactly — independence of C means C's letter is absent, and here C sits right in it."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Run the recipe, then check the door",
+      "text": "Here is the interior recipe — the one tool for every \"find the optimal bundle\" ask. Step 1, the [[tangency condition]]: set the [[MRS]] (the consumer's swap rate — MU of the first-named good on top) equal to the [[price ratio]] (the market's swap rate). Step 2: feed the result into the [[budget line]] and solve. Step 3, the door check: are BOTH solved quantities strictly positive? Then the bundle is a genuine [[interior optimum]] — the [[indifference curve]] kisses the budget line inside the axes.\n\nLast chapter this same recipe produced an infeasible answer and a [[corner solution]] won. Corner versus interior is a property of the DATA, not of the method: run the recipe, then believe the check — never the memory."
+    },
+    {
+      "t": "build",
+      "hint": "Anita's swap rate, as a fraction. **Assemble the MRS of Food for Clothing.**",
+      "pre": "\\mathrm{MRS}(F \\text{ for } C) =",
+      "slots": 2,
+      "sep": "\\; \\div \\;",
+      "bank": ["MU_F", "MU_C", "p_F", "p_C"],
+      "ans": ["MU_F", "MU_C"],
+      "render": "math",
+      "expl": "The good named FIRST goes on top: [[MRS]](F for C) = MU_F ÷ MU_C. At the optimum this fraction will EQUAL p_F ÷ p_C — but it is built from marginal utilities; the prices are the market's ratio, not Anita's. Assembling it upside-down is the reciprocal trap the paper cashes in on its final blank."
+    },
+    {
+      "t": "worked",
+      "h": "The interior recipe, start to finish",
+      "intro": "Same fresh function — **U = xy + 3y**, so MU_x = y and MU_y = x + 3 — with prices **₹1** (x) and **₹3** (y), income **₹21**.",
+      "steps": [
+        {
+          "prompt": "tangency: set MRS(x for y) $= \\frac{y}{x+3}$ equal to —",
+          "opts": ["$p_x/p_y = 1/3$", "$p_y/p_x = 3$"],
+          "ans": 0,
+          "reveal": "First-named good on top on BOTH sides: MU_x/MU_y = p_x/p_y. Cross-multiplying gives 3y = x + 3, so x = 3y − 3."
+        },
+        {
+          "prompt": "feed the budget x + 3y = 21: (3y − 3) + 3y = 21 → y = —",
+          "opts": ["4", "3"],
+          "ans": 0,
+          "reveal": "6y = 24 → y = 4, and then x = 3(4) − 3 = 9. Spend check: 9(1) + 4(3) = 21 ✓."
+        },
+        {
+          "prompt": "the door check: x = 9, y = 4 are —",
+          "opts": ["both strictly positive → genuine interior tangency", "on an axis → corner wins"],
+          "ans": 0,
+          "reveal": "Both positive and affordable: the tangency point is real. A zero or negative here would hand the win to a corner."
+        },
+        {
+          "prompt": "cash out: U = xy + 3y at (9, 4) = 36 + 12 = —",
+          "opts": ["48", "24"],
+          "ans": 0,
+          "reveal": "Plug the solved bundle straight back in. Every remaining ask is read off this bundle."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "graph": {
+        "nodes": [
+          { "id": "(0,7)", "x": 0, "y": 0 },
+          { "id": "(9,4)", "x": 2.25, "y": 2.14 },
+          { "id": "(21,0)", "x": 5.25, "y": 5 }
+        ],
+        "edges": ["(0,7)-(9,4)", "(9,4)-(21,0)"]
+      },
+      "hint": "The fresh budget `x + 3y = 21` drawn, with U = xy + 3y. **Tap the bundle where no profitable swap remains.**",
+      "a": { "txt": "📍 (9, 4)", "ok": true },
+      "b": { "txt": "📍 (21, 0)", "ok": false },
+      "expl": "Check swap rates with MRS = y/(x + 3). At (21, 0) it is 0/24 = 0, below the price ratio 1/3 — at the margin she'd gladly hand food-good x back for y, so a corner can't be a resting point. At (9, 4) it is 4/12 = 1/3 exactly: no profitable swap remains — tangency, interior, done. Anita's MCQ is this same test wearing her numbers."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q11"],
+      "scenario": "ANITA",
+      "q": "What is true about the optimal bundle of Anita?",
+      "opts": [
+        "The optimal bundle lies on X-axis",
+        "The optimal bundle lies on Y-axis",
+        "Budget line is a tangent to Anita’s indifference curve at optimal bundle",
+        "None"
+      ],
+      "ans": 2,
+      "expl": "Run the recipe: (C+1)/F = 1/2 plus the budget solves to a bundle with BOTH goods strictly positive — a genuine interior tangency, which is exactly what the tangency option states. The X-corner (22, 0) fails the swap test: MRS there = 1/22, far below 1/2, so she'd buy clothing; the Y-corner (0, 11) is worse — $MU_C = F = 0$ makes clothing worthless without food. Last sitting's corner key is wrong here: corner vs interior lives in the data."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q12"],
+      "scenario": "ANITA",
+      "q": "Optimal quantity of food is F* = ______",
+      "ans": 12,
+      "expl": "Tangency: (C+1)/F = 1/2 → F = 2C + 2; budget F + 2C = 22 then gives 4C = 20 → C = 5, so F* = 2(5) + 2 = **12**. Spend check: 12·\\$1 + 5·\\$2 = \\$22 exact. The substitution route agrees: $U(F) = 12F - F^2/2$ peaks where 12 − F = 0."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q13"],
+      "scenario": "ANITA",
+      "q": "Optimal quantity of clothing is C* = ______",
+      "ans": 5,
+      "expl": "Same system, second read-out: 4C = 20 → C* = **5**. Direct check: substituting F = 22 − 2C gives $U(C) = 20C - 2C^2 + 22$, which peaks at 20 − 4C = 0 → C = 5. Both quantities positive — the interior claim of the MCQ, confirmed in numbers."
+    },
+    {
+      "t": "story",
+      "title": "Solved once, milked four times",
+      "text": "With (F*, C*) pinned down, the paper's remaining blanks are read-offs. Utility at the optimum: plug the bundle back into U — arithmetic, not economics.\n\nAnd the sneakiest read-off: the [[MRS]] at the optimum. You could rebuild it from the marginal utilities — or notice that the tangency step already FORCED it to equal the [[price ratio]]. At any [[interior optimum]], MRS = p_F ÷ p_C by construction: the answer sits in the price tags, zero algebra.\n\nOne direction warning. \"MRS of F for C\" puts F's marginal utility on top; flip it and you've reported the swap rate of clothing for food — the reciprocal, and the paper's favourite planted error."
+    },
+    {
+      "t": "tablefill",
+      "scenario": "ANITA",
+      "hint": "Anita's function at two NON-optimal bundles. **Compute U = F·C + F for each.**",
+      "cols": ["bundle (F, C)", "cost", "U"],
+      "rows": [
+        ["(10, 6)", "\\$22 ✓", { "ans": 70 }],
+        ["(20, 1)", "\\$22 ✓", { "ans": 40 }]
+      ],
+      "bank": ["70", "40", "66", "26"],
+      "expl": "Plug and add: 10·6 + 10 = 70 and 20·1 + 20 = 40. Both bundles spend the full \\$22, and both lose to the tangency bundle you solved — whose own utility is the exam's next blank. Utility at ANY bundle is one substitution away."
+    },
+    {
+      "t": "contrast",
+      "hint": "At Anita's optimum, no algebra needed. **Tap the correct MRS of Food for Clothing.**",
+      "a": { "txt": "⚖️ p_F ÷ p_C", "ok": true },
+      "b": { "txt": "⚖️ p_C ÷ p_F", "ok": false },
+      "expl": "'Of F for C' puts F first, so MU_F sits on top — and at tangency that fraction equals p_F ÷ p_C, the same order. The flipped ratio is the MRS of clothing for food: the reciprocal error the key-setters plant every time. The prices are printed in the stem; the division is yours."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q14"],
+      "scenario": "ANITA",
+      "q": "Utility of Anita from optimal bundle is U(F*, C*) = ______",
+      "ans": 72,
+      "expl": "U = F·C + F = 12·5 + 12 = 60 + 12 = **72** — or neater, F(C + 1) = 12·6. Your practice bundles scored 70 and 40, and the corners manage only 22 and 0: the tangency bundle beats every feasible rival. The 72 is ordinal — a re-scaled U would report a different number for the same (12, 5)."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q15"],
+      "scenario": "ANITA",
+      "q": "What is the marginal rate of substitution of food for clothing when utility is maximized? MRS (F for C) = ______",
+      "ans": 0.5,
+      "expl": "Tangency says MRS = p_F/p_C = 1/2 = **0.5**, readable straight off the price tags. Cross-check from the bundle: (C* + 1)/F* = 6/12 = 0.5 ✓. The planted error is 2 — the reciprocal, i.e. the MRS of clothing for food, the wrong direction."
+    },
+    {
+      "t": "classify",
+      "hint": "Four tangency runs, four data sets. **Sort each outcome.**",
+      "buckets": ["interior optimum", "corner solution"],
+      "items": [
+        { "txt": "🎯 tangency solves to (7, 3), budget exactly spent", "k": 0 },
+        { "txt": "🚧 the tangency algebra returns x = −2", "k": 1 },
+        { "txt": "📏 perfect substitutes: MRS is a constant 4, price ratio 3 — never equal", "k": 1 },
+        { "txt": "🎢 MRS slides from huge to near zero along the curve, crossing the price ratio at positive quantities", "k": 0 }
+      ],
+      "expl": "Corner versus interior is a property of the DATA, never of the recipe: run the tangency, then check the door — both quantities positive and affordable? A negative or non-existent tangency hands the win to a corner; a clean positive crossing is interior. 2026-Jan flipped the old corner block into this interior on purpose — pattern-matchers paid all six marks."
+    }
+  ]
+}

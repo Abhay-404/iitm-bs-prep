@@ -1,0 +1,392 @@
+{
+  "id": "me-et-price-discrimination-airline",
+  "title": "Two fares on one flight",
+  "sub": "3 degrees · single fare · per-market MR=MC · kink · CS triangles",
+  "marks": "12 marks summed · asked in 3 of 5 papers",
+  "glyph": "✈️",
+  "appearances": 12,
+  "terms": ["price discrimination", "first-degree", "second-degree", "third-degree", "choke price"],
+  "gloss": {
+    "price discrimination": ["PRICE DISCRIMINATION — selling the same thing to different buyers at different prices", "Same seat, different fares — squeezing more total revenue out of a mixed crowd."],
+    "first-degree": ["FIRST-DEGREE — every unit priced at that buyer's reservation price", "Perfect discrimination: the seller takes ALL the surplus, but every worthwhile unit still gets sold."],
+    "second-degree": ["SECOND-DEGREE — the price varies with the QUANTITY bought", "Bulk discounts, slabs, blocks: buy more, pay less per unit. Buyers sort themselves; no ID check."],
+    "third-degree": ["THIRD-DEGREE — identifiable GROUPS pay different uniform prices", "Student fares, senior tickets: split the market, run MR = MC separately in each half."],
+    "reservation price": ["RESERVATION PRICE — the absolute maximum a buyer would pay for a unit", "Your walk-away number. First-degree discrimination charges exactly this, unit by unit."],
+    "Pareto efficient": ["PARETO EFFICIENT — nobody can be made better off without making someone worse off", "Nothing wasted: every unit worth more than its cost gets made and sold."],
+    "MR": ["MR — MARGINAL REVENUE, the extra revenue from one more unit", "Below price whenever demand slopes down. For a straight-line demand: same intercept, twice the slope."],
+    "MC": ["MC — MARGINAL COST, the cost of one more unit or passenger", "The variable per-unit cost. Fixed cost never touches it."],
+    "choke price": ["CHOKE PRICE — the price at which a demand curve hits Q = 0", "The vertical intercept of inverse demand — the first price at which nobody buys at all."],
+    "fixed cost": ["FIXED COST (FC) — cost that does not vary with output", "Paid even with zero passengers. It enters PROFIT at the end, but never MC."],
+    "consumer surplus": ["CONSUMER SURPLUS (CS) — the value buyers get above what they pay", "The triangle between the demand curve and the price line: ½ × Q × (choke − price)."]
+  },
+  "scenarios": {
+    "BA1": "**Bharat Airlines (BA)** flies one route: Delhi–Chennai. Demand for each flight: **Q = 600 − 2P**. Each flight's total cost: a fixed cost of **20,000** plus a variable cost of **90 per passenger**.",
+    "BA2": "Bharat Airlines, continued: the fixed cost per flight is actually **25,000** (not 20,000). Two passenger types fly — business people with demand **QA = 520 − 0.8P** and students with demand **QB = 240 − 0.4P** — and BA charges the two types **different prices**. Variable cost stays **90 per passenger**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: same flight, same row — the student beside you paid **₹4,000 less** than you did. Did the airline mess up?",
+      "opts": ["Yes — it left ₹4,000 on the table", "No — two fares squeeze out more than one"],
+      "ans": 1,
+      "expl": "If everyone paid the student fare, the airline hands business travellers a bargain; if everyone paid yours, the students stay home. One price loses money one way or the other — charging each crowd what IT will bear is [[price discrimination]], and it carries 12 marks across three papers, including a ten-question 2026 block."
+    },
+    {
+      "t": "story",
+      "title": "Three ways to split the bill",
+      "text": "One price for a mixed crowd always leaves money behind: price high and the students walk; price low and the business flyers keep surplus they would happily have paid. [[price discrimination]] is the fix — same product, different prices.\n\nEconomists count three degrees. [[first-degree]]: every unit at that buyer's exact [[reservation price]]. The seller swallows ALL the surplus, yet every unit worth more than its cost still sells — output matches competition, so the outcome is [[Pareto efficient]]; the complaint is fairness, not waste. [[second-degree]]: the price bends with QUANTITY — bulk discounts, electricity slabs. [[third-degree]]: identifiable GROUPS pay different uniform prices — student fares, senior tickets.\n\nThis chapter is third degree's story, told through one airline."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each pricing scheme. Ask what varies the price: **the buyer's max, the quantity, or the group?**",
+      "buckets": ["1st degree", "2nd degree", "3rd degree"],
+      "items": [
+        { "txt": "🎫 student discount at the museum", "k": 2 },
+        { "txt": "🧃 one juice ₹40, a pack of six at ₹30 each", "k": 1 },
+        { "txt": "🧵 bazaar haggling — the seller sizes up each buyer's maximum", "k": 0 },
+        { "txt": "⚡ electricity slabs: first 100 units cheap, the next block costlier", "k": 1 },
+        { "txt": "🚆 senior-citizen rail fare", "k": 2 },
+        { "txt": "💻 booking site quotes YOUR fare from your browsing history", "k": 0 }
+      ],
+      "expl": "The test is what varies the price: each buyer's personal maximum ([[first-degree]]), the QUANTITY bought ([[second-degree]]), or the GROUP you belong to ([[third-degree]]). Slabs feel like groups but they price the quantity — second degree. Haggling and history-based quoting chase individual maxima — first degree."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two labels, one right. **Tap the correct pairing.**",
+      "a": { "txt": "👥 different groups pay different uniform prices → third degree", "ok": true },
+      "b": { "txt": "📦 quantity discounts for bulk buyers → third degree", "ok": false },
+      "expl": "Group pricing IS [[third-degree]]; quantity discounts are [[second-degree]]. The 2025-Jan paper swaps exactly these two labels between its options and keys the unswapped statement — anchor each degree to its keyword: unit, quantity, group."
+    },
+    {
+      "t": "taps",
+      "hint": "Perfect ([[first-degree]]) discrimination. **Tap every claim that is TRUE of it.**",
+      "items": [
+        { "txt": "each unit sells at that buyer's personal maximum", "ok": true },
+        { "txt": "consumer surplus ends up at zero", "ok": true },
+        { "txt": "it produces LESS than a competitive market would", "ok": false },
+        { "txt": "every unit valued above its cost gets sold", "ok": true },
+        { "txt": "it creates a deadweight loss", "ok": false }
+      ],
+      "expl": "Three true, two planted: output does NOT shrink — selling each unit at its [[reservation price]] makes every unit worth more than [[MC]] profitable, so production reaches the competitive level and there is NO deadweight loss. Buyers lose surplus, not access. 'Discrimination must be inefficient' is the reflex the 2025-May paper cashes in on."
+    },
+    {
+      "t": "compare",
+      "q": "Units produced and sold:",
+      "a": "perfectly discriminating (first-degree) monopolist",
+      "b": "competitive market",
+      "ans": "=",
+      "expl": "Charging each unit its [[reservation price]] keeps selling worthwhile down to the very last unit valued above [[MC]] — exactly where competition stops too. The SPLIT of surplus differs wildly (the seller takes all of it), but output — and hence efficiency — matches."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q301"],
+      "q": "Choose the correct alternative",
+      "opts": [
+        "First-degree price discrimination is the practice of attempting to price each unit at the consumer's reservation price",
+        "Third-degree price discrimination is the practice of offering consumers a quantity discount",
+        "Second-degree price discrimination is the practice of charging different uniform prices to different consumer groups or segments in a market",
+        "All of these"
+      ],
+      "ans": 0,
+      "expl": "First degree = each unit at the buyer's [[reservation price]] — the only accurate line. The other two are each other's definitions SWAPPED: quantity discounts are SECOND degree, group pricing is THIRD — which also kills 'All of these'. Anchor each degree to its keyword: unit, quantity, group."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q342"],
+      "q": "Choose the correct alternative",
+      "opts": [
+        "First-degree price discrimination is the practice of attempting to price each unit at the consumer's reservation price",
+        "Outcome in First-degree price discrimination is not Pareto efficient",
+        "Both the first-degree price discrimination is the practice of attempting to price each unit at the consumer's reservation price and outcome in First-degree price discrimination is not Pareto efficient",
+        "None"
+      ],
+      "ans": 0,
+      "expl": "The definition limb is true; the efficiency limb is false — perfect discrimination sells every unit valued above cost, reaching the competitive output with NO deadweight loss, so it IS [[Pareto efficient]]. Zero consumer surplus is a fairness complaint, not inefficiency. That sinks the 'Both …' option and 'None' alike — only the definition stands."
+    },
+    {
+      "t": "story",
+      "title": "One fare for everyone",
+      "text": "Before the two fares, the baseline: Bharat Airlines lumps every passenger into one demand curve and prices like the Quiz-2 monopolist you already know.\n\nThe recipe: flip demand into inverse form; build [[MR]] — same intercept, twice the slope; set MR = [[MC]]; then read the fare off the DEMAND curve, never off MR.\n\nOne precision point decides a whole mark here: the flight's [[fixed cost]] is real money — it belongs in the PROFIT line — but it never touches MC, because it doesn't change what one extra passenger costs. Watch it sit out the pricing entirely, then re-enter at the very end."
+    },
+    {
+      "t": "chunks",
+      "hint": "A single-screen cinema's nightly cost. **Tap the only piece that decides MC.**",
+      "pre": "TC =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "60", "ok": false },
+        { "txt": "+ 4Q", "ok": true }
+      ],
+      "expl": "[[MC]] asks what the NEXT ticket costs: ₹4, from the 4Q term. The 60 is [[fixed cost]] — the hall is rented whether one person shows up or a hundred — so it waits for the profit line and never touches the pricing."
+    },
+    {
+      "t": "worked",
+      "h": "The single-price baseline, fresh numbers",
+      "intro": "That cinema: demand **Q = 36 − 2P**, cost **TC = 60 + 4Q**, one ticket price for all.",
+      "steps": [
+        {
+          "prompt": "Flip Q = 36 − 2P into inverse demand: P = —",
+          "opts": ["18 − 0.5Q", "36 − 2Q"],
+          "ans": 0,
+          "reveal": "Divide (36 − Q) by 2. Same line, read price-first."
+        },
+        {
+          "prompt": "MR = 18 − Q. Set MR = MC: 18 − Q = 4, so Q = —",
+          "opts": ["14", "28"],
+          "ans": 0,
+          "reveal": "Q = 14. (28 is where P = MC — the competitive house, not the profit-maximiser's.)"
+        },
+        {
+          "prompt": "The ticket price = —",
+          "opts": ["18 − 0.5(14) = ₹11", "₹4 — where MR stopped"],
+          "ans": 0,
+          "reveal": "Price comes off the DEMAND curve. MR at Q* has fallen to MC (4) — it can never be the price."
+        },
+        {
+          "prompt": "Profit = (11 − 4) × 14 − 60 = —",
+          "opts": ["38", "98"],
+          "ans": 0,
+          "reveal": "98 is the contribution; the ₹60 fixed cost comes off once, at the end. FC skipped the pricing but not the profit."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q7"],
+      "scenario": "BA1",
+      "q": "How many passengers will be on each flight in equilibrium?",
+      "opts": ["210", "300", "420", "250"],
+      "ans": 0,
+      "hints": ["Inverse demand P = 300 − 0.5Q; MR doubles the slope; MC = 90"],
+      "expl": "MR = 300 − Q; set 300 − Q = 90 → **210** passengers. **300** is MR = 0, the revenue-max count — too big whenever MC > 0; **420** sets P = MC, the competitive benchmark; **250** fits no condition. The 20,000 [[fixed cost]] never enters the margin."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q6"],
+      "scenario": "BA1",
+      "q": "What is the profit maximizing price that BA will charge?",
+      "opts": ["90", "195", "180", "390"],
+      "ans": 1,
+      "hints": ["Feed Q* = 210 into the DEMAND curve, not into MR"],
+      "expl": "Q* = 210, then the fare comes off the DEMAND curve: P = 300 − 0.5 × 210 = **195**. **90** is MC — pricing there is the competitive giveaway; **390** tops the choke price of 300, selling zero seats; **180** has no consistent derivation. Quantity first, fare second — recipe order matters."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q8"],
+      "scenario": "BA1",
+      "q": "What is BA's profit for each flight?",
+      "opts": ["2050", "2000", "22050", "25000"],
+      "ans": 0,
+      "hints": ["Contribution (195 − 90) × 210, then subtract the fixed cost"],
+      "expl": "π = (195 − 90) × 210 − 20,000 = 22,050 − 20,000 = **2,050**. **22,050** is the contribution — the forgot-the-fixed-cost trap; **25,000** is the REVISED fixed cost from the later parts, bait for reading ahead. Thin margin, but flying still beats parking the plane."
+    },
+    {
+      "t": "story",
+      "title": "Two queues at one counter",
+      "text": "Now BA learns its cabin holds two different crowds — business flyers and students — each with its own demand curve. Two new tools:\n\nEvery demand curve dies somewhere: its [[choke price]], where Q hits zero. Sum two curves and the market line BENDS where the SECOND group enters — at the LOWER choke price. The higher choke is merely where the curve begins; a start is not a bend.\n\nThen the pricing move: treat each group as its own little monopoly. One shared [[MC]], a separate [[MR]] = MC in each market, each fare read off its own demand curve. The group that clings to the product — the less elastic one — ends up paying more. Elasticity does the pricing; the seller just runs the recipe twice."
+    },
+    {
+      "t": "tablefill",
+      "hint": "The cinema's two crowds: adults Qa = 28 − P, kids Qk = 10 − 0.5P. **Fill the total tickets sold.**",
+      "cols": ["price", "adults buy", "kids buy", "total"],
+      "rows": [
+        ["₹22", "6", "0", { "ans": 6 }],
+        ["₹16", "12", "2", { "ans": 14 }]
+      ],
+      "expl": "At ₹22 the kids are gone — their demand 10 − 0.5P hits zero at their [[choke price]] of ₹20 — so the market is adults alone. Below ₹20 both crowds buy and the summed line steepens: the market curve BENDS at ₹20, exactly where the second group joins."
+    },
+    {
+      "t": "worked",
+      "h": "Where the bend lives",
+      "intro": "Same two crowds: adults Qa = 28 − P, kids Qk = 10 − 0.5P.",
+      "steps": [
+        {
+          "prompt": "Kids' choke price: 10 − 0.5P = 0 gives P = —",
+          "opts": ["20", "10"],
+          "ans": 0,
+          "reveal": "10 ÷ 0.5 = 20. Above ₹20 the kids contribute nothing."
+        },
+        {
+          "prompt": "For prices between 20 and 28, who is buying?",
+          "opts": ["adults only", "both groups"],
+          "ans": 0,
+          "reveal": "Adults' choke is 28, so the top stretch of the market curve is the adult curve alone."
+        },
+        {
+          "prompt": "So the summed market curve changes slope at —",
+          "opts": ["₹20 — where the kids ENTER", "₹28 — where demand starts"],
+          "ans": 0,
+          "reveal": "The bend sits at the SECOND group's choke price. The highest choke (28) is just the top of the curve — a start, not a kink."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q9"],
+      "scenario": "BA2",
+      "q": "The market demand curve will have a kink at",
+      "opts": ["P=240", "P=520", "P=625", "P=600"],
+      "ans": 3,
+      "hints": ["Set each demand to zero for its choke price", "The kink is where the SECOND group joins — the lower choke"],
+      "expl": "Chokes: business 520/0.8 = **650**, students 240/0.4 = **600**; the summed curve changes slope where the second group (students) joins — at **P = 600** (check: both branches give Q = 40 there). **520** and **240** are the quantity intercepts misread as prices. **625** decoys near the business choke of 650 — but 650 is where demand STARTS, not where it bends.",
+      "why": {
+        "q": "Quick why-check — the kink sits at a choke price because:",
+        "opts": ["crossing it adds or removes one whole group, so the summed slope changes", "a demand curve must bend at its midpoint"],
+        "ans": 0,
+        "txt": "exactly — one side of that price has two buying groups, the other side has one."
+      }
+    },
+    {
+      "t": "worked",
+      "h": "One MC, two MR = MC",
+      "intro": "The cinema opens two ticket windows: adults P = 28 − Qa, kids Qk = 10 − 0.5P, and MC = ₹4 a seat either way.",
+      "steps": [
+        {
+          "prompt": "Kids first — flip Qk = 10 − 0.5P: P = —",
+          "opts": ["20 − 2Qk", "10 − 0.5Qk"],
+          "ans": 0,
+          "reveal": "Divide (10 − Qk) by 0.5: everything doubles. Intercept 20 = their choke price."
+        },
+        {
+          "prompt": "MR_kids = 20 − 4Qk. Set = 4: Qk = —",
+          "opts": ["4", "8"],
+          "ans": 0,
+          "reveal": "4Qk = 16 → Qk = 4. Same intercept, twice the slope, then MR = MC — the usual recipe, run inside one segment."
+        },
+        {
+          "prompt": "Kids' ticket price = —",
+          "opts": ["20 − 2(4) = ₹12", "₹4 — where MR landed"],
+          "ans": 0,
+          "reveal": "Off the kids' own demand curve. MR at Q* only ever hands MC back."
+        },
+        {
+          "prompt": "Adults, same recipe: MR = 28 − 2Qa = 4, so Qa = 12 and price = —",
+          "opts": ["₹16", "₹8"],
+          "ans": 0,
+          "reveal": "28 − 12 = 16. The higher-choke, clingier crowd pays ₹16 against the kids' ₹12."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "A discriminating seller faces both crowds. **Tap the group that gets the HIGHER price.**",
+      "a": { "txt": "🧳 business flyers — will travel at almost any fare", "ok": true },
+      "b": { "txt": "🎒 students — will skip the trip if the fare climbs", "ok": false },
+      "expl": "The crowd that barely reacts (less elastic) can bear the bigger markup; the price-sensitive crowd is kept aboard with the discount. Cinema numbers: adults ₹16, kids ₹12 — and the same ordering is about to price an airline cabin."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q12"],
+      "scenario": "BA2",
+      "q": "Profit-maximizing quantity for the business people: QA = ______",
+      "ans": 224,
+      "hints": ["Invert QA = 520 − 0.8P, double the slope, set MR = 90"],
+      "expl": "P = 650 − 1.25QA, so MR = 650 − 2.5QA; set = 90 → QA = 560/2.5 = **224**. **260** is MR = 0 (revenue-max) and **448** is P = MC (competitive) — both overshoot because MC is positive. The fixed-cost jump to 25,000 moves nothing here: FC never enters MC."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q11"],
+      "scenario": "BA2",
+      "q": "The price that BA charges the business people: PA = ______",
+      "ans": 370,
+      "hints": ["Feed QA = 224 into the DEMAND curve, not into MR"],
+      "expl": "Read QA = 224 off the business demand curve: PA = 650 − 1.25 × 224 = **370**. Plugging 224 into MR returns **90** — that's MC, never a fare — and **650** is the choke price, where nobody flies. Cross-check: 520 − 0.8 × 370 = 224 ✓."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q13"],
+      "scenario": "BA2",
+      "q": "Profit-maximizing quantity for the students: QB = ______",
+      "ans": 102,
+      "hints": ["P = 600 − 2.5QB; MR doubles the slope; MC is still 90"],
+      "expl": "P = 600 − 2.5QB, so MR = 600 − 5QB; set = 90 → QB = 510/5 = **102**. **120** is MR = 0 and **204** is P = MC — the same two overshoots as before, on the smaller curve. Same recipe as QA, new digits."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q10"],
+      "scenario": "BA2",
+      "q": "The price that BA charges the students: PB = ______",
+      "ans": 345,
+      "hints": ["Read QB = 102 off the students' demand curve"],
+      "expl": "PB = 600 − 2.5 × 102 = **345** — below the business fare of 370 exactly because students are the more elastic crowd. The old uniform fare (195) is dead: discrimination replaces the aggregate problem with two separate ones. Check: 240 − 0.4 × 345 = 102 ✓."
+    },
+    {
+      "t": "story",
+      "title": "The bookkeeping",
+      "text": "Last act: adding it all up, where scale invites slips.\n\nProfit is contribution minus fixed cost — (P − MC) × Q from EACH market, added together, then the [[fixed cost]] subtracted once, at the end. And read the stem's numbers freshly: this problem quietly revises the fixed cost midway.\n\n[[consumer surplus]] with two prices needs two triangles: in each market, ½ × Q × (choke − price paid). There is no single price line to draw against a summed demand curve, so never merge the markets first. Two fares, two triangles, one subtraction."
+    },
+    {
+      "t": "build",
+      "hint": "One market's [[consumer surplus]]. **Complete the triangle's height.**",
+      "pre": "CS = ½ × Q ×",
+      "slots": 1,
+      "sep": " ",
+      "bank": ["(choke − price)", "(price − MC)", "(choke − MC)", "2 × (choke − price)"],
+      "ans": ["(choke − price)"],
+      "render": "text",
+      "expl": "CS is the triangle between the demand curve and the price actually paid: ½ × Q × (choke − price). (price − MC) builds the SELLER's margin, not consumer surplus; (choke − MC) stretches the triangle past what buyers really paid; the 2× chip smuggles back the ½ you already have."
+    },
+    {
+      "t": "worked",
+      "h": "Cinema books, closed out",
+      "intro": "Cinema totals: adults 12 seats at ₹16, kids 4 seats at ₹12, MC ₹4, fixed cost ₹100 a night.",
+      "steps": [
+        {
+          "prompt": "Adults' contribution: (16 − 4) × 12 = —",
+          "opts": ["144", "192"],
+          "ans": 0,
+          "reveal": "Margin × seats. (192 = 16 × 12 is revenue — cost hasn't been touched yet.)"
+        },
+        {
+          "prompt": "Profit = 144 + kids' 32 − 100 = —",
+          "opts": ["76", "176"],
+          "ans": 0,
+          "reveal": "176 is total contribution BEFORE the fixed cost — subtract the 100 once, at the end."
+        },
+        {
+          "prompt": "Adults' CS = ½ × 12 × (28 − 16) = —",
+          "opts": ["72", "144"],
+          "ans": 0,
+          "reveal": "Half × quantity × (choke − price). Forget the half and the triangle doubles."
+        },
+        {
+          "prompt": "Kids' CS = ½ × 4 × (20 − 12) = 16. Total CS = —",
+          "opts": ["72 + 16 = 88", "one big triangle on the summed curve"],
+          "ans": 0,
+          "reveal": "Two prices → two price lines → two separate triangles. The summed curve has no single price to measure against."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q14"],
+      "scenario": "BA2",
+      "q": "The profit of BA for each flight will be = ______",
+      "ans": 63730,
+      "hints": ["(P − 90) × Q for each group, then subtract the NEW fixed cost"],
+      "expl": "π = (370 − 90) × 224 + (345 − 90) × 102 − 25,000 = 62,720 + 26,010 − 25,000 = **63,730**. **88,730** forgets the fixed cost entirely; **68,730** subtracts the old 20,000 — the stem revised it to 25,000 mid-group. Same total via TR − TC: 118,070 − 54,340 ✓."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q15"],
+      "scenario": "BA2",
+      "q": "What is the total consumer surplus? CS_total = ______",
+      "ans": 44365,
+      "hints": ["One triangle per market: ½ × Q × (choke − price)", "Chokes: 650 for business, 600 for students"],
+      "expl": "CS = ½ × 224 × (650 − 370) + ½ × 102 × (600 − 345) = 31,360 + 13,005 = **44,365**. The classic slips: dropping the ½ doubles it to 88,730, and using the quantity intercepts 520/240 (or the summed curve's 633.33) as choke prices poisons both triangles. Two fares mean two separate triangles — never one big one."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "q1-l11-nccs-classification",
+  "title": "NCCS classification",
+  "exam": "Quiz-1",
+  "week": 4,
+  "order": 11,
+  "marksPerSitting": 0.2,
+  "recurs": "1/5",
+  "concept": "nccs-classification",
+  "prereqs": [],
+  "glossary": [
+    {
+      "term": "chief wage earner",
+      "gloss": "The one household member who contributes most to the household's expenses. The whole grid is read off this single person."
+    },
+    {
+      "term": "socio-economic classification",
+      "gloss": "A market-research grid that sorts Indian households into consumption classes labelled A1, A2, B1, C, D and E."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "big": "0.2",
+      "text": "Be honest about this one. It has appeared once in five sittings, it is worth about 0.2 marks, and no week of the course notes covers it. Learn the one rule, then move on."
+    },
+    {
+      "kind": "teach",
+      "text": "[socio-economic classification](g) is a market-research grid. It drops a household into one cell — A1 at the top, down through B1, C, D to E — using just two facts about the [chief wage earner](g)."
+    },
+    {
+      "kind": "check",
+      "prompt": "The husband manages the family's expenses; the wife never went to school. Whose schooling does the grid read?",
+      "options": ["The husband's", "The wife's", "Both, averaged"],
+      "answer": 0,
+      "why": "The chief wage earner is whoever contributes most to household spending — here, the husband. Everyone else in the story is decoration, including the wife's schooling and the childless household."
+    },
+    {
+      "kind": "teach",
+      "text": "The two facts are his **occupation** — unskilled worker, skilled worker, clerk, officer, businessman — and his **schooling** — none, up to class 9, class 10 or 12, graduate. Row meets column; that cell is the answer."
+    },
+    {
+      "kind": "check",
+      "prompt": "A film star's personal bodyguard. Which occupation row?",
+      "options": ["Skilled worker", "Unskilled worker", "Officer or executive"],
+      "answer": 0,
+      "why": "Personal security is trained, specialised work, so it sits in the skilled row — a step above the watchman or peon row, and nowhere near the officer row."
+    },
+    {
+      "kind": "trap",
+      "text": "Two baits. The family works for a famous film star, which tugs you towards the top cells — the grid never looks at the employer. And filing a bodyguard under the unskilled watchman row drops you exactly one cell too low."
+    },
+    {
+      "kind": "teach",
+      "text": "So in the one past appearance: skilled worker row, studied to class 12 column. They meet at cell **C**. The stored key confirms it. That is the whole lesson — do not spend another minute here."
+    },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2025-may-q255" }
+  ]
+}

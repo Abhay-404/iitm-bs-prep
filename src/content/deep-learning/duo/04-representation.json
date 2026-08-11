@@ -1,0 +1,446 @@
+{
+  "id": "dl-q1-representation",
+  "title": "XOR, width, and the linear collapse",
+  "sub": "XOR · hidden layers · 2ⁿ units · universal approximation · linear collapse · symmetry",
+  "marks": "27 marks bank-wide · asked in 4/5 papers · rising",
+  "glyph": "⊕",
+  "appearances": 9,
+  "terms": ["XOR", "hidden layer", "linearly separable", "MLP", "Boolean function", "universal approximation", "linear activation", "linear collapse", "softmax", "symmetry problem"],
+  "gloss": {
+    "perceptron": ["PERCEPTRON — outputs 1 if w·x + b ≥ 0, else 0", "A hard yes/no switch: it fires or it stays silent, nothing in between."],
+    "XOR": ["XOR — exclusive OR: 1 exactly when the two inputs differ", "On for (0,1) and (1,0), off for (0,0) and (1,1)."],
+    "hidden layer": ["HIDDEN LAYER — neurons between input and output", "Middle units whose outputs feed the next layer instead of leaving the network."],
+    "linearly separable": ["LINEARLY SEPARABLE — one hyperplane splits the classes", "You can draw a single straight fence with every 1 on one side and every 0 on the other."],
+    "MLP": ["MLP — multi-layer perceptron: input → hidden layer(s) → output", "A network with at least one hidden layer between input and output."],
+    "SLP": ["SLP — single-layer perceptron: inputs wired straight to one output unit", "No hidden layer: one neuron, one straight-line boundary."],
+    "sigmoid": ["SIGMOID — σ(z) = 1/(1+e⁻ᶻ)", "An S-shaped ramp that smoothly squashes any number into (0, 1)."],
+    "Boolean function": ["BOOLEAN FUNCTION — f: {0,1}ⁿ → {0,1}", "A truth table: every row of n bits gets an output bit."],
+    "universal approximation": ["UNIVERSAL APPROXIMATION — one wide-enough hidden layer of sigmoid neurons approximates any continuous function to any precision", "Wide enough, one hidden layer can hug any smooth curve as closely as you demand."],
+    "linear activation": ["LINEAR / IDENTITY ACTIVATION — a(z) = z", "No squashing: the neuron passes its weighted sum straight through."],
+    "linear collapse": ["LINEAR COLLAPSE — stacked linear layers multiply out to ONE matrix", "Depth with no nonlinearity is a single linear layer in disguise."],
+    "softmax": ["SOFTMAX — turns k scores into k positive probabilities summing to 1", "Exponentiate every score, divide by the total: the biggest score gets the biggest share."],
+    "softmax regression": ["SOFTMAX REGRESSION — ŷ = softmax(Wx + b): one linear layer plus softmax", "The simplest multi-class classifier — straight-line boundaries between every pair of classes."],
+    "ReLU": ["ReLU — ReLU(z) = max(0, z)", "Passes positives through untouched, flattens every negative to 0."],
+    "decision boundary": ["DECISION BOUNDARY — the surface where the predicted class flips", "The fence in input space separating one verdict from the other."],
+    "gradient descent": ["GRADIENT DESCENT — w ← w − η·∂L/∂w", "Nudge every weight a small step against its gradient: downhill on the loss."],
+    "backpropagation": ["BACKPROPAGATION — the chain-rule pass that computes every weight's gradient", "Work backwards from the error to find how much each weight is to blame."],
+    "symmetry problem": ["SYMMETRY PROBLEM — equal-initialized neurons get equal gradients and stay equal forever", "Twin neurons receive twin updates, so training never tells them apart."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "One line isn't enough",
+      "text": "A single [[perceptron]] draws one straight fence through the input space: one side fires, the other stays silent. For AND and OR that is enough — their 1s huddle where a line can wall them off.\n\nNow meet [[XOR]]: output 1 when the two inputs *differ*. Look at the picture — the 1s sit on one diagonal, the 0s on the other, and the two pairs cross. No single line puts both 1s on one side and both 0s on the other. One neuron cannot compute XOR, however you tune it.\n\nThe fix that launched deep learning: a [[hidden layer]]. Draw TWO fences first, let two hidden neurons report their verdicts, and let one more neuron combine them. The un-splittable splits.",
+      "graph": {
+        "nodes": [
+          { "id": "00", "x": 0, "y": 2, "h": "y=0" },
+          { "id": "01", "x": 0, "y": 0, "h": "y=1" },
+          { "id": "10", "x": 2, "y": 2, "h": "y=1" },
+          { "id": "11", "x": 2, "y": 0, "h": "y=0" }
+        ],
+        "edges": ["01-10", "00-11"]
+      }
+    },
+    {
+      "t": "tablefill",
+      "hint": "**Fill the XOR column.** Output is 1 when the inputs differ.",
+      "cols": ["x₁", "x₂", "XOR"],
+      "rows": [
+        ["0", "0", "0"],
+        ["0", "1", { "ans": 1 }],
+        ["1", "0", "1"],
+        ["1", "1", { "ans": 0 }]
+      ],
+      "bank": ["0", "1"],
+      "expl": "1 only when exactly one input is on — so (1,1) gives 0, the row everyone trips on. Plot the four rows: 1s at (0,1) and (1,0), 0s at (0,0) and (1,1), two crossing diagonals. Hold that picture."
+    },
+    {
+      "t": "taps",
+      "hint": "One straight fence must put all the 1s on one side. **Tap the one function no single line can split.**",
+      "graph": {
+        "nodes": [
+          { "id": "00", "x": 0, "y": 2 },
+          { "id": "01", "x": 0, "y": 0 },
+          { "id": "10", "x": 2, "y": 2 },
+          { "id": "11", "x": 2, "y": 0 }
+        ],
+        "edges": []
+      },
+      "items": [
+        { "txt": "AND — 1 only at (1,1)", "ok": false },
+        { "txt": "OR — 0 only at (0,0)", "ok": false },
+        { "txt": "XOR — 1s at (0,1) and (1,0)", "ok": true },
+        { "txt": "NOT x₁ — 1s at (0,0) and (0,1)", "ok": false },
+        { "txt": "x₁ alone — 1s at (1,0) and (1,1)", "ok": false }
+      ],
+      "expl": "AND, OR, NOT x₁ and x₁ each cluster their 1s where one line fences them off — [[linearly separable]]. XOR's 1s sit on opposite corners with the 0s on the crossing diagonal. No line works, so no single [[perceptron]] computes XOR."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q47"],
+      "q": "Which of the following statements best describes the primary representational advantage of a Multi-Layer Perceptron ([[MLP]]) over a Single-Layer Perceptron ([[SLP]])?",
+      "opts": [
+        "An MLP can learn non-linear decision boundaries, allowing it to classify data that is not linearly separable.",
+        "An MLP converges faster than an SLP on linearly separable data because its hidden layers accelerate learning.",
+        "An MLP is less prone to overfitting than an SLP because it has more parameters to capture the data distribution.",
+        "An MLP can only be used for classification tasks, whereas an SLP can be used for both classification and regression."
+      ],
+      "ans": 0,
+      "expl": "An SLP's [[decision boundary]] is one straight hyperplane, so XOR beats it; hidden layers bend the boundary. 'Converges faster' is an optimisation claim — the question asks about representation. More parameters mean MORE overfitting risk, not less, and both architectures handle classification and regression."
+    },
+    {
+      "t": "worked",
+      "h": "Two fences, one combiner",
+      "intro": "Every drawn input edge carries weight 1; the number under each unit is its bias, and a unit outputs 1 when bias + inputs ≥ 0, else 0.",
+      "graph": {
+        "nodes": [
+          { "id": "x1", "x": 0, "y": 0 },
+          { "id": "x2", "x": 0, "y": 2 },
+          { "id": "h1", "x": 2, "y": 0, "h": "−0.5" },
+          { "id": "h2", "x": 2, "y": 2, "h": "−1.5" },
+          { "id": "y", "x": 4, "y": 1, "h": "−0.5" }
+        ],
+        "edges": ["x1>h1", "x1>h2", "x2>h1", "x2>h2", "h1>y", "h2>y"]
+      },
+      "steps": [
+        {
+          "prompt": "h₁ fires when x₁ + x₂ ≥ 0.5. Across the four binary inputs, that makes h₁ —",
+          "opts": ["fire on everything except (0,0) — h₁ is OR", "fire only on (1,1) — h₁ is AND"],
+          "ans": 0,
+          "reveal": "One input on already gives 1 ≥ 0.5. The first fence is OR."
+        },
+        {
+          "prompt": "h₂ fires when x₁ + x₂ ≥ 1.5 — so h₂ is",
+          "opts": ["AND — only (1,1) reaches 1.5", "OR — any single input reaches it"],
+          "ans": 0,
+          "reveal": "Only both-on sums to 2 ≥ 1.5. The second fence is AND."
+        },
+        {
+          "prompt": "XOR = 1 exactly when —",
+          "opts": ["OR fires but AND does not", "OR and AND both fire"],
+          "ans": 0,
+          "reveal": "XOR = OR AND-NOT AND. So y must reward h₁ and punish h₂: expect a positive weight on h₁ and a negative one on h₂."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Input (1,1) gives z = 0.5 + w₂, and XOR needs y = 0 there. **Tap the w₂ that delivers it.**",
+      "a": { "txt": "w₂ = −0.5", "ok": false },
+      "b": { "txt": "w₂ = −0.51", "ok": true },
+      "expl": "w₂ = −0.5 gives z = 0, and a unit fires AT zero — step(0) = 1 — so (1,1) wrongly outputs 1. You need z strictly negative: w₂ < −0.5, which −0.51 satisfies. That strict inequality is the whole exam question."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q4"],
+      "q": "An [[MLP]] has two binary inputs x₁, x₂, hidden units $h_1 = \\mathrm{step}(-0.5 + x_1 + x_2)$ and $h_2 = \\mathrm{step}(-1.5 + x_1 + x_2)$, and output $y = \\mathrm{step}(w_0 + w_1h_1 + w_2h_2)$, where step(z) = 1 if z ≥ 0 and 0 otherwise. Given **w₀ = −0.5** and **w₁ = 1**, which choices of w₂ make the network correctly compute [[XOR]]? (select all)",
+      "opts": ["0.5", "−0.55", "−0.60", "1"],
+      "ans": [1, 2],
+      "graph": {
+        "nodes": [
+          { "id": "x1", "x": 0, "y": 0 },
+          { "id": "x2", "x": 0, "y": 2 },
+          { "id": "h1", "x": 2, "y": 0, "h": "−0.5" },
+          { "id": "h2", "x": 2, "y": 2, "h": "−1.5" },
+          { "id": "y", "x": 4, "y": 1, "h": "w₂ = ?" }
+        ],
+        "edges": ["x1>h1", "x1>h2", "x2>h1", "x2>h2", "h1>y", "h2>y"]
+      },
+      "expl": "Rows (0,0), (0,1), (1,0) never touch w₂ and already come out right; only (1,1) constrains it: 0.5 + w₂ < 0, so w₂ < −0.5 strictly. −0.55 and −0.60 qualify; 0.5 and 1 keep y = 1 at (1,1), turning the net into OR. Partial marking: a stray extra pick costs as much as a miss."
+    },
+    {
+      "t": "story",
+      "title": "Width buys everything (on paper)",
+      "text": "Hidden layers fixed XOR. How far does the trick go?\n\nAll the way — on paper. Any [[Boolean function]] of n inputs, any truth table you can write, is represented EXACTLY by one hidden layer of [[perceptron]]s: one hidden unit standing lookout for each input pattern — 2ⁿ of them — plus an output unit that ORs the right lookouts together.\n\nAnd for smooth curves: one hidden layer of [[sigmoid]] neurons, wide enough, can APPROXIMATE any continuous function as closely as you demand — the [[universal approximation]] theorem.\n\nSo raw power is settled; the cost (2ⁿ explodes fast) and the fine print are not. Watch the two verbs — Boolean nets *represent exactly*, sigmoid nets *approximate*. The exam swaps them and waits."
+    },
+    {
+      "t": "worked",
+      "h": "One lookout per row",
+      "intro": "Any Boolean f of **3** inputs can be built exactly — take f = 1 only on rows (0,1,1) and (1,1,1). Watch the recipe; it never approximates.",
+      "steps": [
+        {
+          "prompt": "A 3-input truth table has how many rows?",
+          "opts": ["2³ = 8", "3"],
+          "ans": 0,
+          "reveal": "Each extra input doubles the rows: 2 · 2 · 2 = 8 possible input patterns."
+        },
+        {
+          "prompt": "This f fires on only 2 of the 8 rows. For the same hidden layer to guarantee ANY possible f, the lookout perceptrons needed number —",
+          "opts": ["2³ = 8 — one per row", "just 2 — one per row where f = 1"],
+          "ans": 0,
+          "reveal": "Two lookouts would handle THIS f, but the guarantee-for-any-f size is one per row: 2ⁿ. 'Sufficient' means always enough, not minimal."
+        },
+        {
+          "prompt": "The output perceptron recreates f by OR-ing —",
+          "opts": ["the lookouts of the two rows where f = 1", "all 8 lookouts"],
+          "ans": 0,
+          "reveal": "Weight 1 on the (0,1,1) and (1,1,1) lookouts, threshold 1 — the truth table is matched row-for-row, no approximation anywhere."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "n binary inputs, any Boolean f. **Build the hidden-unit count that always suffices.**",
+      "pre": "k =",
+      "slots": 1,
+      "bank": ["2ⁿ", "n²", "2n", "2^(2ⁿ)"],
+      "ans": ["2ⁿ"],
+      "expl": "One lookout per truth-table row: 2ⁿ. The planted cousin 2^(2ⁿ) counts how many DIFFERENT Boolean functions exist on n inputs — a vastly bigger number the papers love to offer. And n alone is just the input count."
+    },
+    {
+      "t": "classify",
+      "hint": "Two verbs, two guarantees. **Sort each claim: exact or approximate?**",
+      "buckets": ["represents EXACTLY", "APPROXIMATES arbitrarily well"],
+      "mode": "tap",
+      "items": [
+        { "txt": "any Boolean function · one hidden layer of perceptrons", "k": 0 },
+        { "txt": "any continuous function · one wide hidden layer of sigmoids", "k": 1 },
+        { "txt": "XOR · the two-fence perceptron net", "k": 0 },
+        { "txt": "cos(x) on [0, 5] · sigmoid MLP with enough units", "k": 1 },
+        { "txt": "a 4-input truth table · 16 hidden perceptrons", "k": 0 }
+      ],
+      "expl": "Finite truth tables get matched row-for-row — EXACT representation. Continuous curves get hugged as closely as you demand, never claimed exactly — that hedge is the [[universal approximation]] theorem's wording. Swapping the two verbs is the exam's favourite false option."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q41"],
+      "q": "Let f be a [[Boolean function]] with **10** inputs, represented exactly using a network of [[perceptron]]s with **one hidden layer** and one perceptron in the output layer. Let k be the **sufficient** number of perceptrons in the hidden layer to represent f exactly. Enter the value of k.",
+      "ans": "1024",
+      "expl": "One lookout per row: 2¹⁰ = 1024. Not 10 — that is the input count — and not a 2^(2¹⁰)-style monster, which counts the functions themselves. 'Sufficient' asks for the size that always works, even though many particular f need fewer."
+    },
+    {
+      "t": "contrast",
+      "hint": "You want a [[sigmoid]] neuron to imitate a hard [[perceptron]]. **Tap the change that does it.**",
+      "a": { "txt": "multiply w and b by 1000 — the neuron computes σ(1000z)", "ok": true },
+      "b": { "txt": "add 1000 to the bias — the neuron computes σ(z + 1000)", "ok": false },
+      "expl": "Scaling w AND b by 1000 steepens the ramp: σ(1000z) snaps to 0 or 1 the moment z leaves 0, with the SAME boundary w·x + b = 0. Adding to the bias only slides the ramp — the neuron then says yes everywhere. Large weights make a sigmoid mimic a perceptron."
+    },
+    {
+      "t": "compare",
+      "q": "Weights scaled by 1000, same boundary. Just past it, where w·x + b = 0.01, compare:",
+      "a": "σ(1000 × 0.01)",
+      "b": "0.99",
+      "ans": ">",
+      "expl": "σ(10) = 0.99995 — one hair past the boundary and the scaled [[sigmoid]] has already committed, like a [[perceptron]]'s hard step. Unscaled, σ(0.01) ≈ 0.5025: still shrugging. The steepened ramp is a step in all but name."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q11"],
+      "q": "Which of the following statements regarding perceptrons and sigmoid neurons are correct? (select all)",
+      "opts": [
+        "The output of a perceptron changes abruptly when the weighted sum of inputs crosses the threshold, whereas the output of a sigmoid neuron changes smoothly.",
+        "The sigmoid activation function is differentiable, making it suitable for gradient-based learning algorithms.",
+        "By choosing sufficiently large weights, the output of a sigmoid neuron can closely approximate the output of a perceptron.",
+        "A multilayer network of perceptrons with a single hidden layer can represent any Boolean function exactly.",
+        "A multilayer network of sigmoid neurons with a single hidden layer can approximate any continuous function to any desired precision, provided enough hidden neurons are available.",
+        "A single sigmoid neuron can represent every non-linear decision boundary in ℝⁿ."
+      ],
+      "ans": [0, 1, 2, 3, 4],
+      "expl": "Five are true: cliff-vs-ramp, differentiability, the large-weight imitation, exact Boolean representation, and [[universal approximation]]. The false one: a single sigmoid's boundary sits where w·x + b = 0 — a straight hyperplane, never bent. Partial marking: take all five, dodge the sixth."
+    },
+    {
+      "t": "story",
+      "title": "The tower that collapses",
+      "text": "A tempting shortcut: stack many layers but keep every activation the identity — the [[linear activation]], no squashing. A deep network with cheap math. Free power?\n\nNo. A linear layer is a matrix multiplication, and a product of matrices is one matrix: $W_3(W_2(W_1x)) = (W_3W_2W_1)x$. However tall the tower, it multiplies out to a single linear map — the [[linear collapse]]. One plain layer could do the identical job; put a [[softmax]] on top and the whole edifice is one [[softmax regression]] in disguise.\n\nDepth buys nothing without a bend between the layers. The nonlinearity — [[sigmoid]], [[ReLU]] — is load-bearing. Let's multiply a tower out and watch it fall.",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1 },
+          { "id": "h1", "x": 2, "y": 1, "h": "linear" },
+          { "id": "h2", "x": 4, "y": 1, "h": "linear" },
+          { "id": "y", "x": 6, "y": 1 }
+        ],
+        "edges": ["x>h1", "h1>h2", "h2>y"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Multiply the tower out",
+      "intro": "Two linear layers on input $(x_1, x_2)$: first $h = W_1x$ where $W_1$ has rows $(1\\;\\;2)$ and $(0\\;\\;1)$, then $y = W_2h$ with $W_2 = (3\\;\\;1)$, a single row.",
+      "steps": [
+        {
+          "prompt": "y = W₂(W₁x) = (W₂W₁)x. The product W₂W₁ has shape (1×2)(2×2) =",
+          "opts": ["1×2 — a single row", "2×2"],
+          "ans": 0,
+          "reveal": "Outer sizes survive: one row, two entries — the weight shape of ONE plain neuron."
+        },
+        {
+          "prompt": "First entry of W₂W₁: 3·1 + 1·0 =",
+          "opts": ["3", "4"],
+          "ans": 0,
+          "reveal": "Row (3 1) dotted with the first column (1, 0)."
+        },
+        {
+          "prompt": "Second entry: 3·2 + 1·1 =",
+          "opts": ["7", "5"],
+          "ans": 0,
+          "reveal": "So W₂W₁ = (3 7): the two-layer network is exactly y = 3x₁ + 7x₂."
+        },
+        {
+          "prompt": "A single neuron with weights (3, 7) computes —",
+          "opts": ["the identical function — depth bought nothing", "almost the same, with a small error"],
+          "ans": 0,
+          "reveal": "Identical everywhere, zero error. Any stack of linear layers multiplies down to one matrix — the [[linear collapse]]."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "One ingredient blocks the collapse. **Tap the load-bearing piece.**",
+      "pre": "y =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "W_2", "ok": false },
+        { "txt": "\\sigma", "ok": true },
+        { "txt": "(W_1 x)", "ok": false }
+      ],
+      "expl": "Delete σ and W₂W₁ merges into one matrix — the collapse. Keep it and the merge is illegal: σ(W₁x) is no longer a matrix times x. The bend between the layers is what depth is actually buying."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2026-may-q2"],
+      "q": "State whether the following statement is true or false. The [[decision boundary]] learned by a neural network is **always** non-linear.",
+      "opts": ["True", "False"],
+      "ans": 1,
+      "expl": "'Always' breaks twice: a single neuron's boundary is the hyperplane w·x + b = 0, and a deep net with [[linear activation]]s collapses to exactly that. Non-linear boundaries are a capability of hidden layers with nonlinearities, never a guarantee. One counterexample kills an 'always'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q38"],
+      "q": "A regression network takes input $x \\in \\mathbb{R}^{10}$ through **three hidden layers of 10 neurons each** to one output neuron, so $f: \\mathbb{R}^{10} \\to \\mathbb{R}$. Biases are ignored and the activation for **all** neurons is linear. True or false: the network is just computing a linear function of the input, representable as $f(x) = w^Tx$ for some $w \\in \\mathbb{R}^{10}$.",
+      "opts": ["True", "False", "Insufficient data to arrive at a conclusion"],
+      "ans": 0,
+      "expl": "y = W₄W₃W₂W₁x, and the shapes multiply to (1×10)(10×10)(10×10)(10×10) = 1×10 — one row wᵀ. 'Insufficient data' is the bait: the collapse holds for EVERY choice of weights, so no numbers are needed. One sigmoid anywhere in the chain would flip this to False.",
+      "why": {
+        "q": "Quick why-check — it collapses because:",
+        "opts": ["a product of matrices is one matrix", "the layers happen to have equal width"],
+        "ans": 0,
+        "txt": "exactly — associativity does all the work: W₄(W₃(W₂(W₁x))) = (W₄W₃W₂W₁)x, whatever the widths."
+      }
+    },
+    {
+      "t": "build",
+      "hint": "Identity hidden layers, softmax output: ŷ = softmax(W′x + b′). **Build W′ in the right order.**",
+      "pre": "W' =",
+      "slots": 3,
+      "sep": " ",
+      "bank": ["W_3", "W_2", "W_1", "\\sigma"],
+      "ans": ["W_3", "W_2", "W_1"],
+      "render": "math",
+      "expl": "Data flows x → W₁ → W₂ → W₃, so the matrices stack left of x in REVERSE: W′ = W₃W₂W₁, last layer leftmost. Only that order chains the shapes. σ has no seat — identity activations leave nothing between the matrices."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q16"],
+      "q": "A feedforward network predicts which of **10** categories a product belongs to from **50** numerical features: Input (50) → Hidden 1 (**64**) → Hidden 2 (**32**) → Output (**10**, [[softmax]]), with cross-entropy loss. Suppose you use the **identity** function ($h_i = a_i$) in both hidden layers, while keeping softmax at the output. Which of the following is TRUE?",
+      "opts": [
+        "The network can learn non-linear decision boundaries because the softmax output is non-linear.",
+        "The network is equivalent to a single softmax regression where $W' = W_3W_2W_1$.",
+        "The network will fail to train because gradients cannot flow through linear layers.",
+        "Training will force $W_1$, $W_2$ and $W_3$ to converge to identity matrices, making the hidden layers redundant."
+      ],
+      "ans": 1,
+      "expl": "The stacked linear layers merge: ŷ = softmax(W′x + b′) with W′ = W₃W₂W₁ of shape (10×32)(32×64)(64×50) = 10×50 — one [[softmax regression]]. Softmax squashes the class scores, but the boundary between two classes sits where their scores tie: still a hyperplane. Gradients flow through linear layers perfectly, and non-square matrices cannot even BE identity."
+    },
+    {
+      "t": "story",
+      "title": "Twins and rescalings",
+      "text": "One warning remains: power on paper can still be wasted, because some weight settings only *look* different.\n\nClones: initialize every neuron of a layer with the same w and the same b, and they compute the same output on every input — the layer is one neuron in disguise. Training doesn't rescue it: equal neurons receive equal gradients, so they stay equal forever — the [[symmetry problem]]. (Zero output weights AND biases? Every class score is 0 — [[softmax]] serves the same uniform shrug for every input.)\n\nRescalings: [[ReLU]] lets positive constants slide through — $\\mathrm{ReLU}(cz) = c\\,\\mathrm{ReLU}(z)$ for $c > 0$. Scale a unit's incoming weights up, its outgoing weight down by the same factor, and the network never notices. The exam asks exactly when it notices."
+    },
+    {
+      "t": "worked",
+      "h": "The scaling that vanishes",
+      "intro": "One [[ReLU]] unit inside a bigger net: $h = \\mathrm{ReLU}(b + wx)$, feeding the output through weight $u$. Fresh numbers: $b = 1$, $w = 2$, $x = 3$, $u = 4$.",
+      "steps": [
+        {
+          "prompt": "z = 1 + 2·3 = 7, so the unit's contribution u·ReLU(z) =",
+          "opts": ["4·7 = 28", "4·1 = 4"],
+          "ans": 0,
+          "reveal": "ReLU(7) = max(0, 7) = 7, so the contribution is 28."
+        },
+        {
+          "prompt": "Multiply b and w by α = 2, divide u by 2. New pre-activation z′ = 2 + 4·3 =",
+          "opts": ["14 — exactly 2z", "13"],
+          "ans": 0,
+          "reveal": "Scaling BOTH b and w scales the whole sum: z′ = αz, for every x."
+        },
+        {
+          "prompt": "New contribution: (4/2)·ReLU(14) =",
+          "opts": ["2·14 = 28 — unchanged", "2·7 = 14"],
+          "ans": 0,
+          "reveal": "ReLU(2z) = 2·ReLU(z) for a positive scale, so the α cancels — the network never notices."
+        },
+        {
+          "prompt": "Now try α = −1: z′ = −7 and u′ = −4, so the contribution (−4)·ReLU(−7) =",
+          "opts": ["(−4)·0 = 0 — changed!", "28 again"],
+          "ans": 0,
+          "reveal": "ReLU flattens negatives: ReLU(cz) = c·ReLU(z) holds only for c > 0. A negative α breaks the invariance."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Does the trick survive a [[sigmoid]]? At z = 0, compare:",
+      "a": "σ(2·0)",
+      "b": "2·σ(0)",
+      "ans": "<",
+      "expl": "σ(0) = 0.5, so the left side is 0.5 and the right is 1.0. No identity σ(αz) = α·σ(z) can hold — σ is trapped in (0, 1) and σ(0) ≠ 0. The rescaling invariance is a ReLU privilege, not a general law."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q3"],
+      "q": "A shallow network has scalar input x and three hidden neurons: $h_{1i} = a(b_{1i} + w_{1i}x)$ for i = 1, 2, 3, with output $y = b_{21} + w_{21}h_{11} + w_{22}h_{12} + w_{23}h_{13}$, where $a$ is the activation function. You multiply **b₁₁ and w₁₁** by a constant **α ≠ 0** and **divide w₂₁** by the same α, leaving all other parameters unchanged. Which statement is correct?",
+      "opts": [
+        "The network output remains unchanged if the activation is ReLU, for α > 0 and any input x.",
+        "The network output remains unchanged if the activation is ReLU, for α < 0 and any input x.",
+        "The network output remains unchanged if the activation is sigmoid, for α > 0.",
+        "The contribution w₂₁h₁₁ to the output remains unchanged for all x and for all α ≠ 0."
+      ],
+      "ans": 0,
+      "expl": "Only the first unit is touched: its pre-activation becomes αz and its outgoing weight w₂₁/α, so the contribution is (w₂₁/α)·a(αz) — unchanged exactly when a(αz) = α·a(z). [[ReLU]] delivers that for α > 0 only; α < 0 sends positive z to ReLU-zero, and sigmoid already fails at z = 0. 'All α ≠ 0' dies on those same counterexamples."
+    },
+    {
+      "t": "classify",
+      "hint": "A hidden layer of 4 sigmoid neurons. **Sort each initialization: clones forever, or genuinely different neurons?**",
+      "buckets": ["clones — one neuron in disguise", "different neurons"],
+      "mode": "tap",
+      "items": [
+        { "txt": "every neuron gets w = (0, 0), b = 0", "k": 0 },
+        { "txt": "every neuron gets w = (0.3, 0.3), b = 0.1", "k": 0 },
+        { "txt": "same w for all, but each neuron a different b", "k": 1 },
+        { "txt": "small random values for every weight and bias", "k": 1 },
+        { "txt": "every neuron gets w = (5, 5), b = 2", "k": 0 }
+      ],
+      "expl": "Identical w AND b mean identical output on every input — zero, small or large is irrelevant, EQUAL is what matters. A different bias (or random init) already makes the four functions differ. Equal-everything looks like a harmless start, but the layer is one neuron wearing four hats."
+    },
+    {
+      "t": "contrast",
+      "hint": "Clones (equal w, b, and outgoing weights) take one [[gradient descent]] step. **Tap the after-picture.**",
+      "a": { "txt": "the four neurons still hold identical weights", "ok": true },
+      "b": { "txt": "the four neurons now hold different weights", "ok": false },
+      "expl": "Every clone sees the same input, produces the same output, and receives the SAME gradient — so one step moves all four identically, and so does every step after. Real networks initialize randomly precisely to break this [[symmetry problem]]. Note the gradients are equal, not zero — σ′ > 0 everywhere."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q8"],
+      "q": "A hidden layer has **n** neurons, all initialized with **identical weight vectors w and identical bias b**. The activation function is [[sigmoid]]. Which of the following are TRUE? (select all)",
+      "opts": [
+        "After one gradient descent step, the neurons will have different weights.",
+        "For any input x, all neurons will produce the same output.",
+        "During [[backpropagation]], the gradients of all neurons are always zero because their weights are identical.",
+        "This layer is functionally equivalent to having a single neuron, because all neurons compute the same function."
+      ],
+      "ans": [1, 3],
+      "expl": "Same w and b give the same σ(wᵀx + b) for every input, so the layer carries one number copied n times — one neuron in disguise. The gradients come out EQUAL, not zero (σ′ never vanishes), and equal gradients keep the clones identical after the step. Partial marking: two rights, two baits."
+    }
+  ]
+}

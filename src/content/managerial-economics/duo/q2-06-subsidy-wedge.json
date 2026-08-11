@@ -1,0 +1,346 @@
+{
+  "id": "me-q2-subsidy-wedge",
+  "title": "The government acts weird",
+  "sub": "negative tax · wedge flip · incidence · the bill",
+  "marks": "14 marks bank-wide · asked in 3 of 5 papers",
+  "glyph": "🎁",
+  "appearances": 14,
+  "terms": ["subsidy", "wedge", "buyer price", "seller price", "incidence", "outlay"],
+  "gloss": {
+    "subsidy": ["SUBSIDY s — a per-unit payment from the government to producers", "A negative tax: every unit sold earns the seller the market price PLUS s."],
+    "wedge": ["WEDGE — the vertical gap a tax or subsidy forces between P_B and P_S", "Tax: buyers pay more than sellers keep. Subsidy: sellers receive more than buyers pay."],
+    "buyer price": ["BUYER PRICE P_B (the papers also write P_d) — what buyers actually pay at the till", "Read it off the demand curve at the traded quantity."],
+    "seller price": ["SELLER PRICE P_S (or P_s) — the seller's total receipt per unit, subsidy included", "Market price from the buyer PLUS the government's top-up; read off the supply curve."],
+    "incidence": ["INCIDENCE — how a wedge's burden or benefit splits between buyers and sellers", "The curves decide the split, never the name on the cheque."],
+    "outlay": ["OUTLAY — the government's subsidy bill: s × quantity traded AFTER the subsidy", "The scheme pays on every unit actually sold — including the extra units it created."],
+    "equilibrium": ["EQUILIBRIUM (Q*, P*) — the quantity and price where demand meets supply", "The one price at which buyers' and sellers' plans agree — no wedge, no policy."],
+    "demand curve": ["DEMAND CURVE — what buyers take at each price", "Buyers' rulebook: price up, quantity down. Buyers always sit somewhere on it."],
+    "supply curve": ["SUPPLY CURVE — the receipt sellers need per unit to produce each quantity", "Sellers' rulebook: better receipts coax out more units."],
+    "elastic": ["ELASTIC — quantity responds strongly to price; a flat curve. Steep = INelastic", "The flexible side of a market — and the flexible side always captures LESS of a wedge."]
+  },
+  "scenarios": {
+    "CIG1": "**Cigarettes, 2025-Jan:** demand **P = 10 − Q**, supply **P = Q − 4**, Q in **thousands** of units, P in ₹ per unit. The government acts weird: it removes its **₹1**-per-unit tax and instead pays producers a [[subsidy]] of **₹1 per unit**.",
+    "CIG2": "**Cigarettes, 2025-May:** demand **P = 10 − Q**, supply **P = Q − 4**, Q in **thousands** of units, P in ₹ per unit. The government acts weird: it removes its **₹2** tax and instead pays producers a [[subsidy]] of **₹2 per unit**.",
+    "MKT26": "**2026-Jan market:** demand $Q_d = 10 - 0.5P_d$; supply $Q_s = -2 + P_s$ for $P_s \\ge 2$, and $Q_s = 0$ below **\\$2**. $P_d$ is the price consumers pay, $P_s$ the price producers receive; Q in **millions**, prices in **\\$**. The government provides a [[subsidy]] of **\\$3 per unit**."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "A negative tax",
+      "text": "Quiz-2's tax lesson left a machine behind: a tax squeezes a [[wedge]] between the two prices of one good — buyers pay the [[buyer price]] P_B, sellers keep the [[seller price]] P_S, and P_B sits ABOVE P_S by exactly the tax. Trade shrinks.\n\nNow every paper plays the same joke: the government 'acts weird', deletes the cigarette tax, and instead PAYS producers on every unit — a [[subsidy]]. The cheque flips direction, so the wedge flips too: the seller's receipt now sits ABOVE the buyer's price, P_S = P_B + s, and trade GROWS.\n\nThree sittings, fourteen marks, one line of algebra. To find: the new quantity, both prices, who really pockets the money — and the government's bill."
+    },
+    {
+      "t": "guess",
+      "q": "Gut call: the government pays your local kirana shop ₹10 for every litre of milk it sells. What happens to the price YOU pay at the counter?",
+      "opts": ["it falls — part of that ₹10 reaches me", "nothing — the cheque goes to the shop, not to me"],
+      "ans": 0,
+      "expl": "Pay the seller, and the market passes part of it forward: the shop can accept a lower till price because the government tops up every litre. How MUCH reaches you is the [[incidence]] question this lesson answers — and the name on the cheque never decides it."
+    },
+    {
+      "t": "classify",
+      "hint": "Tax of t, or [[subsidy]] of s? Sort each fact by **which policy produces it**.",
+      "buckets": ["tax", "subsidy"],
+      "mode": "tap",
+      "items": [
+        { "txt": "the seller's receipt ends up ABOVE the buyer's price", "k": 1 },
+        { "txt": "the buyer's price ends up ABOVE the seller's receipt", "k": 0 },
+        { "txt": "traded quantity shrinks", "k": 0 },
+        { "txt": "traded quantity grows", "k": 1 },
+        { "txt": "the government's budget takes money IN", "k": 0 },
+        { "txt": "the government's budget pays money OUT", "k": 1 }
+      ],
+      "expl": "A tax takes a cut between the two prices, so buyers pay more than sellers keep and trade shrinks. A subsidy is the same [[wedge]] with the sign flipped: the government tops up sellers, P_S climbs above P_B, and trade GROWS. Every answer in this lesson follows from that one sign."
+    },
+    {
+      "t": "build",
+      "hint": "A ₹s producer subsidy. **Build the wedge with the right sign.**",
+      "pre": "P_S = P_B",
+      "slots": 1,
+      "sep": " ",
+      "bank": ["+ s", "- s", "\\times s", "\\div s"],
+      "ans": ["+ s"],
+      "render": "math",
+      "expl": "The government hands the SELLER s on top of what the buyer pays, so P_S = P_B + s. Picking − s rebuilds the TAX wedge — the most-paid-for sign error in these papers: it returns the tax answers (quantity falls) when the paper asked about a subsidy."
+    },
+    {
+      "t": "story",
+      "title": "One line solves it",
+      "text": "The 2025 papers reuse one cigarette market: demand P = 10 − Q, supply P = Q − 4, Q in thousands. Left alone, the [[equilibrium]] is Q* = 7, P* = 3.\n\nThe recipe: buyers still live on the [[demand curve]], so P_B = 10 − Q. Sellers live on the [[supply curve]], and their P is the receipt INCLUDING the subsidy: P_S = Q − 4. Connect the two with the wedge, and one line solves everything: (10 − Q) + s = Q − 4.\n\nBuilt-in check: the subsidy's answers are the same-size tax's answers with the two price labels swapped. If your P_B lands above your P_S, the sign betrayed you — a subsidy's buyer always pays the LOWER price."
+    },
+    {
+      "t": "worked",
+      "h": "Flip the wedge, solve the line",
+      "intro": "Fresh market: demand **P = 50 − Q**, supply **P = Q − 20**, and a subsidy of **₹10** per unit. (No policy: Q* = 35, P* = 15.)",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "the wedge, with the cheque going TO sellers —",
+          "opts": ["P_S = P_B + 10", "P_B = P_S + 10"],
+          "ans": 0,
+          "reveal": "Subsidy: sellers receive MORE than buyers pay. The other direction is a tax."
+        },
+        {
+          "prompt": "substitute both curves: $(50 - Q) + 10 = Q - 20$, so —",
+          "opts": ["60 + 20 = 2Q \\Rightarrow Q = 40", "60 - 20 = 2Q \\Rightarrow Q = 20"],
+          "ans": 0,
+          "reveal": "Qs left, constants right: 80 = 2Q. Quantity RISES from 35 to 40 — a subsidy must grow trade."
+        },
+        {
+          "prompt": "price buyers pay: $P_B = 50 - 40$ =",
+          "opts": ["10 \\text{ — read off demand}", "20 \\text{ — read off supply}"],
+          "ans": 0,
+          "reveal": "Buyers always sit on the demand curve. P_B fell from 15 to 10."
+        },
+        {
+          "prompt": "seller's receipt: $P_S = 40 - 20 = 20$. The gap check:",
+          "opts": ["20 - 10 = 10 = s \\;\\checkmark", "20 + 10 = 30 = s"],
+          "ans": 0,
+          "reveal": "P_S − P_B must equal the subsidy exactly — the free self-check every answer deserves."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student solved the SAME market's ₹10 subsidy like this. **Tap the wrong line.**",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "P_B = P_S + 10", "ok": true },
+        { "txt": "50 - Q = (Q - 20) + 10", "ok": false },
+        { "txt": "60 = 2Q \\Rightarrow Q = 30", "ok": false },
+        { "txt": "\\text{trade falls: } 35 \\to 30", "ok": false }
+      ],
+      "expl": "Line 1 is the TAX wedge — it puts the buyer's price on top, so this 'subsidy' shrank trade to 30. Every later line is faithful to that one wrong sign; the correct wedge gives Q = 40. On the papers this exact flip returns the tax answers — clean, plausible, wrong."
+    },
+    {
+      "t": "compare",
+      "q": "Same market (demand P = 50 − Q, supply P = Q − 20), two rival bills: a **₹10 tax** vs a **₹10 subsidy**. Traded quantity:",
+      "a": "Q under the ₹10 tax",
+      "b": "Q under the ₹10 subsidy",
+      "ans": "<",
+      "expl": "Tax: 30. Subsidy: 40. Same-size wedge, mirror moves around Q* = 35 — five down, five up, because these straight lines share a slope. Any 'subsidy' answer BELOW the no-policy quantity has the sign wrong."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q237"],
+      "scenario": "CIG1",
+      "q": "New equilibrium quantity after the subsidy, $Q_s$ = ______ (Q in thousands)",
+      "ans": "7.5",
+      "accept": ["7500"],
+      "speed": true,
+      "expl": "(10 − Q) + 1 = Q − 4 → 15 = 2Q → **Q_s = 7.5** thousand. The ₹1 tax gave 6.5; a subsidy must land ABOVE the no-policy 7 — sign-check before you submit."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q238"],
+      "scenario": "CIG1",
+      "q": "Price that buyers pay now will be $P_B$ = ______",
+      "ans": 2.5,
+      "speed": true,
+      "expl": "P_B = 10 − 7.5 = **2.5** — buyers on the [[demand curve]], at the NEW quantity. 3.5 is P_S (the tax pair with labels swapped); 3 ignores the subsidy entirely."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q239"],
+      "scenario": "CIG1",
+      "q": "Price the seller receives per unit (including subsidy) will be $P_S$ = ______",
+      "ans": 3.5,
+      "speed": true,
+      "expl": "P_S = 7.5 − 4 = **3.5**, or 2.5 + 1 — both routes must agree. Under the ₹1 tax the pair was P_B = 3.5, P_S = 2.5: same digits, swapped labels — the built-in check."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q63"],
+      "scenario": "CIG2",
+      "q": "New equilibrium quantity after the subsidy, $Q_S$ = ______ (Q in thousands)",
+      "ans": "8",
+      "accept": ["8000"],
+      "speed": true,
+      "expl": "(10 − Q) + 2 = Q − 4 → 16 = 2Q → **8** thousand. Same recipe, new digits: the ₹2 wedge doubles every move, 7 → 8. Reusing the tax direction gives 6 — the tax answer."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q64"],
+      "scenario": "CIG2",
+      "q": "Price that buyers pay now will be $P_B$ = ______",
+      "ans": 2,
+      "speed": true,
+      "expl": "P_B = 10 − 8 = **2**. Not 1 (= 3 − the full subsidy: that needs perfectly elastic supply), and not 4 — that is the seller's receipt."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q65"],
+      "scenario": "CIG2",
+      "q": "Price the seller receives per unit (including subsidy) will be $P_S$ = ______",
+      "ans": 4,
+      "speed": true,
+      "expl": "P_S = 8 − 4 = **4**, or 2 + 2 — and the gap 4 − 2 = ₹2 = the subsidy, the self-check. 6 adds the subsidy twice; 3 pretends the policy never happened."
+    },
+    {
+      "t": "story",
+      "title": "New market, same wedge",
+      "text": "2026-Jan rebuilds the stage. Demand $Q_d = 10 - 0.5P_d$, supply $Q_s = -2 + P_s$ — valid only while $P_s \\ge 2$; below \\$2, sellers produce nothing. Quantities in millions, prices in dollars, and the equations now hand you Q from P instead of P from Q.\n\nNo policy means no wedge: set $P_d = P_s$ and solve once. The \\$3 subsidy then uses the exact wedge you already own: $P_s = P_d + 3$.\n\nOne thing IS new. The slopes differ now, so the cigarette market's 50-50 split is gone: a wedge's benefit always tilts toward the steeper, less [[elastic]] side — the side that can't walk away. Which side is that here? You'll call it before the paper tells you."
+    },
+    {
+      "t": "chunks",
+      "hint": "The 2026 supply rule. **Tap the piece that says 'below \\$2, sellers walk away'.**",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "Q_d = 10 - 0.5P_d", "ok": false },
+        { "txt": "Q_s = -2 + P_s \\;\\; (P_s \\ge 2)", "ok": false },
+        { "txt": "Q_s = 0 \\;\\; (P_s < 2)", "ok": true }
+      ],
+      "expl": "The supply schedule has a floor: any $P_s$ under \\$2 yields zero output — otherwise the −2 intercept would promise negative quantity. So every equilibrium you compute ends with a one-glance branch check: is $P_s \\ge 2$?"
+    },
+    {
+      "t": "worked",
+      "h": "Q-form: same wedge, new algebra",
+      "intro": "Fresh market, quantities in millions: demand $Q_d = 32 - 0.5P_d$, supply $Q_s = -4 + P_s$, then a **\\$6** subsidy.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "no policy: set $P_d = P_s = P$ and equate quantities: $32 - 0.5P = -4 + P$ ⇒",
+          "opts": ["36 = 1.5P \\Rightarrow P^* = 24", "28 = 1.5P"],
+          "ans": 0,
+          "reveal": "Constants together (32 + 4 = 36), Ps together (P + 0.5P). Then Q* = 32 − 12 = 20; supply agrees: −4 + 24 = 20."
+        },
+        {
+          "prompt": "now the \\$6 subsidy. The wedge:",
+          "opts": ["P_s = P_d + 6", "P_d = P_s + 6"],
+          "ans": 0,
+          "reveal": "Cheque to sellers ⇒ the sellers' receipt sits on top. The curves changed; the wedge line didn't."
+        },
+        {
+          "prompt": "substitute: $32 - 0.5P_d = -4 + (P_d + 6)$ ⇒",
+          "opts": ["30 = 1.5P_d \\Rightarrow P_d = 20", "42 = 1.5P_d \\Rightarrow P_d = 28"],
+          "ans": 0,
+          "reveal": "−4 + 6 = +2 on the right, so 30 = 1.5P_d. Then $P_s = 20 + 6 = 26$."
+        },
+        {
+          "prompt": "the new quantity: back into demand —",
+          "opts": ["32 - 0.5(20) = 22", "32 - 0.5(26) = 19"],
+          "ans": 0,
+          "reveal": "Demand runs on the BUYERS' price, 20 — giving 22, up from 20 as a subsidy demands. Supply agrees (−4 + 26 = 22); branch fine (26 ≥ 2)."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q16"],
+      "scenario": "MKT26",
+      "q": "Equilibrium quantity (in millions) in the market BEFORE the subsidy, Q* = ______",
+      "ans": 6,
+      "expl": "No wedge: 10 − 0.5P = −2 + P → 12 = 1.5P → P* = 8, then Q* = 10 − 0.5(8) = **6** (supply check: −2 + 8 = 6). Branch check: 8 ≥ 2 ✓."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q17"],
+      "scenario": "MKT26",
+      "q": "Equilibrium price in the market BEFORE the subsidy, P* = ______",
+      "ans": 8,
+      "expl": "Same solve, other letter: 12 = 1.5P → **P\\* = 8**, and (6, 8) is the benchmark every later blank moves from. For what's coming, flip both curves to price form: demand $P_d = 20 - 2Q$ (falls 2 per unit), supply $P_s = Q + 2$ (climbs 1)."
+    },
+    {
+      "t": "contrast",
+      "hint": "Steepness in price form: demand falls 2 per unit, supply climbs 1. **Tap the side that pockets more of the \\$3 subsidy.**",
+      "a": { "txt": "🛒 buyers", "ok": true },
+      "b": { "txt": "🏭 sellers — the cheque's recipients", "ok": false },
+      "expl": "Steeper = less [[elastic]] = captures more, and demand (slope 2) is steeper than supply (slope 1) — so buyers pocket the bigger slice even though the cheque is written to sellers. Subsidy [[incidence]] mirrors tax incidence: the inflexible side wins the split. Watch it happen in dollars over the next three blanks."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q18"],
+      "scenario": "MKT26",
+      "q": "New equilibrium quantity after the subsidy, $Q_s$ = ______ (in millions)",
+      "ans": 7,
+      "expl": "10 − 0.5P_d = −2 + (P_d + 3) → 9 = 1.5P_d → P_d = 6, P_s = 9, Q = 10 − 0.5(6) = **7** (supply: −2 + 9 = 7). Up from 6, as a subsidy must be — the tax-direction slip lands below 6 instead."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q19"],
+      "scenario": "MKT26",
+      "q": "Price that buyers pay now will be $P_B$ = ______",
+      "ans": 6,
+      "expl": "P_d = **6**: buyers save \\$2 off the old \\$8 while sellers gain \\$1 — the split you predicted, matching the 2:1 slope ratio. 5 (= 8 − 3) hands buyers the WHOLE subsidy; 9 is the sellers' price."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q20"],
+      "scenario": "MKT26",
+      "q": "Price that the producers receive per unit will be $P_s$ = ______",
+      "ans": 9,
+      "expl": "P_s = 6 + 3 = **9**, and supply confirms the quantity: −2 + 9 = 7 ✓. Sellers keep only \\$1 of the \\$3 — supply is the flatter, more [[elastic]] side. 11 (= 8 + 3) pretends the buyers' price never moved."
+    },
+    {
+      "t": "story",
+      "title": "The government's bill",
+      "text": "Every set ends with the same quiet question: what did the scheme COST? The government pays s on every unit actually traded, so the [[outlay]] is s × Q — with Q measured AFTER the subsidy, because the scheme pays on the extra units it itself called into existence. Every sitting plants the old quantity as the wrong answer.\n\nThe second weapon is UNITS. Q has been 'in thousands' or 'in millions' all along, and the ask suddenly says 'in rupees' or 'in million \\$'. Multiply s × Q first; convert LAST, at the ask's bracket — and only if the bracket demands it.\n\nReassurance: the bill decomposes. Buyers' gain plus sellers' gain, each times Q, rebuilds s × Q exactly — a free cross-check."
+    },
+    {
+      "t": "contrast",
+      "hint": "The fresh market again: ₹10 subsidy, quantity 35 → 40 thousand. **Tap the government's true bill.**",
+      "a": { "txt": "₹10 × 35 thousand", "ok": false },
+      "b": { "txt": "₹10 × 40 thousand", "ok": true },
+      "expl": "The scheme pays on every unit traded WITH the subsidy running — all 40 thousand, including the 5 thousand units the subsidy itself created. 10 × 35 = 350 thousand is the planted error of every sitting: right rate, dead quantity."
+    },
+    {
+      "t": "worked",
+      "h": "Write the bill in the asked unit",
+      "intro": "Same fresh bill: **₹10** per unit on **40 thousand** units.",
+      "steps": [
+        {
+          "prompt": "10 × 40 = 400 — of WHAT?",
+          "opts": ["thousand rupees — Q carried its unit", "rupees"],
+          "ans": 0,
+          "reveal": "The 40 was thousands, so the product is thousands. A number never forgets its unit."
+        },
+        {
+          "prompt": "the ask says 'in rupees'. Write it:",
+          "opts": ["400 × 1000 = 400,000", "400"],
+          "ans": 0,
+          "reveal": "Convert LAST, at the ask's bracket. Writing 400 when rupees were demanded throws away a free mark."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q240"],
+      "scenario": "CIG1",
+      "q": "Total cost to the government will be (in THOUSANDS of rupees) ______",
+      "ans": 7.5,
+      "expl": "[[outlay]] = 1 × 7.5 thousand = **7.5** thousand rupees — the ask already speaks in thousands, so no conversion. Exam-intel: this stem is torn in the source paper and carries no printed key; 7.5 is the reconstructed continuation, unverified by any key (and Q_s is also 7.5, so the figure is safe either way)."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q66"],
+      "scenario": "CIG2",
+      "q": "Total cost to the government will be (in RUPEES) ______",
+      "ans": 16000,
+      "expl": "2 × 8 thousand = 16 thousand = **16,000 rupees** — the ask's bracket does the last multiply. A naked 16 loses the mark; 14,000 pays on the old quantity 7; 12,000 is the ₹2 TAX's revenue on 6 thousand."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q21"],
+      "scenario": "MKT26",
+      "q": "Total cost (in million \\$) to the government will be ______",
+      "ans": 21,
+      "expl": "3 × 7 million = **21 million** — the post-subsidy quantity, and 'in million \\$' keeps the number at 21. The planted 18 = 3 × 6 pays on the dead pre-subsidy quantity. Cross-check: buyers' 2 × 7 = 14 plus sellers' 1 × 7 = 7 rebuilds 21."
+    }
+  ]
+}

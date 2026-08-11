@@ -1,0 +1,266 @@
+{
+  "id": "cf-q2-portfolio-return-weights",
+  "title": "The mix of the means",
+  "sub": "portfolio mean · covariance decoy · target weights · respectively",
+  "marks": "30 marks bank-wide · all 4 sittings",
+  "glyph": "🥧",
+  "appearances": 9,
+  "terms": ["portfolio", "weights", "expected return", "covariance", "standard deviation"],
+  "gloss": {
+    "portfolio": ["PORTFOLIO — your wealth split across several assets", "The split is the whole object: same two assets, different split, different portfolio."],
+    "weights": ["WEIGHTS w₁, w₂ — the fraction of wealth placed in each asset", "Long-only weights are each ≥ 0 and always sum to 1: w₂ = 1 − w₁."],
+    "expected return": ["EXPECTED RETURN r̄ — the probability-weighted average return of an asset", "For a portfolio it is the weight-weighted average of the assets' r̄s — expectation is linear."],
+    "covariance": ["COVARIANCE σ₁₂ — how two assets' returns move TOGETHER", "It prices the portfolio's risk (next lesson); it contributes exactly nothing to the portfolio's mean."],
+    "standard deviation": ["STANDARD DEVIATION σ — the spread of an asset's return around its mean", "The risk gauge of a single asset. Like covariance, irrelevant to the portfolio's expected return."]
+  },
+  "scenarios": {
+    "MIX": "Fresh board — Asha splits every ₹100 between a **steady fund** (r̄ = **6%**, σ = **0.22**) and an **equity fund** (r̄ = **16%**, σ = **0.45**). The fact-sheet also prints their [[covariance]]: **σ₁₂ = 0.05**. Asha puts **35%** in the steady fund and **65%** in the equity fund.",
+    "S24": "The 2024-Sep pair (givens restated from the paper): Asset 1 with **r̄₁ = 0.10**, **σ₁ = 0.20**; Asset 2 with **r̄₂ = 0.20**, **σ₂ = 0.30**; [[covariance]] **σ₁₂ = 0.02**.",
+    "J25": "The 2025-Jan pair (givens restated from the paper): Asset 1 with **r̄₁ = 0.15**, **σ₁ = 0.25**; Asset 2 with **r̄₂ = 0.20**, **σ₂ = 0.30**; [[covariance]] **σ₁₂ = 0.04**.",
+    "S25": "The 2025-Sep pair: Asset 1 with **r̄₁ = 0.10**, **σ₁ = 0.20**; Asset 2 with **r̄₂ = 0.25**, **σ₂ = 0.40**; [[covariance]] **σ₁₂ = 0.03**.",
+    "J26": "The 2026-Jan pair: Asset 1 with **r̄₁ = 0.15**, **σ₁ = 0.20**; Asset 2 with **r̄₂ = 0.20**, **σ₂ = 0.30**; correlation **0.3**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you put half your savings in a fund expected to earn 9% and half in one expected to earn 13%. What should you expect the whole pot to earn?",
+      "opts": ["11% — the plain average of the two", "can't say — it depends how the two funds move together"],
+      "ans": 0,
+      "expl": "The average — 11%, exactly. How the funds move TOGETHER shapes the pot's risk, never its expected return — and this exam prints that co-movement number in every stem, daring you to think otherwise. Nine questions, 30 marks, one weighted average run forwards and backwards."
+    },
+    {
+      "t": "story",
+      "title": "The average you already own",
+      "text": "Split ₹100 between two funds and you own a [[portfolio]]; the split fractions are its [[weights]]. What should you EXPECT the mix to earn? Exactly what the split says: w₁ times the first fund's [[expected return]] plus w₂ times the second's — a weighted average, nothing more. Expectation is linear: the mean of a mix is the mix of the means.\n\nNearly every stem in this chapter also prints [[standard deviation]]s and a [[covariance]] — how the assets wobble, and whether they wobble together. Those numbers price the portfolio's RISK, which is the next lesson's business. For the MEAN they contribute exactly nothing — and the papers print them anyway, every single time.\n\nDrill the average first; then meet the decoys."
+    },
+    {
+      "t": "worked",
+      "h": "Both funds pull the average",
+      "scenario": "MIX",
+      "intro": "Asha's 35/65 split. Predict what the whole ₹100 expects to earn.",
+      "steps": [
+        {
+          "prompt": "The steady fund's contribution: 0.35 × 6% = —",
+          "opts": ["2.1%", "6%"],
+          "ans": 0,
+          "reveal": "Each fund contributes its return scaled by its share of the money — 35% of the pot earns at 6%."
+        },
+        {
+          "prompt": "Add the equity fund: 2.1% + 0.65 × 16% = 2.1% + 10.4% = —",
+          "opts": ["12.5%", "22%"],
+          "ans": 0,
+          "reveal": "12.5% — sitting between 6 and 16, nearer the 16 because 65% of the money sits there."
+        },
+        {
+          "prompt": "The fact-sheet's covariance is 0.05. If it had printed 0.50 instead, the expected return would be —",
+          "opts": ["still 12.5% — covariance never touches the mean", "higher — co-movement adds return"],
+          "ans": 0,
+          "reveal": "Expectation is linear: only weights and means enter. Covariance prices RISK — it is a decoy on every mean question."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "Asha's full fact-sheet, six numbers. **Tap everything her portfolio's expected return actually uses.**",
+      "render": "text",
+      "multi": true,
+      "chunks": [
+        { "txt": "r̄ = 6% (steady fund)", "ok": true },
+        { "txt": "σ = 0.22 (steady fund)", "ok": false },
+        { "txt": "r̄ = 16% (equity fund)", "ok": true },
+        { "txt": "σ = 0.45 (equity fund)", "ok": false },
+        { "txt": "σ₁₂ = 0.05", "ok": false },
+        { "txt": "the 35/65 split", "ok": true }
+      ],
+      "expl": "Two means and the [[weights]] — that is the entire recipe. Both σs and the [[covariance]] belong to the RISK calculation, yet the papers print them in every mean stem; the skill is crossing them out. One question was even rerun a sitting later with a different covariance — and the key never moved."
+    },
+    {
+      "t": "classify",
+      "hint": "Asha's 6% / 16% board. **Could this portfolio mean actually happen, long-only?**",
+      "buckets": ["can happen", "impossible — fails a bounds check"],
+      "mode": "tap",
+      "items": [
+        { "txt": "a long-only mix earning 21%", "k": 1 },
+        { "txt": "a long-only mix earning 5%", "k": 1 },
+        { "txt": "mostly in the equity fund, earning 13%", "k": 0 },
+        { "txt": "mostly in the equity fund, earning 7%", "k": 1 },
+        { "txt": "an exact 50-50 split earning 11%", "k": 0 }
+      ],
+      "expl": "Two free checks before any arithmetic: a long-only mean must sit BETWEEN the asset means (21 and 5 escape the 6–16 range), and it must fall on the heavier weight's side of the 11% midpoint — equity-heavy at 7% is impossible even though 7 is in range. Range first, side second: together they often kill half an option list."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q244"],
+      "scenario": "S24",
+      "q": "A portfolio is formed with 40% of wealth invested in Asset 1 and 60% of wealth invested in Asset 2. What would be the expected rate of return of the portfolio?",
+      "opts": ["0.12", "0.14", "0.16", "0.18"],
+      "ans": 2,
+      "hints": ["Weighted average of the two means — the covariance is scenery."],
+      "expl": "E[r_p] = 0.40(0.10) + 0.60(0.20) = 0.04 + 0.12 = **0.16** — above the 0.15 midpoint, as the heavier weight on Asset 2 demands. **0.14** is the weights swapped (0.60 × 0.10 + 0.40 × 0.20); **0.12** is 0.60 × 0.20 alone, forgetting Asset 1 entirely. The printed σ₁₂ = 0.02 never enters."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q262"],
+      "scenario": "J25",
+      "q": "A portfolio is formed with 60% of wealth invested in Asset 1 and 40% of wealth invested in Asset 2. What would be the expected rate of return of the portfolio?",
+      "opts": ["0.14", "0.16", "0.17", "0.18"],
+      "ans": 2,
+      "hints": ["Bounds first: between 0.15 and 0.20, below the 0.175 midpoint."],
+      "expl": "0.60(0.15) + 0.40(0.20) = 0.09 + 0.08 = **0.17** — below the 0.175 midpoint because the heavier weight sits on the LOWER-return asset. **0.18** is the weights reversed (0.40/0.60); **0.14** fails the range check outright — a long-only mean can never sit below both assets. Covariance 0.04: scenery again."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks", "2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q242", "corporate-finance-quiz-2-2026-jan-q2"],
+      "scenario": "S25",
+      "q": "A portfolio is formed with 30% of wealth in Asset 1 and 70% of wealth in Asset 2. What would be the expected rate of return of this portfolio? (The 2026-Jan rerun uses the same assets and weights but prints covariance 0.1 instead of 0.03.)",
+      "opts": ["0.195", "0.205", "0.220", "0.235"],
+      "ans": 1,
+      "hints": ["70% of the way from 0.10 up to 0.25 — where does that land?"],
+      "expl": "0.30(0.10) + 0.70(0.25) = 0.030 + 0.175 = **0.205** — exactly 70% of the way up the 0.10→0.25 span. The two sittings print DIFFERENT covariances (0.03, then 0.1) and the key never moves: living proof the decoy's value is irrelevant to the mean. **0.235** corresponds to misreading the weights as 10/90; **0.220** to re-deriving weights from the σs — the weights are given, never derived."
+    },
+    {
+      "t": "story",
+      "title": "Run the line backwards",
+      "text": "Now the exam flips the direction: it names the mean it WANTS — a target — and asks for the [[weights]] that deliver it. One unknown: put w on Asset 1, 1 − w on Asset 2, set the weighted average equal to the target, solve.\n\nThe drawn line is the shortcut. A long-only [[portfolio]] lives between the two asset means, and the target's POSITION on that line is the answer: the fraction of the gap ABOVE the target is the weight on the LOW asset — w₁ = (r̄₂ − target) ÷ (r̄₂ − r̄₁). On the line below, 14.5% leaves 1.5 of the 10-point gap above it, so only 15% of the money goes low.\n\nSanity before algebra: a target above the midpoint needs the heavier weight on the higher-return asset.",
+      "graph": {
+        "nodes": [
+          { "id": "6", "x": 0, "y": 2, "h": "asset 1 · 6%" },
+          { "id": "T", "x": 5.1, "y": 2, "h": "target 14.5%" },
+          { "id": "16", "x": 6, "y": 2, "h": "asset 2 · 16%" }
+        ],
+        "edges": ["6-T", "T-16"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Dial the mix to 12.5%",
+      "scenario": "MIX",
+      "intro": "Same 6% / 16% board, new job: find the split that expects exactly **12.5%**.",
+      "steps": [
+        {
+          "prompt": "Set the line to the target: w(6) + (1 − w)(16) = 12.5 collapses to —",
+          "opts": ["16 − 10w = 12.5", "16 + 10w = 12.5"],
+          "ans": 0,
+          "reveal": "6w + 16 − 16w = 16 − 10w. Adding weight to the LOW asset must pull the mean down — the minus sign is the physics."
+        },
+        {
+          "prompt": "Solve: 10w = 3.5, so w₁ = —",
+          "opts": ["35%", "65%"],
+          "ans": 0,
+          "reveal": "3.5/10 = 35% on the steady fund. The 65% is w₂ — the swap waiting to happen."
+        },
+        {
+          "prompt": "Shortcut check — w₁ = (16 − 12.5)/(16 − 6), the gap ABOVE the target over the span:",
+          "opts": ["3.5/10 = 35% — same answer", "12.5/16 = 78%"],
+          "ans": 0,
+          "reveal": "Distance from the TOP gives the LOW asset's weight: the interpolation reading of the same line."
+        },
+        {
+          "prompt": "Sanity: 12.5% sits above the 11% midpoint, so the bigger weight must sit on —",
+          "opts": ["the 16% fund — and it does: 65%", "the 6% fund"],
+          "ans": 0,
+          "reveal": "Target above midpoint ⇒ the high-return asset dominates. One glance, and swapped pairs die before they're written."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "scenario": "MIX",
+      "hint": "Same 6% / 16% board, three targets. **Fill the missing weights.**",
+      "cols": ["target", "w₁ (%)", "w₂ (%)"],
+      "rows": [
+        ["12.5%", "35", "65"],
+        ["11.5%", { "ans": 45 }, { "ans": 55 }],
+        ["9.5%", { "ans": 65 }, "35"]
+      ],
+      "bank": ["45", "55", "65", "85"],
+      "expl": "w₁ = (16 − target)/10: targets 11.5 and 9.5 give w₁ = 45% and 65% — check: 0.45(6) + 0.55(16) = 2.7 + 8.8 = 11.5 ✓ and 0.65(6) + 0.35(16) = 3.9 + 5.6 = 9.5 ✓. Watch the direction: as the target slides DOWN, the low asset's weight climbs. A target below the 11% midpoint puts the majority in the steady fund."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q246"],
+      "scenario": "S24",
+      "q": "Suppose you would like to construct a portfolio with an expected rate of return of 15%. What weights would you put on Asset 1 and Asset 2, respectively?",
+      "opts": ["40%, 60%", "50%, 50%", "60%, 40%", "70%, 30%"],
+      "ans": 1,
+      "hints": ["Where does 15% sit between 10% and 20%?"],
+      "expl": "The target 15% sits exactly halfway between 10% and 20%, so the split is **50%, 50%** — in full: w₁ = (0.20 − 0.15)/(0.20 − 0.10) = 0.5. Check any rival: 40/60 earns 0.16 (the very portfolio you already priced on this board), 60/40 earns 0.14, 70/30 earns 0.13 — all miss. Only the means matter; σs and covariance are scenery."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q264"],
+      "scenario": "J25",
+      "q": "Suppose you would like to construct a portfolio with an expected rate of return of 19%. What weights would you put on Asset 1 and Asset 2, respectively?",
+      "opts": ["40%, 60%", "50%, 50%", "30%, 70%", "20%, 80%"],
+      "ans": 3,
+      "hints": ["19% sits just 1 point below Asset 2's 20% — how much can the 15% asset weigh?"],
+      "expl": "w₁ = (0.20 − 0.19)/(0.20 − 0.15) = 0.01/0.05 = 20%, so **20%, 80%** — verify: 0.20(0.15) + 0.80(0.20) = 0.03 + 0.16 = 0.19 ✓. The target sits one-fifth of the way down from the top, so only one-fifth of the money can sit low; 50/50 earns just 17.5% and 30/70 earns 18.5% — short. The classic slip is assigning the solved 20% to the wrong asset — this sitting doesn't offer 80/20, but the 2026 rerun does."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q244"],
+      "scenario": "S25",
+      "q": "Suppose you would like to construct a portfolio with an expected rate of return of 19%. What weights would you put on Asset 1 and Asset 2, respectively?",
+      "opts": ["40%, 60%", "50%, 50%", "60%, 40%", "70%, 30%"],
+      "ans": 0,
+      "hints": ["The span is 0.10 to 0.25; the 0.175 midpoint says which asset dominates."],
+      "expl": "w₁ = (0.25 − 0.19)/(0.25 − 0.10) = 0.06/0.15 = 40%, so **40%, 60%** — verify: 0.40(0.10) + 0.60(0.25) = 0.04 + 0.15 = 0.19 ✓. 19% is above the 17.5% midpoint, so Asset 2 must carry more than half — that alone kills 50/50 (17.5%), 60/40 (0.16) and 70/30 (0.145). And 60/40 is exactly the correct pair swapped: the exam's favourite plant."
+    },
+    {
+      "t": "story",
+      "title": "Respectively, the landmine",
+      "text": "Solve w₁ = 0.35 perfectly and you can still lose the marks. The answer line reads 'weights on Asset 1 and Asset 2, respectively' — and the recent sittings plant the correct pair SWAPPED right in the option list: 2025-Sep offered the reversed pair beside its key, and the 2026 rerun of the 19% question added one too. One sitting even asks for a single weight ('in Asset 1') and plants the OTHER asset's weight among the options.\n\nTwo defences, ten seconds. Direction: a target above the midpoint puts the bigger weight on the higher-return asset — check where your big number landed. Plug-back: multiply your pair out; if it doesn't rebuild the target, you've swapped.\n\nUnderline 'respectively'. Then answer."
+    },
+    {
+      "t": "contrast",
+      "hint": "Your algebra says w₁ = 0.35 (the 6%/16% board, target 12.5%). The ask: weights on Asset 1 and Asset 2, **respectively**. Tap the answer.",
+      "a": { "txt": "35%, 65%", "ok": true },
+      "b": { "txt": "65%, 35%", "ok": false },
+      "expl": "'Respectively' binds the order: the w you solved belongs to Asset 1, so 35 goes first. Swapping doesn't just reorder labels — it names a different portfolio entirely, and the next screen prices how different. From 2025-Sep onward the papers put the swapped pair right in the option list."
+    },
+    {
+      "t": "compare",
+      "q": "The 6%/16% board, target 12.5%. Compare:",
+      "a": "what the swapped pair 65%, 35% actually earns",
+      "b": "the 12.5% target",
+      "ans": "<",
+      "expl": "0.65(6) + 0.35(16) = 3.9 + 5.6 = 9.5% — three full points short of the target. The ten-second plug-back exposes every swap: a reported pair must rebuild the target on multiplication, or it answers a different question."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q229"],
+      "q": "A two-asset portfolio has r̄₁ = 10% and r̄₂ = 30%. To achieve a target expected return of 15%, what weight must be invested in Asset 1?",
+      "opts": ["25%", "40%", "75%", "50%"],
+      "ans": 2,
+      "hints": ["15% is below the 20% midpoint — which asset must dominate?", "w₁ = (30 − 15)/(30 − 10)"],
+      "expl": "w₁ = (30 − 15)/(30 − 10) = 15/20 = **75%** — verify: 0.75(10) + 0.25(30) = 7.5 + 7.5 = 15 ✓. The target sits below the 20% midpoint, so the LOW asset must carry the majority — that kills 25%, 40% and 50% before any algebra. **25%** is the right split assigned to the wrong asset: it is w₂, and the ask says Asset 1."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q25"],
+      "scenario": "J26",
+      "q": "Suppose you would like to construct a portfolio with an expected rate of return of 19%. What weights would you put on Asset 1 and Asset 2, respectively?",
+      "opts": ["20%, 80%", "40%, 60%", "60%, 40%", "80%, 20%"],
+      "ans": 0,
+      "hints": ["Same numbers as 2025-Jan — but read this option list to the end."],
+      "expl": "Same board and target as 2025-Jan: w₁ = (0.20 − 0.19)/(0.20 − 0.15) = 20%, so **20%, 80%**. This sitting finally plants **80%, 20%** — the swapped pair — and the plug-back kills it: 0.80(15) + 0.20(20) = 16%, not 19%. The σs and the 0.3 correlation are scenery, as ever.",
+      "why": {
+        "q": "Why is 80%, 20% the most-picked wrong answer here?",
+        "opts": [
+          "it is the correct split with the assets swapped — plugging back gives 16%, not 19%",
+          "80/20 is a standard portfolio rule of thumb"
+        ],
+        "ans": 0,
+        "txt": "Exactly — right numbers, wrong order. 'Respectively' plus a ten-second plug-back is the whole defence."
+      }
+    }
+  ]
+}

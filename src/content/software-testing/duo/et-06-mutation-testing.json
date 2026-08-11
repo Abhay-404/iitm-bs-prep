@@ -1,0 +1,398 @@
+{
+  "id": "st-et-mutation-testing",
+  "title": "Diff the token, name the saboteur",
+  "sub": "SVR/AOR/ROR · PCD/SKD/HVD · AMC/RTC/ATC",
+  "marks": "55 marks bank-wide · asked in all 5 papers",
+  "glyph": "🧬",
+  "appearances": 11,
+  "terms": ["mutation testing", "ground string", "mutant", "kill", "mutation operator", "SVR", "AOR", "ROR", "PCD", "SKD", "HVD", "AMC", "RTC", "ATC"],
+  "gloss": {
+    "mutation testing": ["MUTATION TESTING — grading your tests by planting small bugs", "Make copies of the program, each with one tiny change; a good test suite should catch every copy."],
+    "ground string": ["GROUND STRING — the original, unmutated line of code", "The before picture; the mutant is the after."],
+    "mutant": ["MUTANT — a copy of the program with ONE small syntactic change", "Same code except one token, changed on purpose to test the tests."],
+    "kill": ["KILL — a test kills a mutant when its output differs from the original's", "The test notices the sabotage: ground string and mutant give different results."],
+    "mutation operator": ["MUTATION OPERATOR — a rule that makes one kind of small change", "Named after the KIND of token it changes: operator rules change operators, variable rules change variables."],
+    "SVR": ["SVR — Scalar Variable Replacement: one variable becomes another compatible variable", "An operand NAME changed (b became a); every symbol stays put."],
+    "AOR": ["AOR — Arithmetic Operator Replacement: one of + − * / % becomes another", "The maths symbol changed — and yes, % is arithmetic."],
+    "ROR": ["ROR — Relational Operator Replacement: one of > >= < <= == != becomes another", "The comparison symbol changed."],
+    "ASR": ["ASR — Assignment Operator Replacement: = += −= *= /= swapped for another", "The assignment symbol changed; >= in a condition is NOT one of these."],
+    "ABS": ["ABS — Absolute Value Insertion: wraps an expression in abs()/negAbs()/failOnZero()", "A wrapper function is INSERTED — no abs() in the mutant means no ABS."],
+    "PCD": ["PCD — Parent Constructor Deletion: deletes a super(...) constructor call", "Kills the child's explicit call to the parent's constructor; Java quietly runs the no-arg super() instead."],
+    "SKD": ["SKD — Super Keyword Deletion: strips the super. qualifier off a member access", "super.value becomes value — the reference now binds to the child's own member."],
+    "OMD": ["OMD — Overriding Method Deletion: deletes a whole overriding method in the child", "Calls then fall through to the parent's version."],
+    "HVD": ["HVD — Hiding Variable Deletion: deletes the child's re-declaration of a parent field", "The child's shadow copy goes; references bind to the inherited field."],
+    "HVI": ["HVI — Hiding Variable Insertion: ADDS a child declaration that hides a parent field", "The insert twin of HVD — it never deletes anything."],
+    "hiding": ["HIDING — a child field re-declares a parent field's name", "Two fields share one name: super. reaches the parent's, this. the child's."],
+    "overriding": ["OVERRIDING — a child method re-defines a parent method with the same signature", "Calls on a child object run the child's version, not the parent's."],
+    "AMC": ["AMC — Access Modifier Change: public/protected/private levels are changed", "Integration operator: fiddles WHO may see a field or method."],
+    "RTC": ["RTC — Reference Type Change: an assignment's right side refers to a different compatible object", "What the variable points at changes; the declared type on the left stays."],
+    "ATC": ["ATC — Actual Type Change: the class named in a new() expression is changed", "new Car() becomes new Truck() — 'actual type' always means the new expression."]
+  },
+  "scenarios": {
+    "FAMILY": "`class Shape {`\n`    protected String label;`\n`    public Shape() { this.label = \"shape\"; }`\n`    public Shape(String l) { this.label = l; }`\n`    public void show() { System.out.println(label); }`\n`}`\n`class Circle extends Shape {`\n`    protected String label;              // L8`\n`    public Circle(String l) {`\n`        super(l);                        // L10`\n`        super.label = \"outer\";           // L11`\n`    }`\n`    public void show() { System.out.println(\"circle\"); }   // L13`\n`}`",
+    "METRIC": "`class Metric {`\n`    protected double value;`\n`    public Metric() { this.value = 0; }`\n`    public Metric(double value) { this.value = value; }`\n`    public void print() { System.out.println(\"Metric Value: \" + value); }`\n`}`\n`class Precision extends Metric {`\n`    public Precision(double val) {`\n`        super(value);        // LINE-15`\n`    }`\n`}`",
+    "AB1": "`class A {`\n`    protected String value;`\n`    public A() { this.value = \"advanced\"; }`\n`    public A(String value) { this.value = value; }`\n`    public void print() { System.out.println(value); }`\n`}`\n`class B extends A {`\n`    protected String value;      // hides A's value`\n`    public B(String val) {`\n`        super();                 // LINE-16`\n`    }`\n`}`",
+    "AB2": "`class A {`\n`    protected String value;`\n`    public A() { this.value = \"basic\"; }`\n`    public A(String value) { this.value = value; }`\n`    public void print() { System.out.println(value); }`\n`}`\n`class B extends A {`\n`    protected String value;      // hides A's value`\n`    public B(String val) {`\n`        super.value = val;       // LINE-16`\n`    }`\n`}`",
+    "AB3": "`class A {`\n`    protected String value;`\n`    public A() { this.value = \"basic\"; }`\n`    public A(String value) { this.value = value; }`\n`    public void print() { System.out.println(value); }`\n`}`\n`class B extends A {`\n`    protected String value;      // LINE-14`\n`    public B(String val) { this.value = val; }`\n`}`",
+    "VEHICLE": "`class Vehicle {`\n`    protected String brand;`\n`    public Vehicle(String brand) { this.brand = brand; }`\n`}`\n`class Car extends Vehicle {`\n`    private String model;`\n`    public Car(String brand, String model) {`\n`        super(brand);        // LINE-10`\n`        this.model = model;`\n`    }`\n`}`"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "One tiny sabotage",
+      "text": "[[mutation testing]] grades your TESTS, not your code. Take one line — the [[ground string]] — and make a copy with one tiny, deliberate change: a [[mutant]]. Run your test suite on both. If some test's output differs, the mutant is dead — a [[kill]]. If every test passes on both, your suite can't even tell the two programs apart.\n\nThe changes aren't random: a [[mutation operator]] is a rule that changes one KIND of token, and it is NAMED after that kind. Variable name swapped → [[SVR]]. Arithmetic symbol swapped → [[AOR]]. Comparison symbol swapped → [[ROR]].\n\nSo every exam question is the same two-step: diff the ground string against the mutant, then classify the one token that changed."
+    },
+    {
+      "t": "taps",
+      "hint": "Token vocabulary first. **Tap every ARITHMETIC operator.**",
+      "items": [
+        { "txt": "`%`", "ok": true },
+        { "txt": "`*`", "ok": true },
+        { "txt": "`>=`", "ok": false },
+        { "txt": "`+=`", "ok": false },
+        { "txt": "`count`", "ok": false },
+        { "txt": "`!=`", "ok": false }
+      ],
+      "expl": "Arithmetic means + − * / % — yes, `%` (modulus) belongs. `>=` and `!=` compare, so they are relational ([[ROR]] territory); `+=` assigns ([[ASR]]); `count` is a variable ([[SVR]]). Four token kinds, four operator families."
+    },
+    {
+      "t": "worked",
+      "h": "Diff, then name it",
+      "intro": "Same recipe every time: put ground string and mutant side by side, find the ONE token that changed, and name its kind.",
+      "steps": [
+        {
+          "prompt": "`d = u - v;` → `d = u - u;` — the changed token is",
+          "opts": ["`v` became `u` — a variable name", "the `-` operator"],
+          "ans": 0,
+          "reveal": "An operand NAME changed ⇒ Scalar Variable Replacement (SVR). The − sits untouched in both versions."
+        },
+        {
+          "prompt": "`d = u - v;` → `d = u * v;` — the changed token is",
+          "opts": ["`-` became `*` — an arithmetic operator", "a variable name"],
+          "ans": 0,
+          "reveal": "An arithmetic symbol changed ⇒ AOR. The variables are identical in both."
+        },
+        {
+          "prompt": "`if (x <= limit)` → `if (x < limit)` — the changed token kind is",
+          "opts": ["a relational operator ⇒ ROR", "an assignment operator ⇒ ASR"],
+          "ans": 0,
+          "reveal": "`<=` compares, it never assigns — comparison symbols belong to ROR."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Diff each pair. **Sort by what KIND of token changed.**",
+      "buckets": ["SVR", "AOR", "ROR"],
+      "mode": "tap",
+      "items": [
+        { "txt": "`p + q` → `p + p`", "k": 0 },
+        { "txt": "`p + q` → `p - q`", "k": 1 },
+        { "txt": "`x >= y` → `x == y`", "k": 2 },
+        { "txt": "`m % 3` → `m / 3`", "k": 1 },
+        { "txt": "`total >= cap` → `total >= max`", "k": 0 },
+        { "txt": "`a < b` → `a <= b`", "k": 2 }
+      ],
+      "expl": "Only the changed token decides: `m % 3 → m / 3` swaps one arithmetic symbol for another ([[AOR]]), and `cap → max` is a variable swap even though it sits inside a comparison ([[SVR]]). Read the diff, never the surroundings."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q69"],
+      "q": "Ground string: `int z = (a + b)*(a - b);` · Mutant-1: `int z = (a + a)*(a - b);`. Which of the following types of mutation operators is applied to the ground string to obtain Mutant-1?",
+      "opts": [
+        "Assignment operator replacement",
+        "Absolute value insertion",
+        "Scalar variable replacement",
+        "Arithmetic operator replacement"
+      ],
+      "ans": 2,
+      "expl": "Token diff: `b` became `a` — an operand name, so [[SVR]]. All three arithmetic symbols and the `=` are untouched, and `(a + a)` equals 2a, not |a| — no abs() wrapper means no [[ABS]]. A test with a = 3, b = 1 kills it: ground 8, mutant 12."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-fn-q59"],
+      "q": "Ground string: `int z = (a + b)*(a - b);` · Mutant-1: `int z = (a + b)*(a + b);`. Which of the following types of mutation operators is applied to the ground string to obtain Mutant-1?",
+      "opts": [
+        "Scalar variable replacement",
+        "Arithmetic operator replacement",
+        "Absolute value insertion",
+        "Assignment operator replacement"
+      ],
+      "ans": 1,
+      "expl": "Same ground string as before, different token: this time the `-` became `+` — an arithmetic symbol, so [[AOR]]. Both operands are still `a` and `b`, so [[SVR]] is the planted wrong answer, flipped from the last question. The papers deliberately alternate which token moves — diff character by character every time."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these mutants of `z = a + b;` was made by [[ABS]]. **Tap it.**",
+      "a": { "txt": "`z = abs(a) + b;`", "ok": true },
+      "b": { "txt": "`z = a + a;`", "ok": false },
+      "expl": "ABS INSERTS a wrapper — an abs(), negAbs() or failOnZero() must appear in the mutant. `a + a` equals 2a, not |a|: that mutant is [[SVR]] (`b` → `a`). The exam plants `(a + a)` next to 'absolute value insertion' hoping you read algebra instead of tokens."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q11"],
+      "q": "Ground string: `int x = x % 2;` · Mutant-1: `int x = x / 2;`. Which of the following types of mutation operators can be applied to the ground string to obtain Mutant-1?",
+      "opts": [
+        "Assignment operator replacement",
+        "Absolute value insertion",
+        "Scalar variable replacement",
+        "Arithmetic operator replacement"
+      ],
+      "ans": 3,
+      "expl": "`%` became `/` — both live in the arithmetic set + − * / %, so [[AOR]]. The `=`, the variables and the constant 2 are untouched, ruling out [[ASR]] and [[SVR]]. Kill check: x = 5 gives ground 5 % 2 = 1 but mutant 5 / 2 = 2 — killable, useful mutant."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these lines contains an ASSIGNMENT operator that [[ASR]] could mutate. **Tap it.**",
+      "a": { "txt": "`points += bonus;`", "ok": true },
+      "b": { "txt": "`if (points >= bonus)`", "ok": false },
+      "expl": "`+=` really assigns — ASR territory. `>=` merely LOOKS like a compound assignment; inside a condition it compares, so it belongs to [[ROR]]. That lookalike is the exam's planted trap."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q14"],
+      "q": "Ground string: `if (currentBalance >= withdrawalAmount) { processTransaction(withdrawalAmount); }` · Mutant-1: `if (accountLimit >= withdrawalAmount) { processTransaction(withdrawalAmount); }`. Which of the following types of mutation operators can be applied to the ground string to obtain Mutant-1?",
+      "opts": [
+        "Scalar variable replacement",
+        "Arithmetic operator replacement",
+        "Relational operator replacement",
+        "Assignment operator replacement"
+      ],
+      "ans": 0,
+      "expl": "Token diff: `currentBalance` became `accountLimit` — a variable name inside the predicate, so [[SVR]]. The `>=` survives unchanged, ruling out [[ROR]]; there is no arithmetic and no assignment anywhere in the line. Killing it forces a test where balance and limit differ enough to flip the decision — the 'wrong variable' fault."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q14"],
+      "q": "Ground string: `if (currentInventory >= threshold || restockPending == true) { applyDiscount = false; }` · Mutant-1: `if (currentInventory > threshold || restockPending == true) { applyDiscount = false; }`. Which of the following types of mutation operators can be applied to the ground string to obtain Mutant-1?",
+      "opts": [
+        "Scalar variable replacement",
+        "Arithmetic operator replacement",
+        "Relational operator replacement",
+        "Assignment operator replacement"
+      ],
+      "ans": 2,
+      "expl": "`>=` became `>` — a comparison symbol, so [[ROR]]. `>=` in a condition is relational, never an assignment: [[ASR]] is the lookalike you already fell for two slides ago. Every variable name is identical in both versions, which kills [[SVR]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "Ground `if (x >= y)` · mutant `if (x > y)`. **Tap the test that kills the mutant.**",
+      "a": { "txt": "x = 9, y = 2", "ok": false },
+      "b": { "txt": "x = 4, y = 4", "ok": true },
+      "expl": "Only the boundary x == y separates them: the ground string takes the true branch, the mutant the false branch — outputs differ, a [[kill]]. At x = 9, y = 2 both say true and the mutant survives. [[ROR]] mutants exist precisely to force boundary tests."
+    },
+    {
+      "t": "story",
+      "title": "Sabotage the family tree",
+      "text": "Method-level mutants tweak one line. Object-oriented code has a second attack surface: the relationship between classes.\n\nFour constructs carry it: an explicit `super(...)` call chains to the parent's constructor; `super.member` reaches past the child to a parent field or method; an [[overriding]] method re-defines a parent method; a [[hiding]] field re-declares a parent field's name.\n\nThe class-level operators each assassinate exactly one construct: [[PCD]] deletes the `super(...)` call, [[SKD]] strips the `super.` qualifier, [[OMD]] deletes an overriding method, [[HVD]] deletes the hiding re-declaration — and its twin [[HVI]] inserts one.\n\nThe exam's favourite ambush: `super(...)` and `super.member` both contain the word super, but different operators own them. The parenthesis decides.",
+      "graph": {
+        "nodes": [
+          { "id": "Shape", "x": 1, "y": 0, "h": "parent" },
+          { "id": "Circle", "x": 1, "y": 2, "h": "child" }
+        ],
+        "edges": ["Circle>Shape"]
+      }
+    },
+    {
+      "t": "chunks",
+      "scenario": "FAMILY",
+      "hint": "Read Circle. **Tap the line that CALLS the parent's constructor.**",
+      "render": "code",
+      "multi": false,
+      "chunks": [
+        { "txt": "protected String label;   // L8", "ok": false },
+        { "txt": "super(l);                 // L10", "ok": true },
+        { "txt": "super.label = \"outer\";    // L11", "ok": false },
+        { "txt": "public void show() {...}  // L13", "ok": false }
+      ],
+      "expl": "`super(l);` — parentheses right after the word super = a constructor call (L10). L11 is a qualified member ACCESS, L8 a [[hiding]] re-declaration, L13 an [[overriding]] method. Four constructs — and each class-level operator hunts exactly one."
+    },
+    {
+      "t": "taps",
+      "scenario": "FAMILY",
+      "hint": "Four mutants of Circle. **Tap the one OMD produces.**",
+      "items": [
+        { "txt": "the whole `show()` method removed from Circle", "ok": true },
+        { "txt": "`protected String label;` (L8) removed", "ok": false },
+        { "txt": "`super(l);` (L10) removed", "ok": false },
+        { "txt": "`super.label` (L11) becomes `label`", "ok": false }
+      ],
+      "expl": "[[OMD]] deletes an entire overriding METHOD — calls then fall through to Shape's `show()`. The other three are [[HVD]] (hiding field gone), [[PCD]] (constructor call gone) and [[SKD]] (qualifier gone). One construct each, no overlaps."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each mutant. **Constructor call, qualifier, or declaration?**",
+      "buckets": ["PCD", "SKD", "HVD"],
+      "mode": "tap",
+      "items": [
+        { "txt": "`super(l);` deleted from a child constructor", "k": 0 },
+        { "txt": "`super.label` becomes `label`", "k": 1 },
+        { "txt": "child's `protected String label;` re-declaration deleted", "k": 2 },
+        { "txt": "`super();` deleted", "k": 0 },
+        { "txt": "`super.show()` becomes `show()`", "k": 1 }
+      ],
+      "expl": "The parenthesis test decides the supers: `super(...)` is a constructor call — deleting it is [[PCD]]; `super.` before a name is a qualifier — stripping it is [[SKD]]. [[HVD]] is the only one that removes a DECLARATION. Try SKD on `super();` and you'd be left with `();` — not even legal Java."
+    },
+    {
+      "t": "worked",
+      "h": "What happens after the cut",
+      "scenario": "FAMILY",
+      "intro": "Two surgical mutants on Circle — predict the operator, then the behaviour.",
+      "steps": [
+        {
+          "prompt": "Mutant deletes `super(l);` (L10). The operator is",
+          "opts": ["[[PCD]] — a constructor call died", "[[SKD]] — the word super vanished"],
+          "ans": 0,
+          "reveal": "SKD strips `super.` off a member access; applied to `super(l);` it would leave `(l);` — illegal Java. Constructor calls belong to PCD."
+        },
+        {
+          "prompt": "After that deletion, what runs in place of `super(l)`?",
+          "opts": ["Java inserts the implicit no-arg `super()` — the parent gets default state", "nothing — the parent's field keeps whatever the child set"],
+          "ans": 0,
+          "reveal": "The compiler silently chains to the no-arg `Shape()`, so label starts as \"shape\" instead of l — PCD swaps the intended argument for default parent state."
+        },
+        {
+          "prompt": "Mutant rewrites `super.label = \"outer\";` (L11) as `this.label = \"outer\";`. The operator is",
+          "opts": ["[[SKD]] — the super qualifier was removed", "[[PCD]] — something super was deleted"],
+          "ans": 0,
+          "reveal": "Dropping the qualifier makes the write land on Circle's own hiding field; Shape's label is untouched. Changing super → this IS super-keyword deletion."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q12"],
+      "scenario": "METRIC",
+      "q": "A mutant is created by deleting the statement `super(value);` in **LINE-15**. Which of the following mutation operators is used to create the mutant?",
+      "opts": [
+        "Hiding Variable Insertion (HVI)",
+        "Parent Constructor Deletion (PCD)",
+        "Overriding Method Deletion (OMD)",
+        "Super Keyword Deletion (SKD)"
+      ],
+      "ans": 1,
+      "expl": "A `super(...)` constructor call is deleted — [[PCD]]; Java then chains to the no-arg `Metric()`, so `value` stays 0 and the print becomes 0.0 — that visible shift is the kill. [[SKD]] would only strip a `super.` qualifier, [[OMD]] needs an overriding method (Precision has none), and [[HVI]] inserts rather than deletes."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q64"],
+      "scenario": "AB1",
+      "q": "A mutant needs to be created by removing the `super()` call in **LINE-16**. Which of the following mutation operators can be used for this purpose?",
+      "opts": [
+        "Parent Constructor Deletion (PCD)",
+        "Super Keyword Deletion (SKD)",
+        "Overriding Method Deletion (OMD)",
+        "Hiding Variable Insertion (HVI)"
+      ],
+      "ans": 0,
+      "expl": "`super();` is an explicit parent-constructor call, and deleting it is [[PCD]]. B's hiding `value` field is bait for [[HVI]] — but HVI INSERTS a declaration, and that line already exists in the original. No overriding method exists for [[OMD]].",
+      "why": {
+        "q": "Why not SKD, even though the word super disappears?",
+        "opts": ["`super()` is a constructor CALL — stripping just the keyword would leave `();`", "SKD only applies inside parent classes"],
+        "ans": 0,
+        "txt": "exactly — SKD owns `super.member`, PCD owns `super(...)`. The parenthesis decides."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-fn-q54"],
+      "scenario": "AB2",
+      "q": "A mutant needs to be created by replacing the `super` keyword in **LINE-16** with the `this` keyword. Which of the following mutation operators can be used for this purpose?",
+      "opts": [
+        "Hiding Variable Insertion (HVI)",
+        "Super Keyword Deletion (SKD)",
+        "Parent Constructor Deletion (PCD)",
+        "Overriding Method Deletion (OMD)"
+      ],
+      "ans": 1,
+      "expl": "LINE-16 is a qualified member ACCESS, not a constructor call: deleting the `super` qualifier from `super.value = val` leaves `value = val`, which in Java means `this.value = val` — so super → this is exactly [[SKD]]. Now B's hiding field gets written while A's keeps only \"basic\" from the implicit `A()` — `print()` shows \"basic\" instead of val, a killable state fault. [[PCD]] is the mirror trap — it needs a `super(...)` call, and there isn't one."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q9"],
+      "scenario": "VEHICLE",
+      "q": "A mutant needs to be created by removing the `super` call in **LINE-10**. Which of the following mutation operators can be used for this purpose?",
+      "opts": [
+        "Super Keyword Deletion (SKD)",
+        "Overriding Method Deletion (OMD)",
+        "Parent Constructor Deletion (PCD)",
+        "Hiding Variable Deletion (HVD)"
+      ],
+      "ans": 2,
+      "expl": "Same recipe, new classes: `super(brand);` is a parent-constructor call, so removing it is [[PCD]] — `brand` is left at default while `model` still gets set. [[SKD]] would need a `super.member` to strip, and Car neither overrides a method ([[OMD]]) nor hides a field ([[HVD]])."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q9"],
+      "scenario": "AB3",
+      "q": "A mutant needs to be created by removing the declaration of `value` in **LINE-14**. Which of the following mutation operators can be used for this purpose?",
+      "opts": [
+        "Super Keyword Deletion (SKD)",
+        "Overriding Method Deletion (OMD)",
+        "Parent Constructor Deletion (PCD)",
+        "Hiding Variable Deletion (HVD)"
+      ],
+      "ans": 3,
+      "expl": "LINE-14 re-declares `value`, hiding A's field — deleting that hiding DECLARATION is [[HVD]]. After the cut, `this.value = val` writes the inherited field instead, so `print()` shows val rather than \"basic\". No `super` appears anywhere (killing [[SKD]] and [[PCD]]), and `value` is a field, not a method (killing [[OMD]])."
+    },
+    {
+      "t": "story",
+      "title": "Where classes meet",
+      "text": "One more zoom-out. The mutants so far lived inside one class. Integration testing asks whether CLASSES connect correctly — so the integration-level operators attack the connections.\n\nThree to know: [[AMC]] changes access levels — public, protected, private — on fields and methods. [[RTC]] changes what the right side of an assignment *refers to*, swapping in a compatible object. [[ATC]] changes the class named inside a `new()` expression.\n\nThe anchor line: in `Vehicle v = new Car();`, the DECLARED type sits left of the `=`; the ACTUAL type is whatever follows `new`. On the exam, 'actual type' always means the new expression."
+    },
+    {
+      "t": "chunks",
+      "hint": "**Tap the token that names the ACTUAL type.**",
+      "render": "code",
+      "multi": false,
+      "chunks": [
+        { "txt": "Vehicle", "ok": false },
+        { "txt": "v", "ok": false },
+        { "txt": "=", "ok": false },
+        { "txt": "new", "ok": false },
+        { "txt": "Car()", "ok": true }
+      ],
+      "expl": "The actual type is the class after `new` — [[ATC]] rewrites exactly that token (new Car() → new Truck()). `Vehicle` on the left is the declared/reference type; [[RTC]] re-points the right side of assignments; [[AMC]] isn't even in this line — it lives on declarations' access modifiers."
+    },
+    {
+      "t": "classify",
+      "hint": "Integration mutants. **Sort by what the operator touches.**",
+      "buckets": ["AMC", "RTC", "ATC"],
+      "mode": "tap",
+      "items": [
+        { "txt": "`private double rate;` becomes `public double rate;`", "k": 0 },
+        { "txt": "`Vehicle v = new Car();` becomes `Vehicle v = new Truck();`", "k": 2 },
+        { "txt": "`obj = carA;` becomes `obj = busB;` (a compatible object)", "k": 1 },
+        { "txt": "`protected void pay()` becomes `private void pay()`", "k": 0 }
+      ],
+      "expl": "[[AMC]] touches only the access word at the front of a declaration. If the change sits after `new`, it is [[ATC]]; if an assignment's right side now refers to a different compatible object with no `new` involved, it is [[RTC]]. The declared type on the left never moves."
+    },
+    {
+      "t": "match",
+      "badges": ["2026-Jan AN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q7"],
+      "q": "The following table lists some mutation operators for integration. Match each mutation operator with the appropriate description.",
+      "left": [
+        "Access Modifier Change (AMC)",
+        "Reference Type Change (RTC)",
+        "Actual Type Change (ATC)"
+      ],
+      "right": [
+        "the access level for each instance variable and method is changed to other access levels",
+        "the right-side objects of assignment statements are changed to refer to objects of a compatible type",
+        "the actual type of a new object is changed in the new() statements"
+      ],
+      "expl": "[[AMC]] = access levels, [[RTC]] = what an assignment's right side refers to, [[ATC]] = the class inside `new()` — the paper keys this pairing as 1-B, 2-A, 3-C. The trap option swaps RTC and ATC, but 'actual type' is welded to the `new` expression. Match by meaning, never by letter."
+    }
+  ]
+}

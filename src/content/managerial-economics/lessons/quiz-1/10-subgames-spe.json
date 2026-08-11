@@ -1,0 +1,126 @@
+{
+  "id": "q1-l10-subgames-spe",
+  "title": "Subgames & SPE",
+  "exam": "Quiz-1",
+  "week": 9,
+  "order": 10,
+  "marksPerSitting": 0.6,
+  "recurs": "1/5",
+  "concept": "game-theory-spe",
+  "prereqs": [],
+  "glossary": [
+    {
+      "term": "extensive form",
+      "gloss": "The game drawn as a tree, so you can see who moves first and who moves after, and what each of them knows."
+    },
+    {
+      "term": "decision node",
+      "gloss": "A point in the tree where some player has to choose. The branches leaving it are that player's options."
+    },
+    {
+      "term": "subgame",
+      "gloss": "Any single decision node plus everything that can happen after it, treated as a complete game on its own."
+    },
+    {
+      "term": "backward induction",
+      "gloss": "Solve the last move first, then work upwards, assuming everyone below you plays their own best move."
+    },
+    {
+      "term": "subgame perfect equilibrium",
+      "gloss": "A set of plans that is still best play starting from every point in the tree, not just from the very start."
+    },
+    {
+      "term": "Nash equilibrium",
+      "gloss": "Nobody can do better by changing their own plan while everyone else keeps theirs unchanged."
+    },
+    {
+      "term": "non-credible threat",
+      "gloss": "A threat you would never actually carry out, because carrying it out would hurt you. It should scare nobody."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "text": "When players move one after another, draw the game as a tree — its [extensive form](g). Every point where somebody has to choose is a [decision node](g); the branches leaving it are that player's options."
+    },
+    {
+      "kind": "teach",
+      "text": "A [subgame](g) is one decision node plus everything that can happen after it — a smaller game you could hand to someone on its own. The whole tree counts as a subgame too, since it starts at the top node."
+    },
+    {
+      "kind": "check",
+      "prompt": "Start the count at 1 for the whole tree. What do you add one for?",
+      "options": [
+        "Each later decision node",
+        "Each branch in the tree",
+        "Each player in the game"
+      ],
+      "answer": 0,
+      "why": "Every node below the top starts its own little game. So subgames equal 1 plus the number of later decision nodes. Endpoints where payoffs are written are not nodes anyone chooses at."
+    },
+    {
+      "kind": "formula",
+      "lead": "So counting subgames is arithmetic, not art. Count the decision points that sit below the top one, then add the whole tree itself.",
+      "tex": "\\text{subgames} = 1 + n",
+      "where": [
+        {
+          "sym": "subgames",
+          "say": "what you are counting",
+          "means": "each decision node plus all of the play that follows it"
+        },
+        {
+          "sym": "1",
+          "say": "the whole tree",
+          "means": "the game from its very first move always counts as one subgame"
+        },
+        {
+          "sym": "n",
+          "say": "later decision nodes",
+          "means": "how many points below the top where a player must still choose"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "Player 1 picks left or right; player 2 then chooses on each branch. Subgames?",
+      "options": ["2", "3", "4"],
+      "answer": 1,
+      "why": "1 for the whole tree, plus player 2's two decision nodes, gives 3. That is the count the 2024-May paper keyed for its game."
+    },
+    {
+      "kind": "teach",
+      "text": "Now the entry game. Player 1 enters the industry or stays out. Staying out ends the game immediately. If player 1 enters, player 2 chooses: accommodate the newcomer, or fight a price war."
+    },
+    {
+      "kind": "teach",
+      "text": "Rank the three endings 2 for best, 1 for middle, 0 for worst, written (player 1, player 2). Stay out $(1,2)$. Enter then accommodate $(2,1)$. Enter then fight $(0,0)$ — the war is worst for both."
+    },
+    {
+      "kind": "check",
+      "prompt": "After entry, player 2 scores 1 by accommodating and 0 by fighting. Player 2 plays:",
+      "options": ["Accommodate", "Fight"],
+      "answer": 0,
+      "why": "Solve the last move first, using only that player's own payoff at that node. 1 beats 0, so player 2 accommodates and the price war never actually happens."
+    },
+    {
+      "kind": "teach",
+      "text": "Now fold that answer upwards — [backward induction](g). Player 1 knows entering ends in accommodation, worth 2, against 1 for staying out. So he enters. The pair (enter, accommodate) is the [subgame perfect equilibrium](g)."
+    },
+    {
+      "kind": "check",
+      "prompt": "Player 2 threatens to fight, so player 1 stays out. Does that plan survive backward induction?",
+      "options": [
+        "Yes — staying out is safe",
+        "No — fighting would never be played"
+      ],
+      "answer": 1,
+      "why": "It is a real [Nash equilibrium](g), because the threat is never tested. But inside the subgame after entry, fighting is player 2's worst move, so it fails subgame perfection."
+    },
+    {
+      "kind": "trap",
+      "text": "The bait is the stay-out / fight pair: a genuine Nash equilibrium standing on a [non-credible threat](g). A \"both of these\" option catches whoever finds both Nash pairs and stops there. Every subgame perfect equilibrium is Nash; the reverse fails."
+    },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2024-may-q163" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2024-may-q164" }
+  ]
+}

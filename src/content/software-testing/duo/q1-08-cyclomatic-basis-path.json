@@ -1,0 +1,455 @@
+{
+  "id": "st-q1-cyclomatic-basis-path",
+  "title": "Taming infinite paths",
+  "sub": "V(G) · E−N+2P · decisions+1 · basis paths",
+  "marks": "45 marks · asked in all 5 sittings",
+  "glyph": "♾️",
+  "appearances": 9,
+  "terms": [
+    "cyclomatic complexity",
+    "basis path testing",
+    "linearly independent paths",
+    "decision node",
+    "self-loop",
+    "back edge"
+  ],
+  "gloss": {
+    "CFG": [
+      "CFG — Control Flow Graph",
+      "A map of a program: circles are statements or blocks, arrows show where control can go next."
+    ],
+    "cyclomatic complexity": [
+      "CYCLOMATIC COMPLEXITY — V(G) = E − N + 2P = decisions + 1 = bounded regions + 1",
+      "One number that says how many independent routes a program's map has."
+    ],
+    "basis path testing": [
+      "BASIS PATH TESTING — McCabe's technique: test V(G) linearly independent paths",
+      "Instead of all paths (infinite), test a small spanning set — one test per basis path."
+    ],
+    "linearly independent paths": [
+      "LINEARLY INDEPENDENT PATHS — each brings at least one edge no earlier path used",
+      "Paths that aren't just remixes of the ones you already collected."
+    ],
+    "decision node": [
+      "DECISION NODE — a node with 2 or more outgoing edges",
+      "A fork: the program asks a question and picks one of the exits."
+    ],
+    "self-loop": [
+      "SELF-LOOP — an edge from a node straight back to itself",
+      "An arrow that leaves a circle and curls back into the same circle — a real edge, and a real choice."
+    ],
+    "back edge": [
+      "BACK EDGE — an edge returning to an earlier node, closing a loop",
+      "The arrow that jumps back up so the loop can run again."
+    ],
+    "prime path": [
+      "PRIME PATH — a maximal simple path, not contained in any other simple path",
+      "The longest no-repeat walks in a graph; usually many more of them than V(G)."
+    ],
+    "edge coverage": [
+      "EDGE COVERAGE — every edge of the CFG executed at least once; on a CFG this IS branch coverage",
+      "Walk every arrow at least once."
+    ],
+    "branch coverage": [
+      "BRANCH COVERAGE — every decision outcome (true AND false) taken at least once",
+      "Both exits of every fork get used — the same thing as edge coverage on a CFG."
+    ],
+    "def-clear path": [
+      "DEF-CLEAR PATH — a path from a variable's definition to a use with no redefinition in between",
+      "The value survives the whole trip — nobody overwrites it on the way."
+    ],
+    "DD-path": [
+      "DD-PATH — Decision-to-Decision path: a maximal chain whose interior nodes have indegree 1 and outdegree 1",
+      "A straight-line stretch of code condensed into one unit."
+    ],
+    "du-pair": [
+      "DU-PAIR — a definition of a variable paired with a use that definition can reach",
+      "Where a variable gets a value + a place that value is read."
+    ],
+    "test requirement": [
+      "TEST REQUIREMENT (TR) — one thing a coverage criterion demands you exercise",
+      "An item on the tester's checklist: a path, an edge, a pair."
+    ]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 2, "y": 1 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 0, "y": 2 }
+        ],
+        "edges": ["1>2", "2>3", "3>4", "4>2", "2>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "q": "Gut check: this program graph has a loop (2→3→4→2). A tester vows to run EVERY complete path from 1 to 5. How many test cases will that take?",
+      "opts": [
+        "A dozen at most — the graph is tiny",
+        "No finite number — each extra lap of the loop is a brand-new path"
+      ],
+      "ans": 1,
+      "expl": "[1,2,5] · [1,2,3,4,2,5] · [1,2,3,4,2,3,4,2,5] … every extra lap mints a new path, forever. 'Test all paths' dies the moment a loop exists. This chapter is about the number that tames that infinity."
+    },
+    {
+      "t": "story",
+      "title": "McCabe's shortcut",
+      "text": "1976 — Thomas McCabe faces the loop problem: all paths can never be tested. His move: treat each path as a vector counting how often it uses each edge. Then a small set of [[linearly independent paths]] — each bringing at least one new edge — spans EVERY path; the rest are just combinations. That set is a *basis*, and its size is computable straight from the [[CFG]]: the [[cyclomatic complexity]] V(G).\n\nThree formulas, one number: V(G) = E − N + 2P (edges − nodes + 2×components) = [[decision node]]s + 1 = bounded regions + 1.\n\n[[basis path testing]] is the technique built on it: find V(G) linearly independent paths, test each one. Infinity, tamed to a handful."
+    },
+    {
+      "t": "worked",
+      "h": "Hunting independent paths",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0 },
+          { "id": "2", "x": 0, "y": 1 },
+          { "id": "3", "x": 2, "y": 1 },
+          { "id": "4", "x": 1, "y": 2 },
+          { "id": "5", "x": 1, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "4>1", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "intro": "E = 6 arrows, N = 5 nodes, and the back edge 4→1 closes a loop. Collect paths that each bring something NEW:",
+      "steps": [
+        {
+          "prompt": "Path A = [1,2,4,5]. Path B = [1,3,4,5]. Is B independent of A?",
+          "opts": [
+            "yes — B brings edges 1→3 and 3→4, which A never used",
+            "no — same start, same end"
+          ],
+          "ans": 0,
+          "reveal": "Independent = brings at least one edge no earlier path used. Start and end don't matter."
+        },
+        {
+          "prompt": "Path C = [1,2,4,1,3,4,5] rides the back edge once. Independent of A and B?",
+          "opts": [
+            "yes — edge 4→1 is new",
+            "no — it's just A glued onto B"
+          ],
+          "ans": 0,
+          "reveal": "It IS A glued onto B — plus the one edge neither used: 4→1. Each loop buys exactly one more independent path."
+        },
+        {
+          "prompt": "After A, B, C all 6 edges are used. A fourth independent path —",
+          "opts": [
+            "doesn't exist — this graph's basis is complete at 3",
+            "always exists — the loop spins forever"
+          ],
+          "ans": 0,
+          "reveal": "Longer paths exist forever, but they're all combinations of A, B, C. The basis size — 3 — is this graph's [[cyclomatic complexity]]."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0 },
+          { "id": "2", "x": 0, "y": 1 },
+          { "id": "3", "x": 2, "y": 1 },
+          { "id": "4", "x": 1, "y": 2 },
+          { "id": "5", "x": 1, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "4>1", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "hint": "A [[decision node]] has two or more arrows LEAVING it. **Tap every decision node.**",
+      "multi": true,
+      "chunks": [
+        { "txt": "1", "ok": true },
+        { "txt": "2", "ok": false },
+        { "txt": "3", "ok": false },
+        { "txt": "4", "ok": true },
+        { "txt": "5", "ok": false }
+      ],
+      "expl": "Two arrows leave node 1 (→2, →3) and two leave node 4 (→1 back, →5 out) — a loop exit is a real fork. Nodes 2, 3, 5 just pass control along. So 2 decisions ⇒ V(G) = 2 + 1 = 3 — the same 3 paths you just built."
+    },
+    {
+      "t": "compare",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0 },
+          { "id": "2", "x": 0, "y": 1 },
+          { "id": "3", "x": 2, "y": 1 },
+          { "id": "4", "x": 1, "y": 2 },
+          { "id": "5", "x": 1, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "4>1", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "q": "Same graph — E = 6, N = 5, decisions at 1 and 4. Compare:",
+      "a": "E − N + 2",
+      "b": "decisions + 1",
+      "ans": "=",
+      "expl": "6 − 5 + 2 = 3 and 2 + 1 = 3 — the two formulas NEVER disagree on a CFG. Compute with one, cross-check with the other; exam graphs are built to punish one-off miscounts. A third route, bounded regions + 1, agrees too."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q21"],
+      "q": "Fill in the blank: _______________ deals with testing each linearly independent path in the CFG of the program.",
+      "opts": [
+        "Complexity testing",
+        "Basis path testing",
+        "Unit testing",
+        "Integration testing"
+      ],
+      "ans": 1,
+      "expl": "'Each linearly independent path' is the textbook definition of [[basis path testing]]. 'Complexity testing' is the planted near-name — [[cyclomatic complexity]] is a METRIC, a number, not a technique. Unit and integration testing are LEVELS (what you test), silent about which paths."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q10"],
+      "q": "Fill in the blank: the ___________ in a control flow graph (CFG) represents the minimum number of paths required for basis path testing.",
+      "opts": [
+        "number of prime paths",
+        "number of linearly independent paths",
+        "number of DD-paths",
+        "number of edges"
+      ],
+      "ans": 1,
+      "why": {
+        "q": "Quick why-check — linearly independent paths, because:",
+        "opts": [
+          "V(G) is the size of a basis of paths, and basis path testing tests exactly that basis",
+          "they are always fewer than the edges"
+        ],
+        "ans": 0,
+        "txt": "exactly — V(G) counts the basis, and the basis is what gets tested."
+      },
+      "expl": "McCabe's theorem: V(G) = the number of [[linearly independent paths]] — the minimum path count for basis path testing. [[prime path]]s usually FAR outnumber V(G): a graph with V(G) = 3 can carry 10+ prime paths. 'Number of edges' belongs to [[edge coverage]], a different criterion entirely."
+    },
+    {
+      "t": "story",
+      "title": "One number, one owner",
+      "text": "Zoom out: every coverage technique counts its own object. [[prime path]] coverage counts maximal simple paths. [[edge coverage]] counts arrows — and since a decision's out-edges ARE its branches, edge coverage is [[branch coverage]] under another name. Data flow testing counts [[def-clear path]]s — routes where a variable's value survives from birth to use. Jorgensen's [[DD-path]]s are maximal chains: straight-line stretches squeezed into one unit.\n\nAll those counts float free of V(G) — one 2026 paper's graph has V(G) = 3 yet 5 prime paths and 7 edge-pairs.\n\nExactly ONE technique is chained to the number: [[basis path testing]], whose [[test requirement]] count equals V(G) by definition. Examiners test this dictionary for 5 marks a sitting."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each signature to its owner. Ask: **what does this technique count?**",
+      "buckets": ["cyclomatic complexity", "edge coverage", "data flow testing"],
+      "mode": "tap",
+      "items": [
+        { "txt": "linearly independent paths", "k": 0 },
+        { "txt": "every true/false branch outcome exercised", "k": 1 },
+        { "txt": "def-clear paths from a definition to a use", "k": 2 },
+        { "txt": "E − N + 2P", "k": 0 },
+        { "txt": "every arrow of the graph executed at least once", "k": 1 },
+        { "txt": "du-pairs — value born here, read there", "k": 2 }
+      ],
+      "expl": "V(G) owns 'linearly independent paths'; [[edge coverage]] owns arrows AND branches (a decision's out-edges are its branches); data flow owns [[def-clear path]]s and [[du-pair]]s. This exact dictionary is a 5-mark matching question — coming up."
+    },
+    {
+      "t": "taps",
+      "hint": "One graph, V(G) = 3. **Tap every count still free to differ from 3.**",
+      "items": [
+        { "txt": "test requirements for basis path testing", "ok": false },
+        { "txt": "prime paths in the graph", "ok": true },
+        { "txt": "edge-pairs (paths of length 2)", "ok": true },
+        { "txt": "du-pairs of a variable", "ok": true }
+      ],
+      "expl": "Only [[basis path testing]] is chained to V(G) — its [[test requirement]] count equals it by definition. A real 2026 paper: same graph, V(G) = 3 but 5 prime paths and 7 edge-pairs. And [[du-pair]]s depend on variables, which V(G) cannot even see."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q8"],
+      "q": "Consider a control flow graph G. In which of the following types of testing is the number of test requirements (TRs) equal to the cyclomatic complexity of G?",
+      "opts": [
+        "Basis Path Testing",
+        "Prime Path Coverage",
+        "Data Flow Testing",
+        "Edge-Pair Coverage"
+      ],
+      "ans": 0,
+      "expl": "TR count = V(G) is [[basis path testing]]'s definition — the technique IS 'test V(G) independent paths'. On this same paper's graph V(G) = 3, yet prime paths = 5 and edge-pairs = 7 — counts that float free. Data flow counts [[du-pair]]s, which depend on variables, not on E − N + 2."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is Jorgensen's [[DD-path]]. **Tap it.**",
+      "a": { "txt": "🧵 a maximal chain — every interior node has exactly one arrow in, one arrow out", "ok": true },
+      "b": { "txt": "🗺️ a maximal simple path — not contained in any other simple path", "ok": false },
+      "expl": "A [[DD-path]] condenses a straight-line run of statements into one unit: a maximal CHAIN. Card b is the [[prime path]] — the classic swap the matching question plants. Chain = no branching inside; prime = longest no-repeat walk."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q17"],
+      "q": "Match Column A with Column B: **(i)** Cyclomatic complexity · **(ii)** Edge coverage · **(iii)** Data flow testing · **(iv)** Decision-to-Decision (DD) paths — against **(a)** Maximal chain · **(b)** Def-clear paths · **(c)** Branch coverage · **(d)** Linearly independent paths.",
+      "opts": [
+        "i - a, ii - b, iii - c, iv - d",
+        "i - d, ii - c, iii - b, iv - a",
+        "i - b, ii - c, iii - a, iv - d",
+        "i - d, ii - b, iii - c, iv - a"
+      ],
+      "ans": 1,
+      "expl": "i→d, ii→c, iii→b, iv→a — the dictionary you sorted two slides ago. The near-miss option keeps i and iv right but swaps ii and iii: [[edge coverage]] never touches def-clear paths. Def-clear belongs to data flow; branches belong to edges."
+    },
+    {
+      "t": "story",
+      "title": "Count the questions",
+      "text": "No graph drawn? No problem — V(G) reads straight off code. Every construct that asks a yes/no question is one decision: each `if`, each loop header (`for`, `while`, `do-while`), each `case`, each `&&` or `||`. Count them, add 1, done.\n\nTwo lies the exam will tell you. First: `else` looks like a decision — it isn't. It is the SAME if's other exit, already counted; adding 1 for it overshoots. Second: nesting looks like it should multiply — it doesn't. Three nested loops are just three headers: +3.\n\nAnd never forget the +1 itself: even branchless code has one path. Skip it and you hand in the raw decision count — always sitting among the options, waiting."
+    },
+    {
+      "t": "chunks",
+      "hint": "**Tap every line that adds 1** to V(G).",
+      "render": "code",
+      "multi": true,
+      "chunks": [
+        { "txt": "if (x > 0) {", "ok": true },
+        { "txt": "  for (int i = 0; i < n; i++) {", "ok": true },
+        { "txt": "    sum += a[i];", "ok": false },
+        { "txt": "} else {", "ok": false },
+        { "txt": "  sum = -1;", "ok": false },
+        { "txt": "while (sum > 9) { sum /= 2; }", "ok": true }
+      ],
+      "expl": "The `if`, the `for` header, the `while` — 3 questions, so V(G) = 3 + 1 = 4. Tapped `} else {`? That's the bait: `else` is the same if's other half — worth 0. Assignments ask nothing."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Fresh snippet: one `if`, two nested `while` loops, then an `else`. **Fill what each adds.**",
+      "cols": ["construct", "adds to V(G)"],
+      "rows": [
+        ["`if (n > 0) {`", "1"],
+        ["`while (i < n)` — outer loop", { "ans": 1 }],
+        ["`while (j < i)` — inner loop, nested", { "ans": 1 }],
+        ["`} else { print(\"no\"); }`", { "ans": 0 }]
+      ],
+      "expl": "Every loop header counts once, however deep it nests; `else` adds 0. Decisions = 1 + 1 + 1 = 3, so V(G) = 3 + 1 = **4**. Handing in the raw **3** is the exam's favourite one-mark theft."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q27"],
+      "q": "Java code multiplies two matrices: an `if (A_cols == B_rows)` guards **three** nested `for` loops (over i, j, k); an `else` prints \"Cannot multiply\". What is the cyclomatic complexity of the given code?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 2,
+      "expl": "Decisions: the `if` plus three `for` headers = 4, so V(G) = 4 + 1 = **5**. **4** is the raw decision count with the +1 forgotten; **6** is what counting the `else` earns you. No `&&` or `||` hides anywhere, so nothing else adds."
+    },
+    {
+      "t": "story",
+      "title": "Reading the drawing",
+      "text": "When the paper draws the [[CFG]], V(G) = E − N + 2P becomes a counting job — and counting is where the marks die.\n\nEvery arrow between circles is one edge: the [[back edge]] climbing up to restart a loop, the [[self-loop]] curling from a node into itself. Each is a full edge, and each makes its node a genuine [[decision node]] — spin again, or move on. Drop one and your answer lands exactly one short, on the planted distractor. The only arrow that never counts is the entry arrow from nowhere.\n\nP = 1 for one connected graph, so the constant is +2, never +1. And always cross-check: decisions + 1 must agree. Two counts, one number — that's proof."
+    },
+    {
+      "t": "worked",
+      "h": "Count like an accountant",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 0, "y": 2 },
+          { "id": "4", "x": 0, "y": 3 },
+          { "id": "5", "x": 2, "y": 2 },
+          { "id": "6", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "2>3", "2>5", "3>4", "4>2", "5>5", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "intro": "Fresh graph, nodes 1–6 — see the little arrow at node 5 that leaves and curls straight back in: a [[self-loop]]. Count everything exactly once:",
+      "steps": [
+        {
+          "prompt": "Edge count E — does the self-loop 5→5 count?",
+          "opts": [
+            "yes, one full edge — E = 7",
+            "no, it's decoration — E = 6"
+          ],
+          "ans": 0,
+          "reveal": "A [[self-loop]] is a genuine transfer of control: one edge. The only arrow you never count is the entry arrow from nowhere."
+        },
+        {
+          "prompt": "N = 6, E = 7, one component. V(G) = E − N + 2P =",
+          "opts": [
+            "7 − 6 + 2 = 3",
+            "7 − 6 + 1 = 2"
+          ],
+          "ans": 0,
+          "reveal": "P = 1 component, so the constant is +2. E − N + 1 belongs to strongly connected graphs — using it always lands one below the key."
+        },
+        {
+          "prompt": "Cross-check with decisions + 1:",
+          "opts": [
+            "nodes 2 and 5 branch → 2 + 1 = 3 ✓",
+            "only node 2 branches — a self-loop is not a choice"
+          ],
+          "ans": 0,
+          "reveal": "Node 5 chooses: spin again (5→5) or exit (5→6). Self-loops are decisions too. Two methods, one answer — sealed."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student computed V(G) for a CFG with E = 8, N = 6, one component. **Tap the wrong step.**",
+      "render": "math",
+      "chunks": [
+        { "txt": "E = 8, N = 6, P = 1", "ok": false },
+        { "txt": "V(G) = E − N + 1", "ok": true },
+        { "txt": "= 8 − 6 + 1", "ok": false },
+        { "txt": "= 3", "ok": false }
+      ],
+      "expl": "The constant is 2P = 2, so V(G) = 8 − 6 + 2 = **4**, not 3. E − N + 1 is the strongly-connected variant — and it always lands exactly one below the key, right on the planted distractor."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q207"],
+      "q": "For the given CFG — nodes **1–6**; edges 1→2, 2→3, 2→6, 3→4, 4→3, 3→5, 5→2 — what is the cyclomatic complexity?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 0,
+      "expl": "E = 7, N = 6 ⇒ 7 − 6 + 2 = **3**. Cross-check: only nodes 2 and 3 branch ⇒ 2 + 1 = 3 ✓. **4** comes from miscounting 8 edges (the entry arrow is NOT an edge); 5 and 6 would need far more forks than this graph owns."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q32"],
+      "q": "The CFG has nodes **1–7**; edges 1→2, 1→5, 2→3, 2→6, 3→4, 4→2 (back edge), 5→5 (self-loop), 5→7, 6→7. What is the cyclomatic complexity of the given CFG?",
+      "ans": 4,
+      "expl": "E = 9 (the [[self-loop]] 5→5 and the [[back edge]] 4→2 both counted), N = 7 ⇒ 9 − 7 + 2 = **4**. Cross-check: nodes 1, 2 and 5 all branch ⇒ 3 + 1 = 4 ✓. Drop the self-loop OR the back edge — or use E − N + 1 — and you land on the trap **3**."
+    },
+    {
+      "t": "speedintro"
+    },
+    {
+      "t": "mcq",
+      "speed": true,
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q18"],
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 0, "y": 2 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 1, "y": 3 },
+          { "id": "6", "x": 1, "y": 4 }
+        ],
+        "edges": ["1>2", "2>3", "2>4", "3>5", "4>5", "5>2", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "q": "CFG G = {V, E}: V = {**1, 2, 3, 4, 5, 6**}, E = {(1,2), (2,3), (2,4), (3,5), (4,5), (5,2), (5,6)}, initial vertex 1, final vertex 6. What is the cyclomatic complexity of the given CFG?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 0,
+      "expl": "E = 7, N = 6 ⇒ 7 − 6 + 2 = **3**; cross-check: only 2 and 5 branch, 2 + 1 = 3 ✓. **6** is the node count, not V(G) — the classic bait. Same recipe, new board."
+    },
+    {
+      "t": "mcq",
+      "speed": true,
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q18"],
+      "q": "For the given CFG — nodes **1–7**; edges 1→2, 1→3, 2→4, 2→6, 3→7, 4→5, 5→4, 6→7 — what is the cyclomatic complexity?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 0,
+      "expl": "E = 8 (4→5 and 5→4 are two separate edges), N = 7 ⇒ 8 − 7 + 2 = **3**. Cross-check: only nodes 1 and 2 branch ⇒ 2 + 1 = 3 ✓. Same recipe, third board — and **6** is again a count of something else entirely."
+    }
+  ]
+}

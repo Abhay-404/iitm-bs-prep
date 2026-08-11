@@ -1,0 +1,293 @@
+{
+  "id": "dl-q2-adam-family",
+  "title": "Adam and the optimizer family tree",
+  "sub": "Adam = m/√v · bias correction · the family tree",
+  "marks": "24 marks across 5 sittings · in every paper",
+  "glyph": "🌳",
+  "appearances": 9,
+  "terms": ["Adam", "first moment", "second moment", "bias correction", "adaptive learning rate", "AdaDelta", "NAdam"],
+  "gloss": {
+    "Adam": ["ADAM — ADAptive Moment estimation: momentum in the numerator, RMSProp in the denominator, plus bias correction", "One optimiser with both memories: which way the gradients push (m) and how big they have been (v)."],
+    "adaptive learning rate": ["ADAPTIVE LEARNING RATE — η divided, per parameter, by a statistic of that parameter's past squared gradients", "Each weight gets its own step size, computed from its own gradient history — nobody shares one η."],
+    "first moment": ["FIRST MOMENT (m) — the fading average of past gradients: m_t = β₁m_{t−1} + (1−β₁)g_t", "The average push — which way and how hard the gradients have been pointing. Momentum's memory."],
+    "second moment": ["SECOND MOMENT (v) — the fading average of past SQUARED gradients: v_t = β₂v_{t−1} + (1−β₂)g_t²", "The average size² of the pushes. Big history → calm down; tiny history → speed up. RMSProp's memory."],
+    "bias correction": ["BIAS CORRECTION — divide m and v by (1 − βᵗ) to undo the zero-start underestimate", "Early averages lie low because they started at 0; this division restores them, then fades away as t grows."],
+    "momentum": ["MOMENTUM — GD plus a velocity that remembers past gradients (Quiz-1 L8)", "The ball gets memory: consistent pushes pile up, zigzag pushes cancel. Fixes direction, not step size."],
+    "RMSProp": ["RMSPROP — divides η by √(fading average of squared gradients), per parameter", "AdaGrad with a forgetful accumulator: old gradients fade out, so the step size never starves to zero."],
+    "AdaGrad": ["ADAGRAD — divides η by √(TOTAL sum of all past squared gradients), per parameter", "The first adaptive method. Its sum only grows, so its steps shrink forever — its famous weakness."],
+    "NAG": ["NAG — Nesterov Accelerated Gradient: momentum that measures the slope at the look-ahead point", "Peek where the memory is about to carry you and read the slope there. Still ONE global η — direction family."],
+    "AdaDelta": ["ADADELTA — replaces η with RMS of past updates ÷ RMS of past gradients", "The learning-rate-free one: that ratio carries w's own units, so no hand-tuned η is needed."],
+    "NAdam": ["NADAM — Adam with its classical momentum swapped for Nesterov's look-ahead version", "Nesterov inside Adam: look-ahead numerator, same adaptive √v̂ denominator."],
+    "learning-rate schedule": ["LEARNING-RATE SCHEDULE — η shrunk as a fixed function of the iteration number t (step, exponential, cosine decay)", "A clock, not a sensor: it never reads the gradients, and every parameter shares the same η."],
+    "gradient": ["GRADIENT (∇ or g) — the slope of the loss at the current weights", "How steep the ground is under your feet right now — big gradient = steep, near-zero = flat."],
+    "learning rate": ["LEARNING RATE (η) — the global step-size knob in w ← w − η·(step)", "How big a stride each update takes before any adaptive rescaling."],
+    "ε": ["ε (EPSILON) — a tiny constant (~10⁻⁸) added to the denominator", "Insurance against dividing by zero — far too small to change anything else."]
+  },
+  "scenarios": {},
+  "slides": [
+    {
+      "t": "story",
+      "title": "Two fixes, one machine",
+      "text": "Quiz-1 gave you [[momentum]]: average the raw gradients into a velocity m, and the ravine zigzag cancels itself — the DIRECTION problem, fixed.\n\nLast lesson gave you [[RMSProp]]: divide the [[learning rate]] η by √(average of squared gradients), so every parameter gets its own step size — the SCALE problem, fixed.\n\nTwo fixes, two separate optimisers. [[Adam]] refuses to choose: keep BOTH memories and use them at once — momentum on top, RMSProp underneath:\n\nw ← w − η · m/(√v + ε)\n\nThis chapter: what m and v really are, the lie both tell at startup, and the family tree the exam actually grades."
+    },
+    {
+      "t": "chunks",
+      "hint": "Adam's entire step. **Tap the piece that gives each parameter its own step size.**",
+      "pre": "w \\;\\leftarrow\\; w \\,-\\,",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "\\eta", "ok": false },
+        { "txt": "\\times\\; m_t", "ok": false },
+        { "txt": "\\div\\;(\\sqrt{v_t}+\\epsilon)", "ok": true }
+      ],
+      "expl": "The divisor is [[RMSProp]]'s memory of squared gradients — big history, smaller step, computed separately for every parameter. m_t is [[momentum]]'s smoothed push, and η stays one global knob. The division is what makes Adam adaptive; [[ε]] just guards against dividing by zero."
+    },
+    {
+      "t": "contrast",
+      "hint": "Training zigzags left–right across a ravine. **Tap the memory that cancels the zigzag.**",
+      "render": "math",
+      "a": { "txt": "m_t = \\beta_1 m_{t-1} + (1-\\beta_1)\\, g_t", "ok": true },
+      "b": { "txt": "v_t = \\beta_2 v_{t-1} + (1-\\beta_2)\\, g_t^2", "ok": false },
+      "expl": "m averages the raw, SIGNED gradients — a left push and a right push cancel, so the zigzag dies: the [[first moment]], momentum's fix. v averages squares, so the sign vanishes and only size survives — it can rescale steps but never cancel directions: the [[second moment]]. Adam needs both."
+    },
+    {
+      "t": "build",
+      "hint": "**Assemble the fraction Adam multiplies η by.**",
+      "pre": "w \\leftarrow w - \\eta \\,\\times",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["m_t", "\\sqrt{v_t}+\\epsilon", "g_t", "\\sqrt{m_t}", "t"],
+      "ans": ["m_t", "\\sqrt{v_t}+\\epsilon"],
+      "render": "math",
+      "expl": "Smoothed push on top, size-history underneath. The chip g_t is what plain [[RMSProp]] divides — Adam upgrades the numerator from today's gradient to the whole [[first moment]]. That upgrade IS the momentum half."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q76"],
+      "q": "Which optimization algorithm combines the advantages of RMSProp and momentum?",
+      "opts": ["Nesterov Accelerated Gradient Descent", "Adam", "Adagrad", "Adadelta"],
+      "ans": 1,
+      "expl": "[[Adam]] — m in the numerator (momentum), √v in the denominator (RMSProp), by construction. [[NAG]] is the planted trap: it refines momentum only and never divides by gradient history. Adagrad and Adadelta live on the opposite branch — second moment only, no momentum term."
+    },
+    {
+      "t": "story",
+      "title": "The cold-start lie",
+      "text": "Both memories start empty: m₀ = 0, v₀ = 0. An average that starts at zero LIES at first — blend 0.9 × 0 with 0.1 × today and you get a number far smaller than any [[gradient]] you have actually seen. Early m and v are underestimates, and v (β₂ = 0.999) barely moves off zero for hundreds of steps.\n\nAdam's authors computed the exact shortfall: after t steps the average holds only (1 − βᵗ) of the truth. So divide it back out: m̂ = m/(1 − β₁ᵗ), v̂ = v/(1 − β₂ᵗ). As t grows, βᵗ → 0 and the correction quietly retires.\n\nThat division is [[bias correction]] — and two papers ask exactly why it exists."
+    },
+    {
+      "t": "worked",
+      "h": "The cold-start audit",
+      "intro": "Fresh numbers: β₁ = **0.9**, m₀ = 0, and every gradient happens to be g = **2**. A fair average of the pushes should obviously read ≈ 2.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "$m_1 = 0.9 \\times 0 + 0.1 \\times 2 =$",
+          "opts": ["0.2", "2"],
+          "ans": 0,
+          "reveal": "The zero start drags it down: 0.2 where the truth is 2 — a 10× underestimate."
+        },
+        {
+          "prompt": "Adam's fix: divide by $1-\\beta_1^t$. At $t=1$: $0.2 \\div (1-0.9) =$",
+          "opts": ["2", "0.02"],
+          "ans": 0,
+          "reveal": "÷0.1 restores exactly the true average. That division is bias correction."
+        },
+        {
+          "prompt": "At $t=100$, $\\beta_1^{100} \\approx 0$, so the divisor $1-\\beta_1^{100} \\approx 1$. The correction now —",
+          "opts": ["fades — dividing by ≈1 changes nothing", "doubles the step"],
+          "ans": 0,
+          "reveal": "The correction only matters early; by t = 100 the average has outgrown its zero start."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "At t = 1, same constant gradient. The factor by which the zero start makes each memory read too small:",
+      "a": "for m₁, with β₁ = 0.9",
+      "b": "for v₁, with β₂ = 0.999",
+      "ans": "<",
+      "expl": "m₁ = 0.1g — 10× too small; v₁ = 0.001g² — 1000× too small. The closer β sits to 1, the longer the zero start lingers — that is why v needs rescuing most, and why both get corrected. The divisors: 1−β₁ᵗ for m, 1−β₂ᵗ for v."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 3 marks", "2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q69", "deep-learning-quiz-2-2025-sep-q80"],
+      "q": "Why is [[bias correction]] needed in the Adam optimizer?",
+      "opts": [
+        "To prevent the learning rate from becoming too large in the early iterations.",
+        "To correct the underestimated moving averages of the first and second moments at the beginning of training.",
+        "To increase the momentum effect for faster convergence.",
+        "To ensure the learning rate remains constant throughout training."
+      ],
+      "ans": 1,
+      "expl": "Both averages start at 0, so early m and v read far below truth — 0.1g and 0.001g² at t = 1; dividing by 1−βᵗ restores them, and the correction fades as t grows. The 'rate becoming too large' option inverts the mechanism: uncorrected v is TINY, which would make steps erratically huge, not the rate too large. Exam-intel: asked word-for-word in two papers — and if a stem wants the RAW v_t, do NOT divide; the correction lives only in m̂ and v̂.",
+      "why": {
+        "q": "Quick why-check — the moving averages start out underestimated because:",
+        "opts": ["both accumulators were initialised at zero", "the learning rate decays too fast"],
+        "ans": 0,
+        "txt": "exactly — blending 0.9 × 0 with 0.1 × g leaves 0.1g, a tenth of the truth."
+      }
+    },
+    {
+      "t": "story",
+      "title": "The family tree",
+      "text": "Zoom out — the whole family on one tree.\n\nThe top branch fixes DIRECTION: [[momentum]], then [[NAG]] — measure the slope at the look-ahead point; still one global η. The bottom branch fixes STEP SIZE: [[AdaGrad]] divides η by the total sum of squared gradients, [[RMSProp]] makes that sum forgetful, and [[AdaDelta]] goes furthest — its ratio of update-history to gradient-history carries w's own units, so it needs no η at all. [[Adam]] merges the two branches; [[NAdam]] puts Nesterov's look-ahead inside Adam.\n\nEvery question here quizzes an edge of this tree, and one discriminator grades them all: **adaptive = η divided, per parameter, by squared-gradient history**. A decay schedule only reads the clock — never adaptive.",
+      "graph": {
+        "nodes": [
+          { "id": "GD", "x": 0, "y": 2 },
+          { "id": "Momentum", "x": 1.5, "y": 0.6 },
+          { "id": "NAG", "x": 3, "y": 0 },
+          { "id": "AdaGrad", "x": 1.5, "y": 3.4 },
+          { "id": "RMSProp", "x": 3, "y": 3.4 },
+          { "id": "AdaDelta", "x": 4.5, "y": 4.2 },
+          { "id": "Adam", "x": 4.5, "y": 1.8 },
+          { "id": "NAdam", "x": 6, "y": 0.8 }
+        ],
+        "edges": ["GD>Momentum", "Momentum>NAG", "GD>AdaGrad", "AdaGrad>RMSProp", "RMSProp>AdaDelta", "Momentum>Adam", "RMSProp>Adam", "Adam>NAdam", "NAG>NAdam"]
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "[[NAG]] measures the slope at the look-ahead point instead of at w. **Tap what NAG does to η.**",
+      "a": { "txt": "nothing — η is still one number shared by every parameter", "ok": true },
+      "b": { "txt": "divides η, per parameter, by squared-gradient history", "ok": false },
+      "expl": "NAG upgrades momentum's DIRECTION — peek where the velocity is carrying you, read the slope there. The step size never adapts: one global η, no gradient-history divisor. That single fact kills NAG as an option in four different papers."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two ways η can shrink during training. **Tap the genuinely adaptive one.**",
+      "render": "math",
+      "a": { "txt": "\\eta_t = \\eta_0\\, e^{-kt}", "ok": false },
+      "b": { "txt": "\\eta \\,/\\, (\\sqrt{v_t}+\\epsilon)", "ok": true },
+      "expl": "The left is a [[learning-rate schedule]] — it reads only the clock t, and every parameter gets the same η on any loss surface. The right reads the gradients: v_t is squared-gradient history, so each parameter earns its own divisor. THE discriminator: **adaptive = per-parameter division by squared-gradient history**."
+    },
+    {
+      "t": "contrast",
+      "hint": "[[AdaDelta]] threw η away entirely. **Tap what its update still divides by.**",
+      "a": { "txt": "RMS of past gradients — squared-gradient history, per parameter", "ok": true },
+      "b": { "txt": "the iteration count t, on a fixed schedule", "ok": false },
+      "expl": "η is gone, yet the test still passes: [[AdaDelta]] replaces it with RMS of past updates ÷ RMS of past gradients — and that divisor is squared-gradient history, per parameter. The ratio carries w's own units, which is exactly why no hand-tuned η is needed. Hold onto it: 'learning-rate-free' never means 'not adaptive'."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort the zoo. One test every time: **does it divide η per parameter by gradient history?**",
+      "buckets": ["adaptive", "not adaptive"],
+      "mode": "tap",
+      "items": [
+        { "txt": "RMSProp", "k": 0 },
+        { "txt": "GD with exponentially decaying η", "k": 1 },
+        { "txt": "Adam", "k": 0 },
+        { "txt": "NAG with step decay", "k": 1 },
+        { "txt": "Momentum GD", "k": 1 },
+        { "txt": "AdaGrad", "k": 0 },
+        { "txt": "AdaDelta", "k": 0 },
+        { "txt": "plain SGD", "k": 1 }
+      ],
+      "expl": "'NAG with step decay' is the exam's favourite plant — decay is a clock, momentum is direction, and neither reads squared-gradient history. [[AdaDelta]] counts even with no η: its RMS[g] divisor is exactly that history. Momentum and NAG are acceleration, never adaptation."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q77"],
+      "q": "What is the key reason for the development of adaptive optimization algorithms like RMSprop and Adam?",
+      "opts": [
+        "To increase the model size",
+        "To adapt the learning rate for each parameter dynamically",
+        "To reduce the number of layers in deep networks",
+        "To decay the initial learning rate"
+      ],
+      "ans": 1,
+      "expl": "One global η cannot serve a surface with steep ravines and flat plateaus at once — so each parameter gets its own effective rate, η/√v, from its own history. 'To decay the initial learning rate' is the schedule trap: decay follows the clock, identically for all parameters. Adaptive scaling is not even always a decay — a parameter whose gradients shrink sees its step GROW."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q234"],
+      "q": "Which of the following optimizers use an [[adaptive learning rate]]? (select all)",
+      "opts": ["ADAM", "RMSprop", "Momentum based GD", "Nesterov accelerated gradient descent"],
+      "ans": [0, 1],
+      "expl": "Adam and RMSprop divide η by √v per parameter; momentum and NAG only smooth the direction while η stays one scalar. Feeling that momentum 'speeds things up' is the bait — acceleration is not adaptation. Partial marking: an extra wrong tick costs as much as a missed right one — never spray."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q78"],
+      "q": "Which of the following optimizers adapts the learning rate for each parameter during training? (select all)",
+      "opts": ["Stochastic Gradient Descent", "Nesterov Accelerated Gradient Descent", "Adagrad", "RMSProp"],
+      "ans": [2, 3],
+      "expl": "Same test, new lineup: [[AdaGrad]] divides by the total sum of squared gradients, [[RMSProp]] by the fading average — both per parameter. SGD is one bare η; NAG is the same planted card as last slide. Partial marking again: tick exactly two."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q73"],
+      "q": "Which of the following optimization algorithms adapts the learning rate based on the current gradient and the history of gradients? (select all)",
+      "opts": [
+        "Gradient Descent with exponentially decaying learning rate",
+        "RMSProp",
+        "Nesterov Accelerated Gradient Descent with step decay",
+        "ADAM",
+        "Ada-Delta"
+      ],
+      "ans": [1, 3, 4],
+      "expl": "RMSProp, ADAM and Ada-Delta all divide by squared-gradient history. The two rejects are schedules in costume: η₀e^{−kt} reads only t, and 'NAG with step decay' is direction memory plus a clock — gradient history touched nowhere. Partial marking: three ticks, no more."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two accumulators that could feed √v. **Tap the one whose steps must starve to zero.**",
+      "render": "math",
+      "a": { "txt": "v_t = v_{t-1} + g_t^2", "ok": true },
+      "b": { "txt": "v_t = \\beta\\, v_{t-1} + (1-\\beta)\\, g_t^2", "ok": false },
+      "expl": "The plain sum never forgets — v only grows, √v only grows, and η/√v dies: [[AdaGrad]], the exam's 'total sum of ALL past squared gradients'. The fading average keeps v bounded, so the rate never vanishes: [[RMSProp]], invented for exactly that. Two family-tree edges, one formula apart."
+    },
+    {
+      "t": "build",
+      "hint": "2026 added a new leaf to the tree. **Build its recipe.**",
+      "pre": "NAdam =",
+      "slots": 2,
+      "sep": " inside ",
+      "bank": ["Nesterov look-ahead", "Adam", "AdaGrad", "step decay"],
+      "ans": ["Nesterov look-ahead", "Adam"],
+      "render": "text",
+      "expl": "Swap Adam's classical momentum for [[NAG]]'s look-ahead version and you have [[NAdam]] — look-ahead numerator, same adaptive √v̂ denominator. 'Step decay' is the schedule card yet again; it adapts nothing. One edge, one mark, 2026-Jan."
+    },
+    {
+      "t": "classify",
+      "hint": "The two exotic leaves. **Sort each claim to its owner.**",
+      "buckets": ["NAdam", "AdaDelta"],
+      "mode": "tap",
+      "items": [
+        { "txt": "needs no hand-tuned global learning rate at all", "k": 1 },
+        { "txt": "gradient measured at the look-ahead point, then divided by √v̂", "k": 0 },
+        { "txt": "its update carries the same units as the weights themselves", "k": 1 },
+        { "txt": "bias-corrected first and second moments with a Nesterov-style numerator", "k": 0 }
+      ],
+      "expl": "[[AdaDelta]]'s ratio RMS[Δw]/RMS[g] cancels into w's own units — THAT is why it can drop η entirely. [[NAdam]] is Adam with exactly one swap in the numerator. These two edges are 2026-Jan's whole share of this chapter."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q2"],
+      "q": "Which optimization algorithm combines Nesterov accelerated gradient with adaptive moment estimation?",
+      "opts": ["NAdam", "Adam", "RMSprop with momentum", "Nesterov accelerated gradient descent"],
+      "ans": 0,
+      "expl": "'Adaptive moment estimation' is literally Adam's full name — put Nesterov inside it and you get [[NAdam]]. Adam itself uses classical momentum, so it cannot be the answer to its own upgrade. NAG alone has no adaptive half at all."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q4"],
+      "q": "Match the algorithms in Column A with their properties in Column B (see table) — an algorithm may correspond to **multiple** properties. Choose the correct set of mappings:",
+      "opts": [
+        "1-(i), 2-(v), 3-(ii, iii), 4-(iv)",
+        "1-(ii), 2-(iv), 3-(iii), 4-(i, v)",
+        "1-(ii), 2-(iii), 3-(i, iv), 4-(v)",
+        "1-(v), 2-(i), 3-(iv), 4-(ii, iii)"
+      ],
+      "ans": 2,
+      "expl": "AdaGrad → (ii) total sum; RMSprop → (iii) decaying average that stops η vanishing; Adam → BOTH (i) momentum + RMSprop and (iv) bias correction; AdaDelta → (v) units of the parameters, no manual η. The stem's own warning is the shortcut: Adam must take two properties, so any mapping giving 3 a single property dies instantly. That leaves one rival, and it hands AdaGrad property (i) — momentum plus RMSprop is Adam's biography, never AdaGrad's."
+    }
+  ]
+}

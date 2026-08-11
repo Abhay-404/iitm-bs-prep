@@ -1,0 +1,114 @@
+---
+id: q1-l4-marginal-product
+title: Marginal and average product
+exam: Quiz-1
+week: 5
+order: 4
+marksPerSitting: 2.2
+recurs: "5/5"
+concept: marginal-product
+prereqs: []
+questionIds:
+  - managerial-economics-quiz-1-2026-may-q5
+  - managerial-economics-quiz-1-2025-jan-q227
+  - managerial-economics-quiz-1-2024-may-q169
+  - managerial-economics-quiz-1-2026-may-q4
+  - managerial-economics-quiz-1-2026-jan-q5
+  - managerial-economics-quiz-1-2025-jan-q218
+  - managerial-economics-quiz-1-2025-jan-q219
+  - managerial-economics-quiz-1-2025-may-q269
+  - managerial-economics-quiz-1-2025-may-q270
+glossary:
+  - term: average product
+    gloss: Total output divided by the amount of one input.
+  - term: marginal product
+    gloss: The extra output from one more unit of an input, everything else unchanged.
+  - term: input
+    gloss: Something a firm uses up to make output — usually labour or capital.
+  - term: holding other inputs constant
+    gloss: Freeze every other input where it is and change only the one being named.
+  - term: partial derivative
+    gloss: Differentiate with respect to one variable, treating the others as fixed numbers.
+---
+
+<Hook>
+Your hostel mess has four cooks and turns out 200 dosas an hour. Shared over the
+cooks, that is 50 dosas each. Now hire a fifth cook and count only the extra
+dosas he adds — maybe 30. Same kitchen, same hour, two completely different
+numbers. The paper prints both and asks for one.
+</Hook>
+
+<Idea>
+The <T>average product</T> shares total output out over every unit of one
+<T>input</T>: $AP_L = q/L$. The <T>marginal product</T> counts only what the
+*next* unit adds, with everything else frozen: $MP_L = \partial q/\partial L$. So two
+things settle every question here — the wording ("divided by" versus "one more
+unit") and *which* input the stem names. Miss either and you will pick a sentence
+that is perfectly true about something you were not asked.
+</Idea>
+
+<Recipe title="Answering any MP or AP question">
+1. Circle the input named in the stem: labour or capital. Strike out every option
+   that talks about the other one, however correct it sounds.
+2. If the stem says *average*, take the option that divides total output by that
+   input.
+3. If it says *marginal*, take the option that says extra output from one more
+   unit of that input **and** ends with <T>holding other inputs constant</T>.
+   Read to the full stop.
+4. Given a formula instead of options, take the <T>partial derivative</T> with
+   respect to the named input, treating the other input as a fixed number.
+5. Linear terms need no calculus — read the coefficient off. In $q = 10L + 2K$,
+   $MP_L = 10$ and $MP_K = 2$.
+6. Powers: bring the exponent down, subtract one. $\partial (L^{0.5})/\partial L
+   = 0.5\,L^{-0.5}$. The input you differentiate by is the one that ends up
+   underneath.
+</Recipe>
+
+<Worked qid="managerial-economics-quiz-1-2025-jan-q218">
+The figure gives the linear production function $q = 10L + 2K$, and the paper
+asks for MPL and MPK in two consecutive blanks.
+
+**MPL.** Freeze capital. The term $2K$ is then a constant, so it differentiates
+to zero; $10L$ leaves $10$.
+$$MP_L = \frac{\partial q}{\partial L} = 10$$
+Write **10** in the blank.
+
+**MPK** (qid `managerial-economics-quiz-1-2025-jan-q219`). Now freeze labour.
+$10L$ is the constant this time and vanishes; $2K$ leaves $2$.
+$$MP_K = \frac{\partial q}{\partial K} = 2$$
+Write **2**.
+
+Both are constants — the tenth worker adds the same 10 units as the first. That
+is what "linear" buys you.
+
+Now the important part. The 2025-May sitting prints those two blanks with the
+*identical wording* under a different figure, $q = 5L + 2K$, so there MPL is
+**5**, not 10 (qids `managerial-economics-quiz-1-2025-may-q269` and
+`managerial-economics-quiz-1-2025-may-q270`). Same sentence, different answer.
+</Worked>
+
+<Trap>
+Three baits, all of them live in this corpus.
+
+**The tail of the sentence.** In the capital question the planted wrong option is
+"the extra output produced by employing one more unit of capital while *allowing
+other inputs to vary*". It opens with the exactly correct words and only the
+ending is wrong. Someone who stops reading at "one more unit of capital" is
+guessing between two options with a coin.
+
+**The wrong input, defined perfectly.** In the 2026-Jan capital question, three of
+the four options talk about *labour* — including "the extra output produced by
+employing one more unit of labour while holding other inputs constant", which is
+a flawless definition of the thing you were not asked for. The same option bank
+is reused for the average-product question, where "a firm's total output divided
+by total labour input" is right; in a *marginal* question that same shape of
+sentence is the planted average.
+
+**The mirror expression.** On the airframe question with $q = (\sqrt{L} +
+\sqrt{K})^2$, the bait for MPL is the option reading `(L0.5+ K0.5)K-0.5` — which
+is MPK. Both expressions look symmetric, so it feels right. The rule from step 6
+kills it: differentiate by $L$ and $L^{-0.5}$ is what you are left holding, so
+MPL is $(\sqrt{L}+\sqrt{K})\,L^{-0.5}$ and MPK is $(\sqrt{L}+\sqrt{K})\,K^{-0.5}$.
+</Trap>
+
+<Practice />

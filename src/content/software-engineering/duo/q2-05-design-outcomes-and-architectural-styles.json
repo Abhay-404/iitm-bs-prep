@@ -1,0 +1,253 @@
+{
+  "id": "se-q2-design-outcomes-and-architectural-styles",
+  "title": "From parts to shapes",
+  "sub": "design outcomes · qualities · P2P · pipe-and-filter",
+  "marks": "29 marks summed · asked in all 5 papers",
+  "glyph": "📐",
+  "appearances": 7,
+  "terms": ["component", "interface", "data structure", "algorithm", "efficiency", "scalability", "peer-to-peer", "pipe-and-filter"],
+  "gloss": {
+    "design": ["DESIGN — the step that turns requirements into a build plan", "Deciding what parts the app has and how they fit together, before any code is written."],
+    "component": ["COMPONENT — designed to accomplish some well-defined tasks", "One self-contained part of the app with a single clear job — the payments part, the catalog part."],
+    "interface": ["INTERFACE — defines how components communicate with each other", "The agreed contract between parts: what one part may ask another, and in what format."],
+    "data structure": ["DATA STRUCTURE — designed for storing and managing data", "How information is held inside a part — a list, queue, table or tree."],
+    "algorithm": ["ALGORITHM — required to implement individual components", "The step-by-step method a part uses to actually do its job."],
+    "high-level design": ["HIGH-LEVEL (ARCHITECTURAL) DESIGN — components + interfaces", "The early split: deciding what parts exist and how they talk to each other."],
+    "detailed design": ["DETAILED DESIGN — data structures + algorithms", "Filling each part in later: how it holds data and how it computes."],
+    "module": ["MODULE — another name for a component", "A self-contained unit of the system that owns one area of work."],
+    "understandability": ["UNDERSTANDABILITY — how easily a reader grasps the design", "A new developer can read the plan and follow it."],
+    "maintainability": ["MAINTAINABILITY — how cheaply the software can be fixed and extended", "Future changes touch little and cost little."],
+    "efficiency": ["EFFICIENCY — frugal use of CPU, memory and bandwidth at a fixed workload", "Doing the job on a tight resource budget — like a low-end phone."],
+    "scalability": ["SCALABILITY — staying acceptable as load grows", "Still fast and correct when users or data multiply."],
+    "architectural style": ["ARCHITECTURAL STYLE — a reusable shape for the whole component graph", "A named pattern of how parts connect: client-server, peer-to-peer, pipe-and-filter, MVC."],
+    "client-server": ["CLIENT-SERVER — one dedicated provider, many requesters", "A central machine holds the service; every other node only asks it."],
+    "peer-to-peer": ["PEER-TO-PEER (P2P) — symmetric nodes, no central server", "Every node both supplies and requests; storage lives on the users' own devices."],
+    "pipe-and-filter": ["PIPE-AND-FILTER — independent stages transforming a data stream", "Data flows one way: each stage transforms its input and passes the result to the next."],
+    "MVC": ["MODEL-VIEW-CONTROLLER (MVC) — separation by role, not by stage", "Model holds the data, View draws the screen, Controller handles input."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "What design hands you",
+      "text": "A requirements document says what the app must do — 'students can order food', 'payment must work'. It says nothing about how to build it.\n\nThe next step, [[design]], turns that wish-list into a build plan — and the plan always names four outcomes: [[component]]s (the parts), [[interface]]s (how parts talk to each other), [[data structure]]s (how data is stored and managed) and [[algorithm]]s (how each part actually does its job).\n\nThe first two are settled early, while splitting the app — that is [[high-level design]]. The last two are filled in later, inside each part — [[detailed design]]. Learn the four cold: one 5-mark question is nothing but their definitions."
+    },
+    {
+      "t": "taps",
+      "hint": "You're planning a campus food-delivery app. A [[component]] does one well-defined job. **Tap every component.**",
+      "items": [
+        { "txt": "🍱 order-taking — receives and tracks each order", "ok": true },
+        { "txt": "💳 payment — collects money and confirms it", "ok": true },
+        { "txt": "📞 the agreed format in which payment reports success to order-taking", "ok": false },
+        { "txt": "🗃️ a queue holding orders that wait for delivery", "ok": false },
+        { "txt": "🧮 the step-by-step method for picking the nearest delivery person", "ok": false }
+      ],
+      "expl": "Order-taking and payment are [[component]]s — one well-defined job each. The reporting format is an [[interface]], the waiting queue a [[data structure]], the nearest-picker method an [[algorithm]]. One app, all four design outcomes."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each design decision. Test: **made while splitting the app, or later inside one part?**",
+      "buckets": ["high-level design", "detailed design"],
+      "items": [
+        { "txt": "🧩 naming the parts: orders, payments, delivery", "k": 0 },
+        { "txt": "📞 fixing the format order data travels in between two parts", "k": 0 },
+        { "txt": "🗃️ choosing a hash table for menu lookups", "k": 1 },
+        { "txt": "🧮 writing the steps that compute a delivery charge", "k": 1 },
+        { "txt": "🛒 deciding the app gets a separate catalog part", "k": 0 },
+        { "txt": "📋 picking a sorted list to keep orders by time", "k": 1 }
+      ],
+      "expl": "Parts and what they exchange are settled while splitting the app — [[high-level design]] produces [[component]]s and [[interface]]s. Tables, lists and step-by-step methods are chosen later, inside a part — [[detailed design]] produces [[data structure]]s and [[algorithm]]s."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q12"],
+      "q": "A development team creating a new e-commerce platform groups related functionalities — inventory management, payment processing, catalog management — into separate [[module]]s. What aspect of the design process is being demonstrated?",
+      "opts": ["Interfaces", "Components", "Algorithms", "Data structures"],
+      "ans": 1,
+      "expl": "Grouping related functionality into self-contained modules is [[component]] identification — the opening move of [[high-level design]]. **Interfaces** is the planted trap: defining how the modules call each other is the *next* step, and nothing here mentions communication. Algorithms and data structures come later, inside each module."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these describes an [[interface]]. **Tap it.**",
+      "a": { "txt": "📞 the rule fixing what one part may send another, and in what format", "ok": true },
+      "b": { "txt": "🗂️ the sorted table that keeps menu items ready for fast lookup", "ok": false },
+      "expl": "An [[interface]] defines how components **communicate**; a [[data structure]] stores and manages data. The exam's favourite near-miss keeps components and algorithms correct and quietly swaps just these two."
+    },
+    {
+      "t": "match",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q10"],
+      "q": "Match each outcome of the software design process to its description.",
+      "left": ["Components", "Interfaces", "Data structures", "Algorithms"],
+      "right": ["designed to accomplish some well-defined tasks", "define how components communicate with each other", "designed for storing and managing data", "required to implement individual components"],
+      "hints": ["Interfaces talk; data structures store.", "Check the interfaces and data-structures pair first — that is the planted swap."],
+      "expl": "Components do well-defined tasks, interfaces define communication, data structures store data, algorithms implement components. The paper's near-miss option got components and algorithms right and swapped only interfaces ↔ data structures. Five marks for four definitions — verify every pair, not just one."
+    },
+    {
+      "t": "story",
+      "title": "Is the design any good?",
+      "text": "Two designs can both 'work' — and one still be much better. Designs are judged on qualities: [[understandability]] (a new reader can follow the plan), [[maintainability]] (future fixes stay cheap), [[efficiency]] (frugal with CPU, memory and bandwidth on a fixed budget) and [[scalability]] (still acceptable as load grows).\n\nThe exam lives on the last two, because both sound like 'make it fast'. Keep the axes apart: efficiency is about a **fixed budget** — a weak phone, tight memory, today's workload. Scalability is about **growth** — ten times the users tomorrow. One clause in the stem tells you which axis is being tested."
+    },
+    {
+      "t": "contrast",
+      "hint": "One team below is chasing [[efficiency]]. **Tap it.**",
+      "a": { "txt": "📈 our app must stay fast when users grow from 1,000 to 1,00,000", "ok": false },
+      "b": { "txt": "📱 our app must run smoothly on a ₹6,000 phone with 1 GB RAM", "ok": true },
+      "expl": "A fixed, tight hardware budget → [[efficiency]]. Growing load → [[scalability]]. Same wish — 'fast' — opposite axes; the exam prints both and pays only one."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each design move by the quality it serves. Test: **fixed budget, growing load, or future change?**",
+      "buckets": ["efficiency", "scalability", "maintainability"],
+      "items": [
+        { "txt": "🖼️ compress images so pages open on slow 2G data", "k": 0 },
+        { "txt": "🎮 reuse one loaded texture instead of loading fresh copies", "k": 0 },
+        { "txt": "🖥️ keep servers stateless so more can be added at peak hours", "k": 1 },
+        { "txt": "🗄️ partition the user table as sign-ups multiply", "k": 1 },
+        { "txt": "🔧 isolate the payment rules so a tax change touches one file", "k": 2 },
+        { "txt": "➕ let new payment methods plug in without rewriting checkout", "k": 2 }
+      ],
+      "expl": "Frugal use of memory, CPU or data at today's workload → [[efficiency]]. Staying graceful as load multiplies → [[scalability]]. Cheap to change later → [[maintainability]]. Decide by what is being economised, not by the word 'fast'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q102"],
+      "q": "A company develops a mobile game for low-end devices. During design, the team restricts image resolution and optimizes memory usage by reusing textures. Which quality of good design is being prioritized here?",
+      "opts": ["Understandability", "Maintainability", "Efficiency", "Scalability"],
+      "ans": 2,
+      "hints": ["Is anything growing — or is the hardware budget fixed?"],
+      "expl": "The budget is fixed — low-end phones — and every move spends less memory and bandwidth: [[efficiency]]. **Scalability** is the planted trap: that means staying acceptable as *load grows*, and nothing in this stem grows. Ask what is being economised: resources at a given workload → efficiency."
+    },
+    {
+      "t": "story",
+      "title": "Zoom all the way out",
+      "text": "Zoom out from one [[component]] to the whole map. Components and the lines between them form a graph — and at full zoom, that graph has a recognisable shape. A reusable, named shape is an [[architectural style]].\n\nFirst shape question: **who holds the data, and who talks to whom?** One dedicated machine holding everything while the rest only ask — that is [[client-server]]: the web, cloud drives. Every node holding a share and talking directly, each both supplier and requester — that is [[peer-to-peer]]: no boss node at all.\n\nTwo more styles, [[pipe-and-filter]] and [[MVC]], sit in the option lists as bait — they get their own act next."
+    },
+    {
+      "t": "contrast",
+      "hint": "Every file lives on the ringed node S; A–D only ask it. **Tap the style drawn here.**",
+      "graph": {
+        "nodes": [
+          { "id": "S", "x": 2, "y": 1 },
+          { "id": "A", "x": 0, "y": 0 },
+          { "id": "B", "x": 4, "y": 0 },
+          { "id": "C", "x": 0, "y": 2 },
+          { "id": "D", "x": 4, "y": 2 }
+        ],
+        "edges": ["A-S", "B-S", "C-S", "D-S"],
+        "start": "S"
+      },
+      "a": { "txt": "🏢 client-server", "ok": true },
+      "b": { "txt": "🤝 peer-to-peer", "ok": false },
+      "expl": "One privileged node sits on every path and holds all the data: [[client-server]]. Simple to control — but S is also a single point of failure: S down, everything down."
+    },
+    {
+      "t": "contrast",
+      "hint": "Each node stores some files and swaps them directly with any other. **Tap the style drawn here.**",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 0, "y": 0 },
+          { "id": "B", "x": 4, "y": 0 },
+          { "id": "C", "x": 4, "y": 2 },
+          { "id": "D", "x": 0, "y": 2 }
+        ],
+        "edges": ["A-B", "B-C", "C-D", "D-A", "A-C", "B-D"]
+      },
+      "a": { "txt": "🏢 client-server", "ok": false },
+      "b": { "txt": "🤝 peer-to-peer", "ok": true },
+      "expl": "No privileged node — every node both supplies and requests: [[peer-to-peer]]. Storage and bandwidth grow as peers join, and no single node's death kills the network."
+    },
+    {
+      "t": "chunks",
+      "hint": "An exam stem, in pieces. **Tap the clause that rules out client-server.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "Users upload and share files,", "ok": false },
+        { "txt": "exchanged directly between devices,", "ok": false },
+        { "txt": "without any central server for storage or transmission.", "ok": true }
+      ],
+      "expl": "'Exchanged directly' hints, but **without any central server** excludes [[client-server]] in print. Both P2P questions in this bank print a no-central-server clause — find it before you answer."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q52"],
+      "q": "A file-sharing application allows users to upload and share files with others directly. The files are stored on the users' devices and exchanged directly between users, without relying on a central server for storage or transmission. What type of software architecture is most likely used for the file-sharing application?",
+      "opts": ["Client-server system", "Pipe and filter", "Model view controller", "Peer-to-peer architecture"],
+      "ans": 3,
+      "hints": ["Find the clause about a central server."],
+      "expl": "Files live on users' own devices, swap directly, and there is no central server — every node both provides and consumes: [[peer-to-peer]]. **Client-server** is the instinctive pick for any networked app, but the stem's own clause 'without relying on a central server' excludes it. Neither [[pipe-and-filter]] (a transformation chain) nor [[MVC]] (a role split) says who stores files."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q105"],
+      "q": "A file-sharing system allows users to both download and upload files from / to other users without relying on any central server. Each user system shares a part of their storage. What architecture is being described?",
+      "opts": ["Client-Server", "Model-View-Controller", "Pipe and Filter", "Peer-to-Peer (P2P)"],
+      "ans": 3,
+      "expl": "Same recipe, new wording: no central server, every user both uploads and downloads, each contributes storage — symmetric nodes, so [[peer-to-peer]]. The moment one dedicated machine held the authoritative copy, it would flip to [[client-server]]. Two sittings, same excluding clause."
+    },
+    {
+      "t": "story",
+      "title": "The assembly line and the trio",
+      "text": "Some systems aren't about who stores data at all — they are assembly lines. Data enters, passes through independent stages, and each stage transforms it and hands it forward, never backwards. That shape is [[pipe-and-filter]]: the stages are *filters*, the connections *pipes*. Compilers and Unix pipelines are the textbook examples.\n\nIts standing bait is [[MVC]] — Model-View-Controller — which splits an interactive app by **role**: Model holds the data, View draws the screen, Controller handles input. A photo editor's UI might genuinely use MVC. But when a stem describes stage-after-stage transformation, role-splitting is the wrong axis. Stage order → pipe-and-filter; role split → MVC."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each app description. Test: **stages feeding forward, or roles side by side?**",
+      "buckets": ["by stage — pipe-and-filter", "by role — MVC"],
+      "items": [
+        { "txt": "🎬 video app: decode, then trim, then re-encode — each works on the last one's output", "k": 0 },
+        { "txt": "🎮 game: one part holds scores, one draws them, one reads the joystick", "k": 1 },
+        { "txt": "📝 essay checker: spell-check runs, grammar-check runs on its output, then formatting", "k": 0 },
+        { "txt": "🛒 shopping app: cart data, the cart screen, and the tap-handler kept as three parts", "k": 1 },
+        { "txt": "🎧 audio notes: record → denoise → compress → upload", "k": 0 }
+      ],
+      "expl": "A fixed order where each part consumes the previous part's output = stages = [[pipe-and-filter]]. Data-holder, screen-drawer and input-handler sitting side by side = roles = [[MVC]]. Decide by the axis of separation, never by what kind of app it is."
+    },
+    {
+      "t": "contrast",
+      "hint": "A voice-notes app, drawn. Each arrow carries the previous box's output. **Tap the style.**",
+      "graph": {
+        "nodes": [
+          { "id": "REC", "x": 0, "y": 1 },
+          { "id": "DEN", "x": 2, "y": 1 },
+          { "id": "CMP", "x": 4, "y": 1 },
+          { "id": "UPL", "x": 6, "y": 1 }
+        ],
+        "edges": ["REC>DEN", "DEN>CMP", "CMP>UPL"],
+        "start": "REC",
+        "goal": "UPL"
+      },
+      "a": { "txt": "🧩 MVC", "ok": false },
+      "b": { "txt": "🚰 pipe-and-filter", "ok": true },
+      "expl": "A one-way chain — record, denoise, compress, upload — where each arrow carries the previous stage's output: filters joined by pipes, so [[pipe-and-filter]]. [[MVC]] would draw three roles around shared data, not a line."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q19"],
+      "q": "A compiler processes source code into assembly and then an executable file. Each step transforms data and passes it to the next stage. Which architectural style best describes this system?",
+      "opts": ["Peer-to-Peer", "Model-View-Controller", "Pipe and Filter", "Client-Server"],
+      "ans": 2,
+      "expl": "'Each step transforms data and passes it to the next stage' is the definition of [[pipe-and-filter]] — the compiler (source → assembly → executable) is its textbook example. No symmetric nodes, so not [[peer-to-peer]]; no request-and-reply, so not [[client-server]]; no data/screen/input roles, so not [[MVC]]."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q22"],
+      "q": "A photo-editing application applies a series of transformations to an image: first resizing, then filtering, then compression, and finally saving it to disk. Each stage takes input from the previous stage and passes output to the next. Which architecture best represents this system?",
+      "opts": ["Client–server", "Pipe-and-filter", "Peer-to-peer", "MVC"],
+      "ans": 1,
+      "expl": "Resize → filter → compress → save, each stage feeding the next: [[pipe-and-filter]]. **MVC** is the walk-in trap — a photo editor's interface plausibly uses MVC, but the stem describes stages, not roles. Judge the sentence, not the app.",
+      "why": {
+        "q": "Quick why-check — it's pipe-and-filter because:",
+        "opts": ["each stage consumes the previous stage's output in a fixed order", "a photo editor separates its interface from its data"],
+        "ans": 0,
+        "txt": "exactly — the axis is stage order, not the kind of app."
+      }
+    }
+  ]
+}

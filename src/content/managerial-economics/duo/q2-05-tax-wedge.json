@@ -1,0 +1,336 @@
+{
+  "id": "me-q2-tax-wedge",
+  "title": "The tax wedge: one line, two prices",
+  "sub": "equilibrium · wedge PB − PS = t · incidence",
+  "marks": "13 marks bank-wide · asked in 3 of 5 sittings",
+  "glyph": "🪓",
+  "appearances": 13,
+  "terms": ["per-unit tax", "tax wedge", "incidence"],
+  "gloss": {
+    "demand curve": ["DEMAND CURVE — the buyers' line: the highest price buyers will pay for each quantity", "Falls as quantity rises — the tenth plate tempts nobody at the first plate's price. Written price-first here, like P = 10 − Q."],
+    "supply curve": ["SUPPLY CURVE — the sellers' line: the lowest price sellers need to produce each quantity", "Rises with quantity — squeezing out extra units costs more. P = Q − 4 style."],
+    "equilibrium": ["EQUILIBRIUM (Q*, P*) — the quantity and price where the two lines name the same number", "One price, quantity demanded = quantity supplied. Found by setting the two price expressions equal."],
+    "per-unit tax": ["PER-UNIT (SPECIFIC) TAX t — a fixed amount collected on every unit sold", "₹t per plate or pack, whatever the price is — the papers also call it an excise tax."],
+    "tax wedge": ["TAX WEDGE — PB − PS = t: the gap the tax forces between the two prices", "Buyers pay PB on the demand line, sellers keep PS on the supply line, both at the SAME quantity — the gap between the prices is exactly the tax."],
+    "incidence": ["INCIDENCE — who really bears the tax, read off the price changes", "Set by the curves' steepness, never by who legally hands the money over. The steeper, less price-sensitive side bears more."]
+  },
+  "scenarios": {
+    "CIG": "The papers' cigarette market: [[demand curve]] **P = 10 − Q**, [[supply curve]] **P = Q − 4**, with Q in **thousands of units** and P in ₹ per unit. A tax is coming — these two parts ask about the market BEFORE it.",
+    "CIG1": "The 2025-Jan cigarette market: [[demand curve]] **P = 10 − Q**, [[supply curve]] **P = Q − 4** (Q in **thousands of units**, P in ₹ per unit). The government imposes a [[per-unit tax]] of **₹1** to cut smoking.",
+    "CIG2": "The 2025-May rerun: [[demand curve]] **P = 10 − Q**, [[supply curve]] **P = Q − 4** (Q in **thousands of units**, P in ₹ per unit). This sitting's [[per-unit tax]] is **₹2** per unit.",
+    "MKT26": "The 2026-Jan market: demand **Qd = 10 − 0.5·Pd**, supply **Qs = −2 + Ps** when **Ps ≥ 2** (zero below — sellers quit under \\$2). Qd, Qs in **millions**; prices in \\$. The government scraps its \\$3 subsidy and instead levies an excise [[per-unit tax]] of **\\$6 per unit on producers**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: the government slaps a **₹10-per-pack tax** on cigarettes, collected from the shops. Who ends up poorer?",
+      "opts": [
+        "Only smokers — shops just add ₹10 to the price",
+        "Both — shops can't pass the whole ₹10 on"
+      ],
+      "ans": 1,
+      "expl": "Add ₹10 and some smokers quit or cut down — so the shop swallows part of the tax to keep them buying. Exactly how the pain splits is called [[incidence]], and this lesson computes it to the last paisa. If your gut said 'smokers pay it all', good — that instinct is a planted wrong answer on all three papers."
+    },
+    {
+      "t": "story",
+      "title": "One market, one price",
+      "text": "A fest stall sells momos. Buyers form a falling line — the [[demand curve]]: the price they'll pay for each quantity, sagging as plates pile up. Sellers have a rising line — the [[supply curve]]: the price they need, climbing with quantity.\n\nNo government yet, so ONE price serves everyone: the market settles where the two lines name the same number — the [[equilibrium]]. Finding it is pure algebra: set the two price expressions equal, solve for Q, substitute back for P.\n\nTwo papers open their tax question with exactly this no-tax warm-up, a mark each. Nail the crossing first — every tax answer later gets audited against it.",
+      "graph": {
+        "nodes": [
+          { "id": "₹25", "x": 0, "y": 0, "h": "demand starts high" },
+          { "id": "🙋", "x": 5, "y": 4, "h": "buyers' line" },
+          { "id": "₹5", "x": 0, "y": 4, "h": "supply starts low" },
+          { "id": "🧑‍🍳", "x": 5, "y": 0, "h": "sellers' line" },
+          { "id": "⭐", "x": 2.5, "y": 2, "h": "one price — Q*, P*" }
+        ],
+        "edges": ["₹25-🙋", "₹5-🧑‍🍳"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Find the crossing",
+      "intro": "Momos at the fest: [[demand curve]] **P = 25 − Q**, [[supply curve]] **P = Q + 5** (Q in hundreds of plates, P in ₹). No tax yet — find where the market settles.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "One price must serve both sides, so write —",
+          "opts": ["25 − Q = Q + 5", "25 − Q = −(Q + 5)"],
+          "ans": 0,
+          "reveal": "At [[equilibrium]] the buyers' line and the sellers' line name the SAME price at the same Q — just set them equal."
+        },
+        {
+          "prompt": "Collect: 25 − 5 = Q + Q. So Q* =",
+          "opts": ["20 ÷ 2 = 10", "20"],
+          "ans": 0,
+          "reveal": "Constants to one side, Q's to the other, then halve — forgetting the ÷2 is the classic hurry-slip."
+        },
+        {
+          "prompt": "Price: substitute Q* = 10 back. The habit that saves marks is —",
+          "opts": ["check BOTH lines: 25 − 10 = 15 and 10 + 5 = 15 — agree", "one line is enough; demand gives 15, done"],
+          "ans": 0,
+          "reveal": "Both curves must name the same P* at Q*; if they disagree, you re-solve NOW instead of losing every later part."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Chai stall, same fest: demand P = 19 − Q, supply P = Q + 1. **Fill the equilibrium.**",
+      "cols": ["find", "value"],
+      "rows": [
+        ["Q* (hundreds of cups)", { "ans": 9 }],
+        ["P* (₹)", { "ans": 10 }]
+      ],
+      "bank": ["9", "10", "18", "20"],
+      "expl": "19 − Q = Q + 1 → 18 = 2Q → Q* = 9, then P* = 19 − 9 = 10 — and the supply side agrees: 9 + 1 = 10. The 18 chip is the forgot-to-halve trap; 20 just adds the two intercepts, which no equation asks for."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan · 1 mark", "2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q232", "managerial-economics-quiz-2-2025-may-q58"],
+      "scenario": "CIG",
+      "q": "Equilibrium quantity of cigarettes in the market before the incidence of tax will be Q* = ______",
+      "ans": "7",
+      "accept": ["7000"],
+      "expl": "One price serves both sides: 10 − Q = Q − 4 → 14 = 2Q → **Q\\* = 7** thousand (the key also accepts 7000). Watch the supply intercept: it is MINUS 4, and flipping its sign is the bank's named slip. Both sittings ask this word-for-word."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark", "2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q233", "managerial-economics-quiz-2-2025-may-q59"],
+      "scenario": "CIG",
+      "q": "Equilibrium price of cigarettes in the market before the incidence of tax will be P* = ______",
+      "ans": 3,
+      "unit": "₹",
+      "expl": "Substitute Q\\* = 7 into either line: 10 − 7 = **3**, and the supply side agrees, 7 − 4 = **3** — the two-way check costs nothing. Answering **7** here is the bank's named slip: that is the quantity, not the price. Anchor (Q\\*, P\\*) = (7, 3); every post-tax number gets audited against it."
+    },
+    {
+      "t": "story",
+      "title": "A wedge, not a shift",
+      "text": "Now the fest committee taxes momos **₹3 a plate**. Instinct says 'the price just rises ₹3'. The exam prices that instinct.\n\nA [[per-unit tax]] splits the one price into TWO: PB, what buyers hand over, and PS, what sellers keep after paying the government. Buyers still sit on the demand line at PB; sellers still sit on the supply line at PS; both trade the SAME quantity. The only new fact is the gap — PB − PS = t — the [[tax wedge]].\n\nDrive that wedge between the curves and one substitution delivers Q, PB and PS in a single sweep. The 2025 papers cash this exact move six times, a mark each.",
+      "graph": {
+        "nodes": [
+          { "id": "₹25", "x": 0, "y": 0 },
+          { "id": "🙋", "x": 5, "y": 4, "h": "buyers' line" },
+          { "id": "₹5", "x": 0, "y": 4 },
+          { "id": "🧑‍🍳", "x": 5, "y": 0, "h": "sellers' line" },
+          { "id": "PB", "x": 1.5, "y": 1.2, "h": "buyers pay — on demand" },
+          { "id": "PS", "x": 1.5, "y": 2.8, "h": "sellers keep — on supply" }
+        ],
+        "edges": ["₹25-🙋", "₹5-🧑‍🍳", "PB-PS"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Drive in the wedge",
+      "intro": "The committee's [[per-unit tax]]: **₹3** on every plate of momos. Market from before: P = 25 − Q, P = Q + 5, no-tax point (Q, P) = (10, 15).",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "What the tax REALLY does —",
+          "opts": ["forces PB − PS = 3, each side still on its own curve", "raises both prices by ₹3"],
+          "ans": 0,
+          "reveal": "One [[tax wedge]]: buyers on demand at PB, sellers on supply at PS, same traded Q — the gap between the prices is the tax."
+        },
+        {
+          "prompt": "Substitute PB = PS + 3, i.e. demand price = supply price + 3:",
+          "opts": ["25 − Q = (Q + 5) + 3", "25 − Q = (Q + 5) − 3"],
+          "ans": 0,
+          "reveal": "The buyers' price sits ABOVE the sellers' by exactly the tax; minus 3 points the wedge the SUBSIDY way."
+        },
+        {
+          "prompt": "Solve 25 − Q = Q + 8:",
+          "opts": ["17 = 2Q → Qt = 8.5 — quantity falls", "Q stays 10 — taxes only move prices"],
+          "ans": 0,
+          "reveal": "A tax always shrinks trade (unless a curve is vertical). Falling Q is your first sanity light."
+        },
+        {
+          "prompt": "Now the two prices:",
+          "opts": ["PB = 25 − 8.5 = 16.5 and PS = 8.5 + 5 = 13.5", "PB = 15 + 3 = 18 and PS = 15"],
+          "ans": 0,
+          "reveal": "Read each price off its OWN curve at Qt = 8.5. The 18/15 pair pastes the tax onto the old price — it even gaps 3, but no curve passes through it."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "The whole chapter in one line. **Build the tax wedge.**",
+      "pre": "PB −",
+      "slots": 2,
+      "sep": " = ",
+      "bank": ["PS", "t", "P*", "Qt"],
+      "ans": ["PS", "t"],
+      "render": "text",
+      "expl": "PB − PS = t — the one line that solves every per-unit-tax question in this chapter. The P* chip is the plant: the old price is history once the tax lands; the [[tax wedge]] lives between the two NEW prices. Qt belongs inside the curves, never inside the wedge."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q234"],
+      "scenario": "CIG1",
+      "q": "New equilibrium quantity after the incidence of tax Qt = ______",
+      "ans": "6.5",
+      "accept": ["6500"],
+      "expl": "Drive in the wedge: 10 − Q = (Q − 4) + 1 → 13 = 2Q → **Qt = 6.5** thousand (6500 also accepted). **7** means the tax changed nothing — quantity must FALL. **7.5** is the wedge aimed the wrong way (−1): that is the subsidy direction, not a tax."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q235"],
+      "scenario": "CIG1",
+      "q": "Price that buyers pay now will be PB = ______",
+      "ans": 3.5,
+      "unit": "₹",
+      "expl": "Buyers sit on the demand line at the new quantity: PB = 10 − 6.5 = **3.5**. The bank's favourite wrong blank is **4** = 3 + the whole ₹1 — full pass-through needs perfectly vertical demand, which this is not. **3** pretends the tax never landed."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q236"],
+      "scenario": "CIG1",
+      "q": "Price that seller receives per unit will be PS = ______",
+      "ans": 2.5,
+      "unit": "₹",
+      "expl": "Sellers sit on the supply line: PS = 6.5 − 4 = **2.5** — equivalently 3.5 − 1. Audit: PB − PS = 3.5 − 2.5 = 1, exactly the tax, so the whole trio hangs together. **2** (= 3 minus the full tax) and **3.5** (that is PB, the buyers' price) are the planted wrong blanks. Tidy split: buyers +0.50, sellers −0.50 — equal slopes, equal pain."
+    },
+    {
+      "t": "story",
+      "title": "The split falls out",
+      "text": "Look back at the ₹1 answers: buyers went 3 → 3.50, sellers 3 → 2.50. Nobody DECIDED fifty-fifty — it fell out of the algebra, because the two lines are equally steep. Who truly bears a tax is called [[incidence]], and the curves alone set it.\n\nTwo free habits. The two price-moves must ADD UP to the tax: 0.50 + 0.50 = 1. And PB − PS = t is a five-second detector — if your gap isn't exactly t, something upstream broke.\n\nDrill both habits below; then the 2025-May rerun — identical market, **₹2** tax — plays as a timed race. Same recipe, one new digit."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two answer sheets for the ₹3 momo tax. **Tap the sheet the wedge check rejects.**",
+      "a": { "txt": "PB = 16.5, PS = 15", "ok": true },
+      "b": { "txt": "PB = 16.5, PS = 13.5", "ok": false },
+      "expl": "The 16.5/15 sheet gaps only 16.5 − 15 = 1.5 — a ₹3 [[tax wedge]] MUST leave a gap of exactly 3, so it dies in five seconds; the 16.5/13.5 sheet gaps 3 and survives. Run PB − PS = t on every tax part before moving on. Pair it with 'did Q fall?' — together they catch nearly every slip."
+    },
+    {
+      "t": "compare",
+      "q": "The ₹3 momo tax is in (old price **₹15**, new PB = 16.5, new PS = 13.5). Compare:",
+      "a": "the rise buyers suffer, 16.5 − 15",
+      "b": "the cut sellers suffer, 15 − 13.5",
+      "ans": "=",
+      "expl": "₹1.50 each — the lines are equally steep, so the ₹3 splits 50/50. The two sufferings always SUM to the tax; how they divide is [[incidence]], set by the slopes alone. The cigarette market (slopes ±1) did exactly this at ₹1 — and will again in the ₹2 rerun."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q60"],
+      "scenario": "CIG2",
+      "q": "New equilibrium quantity after the incidence of tax Qt = ______",
+      "ans": "6",
+      "accept": ["6000"],
+      "speed": true,
+      "expl": "(10 − Q) − (Q − 4) = 2 → 14 − 2Q = 2 → **Qt = 6** thousand (6000 accepted). Same wedge as the ₹1 paper, doubled gap, deeper cut: 7 → 6. Writing the wedge backwards gives **8** — that is the subsidy question, not this one."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q61"],
+      "scenario": "CIG2",
+      "q": "Price that buyers pay now will be PB = ______",
+      "ans": 4,
+      "unit": "₹",
+      "speed": true,
+      "expl": "PB = 10 − 6 = **4**, up exactly ₹1 from the old 3 — buyers eat half of the ₹2. **5** (= 3 + the whole tax) is the vertical-demand fantasy; **3** forgot the tax exists."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q62"],
+      "scenario": "CIG2",
+      "q": "Price that seller receives per unit will be PS = ______",
+      "ans": 2,
+      "unit": "₹",
+      "speed": true,
+      "expl": "PS = 6 − 4 = **2**, or 4 − 2 by the wedge. Audit: 4 − 2 = 2 = t, and the split is ±1 each — equal slopes again. **4** is PB, the other blank; **3** ignores the tax."
+    },
+    {
+      "t": "story",
+      "title": "2026 raises the stakes",
+      "text": "The 2026 paper keeps the wedge but changes the costume, three ways.\n\nFirst, its curves speak in quantities — Qd = 10 − 0.5·Pd — so the wedge substitution now solves for a PRICE. Second, the tax is announced 'on producers'. Theatre: whoever remits, sellers keep Pd minus the tax, and the same wedge returns the same answers. Third, supply switches OFF below \\$2 — a kink — so after solving, CHECK that the seller price cleared that floor; a big enough tax genuinely closes a market.\n\nAnd these lines are NOT equally steep, so no more 50/50: the steeper, less price-sensitive side eats the bigger share."
+    },
+    {
+      "t": "worked",
+      "h": "Same wedge, new clothes",
+      "intro": "Fresh market in 2026 costume: demand **Qd = 17 − 0.5·Pd**, supply **Qs = Ps − 4** only when **Ps ≥ 4** (zero below). A **₹3** [[per-unit tax]] lands 'on producers'.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "'Tax on producers' translates to —",
+          "opts": ["Ps = Pd − 3 — sellers keep the buyer price minus the tax", "Pd = Ps − 3 — buyers pay less than sellers keep"],
+          "ans": 0,
+          "reveal": "Whoever remits, sellers END UP with less: PB − PS = t always. 'On producers' changes the wording, never the wedge."
+        },
+        {
+          "prompt": "Replace Ps inside supply, then clear the market:",
+          "opts": ["17 − 0.5·Pd = (Pd − 3) − 4", "17 − 0.5·Pd = (Pd + 3) − 4"],
+          "ans": 0,
+          "reveal": "These curves speak in Q, so equate Qd to Qs and let ONE price — Pd — run the whole equation."
+        },
+        {
+          "prompt": "Tidy: 17 − 0.5·Pd = Pd − 7. Then —",
+          "opts": ["24 = 1.5·Pd → Pd = 16", "10 = 0.5·Pd → Pd = 20"],
+          "ans": 0,
+          "reveal": "Constants left (17 + 7 = 24), price terms right (0.5 + 1 = 1.5 of Pd), divide."
+        },
+        {
+          "prompt": "Finish and audit:",
+          "opts": ["Ps = 13, Q = 17 − 8 = 9; and 13 ≥ 4, so the market survives", "Ps = 13, Q = 9 — no need to check anything"],
+          "ans": 0,
+          "reveal": "Kinked supply demands a branch check: had Ps fallen below 4, output would be ZERO, not the formula's number."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Same fresh market, same ₹3 — now collected from buyers at the till. **Tap the outcome.**",
+      "a": { "txt": "exactly the numbers we just found — nothing moves", "ok": true },
+      "b": { "txt": "buyers now bear the whole ₹3", "ok": false },
+      "expl": "Identical: the wedge PB − PS = 3 produces the same (Q, PB, PS) = (9, 16, 13) whoever queues at the tax office. The 2026 paper says 'tax on producers' precisely to make you invent a new method — don't. [[incidence]] reads the curves, never the cheque-book."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q22"],
+      "scenario": "MKT26",
+      "q": "New equilibrium quantity (in **Millions**) after the incidence of tax Qt = ______",
+      "ans": 4,
+      "expl": "Sellers keep Ps = Pd − 6, so supply reads Qs = −2 + (Pd − 6) = Pd − 8; set 10 − 0.5·Pd = Pd − 8 → 18 = 1.5·Pd, and the demand side then gives **Qt = 4** million. Branch check: the seller price clears the \\$2 floor, so the linear supply segment is the right one. If your quantity didn't FALL, the wedge never went in."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q23"],
+      "scenario": "MKT26",
+      "q": "Price that buyers pay now will be PB = ______",
+      "ans": 12,
+      "unit": "\\$",
+      "expl": "From 18 = 1.5·Pd: **PB = 12**. The paper's planted trap is **14** = 8 + the whole \\$6 — sellers cannot pass everything forward, because buyers flee as the price climbs. Buyers still eat \\$4 of the \\$6: demand here is the steeper, less price-sensitive line, and the steep side pays more."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q24"],
+      "scenario": "MKT26",
+      "q": "Price that seller receives per unit will be PS = ______",
+      "ans": 6,
+      "unit": "\\$",
+      "expl": "PS = 12 − 6 = **6**; check on supply: Qs = −2 + 6 = 4, matching the traded quantity. Branch check passes (6 ≥ 2) — a fatter tax could genuinely have shut this market to zero. **2** (= 8 − the whole \\$6) subtracts the full tax from the old price — the mirror of the buyers' 14-trap."
+    },
+    {
+      "t": "classify",
+      "hint": "A [[per-unit tax]] lands. **Sort by who eats more of it.**",
+      "buckets": ["buyers bear more", "sellers bear more", "50/50 split"],
+      "mode": "tap",
+      "items": [
+        { "txt": "demand line steeper than supply", "k": 0 },
+        { "txt": "supply line steeper than demand", "k": 1 },
+        { "txt": "both lines equally steep", "k": 2 },
+        { "txt": "demand vertical — buyers want the same quantity at any price", "k": 0 }
+      ],
+      "expl": "The steeper, less price-sensitive side can't walk away from the trade, so it eats more of the wedge — all of it when its line is fully vertical. Equal slopes gave the cigarette market its clean 50/50; 2026's steeper demand made buyers eat \\$4 of the \\$6. Slopes decide [[incidence]]; the law deciding who remits decides nothing."
+    }
+  ]
+}

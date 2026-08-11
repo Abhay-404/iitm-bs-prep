@@ -1,0 +1,377 @@
+{
+  "id": "cf-et-tvm-annuities-gordon",
+  "title": "Price any promise",
+  "sub": "PV per-year factors · annuity FV · n-th root returns · Gordon both ways",
+  "marks": "45 marks bank-wide · asked in all 5 papers",
+  "glyph": "⏳",
+  "appearances": 13,
+  "terms": ["present value", "annuity factor", "annualized return", "Gordon Growth Model"],
+  "gloss": {
+    "present value": ["PRESENT VALUE (PV) — a future amount shrunk to today at rate r", "FV ÷ (1+r)ⁿ — Quiz-1's compounding machine run backwards; n is that flow's OWN year."],
+    "future value": ["FUTURE VALUE (FV) — what money grows to at rate r", "PV × (1+r)ⁿ — one factor of (1+r) per year of compounding."],
+    "discount rate": ["DISCOUNT RATE r — the return the money could earn elsewhere", "The rate that shrinks every future rupee to its honest price today."],
+    "ordinary annuity": ["ORDINARY ANNUITY — equal payments at the END of each period", "'Contributes ₹100 per year' means end-of-year unless told otherwise; start-of-year is the annuity-DUE."],
+    "annuity factor": ["ANNUITY FACTOR (FV form) — [(1+r)ⁿ − 1] ÷ r", "Bundles n end-of-year deposits' growth into one multiplier: FV = payment × factor."],
+    "holding period return": ["HOLDING PERIOD RETURN — the TOTAL percentage gain over the whole stay", "A 180% total gain means the money became 2.80×, never 1.80×."],
+    "annualized return": ["ANNUALIZED RETURN — the constant yearly rate matching a total return", "(1 + total)^(1/n) − 1: build the factor, then take the n-th root."],
+    "Gordon Growth Model": ["GORDON GROWTH MODEL — price of a dividend stream growing at g forever", "P₀ = D₁ ÷ (r − g), valid when r > g. D₁ is NEXT year's dividend — already grown, ready to use."],
+    "dividend yield": ["DIVIDEND YIELD — D₁ ÷ P₀, the cash return per rupee of price", "On a fairly priced stock, total return r = dividend yield + growth g."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a trustworthy friend promises you ₹1,000 exactly one year from now. What is that promise worth to you today?",
+      "opts": ["a bit less than ₹1,000 — a year's wait has a price", "exactly ₹1,000 — it's guaranteed anyway"],
+      "ans": 0,
+      "expl": "Money later is worth less than money now: parked in a bank, today's rupees would GROW by next year, so a later ₹1,000 must trade at a discount today. Every question in this lesson is that one idea industrialised — divide each promised rupee by its years of waiting."
+    },
+    {
+      "t": "story",
+      "title": "Every promise has a price",
+      "text": "The End-Term opens by re-arming Quiz-1's core weapon. Any promise of future money — a project, a bond, an IOU — has one honest maximum price: the [[present value]] of its cash flows. Each flow travels home separately (below): divide by (1 + r) once for EVERY year of its wait, so year 3's rupees face the cube of the [[discount rate]] factor, never one shot of it.\n\nPay exactly that PV and you earn exactly r; pay more and you have gifted the difference away.\n\nFive of this exam's questions are this single recipe with shuffled digits — and the option lists park the undiscounted SUM as bait. Learn it once, then race it.",
+      "graph": {
+        "nodes": [
+          { "id": "T0", "x": 0, "y": 1, "h": "today — the price" },
+          { "id": "T1", "x": 2, "y": 1, "h": "flow ÷ (1+r)" },
+          { "id": "T2", "x": 4, "y": 1, "h": "flow ÷ (1+r)²" },
+          { "id": "T3", "x": 6, "y": 1, "h": "flow ÷ (1+r)³" }
+        ],
+        "edges": ["T1>T0", "T2>T0", "T3>T0"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Price a three-flow promise",
+      "intro": "Fresh promise at r = **10%**: ₹**2,200** in one year, ₹**1,210** in two, ₹**2,662** in three. Price it:",
+      "steps": [
+        {
+          "prompt": "The 10% factor ladder: 1.10, then —",
+          "opts": ["1.21, then 1.331 — multiply by 1.10 each year", "1.20, then 1.30 — add 0.10 each year"],
+          "ans": 0,
+          "reveal": "Factors COMPOUND: 1.10² = 1.21 and 1.10³ = 1.331. Adding 0.10 builds a different, wrong ladder."
+        },
+        {
+          "prompt": "Year-1 flow home: 2,200 ÷ 1.10 = —",
+          "opts": ["2,000", "2,420"],
+          "ans": 0,
+          "reveal": "DIVIDE to come back a year; 2,420 is 2,200 × 1.10, the forward direction."
+        },
+        {
+          "prompt": "Year-3 flow home: 2,662 ÷ 1.331 = —",
+          "opts": ["2,000", "2,662 ÷ 1.30 ≈ 2,048"],
+          "ans": 0,
+          "reveal": "Three years back means ÷1.331, the cube — never ÷1.30. With year-2's 1,210 ÷ 1.21 = 1,000, the whole promise prices at ₹5,000."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same promise, spelled out row by row. **Fill the two missing PVs.**",
+      "cols": ["year", "flow", "÷ its factor", "PV"],
+      "rows": [
+        ["1", "2,200", "1.10", "2,000"],
+        ["2", "1,210", "1.21", { "ans": 1000 }],
+        ["3", "2,662", "1.331", { "ans": 2000 }]
+      ],
+      "bank": ["1000", "2000", "1100", "2420"],
+      "expl": "1,210 ÷ 1.21 = 1,000 and 2,662 ÷ 1.331 = 2,000 — each row uses ITS OWN year's factor, and the price is the column's sum: ₹5,000 against ₹6,072 promised. The ₹1,072 gap is the price of waiting."
+    },
+    {
+      "t": "contrast",
+      "hint": "The same ₹6,072 of promises, two pricing attempts. **Tap the honest price.**",
+      "a": { "txt": "₹5,000 — each flow ÷ its own year's factor", "ok": true },
+      "b": { "txt": "₹5,520 — the whole 6,072 ÷ 1.10, once", "ok": false },
+      "expl": "One division cannot price three different waits: the year-3 rupees owe 1.331 of shrinkage, not 1.10. The one-shot division overprices this promise by ₹520 — and the 2026 board's worked solution calls out exactly this slip on its own numbers (7,500 ÷ 1.08 = 6,944, wrong). Every flow, its own exponent."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q55"],
+      "q": "Sarita is considering an opportunity that promises Rs **5,000** in one year, Rs **10,000** in two years and Rs **20,000** in three years. The prevailing constant rate of return is **10%**. What is the maximum price Sarita should agree to pay? (Round off to the nearest integer)",
+      "opts": ["Rs 35,000", "Rs 27,836", "Rs 24,174", "Rs 20,000"],
+      "ans": 1,
+      "speed": true,
+      "expl": "5,000/1.10 + 10,000/1.21 + 20,000/1.331 = 4,545.45 + 8,264.46 + 15,026.30 = 27,836.21 → **Rs 27,836**. **35,000** is the undiscounted sum — the standing bait in every sitting of this family; 20,000 merely repeats the largest flow. Audit: the answer must sit between the biggest flow's PV (15,026) and the raw total — 24,174 over-discounts."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q2"],
+      "q": "A firm considers an investment paying Rs **10,000** in one year and Rs **12,000** in two years. The prevailing constant rate of return is **8%**. What is the maximum price the firm should pay? (Round off to the nearest integer)",
+      "opts": ["Rs 12,000", "Rs 15,851", "Rs 19,547", "Rs 22,000"],
+      "ans": 2,
+      "speed": true,
+      "expl": "10,000/1.08 + 12,000/1.1664 = 9,259 + 10,288 = **Rs 19,547** — pay more and the deal earns under 8%. **22,000** is the no-discounting sum; 12,000 repeats a raw flow; 15,851 is too low even for double-discounting both flows (that gives 18,861). Same recipe, new digits."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q2"],
+      "q": "A firm considers an investment paying Rs **8,000** in one year and Rs **12,000** in two years. The prevailing constant rate of return is **6%**. What is the maximum price the firm should pay? (Round off to the nearest integer)",
+      "opts": ["Rs 12,000", "Rs 16,350", "Rs 18,227", "Rs 20,000"],
+      "ans": 2,
+      "speed": true,
+      "expl": "8,000/1.06 + 12,000/1.1236 = 7,547 + 10,680 = **Rs 18,227**. **20,000** is the undiscounted decoy again; 16,350 reconciles with no clean discounting of these flows (even double-discounting both only drops the price to 17,801); 12,000 is a raw flow with no valuation behind it. Factor ladder at 6%: 1.06, then 1.1236."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q27"],
+      "q": "Lokesh is considering an opportunity that promises Rs **2,000** in one year, Rs **2,500** in two years and Rs **3,000** in three years. The prevailing constant rate of return is **8%**. What is the maximum price Lokesh should agree to pay? (Round off to the nearest integer)",
+      "ans": 6377,
+      "range": [6370, 6390],
+      "unit": "Rs",
+      "speed": true,
+      "expl": "The 8% ladder: 1.08 / 1.1664 / 1.259712 → 1,851.85 + 2,143.35 + 2,381.49 = 6,376.69 → **Rs 6,377**. The undiscounted 7,500 and the one-shot 7,500/1.08 = 6,944 are the documented slips — every flow needs ITS OWN exponent. The paper accepts 6370–6390."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q27"],
+      "q": "Lokesh is considering an opportunity that promises Rs **3,000** in one year, Rs **2,500** in two years and Rs **2,000** in three years. The prevailing constant rate of return is **8%**. What is the maximum price Lokesh should agree to pay? (Round off to the nearest integer)",
+      "ans": 6509,
+      "range": [6500, 6520],
+      "unit": "Rs",
+      "speed": true,
+      "expl": "Same 8% ladder, flows reversed: 2,778 + 2,143 + 1,588 = **Rs 6,509** — front-loading the big flow lifts the PV, because earlier money discounts less. Treating the first 3,000 as today's money (exponent 0) inflates the price to about 6,731. Band: 6500–6520."
+    },
+    {
+      "t": "story",
+      "title": "Thirty deposits, one factor",
+      "text": "Now flip the direction. A retirement plan deposits the SAME amount every year — a level stream — and asks what it grows TO. Each deposit compounds from its own year to the finish line (below): the first earns for decades, the last for nothing.\n\nThe [[annuity factor]] bundles all of that into one multiplier: [[future value]] = payment × [(1 + r)ⁿ − 1] ÷ r, for an [[ordinary annuity]] — deposits at each year's END. That is the exam's default whenever a stem just says 'contributes ₹100 per year'; start-of-year deposits (an annuity due) would each earn one extra year, multiplying the whole answer by (1 + r).\n\nThe punchline the papers love: after decades of compounding, the pot dwarfs the deposits.",
+      "graph": {
+        "nodes": [
+          { "id": "D1", "x": 0, "y": 1, "h": "year-1 ₹ — compounds longest" },
+          { "id": "D2", "x": 2, "y": 1, "h": "year-2 ₹" },
+          { "id": "D3", "x": 4, "y": 1, "h": "final ₹ — no time left" },
+          { "id": "E", "x": 6, "y": 1, "h": "the pot at retirement" }
+        ],
+        "edges": ["D1>E", "D2>E", "D3>E"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Grow a level stream",
+      "intro": "Fresh plan: deposit ₹**200** at the end of each year for **3** years; the account earns **10%**.",
+      "steps": [
+        {
+          "prompt": "Why is the final pot MORE than 3 × 200 = 600?",
+          "opts": ["each deposit also EARNS — the first one compounds for two extra years", "it isn't — deposits just sit there"],
+          "ans": 0,
+          "reveal": "Deposit 1 grows ×1.21, deposit 2 grows ×1.10, deposit 3 arrives at the finish untouched."
+        },
+        {
+          "prompt": "FV = 200 × (1.10³ − 1)/0.10 = 200 × (1.331 − 1)/0.10 = 200 × —",
+          "opts": ["3.31", "0.331"],
+          "ans": 0,
+          "reveal": "The [[annuity factor]] 3.31 is exactly 1.21 + 1.10 + 1.00 — the three deposits' growth bundled. FV = ₹662 from ₹600 put in."
+        },
+        {
+          "prompt": "If deposits moved to the START of each year (annuity due), the pot —",
+          "opts": ["gains one extra year each: 662 × 1.10 = ₹728.20", "stays ₹662 — timing is cosmetic"],
+          "ans": 0,
+          "reveal": "Every rupee earns one more year. But 'contributes per year' in a stem means ordinary END-of-year — assume it unless the paper says otherwise."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "The same ₹200-a-year, 3-year plan at 10%. Compare the final pots:",
+      "a": "with end-of-year deposits (ordinary annuity)",
+      "b": "with start-of-year deposits (annuity due)",
+      "ans": "<",
+      "expl": "Start-of-year hands every deposit one extra earning year: ₹662 against 662 × 1.10 = ₹728.20. The papers' phrasing — 'contributes ₹100 per year', 'starts after age 30' — is the [[ordinary annuity]] convention; multiplying by (1 + r) uninvited is the documented wrong turn on both 2026 boards."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q31"],
+      "q": "An employee contributes Rs **100** per year to a retirement account with **7%** average annual returns. She starts contributing after age 30 and continues until retirement at 60 — **30** years of contributions. How much is in the account at age 60 (in rupees)? (Round off to the nearest integer)",
+      "ans": 9446,
+      "range": [9000, 10000],
+      "unit": "Rs",
+      "hints": ["1.07³⁰ = 7.6123 — then the annuity factor (7.6123 − 1)/0.07"],
+      "expl": "Ordinary-annuity FV: factor = (1.07³⁰ − 1)/0.07 = 6.6123/0.07 = 94.46, so 100 × 94.46 = **Rs 9,446** — triple the ₹3,000 actually contributed. 3,000 forgets interest entirely; 761 compounds only ONE deposit (100 × 1.07³⁰); the PV factor gives 1,241, the value today rather than at 60. Band: 9000–10000."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q31"],
+      "q": "An employee contributes Rs **100** per year to a retirement account with **5%** average annual returns. She starts contributing after age 25 and continues until retirement at 60 — **35** years of contributions. How much is in the account at age 60 (in rupees)? (Round off to the nearest integer)",
+      "ans": 9032,
+      "range": [8500, 9500],
+      "unit": "Rs",
+      "hints": ["1.05³⁵ = 5.5160 — the stated 35 years, not 36"],
+      "expl": "Factor = (1.05³⁵ − 1)/0.05 = 4.5160/0.05 = 90.32 → 100 × 90.32 = **Rs 9,032**, from just ₹3,500 deposited — 61% of the pot is pure compounding. n is the stated 35 contribution years (counting ages 25-through-60 inclusive wrongly gives 36); confusing FV with PV collapses the answer to 1,637. Band: 8500–9500."
+    },
+    {
+      "t": "story",
+      "title": "The road back",
+      "text": "Sometimes the exam runs the machine backwards: it hands you the TOTAL gain — the [[holding period return]] — and asks for the yearly rate. Two steps, in strict order.\n\nFirst build the growth FACTOR: 1 + total. A 180% gain means the money became 2.80 times what it was — forget the 1 and everything downstream is wrong.\n\nThen undo n years of compounding with the n-th ROOT: the [[annualized return]] is (1 + total)^(1/n) − 1. Dividing the total by n is the arithmetic-average impostor — it ignores interest-on-interest; some sittings list it as bait and others delete it entirely so the halving crutch fails. Factor first, root second."
+    },
+    {
+      "t": "worked",
+      "h": "Total gain → yearly rate",
+      "intro": "Fresh fund: a **220%** total gain over **15** years. Find the yearly rate.",
+      "steps": [
+        {
+          "prompt": "The growth factor is —",
+          "opts": ["3.20 = 1 + 2.20", "2.20 — the gain is the factor"],
+          "ans": 0,
+          "reveal": "The multiple includes the principal that came back: 220% GAIN means 3.20× MONEY. Forgetting the 1 is this family's richest slip."
+        },
+        {
+          "prompt": "(1 + r)¹⁵ = 3.20 → r = 3.20^(1/15) − 1 ≈ —",
+          "opts": ["8.06%", "14.67% = 220 ÷ 15"],
+          "ans": 0,
+          "reveal": "Fifteenth ROOT, never a division. Compounding 14.67% for 15 years would give about 7.8× — miles past 3.20×."
+        },
+        {
+          "prompt": "Audit the answer: compound 1.0806 fifteen times and you get —",
+          "opts": ["≈ 3.20 — the factor rebuilds", "≈ 1.5"],
+          "ans": 0,
+          "reveal": "The audit every option list allows: the right rate re-grows the original multiple. Use it to test MCQ candidates in seconds."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "A deposit gains **120% total** over 10 years. Compare:",
+      "a": "the true annualized rate",
+      "b": "12% — the total split by 10",
+      "ans": "<",
+      "expl": "Factor 2.20, tenth root: 2.20^(1/10) − 1 ≈ 8.20% — ten years of interest-on-interest supply the rest. The even split ALWAYS overshoots the true compound rate. Factor first, root second, split never."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q12"],
+      "q": "An investment is expected to yield a total holding period return of **180%** over a period of **25 years**. What is the annualized rate of return (in percent) on this investment?",
+      "opts": ["1.13%", "2.96%", "4.20%", "1.40%"],
+      "ans": 2,
+      "hints": ["Money multiple = 1 + 1.80 = 2.80, then the 25th root"],
+      "expl": "(1 + r)²⁵ = 2.80 → r = 2.80^(1/25) − 1 = **4.20%**. The naive split 180/25 = 7.2% isn't even offered — the examiners removed the crutch, so derive. Audit kills the rest: 1.40% compounded 25 years gives only 1.42×, and 2.96% gives 2.07× — neither rebuilds 2.80; only 1.042²⁵ does."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q12"],
+      "q": "An investment is expected to yield a total holding period return of **140%** over a period of **30 years**. What is the annualized rate of return (in percent) on this investment?",
+      "opts": ["1.13%", "2.96%", "4.67%", "1.40%"],
+      "ans": 1,
+      "hints": ["Multiple = 2.40 — not 1.40 — then the 30th root"],
+      "expl": "2.40^(1/30) = 1.0296 → **2.96%**. **4.67%** is 140/30, the arithmetic split — it would compound to 3.95×, overshooting the true 2.40×. **1.13%** is the forgot-the-principal slip, 1.40^(1/30) − 1, treating the gain itself as the factor; 1.40% just echoes the stem's number. Factor, then root."
+    },
+    {
+      "t": "story",
+      "title": "An infinite promise, one division",
+      "text": "The last promise never ends: a share paying dividends that grow at g forever. Infinite stream, one division — the [[Gordon Growth Model]]: P₀ = D₁ ÷ (r − g), where D₁ is NEXT year's dividend, already grown, ready to use. Growth makes the stream richer, so g SHRINKS the denominator; the model needs r > g to make sense.\n\nThat P₀ is the fair value. The market price printed beside it in the stem is the yardstick, never an input: fair above market = undervalued, fair below = overpriced, equal = correctly priced.\n\nAnd when a stem says 'fairly priced' but hides r, run the identity backwards: r = D₁/P₀ + g — the [[dividend yield]] plus the growth the price itself rides. Two directions, four questions."
+    },
+    {
+      "t": "worked",
+      "h": "Gordon, forwards and backwards",
+      "intro": "Fresh stock: next year's dividend D₁ = ₹**12**, required return r = **9%**, growth g = **3%** forever; it trades at ₹**240**.",
+      "steps": [
+        {
+          "prompt": "Fair value: P₀ = 12/(0.09 − 0.03) = —",
+          "opts": ["12/0.06 = ₹200", "12/0.12 = ₹100 — add the rates"],
+          "ans": 0,
+          "reveal": "Growth SUBTRACTS in the denominator — a growing stream is worth more, so the divisor must shrink. Adding g crushes the value instead."
+        },
+        {
+          "prompt": "Fair ₹200 against a ₹240 market price — the stock is —",
+          "opts": ["overpriced — the market asks more than the promise is worth", "undervalued — a higher price means a better firm"],
+          "ans": 0,
+          "reveal": "Verdicts come from the GAP between fair value and price, never from the price alone."
+        },
+        {
+          "prompt": "Backwards now. A DIFFERENT stock is fairly priced at ₹300 with D₁ = ₹18, g = 4%: r = 18/300 + 0.04 = —",
+          "opts": ["6% + 4% = 10%", "6% — the dividend yield IS the return"],
+          "ans": 0,
+          "reveal": "Total return = [[dividend yield]] PLUS growth: the price itself drifts up 4% a year. Dropping the +g is the family's favourite slip."
+        },
+        {
+          "prompt": "One reading habit: the ₹18 is already NEXT year's dividend. Growing it again by g —",
+          "opts": ["double-grows it: 18.72/300 + 4% = 10.24%, a ghost answer", "is required — dividends must be grown first"],
+          "ans": 0,
+          "reveal": "'Expected dividend next year' goes straight into the numerator. Only a dividend JUST PAID (D₀) needs one growth step first."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "Assemble the fair price. **Tap chips into the blanks.**",
+      "pre": "P₀ =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["D₁", "r − g", "D₀", "r + g"],
+      "ans": ["D₁", "r − g"],
+      "render": "math",
+      "expl": "P₀ = D₁ ÷ (r − g): NEXT year's dividend over the growth-shrunken denominator. D₀ would need one growth step first, and r + g double-punishes the stream — both chips are the exam's planted wrong halves."
+    },
+    {
+      "t": "classify",
+      "hint": "Gordon gave you the fair value; the market shows its price. **Sort the verdicts.**",
+      "buckets": ["undervalued", "overpriced", "correctly priced"],
+      "mode": "tap",
+      "items": [
+        { "txt": "fair ₹210 · market ₹180", "k": 0 },
+        { "txt": "fair ₹95 · market ₹120", "k": 1 },
+        { "txt": "fair ₹350 · market ₹350", "k": 2 },
+        { "txt": "fair ₹64 · market ₹80", "k": 1 },
+        { "txt": "fair ₹150 · market ₹110", "k": 0 },
+        { "txt": "fair ₹275 · market ₹275", "k": 2 }
+      ],
+      "expl": "One comparison decides: fair value ABOVE the market price = undervalued (the market undercharges), below = overpriced, equal = correctly priced. The verdict lives in the gap, never in the absolute size of either number. The papers rerun this comparison with fresh digits every sitting — derive it, never remember it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q11"],
+      "q": "The current market price of a stock is Rs **500**. Next year's expected dividend is Rs **20** per share. The dividend growth rate is expected to be **2%** per year forever, and the required rate of return is **6%**. According to the Gordon Growth Model, what is the estimated fair price of the stock?",
+      "opts": ["Rs 312.5", "Rs 400", "Rs 500", "Rs 625"],
+      "ans": 2,
+      "hints": ["P₀ = D₁/(r − g) = 20/(0.06 − 0.02)"],
+      "expl": "P₀ = 20/0.04 = **Rs 500** — exactly the market price, so on these inputs the stock is correctly priced. **400** divides by 5% (a mis-set r − g); **312.5** mangles the denominator upward — yet growth must RAISE value above the no-growth perpetuity 20/0.06 = 333. The Rs 500 in the stem is a yardstick, never an input.",
+      "why": {
+        "q": "Why-check — the market price in the stem is:",
+        "opts": ["the yardstick you compare the model's output against", "the P₀ that goes into the formula"],
+        "ans": 0,
+        "txt": "exactly — Gordon builds fair value from D₁, r and g alone; the market price only decides the verdict."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q11"],
+      "q": "The current market price of a stock is Rs **400**. Next year's expected dividend is Rs **25** per share. The dividend growth rate is expected to be **4%** per year forever, and the required rate of return is **8%**. According to the Gordon Growth Model, what is the estimated fair price of the stock?",
+      "opts": ["Rs 312.5", "Rs 400", "Rs 500", "Rs 625"],
+      "ans": 3,
+      "hints": ["r − g = 4% here too — but the dividend changed"],
+      "expl": "P₀ = 25/(0.08 − 0.04) = 25/0.04 = **Rs 625**, far above the Rs 400 market price — on these inputs the stock looks undervalued. **312.5** = 25/0.08 drops growth entirely (a level perpetuity); **400** just echoes the market price back. Same formula as the previous question — only the digits moved the verdict."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q30"],
+      "q": "The current share price of OPC Inc. is Rs **400**. OPC is expected to pay a dividend of Rs **20** per share next year, and the dividend grows at **2%** per year. The cost of capital is x% per year (the paper prints the x only as an image fragment — ask restated here). If OPC is fairly priced per the Gordon Growth model, what is x? (Round off to the nearest integer)",
+      "ans": 7,
+      "range": [6.5, 7.5],
+      "unit": "%",
+      "hints": ["Fairly priced: 400 = 20/(x% − 2%)", "Or the identity: r = dividend yield + g"],
+      "expl": "400 = 20/(r − 0.02) → r − 0.02 = 20/400 = 5% → x = **7**. Fastest route: r = [[dividend yield]] + growth = 5% + 2%. Dropping the +g leaves 5, outside the 6.5–7.5 band; re-growing the already-next-year ₹20 gives 7.1 — inside this generous band, but a habit that loses marks wherever bands are tighter."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q30"],
+      "q": "The current share price of OPC Inc. is Rs **600**. OPC is expected to pay a dividend of Rs **30** per share next year, and the dividend grows at **2%** per year. The cost of capital is x% per year (the paper prints the x only as an image fragment — ask restated here). If OPC is fairly priced per the Gordon Growth model, what is x? (Round off to the nearest integer)",
+      "ans": 7,
+      "range": [6.5, 7.5],
+      "unit": "%",
+      "hints": ["30/600 first — then remember what rides on top"],
+      "expl": "30/600 = 5% dividend yield, plus g = 2% → x = **7** again: price and dividend both scaled 1.5× from the twin board, so their RATIO — and the answer — held still. Forgetting +g gives 5, outside the band. Verify forward: 30/(0.07 − 0.02) = 600 ✓."
+    }
+  ]
+}

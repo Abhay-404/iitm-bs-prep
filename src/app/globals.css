@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* Peacock & Marigold — palette from iitm-prep-ui-v3.
+   Peacock teal is primary; marigold is reserved for reward-shaped things
+   (streak, XP, PYQ tags, START). Warm ivory paper, never cold gray. */
+@theme {
+  --color-bg: #e7e4db;
+  --color-paper: #fbf9f4;
+  --color-card: #ffffff;
+  --color-ink: #122b29;
+  --color-muted: #75807e;
+  --color-line: #e7e4dc;
+
+  --color-teal: #0e7c74;
+  --color-tealdeep: #0a5a54;
+  --color-tealsoft: #e3f1ef;
+
+  --color-gold: #f6a31c;
+  --color-golddeep: #d88a0a;
+  --color-goldsoft: #fdf1da;
+
+  --color-coral: #f4633a;
+  --color-coraldeep: #d14a24;
+
+  --color-correct: #27a56a;
+  --color-correctsoft: #e2f4eb;
+  --color-wrong: #dc2626;
+  --color-wrongsoft: #fee2e2;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Everything pressable gets a chunky bottom shadow that collapses on press,
+   so the UI feels like real keys under the thumb. */
+.press {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.press:active {
+  transform: translateY(3px);
+}
+.key-line { box-shadow: 0 4px 0 var(--color-line); }
+.key-teal { box-shadow: 0 4px 0 var(--color-tealdeep); }
+.key-gold { box-shadow: 0 3px 0 var(--color-golddeep); }
+.key-correct { box-shadow: 0 3px 0 var(--color-correct); }
+.key-wrong { box-shadow: 0 3px 0 var(--color-wrong); }
+.key-ink { box-shadow: 0 2px 0 #06110f; }
+.press:active.key-teal { box-shadow: 0 1px 0 var(--color-tealdeep); }
+.press:active.key-line { box-shadow: 0 1px 0 var(--color-line); }
+
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+@keyframes pulseNode { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } }
+@keyframes shimmer { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
+@keyframes glow { 0%,100% { opacity:.4; transform: scale(.9) } 50% { opacity:1; transform: scale(1.15) } }
+@keyframes popIn { from { opacity:0; transform: translateY(8px) scale(.98) } to { opacity:1; transform:none } }
+@keyframes slideUp { from { opacity:0; transform: translateY(100%) } to { opacity:1; transform:none } }
+
+.anim-float { animation: floaty 3.2s ease-in-out infinite; }
+.anim-pulse { animation: pulseNode 1.8s ease-in-out infinite; }
+.anim-shimmer { animation: shimmer 2.2s linear infinite; }
+.anim-glow { animation: glow 1.6s ease-in-out infinite; }
+.anim-pop { animation: popIn .22s ease-out both; }
+.anim-slide { animation: slideUp .26s cubic-bezier(.2,.8,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float, .anim-pulse, .anim-shimmer, .anim-glow, .anim-pop, .anim-slide {
+    animation: none;
+  }
+}
+
+.no-bar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+/* long display maths must scroll itself, never the page */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 2px; }
+
+/* worked solutions: markdown + LaTeX rendered on the server. Kept compact so a
+   full solution still reads as a card on a phone rather than a document. */
+.prose-solution > * + * { margin-top: .5rem; }
+.prose-solution h1,
+.prose-solution h2,
+.prose-solution h3,
+.prose-solution h4 {
+  font-family: var(--font-display), sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-ink);
+  margin-top: .85rem;
+}
+.prose-solution strong { font-weight: 700; color: var(--color-ink); }
+.prose-solution ul,
+.prose-solution ol { padding-left: 1.1rem; }
+.prose-solution ul { list-style: disc; }
+.prose-solution ol { list-style: decimal; }
+.prose-solution li + li { margin-top: .2rem; }
+.prose-solution code {
+  background: var(--color-paper);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: .92em;
+}
+.prose-solution pre {
+  background: var(--color-paper);
+  border-radius: 10px;
+  padding: .6rem .7rem;
+  overflow-x: auto;
+}
+.prose-solution pre code { background: none; padding: 0; }
+/* tables and long maths scroll inside the card, never the page */
+.prose-solution table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose-solution th,
+.prose-solution td { border: 1px solid var(--color-line); padding: 3px 7px; text-align: left; }
+.prose-solution th { background: var(--color-paper); font-weight: 700; }
+.prose-solution blockquote {
+  border-left: 3px solid var(--color-line);
+  padding-left: .6rem;
+  color: var(--color-muted);
+}
+.prose-solution hr { border: 0; border-top: 1px solid var(--color-line); }
+
+/* a tappable glossary term */
+.gloss {
+  border-bottom: 2px dotted var(--color-teal);
+  color: var(--color-teal);
+  font-weight: 600;
+  cursor: pointer;
+}

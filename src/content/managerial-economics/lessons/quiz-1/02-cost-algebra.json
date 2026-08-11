@@ -1,0 +1,371 @@
+{
+  "id": "q1-l2-cost-algebra",
+  "title": "Cost algebra from TC(q)",
+  "exam": "Quiz-1",
+  "week": 5,
+  "order": 2,
+  "marksPerSitting": 2.8,
+  "recurs": "5/5",
+  "concept": "short-run-cost-curves",
+  "prereqs": [
+    "q1-l1-cost-vocabulary"
+  ],
+  "glossary": [
+    {
+      "term": "short run",
+      "gloss": "A stretch of time short enough that at least one input cannot be changed."
+    },
+    {
+      "term": "total cost",
+      "gloss": "Everything the firm spends to make a given quantity, all of it together."
+    },
+    {
+      "term": "fixed cost",
+      "gloss": "The bill you pay even when you produce nothing at all."
+    },
+    {
+      "term": "variable cost",
+      "gloss": "The part of spending that only happens because you produced something."
+    },
+    {
+      "term": "average fixed cost",
+      "gloss": "Fixed cost shared out over the units you made."
+    },
+    {
+      "term": "average variable cost",
+      "gloss": "Variable cost shared out over the units you made."
+    },
+    {
+      "term": "average total cost",
+      "gloss": "Total cost shared out over the units you made."
+    },
+    {
+      "term": "marginal cost",
+      "gloss": "How fast total cost is climbing at the output you are standing at."
+    },
+    {
+      "term": "coefficient",
+      "gloss": "The plain number sitting in front of a letter, like the 25 in 25Q."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "big": "2,175",
+      "text": "Last month you ran the plant. You made **25 units**. The bill came to **2,175**. Your investor does not ask what the bill was. She asks what **one unit** cost you."
+    },
+    {
+      "kind": "check",
+      "prompt": "You spent 2,175 to make 25 units. What did one unit cost?",
+      "options": [
+        "**87**",
+        "**2,150**",
+        "**300**"
+      ],
+      "answer": 0,
+      "why": "2,175 ÷ 25 = **87**. Nothing clever happened — the whole bill, shared over every unit. It has a name you half-know already: **average total cost**."
+    },
+    {
+      "kind": "teach",
+      "text": "But look closer at that bill. **300** of it was rent, and rent arrives whether the machines run or not. You would have paid it for **zero** units. So part of your 87 is not what the units cost you."
+    },
+    {
+      "kind": "check",
+      "prompt": "Split the 87. How much of it is that unavoidable 300?",
+      "options": [
+        "**12** — that is 300 ÷ 25",
+        "**300**, all of it",
+        "**3.4** — that is 300 ÷ 87"
+      ],
+      "answer": 0,
+      "why": "300 ÷ 25 = **12** per unit that you could not avoid. The rest, 87 − 12 = **75**, is the bill you actually caused by producing."
+    },
+    {
+      "kind": "formula",
+      "lead": "Three numbers, three names — and you computed all three yourself: **12 + 75 = 87**.",
+      "tex": "ATC = AFC + AVC",
+      "where": [
+        {
+          "sym": "ATC",
+          "say": "average total cost",
+          "means": "the whole bill per unit — your 87"
+        },
+        {
+          "sym": "AFC",
+          "say": "average fixed cost",
+          "means": "the unavoidable part per unit — the rent, your 12"
+        },
+        {
+          "sym": "AVC",
+          "say": "average variable cost",
+          "means": "the part you caused per unit — your 75"
+        }
+      ]
+    },
+    {
+      "kind": "teach",
+      "text": "All three look **backwards**: averages over 25 units already made and paid for. Then your investor asks one more thing. If you push on and make the **26th** unit, how much does the bill go up?"
+    },
+    {
+      "kind": "check",
+      "prompt": "Does the 26th unit cost 87, the average?",
+      "options": [
+        "No — the average carries rent the 26th unit does not add",
+        "Yes — 87 is what a unit costs here"
+      ],
+      "answer": 0,
+      "why": "An average looks back over everything, rent included. What you want is how fast the bill is **climbing** right now — and one number, 2,175, has no climb rate."
+    },
+    {
+      "kind": "formula",
+      "lead": "So you need the bill as a **line** you can take a slope of. Here is yours, exactly as the paper prints it — a [short run](g) cost function.",
+      "tex": "TC = 300 + 25Q + 2Q^2",
+      "where": [
+        {
+          "sym": "TC",
+          "say": "total cost",
+          "means": "the whole bill — 2,175 back when you made 25 units"
+        },
+        {
+          "sym": "Q",
+          "say": "quantity",
+          "means": "how many units you chose to make; you chose 25"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "Trust it? Put $Q = 25$ in and see what total falls out.",
+      "options": [
+        "**2,175** — your bill",
+        "**1,875**",
+        "**87**"
+      ],
+      "answer": 0,
+      "why": "$300 + 625 + 1250 = 2175$, your bill exactly. The 1,875 is that same sum without the rent — the part you caused, which over 25 units gives your 75."
+    },
+    {
+      "kind": "teach",
+      "text": "Now slope it, term by term. The 300 dies — rent does not change when you make one more. $25Q$ leaves its 25 behind. And a squared term? The little 2 drops down in front and the square goes: $Q^2$ becomes $2Q$."
+    },
+    {
+      "kind": "check",
+      "prompt": "So what does $2Q^2$ slope to?",
+      "options": [
+        "$4Q$",
+        "$2Q$"
+      ],
+      "answer": 0,
+      "why": "The little 2 drops down and multiplies the 2 already sitting in front, so $2Q^2$ gives $4Q$. Stop at $2Q$ and every marginal cost after this is half what it should be."
+    },
+    {
+      "kind": "formula",
+      "lead": "The slope of that whole line — how fast your bill climbs at whatever output you are standing on.",
+      "tex": "MC = 25 + 4Q",
+      "where": [
+        {
+          "sym": "MC",
+          "say": "marginal cost",
+          "means": "how fast the bill climbs here — the next unit, near enough"
+        },
+        {
+          "sym": "Q",
+          "say": "quantity",
+          "means": "the output you are standing at when you ask"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "You are standing at 25 units. Your marginal cost?",
+      "options": [
+        "**125**",
+        "**75**",
+        "**87**"
+      ],
+      "answer": 0,
+      "why": "$25 + 4(25) = 125$ — the climb rate of the bill exactly where you stand. Nowhere near the 87 average, watered down by rent the 26th unit never brings."
+    },
+    {
+      "kind": "reveal",
+      "front": "So does the 26th unit cost exactly 125?",
+      "back": "No — it costs **127**. Push to 26 and $TC = 2302$; take off your 2,175. **125 is the slope at 25**, read before the 26th unit drags it upward. Every paper keys the slope, so 125 fills the blank."
+    },
+    {
+      "kind": "check",
+      "prompt": "Next blank, same paper, those same 25 units: average variable cost?",
+      "options": [
+        "**75**",
+        "**125**",
+        "**87**"
+      ],
+      "answer": 0,
+      "why": "The bill you caused was 1,875 over 25 units — **75** each. You had that before any algebra. 125 was a slope; this blank wants a share-out."
+    },
+    {
+      "kind": "formula",
+      "lead": "Here is that 75 in algebra. You divide the moving part; you never slope it.",
+      "tex": "AVC = \\frac{VC}{Q} = \\frac{25Q + 2Q^2}{Q} = 25 + 2Q",
+      "where": [
+        {
+          "sym": "AVC",
+          "say": "average variable cost",
+          "means": "the caused part of the bill, per unit made"
+        },
+        {
+          "sym": "VC",
+          "say": "variable cost",
+          "means": "everything in the bill that only happens because you produced"
+        },
+        {
+          "sym": "Q",
+          "say": "quantity",
+          "means": "units made — it cancels once out of every moving term"
+        }
+      ]
+    },
+    {
+      "kind": "trap",
+      "text": "Both numbers are keyed, one blank apart. **Divide** and every number rides through: $AVC = 25 + 2Q$, so **75**. **Differentiate** and the squared term's number doubles: $MC = 25 + 4Q$, so **125**. Forget the 4 and you fill the wrong blank correctly."
+    },
+    {
+      "kind": "check",
+      "prompt": "Same firm, 100 units this time. Average fixed cost?",
+      "options": [
+        "**3**",
+        "**228**",
+        "**225**"
+      ],
+      "answer": 0,
+      "why": "$300/100 = 3$. Average fixed cost only ever divides the rent. The 228 divides the whole bill, the 225 divides the moving part — real numbers, wrong question."
+    },
+    {
+      "kind": "formula",
+      "lead": "Your 12 just became 3 — nothing here holds still. So what you carry between sittings is the method, never the numbers. Every paper hands you this line with its own [coefficient](g)s.",
+      "tex": "TC = F + aQ + bQ^2",
+      "where": [
+        {
+          "sym": "TC",
+          "say": "total cost",
+          "means": "the whole bill this stem hands you, rent included"
+        },
+        {
+          "sym": "F",
+          "say": "fixed cost",
+          "means": "the constant — your 300, the bill at zero output"
+        },
+        {
+          "sym": "Q",
+          "say": "quantity",
+          "means": "the output level the question names"
+        },
+        {
+          "sym": "q",
+          "say": "the same thing",
+          "means": "some papers print little q; it means exactly what Q means"
+        },
+        {
+          "sym": "a",
+          "say": "cost per unit",
+          "means": "your 25 — what a unit adds before the plant strains"
+        },
+        {
+          "sym": "b",
+          "say": "the squeeze",
+          "means": "your 2 — how fast cost climbs; zero if no squared term"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "Another sitting, same wording: marginal cost at $q = 25$. Line: $TC = 200 + 50q + q^2$.",
+      "options": [
+        "**125**",
+        "**100**"
+      ],
+      "answer": 1,
+      "why": "$MC = 50 + 2(25) = 100$. Identical wording, different line — the 125 you just learned belongs to the other paper, and it would have gone straight into the blank."
+    },
+    {
+      "kind": "trap",
+      "text": "Same wording, different line. \"Marginal cost at $q = 25$\" is keyed **100** in 2025-Jan and **125** in 2026-May. Average fixed cost is keyed **2**, **6**, **3** across three papers. These are typed-in blanks: a remembered number scores zero."
+    },
+    {
+      "kind": "teach",
+      "text": "One more shape shows up: $TC = 200 + 55q$. No squared term at all. Nothing to double, nothing that grows — so the next unit costs the same wherever you stand."
+    },
+    {
+      "kind": "check",
+      "prompt": "That line, at 100 units. Average variable cost?",
+      "options": [
+        "**55**, and at every other output too",
+        "**57**"
+      ],
+      "answer": 0,
+      "why": "Divide $55q$ by $q$ and the $q$ vanishes: **55**, flat, and marginal cost is 55 as well. The 57 folds the fixed 200 back in — that is average total cost."
+    },
+    {
+      "kind": "recipe",
+      "title": "Every sitting, from scratch",
+      "lines": [
+        "Copy the cost line out of **this** stem. Never from the paper you practised on.",
+        "Set $Q = 0$. What survives is fixed cost; every term carrying $Q$ is variable cost.",
+        "Divide for averages: $AFC = F/Q$, $AVC = a + bQ$, and $ATC$ is those two added.",
+        "Differentiate for the margin: $MC = a + 2bQ$. That 2 is the whole difficulty of this topic.",
+        "No squared term? Then $AVC$ and $MC$ are one flat number at every output."
+      ]
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q20"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q21"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q21"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q22"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q23"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q223"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q224"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q225"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q266"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q267"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q268"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q172"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q173"
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "id": "me-q2-monopoly",
+  "title": "Price comes off the demand curve",
+  "sub": "MR < P · MR = MC · elastic region · natural monopoly · full run",
+  "marks": "7.5 marks summed · asked in all 5 sittings",
+  "glyph": "👑",
+  "appearances": 10,
+  "terms": ["monopolist", "marginal revenue", "elastic region", "natural monopoly", "inverse demand"],
+  "gloss": {
+    "monopolist": ["MONOPOLIST — the ONLY seller in a market, facing the entire demand curve", "No rivals: buyers have nowhere else to go, so to sell more it must cut its own price."],
+    "marginal revenue": ["MARGINAL REVENUE (MR) — the extra revenue from selling ONE more unit", "Not the unit's price: the price it fetches MINUS the discount handed to every unit you were already selling."],
+    "MC": ["MC — MARGINAL COST, the cost of producing one more unit", "Quiz-1's derivative of total cost; in this lesson it is usually just a flat number like ₹4."],
+    "elasticity": ["PRICE ELASTICITY OF DEMAND (e_d) — % change in quantity ÷ % change in price", "How hard buyers react to a price change. |e_d| > 1 elastic, |e_d| < 1 inelastic, = 1 unit elastic."],
+    "elastic region": ["ELASTIC REGION — the stretch of the demand curve where |e_d| > 1", "Where buyers react more than proportionally — cut price 1% and sales rise MORE than 1%, so revenue rises."],
+    "natural monopoly": ["NATURAL MONOPOLY — one firm can serve the WHOLE market cheaper than several firms could", "A cost fact, not a pricing fact: a huge fixed cost shared by everyone, so two rival networks would be waste."],
+    "inverse demand": ["INVERSE DEMAND — the demand curve solved for P: price as a function of quantity", "Flip Q = 53 − P into P = 53 − Q so you can build revenue as P × Q."]
+  },
+  "scenarios": {
+    "MONO53": "The 2025-May monopoly run: a [[monopolist]] produces at constant average and marginal cost **AC = MC = \\$5** and faces market demand **Q = 53 − P**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you're the only mango seller at the market. At **₹10** you sell 6 mangoes a day; to sell a 7th you must drop to **₹9 — for everyone**. How much does that 7th mango really add to your takings?",
+      "opts": ["₹9", "₹3"],
+      "ans": 1,
+      "expl": "Takings go 10 × 6 = 60 → 9 × 7 = 63 — the 7th mango adds only ₹3, because it hands back ₹1 on each of the six you were already selling. That gap between the price (₹9) and the true extra revenue (₹3) is [[marginal revenue]] sitting below price. This chapter's 7.5 marks all live in that gap."
+    },
+    {
+      "t": "story",
+      "title": "The only seller's arithmetic",
+      "text": "A [[monopolist]] is the market's only seller, so it faces the entire downward-sloping demand curve: to sell one more unit it must cut the price — on every unit, not just the last one.\n\nThat mango arithmetic is [[marginal revenue]]: the new unit's price MINUS the discount handed to all earlier units. For a monopolist, MR sits below P — always.\n\nThe production rule itself is the one every firm uses: keep producing while the next unit adds more revenue than cost; stop exactly where MR = [[MC]]. What monopoly changes is not the rule but the gap — with MR below price, the price ends up ABOVE marginal cost. The papers grade both facts, and this chapter appears in all five sittings."
+    },
+    {
+      "t": "worked",
+      "h": "The 7th glass",
+      "intro": "Your friend's juice stall: at **₹15** she sells **6** glasses a day; at **₹14** she sells **7**.",
+      "steps": [
+        {
+          "prompt": "Revenue at ₹15 = 15 × 6 = —",
+          "opts": ["90", "21"],
+          "ans": 0,
+          "reveal": "Total revenue = price × quantity. At ₹14 × 7 it becomes 98."
+        },
+        {
+          "prompt": "So the 7th glass's marginal revenue = 98 − 90 = —",
+          "opts": ["8", "14"],
+          "ans": 0,
+          "reveal": "It sells for ₹14 but the six earlier glasses each got ₹1 cheaper: 14 − 6 = 8. MR < P whenever demand slopes down."
+        },
+        {
+          "prompt": "Each glass costs her MC = ₹6 to make. Produce the 7th?",
+          "opts": ["yes — its MR of 8 beats its MC of 6", "no — MR fell below the ₹14 price"],
+          "ans": 0,
+          "reveal": "Expand while MR > MC; stop exactly where MR = MC. That stopping rule belongs to EVERY firm — monopoly or not."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these sellers earns LESS than the sale price on the next unit sold. **Tap that seller.**",
+      "a": { "txt": "🌾 wheat farmer — the market price ₹20/kg holds no matter how much he sells", "ok": false },
+      "b": { "txt": "🎬 the town's only cinema — to fill one more seat it must cut the ticket price for all", "ok": true },
+      "expl": "The farmer is a price-taker: every extra kg earns exactly ₹20, so MR = P. The cinema is the only seller — one more seat cheapens every ticket already sold, so the extra seat earns less than its price: MR < P. Facing the whole falling demand curve is what makes a [[monopolist]]."
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange the monopolist's logic**, cause before effect.",
+      "items": [
+        "Selling one more unit forces a price cut on ALL units",
+        "So the extra unit's true earning — MR — sits below its price",
+        "Keep producing while MR still beats MC",
+        "Stop exactly where MR = MC"
+      ],
+      "render": "text",
+      "expl": "That chain IS the monopolist: the price-cut-on-all-units fact pushes [[marginal revenue]] below P, and the universal stopping rule then lands output where MR = [[MC]]. Two separate facts — and the exam grades them as two separate statements."
+    },
+    {
+      "t": "compare",
+      "q": "The town's only cinema sells its profit-maximising number of tickets tonight. At that output, compare —",
+      "a": "the ticket price P",
+      "b": "the MR of the last ticket",
+      "ans": ">",
+      "expl": "MR = P minus the discount handed to earlier buyers, so MR < P at every output on a falling demand curve — including the optimum, where MR has dropped all the way down to MC. Only a price-taker ever gets MR = P."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q216"],
+      "q": "A profit-maximizing monopoly will produce that output for which marginal cost equals marginal revenue",
+      "ans": true,
+      "expl": "**True** — the stopping rule is universal: expand while MR > MC, stop where MR = [[MC]], exactly as the juice stall did (8 beats 6, keep going). 'False' tempts by mixing this with the genuinely monopoly-flavoured fact that P ≠ MC — the monopolist abandons P = MC, never MR = MC."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-May · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q72"],
+      "q": "For a profit-maximizing monopolist, price exceeds marginal revenue at the equilibrium quantity.",
+      "ans": true,
+      "expl": "**True** — selling one more unit cheapens all the earlier ones, so MR < P at every output on a falling demand curve, the equilibrium included: the juice stall's 7th glass sold at ₹14 but earned ₹8. Only a price-taker (flat demand) gets MR = P — that is the 'False' bait. So at the optimum, P > MR = MC."
+    },
+    {
+      "t": "story",
+      "title": "The forbidden half",
+      "text": "How far MR sits below price depends on buyer sensitivity — the price [[elasticity]] of demand, Quiz-1's ratio of % change in quantity to % change in price. The exact link: $MR = P(1 - 1/|e_d|)$.\n\nRead it as a dial. Elastic demand ($|e_d| > 1$): the fraction is small, MR stays positive. Unit elastic: MR is exactly zero. Inelastic ($|e_d| < 1$): the fraction exceeds 1 and MR turns NEGATIVE — selling more shrinks revenue.\n\nNow police the geography. The stop is MR = [[MC]], and MC is positive for any real firm — so MR must be positive at the stop, which forces $|e_d| > 1$. The [[elastic region]] is home; the inelastic half is forbidden ground."
+    },
+    {
+      "t": "worked",
+      "h": "Plug in the stretchiness",
+      "intro": "A [[monopolist]] currently charges P = ₹30. Feed elasticities through $MR = P(1 - 1/|e_d|)$.",
+      "steps": [
+        {
+          "prompt": "$|e_d| = 3$ (elastic): MR = 30 × (1 − 1/3) = —",
+          "opts": ["20", "10"],
+          "ans": 0,
+          "reveal": "30 × 2/3 = 20. Elastic demand keeps 1/|e_d| below 1, so MR stays positive."
+        },
+        {
+          "prompt": "$|e_d| = 0.5$ (inelastic): MR = 30 × (1 − 2) = —",
+          "opts": ["−30", "15"],
+          "ans": 0,
+          "reveal": "Negative! On the inelastic half, selling one more unit LOWERS total revenue."
+        },
+        {
+          "prompt": "Its MC is ₹7. Can the stop MR = MC sit where $|e_d| = 0.5$?",
+          "opts": ["no — MR is negative there, MC is positive", "yes — any elasticity works"],
+          "ans": 0,
+          "reveal": "MR = MC > 0 needs positive MR, which needs |e_d| > 1. The monopolist can only ever stop on the elastic half."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "The stop must satisfy MR = MC with MC > 0. **Sort each demand point: possible stop, or never?**",
+      "buckets": ["possible stop — MR > 0", "never — MR ≤ 0"],
+      "items": [
+        { "txt": "$|e_d| = 2$", "k": 0 },
+        { "txt": "$|e_d| = 0.8$", "k": 1 },
+        { "txt": "$|e_d| = 4$", "k": 0 },
+        { "txt": "$|e_d| = 1$ (unit elastic)", "k": 1 },
+        { "txt": "$|e_d| = 1.2$", "k": 0 },
+        { "txt": "$|e_d| = 0.5$", "k": 1 }
+      ],
+      "expl": "Only $|e_d| > 1$ gives positive MR — even barely elastic 1.2 qualifies. At $|e_d| = 1$ MR is exactly zero, still no match for a positive [[MC]]; below 1 it is negative. Elastic side or nowhere."
+    },
+    {
+      "t": "contrast",
+      "hint": "Suppose a [[monopolist]] were sitting on the INELASTIC half. **Tap what happens if it produces one unit less.**",
+      "a": { "txt": "📈 revenue rises and cost falls", "ok": true },
+      "b": { "txt": "📉 revenue falls and cost rises", "ok": false },
+      "expl": "Inelastic means buyers barely react: dropping a unit raises the price more than enough to compensate, so revenue RISES — and making less always cuts cost. Profit rises on both counts, so no profit-maximiser can stay there. It keeps shrinking output until it crosses into the [[elastic region]]."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 0.5 marks", "2026-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q218", "managerial-economics-quiz-2-2026-jan-q7"],
+      "q": "A monopolist always produces in the inelastic region of market demand curve",
+      "ans": false,
+      "expl": "**False** — flip the word: always the ELASTIC region. At the stop MR = MC > 0, and positive MR forces $|e_d| > 1$; on the inelastic half MR is negative and cutting output would raise revenue AND cut cost. Two papers plant this same negated wording — anchor on the fact, not a remembered letter.",
+      "why": {
+        "q": "Quick why-check — the inelastic half is off-limits because:",
+        "opts": ["MR is negative there, and MR = MC needs a positive MR", "buyers there are too poor to pay the monopoly price"],
+        "ans": 0,
+        "txt": "exactly — MC > 0 forces MR > 0 at the stop, which forces |e_d| > 1."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Monopoly by nature",
+      "text": "Some monopolies aren't built by cunning — they're built by cost structure. Lay one water network under a town and the pipes cost a fortune, while serving one extra household costs almost nothing. Average cost falls and falls as the network fills. A second, rival network would duplicate the fortune just to run half-full.\n\nWhen ONE firm can serve the whole market more cheaply than several firms could, that is a [[natural monopoly]] — a claim about COST, never about pricing. Nothing in the name says the firm behaves kindly; that's exactly why such firms are usually left single but price-regulated.\n\nWater, electricity wires, rail track, gas pipelines: one network each."
+    },
+    {
+      "t": "tablefill",
+      "hint": "A water network costs ₹70 to lay plus ₹2 per household; the town has 20 households. **Fill each total cost.**",
+      "cols": ["setup", "total cost (₹)"],
+      "rows": [
+        ["one network serves all 20", { "ans": 110 }],
+        ["two rival networks, 10 households each", { "ans": 180 }]
+      ],
+      "expl": "One network: 70 + 2 × 20 = ₹110. Two rivals: each lays the ₹70 pipes again to serve half the town, 90 + 90 = ₹180. When one firm serves everyone cheaper than several could, the cost structure itself has crowned a [[natural monopoly]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "'[[natural monopoly]]' claims exactly one thing. **Tap the claim.**",
+      "a": { "txt": "🚰 one firm can serve the whole market at lower cost than several firms could", "ok": true },
+      "b": { "txt": "💰 the firm naturally gets to charge whatever price it likes", "ok": false },
+      "expl": "It is a COST statement — the heavy fixed network means splitting the market duplicates it, so one firm is genuinely cheaper. It says nothing about kindly (or unkindly) pricing, which is why regulators allow ONE water company and then cap its price. Cost fact, not conduct fact."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q217"],
+      "q": "A natural monopoly occurs when one firm can supply the entire market more cheaply than can a number of firms",
+      "ans": true,
+      "expl": "**True** — this is the definition verbatim: one firm serving the entire market at lower cost than several could, your ₹110-versus-₹180 water town. The driver is the huge fixed cost shared across every customer, so average cost keeps falling. 'False' tempts only if you misread it as a pricing claim — it never mentions price."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 1 mark", "2024-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q234", "managerial-economics-quiz-2-2024-may-q105"],
+      "q": "Choose the correct alternative about a monopolist",
+      "opts": [
+        "A profit-maximizing monopoly will produce that output for which marginal cost equals marginal revenue",
+        "A natural monopoly occurs when one firm can supply the entire market more cheaply than can a number of firms",
+        "A monopolist always produces in the elastic region of market demand curve",
+        "All of these"
+      ],
+      "ans": 3,
+      "expl": "All three limbs are this lesson's acts — the MR = MC stop, the [[natural monopoly]] cost definition, the elastic-region law — each true, so any single pick understates and **All of these** is keyed. Both 2024 papers asked this word-for-word. From 2025 the same limbs return as 0.5-mark True/False singles, sometimes negated ('inelastic') — judge each statement fresh, never from memory of a letter."
+    },
+    {
+      "t": "story",
+      "title": "The full run",
+      "text": "2025-May cashes the whole chapter into one numeric problem. The recipe, five moves:\n\n(1) flip demand Q = a − P into [[inverse demand]] P = a − Q; (2) build MR: same intercept, TWICE the slope — a − 2Q; (3) set MR = [[MC]] and solve for Q*; (4) the price is the DEMAND curve's height at Q*, never MR's; (5) profit = (P − AC) × Q*.\n\nKeep the benchmark in view: a competitive market would push on to P = MC. With a straight-line demand and flat MC, the [[monopolist]] supplies exactly HALF that output — the withheld half is what society pays for a single seller."
+    },
+    {
+      "t": "build",
+      "hint": "[[inverse demand]] P = 20 − Q. **Build its marginal revenue.**",
+      "pre": "MR =",
+      "slots": 2,
+      "sep": " ",
+      "bank": ["20", "- 2Q", "- Q", "40", "- Q^2"],
+      "ans": ["20", "- 2Q"],
+      "render": "math",
+      "expl": "Same intercept, TWICE the slope: revenue is (20 − Q) × Q = 20Q − Q², and its per-unit slope is 20 − 2Q. Picking − Q forgets the doubling; 40 doubles the wrong piece (the intercept). This one rule turns any straight-line demand into its MR instantly."
+    },
+    {
+      "t": "worked",
+      "h": "A full run on fresh numbers",
+      "intro": "Fresh market: demand **Q = 20 − P**, constant **AC = MC = ₹4**. Run the whole recipe.",
+      "steps": [
+        {
+          "prompt": "Flip to inverse demand: P = —",
+          "opts": ["20 − Q", "20 + Q"],
+          "ans": 0,
+          "reveal": "Solve the demand equation for P. Same line, read price-first."
+        },
+        {
+          "prompt": "MR = 20 − 2Q. Set MR = MC: 20 − 2Q = 4, so Q* = —",
+          "opts": ["8", "16"],
+          "ans": 0,
+          "reveal": "2Q = 16 gives Q* = 8. (16 is what a COMPETITIVE market would produce here — the doubled slope halves the output.)"
+        },
+        {
+          "prompt": "The price buyers pay: read Q* = 8 off which curve? P* = —",
+          "opts": ["demand: 20 − 8 = ₹12", "MR: 20 − 16 = ₹4"],
+          "ans": 0,
+          "reveal": "Price lives on the DEMAND curve. MR at Q* has already fallen to ₹4 — that's just MC again, never the price."
+        },
+        {
+          "prompt": "Profit = (P − AC) × Q = (12 − 4) × 8 = —",
+          "opts": ["64", "96"],
+          "ans": 0,
+          "reveal": "A ₹8 margin on each of 8 units: ₹64. (96 = 12 × 8 is revenue alone — cost still has to come out.)"
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student runs the same market (P = 20 − Q, MC = 4). **Tap the wrong line.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "MR = 20 − 2Q, and MR = MC gives Q* = 8", "ok": false },
+        { "txt": "the price is where MR landed: P* = ₹4", "ok": true },
+        { "txt": "profit = (P − AC) × Q*", "ok": false }
+      ],
+      "expl": "Reading the price off the MR curve can only ever hand back [[MC]] — at Q* the two have met. Buyers pay the demand height: P* = 20 − 8 = ₹12. Every sitting of this problem plants the read-off-MR number as a wrong answer."
+    },
+    {
+      "t": "compare",
+      "q": "Same fresh market (Q = 20 − P, MC = ₹4). Compare the output —",
+      "a": "competitive market (P = MC)",
+      "b": "monopolist (MR = MC)",
+      "ans": ">",
+      "expl": "Competition pushes to P = MC: 20 − Q = 4 gives Q = 16; the monopolist stops at 8 — exactly half, which always happens with straight-line demand and flat MC. The withheld half is pure loss to society — trades both sides wanted that never happen."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q53"],
+      "scenario": "MONO53",
+      "q": "Calculate the profit-maximizing **quantity** for this monopolist.",
+      "ans": 24,
+      "hints": ["Same intercept, twice the slope: MR = 53 − 2Q", "Set MR = MC = 5 and solve for Q"],
+      "expl": "MR = 53 − 2Q; set 53 − 2Q = 5 → Q* = **24**. **48** is the competitive output (P = MC) — exactly double, the halving rule in reverse. **26.5** forgets to double the slope (53/2), and **29** is the price, not the quantity."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q52"],
+      "scenario": "MONO53",
+      "q": "Calculate the profit-maximizing **price** (in \\$) for this monopolist.",
+      "ans": 29,
+      "unit": "\\$",
+      "hints": ["Price never comes off MR — which curve says what buyers pay?"],
+      "expl": "Q* = 24 from MR = MC; the price is the DEMAND curve's height there: P* = 53 − 24 = **29**. Answering **5** reads the price off the MR curve — at Q* that is just MC again. **24** hands over the quantity instead of the price."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q54"],
+      "scenario": "MONO53",
+      "q": "What will be the **profit** of this monopolist?",
+      "ans": 576,
+      "hints": ["Margin per unit × units: (P − AC) × Q"],
+      "expl": "Profit = (P − AC) × Q = (29 − 5) × 24 = **576**. **696** is revenue alone (29 × 24) — the 120 of cost still has to come out; the competitive benchmark (P = 5, Q = 48) earns exactly **0**, which is what the monopolist is avoiding. With AC = MC = 5 constant there is no fixed cost hiding anywhere."
+    }
+  ]
+}

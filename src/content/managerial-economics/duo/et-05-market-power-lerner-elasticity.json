@@ -1,0 +1,361 @@
+{
+  "id": "me-et-market-power-lerner-elasticity",
+  "title": "The markup meter",
+  "sub": "Lerner · −1/e rule · MR=MC pipeline · monopolistic competition",
+  "marks": "18 marks over 5 papers · asked in all 5 papers",
+  "glyph": "👑",
+  "appearances": 14,
+  "terms": ["market power", "Lerner index", "marginal revenue", "price elasticity of demand", "markup", "monopolistic competition"],
+  "gloss": {
+    "market power": ["MARKET POWER — the ability to hold price above marginal cost", "A price-taker has none; a monopolist has plenty. The Lerner index measures how much."],
+    "Lerner index": ["LERNER INDEX — L = (P − MC)/P, always between 0 and 1", "The fraction of the price that is pure markup. 0 = perfect competition; near 1 = extreme power."],
+    "marginal cost": ["MARGINAL COST (MC) — the cost of producing one more unit", "With constant average cost, MC equals AC. Fixed costs never enter it."],
+    "marginal revenue": ["MARGINAL REVENUE (MR) — extra revenue from selling one more unit", "Below price for a monopolist: the extra unit drags the price down on every earlier unit. Linear demand ⇒ same intercept, twice the slope."],
+    "price elasticity of demand": ["PRICE ELASTICITY OF DEMAND (E_d) — (dQ/dP) × (P/Q) at a point", "How violently buyers react to price. Negative for normal demand; |E_d| > 1 is called elastic."],
+    "elastic": ["ELASTIC — |E_d| > 1: quantity reacts more than proportionally to price", "Raise price 1%, lose more than 1% of sales. MR is positive only in this region."],
+    "average cost": ["AVERAGE COST (AC) — total cost per unit: TC ÷ Q", "Average TOTAL cost — the fixed cost is already inside it."],
+    "markup": ["MARKUP — the gap P − MC, quoted as a % of PRICE or of COST", "Same gap, two conventions: ÷P gives the Lerner number, ÷MC gives the accounting mark-on. Read which one is asked."],
+    "monopolistic competition": ["MONOPOLISTIC COMPETITION — differentiated products PLUS free entry and exit", "Many brands, each slightly different (a little power), no barriers (zero long-run profit)."]
+  },
+  "scenarios": {
+    "M800": "A profit-maximizing monopolist produces **800** units and charges **₹40** per unit.",
+    "MC6Q": "A monopolist with marginal cost **MC = 10 + 6Q** faces the demand curve **P = 20 − 2Q**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a kirana shop raises its atta price **5%** and half its customers walk next door. The city's only power company raises **5%** and almost nobody can leave. Who can sustain the fatter markup?",
+      "opts": ["The power company — its buyers have no escape route", "The kirana shop — competition keeps it sharp"],
+      "ans": 0,
+      "expl": "Captive buyers barely cut back, so the power company's price can sit far above its cost; the kirana's customers punish every paisa. The fewer escape routes buyers have, the fatter the sustainable markup — by the end of this lesson that instinct is a formula."
+    },
+    {
+      "t": "story",
+      "title": "Power has a number",
+      "text": "Perfect competitors must sell at [[marginal cost]] — price any higher and buyers vanish. A monopolist can hold price ABOVE marginal cost, and how far above is a measurable thing: the [[Lerner index]], L = (P − MC)/P — the fraction of the price that is pure [[markup]]. Zero for a price-taker, creeping toward 1 as [[market power]] grows; it can never exceed 1.\n\nTo compute it you first solve the monopoly — the Quiz-2 recipe: build [[marginal revenue]] from demand (same intercept, twice the slope), set MR = MC, then read the price off the DEMAND curve. Constant average cost is a gift: it means MC = AC.\n\nTwo papers ask for exactly this number. Then the index starts doing a stranger, better trick."
+    },
+    {
+      "t": "build",
+      "hint": "The power score as a fraction. **Assemble the Lerner index.**",
+      "pre": "L =",
+      "slots": 2,
+      "sep": "\\; \\div \\;",
+      "bank": ["P - MC", "P", "MC", "P + MC"],
+      "ans": ["P - MC", "P"],
+      "render": "math",
+      "expl": "The markup gap P − MC, divided by the PRICE: that ratio can never exceed 1. Dividing the gap by MC instead gives the accounting mark-on — a different convention that CAN exceed 1, and the papers exploit the difference twice. Denominator = price is the whole definition."
+    },
+    {
+      "t": "worked",
+      "h": "From monopoly to power score",
+      "intro": "Fresh monopoly: demand **P = 14 − Q**, constant average cost **8** (so MC = 8). Solve it, then score it.",
+      "steps": [
+        {
+          "prompt": "MR = 14 − 2Q; set MR = MC: 14 − 2Q = 8 → Q* = —",
+          "opts": ["3", "6 — from setting P = MC"],
+          "ans": 0,
+          "reveal": "2Q = 6 → Q* = 3. P = MC is the COMPETITIVE rule; a monopolist equates MR, not P, to MC."
+        },
+        {
+          "prompt": "the price it charges = —",
+          "opts": ["11 — read off the DEMAND curve at Q = 3", "8 — the MR = MC value"],
+          "ans": 0,
+          "reveal": "P* = 14 − 3 = 11. The MR = MC number is a cost-side quantity signal, never the price."
+        },
+        {
+          "prompt": "L = (11 − 8)/11 = —",
+          "opts": ["3/11 ≈ 0.27", "3/8 = 0.375"],
+          "ans": 0,
+          "reveal": "Divide the gap by the PRICE. 3/8 is the mark-on over cost — a real number, wrong meter."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Same firm as the worked run: P = 11, MC = 8. **Tap the Lerner index.**",
+      "a": { "txt": "⚖️ 3/11 ≈ 0.27", "ok": true },
+      "b": { "txt": "⚖️ 3/8 = 0.375", "ok": false },
+      "expl": "The [[Lerner index]] is the gap as a share of PRICE — 3/11. The 3/8 version is the [[markup]] on cost: legitimate accounting, wrong meter, and the kind of number that can blow past 1 (a Lerner index never can). One denominator is the entire distance between the two."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q270"],
+      "q": "A monopolist faces the demand curve P = 11 − Q (P in \\$ per unit, Q in thousands of units) and has a constant average cost of \\$6 per unit. Calculate the firm's degree of monopoly power using the Lerner index.",
+      "opts": ["0.349", "0.249", "0.294", "0.394"],
+      "ans": 2,
+      "expl": "Solve first: MR = 11 − 2Q = 6 → Q* = 2.5 thousand, P* = 8.5, and constant AC means MC = 6; L = (8.5 − 6)/8.5 = 2.5/8.5 = **0.294**. The option 0.249 is the same digits shuffled — a pure transcription trap. Cross-check: e = (−1)(8.5/2.5) = −3.4 and −1/e = 0.294 ✓."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q29"],
+      "q": "A monopolist faces the demand curve P = 48 − 6Q (P in \\$ per unit, Q in thousands of units) and has a constant average cost of \\$12 per unit. The firm's degree of monopoly power using the Lerner index is ______",
+      "ans": 0.6,
+      "expl": "MR = 48 − 12Q = 12 → Q* = 3, and the DEMAND curve prices it: P* = 48 − 18 = 30; L = (30 − 12)/30 = 18/30 = **0.6**. Constant AC hands you MC = AC = 12. Dividing by cost instead gives 1.5 — impossible for a Lerner index, which never exceeds 1."
+    },
+    {
+      "t": "story",
+      "title": "Run the meter backwards",
+      "text": "Here is the trick. At the optimum MR = MC, and marginal revenue always satisfies MR = P(1 + 1/E_d) — price, discounted by how [[elastic]] demand is. Combine the two and the cost curve drops out of sight:\n\n(P − MC)/P = −1/E_d. The [[Lerner index]] IS the inverse elasticity. Captive buyers (small |E_d|) mean a fat markup; jumpy buyers force price toward cost — your gut call from the start, now a formula.\n\nSo a paper can hand you nothing but a price and an elasticity and still demand the marginal cost, the [[markup]], the works. One warning for the profit part: [[average cost]] means average TOTAL cost — the fixed cost is already inside it, and the exam prints it separately hoping you subtract it twice."
+    },
+    {
+      "t": "worked",
+      "h": "Elasticity in, cost out",
+      "intro": "Fresh numbers: a monopolist charges **₹36** where the demand elasticity is **E_d = −4**. No cost curve given — none needed.",
+      "steps": [
+        {
+          "prompt": "L = −1/E_d = −1/(−4) = —",
+          "opts": ["0.25 — the two minuses cancel", "−0.25"],
+          "ans": 0,
+          "reveal": "A negative Lerner would mean price BELOW cost. Keep the sign discipline: −1/(−4) = +0.25."
+        },
+        {
+          "prompt": "(36 − MC)/36 = 0.25, so MC = —",
+          "opts": ["₹27", "₹45 — sign flipped"],
+          "ans": 0,
+          "reveal": "36 × 0.25 = 9 of the price is margin, so MC = 36 − 9 = 27. MC above price (45) is impossible for a maximiser."
+        },
+        {
+          "prompt": "markup as a % of the PRICE = —",
+          "opts": ["25%", "33.3% — that's the % of cost"],
+          "ans": 0,
+          "reveal": "9/36 = 25% of price; 9/27 = 33.3% would be the % of COST. The stem's wording picks the denominator."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Two monopolists both charge ₹44. Firm A's buyers have e = −4; firm B's have e = −2. Compare their marginal costs:",
+      "a": "MC at firm A",
+      "b": "MC at firm B",
+      "ans": ">",
+      "expl": "L = −1/e: firm A's margin is a quarter of its price (MC = 33), firm B's is half (MC = 22). Jumpier buyers squeeze price toward cost, so A's cost sits CLOSER to its price — no cost curve was given, and none was needed."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Fresh profit check: Q = 400, P = ₹35, AC = ₹25, fixed cost ₹1,200. **Fill TR, TC and profit.**",
+      "cols": ["item", "formula", "₹"],
+      "rows": [
+        ["TR", "35 × 400", { "ans": 14000 }],
+        ["TC", "25 × 400", { "ans": 10000 }],
+        ["profit", "TR − TC", { "ans": 4000 }]
+      ],
+      "bank": ["14000", "10000", "4000", "2800"],
+      "expl": "TR = 35 × 400 = 14,000; TC = 25 × 400 = 10,000 — the ₹1,200 fixed cost is ALREADY inside average total cost (AFC = 3); profit = **4,000**. Subtracting the 1,200 again gives the planted 2,800. [[average cost]] means average TOTAL cost, every time."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same books: Q = 400, P = ₹35, AC(total) = ₹25, FC = ₹1,200. **Tap the correct profit.**",
+      "a": { "txt": "🧾 (35 − 25) × 400 = ₹4,000", "ok": true },
+      "b": { "txt": "🧾 (35 − 25) × 400 − 1,200 = ₹2,800", "ok": false },
+      "expl": "TR − TC already charges every cost: the ₹1,200 lives inside the ₹25 average TOTAL cost (AFC = 3). Subtracting it again is the double-count — the papers print the fixed cost separately precisely to invite that second subtraction. Per-unit margin × quantity settles it: 10 × 400."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q304"],
+      "scenario": "M800",
+      "q": "If the [[price elasticity of demand]] for the product is **−2**, find the marginal cost (in ₹) of the last unit produced ______",
+      "ans": 20,
+      "expl": "(40 − MC)/40 = −1/(−2) = 1/2, so MC = 40 − 20 = **₹20** — equivalently MR = 40(1 − 1/2) = 20, and MR = MC at a maximum. Drop the minus sign and you get MC = 60, above the price — impossible for a profit-maximiser. Cost extracted from elasticity alone: no cost curve was ever given."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q305"],
+      "scenario": "M800",
+      "q": "What is the firm's percentage [[markup]] of price over marginal cost, **as a % of the price**? ______",
+      "ans": 50,
+      "expl": "(40 − 20)/40 = **50%** — the Lerner number, and also −1/E_d = 1/2 directly. As a % of COST it would be 20/20 = 100%; the stem's phrase 'of the price' is load-bearing. With |E_d| = 2, exactly half the price is margin — the more elastic the demand, the thinner the sustainable markup."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q306"],
+      "scenario": "M800",
+      "q": "Suppose the [[average cost]] of the last unit produced is **₹15** and the firm's fixed cost is **₹2,000**. Find the firm's profit (in ₹) ______",
+      "ans": 20000,
+      "expl": "TR = 40 × 800 = 32,000; TC = AC × Q = 15 × 800 = 12,000; profit = **₹20,000**. The ₹2,000 already sits inside AC (AFC = 2000/800 = 2.5), so subtracting it again — the tempting 18,000 — double-counts it. AC = 15 below MC = 20 is fine: average cost is still climbing toward marginal at this output."
+    },
+    {
+      "t": "story",
+      "title": "A cost curve that climbs",
+      "text": "2026 promotes the monopoly itself: [[marginal cost]] now RISES with output, and four blanks walk one pipeline. Slope of [[marginal revenue]] — twice demand's, always. Quantity — where MR meets the climbing MC. Price — back UP on the demand curve, never the MR = MC number. And last, the [[price elasticity of demand]] AT that very point: invert demand to get dQ/dP, multiply by P/Q — a point elasticity, no averaging of two points.\n\nThe pipeline closes its own loop: −1/e must equal (P − MC)/P exactly. If your four answers don't reconcile, one of them is wrong — the exam has quietly handed you a self-checking machine."
+    },
+    {
+      "t": "worked",
+      "h": "The full pipeline, fresh numbers",
+      "intro": "Demand **P = 42 − 3Q**, rising marginal cost **MC = 6 + 6Q**. Walk all four stations.",
+      "steps": [
+        {
+          "prompt": "marginal revenue = —",
+          "opts": ["42 − 6Q — same intercept, twice the slope", "42 − 3Q — same as demand"],
+          "ans": 0,
+          "reveal": "TR = 42Q − 3Q², so MR = 42 − 6Q. Selling more drags the price down on every earlier unit — MR falls twice as fast."
+        },
+        {
+          "prompt": "42 − 6Q = 6 + 6Q → Q* = —",
+          "opts": ["3", "4 — that's from setting P = MC"],
+          "ans": 0,
+          "reveal": "36 = 12Q → Q* = 3. P = MC is the competitive rule again; the monopolist uses MR."
+        },
+        {
+          "prompt": "the price charged = —",
+          "opts": ["33 — demand at Q = 3", "24 — the MR = MC value"],
+          "ans": 0,
+          "reveal": "P* = 42 − 9 = 33. MR and MC both equal 24 there — that number is NOT the price."
+        },
+        {
+          "prompt": "invert demand: Q = 14 − P/3, so dQ/dP = −1/3; e at (33, 3) = —",
+          "opts": ["(−1/3)(33/3) = −11/3", "−3 — just the slope"],
+          "ans": 0,
+          "reveal": "Elasticity is slope × P/Q, not the slope alone. Loop check: −1/e = 3/11 = (33 − 24)/33 ✓."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Point elasticity at a point (P, Q). **Tap the correct formula.**",
+      "a": { "txt": "🧮 (dQ/dP) × (P/Q)", "ok": true },
+      "b": { "txt": "🧮 (dP/dQ) × (Q/P)", "ok": false },
+      "expl": "Quantity's response to price: dQ/dP (invert the demand line to get it), times P/Q. The flipped version computes the RECIPROCAL — on the fresh board that's the difference between −11/3 and −3/11, a full-credit-to-zero swap. Invert the line first, then multiply."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q31"],
+      "scenario": "MC6Q",
+      "q": "The slope of the marginal revenue curve is ______",
+      "ans": -4,
+      "expl": "TR = 20Q − 2Q², so MR = 20 − 4Q: slope **−4** — same intercept as demand, twice the slope. −2 is DEMAND's slope, and +4 drops the sign of a falling curve. MC's slope +6 belongs to the next station, not this one."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q32"],
+      "scenario": "MC6Q",
+      "q": "Profit-maximizing price for this monopolist is ______",
+      "ans": 18,
+      "expl": "20 − 4Q = 10 + 6Q → Q* = 1, then the DEMAND curve sets the price: P* = 20 − 2(1) = **18**. Both MR and MC equal 16 at the optimum — the single most common wrong entry, per the paper's own solution. Setting P = MC instead gives 17.5, the competitive rule wearing a monopoly costume."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q33"],
+      "scenario": "MC6Q",
+      "q": "Profit-maximizing quantity for this monopolist is ______",
+      "ans": 1,
+      "expl": "The same crossing the price already used: 20 − 4Q = 10 + 6Q → 10 = 10Q → Q* = **1**. Second-order check: MR falls at −4 while MC climbs at +6, so MR cuts MC from above — a maximum. 1.25 is the P = MC slip; 5 is where MR = 0, revenue-maximising but profit-destroying with rising cost."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q34"],
+      "scenario": "MC6Q",
+      "q": "The [[price elasticity of demand]] at the profit-maximizing point is ______",
+      "ans": -9,
+      "expl": "Invert: Q = 10 − 0.5P, so dQ/dP = −0.5; at (P, Q) = (18, 1): e = −0.5 × 18/1 = **−9** — a POINT elasticity, no arc formula. The flipped formula gives −1/9, the reciprocal trap you tapped past. Loop check: −1/(−9) = 1/9 = (18 − 16)/18 ✓ — the pipeline reconciles."
+    },
+    {
+      "t": "contrast",
+      "hint": "MC is positive, and the optimum needs MR = MC. **Tap where a monopolist can sit.**",
+      "a": { "txt": "🏔️ the elastic branch: |e| > 1", "ok": true },
+      "b": { "txt": "🕳️ the inelastic branch: |e| < 1", "ok": false },
+      "expl": "MR = P(1 − 1/|e|) is positive only when |e| > 1, and it must equal a positive MC. On the inelastic branch MR is NEGATIVE: selling less would raise revenue AND cut cost, so no optimum can live there. Your own answers agree: −3.4 and −9, both safely elastic."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q348"],
+      "q": "A monopolist always produces in",
+      "opts": [
+        "The inelastic region of market demand curve",
+        "The elastic region of market demand curve",
+        "The whole demand curve",
+        "None of these"
+      ],
+      "ans": 1,
+      "expl": "MR = MC > 0 forces MR > 0, and MR = P(1 − 1/|e|) > 0 needs |e| > 1: the **elastic** region. In the inelastic region MR is negative — cutting output raises revenue and cuts cost, so nothing there is ever optimal. 'The whole demand curve' confuses where the firm COULD price with where profit maximisation actually lands it."
+    },
+    {
+      "t": "story",
+      "title": "Half monopoly, half competition",
+      "text": "Last object: a market structure named after this lesson's two halves. [[monopolistic competition]] = many firms selling DIFFERENTIATED products — each slightly unlike the rest, so each faces its own downward-sloping demand and keeps a little [[market power]] (P > MC, a small positive Lerner) — PLUS free entry and exit, so profit attracts entrants until long-run profit hits zero (P = AC).\n\nBoth halves are load-bearing. Differentiation without free entry is a cosy oligopoly; free entry without differentiation is perfect competition. The papers ask 'what is true about it' FOUR times — and in the fourth, one limb has been quietly negated. Every word gets read."
+    },
+    {
+      "t": "classify",
+      "hint": "Two tests decide everything: differentiated? free to enter? **Sort each market.**",
+      "buckets": ["perfect competition", "monopolistic competition", "monopoly / oligopoly"],
+      "items": [
+        { "txt": "🌾 hundreds of farmers sell identical wheat; anyone may enter", "k": 0 },
+        { "txt": "🍜 dozens of restaurants, each with its own menu; opening one is easy", "k": 1 },
+        { "txt": "🚆 one railway operator; a government licence is required to enter", "k": 2 },
+        { "txt": "🧴 many shampoo brands, each slightly different; no entry barriers", "k": 1 },
+        { "txt": "✈️ two aircraft makers shielded by enormous entry costs", "k": 2 }
+      ],
+      "expl": "Identical goods + free entry = perfect competition; differentiated goods + free entry = [[monopolistic competition]]; blocked entry = monopoly or oligopoly however the products look. Differentiation buys a LITTLE pricing power; free entry taxes it down to zero profit in the long run. Both answers to 'what defines it' live in this sort."
+    },
+    {
+      "t": "chunks",
+      "hint": "A 2026 option list swapped in this claim about monopolistic competition. **Tap the word that makes it FALSE.**",
+      "render": "text",
+      "chunks": [
+        { "txt": "Entry and exit", "ok": false },
+        { "txt": "are", "ok": false },
+        { "txt": "not", "ok": true },
+        { "txt": "free", "ok": false },
+        { "txt": "in the market", "ok": false }
+      ],
+      "expl": "Free entry and exit IS a defining feature of [[monopolistic competition]] — the inserted 'not' flips a true limb false, and any compound built on it collapses. One negated word is the whole distance between two sittings' keys. Read every limb before matching a remembered answer."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q298", "managerial-economics-end-term-2025-may-an-q340"],
+      "q": "What is true about monopolistic competition?",
+      "opts": [
+        "Firms compete by selling differentiated products that are highly, but not perfectly, substitutable",
+        "Entry and exit are free in the market",
+        "None",
+        "Both firms compete by selling differentiated products that are highly, but not perfectly, substitutable & entry and exit are free in the market"
+      ],
+      "ans": 3,
+      "expl": "Differentiation AND free entry are the two defining halves, so **Both**. Differentiation alone (entry blocked) describes a differentiated oligopoly where profits persist; free entry alone with identical goods is perfect competition. Two sittings asked this word-for-word — but hold the reflex loosely: a later paper edits one limb."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q347"],
+      "q": "Which of the following is true about monopolistic competition?",
+      "opts": [
+        "Firms compete by selling differentiated products that are highly, but not perfectly substitutable",
+        "There is free entry and exit from the market",
+        "Both Firms compete by selling differentiated products that are highly, but not perfectly substitutable & There is free entry and exit from the market",
+        "None of these"
+      ],
+      "ans": 2,
+      "expl": "Same two limbs, same verdict: **Both**. Free entry is what drives long-run profit to zero (P = AC at the tangency) while differentiation keeps P > MC — the 'competition' and 'monopoly' halves of the name. Third sitting keying Both — exactly the reflex the next question preys on."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q35"],
+      "q": "What is true about monopolistic competition?",
+      "opts": [
+        "Firms compete by selling differentiated products that are highly, but not perfectly, substitutable",
+        "Entry and exit are not free in the market",
+        "None of these",
+        "Both Firms compete by selling differentiated products that are highly, but not perfectly, substitutable and Entry and exit are not free in the market"
+      ],
+      "ans": 0,
+      "expl": "The entry limb now reads NOT free — false, since free entry is a defining feature — so every compound built on it dies and the differentiation limb stands **alone**. Three earlier sittings keyed Both on the un-negated wording; matching by memory here costs the mark. The single word you tapped is the entire question.",
+      "why": {
+        "q": "Quick why-check — 'Both' fails here because:",
+        "opts": ["the entry limb says NOT free, which is false", "the differentiation limb is false"],
+        "ans": 0,
+        "txt": "exactly — a compound option dies with its weakest limb, and one negated word killed this one."
+      }
+    }
+  ]
+}

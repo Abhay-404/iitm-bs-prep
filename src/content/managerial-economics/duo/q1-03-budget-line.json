@@ -1,0 +1,277 @@
+{
+  "id": "me-q1-budget-line",
+  "title": "The budget line: tilt or slide?",
+  "sub": "slope −Px/Py · intercepts I/P · pivot vs parallel shift",
+  "marks": "10 marks bank-wide · M24 five-pack reruns word-for-word in J26",
+  "glyph": "🥥",
+  "appearances": 10,
+  "terms": ["budget line", "slope", "intercept", "pivot", "parallel shift", "price ratio"],
+  "gloss": {
+    "budget line": ["BUDGET LINE — every bundle that spends your income exactly: Px·x + Py·y = I", "The edge of what you can afford — inside the line is affordable, beyond it is not."],
+    "slope": ["SLOPE (of the budget line) — −(price of the X-axis good) ÷ (price of the Y-axis good)", "How many units of the Y-good one extra unit of the X-good costs you. Always negative, and income is nowhere in it."],
+    "intercept": ["INTERCEPT — the quantity you get by spending ALL income on one good: I ÷ that good's price", "A corner of the line. Always income ÷ price — never the price itself."],
+    "pivot": ["PIVOT — one price changes, so the line swings about the OTHER good's intercept", "The changed good's corner slides; the untouched good's corner is pinned — nothing in its I/P moved."],
+    "parallel shift": ["PARALLEL SHIFT — income changes: slope stays, both intercepts scale by the income factor", "More money slides the line out, less slides it in. No tilt — prices didn't move."],
+    "price ratio": ["PRICE RATIO — (price of X-good) ÷ (price of Y-good), the market exchange rate", "How many Y-goods trade for one X-good. It is the only thing the slope's size reports."]
+  },
+  "scenarios": {
+    "CANTEEN": "Canteen month: pocket money **₹480**, all of it for snacks. Samosas cost **₹12** each, cups of chai **₹4** each. Chai on the **Y-axis**, samosas on the X-axis.",
+    "ROBIN": "Consider two goods, coconut and fish, with prices **Pc = 20** and **Pf = 10**. Robin has an income **I = 1000** and consumes only these two goods. His budget line is plotted taking **fish on the Y-axis** (coconut on the X-axis)."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call before we start: your ₹480 pocket money is fixed. Samosas are ₹12, chai ₹4 a cup. Does buying one more samosa change how much chai you can have?",
+      "opts": ["No — samosa money and chai money are separate things", "Yes — every samosa costs me some cups of chai"],
+      "ans": 1,
+      "expl": "One pot of money: ₹12 spent on a samosa is exactly 3 cups of chai (₹4 each) you just gave up. That exchange rate between the two goods is this whole chapter — the exam calls it the slope of the [[budget line]]."
+    },
+    {
+      "t": "story",
+      "title": "The line you already live on",
+      "text": "You just felt it: with one fixed pot of money, more of one good forces less of the other.\n\nPlot every combo of samosas (X-axis) and chai (Y-axis) that spends the pot exactly — 12·samosas + 4·chai = 480 — and you get a straight, falling line: the [[budget line]]. Bundles inside it are affordable with change left over; bundles beyond it are out of reach.\n\nEverything the exam asks lives on this one picture: how steep the line is (the [[slope]] — the goods' exchange rate), where it ends on each axis (the [[intercept]]s — corner quantities), and what makes it swing (a price change) or slide (an income change).\n\nFirst job: read the steepness.",
+      "graph": {
+        "nodes": [
+          { "id": "120🍵", "x": 0, "y": 0, "h": "all-chai corner" },
+          { "id": "40🥟", "x": 4, "y": 3, "h": "all-samosa corner" }
+        ],
+        "edges": ["120🍵-40🥟"]
+      }
+    },
+    {
+      "t": "taps",
+      "scenario": "CANTEEN",
+      "hint": "Do the costing in your head. **Tap every combo you can actually afford.**",
+      "items": [
+        { "txt": "🥟 15 samosas + 🍵 75 chais", "ok": true },
+        { "txt": "🥟 30 samosas + 🍵 45 chais", "ok": false },
+        { "txt": "🥟 8 samosas + 🍵 60 chais", "ok": true },
+        { "txt": "🥟 35 samosas + 🍵 15 chais", "ok": true },
+        { "txt": "🥟 40 samosas + 🍵 9 chais", "ok": false }
+      ],
+      "expl": "15·12 + 75·4 = 480 and 35·12 + 15·4 = 480 — exactly on the limit; 8·12 + 60·4 = 336 sits comfortably inside. The other two burst the pot (540 and 516) — 40 samosas alone already eat the whole ₹480. The exact-₹480 bundles trace a straight line: the [[budget line]]."
+    },
+    {
+      "t": "worked",
+      "h": "Read the slope off the line",
+      "scenario": "CANTEEN",
+      "intro": "The canteen line is 12S + 4T = 480, with chai T on the Y-axis. Rearrange it like y = mx + c:",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Move the samosa money across: $4T = 480 - 12S$. Now divide everything by 4: $T =$",
+          "opts": ["120 - 3S", "120 - 12S"],
+          "ans": 0,
+          "reveal": "Divide EVERY term by the Y-good's price: 480 ÷ 4 = 120 and 12 ÷ 4 = 3."
+        },
+        {
+          "prompt": "The number glued to S is the slope. It is",
+          "opts": ["-3", "+3"],
+          "ans": 0,
+          "reveal": "The line falls — more samosas always mean less chai. Slope = −(samosa price ÷ chai price) = −12/4 = −3."
+        },
+        {
+          "prompt": "So one extra samosa really costs you",
+          "opts": ["3 cups of chai", "12 cups of chai"],
+          "ans": 0,
+          "reveal": "₹12 buys 3 cups at ₹4 — |slope| is the exchange rate between the goods, not the rupee price."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "The rule, once and for all. **Build the budget-line slope.**",
+      "pre": "slope = −",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["price of the X-axis good", "price of the Y-axis good", "income", "the Y-intercept"],
+      "ans": ["price of the X-axis good", "price of the Y-axis good"],
+      "render": "text",
+      "expl": "X-good's price on top, Y-good's price underneath — whichever good sits on Y contributes the divisor. The income chip is the plant: money never tilts the line (₹480 or ₹4,800, a samosa still trades for 3 chais), and a paper question grades exactly that fact. Minus sign always — the goods compete for one pot."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q176", "managerial-economics-quiz-1-2026-jan-q14"],
+      "scenario": "ROBIN",
+      "q": "The slope of the budget line is",
+      "opts": ["-2", "+2", "-1/2", "+1/2"],
+      "ans": 0,
+      "expl": "Fish is on Y, so solve for F: the number multiplying C is the [[slope]] = −Pc/Pf = −20/10 = **−2**. +2 forgets that a budget line must fall; −1/2 is the axis mix-up −Pf/Pc, right only if coconut sat on the Y-axis. Income 1000 appears nowhere in the slope.",
+      "why": {
+        "q": "Why-check — Pc goes on TOP of the fraction because:",
+        "opts": ["coconut is the X-axis good — the X-price is the numerator", "coconut is the more expensive good"],
+        "ans": 0,
+        "txt": "position, never price size: slope = −(X-good's price) ÷ (Y-good's price)."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Corners are quantities",
+      "text": "The papers' very next sub-question: where does the line END on each axis?\n\nBlow the whole pot on one good and you are standing on an axis. All samosas: 480 ÷ 12 = 40 of them — the X-corner. All chai: 480 ÷ 4 = 120 cups — the Y-corner. An [[intercept]] is always income ÷ price: a QUANTITY you can drink, never a price tag. The exam loves sneaking a raw price onto an axis to catch skimmers.\n\nFree audit, use it every time: [[slope]] = −(Y-intercept ÷ X-intercept). Here −120/40 = −3 — exactly the −12/4 from the prices. Two roads, one number: if yours disagree, an axis got mixed up."
+    },
+    {
+      "t": "tablefill",
+      "scenario": "CANTEEN",
+      "hint": "Spend all ₹480 on one good at a time. **Fill each corner: income ÷ price.**",
+      "cols": ["good", "price (₹)", "corner quantity"],
+      "rows": [
+        ["samosa (X-axis)", "12", { "ans": 40 }],
+        ["chai (Y-axis)", "4", { "ans": 120 }]
+      ],
+      "bank": ["40", "120", "12", "4"],
+      "expl": "480 ÷ 12 = 40 samosas and 480 ÷ 4 = 120 chais. The chips 12 and 4 are the plant — a price says what one unit costs, never how many you can buy. Cheaper good, bigger corner: chai wins, 120 against 40."
+    },
+    {
+      "t": "compare",
+      "q": "For the ₹480 canteen line:",
+      "a": "−(Y-intercept ÷ X-intercept)",
+      "b": "the slope −(samosa price ÷ chai price)",
+      "ans": "=",
+      "expl": "−120/40 = −3 = −12/4 — the same number from two directions. The papers ask slope and intercepts back to back, so use each answer to audit the other; a mismatch means an axis mix-up."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q177", "managerial-economics-quiz-1-2026-jan-q15"],
+      "scenario": "ROBIN",
+      "q": "Intercepts on the axis are",
+      "opts": [
+        "50 on X-axis and 100 on Y-axis",
+        "100 on X-axis and 50 on Y-axis",
+        "50 on X-axis and 20 on Y-axis",
+        "20 on X-axis and 50 on Y-axis"
+      ],
+      "ans": 0,
+      "expl": "Quantities, not prices: coconut (X) = 1000/20 = **50**, fish (Y) = 1000/10 = **100**; audit: −100/50 = −2, matching the slope. The swapped option puts the big number on X, but the cheaper good — fish at 10 — is what income buys more of, and fish sits on Y. Any option containing 20 has used the price Pc as if it were a quantity."
+    },
+    {
+      "t": "story",
+      "title": "One price moves: the pivot",
+      "text": "Canteen news: samosas drop from ₹12 to ₹6. Your ₹480 and the ₹4 chai are untouched.\n\nChai corner: 480 ÷ 4 — nothing in it changed — pinned at 120. Samosa corner: 480 ÷ 6 = 80, slides outward. And the [[slope]] recomputes with the new price: −6/4 = −1.5, flatter than −3.\n\nThat is a [[pivot]]: change ONE price and the line swings about the other good's corner. Halve the X-good's price and |slope| HALVES — that price lives in the numerator. Students expect \"cheaper stuff = steeper line\"; the picture says the opposite.",
+      "graph": {
+        "nodes": [
+          { "id": "120🍵", "x": 0, "y": 0, "h": "pinned corner" },
+          { "id": "40🥟", "x": 2.5, "y": 3, "h": "old corner (₹12)" },
+          { "id": "80🥟", "x": 5, "y": 3, "h": "new corner (₹6)" }
+        ],
+        "edges": ["120🍵-40🥟", "120🍵-80🥟"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Run the pivot",
+      "scenario": "CANTEEN",
+      "intro": "Fresh event on the ₹480 line: samosa price halves, ₹12 → ₹6. Chai stays ₹4.",
+      "steps": [
+        {
+          "prompt": "New slope = −(new samosa price ÷ chai price) =",
+          "opts": ["−6/4 = −1.5", "still −3 — income didn't change"],
+          "ans": 0,
+          "reveal": "The slope is prices only, so it DOES move here: halving the X-good's price halved |slope|, 3 → 1.5."
+        },
+        {
+          "prompt": "The chai corner, 480 ÷ 4, is now",
+          "opts": ["still 120 — nothing in its income ÷ price changed", "bigger — the line grew"],
+          "ans": 0,
+          "reveal": "The untouched good's corner is the pivot's anchor: its I ÷ P heard no news."
+        },
+        {
+          "prompt": "The samosa corner becomes",
+          "opts": ["480 ÷ 6 = 80 — slides out", "stays at 40"],
+          "ans": 0,
+          "reveal": "The changed good's corner does all the moving — cheaper samosas, twice as many affordable."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Samosa price halves; income and chai price fixed. **Sort each item.**",
+      "buckets": ["changes", "unchanged"],
+      "mode": "tap",
+      "items": [
+        { "txt": "the slope", "k": 0 },
+        { "txt": "the chai-axis corner", "k": 1 },
+        { "txt": "the samosa-axis corner", "k": 0 },
+        { "txt": "the ₹480 pot", "k": 1 },
+        { "txt": "the price ratio (samosa ÷ chai)", "k": 0 }
+      ],
+      "expl": "The changed price drags the [[price ratio]], so the slope tilts (−3 → −1.5) and the samosa corner slides (40 → 80); the chai corner is income ÷ chai price — untouched, the [[pivot]]'s anchor. If your gut said cheaper means steeper, the numbers just said flatter."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q178", "managerial-economics-quiz-1-2026-jan-q16"],
+      "scenario": "ROBIN",
+      "q": "If keeping income unchanged, price of the coconut is halved, what will be the new slope of the budget line?",
+      "opts": ["-2", "+1", "-1", "+2"],
+      "ans": 2,
+      "expl": "New Pc = 10, so [[slope]] = −Pc/Pf = −10/10 = **−1**: halving the numerator price halves |slope|, 2 → 1, a flatter line. −2 is the OLD slope, ignoring the news; +1 has the size right but budget lines never rise. And no, it does not steepen to −4 — Pc sits on top of the fraction, not underneath."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q179", "managerial-economics-quiz-1-2026-jan-q17"],
+      "scenario": "ROBIN",
+      "q": "With the coconut price halved (income unchanged), the new intercepts on the axis are",
+      "opts": [
+        "50 on X-axis and 50 on Y-axis",
+        "100 on X-axis and 50 on Y-axis",
+        "100 on X-axis and 100 on Y-axis",
+        "10 on X-axis and 100 on Y-axis"
+      ],
+      "ans": 2,
+      "expl": "Coconut corner: 1000/10 = **100**, doubled because coconut got cheaper; fish corner: 1000/10 = **100**, pinned — neither income nor Pf moved. Audit: −100/100 = −1, exactly the new slope. '100 on X and 50 on Y' halves a fish corner nothing touched, and '10 on X' prints the new PRICE as a quantity."
+    },
+    {
+      "t": "story",
+      "title": "Income moves: the slide",
+      "text": "Last lever. Prices sit still; the pot itself changes — say pocket money doubles, ₹480 → ₹960.\n\nThe [[slope]] is −12/4: income appears nowhere in it, so there is NO tilt. But every [[intercept]] is income ÷ price, so both corners scale with the money: 40 → 80 samosas, 120 → 240 chais. The whole line slides outward, parallel to the old one. Halve income instead and both corners halve — corners move WITH income, never against it.\n\nThat is the [[parallel shift]], and it completes the kit: a price change tilts the line ([[pivot]]); an income change slides it. Both papers close on exactly this distinction.",
+      "graph": {
+        "nodes": [
+          { "id": "240🍵", "x": 0, "y": 0, "h": "₹960 line" },
+          { "id": "80🥟", "x": 4, "y": 3 },
+          { "id": "120🍵", "x": 0, "y": 1.5, "h": "₹480 line" },
+          { "id": "40🥟", "x": 2, "y": 3 }
+        ],
+        "edges": ["240🍵-80🥟", "120🍵-40🥟"]
+      }
+    },
+    {
+      "t": "compare",
+      "q": "Prices fixed; pocket money doubles, ₹480 → ₹960. Compare:",
+      "a": "|slope| after the raise",
+      "b": "|slope| before the raise",
+      "ans": "=",
+      "expl": "−12/4 = −3 both times — income is nowhere in −Px/Py. What did move: both corners doubled, 40 → 80 and 120 → 240, so the line slid out parallel — a [[parallel shift]], not a tilt."
+    },
+    {
+      "t": "classify",
+      "hint": "Now the pot HALVES; both prices fixed. **Sort each item.**",
+      "buckets": ["halves", "doubles", "unchanged"],
+      "mode": "tap",
+      "items": [
+        { "txt": "the X-axis corner", "k": 0 },
+        { "txt": "the Y-axis corner", "k": 0 },
+        { "txt": "the slope", "k": 2 },
+        { "txt": "the price ratio", "k": 2 }
+      ],
+      "expl": "Corners are income ÷ price, so they move WITH income: half the money, half of each corner. The slope and the [[price ratio]] never heard the news — no price moved. 'Less money so the corners double' is the direction trap the paper plants."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q180", "managerial-economics-quiz-1-2026-jan-q18"],
+      "scenario": "ROBIN",
+      "q": "If income is halved keeping the original prices unchanged —",
+      "opts": [
+        "Slope remains same and both intercepts are doubled",
+        "Slope remains same and both intercepts are halved",
+        "Slope changes and both intercepts are doubled",
+        "Slope changes and both intercepts remain same"
+      ],
+      "ans": 1,
+      "expl": "Slope = −20/10 = **−2** still — only prices live there; corners are I/P, so both halve: 50 → 25 coconuts, 100 → 50 fish, a [[parallel shift]] inward. 'Intercepts doubled' moves them AGAINST income; any 'slope changes' option needs the price ratio to move, and it didn't. Tilt needs a price; a pure income change only slides."
+    }
+  ]
+}

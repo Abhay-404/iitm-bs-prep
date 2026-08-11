@@ -1,0 +1,445 @@
+{
+  "id": "ai-q1-tsp-tours",
+  "title": "Three ways to build a tour",
+  "sub": "nearest neighbour · greedy edges · savings",
+  "marks": "4.7 marks/sitting · asked in all 6 papers",
+  "glyph": "🧭",
+  "appearances": 28,
+  "terms": ["TSP", "distance matrix", "path representation", "Nearest Neighbour", "Greedy heuristic", "Savings heuristic", "constructive"],
+  "gloss": {
+    "TSP": ["TSP — Travelling Salesman Problem", "Visit every city exactly once and return home, keeping the total distance as small as possible."],
+    "tour": ["TOUR — a closed round-trip", "A loop that visits each city exactly once and ends where it started."],
+    "distance matrix": ["DISTANCE MATRIX — the cost lookup table", "A grid: row city and column city meet at the distance between them."],
+    "path representation": ["PATH REPRESENTATION — the comma list", "Write the tour as each city once, e.g. A,B,E,D,C — the return to the start is implied, never written."],
+    "Nearest Neighbour": ["NEAREST NEIGHBOUR (NN) — hop to the closest unvisited city", "From wherever you stand, go to the cheapest city you haven't visited; repeat, then return home."],
+    "Greedy heuristic": ["GREEDY (sorted-edge) HEURISTIC — cheapest edges first", "Sort all edges by cost; keep adding the cheapest one that breaks no rule until a tour forms."],
+    "Savings heuristic": ["SAVINGS HEURISTIC — merge loops by biggest saving", "Start with out-and-back loops from a base city; repeatedly merge the pair of loops that saves the most."],
+    "constructive": ["CONSTRUCTIVE METHOD — builds a solution from nothing", "Grows a partial tour piece by piece and stops the moment a full tour first exists."],
+    "perturbative": ["PERTURBATIVE METHOD — tweaks one complete solution", "Starts with a full tour and keeps editing it (swap two cities, reconnect edges) hunting for a cheaper one."],
+    "fulcrum": ["FULCRUM (BASE) CITY — the savings depot", "The home city every out-and-back loop starts from in the Savings heuristic."],
+    "saving": ["SAVING S(a,b) — the gain from one merge", "S(a,b) = C(n,a) + C(n,b) − C(a,b): drop two base legs, pay the one direct link."],
+    "degree": ["DEGREE — how many tour edges touch a city", "In a finished tour every city has exactly 2 edges; a third is illegal."],
+    "subtour": ["SUBTOUR — a loop that closes too early", "A cycle through only some of the cities; Greedy and Savings must reject edges that create one."],
+    "closing edge": ["CLOSING EDGE — the trip back to the start", "The final edge from the last city back to the first; forgetting it is the classic cost mistake."],
+    "Euclidean TSP": ["EUCLIDEAN TSP — distances behave like real geometry", "Symmetric distances where no detour through a third city beats the direct edge — the triangle inequality holds."],
+    "triangle inequality": ["TRIANGLE INEQUALITY — direct ≤ detour", "d(X,Z) ≤ d(X,Y) + d(Y,Z) for every triple of cities; equality is allowed."]
+  },
+  "scenarios": {
+    "CHAI": "Ravi delivers chai to hostels by cycle. A [[distance matrix]] lists the pedalling cost between every pair; he wants one short [[tour]] — a round trip visiting each hostel once."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call, before we start: an auto driver always drives to the nearest un-dropped passenger next. Is his full round-trip guaranteed the shortest possible?",
+      "opts": ["Yes — nearest every time means shortest overall", "No — cheap hops now can force a brutal last leg"],
+      "ans": 1,
+      "expl": "Grabbing the nearest stop early often strands one far passenger for the end — the last leg gets huge. Every method in this lesson is fast, and none is guaranteed optimal. You will watch this exact failure happen on real exam matrices."
+    },
+    {
+      "t": "chunks",
+      "scenario": "CHAI",
+      "hint": "Ravi's first three hostels. **Tap the cost of riding C→A.**",
+      "pre": "   A  B  C\nA  -  4  7\nB  4  -  2\nC  7  2  -\n\nC -> A = ?",
+      "render": "code",
+      "multi": false,
+      "chunks": [
+        { "txt": "2", "ok": false },
+        { "txt": "4", "ok": false },
+        { "txt": "7", "ok": true }
+      ],
+      "expl": "Row C, column A: **7**. The 2 is C→B — reading the neighbouring column is the classic slip. A [[distance matrix]] here is symmetric: C→A equals A→C."
+    },
+    {
+      "t": "taps",
+      "scenario": "CHAI",
+      "hint": "New route, five hostels. You're at C; A is already served. From C: A=2, B=6, D=5, E=9. **Tap Nearest Neighbour's next stop.**",
+      "items": [
+        { "txt": "🏠 A — just 2 away", "ok": false },
+        { "txt": "🏠 B — 6 away", "ok": false },
+        { "txt": "🏠 D — 5 away", "ok": true },
+        { "txt": "🏠 E — 9 away", "ok": false }
+      ],
+      "expl": "A at 2 is the bait — it's already visited, so [[Nearest Neighbour]] skips it and takes D at **5**. The rule: cheapest UNVISITED city, scanning the whole row every time."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each method. Same test every time: **does it grow a partial tour from nothing?**",
+      "buckets": ["constructive — builds up", "perturbative — tweaks a full tour"],
+      "items": [
+        { "txt": "🧱 Nearest Neighbour — adds the closest unvisited city, one hop at a time", "k": 0 },
+        { "txt": "✂️ 2-city exchange — swaps two cities inside a complete tour", "k": 1 },
+        { "txt": "🧱 Greedy — adds cheapest edges until a tour first exists", "k": 0 },
+        { "txt": "✂️ 3-edge exchange — cuts three edges of a complete tour and reconnects them", "k": 1 },
+        { "txt": "🧱 Savings — merges small loops until one tour remains", "k": 0 }
+      ],
+      "expl": "The test is what the method HOLDS: a [[constructive]] method holds a partial tour and stops the moment a full one exists; a [[perturbative]] method edits one complete tour. GA crossover fits neither — it needs TWO parent tours, and a later lesson picks it up."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q79"],
+      "q": "Which of the following are [[constructive]] methods?",
+      "opts": ["Search algorithm that uses 2-city exchange", "Genetic algorithm that uses single-point crossover", "Greedy Heuristic", "Nearest Neighbour Heuristic", "Savings Heuristic"],
+      "ans": [2, 3, 4],
+      "expl": "You just sorted these: NN, Greedy and Savings grow partial tours — constructive. The crossover GA and 2-city exchange are the planted traps: both start from complete tours, so neither is constructive. **Partial marking**: a missed correct or an extra wrong both cost — never spray."
+    },
+    {
+      "t": "worked",
+      "h": "The NN recipe",
+      "intro": "Fresh 4-city matrix: W–X **2**, W–Y **9**, W–Z **10**, X–Y **3**, X–Z **8**, Y–Z **4**. Build a [[Nearest Neighbour]] tour from W.",
+      "steps": [
+        {
+          "prompt": "At W the options are X=2, Y=9, Z=10. NN goes to —",
+          "opts": ["X — cheapest at 2", "Z — save the far one first"],
+          "ans": 0,
+          "reveal": "From the current city, always hop to the cheapest unvisited city — nothing else."
+        },
+        {
+          "prompt": "At X: W=2, Y=3, Z=8. Next —",
+          "opts": ["W — nearest at 2", "Y — nearest UNVISITED at 3"],
+          "ans": 1,
+          "reveal": "Visited cities are dead — skip W and scan the rest of the row."
+        },
+        {
+          "prompt": "Y→Z (4) uses up the cities. Tour cost =",
+          "opts": ["2+3+4 = 9", "2+3+4+10 = 19"],
+          "ans": 1,
+          "reveal": "A tour is a loop — always add the closing edge back to the start (Z–W = 10)."
+        },
+        {
+          "prompt": "Write the answer the exam way —",
+          "opts": ["W,X,Y,Z", "W,X,Y,Z,W"],
+          "ans": 0,
+          "reveal": "Path representation: each city once, comma-separated, no spaces — the return is implied."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q37"],
+      "q": "**6 cities** (matrix above). Start from city **E** and construct a tour using the [[Nearest Neighbour]] heuristic. Enter the [[path representation]] starting from E (comma list, no spaces).",
+      "ans": "E,C,D,B,F,A",
+      "hints": ["From E the cheapest row entry is C at 16", "At D: B=14 beats A=18 — scan the whole row"],
+      "expl": "E→C 16, C→D 26, D→B 14, B→F 60, F→A 40 — the recipe you just ran. At D the bait is A (18); B wins at **14**. Do not append E at the end."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q38"],
+      "q": "What is the cost of the tour generated by the [[Nearest Neighbour]] heuristic (your tour: **E,C,D,B,F,A**)?",
+      "ans": 229,
+      "expl": "16+26+14+60+40 = 156, then the [[closing edge]] A–E = 73 → **229**. **156** is the forgot-the-closing-edge trap. Six cities means six edges."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q18"],
+      "q": "**5 cities** (matrix above). Start from city **C** and build the [[Nearest Neighbour]] tour. Enter the [[path representation]] from C, in the order cities were added.",
+      "ans": "C,B,D,E,A",
+      "expl": "C→B 20, B→D 46, D→E 12, E→A 81 (forced) — **C,B,D,E,A**. Same recipe, new digits. The cheap grabs leave the two dearest edges, EA 81 and the closing AC 92, for last — the guess-slide failure, live."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q83"],
+      "q": "**5 cities** (matrix above). Use **D** as the starting city and build the [[Nearest Neighbour]] tour. Enter the [[path representation]] from D, in visiting order.",
+      "ans": "D,B,C,E,A",
+      "expl": "D→B 23, B→C 10, C→E 24, E→A 64. At B the bait is E (21) if you misread the row — BC = **10** is the cheapest edge in the whole matrix. No D at the end."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q134"],
+      "q": "**5 cities** (matrix above). Use **A** as the starting city and build the [[Nearest Neighbour]] tour. Enter the [[path representation]] from A, tracing cities as selected.",
+      "ans": "A,B,E,D,C",
+      "expl": "A→B 18, B→E 36, E→D 24, D→C 60 (forced). At B the bait is C (48) because C looked cheap from A — NN only reads the CURRENT row, and E at **36** wins."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q23"],
+      "q": "**5 cities** (matrix above). Build the [[Nearest Neighbour]] tour starting from city **A**. Enter the [[path representation]] in construction order.",
+      "ans": "A,D,E,C,B",
+      "expl": "A→D 28, D→E 22, E→C 32 — then B is stranded: C→B costs **82**, the biggest number in the matrix. Three cheap hops, one brutal forced leg. Remember this for the next question."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q25"],
+      "q": "A major drawback of the [[Nearest Neighbour]] heuristic for [[TSP]] is __________.",
+      "opts": ["it takes exponential computation time", "it cannot handle sparse graphs", "it often leaves a very long edge for the final return leg", "it often returns premature subtours"],
+      "ans": [2],
+      "expl": "You just paid C→B = 82 for exactly this reason: greed strands the awkward city till last. NN is fast — O(n²), not exponential. Premature [[subtour]]s are the Greedy heuristic's hazard, not NN's. **Partial marking**: extras cost, pick only this one."
+    },
+    {
+      "t": "contrast",
+      "hint": "Repeated NN: run NN from every one of N starts, keep the cheapest tour. **Tap the claim that's guaranteed.**",
+      "a": { "txt": "🏆 It must find the optimal tour — N tries can't miss", "ok": false },
+      "b": { "txt": "⏱️ It must finish — N bounded runs of N−1 hops each", "ok": true },
+      "expl": "N starts explore only N tours out of (N−1)!/2 — for 10 cities that's 10 of 181,440, so no optimality guarantee. But every run shrinks the unvisited set each hop, so it always terminates."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q25"],
+      "q": "**N** cities on the Euclidean plane. For each city, begin there and compute a [[Nearest Neighbour]] tour; from the resulting **N** tours select the cheapest. What can you conclude about the procedure?",
+      "opts": ["This procedure will always return the optimal TSP tour", "This procedure will not always return the optimal TSP tour", "This procedure may not always terminate", "This procedure will always terminate"],
+      "ans": [1, 3],
+      "expl": "Exactly the two claims you just separated: no optimality guarantee, guaranteed termination. The options come in contradictory pairs, so a valid answer picks exactly one from each pair. **Partial marking** — a stray third pick costs."
+    },
+    {
+      "t": "worked",
+      "h": "The Greedy (sorted-edge) recipe",
+      "intro": "Fresh matrix, edges pre-sorted: X–Y **3**, Y–Z **4**, X–Z **5**, W–X **6**, W–Z **7**, W–Y **9**. Build the tour edge by edge, cheapest first.",
+      "steps": [
+        {
+          "prompt": "Take XY (3) and YZ (4). May any city ever get a third edge?",
+          "opts": ["Yes, if it's cheap enough", "No — every city ends with exactly 2 tour edges"],
+          "ans": 1,
+          "reveal": "Degree rule: reject any edge that would give a city degree 3."
+        },
+        {
+          "prompt": "Next cheapest is XZ (5). With the path X–Y–Z built, XZ is —",
+          "opts": ["added — it's the cheapest left", "rejected — it closes a 3-city loop without W"],
+          "ans": 1,
+          "reveal": "Subtour rule: no cycle may close until ALL cities are on it."
+        },
+        {
+          "prompt": "Add WX (6). The last edge WZ (7) closes a loop — verdict?",
+          "opts": ["accept — the cycle now contains all 4 cities", "reject — cycles are always banned"],
+          "ans": 0,
+          "reveal": "The one legal cycle is the final one through every city; tour = W,X,Y,Z at 3+4+6+7 = 20."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q20"],
+      "q": "Same **5-city** matrix (sorted edges above). Construct a tour using the [[Greedy heuristic]]. Enter the [[path representation]] starting from city **C**.",
+      "ans": "C,D,E,A,B",
+      "accept": ["C,B,A,E,D"],
+      "expl": "Accept DE 12, BC 20, CD 28; reject AD, BD, CE on [[degree]]; accept AB 58, close with AE 81. The cycle A–B–C–D–E read from C: **C,D,E,A,B** (reverse C,B,A,E,D names the same tour). Greedy never touches the dreaded AC = 92."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q85"],
+      "q": "Same **5-city** matrix (sorted edges above). Construct the [[Greedy heuristic]] tour. Enter the [[path representation]] starting from city **D**.",
+      "ans": "D,C,B,E,A",
+      "accept": ["D,A,E,B,C"],
+      "expl": "BC 10 and BE 21 go in; BD 23 dies on B's [[degree]]; CE 24 dies as a 3-city [[subtour]] — the planted trap; then CD 35, AE 64, AD 80 finish it. From D: **D,C,B,E,A** (reversed D,A,E,B,C is the same tour)."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q21"],
+      "q": "**5 cities**, sorted edge list above. Construct the [[Greedy heuristic]] tour. Enter the [[path representation]] starting from **A**.",
+      "ans": "A,B,C,D,E",
+      "accept": ["A,E,D,C,B"],
+      "expl": "DE 12 and CD 18 go in; CE 24 closes a 3-city [[subtour]] — reject; BD 30 dies on D's degree; BC 42 goes in; BE 54 closes B–C–D–E without A — reject; AE 66 goes in and AB 96 closes all five. **A,B,C,D,E** (reverse A,E,D,C,B, same tour), cost 234."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q39"],
+      "q": "The **6-city** matrix, sorted edges above. Construct the [[Greedy heuristic]] tour. Enter the [[path representation]] starting from city **E**.",
+      "ans": "E,F,B,D,A,C",
+      "accept": ["E,C,A,D,B,F"],
+      "expl": "Accepted: BD 14, CE 16, AD 18, AC 32, BF 60, EF 84; CD 26 dies on D's [[degree]]. The forced closer is EF = **84**, the dearest edge in the whole matrix — greedy's early bargains buy a ruinous ending. Walk from E: **E,C,A,D,B,F**, or reversed E,F,B,D,A,C."
+    },
+    {
+      "t": "worked",
+      "h": "The Savings recipe",
+      "intro": "Fresh matrix, base city **N**: N–P **10**, N–Q **12**, N–R **14**, P–Q **20**, P–R **9**, Q–R **8**. Savings starts with an out-and-back loop N–x–N for every other city.",
+      "steps": [
+        {
+          "prompt": "Merge Q and R into one loop N–Q–R–N: you drop one N–Q leg and one N–R leg, and add Q–R. Saving =",
+          "opts": ["12 + 14 − 8 = 18", "8 − 12 − 14 = −18"],
+          "ans": 0,
+          "reveal": "S(a,b) = C(n,a) + C(n,b) − C(a,b): two base legs gained, one direct link paid."
+        },
+        {
+          "prompt": "All savings: QR 18, PR 15, PQ 2. Which merge happens first?",
+          "opts": ["QR — biggest saving first", "PQ — smallest number first, like Greedy"],
+          "ans": 0,
+          "reveal": "Savings sorts DESCENDING — the largest feasible saving merges next."
+        },
+        {
+          "prompt": "After QR then PR, the chain Q–R–P holds every non-base city. Merges used for 4 cities:",
+          "opts": ["2 — that's N−2, stop", "3 — one per city"],
+          "ans": 0,
+          "reveal": "N−1 starting loops, minus one loop per merge → exactly N−2 merges."
+        },
+        {
+          "prompt": "Tour = N,Q,R,P. Its cost is —",
+          "opts": ["12+8+9+10 = 39", "12+8+9 = 29"],
+          "ans": 0,
+          "reveal": "Both loose ends keep their base edges — N–Q out, P–N home."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q135"],
+      "q": "Matrix above, **5 cities**. Use **A** as the [[fulcrum]] and run the [[Savings heuristic]]. Identify the new edge added in the **first merge** operation; enter the new edge and its [[saving]]. Format: XY,17",
+      "ans": "DE,120",
+      "accept": ["ED,120"],
+      "hints": ["S(i,j) = d(A,i) + d(A,j) − d(i,j), all six pairs", "D and E are far from A (90, 54) but close together (24)"],
+      "expl": "S(D,E) = 90 + 54 − 24 = **120**, the biggest of the six savings; runner-up is S(C,D) = 60. The sign-flipped formula makes every saving negative and crowns BC (0) instead — rank by computed saving, never by gut."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q136"],
+      "q": "Same matrix, [[fulcrum]] **A**. Run the [[Savings heuristic]] to the end. Enter the [[path representation]] of the Savings tour, starting from A.",
+      "ans": "A,B,E,D,C",
+      "accept": ["A,C,D,E,B"],
+      "expl": "Merge DE (120), then CD (60), then BE (36) — 5−2 = **3** merges and done; BD, CE, BC are infeasible by then. The chain C–D–E–B hangs off A: **A,C,D,E,B**, the same cycle as A,B,E,D,C reversed. Cost 168 either way."
+    },
+    {
+      "t": "build",
+      "hint": "Assemble the savings formula for base city n. **Tap chips in order.**",
+      "pre": "S(a,b) =",
+      "slots": 2,
+      "sep": " − ",
+      "bank": ["C(n,a) + C(n,b)", "C(a,b)", "2·C(a,b)", "C(a,n) − C(b,n)"],
+      "ans": ["C(n,a) + C(n,b)", "C(a,b)"],
+      "expl": "Drop the two base legs (gain C(n,a) + C(n,b)), pay the new direct link (lose C(a,b)). The reversed order is the exam's sign-flip distractor — it makes every saving negative. **2·C(a,b)** double-counts an edge inserted only once."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q22"],
+      "q": "Matrix above; [[fulcrum]] **A**. Complete the given savings list (two entries are **?**), then construct the Savings tour. Enter the [[path representation]] starting from A.",
+      "ans": "A,B,D,C,E",
+      "accept": ["A,E,C,D,B"],
+      "hints": ["Blanks: S(B,C) = 96+78−42, S(C,D) = 78+84−18", "Largest saving is BD = 150 — merge it first"],
+      "expl": "Blanks: BC = 132, CD = **144**. Descending: BD 150, CD 144, DE 138 (reject — D interior), BC 132 (reject — closes B–D–C), CE 120 accept. Chain B–D–C–E → **A,B,D,C,E** (reverse A,E,C,D,B), cost 234."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q24"],
+      "q": "Matrix above; base ([[fulcrum]]) city **A**. Complete the savings list (**BC** and **BD** are the blanks), then construct the Savings tour. Enter the [[path representation]] starting from A.",
+      "ans": "A,B,D,E,C",
+      "accept": ["A,C,E,D,B"],
+      "expl": "The blanks ARE the point: BD = 50+28−36 = **42** is the largest saving and merges first; BC = 4 is last. Then DE 36 and CE 34 build the chain B–D–E–C → **A,B,D,E,C** (reverse A,C,E,D,B), cost 176. Ordering only the four printed values is the trap."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q26"],
+      "q": "What is the core principle used in the [[Savings heuristic]] for [[TSP]]?",
+      "opts": ["Add the cheapest available edge to the tour", "Maximize the distance saved in merging two subtours", "Minimize the number of cities in each subtour", "Sort the cities by their distance from the base/fulcrum city"],
+      "ans": [1],
+      "expl": "Biggest feasible [[saving]] merges first — you lived it: BD (saving 42) beat DE (shortest edge, 22). 'Cheapest edge' is the Greedy heuristic, the planted confusion. **Partial marking**: one correct pick here, extras cost."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q27"],
+      "q": "The savings **S(a,b)** for two cities a and b relative to base/[[fulcrum]] city n is __________, where C(x,y) is the distance between cities x and y.",
+      "opts": ["C(a,b) - (C(n,a) + C(n,b))", "(C(n,a) + C(n,b)) - 2*C(a,b)", "(C(n,a) * C(n,b)) / C(a,b)", "(C(n,a) + C(n,b)) - C(a,b)"],
+      "ans": 3,
+      "why": {
+        "q": "Quick why-check — it's minus C(a,b) because:",
+        "opts": ["the direct link a–b is a new cost, paid once", "a–b is the longest edge"],
+        "ans": 0,
+        "txt": "exactly — two base legs saved, one direct link paid."
+      },
+      "expl": "You built this chip by chip: **(C(n,a) + C(n,b)) − C(a,b)**. The sign-flip (first option) is always ≤ 0 — a saving can't be negative under the [[triangle inequality]]. The 2*C(a,b) version double-counts the single inserted edge."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q24"],
+      "q": "Consider **N** cities on the Euclidean plane: how many **merge operations** are performed while constructing the Savings tour? Enter an expression.",
+      "ans": "N-2",
+      "expl": "N−1 starting loops, each merge removes exactly one, finish at 1 loop: (N−1)−1 = **N−2**. (N−1)(N−2)/2 counts the savings LIST entries, not the merges — the classic confusion. Every 5-city Savings run you just did finished in exactly 3 merges."
+    },
+    {
+      "t": "contrast",
+      "hint": "In a matrix: X–Z = 8 direct, but X–Y = 3 and Y–Z = 4. **Tap the verdict.**",
+      "a": { "txt": "📐 Euclidean — 8 is just a long edge", "ok": false },
+      "b": { "txt": "🚫 non-Euclidean — the detour 3+4 = 7 beats going direct", "ok": true },
+      "expl": "[[Euclidean TSP]] means every direct edge ≤ every detour: the [[triangle inequality]]. Here 8 > 7 breaks it. Equality — detour exactly equal to direct — still PASSES, because the rule is ≤, not <."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q22"],
+      "q": "The given [[TSP]] (matrix above) is a __________. (CAUTION: may require bull work.)",
+      "opts": ["Euclidean TSP", "non Euclidean TSP"],
+      "ans": 0,
+      "hints": ["Check all C(5,3) = 10 triples: longest side vs sum of other two", "B,D,E: 36 + 22 vs 58 — the razor's edge"],
+      "expl": "All **10** triples pass, so Euclidean — in this course that word means exactly this test: symmetric distances obeying the [[triangle inequality]]. The killer is B,D,E: 36 + 22 = 58 = BE exactly — equality passes because the rule is ≤, not <. Reading it as strict is the whole trap; the full solution covers a finer geometric caveat the exam does not test."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q19"],
+      "q": "Cost of the [[Nearest Neighbour]] tour **C,B,D,E,A** (matrix above)?",
+      "ans": 251,
+      "speed": true,
+      "expl": "20+46+12+81 = 159, plus the [[closing edge]] A–C = 92 → **251**. **159** is the no-closing-edge trap."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q84"],
+      "q": "Cost of the [[Nearest Neighbour]] tour **D,B,C,E,A** (matrix above)?",
+      "ans": 201,
+      "speed": true,
+      "expl": "23+10+24+64 = 121, plus closing A–D = 80 → **201**. The last two legs (144) outweigh the first three (57) — NN's signature. **121** forgets the closing edge."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q40"],
+      "q": "Cost of the [[Greedy heuristic]] tour **E,C,A,D,B,F** (matrix above)?",
+      "ans": 224,
+      "speed": true,
+      "expl": "16+32+18+14+60 = 140, plus closing F–E = 84 → **224**. Six cities, six edges — **140** dropped the closer, and 229 is NN's number, not Greedy's."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q21"],
+      "q": "Cost of the [[Greedy heuristic]] tour **C,D,E,A,B** (matrix above)?",
+      "ans": 199,
+      "speed": true,
+      "expl": "28+12+81+58 = 179, plus closing B–C = 20 → **199**. **179** is the no-closing-edge trap. Greedy dodges AC = 92 entirely — 52 cheaper than NN's 251 on this matrix."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q86"],
+      "q": "Cost of the [[Greedy heuristic]] tour **D,C,B,E,A** (matrix above)?",
+      "ans": 210,
+      "speed": true,
+      "expl": "35+10+21+64 = 130, plus closing A–D = 80 → **210**. Worse than NN's 201 on the same matrix — neither heuristic dominates. Don't add the rejected edges BD 23 or CE 24."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q137"],
+      "q": "Cost of the [[Savings heuristic]] tour **A,C,D,E,B** (matrix above)?",
+      "ans": 168,
+      "speed": true,
+      "expl": "30+60+24+36 = 150, plus closing B–A = 18 → **168**. Cross-check: star cost 2×192 = 384 minus savings 120+60+36 → 168. A–D = 90 never appears — deleting it was the whole point."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q23"],
+      "q": "Cost of the [[Savings heuristic]] tour **A,B,D,C,E** (matrix above)?",
+      "ans": 234,
+      "speed": true,
+      "expl": "96+30+18+24 = 168, plus closing E–A = 66 → **234**. Cross-check: star 648 minus savings 150+144+120 → 234. Same cost as Greedy's different tour here — equal cost never means equal tour."
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "id": "st-et-symbolic-execution-tdd",
+  "title": "Reach the abort, then pass the tests",
+  "sub": "path constraints · !helper flips · abort direction · TDD twins · policy boundary",
+  "marks": "10 marks/paper · asked in all 5 papers",
+  "glyph": "🎯",
+  "appearances": 10,
+  "terms": ["path constraint", "symbolic value", "symbolic store", "helper predicate", "TDD", "assertion", "user story", "boundary"],
+  "gloss": {
+    "symbolic execution": ["SYMBOLIC EXECUTION — running code on symbols instead of numbers", "Feed letters like x₀ in place of values; one symbolic run then stands for every input that takes the same branches."],
+    "symbolic value": ["SYMBOLIC VALUE — the letter standing for an input, e.g. x₀", "Instead of picking a number for x, call it x₀ and drag it through the code as algebra."],
+    "path constraint": ["PATH CONSTRAINT (PC) — the AND of every branch direction needed to reach a target line", "The exact condition on the inputs that walks execution to that line — the exam's answer format."],
+    "symbolic store": ["SYMBOLIC STORE — what each variable holds, written as a formula", "A map like k ↦ x₀² − 9. Assignments rewrite this map; they NEVER add a constraint."],
+    "helper predicate": ["HELPER PREDICATE — a small boolean method used inside a guard", "Like isEven(x) or isActive(s): inline its body first, then apply any ! sitting outside it."],
+    "negation": ["NEGATION — flipping a condition, boundary included", "¬(n > 0) is n ≤ 0 — the comparator flips AND the boundary switches sides. ¬(n = 0) is n ≠ 0."],
+    "TDD": ["TDD — TEST-DRIVEN DEVELOPMENT: tests first, code second", "The tests are written before the code; an implementation is judged by turning every assertion green."],
+    "assertion": ["ASSERTION — one input with its expected output, e.g. assertEquals(isValid(45), true)", "A single check inside the test. One failed assertion kills a candidate implementation."],
+    "user story": ["USER STORY — the requirement in plain words: the policy", "What the feature must do, e.g. 'shipping is free for orders of ₹500.00 or more'."],
+    "boundary": ["BOUNDARY — the edge value where the behaviour flips", "The 500.00 in 'free at 500.00 or more'. Inclusive or strict at the boundary is where candidates die."]
+  },
+  "scenarios": {
+    "SNIPB": "`boolean isSmall(int n) { return n < 4; }`\n`void scan(int x) {`\n`    int k = (x + 3) * (x - 3);`\n`    if (!isSmall(x)) {`\n`        if (k <= 12) {`\n`            abort();   // LINE-1`\n`        }`\n`    }`\n`}`",
+    "SNIPA": "`boolean isSmall(int n) { return n < 4; }`\n`void probe(int x) {`\n`    int k = (x + 3) * (x - 3);`\n`    if (!isSmall(x)) {`\n`        if (k <= 12) {`\n`            return;`\n`        }`\n`        abort();   // LINE-1`\n`    }`\n`}`",
+    "S15": "`boolean isPositive(int n) { return n > 0; }`\n`void verify(int x) {`\n`    int m = (x + 2) * (x - 2);`\n`    if (!isPositive(x)) {`\n`        if (m <= 20) {`\n`            abort();   // LINE-1`\n`        }`\n`    }`\n`}`",
+    "M68": "`boolean isEven(int n) { return n % 2 == 0; }`\n`void check(int x) {`\n`    int k = (x + 1) * (x - 1);`\n`    if (!isEven(x)) {`\n`        if (k <= 10) {`\n`            return;`\n`        }`\n`        abort();   // LINE-1`\n`    }`\n`}`",
+    "F58": "`boolean isOdd(int n) { return n % 2 != 0; }`\n`void check(int x) {`\n`    int k = (x + 1) * (x - 1);`\n`    if (!isOdd(x)) {`\n`        if (k < 10) {`\n`            return;`\n`        }`\n`        abort();   // LINE-1`\n`    }`\n`}`",
+    "JA13": "`boolean isEcoMode(int setting) { return setting == 0; }`\n`void controlHeat(int mode, int ambientTemp, int targetTemp) {`\n`    int gap = targetTemp - ambientTemp;`\n`    if (!isEcoMode(mode)) {`\n`        if (gap >= 3) {`\n`            abort();   // LINE-1`\n`        }`\n`    }`\n`}`",
+    "JF13": "`boolean isActive(int status) { return status == 1; }`\n`void monitorTemp(int s, int t) {`\n`    int projectedTemp = t + 15;`\n`    if (isActive(s)) {`\n`        if (projectedTemp < 100) {`\n`            return;`\n`        }`\n`        abort();   // LINE-1`\n`    }`\n`}`",
+    "TDDT": "Fresh [[TDD]] test — `isValid(marks)` for a quiz portal:\n`assertEquals(obj.isValid(10), true);`\n`assertEquals(obj.isValid(9), false);`\n`assertEquals(obj.isValid(61), false);`\n`assertEquals(obj.isValid(35), true);`\n`assertEquals(obj.isValid(60), true);`",
+    "M73": "[[TDD]] for a web portal where teachers evaluate assignments; a [[user story]] requires marks to be validated on submission. The JUnit test:\n`assertEquals(obj.isValid(45), true);`\n`assertEquals(obj.isValid(44), false);`\n`assertEquals(obj.isValid(101), false);`\n`assertEquals(obj.isValid(99), true);`\n`assertEquals(obj.isValid(100), true);`",
+    "F63": "Same portal [[user story]], new digits. The JUnit test:\n`assertEquals(obj.isValid(40), true);`\n`assertEquals(obj.isValid(30), false);`\n`assertEquals(obj.isValid(101), false);`\n`assertEquals(obj.isValid(99), true);`\n`assertEquals(obj.isValid(100), true);`",
+    "S16": "[[TDD]] for `TriangleType::type(a, b, c)` — identify the triangle from side lengths. The test:\n`assertEquals(obj.type(3, 4, 5), \"SCALENE\");`\n`assertEquals(obj.type(5, 5, 5), \"EQUILATERAL\");`\n`assertEquals(obj.type(5, 5, 8), \"ISOSCELES\");`\n`assertEquals(obj.type(0, 0, 0), \"INVALID\");`\n`assertEquals(obj.type(1, 2, 3), \"INVALID\");`\n`assertEquals(obj.type(0, 5, 5), \"INVALID\");`\n`assertEquals(obj.type(-1, 5, 5), \"INVALID\");`",
+    "JA18": "[[TDD]] for a retail billing system. Policy ([[user story]]): **shipping is free for orders of Rs. 500.00 or more**; any smaller total pays a flat fee. The JUnit test:\n`assertEquals(true, validator.isFreeShipping(500.00));`\n`assertEquals(true, validator.isFreeShipping(600.00));`\n`assertEquals(true, validator.isFreeShipping(500.01));`\n`assertEquals(false, validator.isFreeShipping(499.99));`\n`assertEquals(false, validator.isFreeShipping(0.00));`",
+    "JF18": "[[TDD]] for a retail management system: a store manager applies a **percentage discount**, validated on entry against an operational range ([[user story]]). The JUnit test:\n`assertEquals(validator.isValid(0), true);`\n`assertEquals(validator.isValid(50), true);`\n`assertEquals(validator.isValid(75), true);`\n`assertEquals(validator.isValid(-1), false);`\n`assertEquals(validator.isValid(76), false);`"
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: the canteen app's policy says **free delivery for orders of ₹300.00 or more**. A friend's code grants free delivery when `total > 299.99` — and every sample test runs green. Is the code a correct implementation?",
+      "opts": ["Yes — passing all the tests is what correct means", "No — the boundary sits in the wrong place"],
+      "ans": 1,
+      "expl": "A total of ₹299.995 would sneak free delivery: the code's boundary is 299.99, the policy's is 300.00 — tests only SAMPLE the rule, they don't define it. The 2025 papers graded 'passes the tests'; the 2026 papers grade exactly this refinement. Park the doubt — the last act settles it."
+    },
+    {
+      "t": "story",
+      "title": "Code becomes algebra",
+      "text": "The paper hands you code with a buried `abort()` and asks: which inputs reach it? Trying numbers one at a time is hopeless — so run the code ONCE on a letter. Feed x₀, the [[symbolic value]] of the input, and keep two records as you walk.\n\nAssignments touch only the [[symbolic store]]: `k = (x + 3) * (x - 3)` records k ↦ x₀² − 9. An assignment never adds a constraint. Branches do: every `if` on the way demands a direction, and each demand is ANDed onto the [[path constraint]].\n\nArrive at the abort() and the PC in your hand is the answer: the exact description of every input that lands there. Five papers, five marks, one recipe."
+    },
+    {
+      "t": "classify",
+      "hint": "A symbolic run walks these lines. Sort each: **adds a constraint, or only updates the store?**",
+      "buckets": ["adds a constraint", "updates the store only"],
+      "items": [
+        { "txt": "`int k = (x + 3) * (x - 3);`", "k": 1 },
+        { "txt": "`if (k > 12) {`", "k": 0 },
+        { "txt": "`int gap = high - low;`", "k": 1 },
+        { "txt": "`if (!isSmall(x)) {`", "k": 0 },
+        { "txt": "`k = k + 5;`", "k": 1 },
+        { "txt": "`if (x % 3 == 0) {`", "k": 0 }
+      ],
+      "expl": "Only branches constrain — an `if` demands a direction, so it writes on the [[path constraint]]. Assignments, however ugly the algebra, just rewrite the [[symbolic store]]: k ↦ x₀² − 9, gap ↦ h₀ − l₀. The exam's wrong options love promoting `k = (x + 3) * (x - 3)` into a constraint — it never is."
+    },
+    {
+      "t": "worked",
+      "h": "First full walk",
+      "scenario": "SNIPB",
+      "render": "math",
+      "intro": "Fresh code above; x₀ is the [[symbolic value]] of x. Build the [[path constraint]] that reaches LINE-1.",
+      "steps": [
+        {
+          "prompt": "`int k = (x + 3) * (x - 3);` — what lands on the record?",
+          "opts": ["store only: k ↦ x₀² − 9", "a constraint: x₀² − 9 > 0"],
+          "ans": 0,
+          "reveal": "Assignments never constrain. Multiply it out once — (x₀ + 3)(x₀ − 3) = x₀² − 9 — because the options print the expanded form."
+        },
+        {
+          "prompt": "Outer guard `!isSmall(x)`. Inline the [[helper predicate]]: isSmall(x₀) is x₀ < 4, so entering demands —",
+          "opts": ["x₀ ≥ 4 — the negation of x₀ < 4", "x₀ < 4 — as written inside the helper"],
+          "ans": 0,
+          "reveal": "Inline, THEN flip: ¬(x₀ < 4) is x₀ ≥ 4. The ! standing outside the helper is where marks die."
+        },
+        {
+          "prompt": "`abort()` sits INSIDE `if (k <= 12)`, so that guard must be —",
+          "opts": ["true: x₀² − 9 ≤ 12, substituting the store", "false: x₀² − 9 > 12"],
+          "ans": 0,
+          "reveal": "Target inside the block → take the guard true — and write it in x₀ via the store, never in k."
+        },
+        {
+          "prompt": "Two demands, one path. The PC is —",
+          "opts": ["(x₀ ≥ 4) ∧ (x₀² − 9 ≤ 12)", "(x₀ ≥ 4) ∨ (x₀² − 9 ≤ 12)"],
+          "ans": 0,
+          "reveal": "Nested ifs conjoin — BOTH must hold, so always ∧. Sanity: x₀ = 4 gives 16 − 9 = 7 ≤ 12 → aborts."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "scenario": "SNIPB",
+      "hint": "A friend claims PC = (x₀ ≥ 4) ∨ (x₀² − 9 ≤ 12). **Tap the input that satisfies the ∨ yet never reaches LINE-1.**",
+      "a": { "txt": "x = 2", "ok": true },
+      "b": { "txt": "x = 4", "ok": false },
+      "expl": "x = 2: the first side fails but 4 − 9 = −5 ≤ 12 satisfies the ∨ — yet isSmall(2) is true, the outer if never opens, no abort. One true side is enough for ∨, but the path needs BOTH guards: that's why every paper's ∨ option is wrong on sight. x = 4 satisfies both conjuncts and genuinely aborts — it exposes nothing."
+    },
+    {
+      "t": "story",
+      "title": "Two places marks die",
+      "text": "Every sitting reruns that recipe with two traps rotated in.\n\nTrap one: the [[helper predicate]] wears a `!`. `!isOdd(x)` is not 'odd, roughly' — inline the helper (n % 2 ≠ 0), then flip: x₀ % 2 = 0. EVEN. And [[negation]] must keep boundaries honest: ¬(n > 0) is n ≤ 0 — the papers plant < 0 and ≥ 0 as near-miss options.\n\nTrap two: geometry. Where exactly does `abort()` sit? INSIDE the inner if → take that guard true. AFTER an inner if that returns → the return must not fire, so the guard joins the PC negated. Same code shape, opposite conjunct — read the geometry before the algebra."
+    },
+    {
+      "t": "contrast",
+      "hint": "`isHot(int t)` returns `t > 40`. The guard `if (!isHot(t))` is taken; t₀ symbolic. **Tap what must hold.**",
+      "a": { "txt": "t₀ ≤ 40", "ok": true },
+      "b": { "txt": "t₀ < 40", "ok": false },
+      "expl": "¬(t₀ > 40) keeps the boundary: t₀ ≤ 40 — exactly 40 is not hot, so 40 ENTERS. t₀ < 40 evicts the boundary; t₀ ≥ 40 (the other planted flip) admits everything hot. The Sep paper grades this exact move on a positivity helper — with the strict and reversed mis-flips printed right beside the key."
+    },
+    {
+      "t": "taps",
+      "hint": "`isEven(n)`: `n % 2 == 0` · `isOdd(n)`: `n % 2 != 0`. **Tap every guard that demands an EVEN x₀** when taken.",
+      "items": [
+        { "txt": "`if (!isOdd(x))`", "ok": true },
+        { "txt": "`if (isEven(x))`", "ok": true },
+        { "txt": "`if (!isEven(x))`", "ok": false },
+        { "txt": "`if (isOdd(x))`", "ok": false }
+      ],
+      "expl": "`!isOdd` is a double flip: isOdd says n % 2 ≠ 0, and the outer `!` folds it back to = 0 — EVEN. A whole May question hides in that one flip; read isOdd without the `!` and you pick the odd-∧ option, a path that never enters the outer if. `!isEven`, symmetrically, demands odd."
+    },
+    {
+      "t": "worked",
+      "h": "Abort below a return",
+      "scenario": "SNIPA",
+      "render": "math",
+      "intro": "Same fresh code — but abort() has moved BELOW a return-guard. Rebuild the [[path constraint]] for LINE-1.",
+      "steps": [
+        {
+          "prompt": "Outer guard unchanged — `!isSmall(x)` still demands —",
+          "opts": ["x₀ ≥ 4, exactly as before", "x₀ < 4 this time"],
+          "ans": 0,
+          "reveal": "The store (k ↦ x₀² − 9) and the outer conjunct don't care where abort sits."
+        },
+        {
+          "prompt": "To reach LINE-1, the inner `if (k <= 12) return;` must —",
+          "opts": ["NOT fire: demand x₀² − 9 > 12", "fire: demand x₀² − 9 ≤ 12"],
+          "ans": 0,
+          "reveal": "abort() stands AFTER the guarded return — the guard joins the PC negated. Inside the if, it would join true; geometry decides."
+        },
+        {
+          "prompt": "PC = (x₀ ≥ 4) ∧ (x₀² − 9 > 12). A sanity input that aborts —",
+          "opts": ["x = 5: 25 − 9 = 16 > 12 ✓", "x = 4: 16 − 9 = 7 > 12 ✓"],
+          "ans": 0,
+          "reveal": "Always spend ten seconds on one concrete number: x = 5 rides both conjuncts to LINE-1; x = 4 gives 7 and returns early."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "scenario": "SNIPA",
+      "render": "text",
+      "multi": false,
+      "hint": "A student derived the PC for `probe` like this. **Tap the wrong step.**",
+      "pre": "steps:",
+      "chunks": [
+        { "txt": "store: k ↦ x₀² − 9", "ok": false },
+        { "txt": "outer: x₀ ≥ 4", "ok": false },
+        { "txt": "inner: x₀² − 9 ≤ 12", "ok": true },
+        { "txt": "conjoin with ∧", "ok": false }
+      ],
+      "expl": "The inner guard was taken TRUE — but a fired return never reaches LINE-1; the demand is x₀² − 9 > 12. That ≤/> flip is the early-return distractor printed beside every key in this family. Store, negated helper and ∧ were all sound."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q15"],
+      "scenario": "S15",
+      "q": "x₀ is the [[symbolic value]] of x in `void verify(int x)`. Which [[path constraint]] reaches the `abort()` call at LINE-1?",
+      "opts": [
+        "$(x_0 > 0) \\land (x_0 \\cdot x_0 - 2 > 20)$",
+        "$(x_0 \\ge 0) \\land (x_0 \\cdot x_0 - 4 > 20)$",
+        "$(x_0 \\le 0) \\land (x_0 \\cdot x_0 - 4 \\le 20)$",
+        "$(x_0 < 0) \\land (x_0 \\cdot x_0 - 4 > 20)$"
+      ],
+      "ans": 2,
+      "hints": ["¬(x₀ > 0) keeps zero inside: **x₀ ≤ 0**.", "abort() sits **inside** `if (m <= 20)` — take it true."],
+      "expl": "Inline and flip: ¬(x₀ > 0) is x₀ ≤ 0; abort() is INSIDE the inner if, so the store substitutes m ↦ x₀² − 4 and the guard joins true: (x₀ ≤ 0) ∧ (x₀² − 4 ≤ 20) — x = 0 or x = −4 lands on it. The ≥ 0 and < 0 options are the two planted mis-flips (one admits positives, one evicts zero), and every > 20 option is the branch that skips the abort. The − 2 option even miscomputes the store: (x + 2)(x − 2) = x₀² − 4."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q68"],
+      "scenario": "M68",
+      "q": "x₀ is the [[symbolic value]] of x in `void check(int x)`. Which [[path constraint]] reaches the `abort()` call at LINE-1?",
+      "opts": [
+        "$(x_0 \\% 2 = 0) \\land (x_0 \\cdot x_0 - 1 \\le 10)$",
+        "$(x_0 \\% 2 \\ne 0) \\land (x_0 \\cdot x_0 - 1 \\le 10)$",
+        "$(x_0 \\% 2 \\ne 0) \\land (x_0 \\cdot x_0 - 1 > 10)$",
+        "$(x_0 \\% 2 = 0) \\land (x_0 \\cdot x_0 - 1 > 10)$"
+      ],
+      "ans": 2,
+      "hints": ["!isEven(x) demands **odd**: x₀ % 2 ≠ 0.", "abort() sits **after** the return-guard — negate k ≤ 10."],
+      "expl": "!isEven(x) demands odd, and abort() stands below `if (k <= 10) return;`, so the guard flips: x₀² − 1 > 10. Sanity: x = 5 → odd, 24 > 10, aborts; x = 3 → 8 ≤ 10 returns early — that early-return path is the odd-∧-≤ distractor. Both even options never enter the outer if at all."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-fn-q58"],
+      "scenario": "F58",
+      "q": "Same shape, one helper letter different: x₀ is the [[symbolic value]] of x. Which [[path constraint]] reaches the `abort()` at LINE-1?",
+      "opts": [
+        "$(x_0 \\% 2 = 0) \\land (x_0 \\cdot x_0 - 1 < 10)$",
+        "$(x_0 \\% 2 \\ne 0) \\land (x_0 \\cdot x_0 - 1 \\ge 10)$",
+        "$(x_0 \\% 2 = 0) \\land (x_0 \\cdot x_0 - 1 \\ge 10)$",
+        "$(x_0 \\% 2 \\ne 0) \\land (x_0 \\cdot x_0 - 1 < 10)$"
+      ],
+      "ans": 2,
+      "hints": ["Double flip: **!isOdd means EVEN**.", "Return-guard `k < 10` negates to k ≥ 10 — boundary kept."],
+      "expl": "The rotated trap: !isOdd(x) is a double [[negation]] — EVEN, x₀ % 2 = 0 — and ¬(k < 10) is k ≥ 10, boundary kept. Sanity: x = 4 → even, 15 ≥ 10, aborts; x = 5 is odd and never enters, which is exactly the odd-∧ distractor built by reading isOdd without its !. Same recipe as the AN paper, opposite parity."
+    },
+    {
+      "t": "contrast",
+      "hint": "`isTurbo(int m)` returns `m == 2`. The guard `if (!isTurbo(m))` is taken; m₀ symbolic. **Tap the demand.**",
+      "a": { "txt": "m₀ ≠ 2", "ok": true },
+      "b": { "txt": "m₀ = 2", "ok": false },
+      "expl": "Inline: isTurbo(m₀) is m₀ = 2; the outer `!` flips it to m₀ ≠ 2. Equality negates to ≠ — nothing subtler — and reading the helper while ignoring the `!` gives the = version, the planted first conjunct in the next question. Watch for helpers that return a comparison with ==."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q13"],
+      "scenario": "JA13",
+      "q": "m₀, a₀ and t₀ are the [[symbolic value]]s of `mode`, `ambientTemp` and `targetTemp` in `controlHeat`. Which [[path constraint]] reaches the `abort()` call at LINE-1?",
+      "opts": [
+        "$(m_0 = 0) \\land (t_0 - a_0 \\ge 3)$",
+        "$(m_0 \\ne 0) \\land (t_0 - a_0 < 3)$",
+        "$(m_0 \\ne 0) \\land (t_0 - a_0 \\ge 3)$",
+        "$(m_0 \\ne 0) \\lor (t_0 - a_0 \\ge 3)$"
+      ],
+      "ans": 2,
+      "hints": ["`gap` is DERIVED — the store rewrites it: gap ↦ **t₀ − a₀**.", "abort() is **inside** `if (gap >= 3)` — take it true."],
+      "expl": "Three symbols, same recipe: !isEcoMode flips setting == 0 to m₀ ≠ 0, and gap is not an input — the store rewrites it, so the inner guard joins true as t₀ − a₀ ≥ 3. m₀ = 0 is eco mode ON (the outer if never opens); < 3 is the skip path; and the ∨ option admits m₀ = 0 with a huge gap, which never aborts. Nested ifs conjoin — always ∧."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q13"],
+      "scenario": "JF13",
+      "q": "s₀ and t₀ are the [[symbolic value]]s of s and t in `void monitorTemp(int s, int t)`. Which [[path constraint]] reaches the `abort()` call at LINE-1?",
+      "opts": [
+        "$(s_0 = 1) \\land (t_0 + 15 < 100)$",
+        "$(s_0 \\ne 1) \\land (t_0 + 15 \\ge 100)$",
+        "$(s_0 = 1) \\land (t_0 + 15 \\ge 100)$",
+        "$(s_0 = 1) \\lor (t_0 + 15 \\ge 100)$"
+      ],
+      "ans": 2,
+      "hints": ["No ! this time — `if (isActive(s))` goes in **as-is**: s₀ = 1.", "abort() sits **after** the return-guard: negate < 100."],
+      "expl": "The rotation: no negation on the outer guard — isActive(s) joins as written, s₀ = 1; flipping it to s₀ ≠ 1 out of habit skips the whole block. The inner `if (projectedTemp < 100) return;` stands before abort(), so it must NOT fire: t₀ + 15 ≥ 100, i.e. t₀ ≥ 85. The < 100 option is the early-return path, and the ∨ admits s₀ = 1 with t₀ = 0 — a run that returns without aborting.",
+      "why": {
+        "q": "Why-check — the outer conjunct is s₀ = 1 (not ≠ 1) because:",
+        "opts": ["the guard carries no ! — it joins the PC as printed", "abort() always requires an equality"],
+        "ans": 0,
+        "txt": "read the guard as printed — flips happen only where a ! or a guarded return actually stands."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Now run it backwards",
+      "text": "So far the code came first and the inputs fell out. [[TDD]] flips the arrow: the tests are written FIRST, and code is judged by whether it turns them green.\n\nThe paper hands you a JUnit test — five [[assertion]]s, each an input with its expected answer — and four candidate bodies. The recipe is clerking: run EVERY candidate against EVERY assertion. One miss kills a candidate; every survivor gets keyed.\n\nThat's why these MSQs key TWO options: over the integers, `marks < 20` and `marks <= 19` accept exactly the same set — two spellings, one behaviour. Audit the boundary assertions first; interior points almost never decide anything."
+    },
+    {
+      "t": "worked",
+      "h": "Audition the candidates",
+      "scenario": "TDDT",
+      "render": "text",
+      "intro": "Fresh test above — the story is 'marks valid exactly from 10 to 60, both inclusive'. Audition three candidate bodies against all five [[assertion]]s.",
+      "steps": [
+        {
+          "prompt": "Candidate 1: `if (marks >= 60) return false; if (marks < 10) return false; return true;` — run marks = 60:",
+          "opts": ["false — but the test expects true: candidate dead", "true — 60 is in range"],
+          "ans": 0,
+          "reveal": "60 >= 60 fires the false arm; the assertion expected true. One miss kills — there is no partial credit inside a candidate."
+        },
+        {
+          "prompt": "Candidate 2: `if (marks < 10) return false; if (marks > 60) return false; return true;` — the five asserts give —",
+          "opts": ["all green: it accepts exactly [10, 60]", "a miss at marks = 10"],
+          "ans": 0,
+          "reveal": "10 fires neither guard → true ✓; 9 → false ✓; 61 → false ✓; 35 and 60 → true ✓. Survivor."
+        },
+        {
+          "prompt": "Candidate 3: `if (marks <= 9) return false; if (marks >= 61) return false; return true;` — versus candidate 2, over the integers it accepts —",
+          "opts": ["exactly the same set — both survive", "a set off by one at each end"],
+          "ans": 0,
+          "reveal": "marks <= 9 IS marks < 10; marks >= 61 IS marks > 60. Integer twins — this is why the paper keys two options at once."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "scenario": "TDDT",
+      "hint": "Candidate: `if (marks <= 9) return false; return true;`. **Tap the one assertion that kills it.**",
+      "items": [
+        { "txt": "isValid(10) → expect true", "ok": false },
+        { "txt": "isValid(9) → expect false", "ok": false },
+        { "txt": "isValid(61) → expect false", "ok": true },
+        { "txt": "isValid(35) → expect true", "ok": false },
+        { "txt": "isValid(60) → expect true", "ok": false }
+      ],
+      "expl": "61 <= 9 is false, so the body returns true — the test demanded false: dead at the missing upper bound. Every other input answers correctly, which is the trap's charm: a candidate can be four-fifths green and still worthless. The papers plant one no-upper-bound candidate in nearly every sitting."
+    },
+    {
+      "t": "compare",
+      "q": "Over the **integers**, the set of marks accepted by `marks < 20` versus the set accepted by `marks <= 19`:",
+      "a": "`marks < 20`",
+      "b": "`marks <= 19`",
+      "ans": "=",
+      "expl": "Integers have no 19.5: below-20 and at-most-19 are one set — two spellings, one behaviour, and the TDD MSQs key both spellings at once. On doubles the two would differ (19.5 passes the first, fails the second) — hold that thought for the final act."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q73"],
+      "scenario": "M73",
+      "q": "Which of the following are the appropriate implementations of the [[user story]]? (Select all)",
+      "opts": [
+        "`if (marks <= 44) return false; else if (marks >= 101) return false; else return true;`",
+        "`if (marks < 45) return false; else if (marks > 100) return false; else return true;`",
+        "`if (marks <= 44) return false; else if (marks >= 100) return false; else return true;`",
+        "`if (marks <= 44) return false; else return true;`"
+      ],
+      "ans": [0, 1],
+      "hints": ["The asserts pin isValid to exactly **[45, 100]**.", "Integer twins: <= 44 ≡ < 45, >= 101 ≡ > 100."],
+      "expl": "The [[assertion]]s pin isValid to exactly [45, 100], and both survivors spell it: <= 44 / >= 101 and < 45 / > 100 are integer twins. The >= 100 body kills the [[boundary]] — isValid(100) returns false, expected true; the two-line body has no upper bound, so isValid(101) returns true. **Partial marking**: the twin you leave unticked costs as much as a wrong tick."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May FN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-fn-q63"],
+      "scenario": "F63",
+      "q": "Same recipe, new digits — which of the following are the appropriate implementations of the [[user story]]? (Select all)",
+      "opts": [
+        "`if (marks <= 39) return false; else return true;`",
+        "`if (marks < 40) return false; else if (marks > 100) return false; else return true;`",
+        "`if (marks <= 39) return false; else if (marks >= 101) return false; else return true;`",
+        "`if (marks <= 40) return false; else if (marks >= 100) return false; else return true;`"
+      ],
+      "ans": [1, 2],
+      "hints": ["Now the range is **[40, 100]** — check both boundaries.", "One candidate rejects 40 AND 100 — double poison."],
+      "expl": "Range [40, 100]: the twins are < 40 / > 100 and <= 39 / >= 101. The no-upper-bound body dies at isValid(101) → true, and the <= 40 / >= 100 body is double poison — it rejects 40 itself and rejects 100, failing both [[boundary]] asserts. **Partial marking**: tick exactly the twins, nothing else."
+    },
+    {
+      "t": "order",
+      "hint": "A triangle classifier returns one label per call. **Arrange the checks in the only safe order.**",
+      "items": [
+        "reject sides ≤ 0 and triangle-inequality failures → INVALID",
+        "a == b && b == c → EQUILATERAL",
+        "a == b || a == c || b == c → ISOSCELES",
+        "nothing matched → SCALENE"
+      ],
+      "render": "text",
+      "expl": "Equilateral must be asked BEFORE isosceles: (5, 5, 5) satisfies a == b, so an isosceles-first body answers ISOSCELES and dies on the equilateral assert. Validity goes first, or (0, 0, 0) gets classified as a shape. A body missing the equilateral rung entirely is the killer candidate in the next question."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q16"],
+      "scenario": "S16",
+      "q": "Which of the following are correct implementations of the method? (Select all)",
+      "opts": [
+        "`if (a+b<=c || a+c<=b || b+c<=a) return \"INVALID\"; if (a==b && b==c) return \"EQUILATERAL\"; if (a==b || a==c || b==c) return \"ISOSCELES\"; return \"SCALENE\";`",
+        "`if (a<=0 || b<=0 || c<=0) return \"INVALID\"; if (a+b<=c || a+c<=b || b+c<=a) return \"INVALID\"; if (a==b && b==c) return \"EQUILATERAL\"; if (a==b || a==c || b==c) return \"ISOSCELES\"; return \"SCALENE\";`",
+        "`if (a<=0 || b<=0 || c<=0) return \"INVALID\"; if (a+b<=c || a+c<=b || b+c<=a) return \"INVALID\"; if (a==b || a==c || b==c) return \"ISOSCELES\"; return \"SCALENE\";`",
+        "`if (a<=0 || b<=0 || c<=0) return \"INVALID\"; if (!(a+b>c && a+c>b && b+c>a)) return \"INVALID\"; int u = 3; if (a==b && b==c) u = 1; else if (a==b || a==c || b==c) u = 2; switch (u) { case 1: return \"EQUILATERAL\"; case 2: return \"ISOSCELES\"; default: return \"SCALENE\"; }`"
+      ],
+      "ans": [1, 3],
+      "hints": ["Trace (5, 5, 5) through each body — one of them **never says EQUILATERAL**.", "The !(… && …) guard is De Morgan's twin of the <= checks."],
+      "expl": "The killer is the missing EQUILATERAL rung: that body answers ISOSCELES for (5, 5, 5) — the swap you just ordered. The switch body is sound — its !(all sums greater) guard is De Morgan's twin of the <= checks, and every case returns. The keyed pair is the explicit-guard body and the switch body; the body with no sides-≤-0 guard actually passes all seven asserts too (a non-positive side always breaks the triangle inequality), yet the key excludes it — exam-intel: prefer candidates with the explicit side guard. **Partial marking** applies."
+    },
+    {
+      "t": "story",
+      "title": "Green tests, wrong program",
+      "text": "2025 asked: does the code pass the tests? The 2026 papers ask a sharper question: is the code an implementation of the [[user story]]?\n\nTests only SAMPLE the story. On money, five asserts cannot pin a [[boundary]]: a fraction of a rupee slips between 249.99 and 250.00, so a candidate can turn every assert green while holding its boundary in the wrong place — over-fitted to the sample, unfaithful to the policy.\n\nSo the refined recipe has two gates, in order. Gate 1: run the [[assertion]]s — any miss kills. Gate 2: read the policy sentence — 'X or more', 'from this to that' — and demand the code's boundary sit exactly there, inclusive where the words are inclusive."
+    },
+    {
+      "t": "contrast",
+      "hint": "Policy: **free delivery for orders of ₹250.00 or more.** Both candidates pass all five sample asserts. Tap the appropriate implementation.",
+      "a": { "txt": "`return total >= 250.0;`", "ok": true },
+      "b": { "txt": "`if (total > 249.99) return true; return false;`", "ok": false },
+      "expl": "> 249.99 turns the same asserts green, but its [[boundary]] lives at 249.99: a total of ₹249.995 gets free delivery the policy never promised. >= 250.0 is the policy sentence — 'or more' — verbatim in code. Gate 1 cannot separate them; gate 2 does."
+    },
+    {
+      "t": "classify",
+      "hint": "Same ₹250.00-or-more policy; sample asserts at 250.00, 300.00, 250.01, 249.99, 0.00. **Sort each candidate.**",
+      "buckets": ["encodes the policy", "passes tests, wrong boundary", "fails a test"],
+      "items": [
+        { "txt": "`return total >= 250.0;`", "k": 0 },
+        { "txt": "`if (total < 250.0) return false; return true;`", "k": 0 },
+        { "txt": "`return total > 249.99;`", "k": 1 },
+        { "txt": "`return total > 250.0;`", "k": 2 }
+      ],
+      "expl": "!(total < 250.0) is total >= 250.0 — same policy, different spelling, BOTH keyed. > 249.99 survives every assert but moves the [[boundary]] (₹249.995 leaks through) — the 2026 papers exclude it. > 250.0 is strict where the story says inclusive: it rejects 250.00 and dies at the very first assert."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan AN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q18"],
+      "scenario": "JA18",
+      "q": "Which of the following are the appropriate implementations of the `isFreeShipping` method in the `ShippingValidator` class? (Select all)",
+      "opts": [
+        "`return total >= 500.0;`",
+        "`if (total > 499.99) { return true; } return false;`",
+        "`return total > 500.0;`",
+        "`if (total < 500.0) return false; return true;`"
+      ],
+      "ans": [0, 3],
+      "hints": ["Gate 1: strict > 500.0 already fails the **500.00** assert.", "Gate 2: which boundary does > 499.99 actually encode?"],
+      "expl": "Gate 1: strict > 500.0 rejects the 500.00 [[boundary]] and dies on the first assert. Gate 2: > 499.99 passes all five yet plants the boundary at 499.99 — ₹499.995 would ship free against the policy — so 2026 excludes it as over-fitted to the sample. The keyed pair are twins: !(total < 500.0) ≡ total >= 500.0, the [[user story]]'s 'or more' verbatim. **Partial marking**: ticking the 499.99 body costs exactly what missing a twin costs."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q18"],
+      "scenario": "JF18",
+      "q": "Which of the following are the appropriate implementations of the `isValid` method in the `DiscountValidator` class? (Select all)",
+      "opts": [
+        "`return discount <= 75;`",
+        "`return discount >= 0 && discount <= 75;`",
+        "`if (discount > 0 && discount < 75) return true; return false;`",
+        "`if (discount < 0) return false; if (discount > 75) return false; return true;`"
+      ],
+      "ans": [1, 3],
+      "hints": ["The asserts fix the range at **[0, 75] inclusive** — 0 and 75 must be accepted.", "One body has no lower bound: run isValid(−1) through it."],
+      "expl": "The [[assertion]]s fix [0, 75] inclusive. The bound-less `<= 75` answers true for −1, and the strict `> 0 && < 75` rejects BOTH [[boundary]] asserts — 0 and 75 must be accepted. The keyed pair are twins once more: one AND-form, one guard-clause form of 0 ≤ discount ≤ 75. **Partial marking**: both twins or bleed."
+    }
+  ]
+}

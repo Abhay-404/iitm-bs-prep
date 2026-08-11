@@ -1,0 +1,256 @@
+{
+  "id": "se-et-teams-roles-tools",
+  "title": "The company around the code",
+  "sub": "marketing · sales · support · tool categories · documentation",
+  "marks": "40 marks total · asked in all 5 papers",
+  "glyph": "🏢",
+  "appearances": 11,
+  "terms": ["marketing team", "sales team", "support team", "ethics and policy specialists", "development tool", "project management tool", "knowledge sharing tool", "knowledge documentation"],
+  "gloss": {
+    "marketing team": ["MARKETING TEAM — finds who the customer is and what they'd pay for", "They study the market, competitors and demand BEFORE any code is written."],
+    "sales team": ["SALES TEAM — sells to the users marketing identified", "They demo, negotiate and close deals — and carry buyer objections back inside."],
+    "support team": ["SUPPORT TEAM — the first line for customer problems", "They answer with FAQs and scripted responses, and escalate to engineers when those fail."],
+    "ethics and policy specialists": ["ETHICS & POLICY SPECIALISTS — check the company against the law", "They certify that policies — like a privacy policy — actually satisfy regulations."],
+    "development tool": ["DEVELOPMENT TOOL — anything used to write, build or debug code", "IDEs, compilers, debuggers — the tools in a programmer's own hands."],
+    "project management tool": ["PROJECT MANAGEMENT TOOL — tracks who is doing what, and how far along", "Boards like JIRA or Trello: big-picture roadmap plus detailed task view, for the whole team."],
+    "knowledge sharing tool": ["KNOWLEDGE SHARING TOOL — stores information so others can find it later", "Wikis, Confluence, Stack Overflow — answers that outlive the conversation."],
+    "communication tool": ["COMMUNICATION TOOL — real-time team talk", "Slack, email, video calls — fast, but the talk fades and is hard to search."],
+    "IDE": ["IDE — Integrated Development Environment", "An editor that UNDERSTANDS your project: rename everywhere, find every use, debug — VS Code, IntelliJ."],
+    "issue tracker": ["ISSUE TRACKER — a searchable list of tasks, bugs and their discussions", "JIRA, GitHub Issues: each ticket can link a change to the reason it was made."],
+    "knowledge documentation": ["KNOWLEDGE DOCUMENTATION — writing down WHY, not just what", "Design notes and decision records, so reasoning survives after its author leaves."],
+    "version control": ["VERSION CONTROL — records every change to the code", "Git shows WHAT changed, when, and by whom — never WHY."],
+    "Stack Overflow": ["STACK OVERFLOW — the public programming Q&A site", "Ask once; experienced developers answer, votes rank the answers, and everything stays searchable."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The people who never write code",
+      "text": "A food-delivery app didn't start with code. Someone first asked: *who* orders food online, and what would make them switch apps? That person was not an engineer.\n\nA software company splits its outward faces. The [[marketing team]] finds the customers and what they value — **before** development begins. The [[sales team]] sells to exactly the people marketing identified, and carries buyer objections back inside. The [[support team]] is the first line when a user hits trouble — FAQs, scripts, escalation. And when the law is involved — a privacy policy, a regulation — [[ethics and policy specialists]] own the answer.\n\nThe exam hands you a task and four teams. This act trains one reflex: give every task to its owner."
+    },
+    {
+      "t": "contrast",
+      "hint": "A new payments app. One of these tasks belongs to the [[sales team]]. **Tap it.**",
+      "a": { "txt": "📊 survey 2,000 shopkeepers to find who would pay for the app", "ok": false },
+      "b": { "txt": "🤝 demo the app to a shopkeeper and negotiate the contract", "ok": true },
+      "expl": "Marketing **identifies** the market — surveys, competitor studies, demand sizing. Sales **closes the deal** with the users marketing found. Every paper plants one team as the other."
+    },
+    {
+      "t": "classify",
+      "hint": "Six tasks, three teams. One test each time: **find them, sell to them, or fix their problem?**",
+      "buckets": ["marketing", "sales", "support"],
+      "items": [
+        { "txt": "🔍 study competitor apps before development starts", "k": 0 },
+        { "txt": "🤝 negotiate a renewal with an existing customer", "k": 1 },
+        { "txt": "📞 answer a user's ticket with a scripted FAQ response", "k": 2 },
+        { "txt": "📈 run surveys to size market demand", "k": 0 },
+        { "txt": "🗣️ relay a lost deal's objections to the product team", "k": 1 },
+        { "txt": "⬆️ escalate a user's unsolved bug to engineering", "k": 2 }
+      ],
+      "expl": "Relaying objections is **sales** — they talk to buyers daily and feed what they hear back inward; a real paper lists it as a correct sales task. Market research is marketing's, never sales'. FAQs, scripts and escalation are support's whole job."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q22"],
+      "q": "A software company is planning to launch a new product. **Before development begins**, the team needs to identify the **target audience** and understand what features would add the most value. Which team is primarily responsible for this task?",
+      "opts": ["Engineering Team", "Marketing Team", "Support Team", "Legal Team"],
+      "ans": 1,
+      "expl": "Pre-development + who-is-the-customer + what's-valuable = [[marketing team]]. Engineering builds *after* this is known; support only exists once there are users; legal says what is *permissible*, not what is *valuable*.",
+      "why": {
+        "q": "Quick why-check — it's marketing because the task is:",
+        "opts": ["outward-looking and before development", "technical and after release"],
+        "ans": 0,
+        "txt": "exactly — pre-development, market-facing questions always belong to marketing."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q3"],
+      "q": "A software company wants to build a new Seller Portal. **Before writing any code**, a team studies **competitors**, identifies what sellers **need**, and checks **market demand**. Which role is primarily responsible for this activity?",
+      "opts": ["Software Engineer", "Marketing Team", "Support Team", "Engineering Manager"],
+      "ans": 1,
+      "expl": "Same recipe, new scenario: competitors + needs + demand, before code = market research = [[marketing team]]. The engineering manager runs the *build* — staffing, schedule — not the market study."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Sep"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q27"],
+      "q": "Which of the following is/are the primary task(s) of the [[sales team]] in a software organization? (select all)",
+      "opts": [
+        "Conduct market research and look for opportunities in the market",
+        "Sell the product to users that the marketing team has identified",
+        "Resolving interpersonal conflict between engineers",
+        "Provide feedback to marketing, product, and design teams regarding the product, which engineers then address"
+      ],
+      "ans": [1, 3],
+      "expl": "Selling to the users marketing identified, and carrying buyer feedback inward — both are sales. Market research is **marketing's** (the selling option itself says 'marketing team has identified'). Conflict resolution belongs to the engineering manager, never sales. **Partial marking**: a missed correct or an extra wrong both cost."
+    },
+    {
+      "t": "contrast",
+      "hint": "Your app collects user data. One task belongs to the [[ethics and policy specialists]]. **Tap it.**",
+      "a": { "txt": "🔐 add encryption and a consent screen to the app", "ok": false },
+      "b": { "txt": "📜 check the privacy policy line-by-line against the data-protection law", "ok": true },
+      "expl": "Two different questions: 'does the **policy** satisfy the **law**?' — ethics and policy specialists. 'Does the **code** satisfy the policy?' — engineers. Engineers implement the controls; they don't certify the law."
+    },
+    {
+      "t": "classify",
+      "hint": "Swipe each task to its owner. One test: **a user's problem, or the law's demand?**",
+      "buckets": ["support team", "ethics & policy"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "📞 answer a customer's 'how do I reset my password?'", "k": 0 },
+        { "txt": "📜 certify that the privacy policy complies with GDPR", "k": 1 },
+        { "txt": "⬆️ escalate a bug that scripted replies couldn't fix", "k": 0 },
+        { "txt": "⚖️ set the data-retention rules a regulation demands", "k": 1 }
+      ],
+      "expl": "Support = first line for users: FAQs, scripts, escalation. Ethics & policy = the law: compliance, certification, regulatory rules. Neither team writes code."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q22"],
+      "q": "You are a software engineer on an e-commerce platform. A customer reports they cannot track their orders. The issue is passed to you **after initial attempts through basic FAQs and scripted responses failed**. Which team most likely handled the customer query first?",
+      "opts": ["Marketing team", "Support team", "Product management team", "Ethics and policy team"],
+      "ans": 1,
+      "expl": "FAQs + scripted responses + escalation path = [[support team]], the first line. Product management is the near-miss: it sees issues later as *patterns* on the roadmap, never as first responder to one ticket."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q35"],
+      "q": "A software company is preparing to launch a new product that **collects user data**. Who should be responsible for ensuring the company's **privacy policies comply with regulations**?",
+      "opts": ["Data Scientists", "Ethics and Policy Specialists", "Engineering Managers", "Support Team"],
+      "ans": 1,
+      "expl": "'Does the policy satisfy the law?' = [[ethics and policy specialists]]. Data scientists *use* the data and are themselves bound by the policy; engineering managers *implement* whatever controls the policy demands — downstream of the decision."
+    },
+    {
+      "t": "story",
+      "title": "A tool for every job",
+      "text": "The same company runs on tools — and the exam sorts them by **job**, never by logo.\n\n[[development tool]]s write, build and debug code: IDEs like VS Code and IntelliJ, compilers, debuggers. [[project management tool]]s — JIRA boards, Trello — show the whole team a big-picture roadmap AND per-task detail. [[communication tool]]s like Slack carry fast, fading talk. [[knowledge sharing tool]]s — wikis, [[Stack Overflow]] — store answers so the next person can find them.\n\nEvery question in this act describes a need: a stuck developer, a team tracking progress, a coder renaming a variable everywhere. Name the job, and the shelf names itself."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each tool by its **job**: build code, talk, or store knowledge?",
+      "buckets": ["development", "communication", "knowledge sharing"],
+      "items": [
+        { "txt": "💻 VS Code", "k": 0 },
+        { "txt": "💬 Slack", "k": 1 },
+        { "txt": "📚 Confluence wiki", "k": 2 },
+        { "txt": "🧠 IntelliJ IDEA", "k": 0 },
+        { "txt": "❓ Stack Overflow", "k": 2 },
+        { "txt": "🐞 a debugger", "k": 0 }
+      ],
+      "expl": "Stack Overflow is the plant: it *feels* like chat, but its answers are voted, archived and searchable — knowledge sharing. Slack talk fades; a wiki and a Q&A archive persist. IDEs and debuggers build code."
+    },
+    {
+      "t": "taps",
+      "hint": "One shelf left: the team adopts a JIRA board. **Tap every question the board itself can answer.**",
+      "items": [
+        { "txt": "🗺️ how much of the release is done overall?", "ok": true },
+        { "txt": "👤 who owns the login bug, and is it blocked?", "ok": true },
+        { "txt": "🐞 step through the crash to see where it fails", "ok": false },
+        { "txt": "💬 get a quick yes/no from a teammate right now", "ok": false },
+        { "txt": "📅 which tasks remain before Friday's demo?", "ok": true }
+      ],
+      "expl": "Zoom out to the roadmap, zoom in to one task's owner and blockers — both views, for the whole team: that is the [[project management tool]]'s whole job. Stepping through a crash is a [[development tool]]'s work; a fast yes/no is [[communication tool]] talk."
+    },
+    {
+      "t": "contrast",
+      "hint": "The whole team wants a **big-picture view AND a detailed view of progress**. Tap the tool that gives both.",
+      "a": { "txt": "🗂️ a board with a roadmap view plus per-task status, assignee and blockers", "ok": true },
+      "b": { "txt": "📜 the version-control log of every commit ever made", "ok": false },
+      "expl": "Progress at two zoom levels, visible to everyone = a [[project management tool]] (JIRA, Kanban + Gantt). The commit log is detailed but shows code changes, not plan-versus-progress — and non-developers can't read it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q7"],
+      "q": "A software organization wants to use a tool that enables **all team members** to get both a **big-picture view** and a **detailed view of progress**. What kind of tool can the organization use?",
+      "opts": ["Project management tools", "Development tools", "Knowledge-sharing tools", "None of these"],
+      "ans": 0,
+      "expl": "Progress + two zoom levels + the whole team = [[project management tool]]s (JIRA, Trello, Gantt/Kanban boards). Development tools *build* the software; knowledge-sharing tools store documents and decisions, not task status."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q23"],
+      "q": "What type of tool is an [[IDE]] (Integrated Development Environment) like IntelliJ IDEA or VS Code?",
+      "opts": ["Issue Tracking Tool", "Knowledge Sharing Tool", "Development Tool", "Communication Tool"],
+      "ans": 2,
+      "expl": "Editor + build + debug + refactoring = [[development tool]], full stop. Plugins may bolt on chat or ticket views, but the tool's own shelf is development."
+    },
+    {
+      "t": "taps",
+      "hint": "Ananya wants a smarter editor. **Tap every feature that needs the tool to UNDERSTAND the code**, not just its text.",
+      "items": [
+        { "txt": "✏️ rename a variable across every file in the project", "ok": true },
+        { "txt": "🔁 find-and-replace text in one open file", "ok": false },
+        { "txt": "🔎 list every place a function is called", "ok": true },
+        { "txt": "🎨 change the editor's font size", "ok": false },
+        { "txt": "🗂️ open several files in tabs", "ok": false }
+      ],
+      "expl": "Project-wide rename and find-all-references require the tool to *parse* symbols and scopes — the semantic features that define an [[IDE]]. Find-and-replace is the trap: blind text matching hits strings and comments and misses other files. Notepad and stock Vim stop at text."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q23"],
+      "q": "Ananya is developing a Python-based web application. She wants a tool that lets her **write code** and also helps with **syntax checking**, **renaming variables across the project**, and **locating function usage**. Which tool is most suitable for her?",
+      "opts": ["Notepad", "Vim", "Visual Studio Code", "Python interpreter"],
+      "ans": 2,
+      "expl": "Cross-project rename + find-all-references are semantic features — you just tapped them — and VS Code ships them out of the box. Vim is the runner-up trap: it *can* be configured IDE-like, but not as offered. The interpreter only *runs* code; Notepad is blind text."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q36"],
+      "q": "A junior developer is **stuck on a programming issue** and needs guidance. They prefer a platform where **experienced professionals provide solutions**, along with **links to additional learning resources**. Which platform should the developer use?",
+      "opts": ["Slack", "Stack Overflow", "GitHub Pages", "JIRA"],
+      "ans": 1,
+      "expl": "Public Q&A, expert answers ranked by votes, links to resources, searchable forever = [[Stack Overflow]]. Slack is your own team's fading chat; JIRA files work items; GitHub Pages *hosts* static websites — none of them answers a question."
+    },
+    {
+      "t": "story",
+      "title": "The knowledge that walks out the door",
+      "text": "An intern opens a strange function. Git says who wrote it, and when. Slack has a thread about it from 2021 — somewhere. The author left last year. Nobody can say **why** the function exists.\n\n[[version control]] records *what* changed — never why. The fix is [[knowledge documentation]] — write the decision where it is **tied to the artefact and searchable**: a ticket in the [[issue tracker]] linked to the commit, a design record in the wiki.\n\nTwo papers ask this story, from two angles. Both times the answer is: the why must be written down, somewhere findable."
+    },
+    {
+      "t": "contrast",
+      "hint": "The intern asks: *why* does `retryPayment()` exist? **Tap the record that can answer.**",
+      "a": { "txt": "📜 git log: 'commit a41f — added retryPayment(), 14 Mar 2022, by Priya'", "ok": false },
+      "b": { "txt": "🎫 ticket PAY-211, linked to commit a41f: the gateway-timeout bug, two options compared, one chosen", "ok": true },
+      "expl": "Git answers *what*, *when* and *who* — never *why*. The linked ticket carries the reasoning, tied to the code and searchable: that is [[knowledge documentation]] living in the [[issue tracker]]."
+    },
+    {
+      "t": "taps",
+      "hint": "A design decision must **outlive its author AND stay findable**. Tap every place that qualifies.",
+      "items": [
+        { "txt": "🎫 an issue-tracker ticket linked to the pull request", "ok": true },
+        { "txt": "💬 a Slack thread, kept forever by retention policy", "ok": false },
+        { "txt": "📚 a wiki design page linked from the README", "ok": true },
+        { "txt": "🧠 the senior engineer's memory", "ok": false },
+        { "txt": "📜 the commit diff itself", "ok": false }
+      ],
+      "expl": "The Slack plant: retention ≠ discoverability — the thread survives, but buried in noise and unlinked to the code. Memory leaves with the person; a diff shows the change, not the reason. Linked tickets and wiki pages are durable *and* searchable."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q21"],
+      "q": "While managing a growing codebase, your team uses GitHub, JIRA, and Slack. A new intern is onboarded and wants to know **why a certain function exists**. No documentation is available. Which practice could have prevented this gap?",
+      "opts": ["Using static code analyzers", "Archiving code decisions in issue trackers", "Keeping Slack messages forever", "Writing shorter functions"],
+      "ans": 1,
+      "expl": "Decisions archived in the [[issue tracker]] stay linked to the code and searchable — JIRA was already in use. 'Keeping Slack forever' is the planted near-miss you just met: retention is not discoverability. Analyzers and shorter functions improve the *what*, never the *why*."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q2"],
+      "q": "A developer wants to understand **why a function was written in a particular way**, but the original developer has **left the company**. The information is missing. Which best practice was ignored?",
+      "opts": ["Version control", "Knowledge documentation", "Code refactoring", "Development tools"],
+      "ans": 1,
+      "expl": "Same gap, other angle: [[version control]] was surely in place — it shows *what* changed, never *why*. Only [[knowledge documentation]] makes reasoning survive its author. Refactoring could even destroy the subtle behaviour the missing note was supposed to explain."
+    }
+  ]
+}

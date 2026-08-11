@@ -1,0 +1,232 @@
+{
+  "id": "cf-q2-portfolio-variance",
+  "title": "Risk refuses to average",
+  "sub": "σ²ₚ recipe · covariance vs correlation · the ceiling",
+  "marks": "21 marks bank-wide · asked in all 4 sittings",
+  "glyph": "🧺",
+  "appearances": 6,
+  "terms": ["portfolio", "variance", "standard deviation", "covariance", "correlation", "diversification"],
+  "gloss": {
+    "portfolio": ["PORTFOLIO — your money split across assets with weights w₁ + w₂ = 1", "The mix. w₁ = 0.6 means 60% of the money rides on asset 1."],
+    "variance": ["VARIANCE σ² — the square of the risk number; the formula's native output", "What the three-term recipe spits out FIRST. Take the square root only if σ is asked."],
+    "standard deviation": ["STANDARD DEVIATION σ — the risk number, in return units", "The √ of variance. This is the 'risk' the papers usually want — but not always."],
+    "covariance": ["COVARIANCE σ₁₂ — how the two returns move TOGETHER, in squared units", "Positive: they rise together. Zero: strangers. Negative: one zigs when the other zags."],
+    "correlation": ["CORRELATION ρ — covariance rescaled to live between −1 and +1", "A bare number. Dress it back up before use: σ₁₂ = ρ·σ₁·σ₂."],
+    "diversification": ["DIVERSIFICATION — the risk drop from mixing assets that aren't in lockstep", "Whenever ρ < 1, the portfolio's σ lands BELOW the plain weighted mix of the two σ's."],
+    "expected return": ["EXPECTED RETURN E(r) — the mean return; it DOES average across assets", "E(r_p) = w₁r₁ + w₂r₂ — the easy half, from the previous lesson. Irrelevant to risk."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you split money 50–50 between two jumpy stocks that don't move in lockstep. Is the mix's risk just the average of their two risks?",
+      "opts": [
+        "less than the average — their wobbles partly cancel",
+        "exactly the average — half of one plus half of the other"
+      ],
+      "ans": 0,
+      "expl": "Whenever the two don't move in perfect sync, one's bad day is sometimes the other's good day, so the mix wobbles LESS than the plain average. That cancellation is [[diversification]], and this lesson's one formula prices it exactly. Only perfect lockstep (ρ = 1) makes risk average."
+    },
+    {
+      "t": "story",
+      "title": "Risk refuses to average",
+      "text": "Last lesson the [[portfolio]]'s [[expected return]] behaved politely: a plain weighted average, w₁r₁ + w₂r₂. Risk refuses. Mixing two assets makes their wobbles interact — sometimes cancelling — so the [[variance]] of the mix takes three pieces:\n\n$\\sigma_p^2 = w_1^2\\sigma_1^2 + w_2^2\\sigma_2^2 + 2w_1w_2\\sigma_{12}$\n\nSquare the weights. Keep the [[covariance]] piece — the co-movement — and DOUBLE it. Root it only if the ask wants the [[standard deviation]].\n\nWhy a cross term? Because σ₁₂ can be small, zero, even negative — that is where [[diversification]] hides. And one free gift falls out: co-movement maxes out at lockstep, so σ_p can NEVER exceed the plain mix w₁σ₁ + w₂σ₂ — a ceiling that executes impossible options on sight."
+    },
+    {
+      "t": "taps",
+      "hint": "The two-asset risk recipe. **Tap every ingredient it actually consumes.**",
+      "items": [
+        { "txt": "⚖️ the weights w₁ and w₂", "ok": true },
+        { "txt": "📊 the two standard deviations σ₁ and σ₂", "ok": true },
+        { "txt": "🔗 the co-movement — covariance or correlation", "ok": true },
+        { "txt": "📈 the two expected returns r̄₁ and r̄₂", "ok": false },
+        { "txt": "🏦 the risk-free rate", "ok": false }
+      ],
+      "expl": "Risk consumes weights, σ's and co-movement — nothing else. The [[expected return]]s sit in every stem looking important and never enter; they feed the RETURN question, the previous lesson's. No risk-free rate exists anywhere in this recipe."
+    },
+    {
+      "t": "worked",
+      "h": "The three-term machine",
+      "intro": "Fresh pair: σ₁ = **0.20**, σ₂ = **0.60**, covariance σ₁₂ = **0.048**, weights **0.50 / 0.50**. Build σ_p.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "The two own-risk terms, weights SQUARED:",
+          "opts": ["0.25(0.04) = 0.01 \\;\\text{and}\\; 0.25(0.36) = 0.09", "0.5(0.04) = 0.02 \\;\\text{and}\\; 0.5(0.36) = 0.18"],
+          "ans": 0,
+          "reveal": "Variance is a quadratic form: the weights go in squared, always. Unsquared weights inflate every term."
+        },
+        {
+          "prompt": "The cross term:",
+          "opts": ["2(0.5)(0.5)(0.048) = 0.024", "(0.5)(0.5)(0.048) = 0.012 \\;\\text{— no doubling}"],
+          "ans": 0,
+          "reveal": "The covariance piece appears TWICE in the algebra (1-with-2 and 2-with-1), hence the 2. Dropping it is the single most-paid-for slip."
+        },
+        {
+          "prompt": "Finish:",
+          "opts": ["0.01 + 0.09 + 0.024 = 0.124 \\Rightarrow \\sigma_p = \\sqrt{0.124} \\approx 0.352", "0.124 \\;\\text{already IS the}\\; \\sigma_p"],
+          "ans": 0,
+          "reveal": "The sum is the VARIANCE; the root turns it into σ. Which one you submit depends on the ask — hold that thought."
+        },
+        {
+          "prompt": "Free audit — the plain mix is 0.5(0.20) + 0.5(0.60) = 0.40. Our 0.352 sits —",
+          "opts": ["\\text{below it — diversification at work, as } \\rho < 1 \\text{ demands}", "\\text{above it — mixing added risk}"],
+          "ans": 0,
+          "reveal": "σ_p ≤ w₁σ₁ + w₂σ₂ for every legal correlation, with equality only at lockstep. Any answer above the mix is impossible."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "New fresh pair: σ₁ = 0.14, σ₂ = 0.18, σ₁₂ = 0.0126, weights 0.5/0.5. **Fill the ledger.**",
+      "cols": ["term", "value"],
+      "rows": [
+        ["w₁²σ₁² = 0.25 × 0.0196", "0.0049"],
+        ["w₂²σ₂² = 0.25 × 0.0324", { "ans": 0.0081 }],
+        ["2w₁w₂σ₁₂ = 0.5 × 0.0126", { "ans": 0.0063 }],
+        ["σ_p² (the sum)", { "ans": 0.0193 }]
+      ],
+      "bank": ["0.0081", "0.0063", "0.0193", "0.0162"],
+      "expl": "0.25 × 0.0324 = 0.0081; the cross term 2(0.5)(0.5) = 0.5 times 0.0126 gives 0.0063; total 0.0193. The 0.0162 chip is 0.5 × 0.0324 — the unsquared-weight slip, twice the true term. Keep the ledger habit: three lines, then sum."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q245"],
+      "q": "Two assets (givens restated from the paper): expected returns $\\bar r_1 = 0.10$, $\\bar r_2 = 0.20$; standard deviations $\\sigma_1 = 0.20$, $\\sigma_2 = 0.30$; covariance $\\sigma_{12} = 0.02$. A portfolio holds **w₁ = 0.40** and **w₂ = 0.60**. What would be the standard deviation of the rate of return of the portfolio?",
+      "opts": ["0.20", "0.22", "0.24", "0.27"],
+      "ans": 1,
+      "hints": ["Three terms: 0.16(0.04) + 0.36(0.09) + 2(0.4)(0.6)(0.02), then the root"],
+      "expl": "0.0064 + 0.0324 + 0.0096 = 0.0484, and √0.0484 = **0.22** exactly. 0.27 overshoots the ceiling 0.4(0.20) + 0.6(0.30) = 0.26 — impossible for any ρ ≤ 1; 0.24 lives in the dropped-2 error family; 0.20 just parrots σ₁. Returns 0.10/0.20 never entered."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q263"],
+      "q": "Two assets (givens restated): $\\bar r_1 = 0.15$, $\\bar r_2 = 0.20$; $\\sigma_1 = 0.25$, $\\sigma_2 = 0.30$; covariance $\\sigma_{12} = 0.04$. Weights: **w₁ = 0.60**, **w₂ = 0.40**. What would be the standard deviation of the rate of return of the portfolio?",
+      "opts": ["0.15", "0.20", "0.24", "0.29"],
+      "ans": 2,
+      "hints": ["0.36(0.0625) + 0.16(0.09) + 2(0.6)(0.4)(0.04), then root"],
+      "expl": "0.0225 + 0.0144 + 0.0192 = 0.0561 → √0.0561 = 0.2368 ≈ **0.24**. 0.20 is the cross-term-deleted answer (√0.0369 = 0.19); 0.29 sits ABOVE the ceiling 0.6(0.25) + 0.4(0.30) = 0.27, impossible for any ρ ≤ 1; 0.15 would need a strongly negative correlation. Same recipe, new digits — the ledger never changes."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q243"],
+      "q": "Two assets (givens restated from the paper's fragment figures): $\\bar r_1 = 0.10$, $\\bar r_2 = 0.25$; $\\sigma_1 = 0.20$, $\\sigma_2 = 0.40$; covariance $\\sigma_{12} = 0.03$. The portfolio from the previous part holds **w₁ = 0.30**, **w₂ = 0.70**. What would be the standard deviation of the rate of return of this portfolio?",
+      "opts": ["0.396", "0.542", "0.308", "0.234"],
+      "ans": 2,
+      "hints": ["Ceiling first: 0.3(0.20) + 0.7(0.40) = 0.34 — which options survive it?"],
+      "expl": "0.09(0.04) + 0.49(0.16) + 2(0.3)(0.7)(0.03) = 0.0036 + 0.0784 + 0.0126 = 0.0946 → √ = **0.308**. The ceiling 0.34 executes 0.396 and 0.542 before any arithmetic — the unsquared-weights slip lands in that family; 0.234 would need ρ ≈ −0.8, impossible when the stem's covariance is +0.03. 0.308 sits below 0.34, as ρ = 0.375 requires."
+    },
+    {
+      "t": "story",
+      "title": "Co-movement wears two costumes",
+      "text": "The papers hand you co-movement in two costumes. Sometimes the [[covariance]] arrives ready to use — σ₁₂ = 0.04 — and drops straight into the third term. Sometimes you get the [[correlation]] ρ instead: a bare number between −1 and +1 that must be dressed in the two σ's before it can enter the formula:\n\n$\\sigma_{12} = \\rho\\,\\sigma_1\\,\\sigma_2$\n\nThe costume decides your FIRST move, nothing else. And two special ρ's do tricks. ρ = 0 kills the cross term outright — two squared terms and done. A negative ρ makes the third term SUBTRACT: the mix can end up safer than either asset alone.\n\nConvert first; after that it is the same three-term machine."
+    },
+    {
+      "t": "worked",
+      "h": "Dress the correlation",
+      "intro": "Fresh pair: σ₁ = **0.10**, σ₂ = **0.20**, correlation ρ = **−0.5**, weights **0.50 / 0.50**.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "First move — dress ρ in the two σ's:",
+          "opts": ["\\sigma_{12} = -0.5(0.10)(0.20) = -0.01", "\\sigma_{12} = -0.5 \\;\\text{— the correlation drops in as-is}"],
+          "ans": 0,
+          "reveal": "ρ is scale-free; the formula eats covariance. Multiply the three: −0.01, negative because they move opposite ways."
+        },
+        {
+          "prompt": "The cross term:",
+          "opts": ["2(0.5)(0.5)(-0.01) = -0.005 \\;\\text{— it SUBTRACTS}", "+0.005 \\;\\text{— risk terms are always positive}"],
+          "ans": 0,
+          "reveal": "A negative covariance means one asset's zig cancels the other's zag — the third term takes risk OUT."
+        },
+        {
+          "prompt": "Finish: 0.0025 + 0.01 − 0.005 =",
+          "opts": ["0.0075 \\Rightarrow \\sigma_p = 0.0866 \\;\\text{— below BOTH assets}", "0.0175 \\Rightarrow \\sigma_p = 0.1323"],
+          "ans": 0,
+          "reveal": "σ_p = 8.66%, safer than either asset alone (10% and 20%) — negative correlation is diversification supercharged. Adding the cross term instead of subtracting gives 0.0175 — the sign slip."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Same fresh pair (σ = 0.10 and 0.20), equal weights — but now **ρ = 0**. Compare:",
+      "a": "σ_p² from the full three-term formula",
+      "b": "0.25(0.01) + 0.25(0.04) — just the two squared terms",
+      "ans": "=",
+      "expl": "ρ = 0 makes σ₁₂ = 0·σ₁·σ₂ = 0, so the cross term vanishes identically and both routes give 0.0125. Uncorrelated assets need only the two own-risk terms — don't invent co-movement that isn't there. One 2026 question is built entirely on this kill."
+    },
+    {
+      "t": "classify",
+      "hint": "One stem, many givens. **Sort each by its FIRST move.**",
+      "buckets": ["covariance — use directly", "correlation — convert first"],
+      "mode": "tap",
+      "items": [
+        { "txt": "σ₁₂ = 0.05", "k": 0 },
+        { "txt": "Cov(r₁, r₂) = 0.024", "k": 0 },
+        { "txt": "ρ = 0.4, with σ₁ = 0.2 and σ₂ = 0.3", "k": 1 },
+        { "txt": "'the correlation between the two assets is 0.5'", "k": 1 },
+        { "txt": "σ₁₂ = −0.02", "k": 0 },
+        { "txt": "ρ_AB = 0", "k": 1 }
+      ],
+      "expl": "Anything named σ₁₂ or Cov is already in the formula's units — drop it in (sign and all). Anything named ρ or 'correlation' must be dressed first: σ₁₂ = ρσ₁σ₂ — and ρ = 0 converts to a dead cross term, the fastest question on the paper. The word in the stem IS the instruction."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q24"],
+      "q": "Two assets (givens restated from the paper's fragment figures): $r_1 = 0.15$, $r_2 = 0.20$; $\\sigma_1 = 0.20$, $\\sigma_2 = 0.30$; **correlation ρ₁₂ = 0.3**. What would be the standard deviation of the rate of return of the equally weighted portfolio?",
+      "opts": ["0.2037", "0.2243", "0.2500", "0.2734"],
+      "ans": 0,
+      "hints": ["Dress ρ first: σ₁₂ = 0.3(0.20)(0.30)", "Ceiling: 0.5(0.20) + 0.5(0.30) = 0.25 — check the options against it"],
+      "expl": "Convert first: σ₁₂ = 0.3(0.20)(0.30) = 0.018; then 0.25(0.04) + 0.25(0.09) + 2(0.25)(0.018) = 0.0100 + 0.0225 + 0.0090 = 0.0415 → √ = **0.2037**. 0.2500 is the plain σ-average — the ρ = 1 ceiling itself; 0.2734 sits above it, impossible; 0.2243 is what a mis-read ρ = 0.6 would produce. The returns 0.15/0.20 never enter."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q8"],
+      "q": "Asset A has E(r) = **10%** and σ = **15%**. Asset B has E(r) = **20%** and σ = **25%**. If the correlation between the assets **ρ_AB = 0**, what is the standard deviation of a portfolio with equal weights? (Note: r is the rate of return and σ its standard deviation; givens restated from the paper's fragment figures.)",
+      "opts": ["14.58%", "17.56%", "20.00%", "22.14%"],
+      "ans": 0,
+      "hints": ["ρ = 0 — the cross term is dead; two squared terms only", "Work in %-points: 15² = 225, 25² = 625 — or in decimals; same answer"],
+      "expl": "ρ = 0 kills the cross term: σ_p² = 0.25(225) + 0.25(625) = 56.25 + 156.25 = 212.5 (%²) → σ_p = √212.5 = **14.58%**. 20.00% is the plain average (15 + 25)/2 — the ρ = 1 ceiling; 22.14% exceeds it, impossible; 17.56% smuggles a positive ρ back into a stem that says zero. E(r) 10%/20% never enters a risk computation."
+    },
+    {
+      "t": "story",
+      "title": "Two five-second guards",
+      "text": "Before you submit any risk answer, run two free checks.\n\nGuard one: WHICH quantity did the ask name? The formula's native output is the [[variance]]; the root turns it into σ. One sitting asks for the variance and plants the σ among the options — the reflexive final root costs full marks there. Useful twin-spotting: when σ < 1, squaring SHRINKS, so of a (σ², σ) pair the variance is always the smaller number.\n\nGuard two: the ceiling. The plain mix w₁σ₁ + w₂σ₂ is the most risk any legal correlation can produce — lockstep, zero [[diversification]]. Any option at or above it is dead on arrival, no computation needed.\n\nGuards up; last question."
+    },
+    {
+      "t": "contrast",
+      "hint": "The ask says: 'what is the portfolio VARIANCE?' Your ledger (fresh pair) ends: sum 0.0193, root 0.1389. **Tap what you submit.**",
+      "a": { "txt": "0.0193 — the sum itself", "ok": true },
+      "b": { "txt": "0.1389 — always finish with the root", "ok": false },
+      "expl": "The ask named the [[variance]], and the sum IS the variance — rooting it manufactures the σ, a correct number answering a different question. The reflexive final root is exactly the planted trap when a paper flips the ask. Read the ask's last word before submitting."
+    },
+    {
+      "t": "compare",
+      "q": "Any risky portfolio with σ_p below 1 — say the fresh ledger's σ_p = 0.1389. Compare:",
+      "a": "σ_p², the variance",
+      "b": "σ_p, the standard deviation",
+      "ans": "<",
+      "expl": "Squaring a number below 1 shrinks it: 0.1389² = 0.0193 < 0.1389. So when an option list carries both twins, the SMALLER one is the variance — you can label the pair on sight and then obey the ask. (Above σ = 1 the order flips, but returns never get there.)"
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q230"],
+      "q": "A two-asset portfolio consists of Asset X (σ_X = **20%**) and Asset Y (σ_Y = **10%**). The correlation between the two assets is **0.5**. If **60%** is invested in X and **40%** in Y, what is the portfolio VARIANCE (σ_p²)? (Givens restated from the paper's fragment figures.)",
+      "opts": ["0.0208", "0.0300", "0.0484", "0.1442"],
+      "ans": 0,
+      "hints": ["Dress ρ: cov = 0.5(0.20)(0.10) = 0.01 — then three terms", "The ask is σ_p², NOT σ — stop at the sum"],
+      "expl": "Convert: cov = 0.5(0.20)(0.10) = 0.01; variance = 0.36(0.04) + 0.16(0.01) + 2(0.6)(0.4)(0.01) = 0.0144 + 0.0016 + 0.0048 = **0.0208** — and STOP, because the ask names σ_p². 0.1442 is √0.0208, the σ planted for reflexive rooters — the smaller twin was the variance. 0.0300 skips the weight-squaring; 0.0484 matches no consistent computation from these givens (even ρ = 1 gives only 0.16² = 0.0256).",
+      "why": {
+        "q": "Quick why-check — 0.1442 was planted because:",
+        "opts": ["it is this portfolio's σ — the reflexive extra root the ask forbids", "it is a random wrong number"],
+        "ans": 0,
+        "txt": "exactly — compute the sum, then obey the ask's last word: variance means stop, σ means root."
+      }
+    }
+  ]
+}

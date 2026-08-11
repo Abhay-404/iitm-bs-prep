@@ -1,0 +1,97 @@
+{
+  "title": "Quiz-1 night sheet: ten lessons, one page",
+  "sub": "Every verified formula, trap value and convention flip from the ten Quiz-1 lessons — the night-before read.",
+  "sections": [
+    {
+      "h": "Cost words: paid, forgone, gone",
+      "items": [
+        { "k": "convention", "txt": "Explicit = cash actually leaves the pocket — the **\\$300 car payment and \\$100 insurance are EXPLICIT** (feels-like-mine is the bait); implicit = owner-supplied and unbilled (the forgone \\$6/hr dining-hall wage)." },
+        { "k": "formula", "txt": "Opportunity cost of continuing a business = explicit + implicit: 100,000 + 80,000 = 180,000, plus 75,000 = **255,000** — ADD, never net (105,000 = 180 − 75 is meaningless arithmetic)." },
+        { "k": "anchor", "txt": "Revenue between 180,000 and 255,000 → accounting profit but **economic loss** → quit. Accounting = revenue − explicit; economic subtracts the implicit pile too." },
+        { "k": "formula", "txt": "**Sunk = paid − recoverable**: Fritos v1 100 − 0.25×100 = 75 sunk; quoting the whole 100 overstates it." },
+        { "k": "recipe", "txt": "Sell-or-return = **offer vs refund**, nothing else: 55 > 25 → YES; v2 125 > 100 → YES. The 'No' option compares the offer with the sunk price — the sunk-cost fallacy in option form." },
+        { "k": "trap", "txt": "Opportunity cost of selling = the **forgone refund** (25 in v1, 100 in v2) — never the historic price, never the offer; the frat collects, so no petrol or time joins it." },
+        { "k": "recipe", "txt": "Entry game: fold from the LAST node — after entry, A (1) beats F (0), so **(E, A)** is the SPE; (N, F) is Nash resting on an empty threat, and 'Both' catches whoever stops at Nash." }
+      ]
+    },
+    {
+      "h": "Budget line: tilt or slide",
+      "items": [
+        { "k": "formula", "txt": "Slope = **−P_X ÷ P_Y** — solve the budget equation for whichever good owns the Y-axis. Fish-on-Y (M24/J26): −20/10 = −2; coconut-on-Y (M26): −40/10 = **−4**. Income appears in no slope." },
+        { "k": "formula", "txt": "Intercept = **I ÷ own price** — a QUANTITY (1000/20 = 50, 1000/10 = 100), never a price. Free audit: slope = −(Y-intercept ÷ X-intercept)." },
+        { "k": "convention", "txt": "One price changes → **pivot**: the untouched good's corner is pinned. Halve the X-good's price → |slope| halves (−2 → −1); halve the **Y-good's** price → |slope| DOUBLES (−4 → −8) — the divisor shrank." },
+        { "k": "convention", "txt": "Income changes → **parallel shift**: slope untouched, both intercepts scale WITH income (halved income → both corners halve, 50 → 25, 100 → 50)." },
+        { "k": "recipe", "txt": "MU tests on U = y√x: both partials positive → more is better ✓; exponent < 1 → diminishing, exactly **1 → CONSTANT** — y's MU (√x) is constant, NOT diminishing; that half kills the 'Both' compound." },
+        { "k": "anchor", "txt": "Elmo: drinks = **min(quarters/2, dimes)** — money value is the decoy (8 quarters + 0 dimes = \\$2.00 = 0 drinks); min() passes the averaging test → convex preferences, YES." },
+        { "k": "anchor", "txt": "SEC grid reads ONLY the **chief wage earner's occupation × education** (bodyguard × 12th class → **C**); spouse's schooling, children and income are stem noise." }
+      ]
+    },
+    {
+      "h": "MP, AP and the freeze",
+      "items": [
+        { "k": "convention", "txt": "MP = extra output from ONE more unit, **all other inputs frozen**; 'while allowing other inputs to vary' is the broken freeze; AP divides totals (Q ÷ L). Read the stem's noun — MPL and MPK swap in near-identical grids." },
+        { "k": "recipe", "txt": "Linear Q = aL + bK: **MPL = a, MPK = b**, constants forever — the printed w and r never enter (Q = 10L + 2K → 10 and 2; Q = 5L + 2K → 5 and 2; coefficient = price is a planted coincidence)." },
+        { "k": "recipe", "txt": "CES $Q = (L^{0.5}+K^{0.5})^2$: chain rule — the 2 meets the ½ and **cancels**; MPL = (bracket) × $L^{-0.5}$. Wrong variable or a positive power dies on sight." },
+        { "k": "formula", "txt": "**MRTS_{L,K} = MPL ÷ MPK** — the added input on top. MPL 50, MRTS 1/4 → MPK = **200**; audit: released × MPK must equal the gained 50 (¼ × 200 ✓); the flipped 12.5 fails it." }
+      ]
+    },
+    {
+      "h": "Marginal drags average",
+      "items": [
+        { "k": "formula", "txt": "Slope of any average = **(marginal − average) ÷ count** — the gap's sign steers everything; the count never flips it." },
+        { "k": "anchor", "txt": "**MC = ATC at ATC's MINIMUM** (the U's bottom) — word-for-word in 2024-May, 2025-Jan and 2026-Jan; 'maximized' would need an inverted-U cost curve." },
+        { "k": "anchor", "txt": "**MP = AP at AP's MAXIMUM** (inverted U). AP falling ⇔ MP BELOW AP; AP rising ⇔ MP ABOVE AP — 2026-Jan's flip pair states both backwards and BOTH are False; only the equality-at-max line is True." },
+        { "k": "convention", "txt": "Any marginal cuts its average at the average's extremum: bottom for U-shapes (ATC, AVC), top for the inverted-U AP." }
+      ]
+    },
+    {
+      "h": "Technology families: read one word",
+      "items": [
+        { "k": "recipe", "txt": "'Can **always** trade 3L for 1K' → constant MRTS → **linear**; 'requires **exactly** 2 workers per machine' → **Leontief** min(L/2, K) — a 7th worker on 3 machines adds zero; changing swap rate → Cobb-Douglas." },
+        { "k": "recipe", "txt": "MP from the exponent: power 1 → constant, below 1 → diminishing, above 1 → increasing. Read WHICH input carries the root: q = 4L^½ + 4K → MPL falls, MPK = 4; q = 4K^½ + 4L mirrors it — last sitting's correct sentence is this sitting's trap." },
+        { "k": "formula", "txt": "Returns to scale: $F(tK,tL) = t^{p+q}F(K,L)$ — p + q = 1 constant, > 1 increasing, < 1 **decreasing** ('increasing if p + q < 1' is the planted flip)." },
+        { "k": "convention", "txt": "Scale moves ALL inputs; MP moves ONE — p = q = ½ has constant returns AND diminishing MPs, no contradiction; the hedged 'MAY exhibit constant returns' beats every unconditional claim." }
+      ]
+    },
+    {
+      "h": "One cost line, four answers",
+      "items": [
+        { "k": "recipe", "txt": "**FC = TC at q = 0** — the constant survives (200 in 200 + 55q); everything glued to q is VC. On a straight-line bill AVC = MC = the coefficient (55), at ANY output." },
+        { "k": "formula", "txt": "**AFC = FC ÷ q**, the constant alone: 200/100 = 2 · 300/50 = 6 · 300/100 = 3. Dividing the WHOLE bill builds ATC (152 / 106 / 228) — the wrong-pile plant every sitting." },
+        { "k": "formula", "txt": "**MC = dTC/dq**: constant dies, q keeps its coefficient, q² DOUBLES — 2Q² → 4Q, so MC(25) = 25 + 100 = **125**. The key wants the derivative; TC(q) − TC(q−1) lands a rupee off (99, 149, 127) and is marked wrong." },
+        { "k": "formula", "txt": "**AVC = VC ÷ q**: each power steps down ONCE, coefficients untouched — (25Q + 2Q²)/Q = 25 + 2Q → **75** at 25. Doubling is the derivative's move, never division's." },
+        { "k": "anchor", "txt": "Certificate: **ATC = AFC + AVC** (12 + 75 = 87 ✓) — one addition certifies three answers." }
+      ]
+    },
+    {
+      "h": "Tangency: ratio first, scale second",
+      "items": [
+        { "k": "formula", "txt": "Cheapest mix: **MPL/w = MPK/r** ⟺ MRTS = w/r. For Q = A√(LK) the MRTS collapses to K/L, so **K/L = w/r — wage on top**; the cheap input always takes the big seat." },
+        { "k": "anchor", "txt": "Mirror twins on Q = 50√(LK), target 1,000: w 5 / r 20 → K/L = **1/4**, (L*, K*) = (40, 10); w 20 / r 5 → **4**, (10, 40). Same option list both sittings — yesterday's key is today's trap." },
+        { "k": "recipe", "txt": "Scale: divide Q by the coefficient FIRST (50√(LK) = 1000 → LK = **400**, not 1,000,000), substitute the ratio, back out the other input; equal-exponent Cobb-Douglas splits spending **50:50** (wL* = rK*) — a free inversion audit." },
+        { "k": "trap", "txt": "CES **squares** the price gap: √(K/L) = w/r = 10 → **K = 100L** (never 10L); (√L + 10√L)² = 121L → L* = 1,000, K* = 100,000, min cost = **\\$110,000** — the swapped bundle makes the same output for ~9×." },
+        { "k": "convention", "txt": "'**Respectively**' does the grading in bundle MCQs: (L, K) = (20, 5) backwards is a live option, and that reversed bundle costs \\$1,700 against \\$800." }
+      ]
+    },
+    {
+      "h": "Corners & the knife-edge",
+      "items": [
+        { "k": "convention", "txt": "'…hours of labour or machinery **in any combination**' = straight isoquant, perfect substitutes → tangency DIES (MRTS 1 can never equal w/r ≠ 1): the answer is a **corner**." },
+        { "k": "recipe", "txt": "Equal hours → the cheaper hour takes ALL of them, and the winner flips with prices: M24 (w 30/r 15) → **L* = 0**; J26 (w 15/r 30) → **L* = 4, K* = 0**; M26 (w 20/r 30, 5 hours) → **L* = 5**. Carry the w-vs-r comparison, never the answer." },
+        { "k": "recipe", "txt": "Unequal MPs → judge by **bang per buck = MP ÷ price**, not the sticker: Q = 10L + 2K, w 5 / r 2 → labour 2 per \\$ beats capital 1 per \\$ → **L* = 20, K* = 0, TC = \\$100** — capital's low \\$2 sticker is the bait." },
+        { "k": "trap", "txt": "**Knife-edge** (Q = 5L + 2K, w 5 / r 2): bang per buck TIES (5/5 = 2/2) → every bundle on the isoquant bills the same; the paper keys the **all-capital corner: L* = 0, K* = 100**, and TC = \\$200 is the only uniquely determined number." },
+        { "k": "anchor", "txt": "**Zero is a legitimate key** — L* or K* = 0 is the whole point of a corner; read which blank asks for the LOSER before typing." }
+      ]
+    },
+    {
+      "h": "Convention flips — read the stem first",
+      "items": [
+        { "k": "convention", "txt": "The **axes flip** between sittings: M24/J26 put fish on Y (slope −2, halving Pc flattens to −1); M26 puts coconut on Y (slope −4, halving Pc STEEPENS to −8). Always solve for the Y-axis good." },
+        { "k": "convention", "txt": "Mirror pairs flip winners with prices: √(LK) twins (40, 10) ↔ (10, 40); chair corners all-machine ↔ all-labour; Fritos v1 (100 / 0.25 / 55) ↔ v2 (200 / 0.50 / 125). The recipe survives; the number never does." },
+        { "k": "convention", "txt": "Same option grid, different star: MPL-vs-MPK definition grids and the 4L^½+4K ↔ 4K^½+4L pair keep 3 of 4 options and move the key — **recompute, never pattern-match**." },
+        { "k": "convention", "txt": "Derivative vs division: under MC a q² **doubles** (2Q² → 4Q); under AVC it steps **down** (2Q² → 2Q). Each sitting plants one as the other." },
+        { "k": "convention", "txt": "Typed keys are bare numbers (255000-style options keep their commas as printed); **0 is a real key** for corner blanks, and the knife-edge keys the all-capital corner by convention." }
+      ]
+    }
+  ]
+}

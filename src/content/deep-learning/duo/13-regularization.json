@@ -1,0 +1,476 @@
+{
+  "id": "dl-q2-regularization",
+  "title": "Tax, noise and the neuron lottery",
+  "sub": "regularizers · L2/weight decay · soft-target CE · dropout",
+  "marks": "44 marks over 5 sittings · the biggest Quiz-2 cluster",
+  "glyph": "⚖️",
+  "appearances": 14,
+  "terms": ["regularization", "generalization gap", "L2 regularization", "L1 regularization", "weight decay", "soft target", "dropout", "keep-probability"],
+  "gloss": {
+    "regularization": ["REGULARIZATION — any technique that trades a little training fit for a smaller test−train gap", "Anything you do so the model performs on NEW data, not just the data it memorised."],
+    "generalization gap": ["GENERALIZATION GAP — test error minus training error", "How much worse the model does on new data than on the data it trained on."],
+    "overfitting": ["OVERFITTING — fitting the training set so tightly that new data suffers", "Memorising the questions instead of learning the subject."],
+    "L2 regularization": ["L2 REGULARIZATION — add (λ/2)Σw² (weights only) to the loss; a.k.a. weight decay / ridge", "A tax on big weights: the bigger the weight, the more it costs, so weights stay small."],
+    "L1 regularization": ["L1 REGULARIZATION — add λΣ|w| to the loss; drives weights exactly to zero (sparsity)", "The absolute-value tax: it keeps pushing until many weights are exactly 0."],
+    "λ": ["λ (LAMBDA) — the regularization rate: how strongly big weights are taxed", "The tax knob: λ = 0 means no tax, a huge λ crushes weights toward 0."],
+    "weight decay": ["WEIGHT DECAY — the L2 update w ← (1−ηλ)w − η∇L: weights shrink every step", "Each step first multiplies the weight by a number just under 1 — it decays."],
+    "soft target": ["SOFT TARGET — a probabilistic label like (0.05, 0.9, 0.05) instead of hard 0/1", "The label admits a little doubt: most mass on the truth, crumbs on the rest."],
+    "one-hot": ["ONE-HOT — a hard label vector: 1 on the true class, 0 elsewhere", "All-or-nothing labelling: (0, 1, 0) says 'class 2, no doubt at all'."],
+    "cross-entropy": ["CROSS-ENTROPY — L = −Σ yᵢ ln ŷᵢ: target times log of prediction", "The mismatch score between what the label says and what the net predicts — lower is better."],
+    "natural log": ["NATURAL LOG (ln, logₑ) — logarithm base e ≈ 2.718", "The log this course always uses; a log₁₀ answer comes out much smaller and wrong."],
+    "dropout": ["DROPOUT — each training step, drop each hidden unit with probability p (fresh mask every iteration)", "A lottery that deletes random neurons during training so none can be leaned on."],
+    "keep-probability": ["KEEP-PROBABILITY (1 − p) — the chance a unit survives; the test-time scaling factor", "At test time nothing is dropped — every activation is multiplied by this instead."],
+    "softmax": ["SOFTMAX — turns output scores into probabilities: e^aᵢ ÷ Σe^aⱼ", "Exponentiate every score, divide by the total — the outputs now sum to 1."],
+    "sigmoid": ["SIGMOID — σ(x) = 1/(1+e^(−x)), squashes any number into (0, 1)", "The S-curve: big input → near 1, very negative → near 0, zero → exactly 0.5."],
+    "ReLU": ["ReLU — max(0, x): negatives become 0, positives pass through", "A gate that deletes negative signals and lets positive ones through unchanged."],
+    "Leaky ReLU": ["LEAKY ReLU — max(x, 0.01x): negatives shrink to 1%, positives pass through", "Like ReLU but negatives aren't killed — they leak through, tiny."],
+    "learning rate": ["LEARNING RATE (η) — the step-size knob in w ← w − η∇L", "How big each training nudge is: too small crawls, too big overshoots."],
+    "gradient": ["GRADIENT (∇) — the slope of the loss at the current weights", "Which way is downhill, and how steep — the direction training pushes against."]
+  },
+  "scenarios": {
+    "RIDGE": "An ML model's un-regularised loss on a dataset D is **L_D(w) = w₁² + w₂² − 2w₁ − 2w₂ + 2** with w = (w₁, w₂). The L2 term is **L_R(w) = (λ/2)·‖w‖²**, λ > 0, and the total loss is L = L_D + L_R. Define w*_D = argmin L_D and w* = argmin L — argmin returns the w at which the function attains its minimum. Subquestions are independent.",
+    "CHAIN": "One hidden layer: **3** inputs x = [x₁, x₂, x₃]ᵀ, **2** hidden neurons ([[Leaky ReLU]], α = **0.01**), **3** output neurons ([[softmax]]). W⁽¹⁾ rows: [**1, −1, 0**] and [**0, 1, −1**]; b₁ = [**1, 0**]ᵀ. W⁽²⁾ rows: [**1, 0**], [**0, 1**], [**−1, −1**]; b₂ = [**0, 1, 1**]ᵀ. [[cross-entropy]] loss l(ŷ, y) = −Σ yᵢ ln ŷᵢ."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The 37-point gap",
+      "text": "Last chapter's diagnosis: high variance — the network aces its training set and flops on new data, because it memorised instead of learned.\n\nEverything that fights this has one name: [[regularization]] — any trick that gives up a LITTLE training fit to shrink the [[generalization gap]]. That word *any* matters: augmented copies of the data, a tax on big weights, corrupted labels, even deleting neurons at random all qualify. What does NOT: a faster optimizer or a different activation — those change how you FIT, not the gap.\n\nThis is Quiz-2's biggest cluster — 44 marks, in every paper. Three inventions — the weight tax (L2), noise as a teacher, the neuron lottery (dropout) — then a 2026 finale that wires the tax into a full forward pass."
+    },
+    {
+      "t": "guess",
+      "q": "Gut call: your net scores **99%** on training photos but **62%** on new ones. Will training it to fit the training photos even harder fix this?",
+      "opts": ["Yes — a better fit is a better model", "No — the gap is the problem, not the fit"],
+      "ans": 1,
+      "expl": "Fitting harder deepens the memorisation. The 37-point [[generalization gap]] is the enemy, and every fix aimed at it — however weird — is [[regularization]]. The exam's favourite question is exactly 'is X a regularizer?'"
+    },
+    {
+      "t": "taps",
+      "hint": "Five moves on an overfitting net. **Tap every one whose job is closing the train–test gap.**",
+      "items": [
+        { "txt": "🔄 add rotated + flipped copies of every training image", "ok": true },
+        { "txt": "⚡ swap the optimizer from SGD to Adam", "ok": false },
+        { "txt": "💸 add (λ/2)Σw² to the loss", "ok": true },
+        { "txt": "🎲 add small random noise to every input", "ok": true },
+        { "txt": "📐 use tanh instead of sigmoid in the hidden layer", "ok": false }
+      ],
+      "expl": "Copies, the weight tax and input noise all exist to stop memorising — regularizers. Adam only descends the same loss faster; a new activation reshapes the model. **Purpose is the test**: speed and shape don't close the gap."
+    },
+    {
+      "t": "classify",
+      "hint": "Swipe each card. One test every time: **does this exist to close the train–test gap?**",
+      "buckets": ["regularizer", "not a regularizer"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "🖼️ train on random crops of each image", "k": 0 },
+        { "txt": "🚀 add momentum to gradient descent", "k": 1 },
+        { "txt": "🏷️ replace label (0, 0, 1) with (0.05, 0.05, 0.9)", "k": 0 },
+        { "txt": "✂️ randomly zero half the hidden units each training step", "k": 0 },
+        { "txt": "📉 decay the learning rate exponentially over epochs", "k": 1 },
+        { "txt": "➕ add λΣ|wᵢ| to the loss", "k": 0 }
+      ],
+      "expl": "Same test each card: does it exist to close the gap? Zeroing random units is [[dropout]] — Act 4's star. Momentum and lr-decay only tune the descent; λΣ|w| is [[L1 regularization]], the tax's absolute-value cousin."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q74"],
+      "q": "Which of the following are [[regularization]] technique(s)?",
+      "opts": ["Dataset augmentation", "Activation Functions", "L2 regularization", "Adding Noise to the inputs or outputs", "Optimization techniques", "All of these"],
+      "ans": [0, 2, 3],
+      "expl": "Augmentation, the weight tax and noise all exist to close the gap; activations and optimizers don't, which also kills 'All of these'. **Partial marking**: a missed correct or an extra wrong both cost — run the purpose test on each option alone."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q79"],
+      "q": "Which of the following techniques can be used to reduce model [[overfitting]]?",
+      "opts": ["Data augmentation", "Dropout", "L2 regularization", "Using Adam instead of SGD"],
+      "ans": [0, 1, 2],
+      "expl": "Three gap-closers; Adam just descends the same loss faster — 'trains better' is not 'generalises better'. **Partial marking**: pick all three, add nothing.",
+      "why": {
+        "q": "Quick why-check — Adam is the odd one out because:",
+        "opts": ["it changes how you descend, not what generalises", "it needs more memory than SGD"],
+        "ans": 0,
+        "txt": "exactly — optimizers speed up fitting; regularizers close the gap."
+      }
+    },
+    {
+      "t": "story",
+      "title": "The weight tax",
+      "text": "How do you memorise noise? With huge, finely-tuned weights — wild wiggles need wild coefficients.\n\nSo charge rent: [[L2 regularization]] adds (λ/2)Σwᵢ² to the loss, and [[λ]] sets the tax rate. Two fine-print clauses the exam grades every year: the sum runs over **weights only — never biases**, and the ½ is part of the recipe.\n\nNow watch one SGD step (η is the [[learning rate]]): w ← w − η(∇L + λw) = (1 − ηλ)w − η∇L. Before the data even speaks, the weight is multiplied by a number just below 1. Weights literally decay every step — that is why L2's nickname is [[weight decay]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two taxes. **Tap the one that drives weights EXACTLY to zero** (sparsity).",
+      "a": { "txt": "λ Σ |wᵢ|", "ok": true },
+      "b": { "txt": "(λ/2) Σ wᵢ²", "ok": false },
+      "expl": "|w|'s pull is constant-strength all the way to 0 — that's [[L1 regularization]], the sparsity-maker. The square's pull λw fades as w shrinks, so [[L2 regularization]] leaves weights small but alive. The exam swaps these two in options constantly."
+    },
+    {
+      "t": "taps",
+      "hint": "A tiny net's parameters below. **Tap every number that enters ‖w‖²** for the L2 tax.",
+      "items": [
+        { "txt": "weight w₁ = 2", "ok": true },
+        { "txt": "bias b₁ = 3", "ok": false },
+        { "txt": "weight w₂ = −1", "ok": true },
+        { "txt": "weight w₃ = 0", "ok": true },
+        { "txt": "bias b₂ = 1", "ok": false }
+      ],
+      "expl": "‖w‖² = 4 + 1 + 0 = 5 — **weights only**, and the zero weight still belongs (it just adds 0). Tapped the biases? That's the exam's standing trap: with biases you'd get 15 and a wrong final answer. Biases don't multiply inputs, so they can't overfit wiggles — no tax on them."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q80"],
+      "q": "Which of the following is a common form of regularization that involves adding a penalty proportional to the **square of the weights**?",
+      "opts": ["Dropout", "L1 Regularization", "L2 Regularization", "Batch Normalization"],
+      "ans": 2,
+      "expl": "'Square' is the deciding word — (λ/2)Σw² is [[L2 regularization]]. L1 is the absolute-value tax (sparsity); [[dropout]] adds no penalty term to the loss at all; batch norm rescales activations for stable training."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q71"],
+      "q": "What is the primary purpose of [[L2 regularization]] in machine learning models?",
+      "opts": [
+        "To prevent overfitting by adding the sum of absolute values of weights to the loss function",
+        "To encourage sparsity in the model by setting some weights to zero",
+        "To prevent overfitting by adding the sum of squared values of weights to the loss function",
+        "To increase the complexity of the model by penalizing small weights"
+      ],
+      "ans": 2,
+      "expl": "Right purpose AND right formula: squared weights, to prevent [[overfitting]]. The first two options both describe L1 (absolute values, sparsity) — a half-true option is still wrong. The last is backwards twice: regularization *reduces* effective complexity, and w² punishes big weights, not small ones."
+    },
+    {
+      "t": "chunks",
+      "hint": "One SGD step on the taxed loss. **Tap the piece that exists only because of the tax.**",
+      "pre": "w \\leftarrow",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "w", "ok": false },
+        { "txt": "-\\ \\eta \\nabla L", "ok": false },
+        { "txt": "-\\ \\eta \\lambda w", "ok": true }
+      ],
+      "expl": "−ηλw is the tax's [[gradient]] — differentiating (λ/2)w² gives λw, the ½ cancelling the 2. Collect the w terms: w − ηλw = (1 − ηλ)w, so the whole step reads (1 − ηλ)w − η∇L. A multiply-by-less-than-1 every step: [[weight decay]] in the flesh."
+    },
+    {
+      "t": "worked",
+      "h": "Shrinkage on clean numbers",
+      "intro": "Fresh example: data loss $L_D = (w-3)^2$, tax $(\\lambda/2)w^2$ with λ = **1**. Find the optimum without and with the tax.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "No tax first — where does (w − 3)² bottom out?",
+          "opts": ["w = 3 — a square's floor is 0", "w = 0"],
+          "ans": 0,
+          "reveal": "Set the slope 2(w − 3) to zero, or just see the square vanish at 3. That is w*_D, the data-only optimum."
+        },
+        {
+          "prompt": "Now the taxed loss (w − 3)² + ½w². Its slope is —",
+          "opts": ["2(w − 3) + w", "2(w − 3) + ½w²"],
+          "ans": 0,
+          "reveal": "Differentiate the penalty too: the slope of ½w² is w — the ½ exactly cancels the square's 2. Forgetting that ½ is the exam's λ-trap."
+        },
+        {
+          "prompt": "Set 2(w − 3) + w = 0. The taxed optimum is —",
+          "opts": ["w = 2", "w = 3"],
+          "ans": 0,
+          "reveal": "3w = 6 → w = 2: pulled from 3 toward 0 by the factor 2/(2+λ) = 2/3. In (w − c)² bowls like this one, L2 always multiplies the data optimum by 2/(2+λ)."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q240"],
+      "scenario": "RIDGE",
+      "q": "Find w*_D.",
+      "opts": ["(1, 1)", "(0, 0)", "(−1, −1)", "(1, −1)", "(−1, 1)"],
+      "ans": 0,
+      "expl": "Complete the square: L_D = (w₁ − 1)² + (w₂ − 1)² — floored at **(1, 1)** — or set the slopes 2w₁ − 2 and 2w₂ − 2 to zero. (0, 0) is where the *tax* is happiest, not the data. Identical coefficients force w₁ = w₂, killing the mixed-sign options on sight."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q241"],
+      "scenario": "RIDGE",
+      "q": "If w* = (**0.5**, **0.5**), find λ.",
+      "ans": 2,
+      "hints": ["Taxed slope: 2(w₁ − 1) + λw₁ = 0", "Shrinkage here: w* = 2/(2 + λ) — set it to 0.5"],
+      "expl": "Taxed slope per coordinate: 2(w₁ − 1) + λw₁ = 0, so w₁ = 2/(2 + λ). Set 2/(2 + λ) = 0.5 → **λ = 2**. Got λ = 1? Then you dropped the ½ and differentiated the penalty into 2λw — the planted slip."
+    },
+    {
+      "t": "compare",
+      "q": "Same RIDGE setup, ANY λ > 0. Compare the two norms:",
+      "a": "‖w*‖ — the taxed optimum",
+      "b": "‖w*_D‖ — the data-only optimum",
+      "ans": "<",
+      "expl": "‖w*‖ = 2/(2+λ) × ‖w*_D‖, and 2/(2+λ) < 1 for every λ > 0. The tax is a one-way street: it can only pull the optimum TOWARD the origin, never push it out."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q242"],
+      "scenario": "RIDGE",
+      "q": "Is there any value of λ > 0 for which ‖w*‖ > ‖w*_D‖? (L2 norm.)",
+      "opts": [
+        "Yes, there is at least one such value for which this happens.",
+        "Yes, there are infinitely many values for which this happens.",
+        "Yes, there are finitely many values from which this happens.",
+        "No, there is no such λ> 0 for which this happens."
+      ],
+      "ans": 3,
+      "expl": "Every λ > 0 gives shrink factor 2/(2 + λ) < 1, so ‖w*‖ < √2 = ‖w*_D‖ — not one such λ, not finitely many, none. The proof generalises to any loss: the penalty charges for norm, so its optimum can never sit further out. Hold this one-way street — a 2026 option later claims λ → ∞ *grows* ‖w‖."
+    },
+    {
+      "t": "story",
+      "title": "Noise as a teacher",
+      "text": "Regularizer #2 is stranger: corrupt your own data, on purpose.\n\nJiggle the inputs and the net can't memorise exact pixels. Better, jiggle the *labels*: a hard [[one-hot]] target like (0, 1, 0) demands the [[softmax]] output an exact 1 — possible only if the score feeding the softmax grows to infinity, so weights balloon. A [[soft target]] spreads the mass — (0.05, 0.9, 0.05) — probabilistic instead of discrete, with a finite, calmer optimum.\n\nOne consequence the exam loves: [[cross-entropy]] against a soft target, L = −Σ yᵢ ln ŷᵢ, no longer collapses to one term. Every class now contributes — the target yᵢ multiplies the log of the *prediction* ŷᵢ, always in [[natural log]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is a **soft target**. Tap it.",
+      "a": { "txt": "y = (0, 0, 1, 0)", "ok": false },
+      "b": { "txt": "y = (0.03, 0.03, 0.91, 0.03)", "ok": true },
+      "expl": "Soft = continuous/probabilistic — mass spread over classes, most still on the truth. The hard 0/1 card is exactly what noise-at-the-output replaces: chasing an exact 1 blows logits to infinity and bakes in over-confidence."
+    },
+    {
+      "t": "build",
+      "hint": "y = target, ŷ = prediction. **Fill the cross-entropy**: which sits outside, which lives inside the log?",
+      "pre": "L = -\\sum_i",
+      "slots": 2,
+      "sep": " \\cdot \\ln ",
+      "bank": ["y_i", "\\hat{y}_i", "w_i", "\\lambda"],
+      "ans": ["y_i", "\\hat{y}_i"],
+      "render": "math",
+      "expl": "The **target** multiplies the log, and the log always eats the **prediction** — swap them and you compute a different, wrong number. And ln means natural log: log₁₀ silently shrinks every answer."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q72"],
+      "q": "What is the [[soft target]] used when injecting noise at the output?",
+      "opts": [
+        "A label that is either 0 or 1, with no probability distribution",
+        "A target value that is continuous or probabilistic rather than discrete",
+        "A random label assigned to misclassified samples",
+        "A label that is always equal to the predicted output"
+      ],
+      "ans": 1,
+      "expl": "Soft = continuous/probabilistic, replacing the hard 0/1 label. It isn't random relabelling — smoothing is deterministic and applied to every sample. And a target equal to the prediction would make the loss zero and teach nothing."
+    },
+    {
+      "t": "worked",
+      "h": "Every class pays in",
+      "intro": "Fresh numbers: target y = (0.8, 0.1, 0.1), prediction ŷ = (0.5, 0.25, 0.25). Compute L = −Σ yᵢ ln ŷᵢ.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "How many of the 3 terms survive?",
+          "opts": ["all 3 — every yᵢ > 0", "just the true class"],
+          "ans": 0,
+          "reveal": "One-hot targets zero out the other terms; soft targets keep every class alive. That is THE difference the exam tests."
+        },
+        {
+          "prompt": "First term, minus sign applied: −0.8 × ln(0.5) =",
+          "opts": ["0.8 × 0.693 = 0.554", "0.5 × 0.223 = 0.112"],
+          "ans": 0,
+          "reveal": "ln 0.5 = −0.693; the target 0.8 multiplies it, and the minus flips it positive. 0.112 is the swapped-arguments answer — target and prediction traded places."
+        },
+        {
+          "prompt": "The two 0.1-classes share ln(0.25) = −1.386. Their combined contribution:",
+          "opts": ["(0.1 + 0.1) × 1.386 = 0.277", "0.1 × 1.386 = 0.139"],
+          "ans": 0,
+          "reveal": "Identical classes combine — sum their targets first. Total L = 0.554 + 0.277 = 0.83."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Same prediction ŷ = (0.5, 0.25, 0.25). Compare the loss L against each target:",
+      "a": "against hard target (1, 0, 0)",
+      "b": "against soft target (0.8, 0.1, 0.1)",
+      "ans": "<",
+      "expl": "Hard collapses to −ln 0.5 = 0.693; soft adds the crumb terms and lands at 0.83. Smoothing RAISES the loss floor — so when a soft-target question tempts you to compute just −ln(ŷ_true), you're handing in the classic too-low wrong answer."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q236"],
+      "q": "A **5**-class problem. True label y = (**1, 0, 0, 0, 0**); noise is injected at the output, so the noisy target is y_noise = (**0.9, 0.025, 0.025, 0.025, 0.025**). The trained network outputs ŷ = (**0.6, 0.1, 0.1, 0.1, 0.1**). Find the cross-entropy loss of the network using (y_noise, ŷ). Use logₑ; two decimal places.",
+      "ans": 0.69,
+      "range": [0.64, 0.74],
+      "hints": ["**Every class** has a nonzero target now — 5 terms", "The four 0.025-classes combine: (4 × 0.025) × ln 0.1"],
+      "expl": "0.9 × ln 0.6 contributes 0.4597; the four crumb classes combine: (4 × 0.025) × ln 0.1 contributes 0.2303; total **0.69**. Answered 0.51? That is −ln 0.6 — you ignored y_noise and used the one-hot y. Swapped arguments give 1.54, log₁₀ gives 0.30 — the stem hands you both choices."
+    },
+    {
+      "t": "story",
+      "title": "The neuron lottery",
+      "text": "Regularizer #3 attacks teamwork. Hidden units co-adapt — they lean on each other's quirks to memorise the training set.\n\nSo hold a lottery: at every training iteration, each hidden unit is dropped with probability p — a FRESH coin-flip mask every mini-batch, no memory of the last draw, and each layer may use its own p. No unit can rely on a neighbour that might vanish, and you secretly train an ensemble of 2ⁿ thinned networks — that is [[dropout]].\n\nTest day: no lottery. Keep every unit and multiply each activation by the [[keep-probability]] (1 − p), so the next layer receives what it averaged during training. Forgetting that ×(1 − p) is this cluster's favourite wrong option."
+    },
+    {
+      "t": "classify",
+      "hint": "Six claims. **Sort: does dropout actually do this?**",
+      "buckets": ["dropout does this", "it does not"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "🎲 samples a fresh random mask every training iteration", "k": 0 },
+        { "txt": "🔒 keeps a unit dropped at step t dropped at step t + 1", "k": 1 },
+        { "txt": "🎚️ uses different drop probabilities on different layers", "k": 0 },
+        { "txt": "0️⃣ drives many trained weights exactly to zero", "k": 1 },
+        { "txt": "✖️ at test time, scales activations by (1 − p)", "k": 0 },
+        { "txt": "🎰 at test time, keeps dropping units at random", "k": 1 }
+      ],
+      "expl": "A fresh coin-flip mask each iteration — a unit dropped at t is back in the draw at t + 1. Sparse *weights* are [[L1 regularization]]'s signature; dropout zeroes *activations*, and only during training. At test time nothing is dropped — you scale by the [[keep-probability]] instead."
+    },
+    {
+      "t": "contrast",
+      "hint": "Training is over. **Tap what the network does at TEST time.**",
+      "a": { "txt": "🎰 still drops half the hidden units at random", "ok": false },
+      "b": { "txt": "✖️ keeps every unit, multiplies each activation by (1 − p)", "ok": true },
+      "expl": "Test time is deterministic — the lottery is training-only. Scaling by the [[keep-probability]] makes the next layer see the same expected signal it trained on. Skip the scaling and every downstream number comes out inflated."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q3"],
+      "q": "We apply [[dropout]] to a feed-forward neural network trained with mini-batch gradient descent. Choose the correct statement:",
+      "opts": [
+        "This will lead to sparsity in the trained weights",
+        "The dropout probability can be different for each hidden layer",
+        "The weights of the neurons which were dropped during the forward propagation at the t-th iteration will not get updated during the (t+1)-th iteration",
+        "None of these"
+      ],
+      "ans": 1,
+      "expl": "p is a per-layer hyper-parameter — wide layers often get heavier dropout. Sparse weights are L1's effect, not dropout's. The dropped-at-t option fails on its index: those weights skip the update at t itself, but at t + 1 a brand-new mask is drawn."
+    },
+    {
+      "t": "worked",
+      "h": "Test day, by hand",
+      "intro": "Fresh numbers: hidden [[ReLU]] outputs are [3, 1], trained with drop probability p = **0.5** on that layer. Output weights [1, 1], then a [[sigmoid]].",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "At test time the two hidden units are —",
+          "opts": ["both kept, each activation × 0.5", "dropped at random, like training"],
+          "ans": 0,
+          "reveal": "Test time is deterministic: keep everything, scale by the keep-probability 1 − p = 0.5."
+        },
+        {
+          "prompt": "Scaled activations [1.5, 0.5] → pre-activation into the sigmoid =",
+          "opts": ["1.5 + 0.5 = 2", "3 + 1 = 4"],
+          "ans": 0,
+          "reveal": "4 is the forgot-to-scale number — remember what it becomes after σ, because the exam prints that as an option."
+        },
+        {
+          "prompt": "ŷ = σ(2) =",
+          "opts": ["0.88", "0.98"],
+          "ans": 0,
+          "reveal": "σ(2) = 1/(1 + e⁻²) = 0.88. σ(4) = 0.98 is this example's unscaled trap."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q76"],
+      "q": "A network has **2** inputs, a hidden layer of **2** [[ReLU]] neurons, **1** [[sigmoid]] output, no biases. Weights: w₁₁₁ = **1**, w₁₁₂ = **0.5**, w₁₂₁ = **−1**, w₁₂₂ = **1**; output weights w₂₁₁ = **1**, w₂₁₂ = **1**. Dropout probability **0.5** on the hidden layer. If x = [**2**, **1**] is fed in, what is the expected output while TESTING?",
+      "opts": ["0.77", "1.25", "2.5", "0.92"],
+      "ans": 0,
+      "expl": "Hidden: 1(2) + 0.5(1) = 2.5 and −1(2) + 1(1) = −1 → ReLU → [2.5, 0]; scale by 1 − p = 0.5 → [1.25, 0]; σ(1.25) = **0.777**. Answered 0.92? That is σ(2.5) — sigmoid applied, scaling forgotten. 1.25 forgot the sigmoid; 2.5 forgot both."
+    },
+    {
+      "t": "order",
+      "hint": "January 2026 chained three questions on this exact net. **Put the full recipe in order.**",
+      "scenario": "CHAIN",
+      "graph": {
+        "nodes": [
+          { "id": "x₁", "x": 0, "y": 0 },
+          { "id": "x₂", "x": 0, "y": 1.5 },
+          { "id": "x₃", "x": 0, "y": 3 },
+          { "id": "h₁", "x": 2, "y": 0.75 },
+          { "id": "h₂", "x": 2, "y": 2.25 },
+          { "id": "ŷ₁", "x": 4, "y": 0 },
+          { "id": "ŷ₂", "x": 4, "y": 1.5 },
+          { "id": "ŷ₃", "x": 4, "y": 3 }
+        ],
+        "edges": ["x₁>h₁", "x₂>h₁", "x₃>h₁", "x₁>h₂", "x₂>h₂", "x₃>h₂", "h₁>ŷ₁", "h₁>ŷ₂", "h₁>ŷ₃", "h₂>ŷ₁", "h₂>ŷ₂", "h₂>ŷ₃"]
+      },
+      "items": [
+        "hidden pre-activations: a⁽¹⁾ = W⁽¹⁾x + b₁",
+        "Leaky ReLU → h",
+        "output pre-activations: a⁽²⁾ = W⁽²⁾h + b₂",
+        "softmax → ŷ",
+        "data loss: l = −ln ŷ(true class)",
+        "add the tax: L = l + (λ/2)‖w‖², weights only"
+      ],
+      "render": "text",
+      "expl": "Steps 1–5 are the Quiz-1 forward pass — bridge knowledge, one run only. Step 6 is this chapter's addition. One practice lap on toy numbers, then the three questions grade this recipe checkpoint by checkpoint, each feeding the next."
+    },
+    {
+      "t": "worked",
+      "h": "One lap on toy numbers",
+      "intro": "Fresh mini-run of steps 2–5: hidden pre-activations a⁽¹⁾ = [2, −1] ([[Leaky ReLU]], α = **0.01**), then output scores a⁽²⁾ = [1, 2, 0] into a [[softmax]]; the [[one-hot]] target sits on class 2.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Leaky ReLU turns [2, −1] into —",
+          "opts": ["[2, −0.01]", "[2, 0]"],
+          "ans": 0,
+          "reveal": "Leaky means the negative survives at 1%: max(−1, 0.01 × −1) = −0.01. [2, 0] is plain ReLU — the wrong activation for this net."
+        },
+        {
+          "prompt": "Softmax, class 2: the numerator is e² = 7.389. The denominator is —",
+          "opts": ["e¹ + e² + e⁰ = 2.718 + 7.389 + 1 = 11.107", "1 + 2 + 0 = 3"],
+          "ans": 0,
+          "reveal": "Exponentiate EVERY score first, then sum — never sum raw scores (and e⁰ is 1, not 0). So ŷ₂ = 7.389/11.107 = 0.665."
+        },
+        {
+          "prompt": "One-hot target on class 2 → the loss is —",
+          "opts": ["−ln 0.665 = 0.41", "−(ln ŷ₁ + ln ŷ₂ + ln ŷ₃)"],
+          "ans": 0,
+          "reveal": "The target's zeros kill the other terms — one log, natural log. Summing all three classes is the classic inflation trap."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q11"],
+      "scenario": "CHAIN",
+      "q": "Do a forward propagation for the training example x = [**1, 1, 0**]ᵀ with target y = [**0, 1, 0**]ᵀ and compute the loss. Use [[natural log]]; two decimal places.",
+      "ans": 0.35,
+      "range": [0.33, 0.37],
+      "hints": ["Recipe order: a⁽¹⁾ → Leaky ReLU → a⁽²⁾ → softmax → −ln", "Only the true class survives a [[one-hot]] target"],
+      "expl": "a⁽¹⁾ = [1, 1] (b₁ lifts the first unit); Leaky ReLU passes positives → h = [1, 1]; a⁽²⁾ = [1, 2, −1]; softmax → ŷ₂ = 7.389/10.475 = 0.705. One-hot y keeps only that term: −ln 0.705 = **0.35**. log₁₀ gives 0.15 — the 'natural log' line is graded. Hold onto 0.349: the next question eats it."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q12"],
+      "scenario": "CHAIN",
+      "q": "Now introduce L2: the regularised loss is L(w) = (λ/2)‖w‖² + l(ŷ, y), where ‖w‖² sums the squared entries of W⁽¹⁾ and W⁽²⁾. With λ = **0.05** and the weights before backpropagation, compute the regularised loss for the same training example. Two decimal places.",
+      "ans": 0.55,
+      "range": [0.53, 0.57],
+      "hints": ["**Weights only** — b₁ and b₂ stay out of ‖w‖²", "Penalty = (0.05/2) × ‖w‖², then add Q11's loss"],
+      "expl": "‖w‖² = 4 + 4 = 8 over the twelve weights — b₁ and b₂ stay OUT. Penalty (0.05/2) × 8 = 0.20; add the forward pass's 0.349 → **0.549 ≈ 0.55**. Included the biases? ‖w‖² = 11 gives the planted 0.62 — and dropping the ½ gives 0.75."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q13"],
+      "scenario": "CHAIN",
+      "q": "Based on the previous two questions, select the correct option(s):",
+      "opts": [
+        "$L(w) \\ge l(\\hat{y}, y)$",
+        "Gradient updates will be larger in case of regularised loss",
+        "L2 regularisation introduces weight decay during SGD updates",
+        "As $\\lambda \\to \\infty$, $\\lVert w \\rVert$ will increase"
+      ],
+      "ans": [0, 2],
+      "expl": "L = l + (λ/2)‖w‖², and a sum of squares can't be negative — so L ≥ l, exactly the 0.55 ≥ 0.35 you computed. One SGD step is (1 − ηλ)w − η∇l: literal [[weight decay]]. λ → ∞ crushes ‖w‖ toward 0 (Act 2's one-way street), and ∇l + λw can shrink a step as easily as grow it. **Partial marking**: exactly these two."
+    }
+  ]
+}

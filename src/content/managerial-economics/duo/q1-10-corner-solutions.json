@@ -1,0 +1,370 @@
+{
+  "id": "me-q1-corner-solutions",
+  "title": "The day tangency breaks",
+  "sub": "perfect substitutes · corner · knife-edge",
+  "marks": "2–5 marks/sitting · all 5 papers",
+  "glyph": "🪑",
+  "appearances": 13,
+  "terms": [
+    "perfect substitutes",
+    "corner solution",
+    "bang per buck",
+    "knife-edge"
+  ],
+  "gloss": {
+    "perfect substitutes": [
+      "PERFECT SUBSTITUTES — inputs that swap for each other at a fixed rate with no loss of output",
+      "An hour of machine does exactly what an hour of labour does — so the isoquant is a straight line."
+    ],
+    "corner solution": [
+      "CORNER SOLUTION — the cheapest bundle sits at an END of the isoquant: one input only, the other at zero",
+      "No mixing: go all-in on one input and give the other a hard 0."
+    ],
+    "bang per buck": [
+      "BANG PER BUCK — output bought by one rupee (or dollar) spent on an input: MP ÷ price",
+      "Labour's is MPL/w, capital's is MPK/r — the bigger one wins the whole budget."
+    ],
+    "knife-edge": [
+      "KNIFE-EDGE — bang per buck exactly EQUAL on both inputs: every bundle on the isoquant costs the same",
+      "The minimum cost is unique, the input mix is not — the paper then picks a corner by convention."
+    ],
+    "isoquant": [
+      "ISOQUANT — the set of input bundles (L, K) that produce the SAME output",
+      "A same-quantity curve: every point on it makes the identical number of units."
+    ],
+    "MRTS": [
+      "MRTS — Marginal Rate of Technical Substitution: how much K you can drop per extra L, equal to MPL/MPK",
+      "The (size of the) isoquant's slope. On a straight-line isoquant it never changes."
+    ],
+    "tangency": [
+      "TANGENCY — the last lesson's recipe: set MRTS = w/r where the isoquant just touches the cheapest cost line",
+      "Works on curved isoquants only — this lesson is about the day it stops working."
+    ],
+    "marginal product": [
+      "MARGINAL PRODUCT (MP) — extra output from one more unit of an input, holding the other fixed",
+      "In Q = 9L + 3K, MPL is simply 9: each labour unit adds 9 units of output."
+    ]
+  },
+  "scenarios": {
+    "SHIRT": "A tailoring shop stitches one **shirt** with **6 hours** of work — hand-stitching (labour) or machine-stitching, **in any combination**: L + K = 6. Hand labour costs **₹40/hour**; machine time costs **₹10/hour**.",
+    "STOOL": "A workshop finishes one **stool** with **3 hours** of work, labour or machine **in any combination**: L + K = 3. Labour **₹25/hour**, machine **₹5/hour**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "scenario": "SHIRT",
+      "q": "Gut call, before any formulas: what is the cheapest way to stitch the shirt?",
+      "opts": ["A sensible mix of hand and machine", "All machine, zero hand-stitching"],
+      "ans": 1,
+      "expl": "If you tapped the mix, you're with most of the class — balance feels safe. But every hour does identical work here, so the ₹10 hour beats the ₹40 hour six times out of six: ₹60 all-machine against ₹150 for an even mix. Your gut probably knew — this lesson teaches when the exam's tangency reflex must be switched OFF and your gut trusted."
+    },
+    {
+      "t": "story",
+      "title": "The day tangency breaks",
+      "text": "Last lesson's recipe: set [[MRTS]] = w/r at the [[tangency]] point. It quietly assumed curved [[isoquant]]s.\n\nBut '6 hours of hand or machine work, in any combination' makes the inputs [[perfect substitutes]]: the isoquant is the straight line L + K = 6, and MRTS is stuck at 1 forever. Try the recipe anyway: 1 = 40/10 = 4. A flat contradiction — no bundle on the line satisfies it.\n\nThat contradiction is not failure, it is a *signal*: the cheapest point is not a smooth touch but an END of the line — a [[corner solution]]. All-in on the input that gives more output per rupee, zero of the other. Watch the drawn line: every step toward the machine corner cuts the bill.",
+      "graph": {
+        "nodes": [
+          { "id": "6L", "x": 0, "y": 0, "h": 240 },
+          { "id": "3+3", "x": 2, "y": 2, "h": 150 },
+          { "id": "6K", "x": 4, "y": 4, "h": 60 }
+        ],
+        "edges": ["6L-3+3", "3+3-6K"],
+        "goal": "6K"
+      }
+    },
+    {
+      "t": "chunks",
+      "hint": "The exam hides the whole technology in one sentence. **Tap the words that force a straight-line isoquant.**",
+      "pre": "A chair can be produced using",
+      "multi": false,
+      "chunks": [
+        { "txt": "4 hours", "ok": false },
+        { "txt": "of labour or machinery", "ok": false },
+        { "txt": "in any combination", "ok": true }
+      ],
+      "expl": "'In any combination' is the giveaway: hours swap one-for-one, [[perfect substitutes]], straight isoquant L + K = 4 with [[MRTS]] locked at 1. '4 hours' only positions the line, and the input names decide nothing. See that phrase → stop reaching for tangency."
+    },
+    {
+      "t": "worked",
+      "scenario": "SHIRT",
+      "h": "Hear the contradiction, go all-in",
+      "intro": "Cost-minimise the shirt: L + K = 6, w = ₹40, r = ₹10.",
+      "steps": [
+        {
+          "prompt": "Try last lesson's move. MRTS = w/r becomes —",
+          "opts": ["1 = 4 — impossible, no interior point exists", "L = 4, K = 2"],
+          "ans": 0,
+          "reveal": "A constant MRTS of 1 can never equal a price ratio of 4. The contradiction IS the corner signal."
+        },
+        {
+          "prompt": "Which corner? ₹40 hands vs ₹10 machines —",
+          "opts": ["all machine: L = 0, K = 6", "all hand: L = 6, K = 0"],
+          "ans": 0,
+          "reveal": "Each hour does the same work, so the cheaper hour wins all 6 of them."
+        },
+        {
+          "prompt": "Check it. The all-machine bill —",
+          "opts": ["₹60, beating the 3+3 mix at ₹150", "₹240"],
+          "ans": 0,
+          "reveal": "6 × 10 = 60. Every hour moved back to hand-stitching adds ₹30 — ₹240 is the all-hand corner, the worst plan."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Which recipe? Same test every time: **is the isoquant curved or straight?**",
+      "buckets": ["tangency — set MRTS = w/r", "corner — go all-in"],
+      "items": [
+        { "txt": "Q = √(LK), w = ₹4, r = ₹9", "k": 0 },
+        { "txt": "a table takes 8 hours of labour or machinery, in any combination", "k": 1 },
+        { "txt": "Q = 3L + 6K, w = ₹2, r = ₹3", "k": 1 },
+        { "txt": "isoquants drawn bowed-in toward the origin", "k": 0 }
+      ],
+      "expl": "Straight lines — 'any combination', Q = aL + bK — kill tangency: a constant [[MRTS]] cannot chase a different price ratio, so the optimum lives at a corner. Curves (√(LK), bowed isoquants) keep last lesson's recipe alive. Picking the recipe is the first mark on every one of these questions."
+    },
+    {
+      "t": "story",
+      "title": "One sentence, three papers",
+      "text": "Three sittings print the same chair. Labour at some wage, machinery at some rental, and 'a chair can be produced using 4 hours of labour or machinery in any combination' (one year: 5 hours). Then the blanks: *is the current plan cost-minimising?* — and $L^*$, $K^*$.\n\nThe answer is never memorable, because the papers flip w and r between years precisely to punish memory. Only the drill survives:\n\nCost the current plan — first translate '3 hours of this per hour of that' into L and K. Cost the all-in corner of the **cheaper** hour. If the corner beats the plan, answer NO — then enter the winner's full hours and give the loser a hard 0."
+    },
+    {
+      "t": "tablefill",
+      "scenario": "STOOL",
+      "hint": "Three hours per stool, labour ₹25/hour, machine ₹5/hour. **Cost every plan.**",
+      "cols": ["plan (L : K)", "cost ₹"],
+      "rows": [
+        ["2 labour : 1 machine", { "ans": 55 }],
+        ["1 labour : 2 machine", { "ans": 35 }],
+        ["0 labour : 3 machine", { "ans": 15 }]
+      ],
+      "bank": ["55", "35", "15", "75"],
+      "expl": "25L + 5K gives ₹55, ₹35, ₹15 — the bill falls with every hour shifted to the ₹5 machine and bottoms out at the corner (0 : 3). The ₹75 chip is the all-labour corner, the worst plan of all. 'Is the firm minimising?' just asks: does the current row beat ₹15?"
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q181"],
+      "q": "A chair manufacturer hires assembly-line labour at **\\$30/hour**; machinery rents at **\\$15/hour**. A chair can be produced using **4 hours** of labour or machinery **in any combination**. The firm currently uses **3 hours of labour for each hour of machine time** — is it minimising its costs of production?",
+      "opts": ["YES", "NO"],
+      "ans": 1,
+      "hints": ["Translate the plan: L = 3, K = 1 on L + K = 4", "Cost it, then cost the all-machine corner"],
+      "expl": "The plan L = 3, K = 1 costs 30(3) + 15(1) = **\\$105**; the all-machine corner costs 15 × 4 = \\$60. Same chair, \\$45 dearer — NO, not minimising. 'Any point on the isoquant is fine' is the bait: output is equal everywhere on the line, the bill is not.",
+      "why": {
+        "q": "Quick why-check — NO because:",
+        "opts": ["the same output is available cheaper", "the current plan produces fewer chairs"],
+        "ans": 0,
+        "txt": "every point on L + K = 4 makes exactly one chair — only the bill differs, and \\$105 > \\$60."
+      }
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q182"],
+      "q": "Same firm (w = \\$30, r = \\$15, 4 hours in any combination). The optimal combination of labour and capital: $L^*$ = ____",
+      "ans": "0",
+      "hints": ["Machinery at \\$15 beats labour at \\$30 — who gets ALL the hours?"],
+      "expl": "Machine hours do the same work at half the price, so all 4 hours go to machinery: $K^*$ = 4 and **$L^*$ = 0**, \\$60 per chair. Typing 4 here is the classic swap — 4 is $K^*$, but the blank asks for labour. A zero answer feels wrong and is exactly the point of a [[corner solution]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "New sitting, flipped prices: hand ₹10/hour, machine ₹40/hour, the shirt still takes 6 hours. **Tap the cost-minimising plan.**",
+      "a": { "txt": "0 hand + 6 machine hours", "ok": false },
+      "b": { "txt": "6 hand + 0 machine hours", "ok": true },
+      "expl": "Prices flipped, so the corner flips: all-hand now costs 6 × 10 = ₹60 against ₹240 all-machine. The bundle that won at the old prices is now the WORST one. Never carry an answer across sittings — carry the w vs r comparison."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-jan-q11"],
+      "q": "A chair manufacturer hires labour at **\\$15/hour**; machinery rents at **\\$30/hour**. A chair can be produced using **4 hours** of labour or machinery **in any combination**. The firm currently uses **3 hours of machine time for each hour of labour** — is it minimising its costs of production?",
+      "opts": ["Yes", "No"],
+      "ans": 1,
+      "hints": ["The plan is L = 1, K = 3 this time", "Which input is cheap THIS year?"],
+      "expl": "Prices flipped since 2024: the plan L = 1, K = 3 costs 15 + 90 = **\\$105**, against the all-labour corner 15 × 4 = \\$60 — No. If you carried the old 'machines win' answer here, that is the flip doing its job: the winner is never memorable, only the w vs r comparison is."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-jan-q12"],
+      "q": "Same firm (w = \\$15, r = \\$30, 4 hours in any combination). Optimal combination: $L^*$ = ____",
+      "ans": "4",
+      "hints": ["All-in on the \\$15 input — how many hours in total?"],
+      "expl": "All 4 hours go to \\$15 labour: **$L^*$ = 4**, $K^*$ = 0, \\$60 per chair. Answering 0 here is the mirror-trap — the 0 belongs to $K^*$, the next blank."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-jan-q13"],
+      "q": "Same firm (w = \\$15, r = \\$30). Optimal combination: $K^*$ = ____",
+      "ans": "0",
+      "hints": ["The loser's hours, not the winner's"],
+      "expl": "**$K^*$ = 0** — the \\$30 machinery is dropped entirely. Zero of the losing input IS the [[corner solution]]; a mixed 'compromise' is exactly what a straight isoquant with unequal prices forbids."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q19"],
+      "q": "2026-May rerun: labour **\\$20/hour**, machinery **\\$30/hour**, and a chair now takes **5 hours** of labour or machinery in any combination. Optimal combination: $L^*$ = ____",
+      "ans": "5",
+      "hints": ["The chair takes 5 hours now, not 4"],
+      "expl": "Third price set, same recipe: \\$20 labour beats \\$30 machinery, so every hour is labour — and the chair takes **5 hours** now, so $L^*$ = 5 (cost \\$100 against \\$150 all-machine). Read the total hours off the sentence before filling the blank."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q20"],
+      "q": "Same firm (w = \\$20, r = \\$30, 5 hours in any combination). $K^*$ = ____",
+      "ans": "0",
+      "hints": ["\\$30 machinery loses to \\$20 labour"],
+      "expl": "**$K^*$ = 0** again. Shifting even one hour to machinery adds \\$30 and saves \\$20 — a \\$10 loss per hour — so the firm keeps shifting toward labour until nothing is left to shift. That one-way slide is why linear technologies always end at an end of the line."
+    },
+    {
+      "t": "story",
+      "title": "The line arrives as an equation",
+      "text": "2025 stopped hiding the line in a sentence: it prints an equation like **Q = 10L + 2K**, prices for both inputs, and a target output.\n\nStill a straight isoquant — but the workers are no longer equal. Each labour unit adds its [[marginal product]] of output; each capital unit adds a different amount. An hour is no longer an hour, so comparing w with r is no longer enough.\n\nThe fair comparison is [[bang per buck]]: output per rupee, MP ÷ price. Labour's is $MP_L/w$, capital's is $MP_K/r$. All-in on the bigger one; the target output then pins down how many units of the winner you need. And beware — the sticker-cheap input and the bang-per-buck winner can be different inputs."
+    },
+    {
+      "t": "worked",
+      "h": "Bang per buck, then all-in",
+      "intro": "Fresh line: **Q = 9L + 3K**, w = ₹3, r = ₹2, target **Q = 90**.",
+      "steps": [
+        {
+          "prompt": "Capital is the cheaper unit (₹2 < ₹3). All-in capital?",
+          "opts": ["not yet — compare output per rupee first", "yes — cheaper is cheaper"],
+          "ans": 0,
+          "reveal": "The sticker price ignores what the unit DELIVERS. The test is MP ÷ price."
+        },
+        {
+          "prompt": "Bang per buck: labour 9/3, capital 3/2 —",
+          "opts": ["3 vs 1.5 — labour wins", "1.5 vs 3 — capital wins"],
+          "ans": 0,
+          "reveal": "A rupee on labour buys 3 units of output; on capital only 1.5. The ₹2 'bargain' loses."
+        },
+        {
+          "prompt": "All-in labour. Hit Q = 90:",
+          "opts": ["9L = 90 → $L^*$ = 10, $K^*$ = 0", "L = 90"],
+          "ans": 0,
+          "reveal": "The winner's MP times its headcount must cover the whole target: 9 × 10 = 90."
+        },
+        {
+          "prompt": "Total cost —",
+          "opts": ["3 × 10 = ₹30", "₹60 — the all-capital corner instead"],
+          "ans": 0,
+          "reveal": "All-capital needs 3K = 90 → K = 30, billing 2 × 30 = ₹60 — double. Bang per buck 3 vs 1.5 shows up as exactly half the cost."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "₹1 in your hand. **Tap the better buy.**",
+      "a": { "txt": "🔩 capital: ₹2 per unit, each unit adds 3 units of output", "ok": false },
+      "b": { "txt": "👷 labour: ₹3 per unit, each unit adds 9 units of output", "ok": true },
+      "expl": "Labour delivers 9/3 = 3 units per rupee; capital 3/2 = 1.5. The low ₹2 sticker is the exam's favourite costume — per unit of OUTPUT, capital here costs double. [[bang per buck]] is the only fair judge."
+    },
+    {
+      "t": "build",
+      "hint": "All-in decided, target Q given. **Build the winner's headcount.**",
+      "pre": "$L^*$ =",
+      "slots": 1,
+      "bank": ["Q ÷ MP of labour", "Q ÷ w", "Q × MP of labour", "MP of labour ÷ w"],
+      "ans": ["Q ÷ MP of labour"],
+      "expl": "The winner alone must produce the whole target — $MP_L$ × L = Q — so $L^*$ = Q ÷ $MP_L$, then TC = w × $L^*$, and the loser's blank is a hard 0. 'Q ÷ w' is the money-slip: dividing output by a price. 'MP ÷ w' is bang per buck — the JUDGE of who wins, not the headcount."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q220"],
+      "q": "Linear production function **Q = 10L + 2K**; price of labour **w = \\$5** per unit, price of capital services **r = \\$2** per unit. The firm wishes to produce **200 units**. Optimal input combination: $L^*$ = ____",
+      "ans": "20",
+      "hints": ["Bang per buck: 10/5 vs 2/2", "The winner alone hits 200 — divide by its MP"],
+      "expl": "[[bang per buck]]: labour 10/5 = **2 units per dollar**, capital 2/2 = 1 — labour takes everything, so 10L = 200 gives $L^*$ = 20. Capital 'cheaper at \\$2' is the planted bait: per unit of OUTPUT it is twice as dear. And no tangency exists to solve — MRTS 10/2 = 5 can never equal w/r = 5/2 = 2.5."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q221"],
+      "q": "Same setup (Q = 10L + 2K, w = \\$5, r = \\$2, target 200 units). $K^*$ = ____",
+      "ans": "0",
+      "hints": ["You already sent all output through labour"],
+      "expl": "**$K^*$ = 0**: a dollar on capital buys 1 unit of output against labour's 2, so no capital is rented at all. Sticker-cheap (\\$2 < \\$5) is not output-cheap — a mix like L = 10, K = 50 also makes 200 units but bills \\$150, strictly worse than the labour corner."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q222"],
+      "q": "Same setup. Total cost of producing the 200 units (in \\$) = ____",
+      "ans": "100",
+      "hints": ["w × the labour you hired"],
+      "expl": "TC = 5(20) + 2(0) = **\\$100**. Cross-check in half a second: each labour dollar buys 2 units, so 200 units cost \\$100. \\$200 is the all-capital bundle (feasible, never minimal); \\$150 is a mix like L = 10, K = 50."
+    },
+    {
+      "t": "story",
+      "title": "The knife-edge",
+      "text": "2025-May sharpened the trick: a linear function whose bang per buck comes out **equal** — both inputs deliver exactly the same output per dollar.\n\nNo winner. Worse: cost, wL + rK, becomes the SAME expression as Q itself, so every bundle on the isoquant carries an identical bill. The minimum cost is unique — the mix is not. Isoquant and cost line lie flat on top of each other: a [[knife-edge]].\n\nThe paper still demands numbers in its $L^*$ and $K^*$ blanks, and its key picks the **all-capital corner** — zero labour, capital alone carrying the whole target. That pick is convention, not derivation. Your job: diagnose the tie, hand the exam its corner, and know the cost is the real answer."
+    },
+    {
+      "t": "worked",
+      "h": "When the test comes back equal",
+      "intro": "Fresh line: **Q = 6L + 3K**, w = ₹6, r = ₹3, target **Q = 90**.",
+      "steps": [
+        {
+          "prompt": "Bang per buck: 6/6 vs 3/3 —",
+          "opts": ["1 = 1 — a tie, nobody wins", "labour wins again"],
+          "ans": 0,
+          "reveal": "Equal output per rupee: the all-in logic has nobody to back."
+        },
+        {
+          "prompt": "Cost of ANY bundle making 90 units: C = 6L + 3K =",
+          "opts": ["exactly ₹90, whatever the mix", "it depends on the mix"],
+          "ans": 0,
+          "reveal": "6L + 3K IS Q here. Cost and output are the same expression, so every bundle on the isoquant bills ₹90."
+        },
+        {
+          "prompt": "The exam's convention corner (all capital):",
+          "opts": ["3K = 90 → $K^*$ = 30, $L^*$ = 0", "$K^*$ = 90"],
+          "ans": 0,
+          "reveal": "Divide the target by capital's MP. The mix was a free choice — the paper made it for you."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Corner or knife-edge? One test: **does MP ÷ price tie?**",
+      "buckets": ["corner — one input wins", "knife-edge — every mix ties"],
+      "items": [
+        { "txt": "Q = 9L + 3K, w = ₹3, r = ₹2", "k": 0 },
+        { "txt": "Q = 4L + 8K, w = ₹2, r = ₹4", "k": 1 },
+        { "txt": "Q = 10L + 5K, w = ₹5, r = ₹5", "k": 0 },
+        { "txt": "Q = 6L + 2K, w = ₹3, r = ₹1", "k": 1 }
+      ],
+      "expl": "9/3 beats 3/2 and 10/5 beats 5/5 — corners; 4/2 = 8/4 and 6/3 = 2/1 — knife-edges. Equal PRICES don't make a tie: the ₹5-each pair still splits 2 vs 1 because the MPs differ. On a tie: unique cost, indeterminate mix, and this exam keys all-capital."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q271"],
+      "q": "New sitting, new function: **Q = 5L + 2K**, **w = \\$5**, **r = \\$2**, target **Q = 200 units**. Optimal input combination: $L^*$ = ____",
+      "ans": "0",
+      "hints": ["Run the test: 5/5 vs 2/2 — what happens?", "A tie → the exam keys the all-capital corner"],
+      "expl": "Test first: 5/5 = 1 and 2/2 = 1 — **equal**, a [[knife-edge]]: every bundle on 5L + 2K = 200 carries the same bill, so no corner is *derivably* best. The exam's convention takes the all-capital corner: **$L^*$ = 0** (capital alone makes the 200). Enter the key's pair even though the honest answer is 'any point on the line'."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q272"],
+      "q": "Same setup (Q = 5L + 2K, w = \\$5, r = \\$2, target 200 units). $K^*$ = ____",
+      "ans": "100",
+      "hints": ["Capital alone must make all 200: 2K = 200"],
+      "expl": "Capital alone carries the target: 2K = 200 → **$K^*$ = 100**, billing 2 × 100 = \\$200 — exactly what the all-labour corner (L = 40) and every mix on the isoquant cost too. It is the intercept the key picked, not a unique optimum."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q273"],
+      "q": "Same setup. Total cost of producing the 200 units (in \\$) = ____",
+      "ans": "200",
+      "hints": ["Every bundle on this isoquant costs the same"],
+      "expl": "Through either input a unit of output costs \\$1 (5/5 or 2/2), so 200 units bill **\\$200** — and unlike the mix, this number IS uniquely determined. \\$400 double-counts by paying for L = 40 AND K = 100 at once (that bundle makes 400 units). \\$100 imports 2025-Jan's answer into a different function."
+    }
+  ]
+}

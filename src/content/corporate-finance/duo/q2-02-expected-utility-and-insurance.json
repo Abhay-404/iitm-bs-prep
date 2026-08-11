@@ -1,0 +1,284 @@
+{
+  "id": "cf-q2-expected-utility-and-insurance",
+  "title": "Why anyone buys insurance",
+  "sub": "curvature · EU state-by-state · certainty equivalent · max premium",
+  "marks": "35 marks · all 4 sittings — the quiz's heaviest lesson",
+  "glyph": "☂️",
+  "appearances": 11,
+  "terms": ["risk averse", "risk neutral", "risk lover", "expected utility", "certainty equivalent", "risk premium"],
+  "gloss": {
+    "risk averse": ["RISK AVERSE — prefers the sure mean to the gamble", "Concave (bending-down) utility: each extra rupee adds less, so losses hurt more than equal gains please."],
+    "risk neutral": ["RISK NEUTRAL — indifferent between a gamble and its average", "Linear utility: the expectation passes straight through, so the risk premium is zero."],
+    "risk lover": ["RISK LOVER — prefers the gamble to its sure average", "Convex (bending-up) utility: each extra rupee adds MORE than the last."],
+    "expected utility": ["EXPECTED UTILITY (EU) — the probability-weighted average of state-by-state utilities", "U = π₁u(c₁) + π₂u(c₂): apply u FIRST, then weight. Never the utility of the average."],
+    "Jensen's inequality": ["JENSEN'S INEQUALITY — for concave u, u(E[x]) > E[u(x)]", "The utility of the average beats the average of utilities — a free ceiling for checking EU answers."],
+    "certainty equivalent": ["CERTAINTY EQUIVALENT (CE) — the sure amount that feels exactly like the gamble", "Invert the utility at EU: for u = √x, CE = EU². Below the mean for any risk-averse agent."],
+    "risk premium": ["RISK PREMIUM — E[x] − CE, the rupees sacrificed to escape uncertainty", "Also the excess a risk-averse buyer pays above the fair insurance price."],
+    "actuarially fair premium": ["ACTUARIALLY FAIR PREMIUM — probability of loss × payout", "What a risk-neutral buyer would pay: the floor, never the maximum, for a risk-averse one."]
+  },
+  "scenarios": {},
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a coin flip pays ₹10 lakh on heads, nothing on tails — or take ₹4.5 lakh guaranteed. The flip's average is ₹5 lakh, strictly more. Which do you take?",
+      "opts": ["The coin flip — its average is higher", "The sure ₹4.5 lakh"],
+      "ans": 1,
+      "expl": "Most humans grab the sure thing even though it is worth less on average — that pull is risk aversion, and this chapter turns it into arithmetic. The same arithmetic explains why insurance exists and what it may charge. It carries 35 marks across all four sittings — the heaviest lesson of the quiz."
+    },
+    {
+      "t": "story",
+      "title": "The shape of fear",
+      "text": "A risk-neutral robot prices any gamble at its average. Humans don't — we feel losses more than gains. The maths of that feeling is CURVATURE: utility bending DOWN (concave — each extra rupee adds less) makes you [[risk averse]]; a straight line makes you [[risk neutral]]; bending UP (convex) makes you a [[risk lover]].\n\nAnd when outcomes are uncertain, the [[expected utility]] hypothesis fixes the order of operations: apply u to each state's consumption FIRST, then weight by that state's own probability — U = π₁u(c₁) + π₂u(c₂). Averaging incomes first and applying u afterwards builds a different (and wrong) object.\n\nEvery mark in this chapter hangs off that order of operations."
+    },
+    {
+      "t": "tablefill",
+      "hint": "U(x) = √x. **Fill the utilities**, then watch what each step of happiness costs.",
+      "cols": ["wealth x (₹)", "U = √x"],
+      "rows": [
+        ["81", "9"],
+        ["324", { "ans": 18 }],
+        ["729", { "ans": 27 }]
+      ],
+      "bank": ["18", "27", "162", "364"],
+      "expl": "Equal 9-point utility steps cost ever more wealth: +243 rupees, then +405 — each extra rupee buys less happiness. That flattening IS concavity, and concavity is risk aversion: losing wealth destroys more utility than gaining the same amount creates."
+    },
+    {
+      "t": "classify",
+      "hint": "Five utility functions. **Sort each by the bend**: down, straight, or up.",
+      "buckets": ["risk averse", "risk neutral", "risk lover"],
+      "items": [
+        { "txt": "U(x) = √x", "k": 0 },
+        { "txt": "U(x) = 5x", "k": 1 },
+        { "txt": "U(x) = x²", "k": 2 },
+        { "txt": "U(x) = ln x", "k": 0 },
+        { "txt": "U(x) = 3x + 2", "k": 1 }
+      ],
+      "expl": "√x and ln x bend down — each rupee adds less — so [[risk averse]]. 5x and 3x + 2 are straight lines: [[risk neutral]], whatever the slope or intercept. x² bends up: [[risk lover]]. Only the BEND votes; slope and intercept never do."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q233"],
+      "q": "If the utility function of an individual is a strictly concave function, the individual is",
+      "opts": ["Risk neutral", "Risk averse", "Risk lover", "He does not care about the risk."],
+      "ans": 1,
+      "expl": "Strictly concave = bending down = each rupee adds less: **risk averse** — by [[Jensen's inequality]] the sure mean always beats the gamble. 'He does not care about the risk' is risk NEUTRALITY in plain words — the linear case, the same attitude the 'Risk neutral' option names. A convex bend would make the risk lover."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q246"],
+      "q": "If the utility function of an individual is a linear function over wealth, what can we say about the individual's risk attitude?",
+      "opts": ["The individual is risk neutral", "The individual is risk averse", "The individual is risk lover", "None of the other options"],
+      "ans": 0,
+      "expl": "The expectation passes straight through a line — E[a + bW] = a + b·E[W] — so the gamble and its sure mean tie exactly: **risk neutral**, zero risk premium. Concave would be averse, convex a lover, so 'None' dies too. Same taxonomy as 2024-Sep, asked from the linear side."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two candidate formulas for utility under risk. **Tap the expected-utility one.**",
+      "a": { "txt": "$\\pi_1 u(c_1) + \\pi_2 u(c_2)$", "ok": true },
+      "b": { "txt": "$u(\\pi_1 c_1 + \\pi_2 c_2)$", "ok": false },
+      "expl": "u acts FIRST, state by state; the probabilities then average the utilities. The other object is u(E[c]) — the utility of the average — and for concave u it sits strictly ABOVE expected utility. The gap between the two is the whole insurance industry."
+    },
+    {
+      "t": "order",
+      "hint": "**Put the expected-utility computation in order.**",
+      "items": [
+        "List each state's consumption",
+        "Apply u to each state's consumption",
+        "Multiply each utility by its OWN state's probability",
+        "Add the weighted utilities"
+      ],
+      "expl": "u first, weights second, matching subscripts throughout — π₁ multiplies u(c₁), never u(c₂). Cross the subscripts, or average the consumptions before applying u, and you have built one of the exam's wrong options."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q222"],
+      "q": "According to the Expected Utility Hypothesis, if there are two possible states, 1 and 2, with probabilities $\\pi_1$ and $\\pi_2$, and respective state-contingent consumptions $c_1$ and $c_2$, then the utility function is given by:",
+      "opts": [
+        "$U(c_1, c_2) = \\pi_1 c_1 + \\pi_2 c_2$",
+        "$U(c_1, c_2) = \\pi_1 u(c_2) + \\pi_2 u(c_1)$",
+        "$U(c_1, c_2) = u(\\pi_1 c_1 + \\pi_2 c_2)$",
+        "$U(c_1, c_2) = \\pi_1 u(c_1) + \\pi_2 u(c_2)$"
+      ],
+      "ans": 3,
+      "expl": "u first, matched subscripts: $\\pi_1 u(c_1) + \\pi_2 u(c_2)$. The pretenders: expected CONSUMPTION with no u at all; crossed subscripts (state 1's probability on state 2's consumption); and u(E[c]) — averaging before u, exactly the quantity risk aversion is measured against. Check the order AND the subscripts before choosing."
+    },
+    {
+      "t": "story",
+      "title": "Price the gamble in happiness",
+      "text": "Now compute it. A gamble is priced in happiness by two moves: convert each outcome to utility, then probability-weight. Nothing else.\n\nThe exam's favourite wrong answer always sits nearby: u(E[x]) — average the incomes first, apply u after. For concave u, [[Jensen's inequality]] says that number lies STRICTLY ABOVE true expected utility. Use it as a free check: compute u of the average anyway; the right EU must land just below it, and always between u(worst) and u(best).\n\nFour papers run this on four characters — two stuntwomen, an entrepreneur, a log-utility investor. One of them hides a booby trap inside the utility function itself: read u carefully before you compute."
+    },
+    {
+      "t": "worked",
+      "h": "Rekha's gamble",
+      "intro": "Rekha, a delivery rider with U(x) = √x: **₹729**/day if fit (probability 0.5), **₹169**/day if injured (probability 0.5).",
+      "steps": [
+        {
+          "prompt": "Utilities first:",
+          "opts": ["√729 = 27 and √169 = 13", "√((729 + 169)/2) = √449 ≈ 21.19"],
+          "ans": 0,
+          "reveal": "State by state BEFORE any averaging — the other route builds u(E[x]), a different object."
+        },
+        {
+          "prompt": "Weight and add:",
+          "opts": ["0.5 × 27 + 0.5 × 13 = 20", "0.5 × 729 + 0.5 × 169 = 449, then √ at the end"],
+          "ans": 0,
+          "reveal": "EU = 20 happiness points. The average-first route gives √449 ≈ 21.19 — the Jensen ceiling, never the answer."
+        },
+        {
+          "prompt": "Sanity fences — EU = 20 must sit:",
+          "opts": ["between 13 and 27, just below the 21.19 ceiling", "above 27 whenever the good state is likely"],
+          "ans": 0,
+          "reveal": "Bounded by the worst and best utilities, capped by u(E[x]) for concave u. Any option outside those fences is dead on sight."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Rekha again: U = √x, EU = 20, expected income ₹449. Compare —",
+      "a": "her expected utility",
+      "b": "u(449) — the utility of her average income",
+      "ans": "<",
+      "expl": "20 < √449 ≈ 21.19: for concave u the utility of the average ALWAYS beats the average of utilities — [[Jensen's inequality]]. Three of the four EU papers seat a number from that average-first family among the options — compute the ceiling anyway and use it as your fence from above."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q242"],
+      "q": "Monica, a stuntwoman, has utility $U(x) = \\sqrt{x}$. If not injured (probability **0.80**) she earns **900** units/day doing stunts; if severely injured (probability **0.20**) she takes a job paying **100** units/day. What is Monica's expected utility?",
+      "opts": ["740", "27.2", "26.0", "14.0"],
+      "ans": 2,
+      "expl": "0.8√900 + 0.2√100 = 0.8(30) + 0.2(10) = **26**. 740 is her expected INCOME — wrong units entirely; 27.2 = √740 is the average-first slip, sitting just above the key exactly as Jensen demands. Fences: between 10 and 30, below 27.2 ✓."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q260"],
+      "q": "Nikita, a stuntwoman, has utility $U(x) = \\sqrt{2x}$. If not injured (probability **0.75**) she earns **800** units/day; if injured (probability **0.25**) she takes a job paying **200** units/day. What is Nikita's expected utility?",
+      "opts": ["100", "37.2", "24.0", "35.0"],
+      "ans": 3,
+      "expl": "The booby trap lives inside u: √(2×800) = √1600 = 40 and √(2×200) = √400 = 20 — forget the 2 and nothing lands. EU = 0.75(40) + 0.25(20) = 30 + 5 = **35**. Ceiling check: √(2×650) = √1300 ≈ 36.06, just above ✓; 24.0 comes from hanging the 25% on the GOOD state."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q240"],
+      "q": "Anjali, an entrepreneur, has utility $U(x) = \\sqrt{x}$. If her new product succeeds she earns **1,600** units; if it fails she earns **400** units. There is a **40%** chance the product fails. What is Anjali's expected utility from the venture?",
+      "opts": ["40", "36", "32", "24"],
+      "ans": 2,
+      "expl": "A 40% failure chance means 60% success: EU = 0.6√1600 + 0.4√400 = 0.6(40) + 0.4(20) = 24 + 8 = **32**. 40 is the success utility alone; 24 drops the failure branch mid-sum; 36 belongs to the average-first family (the true ceiling is √1120 ≈ 33.47). The stated probability belongs to FAILURE — assign it before you weight."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q5"],
+      "q": "An individual with $u(c) = \\ln(c)$ has a wealth of **1,000** units. There is a **10%** chance of losing **500** due to an accident. What is the expected utility of this individual?",
+      "opts": ["6.84", "6.91", "6.21", "5.60"],
+      "ans": 0,
+      "expl": "Two states: 1,000 with probability 0.9, and 1,000 − 500 = 500 with probability 0.1. EU = 0.9 ln(1000) + 0.1 ln(500) = 0.9(6.9078) + 0.1(6.2146) = **6.84**. 6.91 IS ln(1000) — pretending the accident cannot happen; 6.21 is ln(500) — certain doom, or flipped weights. Same recipe, log clothing."
+    },
+    {
+      "t": "story",
+      "title": "The certain number that feels the same",
+      "text": "Rekha's gamble is worth 20 happiness points. Which SURE income feels like exactly 20? Run the utility BACKWARDS — un-apply u. For square-root utility that means squaring the expected utility. The answer is her [[certainty equivalent]]: the guaranteed amount she would swap the whole gamble for.\n\nFor a risk-averse person the certainty equivalent always lands BELOW the average income. The gap is her [[risk premium]] — rupees she would sacrifice just to make uncertainty disappear.\n\nThat sacrifice is a business opportunity: anyone who can absorb her risk can charge her MORE than the mathematically fair price and still leave her happier. That someone is an insurer — and pricing the deal is the exam's favourite 4-marker."
+    },
+    {
+      "t": "worked",
+      "h": "Run u backwards",
+      "intro": "Rekha: U(x) = √x, EU = 20, expected income ₹449.",
+      "steps": [
+        {
+          "prompt": "Her certainty equivalent:",
+          "opts": ["20² = ₹400", "√20 ≈ ₹4.47"],
+          "ans": 0,
+          "reveal": "Invert √ by squaring: a sure ₹400 delivers exactly 20 happiness. Inverting the wrong way shrinks her to pocket change."
+        },
+        {
+          "prompt": "Her risk premium:",
+          "opts": ["449 − 400 = ₹49", "400 − 20 = ₹380"],
+          "ans": 0,
+          "reveal": "Average income minus certainty equivalent — the rupees she'd give up to kill the risk. Never mix units: 20 is happiness, not rupees."
+        },
+        {
+          "prompt": "For a Nikita-style u(x) = √(2x) with EU = 30, the certainty equivalent is:",
+          "opts": ["30² ÷ 2 = 450", "30² = 900"],
+          "ans": 0,
+          "reveal": "Invert the WHOLE function: 2·CE = 30² → CE = 450. The booby-trapped 2 must be un-done too — skip it and the premium question breaks."
+        }
+      ]
+    },
+    {
+      "t": "story",
+      "title": "The most you'd ever pay",
+      "text": "Full insurance pays out exactly your loss, so your income becomes the SAME in both states: W_good − p, perfectly certain. How high can the premium p climb before you walk away?\n\nTo the point of indifference: set U(W_good − p) equal to your uninsured expected utility. Equivalently, the certain income W_good − p may fall exactly to your [[certainty equivalent]] — so **p_max = W_good − CE**.\n\nEvery paper plants the same floor: the [[actuarially fair premium]], probability × payout — what a risk-NEUTRAL buyer would pay. A risk-averse buyer pays MORE, and the excess is precisely the [[risk premium]]. If your p_max comes out below the fair price, something got inverted."
+    },
+    {
+      "t": "build",
+      "hint": "The maximum premium for full insurance. **Complete the formula.**",
+      "pre": "p_max = W_good −",
+      "slots": 1,
+      "sep": " ",
+      "bank": ["CE (the certainty equivalent)", "E[x] (the expected income)", "EU (the expected utility)", "the payout"],
+      "ans": ["CE (the certainty equivalent)"],
+      "render": "text",
+      "expl": "Insurance leaves a certain W_good − p, and she pays until that certain income falls to the certainty equivalent: p_max = W_good − CE. Subtracting E[x] instead gives W_good − E[x] — which IS the fair premium, the risk-neutral floor; subtracting EU mixes happiness units into rupees."
+    },
+    {
+      "t": "worked",
+      "h": "Rekha buys the policy",
+      "intro": "Rekha (U = √x, EU = 20, CE = ₹400): a policy pays **₹560** if she is injured; she pays premium p.",
+      "steps": [
+        {
+          "prompt": "With the policy, her income in the INJURED state is:",
+          "opts": ["169 + 560 − p = 729 − p — identical to the fit state", "169 − p"],
+          "ans": 0,
+          "reveal": "The payout tops her up to exactly 729, so both states read 729 − p. Certainty achieved — that is full insurance."
+        },
+        {
+          "prompt": "The largest premium she accepts:",
+          "opts": ["729 − 400 = ₹329", "0.5 × 560 = ₹280 — the fair price"],
+          "ans": 0,
+          "reveal": "The certain income may fall to her CE: p_max = W_good − CE = 329. The fair ₹280 is only the floor — her extra ₹49 is exactly her risk premium."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q243"],
+      "q": "If Monica pays **p** for an insurance policy that pays her **800** units if she suffers a severe injury, she is sure to have an income of **900 − p** regardless of injury. What is the largest price Monica would be willing to pay?",
+      "opts": ["16 units", "100 units", "160 units", "224 units"],
+      "ans": 3,
+      "expl": "Set √(900 − p) = EU = 26 → 900 − p = 676 → **p = 224**. 160 = 0.2 × 800 is the actuarially FAIR floor — she pays 64 more, exactly her risk premium (740 − 676 = 64 ✓). 100 is just her injured income; 16 a mis-scaled fair price."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q261"],
+      "q": "If Nikita pays **p** for an insurance policy that pays her **600** units if she suffers a severe injury, she is sure to have an income of **800 − p** regardless of injury. What is the largest price Nikita would be willing to pay?",
+      "opts": ["16.5 units", "187.5 units", "120.5 units", "244.5 units"],
+      "ans": 1,
+      "expl": "√(2(800 − p)) = 35 → 2(800 − p) = 1,225 → 800 − p = 612.5 → **p = 187.5**. The 2 inside u must be un-done — skip it and nothing lands on an option. Fair floor: 0.25 × 600 = 150; her extra 37.5 is the risk premium (650 − 612.5 ✓)."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q241"],
+      "q": "Anjali can buy an insurance policy that pays her **1,200** units if the product fails. Paying price **p** for the policy makes her income a sure **1,600 − p** regardless of success or failure. What is the largest price p she would be willing to pay?",
+      "opts": ["256 units", "360 units", "484 units", "576 units"],
+      "ans": 3,
+      "expl": "√(1600 − p) = 32 → 1600 − p = 1,024 → **p = 576**. Fair floor: 0.4 × 1,200 = 480; the 96 on top is her risk premium (1,120 − 1,024 ✓). Every smaller option leaves her strictly better off than gambling — so none of them is the LARGEST acceptable price."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q21"],
+      "q": "A venture capitalist with $U(x) = \\sqrt{x}$ invests in a new firm with a **50%** chance of failing. Success earns her **256** million units; failure returns only **16** million. A policy pays **240** million if the investment fails; paying price p makes her wealth a sure **256 − p** million. What is the largest price p she would pay?",
+      "opts": ["120 million units", "156 million units", "180 million units", "240 million units"],
+      "ans": 1,
+      "expl": "Two moves in one question: EU = 0.5√256 + 0.5√16 = 8 + 2 = 10, then √(256 − p) = 10 → 256 − p = 100 → **p = 156**. 120 = 0.5 × 240 is the fair floor (her risk premium is the 36 on top); 240 is the full payout — nobody pays the payout as the premium. 180 would leave utility √76 ≈ 8.7 < 10, so she'd refuse."
+    }
+  ]
+}

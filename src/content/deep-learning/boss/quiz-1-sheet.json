@@ -1,0 +1,104 @@
+{
+  "title": "Quiz-1 night sheet: eight traps, one page",
+  "sub": "Every verified formula, trap value and convention flip from the eight Quiz-1 lessons — the night-before read.",
+  "sections": [
+    {
+      "h": "MP neuron: thresholds & Boolean logic",
+      "items": [
+        { "k": "formula", "txt": "Fires iff $x_1+\\cdots+x_n \\ge \\theta$ — '**at least**' means ≥: a sum landing exactly on θ fires. θ=1 is OR, θ=n is AND." },
+        { "k": "convention", "txt": "An inhibitory 1 is a **veto** (output 0 outright), never a −1 weight: (1,1,1) with θ=2 outputs 0. 3-input NOR needs all **3** inhibitory." },
+        { "k": "recipe", "txt": "Fire-count = binomial **tail** $\\sum_{k=\\theta}^{n} C(n,k)$; row 5 is 1, 5, 10, 10, 5, 1 (sums to 32)." },
+        { "k": "trap", "txt": "Papers quote the **zeros**: 26 zeros of 32 → 6 fires → θ=4. Answering θ=2 because 26 sits in your fires-table is the plant." },
+        { "k": "anchor", "txt": "5-input reachable fire-counts: **31, 26, 16, 6, 1** only; 16 = the θ=3 half-split. Check this set before entering −1." },
+        { "k": "trap", "txt": "**All vs some**: one MP neuron ≠ all linearly separable functions (copy-$x_1$ fails — only θ moves); a NETWORK of MP gates builds every Boolean f. 'Both true' is the plant." }
+      ]
+    },
+    {
+      "h": "Perceptron & PLA",
+      "items": [
+        { "k": "convention", "txt": "**Tie rule**: $w\\cdot x \\ge 0$ predicts 1 — score exactly 0 is a YES, so w=(0,0) shouts 1 at everyone." },
+        { "k": "recipe", "txt": "PLA with {0,1}: missed 1 → $w \\leftarrow w+x$; false 1 → $w \\leftarrow w-x$; correct points **never** move w." },
+        { "k": "convention", "txt": "{−1,+1} dialect compresses both cases: $w \\leftarrow w + yx$ (and $b \\leftarrow b + y$) — **read the stem's** printed rule before tracing." },
+        { "k": "trap", "txt": "k counts **updates**, not visits: the J25 trace gives k=1 (6 visits); answer 2 treats the $w\\cdot x=0$ ties as class 0." },
+        { "k": "trap", "txt": "Score with the **freshest** w: M26's 'second update at C' is the stale-weights phantom — after update #1, C scores −3, correct." },
+        { "k": "formula", "txt": "$\\cos\\theta = \\frac{w\\cdot x}{\\|w\\|\\,\\|x\\|}$ — M26 key $\\cos^{-1}(-1/5\\sqrt{2})$, past **90°**; $+1/5\\sqrt{2}$ is the dropped-sign plant." }
+      ]
+    },
+    {
+      "h": "Sigmoid neuron & the calculus toolkit",
+      "items": [
+        { "k": "anchor", "txt": "$\\sigma(0)=0.5$, **$\\sigma'(0)=0.25$** (the max slope); $\\sigma(2)=0.88$, $\\sigma(2.5)=0.92$; $\\sigma(-z)=1-\\sigma(z)$." },
+        { "k": "formula", "txt": "$\\sigma'(z)=\\sigma(z)(1-\\sigma(z))$ — the slope comes **free** from the value; near 0 or 1 it saturates toward zero." },
+        { "k": "recipe", "txt": "Chain: $\\partial L/\\partial w = (\\hat y - y)\\cdot\\hat y(1-\\hat y)\\cdot x$ (with the printed ½) — links **multiply**; the bias's input is always 1." },
+        { "k": "trap", "txt": "J25 z: $w\\cdot x + b = 1.5 + 1 = **2.50**$ — 1.50 is the forgotten-**bias** plant; then σ(2.5)=0.92, not 0.08." },
+        { "k": "trap", "txt": "J26 prints $L=(y-\\hat y)^2$ — the 2 **survives**: key 0.10; a phantom ½ halves every step and lands on 0.17." },
+        { "k": "trap", "txt": "Taylor of $\\ln(1+w)$ at 0: $w - w^2/2$ — the $w^2$ term is **negative** (logs curve down); $w + w^2/2$ is the sign plant." }
+      ]
+    },
+    {
+      "h": "Representation power: XOR, width, collapse",
+      "items": [
+        { "k": "anchor", "txt": "Any Boolean f of n inputs: **$2^n$** hidden perceptrons suffice — 10 inputs → **1024**; 10 (input count) and $2^{2^{10}}$ (function count) are the plants." },
+        { "k": "convention", "txt": "Two verbs: Boolean nets **represent exactly**; wide sigmoid nets **approximate** any continuous f. Swapping the verbs is the planted false option." },
+        { "k": "trap", "txt": "XOR's (1,1) row: need $0.5+w_2<0$ **strictly** — $w_2=-0.5$ fires because step(0)=1; −0.55 and −0.60 qualify." },
+        { "k": "formula", "txt": "**Linear collapse**: identity activations ⟹ $W_3W_2W_1x$ = one matrix; softmax on top = one softmax regression. 'Insufficient data' is bait — it holds for every weight choice." },
+        { "k": "trap", "txt": "Equal-init clones: gradients come out **equal, not zero** (σ′>0) — one GD step keeps all n neurons identical forever." },
+        { "k": "trap", "txt": "ReLU rescale invariance only for **α>0**: ReLU(αz)=αReLU(z); α<0 breaks it and sigmoid fails at z=0 (σ(0)=0.5≠0)." }
+      ]
+    },
+    {
+      "h": "Feedforward: forward pass, softmax, CE",
+      "items": [
+        { "k": "recipe", "txt": "Layer = $a=Wx+b$, $h=\\sigma(a)$; only **activations** travel to the next layer — forwarding pre-activations is the planted near-miss (S25 key 0.88, not 2)." },
+        { "k": "formula", "txt": "Softmax $p_j = e^{a_j}/\\sum_k e^{a_k}$ — exponentials, never raw scores; **equal** logits → uniform 1/K." },
+        { "k": "formula", "txt": "Cross-entropy reads ONE number: $L=-\\ln(\\hat y_{true})$, natural log — never summed over classes, never $\\log_{10}$." },
+        { "k": "trap", "txt": "All weights equal ⟹ every logit equal ⟹ 1/5 each ⟹ $L=\\ln 5=**1.61**$ — computable; entering −1 'insufficient' throws the marks." },
+        { "k": "anchor", "txt": "Softmax in reverse: logits $(a_1,0,0)$, target p₁=0.5 → $e^{a_1}=2$ → $a_1=\\ln 2=**0.69**$; shortcut $e^{a_1}=\\frac{p}{1-p}\\times$(others' sum)." },
+        { "k": "trap", "txt": "Regression head = **one** linear neuron + MSE; softmax over one neuron outputs 1 forever, and a σ head is jailed in (0,1) — no prices." }
+      ]
+    },
+    {
+      "h": "Backprop: the chain rule pays out",
+      "items": [
+        { "k": "formula", "txt": "Softmax+CE (and sigmoid+CE) collapse: $\\partial L/\\partial a_k = \\hat y_k - y_k$ — **prediction minus target**, skip the Jacobian." },
+        { "k": "trap", "txt": "M26: $\\hat y_l = 0.99$ → gradient $0.99-1=**−0.01**$ — negative near-zero is CORRECT; +0.01 drops the sign, 0.01 is the loss value." },
+        { "k": "recipe", "txt": "Weight gradient = error at head × **input** at tail — never × the weight's own value: S25 key $0.67 \\times 0.88 = 0.59$, not 1.34." },
+        { "k": "recipe", "txt": "Hidden weight: **sum** every outgoing path (error × wire), × $h(1-h)$, × input — S25 key 0.12; keeping only the true-class path gives −0.15." },
+        { "k": "trap", "txt": "$W_2=0$ valve: $\\partial L/\\partial W_1 = **0**$ exactly (blame rides ×0 wires) yet $W_2$ itself moves — its gradient $(\\hat y - y)\\times h \\ne 0$." }
+      ]
+    },
+    {
+      "h": "Gradient descent: count steps, size strides",
+      "items": [
+        { "k": "formula", "txt": "Updates = **⌈N/B⌉** per epoch × epochs: 1000/25×10 = 400; 5000/50×100 = 10000; 100000/50 = 2000/epoch." },
+        { "k": "convention", "txt": "**Vanilla GD = 1 update/epoch**, always — N counts forward passes, not updates; M26 answers 1 and 2000 sit side by side." },
+        { "k": "trap", "txt": "Decay off-by-one: 4 epochs vanilla → t = 0,1,2,3, key $0.8e^{-0.6}=**0.439**$; 0.359 is the t=4 phantom update." },
+        { "k": "recipe", "txt": "On $x^2$ each step multiplies x by $(1-2\\eta)$: η=0.2 twice → $0.6^2=**0.36**$; $|1-2\\eta|>1$ (η=1.1) diverges." },
+        { "k": "recipe", "txt": "η-curve match: slow-smooth = **smallest** η, fast-then-flat = mid, bouncing/climbing = too big — S25 order 0.001 / 0.01 / 1.0." },
+        { "k": "trap", "txt": "Batch GD's blocker is **per-update cost** (full pass per step), not RAM — you can stream and accumulate; SGD's gradient is a noisy estimate, never the true one." }
+      ]
+    },
+    {
+      "h": "Momentum & NAG",
+      "items": [
+        { "k": "formula", "txt": "Course default: $u_t=\\beta u_{t-1}+\\nabla w_t$, $w_{t+1}=w_t-\\eta u_t$ — η lives in the **w-update**, never inside u." },
+        { "k": "trap", "txt": "Stall ($w_{t+1}=w_t$) ⟹ $\\nabla w_t = -\\beta u_{t-1} = **(−0.8, 0.8)**$; (−0.08, 0.08) is the ηβ scale trap; angle = **180°**, not 90." },
+        { "k": "trap", "txt": "S25 mirror trace ($u=\\beta u-\\nabla$, $w \\leftarrow w+\\eta u$): $w_2=**−2.68**$; forgetting the carried βu gives −0.12 — that's plain GD." },
+        { "k": "anchor", "txt": "β-curve match: β=0.5 is **fastest with no wiggle**; β=0.9 bumps die by ~step 50; β=0.99 still swings at 145; β=0 smooth-slow." },
+        { "k": "convention", "txt": "NAG changes ONE thing: gradient measured at the **lookahead** $w_t-\\eta\\beta u_{t-1}$ — still one gradient/step, η stays fixed." }
+      ]
+    },
+    {
+      "h": "Convention flips — read the stem first",
+      "items": [
+        { "k": "convention", "txt": "The ½: $L=\\tfrac{1}{2}(y-\\hat y)^2$ → grad $\\hat y-y$; $L=(y-\\hat y)^2$ → grad $-2(y-\\hat y)$ — same recipe, gradients differ **2×** across sittings." },
+        { "k": "convention", "txt": "Labels: {0,1} pairs with $w \\leftarrow w \\pm x$; {−1,+1} pairs with $w \\leftarrow w+yx$ (+ $b \\leftarrow b+y$) — **same loop**, different algebra." },
+        { "k": "convention", "txt": "Momentum mirrors: minus inside u ($u=\\beta u-\\nabla$) pairs with $w+\\eta u$; plus inside pairs with $w-\\eta u$ — **stitching halves** from two papers walks uphill." },
+        { "k": "convention", "txt": "Bias counting: 'weights, ignore biases' = **350** (M25); 'parameters' = **91** (J26, weights-only 80) — settle in/out before any arithmetic." },
+        { "k": "convention", "txt": "'Two decimals for **all** calculations' is part of the marking: J25 CE key is 1.35 from the rounded 0.26, not full-precision 1.33." },
+        { "k": "convention", "txt": "Vanilla GD = **1** update/epoch, and decay t counts updates from 0: the last of 4 carries **t=3** → key 0.439; 0.359 is the t=4 off-by-one." },
+        { "k": "convention", "txt": "The $\\ge 0$ tie: score exactly 0 predicts class **1** — w=(0,0) accepts everyone, and NAND candidates scoring 0 at (1,1) die on that row." }
+      ]
+    }
+  ]
+}

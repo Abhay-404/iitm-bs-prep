@@ -1,0 +1,361 @@
+{
+  "id": "st-et-logic-coverage",
+  "title": "Which clause pulls the trigger?",
+  "sub": "MCC · determination · RACC · CACC · RICC",
+  "marks": "8–12 marks/sitting · in all 5 papers",
+  "glyph": "⊕",
+  "appearances": 11,
+  "terms": ["MCC", "determination", "active clause", "RACC", "CACC", "RICC"],
+  "gloss": {
+    "predicate": ["PREDICATE — the whole boolean decision inside an if", "The full condition, like (a ∨ ¬b) ∧ ¬c — it evaluates to one T or F."],
+    "clause": ["CLAUSE — one atomic piece of a predicate", "A single letter or comparison like a or speed ≥ 30 — no AND/OR inside it."],
+    "MCC": ["MULTIPLE CONDITION COVERAGE — every feasible T/F combination of the clauses must occur", "2 clauses → up to 4 patterns; impossible ones are skipped, not tested."],
+    "determination": ["DETERMINATION — clause x determines p when flipping x flips p", "Computed as p_x = p(x=T) ⊕ p(x=F); the exam prints it as a column."],
+    "XOR": ["⊕ (XOR) — true exactly when the two sides DIFFER", "T ⊕ F = T, T ⊕ T = F. Here it asks: did p change when we flipped?"],
+    "active clause": ["ACTIVE — the major clause determines p on that row", "The row has p_x = T: flipping x there would flip p."],
+    "inactive clause": ["INACTIVE — the major clause does NOT determine p on that row", "The row has p_x = F: flip x, p doesn't move."],
+    "major clause": ["MAJOR CLAUSE — the clause under test right now", "The question names it: 'RACC pairs for clause a' → a is major."],
+    "minor clause": ["MINOR CLAUSE — every clause other than the major one", "If a is major, the minors are b and c."],
+    "RACC": ["RESTRICTED ACTIVE CLAUSE COVERAGE — two active rows, major clause flips, minors IDENTICAL", "Find rows with p_x = T, then pair rows that differ only in the major clause."],
+    "CACC": ["CORRELATED ACTIVE CLAUSE COVERAGE — two active rows, major flips, p flips; minors may differ", "RACC's relaxed cousin: drop 'minors identical', keep 'p changes'."],
+    "RICC": ["RESTRICTED INACTIVE CLAUSE COVERAGE — two INACTIVE rows, major flips, minors identical, p equal", "Needs one pair with p = T and one with p = F — either side can be infeasible."],
+    "infeasible": ["INFEASIBLE — no rows can ever satisfy the requirement", "'No feasible pair' can itself be the correct exam option."]
+  },
+  "scenarios": {
+    "SPEED": "A traffic app accepts a reading only when `speed >= 30 && speed <= 120`. Call the clauses C1: speed ≥ **30**, C2: speed ≤ **120**.",
+    "QTAB": "Practice predicate **q = (a ∧ b) ∨ c** — exam-style table, **blank cells mean F**:\n`#  a  b  c │  q  q_c`\n`1  T  T  T │  T     `\n`2  T  T  F │  T     `\n`3  T  F  T │  T   T `\n`4  T  F  F │      T `\n`5  F  T  T │  T   T `\n`6  F  T  F │      T `\n`7  F  F  T │  T   T `\n`8  F  F  F │      T `"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "One if, many ways to lie",
+      "text": "Every End-Term paper spends **8–12 marks** on one page: a [[predicate]] and its truth table.\n\nA predicate is the whole decision inside an `if`, built from small [[clause]]s — `speed >= 30 && speed <= 120` has two. A test that merely makes the `if` say *yes* proves little: a bug in one clause can hide behind the other.\n\nThe brute-force cure is [[MCC]]: force **every feasible true/false combination** of the clauses to happen at least once. Two clauses, four candidate patterns — minus the impossible ones.\n\nThis act hunts combinations. The later acts ask a sharper question: *when does one clause actually matter?*"
+    },
+    {
+      "t": "chunks",
+      "hint": "One decision, glued from pieces. **Tap every atomic clause** — a piece with no AND/OR inside it.",
+      "render": "code",
+      "multi": true,
+      "chunks": [
+        { "txt": "speed >= 30", "ok": true },
+        { "txt": "&&", "ok": false },
+        { "txt": "speed <= 120", "ok": true }
+      ],
+      "expl": "Two [[clause]]s — `&&` is just glue. [[MCC]] now asks: make every feasible (C1, C2) truth pattern happen. Four candidates exist: (T,T), (T,F), (F,T), (F,F)."
+    },
+    {
+      "t": "classify",
+      "scenario": "SPEED",
+      "hint": "For each reading, work out the pattern (C1, C2). **Sort by the T/F pattern.**",
+      "buckets": ["(T, T) inside", "(F, T) below", "(T, F) above"],
+      "items": [
+        { "txt": "speed = 60", "k": 0 },
+        { "txt": "speed = 10", "k": 1 },
+        { "txt": "speed = 150", "k": 2 },
+        { "txt": "speed = 30", "k": 0 },
+        { "txt": "speed = 29", "k": 1 },
+        { "txt": "speed = 121", "k": 2 }
+      ],
+      "expl": "The trap is **30**: it feels like an edge case, but 30 ≥ 30 is T and 30 ≤ 120 is T — pattern (T, T), same bucket as 60. [[MCC]] sees truth patterns, not 'special-looking values'."
+    },
+    {
+      "t": "contrast",
+      "scenario": "SPEED",
+      "hint": "One of these clause patterns is [[infeasible]] for this check. **Tap the impossible one.**",
+      "a": { "txt": "(F, T) — a reading below 30", "ok": false },
+      "b": { "txt": "(F, F) — a reading below 30 AND above 120 at once", "ok": true },
+      "expl": "No speed sits on both sides of a range at the same time — (F, F) can never occur. So full [[MCC]] here needs only the **3 feasible** patterns. Impossible combinations are dropped, not tested."
+    },
+    {
+      "t": "taps",
+      "scenario": "SPEED",
+      "hint": "A set achieves [[MCC]] only if it produces **(T,T), (F,T) and (T,F) each at least once**. Tap every set that qualifies.",
+      "items": [
+        { "txt": "{10, 60, 150}", "ok": true },
+        { "txt": "{60, 90}", "ok": false },
+        { "txt": "{10, 25, 60}", "ok": false },
+        { "txt": "{30, 120, 60, 90}", "ok": false },
+        { "txt": "{150, 60, 10, 90}", "ok": true }
+      ],
+      "expl": "Both winners carry one value below 30, one inside, one above 120. {30, 120, 60, 90} is the planted trap — boundary-looking, yet all four readings are inside, so C2 is never false. A boundary-value set is not automatically an MCC set."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May FN"],
+      "qids": ["software-testing-end-term-2025-may-fn-q45"],
+      "q": "A program accepts a reading only while **0 ≤ temperature ≤ 100** — clauses C1: temperature ≥ **0**, C2: temperature ≤ **100**. Identify the set(s) of valid test cases for [[MCC]].",
+      "opts": [
+        "{temperature = 0, temperature = 100}",
+        "{temperature = -5, temperature = 20, temperature = 50}",
+        "{temperature = -5, temperature = 20, temperature = 50, temperature = 105}",
+        "{temperature = -5, temperature = 20, temperature = 100, temperature = 50, temperature = 0}"
+      ],
+      "ans": [2],
+      "hints": ["Feasible patterns: below, inside, above — (F, F) is impossible", "Which sets ever make C2 false?"],
+      "expl": "Only {−5, 20, 50, 105} produces all three feasible patterns: −5 below, 20 and 50 inside, 105 above. The five-value set is the boundary trap — 0, 20, 50, 100 are ALL inside, so 'temperature ≤ 100' never goes false. **Partial marking**: exactly one option qualifies — a second tick costs marks."
+    },
+    {
+      "t": "story",
+      "title": "Who holds the steering wheel?",
+      "text": "Three clauses means **eight rows** — MCC gets expensive fast. So the exam pivots to a sharper idea: on which rows does ONE clause control the outcome?\n\nThat is [[determination]]. Hold every other clause still and flip clause x: if the [[predicate]] p flips too, x **determines** p on that row. One formula computes the whole column: $p_x = p(x{=}T) \\oplus p(x{=}F)$ — [[XOR]] simply asks *did the answer change?*\n\nExam intel: the paper prints the table with columns $p_a$, $p_b$, $p_c$ already filled, and **blank cells mean F**. Every mark that follows starts by reading — or rebuilding — that column."
+    },
+    {
+      "t": "worked",
+      "h": "Does c get a vote?",
+      "intro": "Fresh predicate: **q = (a ∧ b) ∨ c**. Hold a and b still, flip c, watch q.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Rows with a = T, b = T: a ∧ b = T, so q = T ∨ c. Flip c from T to F — does q change?",
+          "opts": ["no — q stays T either way", "yes — q follows c"],
+          "ans": 0,
+          "reveal": "a ∧ b already made q true; c's vote is drowned out. On (T, T) rows, $q_c$ = F — c is inactive there."
+        },
+        {
+          "prompt": "Rows with a = T, b = F: a ∧ b = F, so q = F ∨ c = c. Flip c — does q change?",
+          "opts": ["yes — q is a copy of c", "no — q ignores c"],
+          "ans": 0,
+          "reveal": "With a ∧ b = F, q IS c — flipping c flips q, so $q_c$ = T: c **determines** q on those rows."
+        },
+        {
+          "prompt": "So $q_c = q(c{=}T) \\oplus q(c{=}F) = T \\oplus (a \\land b)$ simplifies to —",
+          "opts": ["$\\lnot(a \\land b)$", "$a \\land b$"],
+          "ans": 0,
+          "reveal": "T ⊕ z flips z, so $q_c = \\lnot(a \\land b)$ — c matters exactly where a ∧ b fails: six of the eight rows."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same predicate q = (a ∧ b) ∨ c. Compute q row by row, then $q_c = \\lnot(a \\land b)$. **Fill the three missing cells.**",
+      "cols": ["#", "a", "b", "c", "q", "q_c"],
+      "rows": [
+        ["1", "T", "T", "T", "T", "F"],
+        ["2", "T", "T", "F", "T", { "ans": "F" }],
+        ["3", "T", "F", "T", "T", "T"],
+        ["4", "T", "F", "F", "F", "T"],
+        ["5", "F", "T", "T", "T", { "ans": "T" }],
+        ["6", "F", "T", "F", { "ans": "F" }, "T"],
+        ["7", "F", "F", "T", "T", "T"],
+        ["8", "F", "F", "F", "F", "T"]
+      ],
+      "bank": ["T", "F", "T", "F"],
+      "expl": "Rows 1–2 are the only rows with a ∧ b = T, so they are the only $q_c$ = F rows — everywhere else c rules. Row 6: a ∧ b = F and c = F, so q = F. This table is the practice board for the rest of the lesson."
+    },
+    {
+      "t": "compare",
+      "scenario": "QTAB",
+      "q": "Read the exam-style table above (blank = F). Compare the counts:",
+      "a": "rows where q_c = T",
+      "b": "rows where q = T",
+      "ans": ">",
+      "expl": "$q_c$ shows six T's (rows 3–8); q shows five (rows 1, 2, 3, 5, 7) — 6 > 5. If your counts drifted, you read a blank as something other than F. On the exam page, **blank = F** is the first thing to lock in."
+    },
+    {
+      "t": "story",
+      "title": "Pairs that prove power",
+      "text": "Knowing where clause x rules still isn't a test set. The exam wants **pairs of rows**: x = T in one, x = F in the other, and x an [[active clause]] in both — together the pair *demonstrates* x steering p.\n\nTwo grades of strict. [[RACC]]: the [[minor clause]]s must stay **identical** across the pair — only the [[major clause]] moves. [[CACC]] relaxes that: minors may drift, as long as p still flips.\n\nEvery paper words it the same way: *\"the set of RACC pairs for clause a\"*. Read which clause is major, collect its active rows, then pair rows that differ only in it."
+    },
+    {
+      "t": "classify",
+      "scenario": "QTAB",
+      "hint": "Major clause is **c**. Two checks per pair: q_c = T in both rows? minors (a, b) identical?",
+      "buckets": ["RACC pair for c", "CACC only (minors drift)", "not an active pair"],
+      "items": [
+        { "txt": "rows (3, 4)", "k": 0 },
+        { "txt": "rows (1, 2)", "k": 2 },
+        { "txt": "rows (3, 6)", "k": 1 },
+        { "txt": "rows (7, 8)", "k": 0 },
+        { "txt": "rows (2, 5)", "k": 2 },
+        { "txt": "rows (5, 6)", "k": 0 }
+      ],
+      "expl": "(1, 2) is the exam's favourite trap: c flips between them, but $q_c$ = F in both — a ∧ b = T drowns c, so 'the rows differ in c' proves nothing. (3, 6) keeps both rows active and q flips T→F, but (a, b) changed too — [[CACC]] accepts it, [[RACC]] doesn't."
+    },
+    {
+      "t": "taps",
+      "scenario": "QTAB",
+      "hint": "Build the FULL [[RACC]] set for major clause **c** — tap every qualifying pair.",
+      "items": [
+        { "txt": "(3, 4)", "ok": true },
+        { "txt": "(1, 2)", "ok": false },
+        { "txt": "(5, 6)", "ok": true },
+        { "txt": "(3, 8)", "ok": false },
+        { "txt": "(7, 8)", "ok": true }
+      ],
+      "expl": "Three pairs — (3, 4), (5, 6), (7, 8) — one per minor pattern (a, b) = (T,F), (F,T), (F,F); rows 1–2 are inactive, so (T,T) contributes nothing. (3, 8) flips a along the way: CACC only. RACC answers are often multi-pair — **collect them all**, don't stop at the first."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN"],
+      "qids": ["software-testing-end-term-2025-may-fn-q64"],
+      "q": "Predicate **p = (a ∨ ¬b) ∧ ¬c** with its 8-row truth table (blank cells = **F**). Which of the following is the set of [[RACC]] pairs for clause **a**?",
+      "opts": [
+        "{(1, 5), (2, 6), (3, 7)}",
+        "{(2, 6)}",
+        "{(1, 5), (3, 7), (4, 8)}",
+        "{(1, 6)}"
+      ],
+      "ans": 1,
+      "hints": ["Compute $p_a = b \\land \\lnot c$ — which rows have it T?"],
+      "expl": "$p_a = b \\land \\lnot c$: a is active only on rows 2 and 6, and they differ only in a → **{(2, 6)}**. Pairs (1, 5) and (3, 7) do differ only in a, but $p_a$ = F there — c = T kills p regardless of a, so 'differs in a' ≠ 'a is active'. {(1, 5), (3, 7), (4, 8)} is this predicate's inactive (RICC) set."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-testing-end-term-2025-sep-an-q18"],
+      "q": "New sitting, new predicate: **p = (a ∧ b) ∨ ¬c**, table printed with blank cells = **F**. Which of the following is the set of [[RACC]] pairs for [[major clause]] **b**?",
+      "opts": [
+        "{(1, 3), (2, 6), (3, 7)}",
+        "{(1, 5)}",
+        "{(2, 6), (3, 7), (4, 8)}",
+        "{(1, 3)}"
+      ],
+      "ans": 3,
+      "hints": ["$p_b = a \\land c$ — only two rows are active"],
+      "expl": "$p_b = a \\land c$ is T only on rows 1 and 3; they differ only in b with minors (a, c) = (T, T) fixed → **{(1, 3)}**. (1, 5) flips a, not b — that's clause a's pair. The predicate rotates every sitting: recompute the [[determination]] column each time, never reuse May's."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN", "2026-Jan FN"],
+      "qids": ["software-testing-end-term-2026-jan-an-q19", "software-testing-end-term-2026-jan-fn-q19"],
+      "q": "Predicate **p = (c ∨ ¬b) ∧ ¬a**, table printed with blank cells = **F**. Which of the following is the set of [[RACC]] pairs for clause **a**?",
+      "opts": [
+        "{(1, 5), (2, 6), (3, 7)}",
+        "{(2, 6)}",
+        "{(1, 5), (3, 7), (4, 8)}",
+        "{(1, 6)}"
+      ],
+      "ans": 2,
+      "hints": ["$p_a = c \\lor \\lnot b$ — active everywhere except two rows", "Pair rows that differ ONLY in a: three (b, c) patterns qualify"],
+      "expl": "$p_a = c \\lor \\lnot b$: a is active on EVERY row except 2 and 6, so three (b, c)-matched pairs qualify — **(1, 5), (3, 7), (4, 8): count all of them**. {(2, 6)} is the inactive pair (that's RICC's), and {(1, 5), (2, 6), (3, 7)} smuggles it in while dropping (4, 8). Word-identical in both Jan sittings — one recipe, marks twice."
+    },
+    {
+      "t": "contrast",
+      "scenario": "QTAB",
+      "hint": "One of these is a [[CACC]]-but-NOT-[[RACC]] pair for major clause c. **Tap it.**",
+      "a": { "txt": "rows (3, 6)", "ok": true },
+      "b": { "txt": "rows (3, 4)", "ok": false },
+      "expl": "(3, 4) keeps (a, b) fixed — full RACC, and every RACC pair automatically satisfies CACC. (3, 6) lets b drift while q still flips T→F — CACC accepts it, RACC rejects it. CACC = RACC with 'minors identical' relaxed to 'p flips'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN"],
+      "qids": ["software-testing-end-term-2025-may-an-q74"],
+      "q": "Predicate **p = (a ∨ ¬b) ∧ ¬c**, table with blank cells = **F**. Which of the following is the set of [[CACC]] pairs for clause **b**?",
+      "opts": [
+        "{(1, 5), (3, 7), (4, 8)}",
+        "{(1, 8)}",
+        "{(6, 8)}",
+        "{(1, 5), (6, 8), (3, 7)}"
+      ],
+      "ans": 2,
+      "hints": ["$p_b = \\lnot a \\land \\lnot c$ — only two candidate rows exist"],
+      "expl": "$p_b = \\lnot a \\land \\lnot c$: b is active only on rows 6 and 8 — b flips, p flips F→T, so the single pair is **{(6, 8)}** (minors match too, so it even satisfies RACC). (1, 5) and (3, 7) flip a, not b, and b is inactive in all of rows 1, 3, 5, 7. (1, 8) changes all three clauses at once."
+    },
+    {
+      "t": "story",
+      "title": "The mirror: prove x is powerless",
+      "text": "RACC proves a clause *can* steer p. Its mirror, [[RICC]], certifies the other face: on rows where x is an [[inactive clause]], flipping x must leave p untouched.\n\nSame skeleton, one twist. Pick rows with $p_x$ = **F**, pair x = T against x = F, minors identical — and p now stays **equal** inside the pair. Extra demand: RICC wants one such pair with **p = T** and one with **p = F**.\n\nSometimes a side simply cannot exist: if x is inactive only on rows that force p = F, the p = T pair is [[infeasible]] — and *\"no feasible pair\"* becomes the correct option, not a trick."
+    },
+    {
+      "t": "worked",
+      "h": "RICC for c, start to finish",
+      "scenario": "QTAB",
+      "intro": "Practice table again, major clause c. Find the inactive pairs — then check both p-values exist.",
+      "steps": [
+        {
+          "prompt": "Which rows have $q_c$ = F, i.e. c inactive?",
+          "opts": ["rows 1 and 2", "rows 3 and 4"],
+          "ans": 0,
+          "reveal": "$q_c = \\lnot(a \\land b)$, so inactive needs a ∧ b = T — rows 1 and 2 only."
+        },
+        {
+          "prompt": "Rows 1 (T,T,T) and 2 (T,T,F): minors (a, b) identical, c flips. q across the pair is —",
+          "opts": ["T in both rows", "T in one, F in the other"],
+          "ans": 0,
+          "reveal": "Row 1: q = T; row 2: a ∧ b = T so q = T even with c = F. q never moved — {(1, 2)} is a valid RICC pair, filed under **q = T**."
+        },
+        {
+          "prompt": "RICC also needs a pair with q = F. Does one exist here?",
+          "opts": ["no — c inactive forces q = T", "yes — somewhere among rows 4, 6, 8"],
+          "ans": 0,
+          "reveal": "Inactive needs a ∧ b = T, which already makes q = T whatever c does. **No feasible pair for q = F** — that sentence is a legitimate final answer."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "scenario": "QTAB",
+      "hint": "The RICC pair (1, 2) for clause c files under which requirement? **Tap the correct label.**",
+      "a": { "txt": "the q = T requirement", "ok": true },
+      "b": { "txt": "the q = F requirement", "ok": false },
+      "expl": "Rows 1 and 2 both show q = T — read the q column off each row, never guess. The exam's favourite RICC distractor keeps the correct pairs and **swaps the p = T / p = F labels**. Recompute p per row before you choose."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN"],
+      "qids": ["software-testing-end-term-2025-may-an-q75"],
+      "q": "Predicate **p = (a ∨ ¬b) ∧ ¬c**, table with blank cells = **F**. Which of the following is the set of [[RICC]] pairs for clause **b**?",
+      "opts": [
+        "{(1, 3), (2, 6), (5, 7)} for p = T; no feasible pair for p = F",
+        "{(2, 6)} for p = T; {(5, 7)} for p = F",
+        "{(1, 3), (5, 7)} for p = F; {(2, 4)} for p = T",
+        "{(1, 3), (5, 7)} for p = T; {(2, 4)} for p = F"
+      ],
+      "ans": 2,
+      "hints": ["b is inactive everywhere except rows 6 and 8", "Pair rows differing only in b, then read p off each pair"],
+      "expl": "$p_b = \\lnot a \\land \\lnot c$, so b is inactive everywhere EXCEPT rows 6 and 8; the b-only pairs are (1, 3) and (5, 7) with p = F, and (2, 4) with p = T. (6, 8) is excluded precisely because b is ACTIVE there — that pair belongs to CACC/RACC. The same sets with the p-labels swapped are the planted trap: rows 1, 3, 5, 7 all have p = F."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN"],
+      "qids": ["software-testing-end-term-2025-may-fn-q65"],
+      "q": "Same May predicate **p = (a ∨ ¬b) ∧ ¬c**, blank cells = **F**. Which of the following is the set of [[RICC]] pairs for clause **a**?",
+      "opts": [
+        "{(1, 5), (2, 6), (3, 7)} for p = T; no feasible pair for p = F",
+        "{(2, 6)} for p = T; {(1, 6)} for p = F",
+        "{(1, 5), (3, 7)} for p = F; {(4, 8)} for p = T",
+        "{(1, 5), (3, 7)} for p = T; {(4, 8)} for p = F"
+      ],
+      "ans": 2,
+      "hints": ["Active rows for a are only 2 and 6 — exclude them", "Read p per pair: rows 1, 3, 5, 7 have p = F"],
+      "expl": "$p_a = b \\land \\lnot c$ puts the ONLY active rows at 2 and 6 — the rest pair up as (1, 5) and (3, 7) with p = F, plus (4, 8) with p = T. (2, 6) is the RACC pair from earlier; an active pair can never be RICC. The same pairs under **swapped** p-labels are again the trap — rows 1, 3, 5, 7 all sit at p = F."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-testing-end-term-2025-sep-an-q19"],
+      "q": "Predicate **p = (a ∧ b) ∨ ¬c**, blank cells = **F**. Which of the following is the set of [[RICC]] pairs for [[major clause]] **b**?",
+      "opts": [
+        "{(1, 5), (2, 6), (3, 7)} for p = T; no feasible pair for p = F",
+        "{(1, 5), (3, 7)} for p = T; {(5, 7)} for p = F",
+        "{(2, 4)} for p = T; {(5, 7)} for p = F",
+        "{(2, 4), (5, 7)} for p = T; {(3, 7)} for p = F"
+      ],
+      "ans": 2,
+      "hints": ["$p_b = a \\land c$ — rows 1 and 3 are active, all others inactive"],
+      "expl": "$p_b = a \\land c$, so only rows 1 and 3 are active; among the inactive rows the b-only pairs are (2, 4) with p = T and (5, 7) with p = F — one pair per p-value is enough. (1, 5) flips a, not b; (3, 7) drags in active row 3. Filing (5, 7) under p = T is the misfile trap — rows 5 and 7 both show p = F."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN", "2026-Jan FN"],
+      "qids": ["software-testing-end-term-2026-jan-an-q20", "software-testing-end-term-2026-jan-fn-q20"],
+      "q": "Predicate **p = (c ∨ ¬b) ∧ ¬a**, blank cells = **F**. Which of the following is the set of [[RICC]] pairs for clause **a**?",
+      "opts": [
+        "{(1, 5), (2, 6), (3, 7)} for p = T; no feasible pair for p = F",
+        "{(2, 6)} for p = F; no feasible pair for p = T",
+        "{(1, 5), (3, 7)} for p = F; {(4, 8)} for p = T",
+        "{(1, 5), (3, 7)} for p = T; {(4, 8)} for p = F"
+      ],
+      "ans": 1,
+      "hints": ["a is inactive only where (b, c) = (T, F) — rows 2 and 6", "Both inactive rows have p = F: what does that mean for p = T?"],
+      "expl": "$p_a = c \\lor \\lnot b$ is F only where (b, c) = (T, F) — rows 2 and 6, and both have p = F, so {(2, 6)} serves p = F. Inactive a forces (c ∨ ¬b) = F, which forces p = F — **no feasible pair for p = T**, exactly like the practice table's missing side. The other options recycle the RACC (active) pairs. Word-identical in both Jan sittings.",
+      "why": {
+        "q": "Quick why-check — 'no feasible pair for p = T' because:",
+        "opts": ["wherever a is inactive, the predicate is already forced to F", "the table simply has more F rows than T rows"],
+        "ans": 0,
+        "txt": "exactly — (b, c) = (T, F) kills (c ∨ ¬b), so p = F no matter what a does."
+      }
+    }
+  ]
+}

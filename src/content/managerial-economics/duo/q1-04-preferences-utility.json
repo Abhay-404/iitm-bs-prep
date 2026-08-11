@@ -1,0 +1,405 @@
+{
+  "id": "me-q1-preferences-utility",
+  "title": "The day the axes flipped",
+  "sub": "flipped budget line · MU tests · min() · SEC",
+  "marks": "up to 5 marks/sitting · 3 of 5 papers",
+  "glyph": "⇄",
+  "appearances": 10,
+  "terms": ["marginal utility", "more is better", "diminishing marginal utility", "perfect complements", "convex preferences", "SEC grid"],
+  "gloss": {
+    "budget line": ["BUDGET LINE — every bundle that spends the income exactly", "Split your money between two goods every possible way; plot it — that's the line."],
+    "slope": ["SLOPE (of a budget line) — coconuts given up per extra fish: −(X-good's price) ÷ (Y-good's price)", "Solve the spending equation for the Y-axis good; the coefficient on X is the slope."],
+    "intercept": ["INTERCEPT — where the line meets an axis: income ÷ that good's OWN price", "All money on one good: I/P. Cheaper good → bigger intercept."],
+    "marginal utility": ["MARGINAL UTILITY (MU) — extra satisfaction from ONE more unit of a good", "The partial derivative of U with respect to that good — hold the other good still."],
+    "more is better": ["MORE IS BETTER (monotonic preferences) — every extra unit of either good helps", "Test: are BOTH marginal utilities positive? Then the consumer never says 'no thanks'."],
+    "diminishing marginal utility": ["DIMINISHING MU — each extra unit adds LESS than the one before", "MU falls as that good piles up. Exponent below 1 in U ⇒ diminishing; exactly 1 ⇒ constant."],
+    "perfect complements": ["PERFECT COMPLEMENTS — goods useful only in a fixed recipe, like 2 quarters + 1 dime", "Extras of one ingredient alone are useless; satisfaction counts complete recipes: min()."],
+    "convex preferences": ["CONVEX PREFERENCES — averages of equally-good bundles are never worse than the extremes", "Mix two bundles you like equally; if the mix never hurts, preferences are convex — L-shapes pass."],
+    "SEC grid": ["SEC (SOCIO-ECONOMIC CLASSIFICATION) GRID — files a household by occupation × education of its chief wage earner", "Two coordinates, one cell: A1 at the top, then A2, B1 … down to D."],
+    "chief wage earner": ["CHIEF WAGE EARNER (CWE) — the member who contributes most to the household's expenses", "The grid reads THIS person's occupation and education; everyone else in the stem is noise."]
+  },
+  "scenarios": {
+    "ROBIN": "Robin consumes only **coconut** and **fish**. Prices: Pc = **10**, Pf = **40**; income I = **1000**. His budget line is plotted with **coconut on the Y-axis** (fish on the X-axis).",
+    "UYX": "This consumer's utility over goods x and y (restated from the paper's figure): $U(x, y) = y\\sqrt{x}$.",
+    "ELMO": "Elmo is at a Coke machine that takes ONLY exact change: **two quarters + one dime** per drink. No other coin combination works; no stores open. He cares only about **how many drinks** he can buy — the more, the better."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The axes flipped overnight",
+      "text": "Last lesson you built a [[budget line]] with fish on the Y-axis, and its answers probably feel memorised by now. May-2026 quietly rotates the picture — **coconut on the Y-axis**, new prices — and every memorised number flips.\n\nThe recipe survives the rotation: write the spending equation, then **solve for whichever good owns the Y-axis**. That good's price becomes the divisor, so the [[slope]] is −(X-good's price) ÷ (Y-good's price), and each [[intercept]] is just income ÷ that good's own price.\n\nNothing new to compute — one habit to build: read the stem for the axis assignment BEFORE reaching for last lesson's answers. Five one-mark questions in a single sitting hang on that habit."
+    },
+    {
+      "t": "worked",
+      "h": "Solve for the Y-axis good",
+      "intro": "Meera has ₹**600**; chai (₹**10**) sits on the Y-axis, samosa (₹**30**) on the X-axis. Build her line:",
+      "graph": {
+        "nodes": [
+          { "id": "C60", "x": 0, "y": 0, "h": "60 chai = 600÷10" },
+          { "id": "O", "x": 0, "y": 3 },
+          { "id": "S20", "x": 4, "y": 3, "h": "20 samosas = 600÷30" }
+        ],
+        "edges": ["O-C60", "O-S20", "C60-S20"]
+      },
+      "steps": [
+        {
+          "prompt": "Spending equation 10C + 30S = 600, solved for C:",
+          "opts": ["C = 60 − 3S", "C = 20 − S/3"],
+          "ans": 0,
+          "reveal": "Divide the whole equation by the Y-good's price, 10: C = 60 − 3S."
+        },
+        {
+          "prompt": "So the slope of Meera's line is —",
+          "opts": ["−3 — the X-good's price over the Y-good's", "−1/3 — the Y-good's price over the X-good's"],
+          "ans": 0,
+          "reveal": "slope = −P_X/P_Y = −30/10 = −3. The Y-axis good's price DIVIDES."
+        },
+        {
+          "prompt": "Intercepts — income ÷ own price:",
+          "opts": ["20 samosas on X, 60 chai on Y", "60 on X, 20 on Y"],
+          "ans": 0,
+          "reveal": "600÷30 = 20 and 600÷10 = 60 — and −60/20 = −3 re-checks the slope for free."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Meera again: chai ₹10 on the Y-axis, samosa ₹30 on X. **Tap her slope.**",
+      "a": { "txt": "−3", "ok": true },
+      "b": { "txt": "−1/3", "ok": false },
+      "expl": "The X-good's price goes on top: −30/10 = −3. −1/3 is the ghost of the OTHER axis assignment — solve for the Y-axis good and the coefficient can't lie."
+    },
+    {
+      "t": "build",
+      "hint": "Coconut, chai, whatever — the Y-axis good's price divides. **Build the slope formula.**",
+      "pre": "budget-line slope =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["−P of X-good", "P of Y-good", "−P of Y-good", "P of X-good", "income I"],
+      "ans": ["−P of X-good", "P of Y-good"],
+      "expl": "Slope = −P_X ÷ P_Y — the Y-axis good's price is the divisor because you solved FOR that good. Flip the axes and the ratio flips with them; income never appears in a slope."
+    },
+    {
+      "t": "compare",
+      "q": "Meera's ₹600 line — chai ₹10 on Y, samosa ₹30 on X. Compare:",
+      "a": "the X-intercept (samosas affordable)",
+      "b": "the Y-intercept (chai affordable)",
+      "ans": "<",
+      "expl": "Each [[intercept]] is income ÷ own price: 600/30 = 20 samosas against 600/10 = 60 chai, so 20 < 60. The cheaper good always owns the longer axis reach."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q14"],
+      "scenario": "ROBIN",
+      "q": "The [[slope]] of the budget line is",
+      "opts": ["-4", "+4", "-1/4", "+1/4"],
+      "ans": 0,
+      "hints": ["Solve 10C + 40F = 1000 for C — coconut owns the Y-axis", "The coefficient on F is the slope"],
+      "expl": "C = 100 − 4F, so slope = −Pf/Pc = −40/10 = **−4**. −1/4 is the flipped-axes ghost (−Pc/Pf) — it would be right only with coconut on X. Positive slopes are impossible: more fish must mean fewer coconuts."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q15"],
+      "scenario": "ROBIN",
+      "q": "Intercepts on the axis are",
+      "opts": [
+        "25 on X-axis and 100 on Y-axis",
+        "100 on X-axis and 25 on Y-axis",
+        "50 on X-axis and 200 on Y-axis",
+        "200 on X-axis and 50 on Y-axis"
+      ],
+      "ans": 0,
+      "hints": ["Income ÷ that good's own price, per axis"],
+      "expl": "I ÷ own price: 1000/40 = **25 fish on X**, 1000/10 = **100 coconuts on Y**. The swapped pair is the axis mix-up; '50 on X and 200 on Y' is doubled income — and it even passes the slope check (−200/50 = −4), so only the I/P arithmetic can reject it."
+    },
+    {
+      "t": "story",
+      "title": "Pivot or slide",
+      "text": "Two things can disturb a budget line, and the exam tests whether you can tell them apart.\n\nChange a **price** and the line pivots: the OTHER good's [[intercept]] is pinned — its price and the income are untouched — while the changed good's own intercept swings. And because the Y-good's price sits in the slope's *denominator*, cheapening it makes the ratio BIGGER: the line **steepens**. If last lesson's convention taught your hands the opposite, that reflex is exactly the trap.\n\nChange **income** and no price moves, so the [[slope]] cannot: the line slides **parallel**, both intercepts scaling with I.\n\nPivot = price. Slide = income. Three of May-2026's five marks live on this fork."
+    },
+    {
+      "t": "worked",
+      "h": "One pivot, one slide",
+      "intro": "Meera's chai drops to ₹**5** (income ₹600, samosa ₹30). Afterwards, separately: a pay cut.",
+      "graph": {
+        "nodes": [
+          { "id": "C120", "x": 0, "y": 0, "h": "120 = 600÷5" },
+          { "id": "C60", "x": 0, "y": 2, "h": "60 old" },
+          { "id": "O", "x": 0, "y": 4 },
+          { "id": "S20", "x": 4, "y": 4, "h": "20 samosas" }
+        ],
+        "edges": ["O-C120", "O-S20", "C60-S20", "C120-S20"]
+      },
+      "steps": [
+        {
+          "prompt": "New slope — chai's price is the divisor:",
+          "opts": ["−30/5 = −6, steeper", "−15/10 = −1.5, flatter"],
+          "ans": 0,
+          "reveal": "Halving the Y-good's price DOUBLES |slope| — the divisor shrank, the ratio grew."
+        },
+        {
+          "prompt": "Which intercept refuses to move?",
+          "opts": ["20 samosas — neither ₹30 nor ₹600 changed", "60 chai — it sits on the Y-axis"],
+          "ans": 0,
+          "reveal": "The line pivots on the 20-samosa point while chai's intercept jumps 60 → 120 (600÷5) — see the drawn pivot."
+        },
+        {
+          "prompt": "Fresh start: prices back to ₹10/₹30, income halved to ₹300. The line —",
+          "opts": ["slides in parallel: slope −3, intercepts 10 and 30", "pivots: slope flattens to −1.5"],
+          "ans": 0,
+          "reveal": "Income appears in no slope formula — both intercepts halve (20→10, 60→30), slope untouched."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Meera's line: chai ₹10 on Y, samosa ₹30 on X. For each event, **what happens to the line?**",
+      "buckets": ["steepens", "flattens", "parallel shift"],
+      "items": [
+        { "txt": "🫖 chai price halved", "k": 0 },
+        { "txt": "🥟 samosa price halved", "k": 1 },
+        { "txt": "💰 income doubled", "k": 2 },
+        { "txt": "🥟 samosa price doubled", "k": 0 },
+        { "txt": "🫖 chai price doubled", "k": 1 },
+        { "txt": "💰 income halved", "k": 2 }
+      ],
+      "expl": "Only a price change rotates the line, and the Y-good's price works in REVERSE — cheaper chai steepens (−30/5 = −6), dearer chai flattens (−30/20 = −1.5). Income touches no price, so the slope holds and the line slides parallel."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q16"],
+      "scenario": "ROBIN",
+      "q": "If, keeping income unchanged, the price of the coconut is halved, the new [[slope]] of the budget line is",
+      "opts": ["-2", "+2", "-8", "+8"],
+      "ans": 2,
+      "hints": ["Pc is the DIVISOR here — coconut owns the Y-axis"],
+      "expl": "slope = −Pf/Pc = −40/5 = **−8**: halving the Y-good's price doubles |slope| and the line steepens. −2 is the reflex answer that halves the slope instead of the price — Pc lives in the denominator. +8 has the size right and the sign impossible."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q17"],
+      "scenario": "ROBIN",
+      "q": "With coconut's price still halved (Pc = **5**, Pf = **40**, I = **1000**), the new intercepts on the axis are",
+      "opts": [
+        "50 on X-axis and 50 on Y-axis",
+        "100 on X-axis and 50 on Y-axis",
+        "25 on X-axis and 200 on Y-axis",
+        "200 on X-axis and 25 on Y-axis"
+      ],
+      "ans": 2,
+      "hints": ["Whose price changed? Only that intercept moves"],
+      "expl": "Fish: 1000/40 = **25, pinned** — neither Pf nor I moved, so the line pivots there. Coconut: 1000/5 = **200** on Y, and −200/25 = −8 re-checks the slope. '200 on X and 25 on Y' is the right pair nailed to the wrong axes."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q18"],
+      "scenario": "ROBIN",
+      "q": "Back to the original prices (Pc = **10**, Pf = **40**). If income is halved, keeping prices unchanged —",
+      "opts": [
+        "Slope remains same and both intercepts are doubled",
+        "Slope remains same and both intercepts are halved",
+        "Slope changes and both intercepts are doubled",
+        "Slope changes and both intercepts remain same"
+      ],
+      "ans": 1,
+      "hints": ["Does I appear anywhere in −Pf/Pc?"],
+      "expl": "Income is nowhere in −Pf/Pc, so the slope stays −4 and the line slides **parallel inward**; each intercept is I/P, so both halve (25→12.5, 100→50). 'Doubled' belongs to a rise in income; fixed intercepts with a changed slope is geometrically impossible."
+    },
+    {
+      "t": "story",
+      "title": "Reading a mind from a formula",
+      "text": "A utility function U(x, y) is a consumer's mind written as algebra: bigger U, happier consumer. The exam probes it with one tool — [[marginal utility]], the partial derivative: hold the other good still and ask what ONE extra unit adds.\n\nTwo tests follow. First: are both MUs positive? Then every extra unit of either good helps — [[more is better]]. Second: does a good's MU shrink as that good piles up? That is [[diminishing marginal utility]] — and for power functions the exponent alone answers it: below 1 diminishing, exactly 1 constant, above 1 increasing.\n\nMay-2025 pays four marks for running both tests on one square-root function. The killer detail: an exponent of exactly 1 is NOT diminishing."
+    },
+    {
+      "t": "worked",
+      "h": "Two tests on one function",
+      "intro": "Fresh mind: $U(m, n) = m\\sqrt{n}$. Run the exam's two tests on it.",
+      "steps": [
+        {
+          "prompt": "MU of m — treat n as a constant:",
+          "opts": ["$\\sqrt{n}$ — the multiplier left standing", "$m\\sqrt{n}$ — unchanged"],
+          "ans": 0,
+          "reveal": "U is linear in m, so MU of m is whatever multiplies m: √n."
+        },
+        {
+          "prompt": "MU of n — power rule on $n^{1/2}$:",
+          "opts": ["$m/(2\\sqrt{n})$", "$\\sqrt{n}$"],
+          "ans": 0,
+          "reveal": "Bring the ½ down, cut the power by one: m · ½ · n^(−1/2) = m/(2√n)."
+        },
+        {
+          "prompt": "For m, n > 0 both MUs are positive — so this consumer:",
+          "opts": ["thinks more is better, in both goods", "eventually refuses extra n"],
+          "ans": 0,
+          "reveal": "Positive MU everywhere = monotonic preferences: more is better."
+        },
+        {
+          "prompt": "As n grows, $MU_n = m/(2\\sqrt{n})$ —",
+          "opts": ["shrinks — diminishing MU of n", "stays constant"],
+          "ans": 0,
+          "reveal": "Exponent ½ < 1 ⇒ diminishing. Exponent exactly 1 (on m) ⇒ MU of m CONSTANT — not diminishing."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Read only the named good's exponent. **Sort that good's marginal utility.**",
+      "buckets": ["diminishing", "constant", "increasing"],
+      "items": [
+        { "txt": "n in U = m·√n", "k": 0 },
+        { "txt": "m in U = m·√n", "k": 1 },
+        { "txt": "g in U = g²·h", "k": 2 },
+        { "txt": "h in U = g²·h", "k": 1 },
+        { "txt": "p in U = p^0.3·q", "k": 0 },
+        { "txt": "q in U = p·q³", "k": 2 }
+      ],
+      "expl": "Only THAT good's exponent speaks: below 1 diminishing, exactly 1 constant, above 1 increasing. The other good is a mere multiplier — it scales the MU but never bends it."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these consumers would refuse a FREE extra unit of w. **Tap that utility function.**",
+      "a": { "txt": "$U = v\\sqrt{w}$", "ok": false },
+      "b": { "txt": "$U = v - w$", "ok": true },
+      "expl": "In $U = v - w$ the MU of w is −1: more w LOWERS utility, so more is not better. In $v\\sqrt{w}$ both MUs stay positive for v, w > 0 — the [[more is better]] badge only needs both partials positive."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q261"],
+      "scenario": "UYX",
+      "q": "Choose the correct alternative.",
+      "opts": [
+        "This consumer believes that more is better for each good, x and y",
+        "Marginal utility of the good x is independent of x and marginal utility of the good y is independent of y",
+        "Both this consumer believes that more is better for each good, x and y & Marginal utility of the good x is independent of x and marginal utility of the good y is independent of y",
+        "None"
+      ],
+      "ans": 0,
+      "hints": ["Compute both partials: $MU_x = y/(2\\sqrt{x})$, $MU_y = \\sqrt{x}$", "Is either MU ever ≤ 0? Does $MU_x$ move with x?"],
+      "expl": "$MU_x = y/(2\\sqrt{x})$ and $MU_y = \\sqrt{x}$ are both positive, so [[more is better]] stands. The 'independent' claim dies on its x-half — $MU_x$ falls as x rises — and the 'Both' option inherits that failure. 'None' would need the first statement to fail too."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q262"],
+      "scenario": "UYX",
+      "q": "Choose the **incorrect** alternative.",
+      "opts": [
+        "This consumer’s preferences exhibit a diminishing marginal utility of x",
+        "This consumer’s preferences exhibit a diminishing marginal utility of y",
+        "Both this consumer’s preferences exhibit a diminishing marginal utility of x & This consumer’s preferences exhibit a diminishing marginal utility of y",
+        "None"
+      ],
+      "ans": 1,
+      "hints": ["Exponents: x carries ½, y carries exactly 1"],
+      "expl": "y's exponent is exactly 1, so $MU_y = \\sqrt{x}$ never moves as y grows — **constant**, not diminishing: that statement is the false one being hunted. x's exponent ½ < 1 makes its MU genuinely diminish, so the x claim is true. The 'Both' compound is false only through the same y-half already isolated."
+    },
+    {
+      "t": "story",
+      "title": "Recipes, not rupees",
+      "text": "Elmo's Coke machine takes exactly two quarters + one dime — no substitutes, no change given. Coins like that are [[perfect complements]]: useful only in a fixed recipe, so satisfaction counts COMPLETE recipes — min(quarters ÷ 2, dimes). Total money value is a decoy: a pocketful of quarters with no dime buys nothing.\n\nFixed recipes draw L-shaped indifference curves. Mix two equally-good pockets and the mix is never worse — that averaging test is the whole meaning of [[convex preferences]], and the kinked L-shapes pass it.\n\nOne stray mark rides along at the end: the [[SEC grid]], which files a household by its [[chief wage earner]]'s occupation × education. Two coordinates, one person — everything else in the stem is noise."
+    },
+    {
+      "t": "worked",
+      "h": "Count recipes, not rupees",
+      "scenario": "ELMO",
+      "intro": "Fresh pockets for the same machine. Predict the drinks:",
+      "steps": [
+        {
+          "prompt": "6 quarters, 5 dimes: quarters allow 6/2 = 3 recipes, dimes allow 5. Drinks?",
+          "opts": ["min(3, 5) = 3", "3 + 5 = 8"],
+          "ans": 0,
+          "reveal": "The scarcer ingredient caps the count — that's why it's min(), never a sum."
+        },
+        {
+          "prompt": "8 quarters, 0 dimes — a full \\$2.00. Drinks?",
+          "opts": ["0 — no dime, no drink", "3 — \\$2.00 ÷ 60¢"],
+          "ans": 0,
+          "reveal": "Money value is the decoy: the machine eats recipes, and every recipe needs its dime."
+        },
+        {
+          "prompt": "So Elmo's utility over (quarters q, dimes d) is —",
+          "opts": ["min(q/2, d)", "q/2 + d"],
+          "ans": 0,
+          "reveal": "Perfect complements: U counts complete 2-quarter + 1-dime sets."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "scenario": "ELMO",
+      "q": "Elmo holds two equally-good pockets — (8 quarters, 1 dime) and (2 quarters, 1 dime), one drink each. Mix them 50–50 into (5 quarters, 1 dime). Compare:",
+      "a": "drinks from the mixed pocket",
+      "b": "drinks from either original pocket",
+      "ans": "=",
+      "expl": "min(5/2, 1) = 1, exactly what min(4, 1) and min(1, 1) gave — the average is never worse. That 'never worse' is the averaging test that [[convex preferences]] must pass, and min() passes it."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these two has **non-convex** preferences over coins. Tap him.",
+      "a": { "txt": "🥤 Elmo — counts complete 2-quarter + 1-dime recipes", "ok": false },
+      "b": { "txt": "🎭 Bholu — wants ALL quarters or ALL dimes; a half-half pocket is his least favourite", "ok": true },
+      "expl": "Bholu ranks averages BELOW extremes — the exact failure of the averaging test, so his preferences are non-convex. Elmo's mixes are never worse than the originals, so recipe preferences stay (weakly) convex despite the kink."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q216"],
+      "scenario": "ELMO",
+      "q": "If **2 quarters and a dime** buy 1 soft drink: how many soft drinks can Elmo buy with **4 quarters and 2 dimes**?",
+      "ans": 2,
+      "hints": ["min(quarters ÷ 2, dimes)"],
+      "expl": "min(4/2, 2) = **2** drinks. The money route (\\$1.20 ÷ 60¢) is bait that happens to agree here — 6 quarters alone are \\$1.50 and buy ZERO, because no dime means no recipe."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q217"],
+      "scenario": "ELMO",
+      "q": "Does Elmo have [[convex preferences]] between dimes and quarters?",
+      "opts": ["Yes", "No"],
+      "ans": 0,
+      "expl": "**Yes** — mix two equally-good pockets and min() never gives fewer drinks, so the L-shaped curves pass the averaging test. Convexity needs neither smoothness nor a strict gain; 'weakly convex' still answers Yes. 'No' tempts students who think a kink disqualifies.",
+      "why": {
+        "q": "Quick why-check — convex because:",
+        "opts": ["averages of equally-good pockets are never worse", "the indifference curves are smooth"],
+        "ans": 0,
+        "txt": "exactly — convexity IS the averaging test, and min() passes it; smoothness was never required."
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "A household walks in for [[SEC grid]] filing. **Tap the only two facts the grid reads.**",
+      "items": [
+        { "txt": "👔 the chief wage earner's occupation", "ok": true },
+        { "txt": "🎓 the chief wage earner's education", "ok": true },
+        { "txt": "👩 the spouse's education", "ok": false },
+        { "txt": "👶 how many children the family has", "ok": false },
+        { "txt": "💰 the family's total income", "ok": false }
+      ],
+      "expl": "Two coordinates — the [[chief wage earner]]'s occupation × education — fix the cell. Income never enters the grid at all, and the spouse's schooling and the children are stem decoration the paper plants as bait."
+    },
+    {
+      "t": "contrast",
+      "hint": "Dr. Meena (surgeon, postgraduate) is the [[chief wage earner]]; her husband tutors part-time (8th class). **Tap the grid's two coordinates.**",
+      "a": { "txt": "surgeon × postgraduate", "ok": true },
+      "b": { "txt": "surgeon × 8th class", "ok": false },
+      "expl": "Both coordinates come from the SAME person — the CWE. Splicing her occupation onto his schooling is the planted slip; his details never enter the lookup."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q255"],
+      "q": "A family of five. Husband — bodyguard of a famous film star, studied till **12th class**; wife cooks in the same star's house, just about literate, no formal schooling; no children. The **husband manages the expenses** for the whole family. The household's category:",
+      "opts": ["B1", "A1", "A2", "C", "D"],
+      "ans": 3,
+      "hints": ["Who is the chief wage earner here?", "Skilled worker × 12th class — read that cell"],
+      "expl": "He manages the expenses, so the husband is the [[chief wage earner]]: a bodyguard is a **skilled worker**, and 12th class is the SSC/HSC column — that cell is **C**. A1/A2/B1 need executives, professionals or graduate degrees; D would call a trained bodyguard unskilled. The wife's schooling and 'no children' decide nothing."
+    }
+  ]
+}

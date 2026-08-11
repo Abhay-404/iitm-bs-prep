@@ -1,0 +1,287 @@
+{
+  "id": "ai-q1-tour-representations",
+  "title": "Three ways to write one tour",
+  "sub": "path · adjacency · ordinal",
+  "marks": "~3 marks/sitting · asked in 4 of 6 papers",
+  "glyph": "🧬",
+  "appearances": 10,
+  "terms": ["path representation", "adjacency representation", "ordinal representation", "reference list", "single-point crossover"],
+  "gloss": {
+    "path representation": ["PATH REPRESENTATION — the visiting order: a permutation of all n cities", "Just the list of cities in the order you drive them. The trip back to the start is understood — never written."],
+    "adjacency representation": ["ADJACENCY REPRESENTATION — position i holds the city visited AFTER city i", "A successor list: slot 1 says where you go after city 1, slot 2 where you go after city 2, and so on."],
+    "ordinal representation": ["ORDINAL REPRESENTATION — positions in a shrinking reference list", "For each tour city: write its number in the reference list, then cross it off — the list shrinks every step."],
+    "reference list": ["REFERENCE LIST — the fixed index sequence the question gives (e.g. A,B,…,L)", "The lineup you count positions against. In ordinal coding you also delete from it as you go."],
+    "single-point crossover": ["SINGLE-POINT CROSSOVER — cut two parent strings at one point, swap the tails", "Snip both parents at the same spot and glue the head of one to the tail of the other — a GA breeding move."],
+    "tour": ["TOUR — one closed loop visiting every city exactly once", "A round trip: hit each city once, come back to the start."],
+    "TSP": ["TSP — Travelling Salesperson Problem", "Visit every city exactly once and return home, keeping the trip short."],
+    "genetic algorithm": ["GENETIC ALGORITHM (GA) — search that breeds better solutions from a population", "Keep a bunch of candidate tours, mix and mutate the good ones, repeat."]
+  },
+  "scenarios": {
+    "TOUR12": "A [[tour]] of **12** cities is shown (figure). Edges are bi-directional. Reference (index) sequence: **A,B,…,L**.",
+    "TOUR10": "A [[tour]] of **10** cities is shown (figure). Edges are bi-directional. Reference (index) sequence: **D,E,F,…,M**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: your rickshaw loop visits A→C→B→D and returns to A. To store this [[tour]] for a [[genetic algorithm]], do you write the return A at the end?",
+      "opts": ["Yes — close the loop: A,C,B,D,A", "No — 4 cities, exactly 4 letters: A,C,B,D"],
+      "ans": 1,
+      "expl": "The return leg is implicit — a [[path representation]] is exactly n letters, each city appearing once. Both the 2024-Jan and 2025-Jan papers planted this exact bait: the same tour with its start city written again at the end."
+    },
+    {
+      "t": "taps",
+      "hint": "Rickshaw loop A→C→B→D→A. **Tap every legal path representation** of this tour.",
+      "items": [
+        { "txt": "🛺 A,C,B,D", "ok": true },
+        { "txt": "🛺 C,B,D,A", "ok": true },
+        { "txt": "🛺 D,B,C,A", "ok": true },
+        { "txt": "🛺 A,C,B,D,A", "ok": false },
+        { "txt": "🛺 A,B,C,D", "ok": false }
+      ],
+      "expl": "Rotations (C,B,D,A) and the reversal (D,B,C,A) trace the same cycle — all valid. A,C,B,D,A carries 5 entries for 4 cities: the repeated start city is the exam's favourite bait. A,B,C,D needs edge A–B, which this [[tour]] doesn't have."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same loop A→C→B→D→A, reference A,B,C,D. Position i holds the city visited AFTER city i. **Tap the adjacency representation.**",
+      "a": { "txt": "A,C,B,D", "ok": false },
+      "b": { "txt": "C,D,B,A", "ok": true },
+      "expl": "After A comes C, after B comes D, after C comes B, after D comes A — read out in reference order: C,D,B,A. The other card is the [[path representation]], the visiting order itself. Papers offer each as a distractor for the other — check WHICH representation is named before touching options."
+    },
+    {
+      "t": "classify",
+      "hint": "Same loop A→C→B→D→A. **Sort each string** into the representation it's valid for.",
+      "buckets": ["path", "adjacency", "neither"],
+      "items": [
+        { "txt": "B,D,A,C", "k": 0 },
+        { "txt": "A,C,B,D,A", "k": 2 },
+        { "txt": "C,D,B,A", "k": 1 },
+        { "txt": "D,B,C,A", "k": 0 },
+        { "txt": "D,C,A,B", "k": 1 },
+        { "txt": "A,B,C,D", "k": 2 }
+      ],
+      "expl": "D,C,A,B is the reverse-direction successor list — bi-directional edges give every [[tour]] TWO valid [[adjacency representation]]s. A,B,C,D is the trap: as a path it needs edge A–B (not in this tour), and as adjacency it sends A to itself. Five entries can never represent four cities."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q33"],
+      "scenario": "TOUR12",
+      "q": "Select the valid [[path representation]]s of the tour.",
+      "opts": [
+        "F,I,L,E,H,A,C,K,J,D,B,G",
+        "C,K,J,D,B,G,F,I,L,E,H,A",
+        "F,I,L,E,H,A,C,K,J,D,B,G,F",
+        "C,K,J,D,B,G,F,I,L,E,H,A,C"
+      ],
+      "ans": [0, 1],
+      "hints": ["Count the entries first.", "12 cities → exactly 12 letters, no city repeated."],
+      "expl": "Trace the drawn loop: F–I–L–E–H–A–C–K–J–D–B–G–back to F; both 12-letter options are rotations of it. The 13-letter options repeat the start city — the exact bait you tapped past on the rickshaw loop. **Partial marking**: a missed correct or an extra wrong both cost."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q34"],
+      "scenario": "TOUR12",
+      "q": "Select the valid [[adjacency representation]]s of the tour.",
+      "opts": [
+        "C,G,K,B,H,I,F,A,L,D,J,E",
+        "H,D,A,J,L,G,B,E,F,K,C,I",
+        "C,G,K,B,J,I,H,A,L,D,F,E",
+        "H,D,A,J,L,K,B,G,F,E,C,I"
+      ],
+      "ans": [0, 1],
+      "hints": ["Position 1 = the city visited after A.", "Check every claimed successor edge against the picture."],
+      "expl": "Successors from the figure: A→C, B→G, C→K… read in reference order gives the first option; the reverse direction gives the second. The wrong pair still form one 12-cycle but sneak in edges like K–F that are NOT drawn — check edges, not just cycle-ness. **Partial marking** applies: verify all four."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q14"],
+      "scenario": "TOUR10",
+      "q": "Select the valid [[path representation]]s of the tour.",
+      "opts": [
+        "J, G, F, I, L, M, E, D, H, K",
+        "J, G, F, I, L, M, E, D, H, K, J",
+        "M, E, D, H, K, J, G, F, I, L",
+        "M, E, D, H, K, J, G, F, I, L, M"
+      ],
+      "ans": [0, 2],
+      "expl": "The drawn loop is M–E–D–H–K–J–G–F–I–L–back to M; the two 10-letter options are that cycle started at J and at M. The 11-entry options write the return city — 10 cities means exactly 10 entries. **Partial marking**: don't spray."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q15"],
+      "scenario": "TOUR10",
+      "q": "Select the valid [[adjacency representation]]s of the tour.",
+      "opts": [
+        "F, D, I, M, K, L, G, J, H, E",
+        "H, D, I, F, K, L, G, J, M, E",
+        "E, M, D, J, L, F, K, H, I, G",
+        "E, M, G, J, D, F, K, H, I, L"
+      ],
+      "ans": [1, 3],
+      "expl": "Reference D,E,F,…,M: D's true successor is H (forward) or E (reverse), and options H,D,I,F,… and E,M,G,J,… deliver those plus every other drawn edge. F,D,… claims D→F and E,M,D,… claims F→D — edge F–D doesn't exist in the picture. **Partial marking**: test position by position."
+    },
+    {
+      "t": "worked",
+      "h": "The shrinking list",
+      "intro": "Representation three trades letters for numbers: convert tour **C,A,D,B** ([[reference list]] A,B,C,D) to [[ordinal representation]]. Rule: write each city's CURRENT position, then delete it.",
+      "steps": [
+        {
+          "prompt": "C sits where in A,B,C,D?",
+          "opts": ["position 3", "position 1"],
+          "ans": 0,
+          "reveal": "Write 3, then DELETE C — the list is now A,B,D."
+        },
+        {
+          "prompt": "Next city A. Its position in A,B,D?",
+          "opts": ["1", "3"],
+          "ans": 0,
+          "reveal": "Write 1, delete A — the list is B,D."
+        },
+        {
+          "prompt": "Next city D. In B,D, D sits at —",
+          "opts": ["2", "4"],
+          "ans": 0,
+          "reveal": "4 was D's place in the ORIGINAL list — forgetting the deletions is THE slip. Write 2."
+        },
+        {
+          "prompt": "Last city B. The final number is always —",
+          "opts": ["1", "2"],
+          "ans": 0,
+          "reveal": "One city left, so every ordinal string ends in 1. Result: 3,1,2,1."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q81"],
+      "q": "Compute the [[ordinal representation]] of tour P1 (given in path representation). Use **A,B,C,D,E,F** as the index sequence. P1: **E,F,A,C,D,B**. Enter as a comma-separated list, no spaces.",
+      "ans": "5,5,1,2,2,1",
+      "hints": ["Delete each city after writing its position.", "After E is deleted, F slides from 6th to 5th."],
+      "expl": "E is 5th; delete it and F slides from 6th into 5th — hence the double 5. Then A→1, C→2 (in B,C,D), D→2 (in B,D), B→1: **5,5,1,2,2,1**. Writing 5,6,1,3,4,2 means you never deleted — the exact slip from the shrinking-list recipe."
+    },
+    {
+      "t": "chunks",
+      "hint": "A friend reverses ordinal 3,1,2,1 into 1,2,1,3 — 'a new tour!' **Tap the illegal entry.**",
+      "chunks": [
+        { "txt": "1", "ok": false },
+        { "txt": "2", "ok": false },
+        { "txt": "1", "ok": false },
+        { "txt": "3", "ok": true }
+      ],
+      "expl": "Position 4 must be ≤ 1 — only one city remains, so every [[ordinal representation]] ENDS in 1. Reversal shoves a big number to the back and breaks that bound; a reversed adjacency list is equally broken, pointing cities at wrong successors. Only a path reversal stays legal — and it's the SAME cycle backwards, not a new tour."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q80"],
+      "q": "Tour representations are basically raw lists (city names or positions) interpreted differently by each representation. Given a symmetric [[TSP]], for which of the following representations will the raw list reversal produce a NEW tour?",
+      "opts": ["Path representation", "Adjacency representation", "Ordinal representation", "None of these"],
+      "ans": 3,
+      "notSure": true,
+      "expl": "A reversed path is the same cycle driven backwards — symmetric TSP, same edges, same cost, NOT new. A reversed adjacency list scrambles who succeeds whom, and a reversed ordinal string breaks the position bound you just tapped — usually no tour at all. **None of these** — all three named representations are bait."
+    },
+    {
+      "t": "worked",
+      "h": "Crossover crash test",
+      "intro": "[[single-point crossover]]: cut two parent strings after position 2, swap the tails. Watch what each representation does.",
+      "steps": [
+        {
+          "prompt": "Path parents A,C,B,D and B,D,A,C → child A,C,A,C. Legal tour?",
+          "opts": ["No — A,C appear twice; B,D vanish", "Yes — four letters is four letters"],
+          "ans": 0,
+          "reveal": "Path children duplicate cities — a plain cut-and-swap cannot keep a permutation intact."
+        },
+        {
+          "prompt": "Adjacency child: splice two successor lists. Guaranteed one big cycle?",
+          "opts": ["No — small sub-cycles appear (A→C→A)", "Yes — successors stay successors"],
+          "ans": 0,
+          "reveal": "Spliced successor lists close early into little loops — several sub-cycles, not one tour."
+        },
+        {
+          "prompt": "Ordinal parents 3,1,2,1 and 1,3,1,1 → child 3,1,1,1. Every entry within its position's limit?",
+          "opts": ["Yes — each limit depends only on the position", "No — it depends on the other parent"],
+          "ans": 0,
+          "reveal": "Bounds are per-position (≤4,3,2,1 here), so ANY spliced ordinal string decodes to a legal tour."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q132"],
+      "q": "Single-point crossover can be used with __________ .",
+      "opts": ["Adjacency Representation", "Path Representation", "Ordinal Representation", "All of these"],
+      "ans": 2,
+      "expl": "You just crashed the other two: path children duplicate cities, adjacency children collapse into sub-cycles. Ordinal bounds depend only on position, so every cut-and-swap child decodes to a valid tour. That guarantee is the whole reason **ordinal representation** exists.",
+      "why": {
+        "q": "Quick why-check — ordinal survives the cut because:",
+        "opts": ["each position's limit is independent of the other entries", "ordinal strings are shorter than path strings"],
+        "ans": 0,
+        "txt": "exactly — per-position bounds mean any splice still decodes to a tour."
+      }
+    },
+    {
+      "t": "order",
+      "hint": "Under the clock you never compute the whole string. **Put the option-elimination recipe in order.**",
+      "items": [
+        "Slot 1 costs nothing: the opening city's place in the FULL [[reference list]] — cross off options that disagree",
+        "Find the earliest slot where the survivors still disagree",
+        "Run the shrinking list only up to that fork slot",
+        "Answer with the lone survivor — slots past the fork come free"
+      ],
+      "expl": "Slot 1 needs no deletions and usually kills half the options; one fork slot then settles the rest, so you track three or four deletions, never eleven. Save the full trace for typed answers like 2025-May's — when options are on screen, eliminate."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q130"],
+      "q": "Convert the path representation **A,C,K,F,B,H,G,I,D,L,E,J** to [[ordinal representation]]. Use **A,B,C,…,L** as the reference (index) sequence.",
+      "opts": [
+        "1,2,9,4,1,4,3,3,1,3,1,1",
+        "9,4,10,4,2,1,1,5,3,3,1,1",
+        "1,2,9,8,1,3,3,4,1,3,1,1",
+        "3,10,8,3,2,2,5,1,3,3,2,1"
+      ],
+      "ans": 0,
+      "speed": true,
+      "expl": "First city A is 1st in the full list — that kills the 9- and 3-starters instantly. Between the survivors, entry 4 decides: after deleting A and C the list is B,D,E,F,… so F sits 4th, not 8th. Full trace: **1,2,9,4,1,4,3,3,1,3,1,1**."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["ai-search-quiz-1-2025-jan-q16"],
+      "scenario": "TOUR10",
+      "q": "Convert the path representation **I, L, G, D, F, H, J, E, K, M** to [[ordinal representation]].",
+      "opts": [
+        "7, 4, 3, 4, 5, 5, 2, 1, 1, 1",
+        "6, 8, 4, 1, 2, 2, 2, 1, 1, 1",
+        "6, 4, 8, 2, 1, 5, 2, 1, 1, 1",
+        "7, 3, 6, 4, 2, 3, 3, 3, 2, 1"
+      ],
+      "ans": 1,
+      "speed": true,
+      "expl": "I is 6th in D,E,…,M — the 7-starters die at once. Then L: after deleting I the list is D,E,F,G,H,J,K,L,M and L sits 8th, not 4th. Answer **6,8,4,1,2,2,2,1,1,1** — the tail 1,1,1 shows the list running dry."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 2 marks"],
+      "qids": ["ai-search-quiz-1-2024-jan-q35"],
+      "scenario": "TOUR12",
+      "q": "Convert the path representation **E,A,D,C,J,L,K,F,G,I,H,B** to [[ordinal representation]].",
+      "opts": [
+        "5,1,3,2,6,7,6,2,2,3,2,1",
+        "6,8,10,5,6,1,2,5,4,2,1,1",
+        "5,1,3,2,3,4,3,1,2,3,2,1",
+        "5,1,3,2,3,4,3,4,2,1,1,1"
+      ],
+      "ans": 0,
+      "hints": ["All survivors share 5,1,3,2 — slot 5 is the fork: where is J now?", "After deleting E,A,D,C the list is B,F,G,H,I,J,K,L."],
+      "expl": "Three options open 5,1,3,2 — the fork is city 5: after four deletions the list is B,F,G,H,I,J,K,L, so J sits 6th. A 3 in that slot would decode to G, not J — the 5,1,3,2,3,4,… options lost track of the shrunk list. Full answer: **5,1,3,2,6,7,6,2,2,3,2,1**."
+    }
+  ]
+}

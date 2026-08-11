@@ -1,0 +1,439 @@
+{
+  "id": "se-et-git-ci-environments-debugging",
+  "title": "The developer's pipeline",
+  "sub": "git flow · CI · environments · debugging",
+  "marks": "48 marks · asked in all 5 papers",
+  "glyph": "🔀",
+  "appearances": 13,
+  "terms": ["staging area", "continuous integration", "staging environment", "profiling", "forward tracing", "fault"],
+  "gloss": {
+    "staging area": ["STAGING AREA (the index) — git's pick-list of what the next commit will contain", "You choose files with git add; commit records only what you picked."],
+    "HEAD": ["HEAD — the branch you currently have checked out", "Wherever you are standing right now; merge delivers other branches INTO it."],
+    "VCS": ["VCS — Version Control System (the shared Git server, e.g. GitHub)", "The shared home of the code and its whole history."],
+    "continuous integration": ["CONTINUOUS INTEGRATION (CI) — a server that pulls, builds and tests every commit", "A robot that fetches each fresh commit and checks it still builds and passes tests."],
+    "CD": ["CD — continuous delivery/deployment: auto-shipping the tested build onward", "The stage AFTER CI — deployment is CD's job, never CI's."],
+    "staging environment": ["STAGING ENVIRONMENT — an internal mirror of production, with no real users", "The dress rehearsal: same config as live, but only the team is watching."],
+    "logging": ["LOGGING — inserting print/log statements to record values during a run", "Edit the code so it tells you what it's doing (printf debugging)."],
+    "profiling": ["PROFILING — measuring per-function time and call counts", "The tool for SLOW: which function eats the time, and how often it runs."],
+    "stepping": ["STEPPING — running under a debugger, pausing and advancing line by line", "Freeze the program and inspect variables — no source edits needed."],
+    "dump & diff": ["DUMP & DIFF — save state snapshots from two runs and compare them", "The bug lives in the difference between a good run and a bad run."],
+    "forward tracing": ["FORWARD TRACING — start at a known trigger, follow execution onward", "Cause in hand → walk forward to find the effect."],
+    "backward tracing": ["BACKWARD TRACING — start at the symptom, walk back to the unknown cause", "Effect in hand → walk backward to find the trigger."],
+    "error": ["ERROR — the discrepancy between actual and desired behaviour", "Expected 5, got 7 — the mismatch itself."],
+    "failure": ["FAILURE — an observable error: the wrong behaviour someone can see", "The crash on screen, the wrong total printed."],
+    "fault": ["FAULT — the place in the code where the bug lives (the defect)", "The guilty line — a wrong condition, a missing check."],
+    "debugging": ["DEBUGGING — the activity of determining the cause of a failure", "The hunt: from what you observed back to the line that caused it."],
+    "cyclomatic complexity": ["CYCLOMATIC COMPLEXITY — V(G) = decision points + 1", "Counts if/while forks in the control-flow graph; ignores operands entirely."],
+    "raw metrics": ["RAW METRICS — the plain counts taken straight off the source (radon's 'raw' group)", "How many operators, how many operands — tallies before any formula."],
+    "Halstead's metrics": ["HALSTEAD'S METRICS — formulas (volume, difficulty, effort) built on operator/operand counts", "Takes the raw token tallies and computes derived quality numbers from them."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "One pipeline, four stations",
+      "graph": {
+        "nodes": [
+          { "id": "WD", "x": 0, "y": 1, "h": "your edits" },
+          { "id": "STAGE", "x": 2, "y": 1, "h": "picked files" },
+          { "id": "LOCAL", "x": 4, "y": 1, "h": "history" },
+          { "id": "REMOTE", "x": 6, "y": 1, "h": "GitHub" }
+        ],
+        "edges": ["WD>STAGE", "STAGE>LOCAL", "LOCAL>REMOTE"]
+      },
+      "text": "Ravi changed three files, but one is a scratch test that must never reach the team. Git solves this with a pipeline of four stations. Your edits live in the **working directory**. `git add` moves chosen files to the [[staging area]] — a pick-list of exactly what the next snapshot will contain. `git commit` seals the picked files into your **local repo**'s history. `git push` uploads those commits to the **remote** (GitHub), where teammates can see them.\n\nThe staging area exists precisely so Ravi can ship two files and leave the third behind. Read the picture left to right — every question in this act is arrow-reading."
+    },
+    {
+      "t": "classify",
+      "hint": "Six git commands. Sort each: **does it talk to the remote server?**",
+      "buckets": ["talks to the remote", "stays on your machine"],
+      "items": [
+        { "txt": "git clone", "k": 0 },
+        { "txt": "git push", "k": 0 },
+        { "txt": "git pull", "k": 0 },
+        { "txt": "git add", "k": 1 },
+        { "txt": "git commit", "k": 1 },
+        { "txt": "git checkout", "k": 1 }
+      ],
+      "expl": "clone, push and pull all speak to the server; add, commit and checkout never leave your machine. Note `pull` especially — its arguments name a *remote*, never a local branch."
+    },
+    {
+      "t": "order",
+      "hint": "**Put the join-a-project workflow in order.**",
+      "items": [
+        "git clone <url> — copy the repo to your machine",
+        "edit the files you want to improve",
+        "git add <files> — stage the changes",
+        "git commit -m \"...\" — record the snapshot locally",
+        "git push — upload your commits to the remote"
+      ],
+      "expl": "Clone first — there is nothing to edit before the repo is on your machine — and push last. Everything between reads the pipeline left to right: modify → add → commit."
+    },
+    {
+      "t": "taps",
+      "hint": "You changed `app.py`, `utils.py` and `scratch.py` — scratch must stay out. **Tap every command that drags scratch.py in.**",
+      "items": [
+        { "txt": "git add .", "ok": true },
+        { "txt": "git commit -a -m \"done\"", "ok": true },
+        { "txt": "git add app.py utils.py", "ok": false },
+        { "txt": "stage app.py utils.py", "ok": false }
+      ],
+      "expl": "`git add .` stages everything in the folder; `-a` auto-stages every *tracked* modified file — both sweep scratch.py into the commit. Naming paths (`git add app.py utils.py`) is the only selective move. And `stage` isn't a git command at all — the verb is `git add`."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q26"],
+      "q": "Ravi modified **three** files (file1, file2, file3) in his local Git repository. **file1** and **file2** are ready to be committed, but file3 was just for testing and should NOT be committed. Which sequence commits only the two ready files?",
+      "opts": [
+        "git add . → git commit -m \"Updated files\"",
+        "git add file1 file2 → git commit -m \"Ready for commit\"",
+        "git commit -a -m \"Updated files\"",
+        "stage file1 file2 → git commit \"Updated files\""
+      ],
+      "ans": 1,
+      "expl": "The [[staging area]] lets you pick: `git add file1 file2` stages exactly two paths, and commit records only what's staged. `git add .` and `commit -a` both sweep file3 in — the exact outcome to avoid. `stage` is not a git command, and `git commit \"Updated files\"` without `-m` treats the text as a pathspec, not a message."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q26"],
+      "q": "You're joining an open-source project on GitHub, **starting from scratch**. You want to make improvements locally and push them to the remote repository. What is the correct order of steps?",
+      "opts": [
+        "Add → Commit → Push → Clone",
+        "Clone → Modify → Add → Commit → Push",
+        "Fork → Commit → Pull → Push",
+        "Push → Clone → Add → Merge"
+      ],
+      "ans": 1,
+      "expl": "Clone must come first — you can't edit code you don't have — and push must come last. That is the pipeline read left to right: clone → modify → add → commit → push. The fork option skips clone AND add; the others put push or clone at the wrong end."
+    },
+    {
+      "t": "contrast",
+      "hint": "You're standing on `main` and run `git merge feature1`. **Tap what actually happens.**",
+      "a": { "txt": "feature1's commits flow into main", "ok": true },
+      "b": { "txt": "main's commits are replayed onto feature1", "ok": false },
+      "expl": "Merge delivers the named branch INTO [[HEAD]] — the branch you're standing on. The reversed flow is what `git rebase feature1` would do from main: it replays *your* commits onto the feature, rewriting the branch you're on."
+    },
+    {
+      "t": "taps",
+      "hint": "The feature branch is finished. **Tap the one command that combines its commits into yours.**",
+      "items": [
+        { "txt": "git pull feature1", "ok": false },
+        { "txt": "git checkout feature1", "ok": false },
+        { "txt": "git merge feature1", "ok": true },
+        { "txt": "git branch feature1", "ok": false }
+      ],
+      "expl": "`git pull`'s first argument is a *remote* name, so `git pull feature1` simply errors; `checkout` only switches you without changing main; `branch` only creates. Only `git merge feature1` integrates the finished work."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q24"],
+      "q": "A developer finishes work on branch `feature1` and wants to **include it in the main project**. Which command achieves this?",
+      "opts": [
+        "git pull feature1",
+        "git checkout feature1",
+        "git merge feature1",
+        "git rebase feature1"
+      ],
+      "ans": 2,
+      "hints": ["You are already standing on main — the feature must come TO you"],
+      "expl": "`git merge feature1`, run from `main`, delivers the feature's commits into [[HEAD]] — the branch you're on. `git pull feature1` treats a branch name as a *remote* and errors out; `checkout` merely switches; `rebase feature1` runs backwards, replaying main's commits onto the feature. Merge is the only command that includes the work in main."
+    },
+    {
+      "t": "story",
+      "title": "Robots guard the pipeline",
+      "graph": {
+        "nodes": [
+          { "id": "DEV", "x": 0, "y": 1, "h": "your laptop" },
+          { "id": "TEST", "x": 2, "y": 1, "h": "CI gate" },
+          { "id": "STAGE", "x": 4, "y": 1, "h": "prod mirror" },
+          { "id": "PROD", "x": 6, "y": 1, "h": "real users" }
+        ],
+        "edges": ["DEV>TEST", "TEST>STAGE", "STAGE>PROD"]
+      },
+      "text": "Once your commit reaches the remote, automation takes over. A [[continuous integration]] server watches the [[VCS]]: after each commit it *pulls* the fresh code, builds it, runs the tests, and reports pass or fail. Note the direction — developers never commit *to* the CI server. And CI stops at build-and-test: shipping the build onward is [[CD]], a separate stage.\n\nPassing code then climbs the ladder of environments drawn above: your laptop (**development**), the shared automated test gate (**testing**), a production mirror with no real users (the [[staging environment]]), and finally the live system (**production**). Each exam clue names one rung — your job is to read which."
+    },
+    {
+      "t": "order",
+      "hint": "**Put one CI cycle in order.**",
+      "items": [
+        "a developer pushes a commit to the version control system",
+        "the CI server notices and pulls the fresh code",
+        "the CI server builds it in a clean workspace",
+        "the automated test suite runs",
+        "pass or fail is reported back to the team"
+      ],
+      "expl": "The server *pulls* — nobody commits to it — and the cycle ends at a report, not a release. Shipping the tested build onward is [[CD]], one stage beyond CI."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every job that belongs to a continuous-integration server.**",
+      "items": [
+        { "txt": "pull each fresh commit from the version control system", "ok": true },
+        { "txt": "build the pulled code", "ok": true },
+        { "txt": "run the automated test suite", "ok": true },
+        { "txt": "receive commits directly from developers", "ok": false },
+        { "txt": "deploy the build to production", "ok": false }
+      ],
+      "expl": "Pull, build, test — that's the whole CI job description. Developers commit to the [[VCS]], and the CI server is a *consumer* of it; deploying is [[CD]], a stage beyond CI. Those two false jobs are the exam's exact distractors."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q26"],
+      "q": "Which of the following are the key tasks in a [[continuous integration]] server? (select all)",
+      "opts": [
+        "Developers commit the code to a continuous integration server.",
+        "After each commit, the continuous integration server pulls the new code from the version control system.",
+        "The code pulled from the version control system is built and tested on the continuous integration server.",
+        "The code is finally built, tested, and deployed by the continuous integration server."
+      ],
+      "ans": [1, 2],
+      "expl": "The CI server *pulls* after each commit, then builds and tests — those two are the keys. 'Developers commit to the CI server' reverses the direction (they commit to the VCS), and 'deployed' over-reaches: automatic deployment is [[CD]], beyond CI. Partial marking: a missed correct or an extra wrong both cost — never spray."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Four environments, four clues. **Fill the missing environments.**",
+      "cols": ["clue", "environment"],
+      "rows": [
+        ["code runs only on your laptop, nothing pushed yet", "development"],
+        ["integration + system tests run automatically, failures auto-rejected", { "ans": "testing" }],
+        ["mirror of production, internal team only, no real users", { "ans": "staging" }],
+        ["live system — real users, real data", { "ans": "production" }]
+      ],
+      "bank": ["testing", "staging", "production", "development"],
+      "expl": "Development is private and pre-push; testing is the automated CI gate; the [[staging environment]] mirrors production with no real users; production is live. Every environment question quotes one of these four clue-phrases."
+    },
+    {
+      "t": "classify",
+      "hint": "Development or testing? Sort each clue: **private laptop, or shared automated gate?**",
+      "buckets": ["development", "testing"],
+      "items": [
+        { "txt": "runs only on the developer's own laptop", "k": 0 },
+        { "txt": "uses a local database; code not pushed anywhere", "k": 0 },
+        { "txt": "integration and system tests fire after each push", "k": 1 },
+        { "txt": "a failing commit is automatically rejected and rolled back", "k": 1 }
+      ],
+      "expl": "Development = your private workspace before any push. Testing = the *shared* gate wired into CI that runs integration/system tests and mechanically rejects failures."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q20"],
+      "q": "You're testing a new feature on your **local machine** using a connected **local database**. You've **not yet pushed** your code to the central repository. Which environment are you currently working in?",
+      "opts": [
+        "Development environment",
+        "Testing environment",
+        "Staging environment",
+        "Production environment"
+      ],
+      "ans": 0,
+      "expl": "The decisive phrase is **not yet pushed**: no shared environment can even see this code, so it is development — the engineer's private workspace. Testing builds pushed code, staging mirrors production, production serves real users."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q4"],
+      "q": "A software team wants to run **integration tests and system tests** and **automatically remove faulty code and roll back** if a test fails. Which environment is primarily used for this?",
+      "opts": ["Development", "Testing", "Staging", "Production"],
+      "ans": 1,
+      "expl": "Integration + system tests behind an automatic reject-and-rollback gate is the testing environment's defining job in a CI pipeline. Development runs at most unit tests with no shared authority; staging validates an already-tested build; a rollback in production is disaster recovery, not a routine test gate."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these describes a [[staging environment]]. **Tap it.**",
+      "a": { "txt": "the internal release team validates the new build on an exact copy of production", "ok": true },
+      "b": { "txt": "a small percentage of real users receive the new version on live servers", "ok": false },
+      "expl": "Staging is internal: a production mirror where the *team* catches configuration bugs before going live. Real users on live servers is a canary/beta release — 'users interact in a real environment' is the exam's favourite false benefit of staging."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q56"],
+      "q": "A company is releasing a major update to its web application. What are the benefits of using a [[staging environment]] before production deployment? (select all)",
+      "opts": [
+        "It helps identify configuration issues before going live",
+        "It allows users to interact with new features in a real environment",
+        "It prevents performance testing before making the application live",
+        "It ensures that the production environment remains stable"
+      ],
+      "ans": [0, 3],
+      "expl": "Configuration bugs surface on the production mirror, and the gate keeps production stable — those two are the keys. 'Users interact in a real environment' is the separating trap: staging has **no real users** (that sentence is a beta/canary on live traffic), and staging *enables* performance testing, never prevents it. Partial marking: a missed correct and an extra wrong both cost."
+    },
+    {
+      "t": "story",
+      "title": "Name the instrument",
+      "text": "The pipeline caught a defect. The exam doesn't ask you to fix it — it asks you to *name the technique*, and each technique is named by its instrument. Inserted print statements that record values = [[logging]]. Per-function time and call counts = [[profiling]] — the only tool for *slow*. Breakpoints and line-by-line inspection = [[stepping]] in a debugger. Comparing saved snapshots from two runs = [[dump & diff]].\n\nWhen you trace, direction matters: from a known trigger *onward* to the damage is [[forward tracing]]; from a symptom *back* to its unknown cause is [[backward tracing]].\n\nAlways read the symptom first: is the program **wrong**, or **slow**?"
+    },
+    {
+      "t": "classify",
+      "hint": "The first question a bug-hunter asks. Sort each symptom: **wrong, or slow?**",
+      "buckets": ["wrong behaviour", "slow behaviour"],
+      "items": [
+        { "txt": "a total prints as 7 where the spec says 5", "k": 0 },
+        { "txt": "one function eats 80% of the runtime", "k": 1 },
+        { "txt": "the checkout page takes 9 seconds to load", "k": 1 },
+        { "txt": "the app crashes when you hit save", "k": 0 }
+      ],
+      "expl": "Wrong behaviour → [[logging]] or a debugger; slow behaviour → [[profiling]], always. The papers pair these two symptoms across sittings to catch instrument-swappers."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each clue: name the technique **by its instrument**.",
+      "buckets": ["logging", "profiling", "stepping"],
+      "items": [
+        { "txt": "insert print() lines to see a variable mid-run", "k": 0 },
+        { "txt": "read per-function time and call counts", "k": 1 },
+        { "txt": "pause at a breakpoint, advance line by line", "k": 2 },
+        { "txt": "write timestamped messages to a log file", "k": 0 },
+        { "txt": "cProfile's ncalls / tottime table", "k": 1 },
+        { "txt": "inspect variables while execution is frozen", "k": 2 }
+      ],
+      "expl": "Prints living in the source = logging; per-function times and counts = profiling; frozen execution, line by line = [[stepping]] — which needs *no source edits*. The fourth family, [[dump & diff]], compares saved state snapshots from two runs."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is [[dump & diff]]. **Tap it.**",
+      "a": { "txt": "save the program's state from a good run and a bad run, then compare the two files", "ok": true },
+      "b": { "txt": "print values while a single run executes", "ok": false },
+      "expl": "[[dump & diff]] needs *two* snapshots — typically a working run and a failing run — and finds the bug in their difference. Watching values inside one run as it executes is [[logging]]."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q49"],
+      "q": "Bhavya is trying to understand why a variable in his Python program gets the **wrong value** at a certain point. He **inserts print statements** in the code to check intermediate values. Which debugging technique is he using?",
+      "opts": ["Stepping in a debugger", "Logging", "Profiling", "Dump & Diff"],
+      "ans": 1,
+      "expl": "Inserted print statements recording intermediate values = [[logging]] (printf debugging). Stepping needs *no source edits* — Bhavya edited the code; profiling measures speed, not wrong values; dump & diff compares two runs' snapshots, and Bhavya has one run."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q11"],
+      "q": "You analyze a program to identify **performance bottlenecks** by measuring the **time taken by each function** and the **frequency of function calls** during execution. What type of debugging or analysis technique is used?",
+      "opts": ["Logging", "Dump and diff", "Stepping in debugger", "Profiling tool"],
+      "ans": 3,
+      "expl": "Time per function + call frequency are literally a profiler's output columns (cProfile's ncalls, tottime). Logging records chosen events, dump & diff compares state snapshots, and human-paced stepping destroys all timing. Slow behaviour → [[profiling]], always."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q24"],
+      "q": "You want to find out **which function** in your program is the **slowest** and **how many times** it is called. Which technique is most appropriate?",
+      "opts": ["Logging", "Dump & diff", "Profiling", "Stepping in debugger"],
+      "ans": 2,
+      "expl": "Same recipe, new words: 'slowest function' plus 'how many times called' is the profiler's table again. When the symptom is *time*, logging and debuggers are the wrong instruments — this exact swap is the planted trap in both sittings.",
+      "why": {
+        "q": "Quick why-check — profiler, because:",
+        "opts": ["the symptom is time, not a wrong value", "the program prints a wrong output"],
+        "ans": 0,
+        "txt": "exactly — slow → profiler; wrong → logging/debugger."
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "You know the exact click that triggers the bug. **Tap the direction you trace.**",
+      "a": { "txt": "start at the click handler and follow the calls onward", "ok": true },
+      "b": { "txt": "start at the garbled screen and walk back up the call chain", "ok": false },
+      "expl": "Known cause → follow execution *forward* until the state first deviates. [[backward tracing]] is for the opposite hand: a symptom (stack trace, wrong value) whose trigger is unknown."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each hunt: **what do you hold — the cause, or the symptom?**",
+      "buckets": ["forward tracing", "backward tracing"],
+      "items": [
+        { "txt": "you know which click triggers the bug", "k": 0 },
+        { "txt": "you have the crash's stack trace but no idea of the trigger", "k": 1 },
+        { "txt": "you know the exact input row that breaks the batch job", "k": 0 },
+        { "txt": "a wrong value appears in the report; its source is unknown", "k": 1 }
+      ],
+      "expl": "A trigger in hand means trace *forward* to the unknown effect; a symptom in hand means walk *backward* to the unknown cause. The word 'trace' appears in both options on the paper — the direction is the whole question."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q24"],
+      "q": "You see unexpected behavior in a GUI application and trace the function calls and state transitions **starting from the button click** that triggered the event. Which debugging strategy is most appropriate?",
+      "opts": ["Input manipulation", "Forward tracing", "Backward tracing", "Blackbox debugging"],
+      "ans": 1,
+      "expl": "The starting point is the *known trigger* (the click) and the movement is onward — [[forward tracing]]. Backward tracing is the planted trap: it starts from the symptom and hunts an *unknown* cause. Blackbox debugging can't see internal call chains, and input manipulation varies inputs instead of tracing execution."
+    },
+    {
+      "t": "story",
+      "title": "The bug's anatomy — and counting code",
+      "text": "One last vocabulary sweep, worth easy marks. A bug has four names, and the papers love swapping them. The [[fault]] is *where* — the wrong line sitting in the code. Running it produces an [[error]] — the discrepancy between actual and desired behaviour. When that discrepancy becomes visible, you have a [[failure]] — an observable error. And [[debugging]] is the *activity*: determining the cause of the failure.\n\nOnce the fix lands, one question remains: how bug-prone is this code? Metrics answer by counting. One family counts decisions ([[cyclomatic complexity]]); another counts **operators and operands** — the plain tallies radon calls [[raw metrics]], on which [[Halstead's metrics]] build their formulas. One exam question hangs on exactly that split."
+    },
+    {
+      "t": "order",
+      "hint": "**Put the life of one bug in order.**",
+      "items": [
+        "a fault sits in the code — line 42's condition uses < instead of <=",
+        "execution produces an error — actual output ≠ desired output",
+        "the user sees the failure — a wrong total on screen",
+        "debugging traces that failure back to the fault"
+      ],
+      "expl": "The chain is causal: a [[fault]] in the code produces an [[error]], which becomes a [[failure]] the moment it is observable, and [[debugging]] walks the chain back. Four names, one bug."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each clue: **mismatch, observation, or location?**",
+      "buckets": ["error — the mismatch", "failure — what's observed", "fault — code location"],
+      "items": [
+        { "txt": "actual output differs from desired output", "k": 0 },
+        { "txt": "the crash the user actually sees mid-demo", "k": 1 },
+        { "txt": "the wrong statement on line 42", "k": 2 },
+        { "txt": "expected ₹500, computed ₹700 — the discrepancy itself", "k": 0 },
+        { "txt": "an error message printed on screen during a run", "k": 1 },
+        { "txt": "a missing null-check inside one function", "k": 2 }
+      ],
+      "expl": "[[error]] is the discrepancy itself; [[failure]] is the *observable* error; [[fault]] is the guilty line. A mismatch → error, an event someone sees → failure, a place in code → fault."
+    },
+    {
+      "t": "match",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q12"],
+      "q": "Match each term to its definition.",
+      "left": ["Error", "Failure", "Fault", "Debugging"],
+      "right": [
+        "discrepancy between actual behaviors and desired behaviors",
+        "observable errors",
+        "where the error has occurred",
+        "determining the cause of failure"
+      ],
+      "hints": ["Only one definition is an **activity** — bind it first"],
+      "expl": "Bind the only *activity* definition (determining the cause) to the only activity term, [[debugging]] — on the paper that one anchor eliminates three of the four options. Then the location line goes to [[fault]], 'observable errors' to [[failure]], and the bare discrepancy to [[error]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two families both start from operator/operand counts. **Tap the one radon reports as raw metrics.**",
+      "a": { "txt": "the plain tallies themselves — how many operators, how many operands", "ok": true },
+      "b": { "txt": "volume, difficulty and effort — numbers computed from those tallies", "ok": false },
+      "expl": "Raw = the unprocessed counts read straight off the source; [[Halstead's metrics]] are the *derived* layer computed on top of those same counts. So when a stem says 'based on the **number** of operands and operations', this course's answer is the counting layer — [[raw metrics]]. [[cyclomatic complexity]] is a different axis entirely: it counts decisions, never tokens."
+    },
+    {
+      "t": "classify",
+      "hint": "Three metric families. Sort each clue: **decision count, bare token tally, or formula on the tallies?**",
+      "buckets": ["cyclomatic complexity", "raw metrics", "Halstead's metrics"],
+      "items": [
+        { "txt": "number of if and while predicates", "k": 0 },
+        { "txt": "n1 — how many distinct operators the source contains", "k": 1 },
+        { "txt": "V(G) = P + 1", "k": 0 },
+        { "txt": "volume and difficulty — formulas computed from the token tallies", "k": 2 },
+        { "txt": "N2 — total operand occurrences, tallied off the source", "k": 1 },
+        { "txt": "effort = difficulty × volume", "k": 2 }
+      ],
+      "expl": "Predicates and V(G) belong to [[cyclomatic complexity]] — decisions only, never operands. The bare tallies (n1, n2, N1, N2) are what this paper calls [[raw metrics]]; the formulas built on them (volume, difficulty, effort) are [[Halstead's metrics]]. That count-vs-formula line is exactly where the next question's key falls."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q10"],
+      "q": "Which software metric determines the quality of the code based on the **number of operands and operations** involved?",
+      "opts": ["Cyclomatic Complexity", "Raw Metrics", "Halstead's Metrics", "All of these"],
+      "ans": 1,
+      "expl": "The recorded key is **Raw Metrics** — hold that, even though textbook definitions build [[Halstead's metrics]] on exactly these operator/operand counts. This paper reads the bare tallies as raw metrics and reserves Halstead's for the formulas derived from them (volume, difficulty, effort). [[cyclomatic complexity]] counts decisions, never operands — which also kills 'All of these'. Exam-intel: when Raw Metrics and Halstead's both appear as options here, mark Raw Metrics."
+    }
+  ]
+}

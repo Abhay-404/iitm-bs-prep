@@ -1,0 +1,272 @@
+{
+  "id": "se-et-oop-uml",
+  "title": "The verb decides the arrow",
+  "sub": "inheritance · composition · association · dependency · diagram choice",
+  "marks": "4–8 marks/sitting · asked in all 5 papers",
+  "glyph": "◆",
+  "appearances": 7,
+  "terms": ["inheritance", "composition", "aggregation", "association", "dependency", "realization", "class diagram", "sequence diagram"],
+  "gloss": {
+    "UML": ["UML — Unified Modeling Language, the standard picture-language for software design", "A fixed set of box-and-arrow drawings so every engineer reads a design the same way."],
+    "inheritance": ["INHERITANCE (generalisation) — 'is a kind of'; solid line, hollow triangle at the parent", "Electronics IS A Product: the child reuses everything the parent has and adds its own."],
+    "composition": ["COMPOSITION — 'contains, and owns the part's lifetime'; filled ◆ diamond at the whole", "Delete the order and its items die with it — the part cannot outlive the whole."],
+    "aggregation": ["AGGREGATION — 'has, but the part lives on its own'; hollow ◇ diamond at the whole", "A team has players, but disband the team and the players still exist."],
+    "association": ["ASSOCIATION — a lasting structural link between peers; plain solid line", "One object HOLDS a link to another and calls its methods — nobody owns or extends anybody."],
+    "dependency": ["DEPENDENCY — 'uses / must change when the other changes'; dashed arrow", "The weakest link: X mentions Y in passing, so a change in Y can break X."],
+    "realization": ["REALIZATION — a class implements an interface; dashed line, hollow triangle — a kind of dependency", "UPIPayment promises to supply every method PaymentMethod declares."],
+    "interface": ["INTERFACE — a contract of method signatures with no bodies and no fields", "A promise list: anyone claiming to be a PaymentMethod must provide a pay() method."],
+    "class diagram": ["CLASS DIAGRAM — the static picture: classes, attributes, relationships", "A frozen map of the design — what exists and how it connects; no time, no messages."],
+    "sequence diagram": ["SEQUENCE DIAGRAM — objects exchanging time-ordered messages down the page", "A film strip of one scenario: who calls whom, in what order."],
+    "activity diagram": ["ACTIVITY DIAGRAM — a flowchart of actions, decisions, forks and joins", "Shows the steps of a process — but never which objects talk to each other."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "One verb, one arrow",
+      "text": "Five papers, seven questions, one skill: read a sentence about two classes and name the arrow between them in [[UML]].\n\nThe answer hides in the verb. 'Electronics **extends** Product' — a child that is a kind of its parent, reusing everything and adding its own: [[inheritance]], a solid line with a hollow triangle at the parent.\n\n'An Order **contains** Items' — a whole built from parts it owns: [[composition]], a filled ◆ diamond at the whole. Two more verbs are coming, but every question in this chapter starts the same way: find the verb.",
+      "graph": {
+        "nodes": [
+          { "id": "Product", "x": 2, "y": 0 },
+          { "id": "Electronics", "x": 0, "y": 2 },
+          { "id": "Books", "x": 2, "y": 2 },
+          { "id": "Clothing", "x": 4, "y": 2 }
+        ],
+        "edges": ["Electronics>Product", "Books>Product", "Clothing>Product"]
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "Every relationship question hides its answer in one verb. **Tap every sentence whose verb says 'is a kind of'.**",
+      "items": [
+        { "txt": "📱 Electronics extends Product, adding a warranty field", "ok": true },
+        { "txt": "📦 an Order contains multiple Items", "ok": false },
+        { "txt": "📚 a Book is a kind of Product", "ok": true },
+        { "txt": "🛒 a Seller calls a method on Inventory", "ok": false },
+        { "txt": "🎓 a Course contains its Modules", "ok": false }
+      ],
+      "expl": "'Extends' and 'is a kind of' → [[inheritance]] — the child reuses the parent and adds its own. 'Contains' builds a whole from parts: that is [[composition]], next slide. 'Calls a method' is neither — it gets its own act."
+    },
+    {
+      "t": "contrast",
+      "hint": "Both say 'has'. **Tap the [[composition]]** — the pair where deleting the whole kills the part.",
+      "a": { "txt": "📦 an Order and the line-items inside it", "ok": true },
+      "b": { "txt": "🏏 a cricket Team and its Players", "ok": false },
+      "expl": "Cancel the order — its line-items mean nothing and vanish with it: [[composition]], the filled ◆ diamond. Disband the team — the players walk on: [[aggregation]], hollow ◇. The diamond's fill records who owns the part's lifetime."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort by verb. Same test each time: **is-a, owned part, or independent part?**",
+      "buckets": ["inheritance", "composition", "aggregation"],
+      "items": [
+        { "txt": "👕 Clothing is a category of Product", "k": 0 },
+        { "txt": "🧾 an Order contains its line-items", "k": 1 },
+        { "txt": "🏏 a Team has Players", "k": 2 },
+        { "txt": "📦 an Item is part of an Order", "k": 1 },
+        { "txt": "🎬 a VideoLecture is a kind of Module", "k": 0 },
+        { "txt": "🚗 a parking Garage holds Cars overnight", "k": 2 }
+      ],
+      "expl": "'Part of' never means subclass — 'Item is a subclass of Order' is a planted wrong option on a real 4-mark MSQ. Owned lifetime (line-items) → filled diamond; independent lifetime (players, cars) → hollow."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q7"],
+      "q": "In an online seller portal, the **Product** class includes common attributes like name, cost and category. Subclasses like **Electronics**, **Books** and **Clothing** extend Product by adding specific attributes. Which object-oriented concept does this MOST closely illustrate?",
+      "opts": ["Inheritance", "Composition", "Abstraction", "Association"],
+      "ans": 0,
+      "hints": ["The verb is **extends** — which arrow did that verb buy?"],
+      "expl": "Subclasses extending a base and adding their own attributes is the is-a mechanism — [[inheritance]]. Abstraction is the tempting second: Product is a generalised concept, but 'MOST closely' asks for the concrete mechanism in use, and extends is inheritance. Composition would need 'contains'; [[association]] is a peer link, not a type hierarchy."
+    },
+    {
+      "t": "story",
+      "title": "The link you keep",
+      "text": "Not every pair is family or ownership. A Seller object simply *holds* an Inventory object and calls `viewInventory()` on it — two peers collaborating.\n\nUML draws that lasting link as a plain solid line: an [[association]]. But there is a weaker bond. When a class merely *mentions* another in passing — a parameter, a local variable, a return type — no link is kept. That drive-by 'uses' is a [[dependency]], drawn as a dashed arrow.\n\nOne test decides between them: **held link or transient mention?** The exam plants 'dependency' under every method call — hold the line.",
+      "graph": {
+        "nodes": [
+          { "id": "Seller", "x": 1, "y": 1 },
+          { "id": "Inventory", "x": 4, "y": 1 }
+        ],
+        "edges": ["Seller-Inventory"]
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these keeps no link — a mere [[dependency]]. **Tap the transient mention.**",
+      "a": { "txt": "🧾 Seller stores an Inventory field and calls inv.viewInventory()", "ok": false },
+      "b": { "txt": "🖨️ ReportPrinter takes an Invoice as a parameter, uses it once, forgets it", "ok": true },
+      "expl": "Seller keeps a field — a lasting structural link, solid-line [[association]]. ReportPrinter only borrows Invoice for one call: dashed-arrow [[dependency]]. Held link vs passing mention — that single split decides a 4-mark question."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort the links. The test: **does the class HOLD the object, or just mention it?**",
+      "buckets": ["association", "dependency"],
+      "items": [
+        { "txt": "🛒 Cart keeps a reference to its Customer", "k": 0 },
+        { "txt": "📧 EmailService receives a User as a method parameter", "k": 1 },
+        { "txt": "🏬 Seller holds an Inventory object and calls viewInventory() on it", "k": 0 },
+        { "txt": "🧮 TaxCalculator creates a temporary Rounding helper inside one method", "k": 1 },
+        { "txt": "📊 Dashboard's refresh() returns a Status object", "k": 1 }
+      ],
+      "expl": "'Calls a method' does not mean dependency — when the caller holds the object, it is an [[association]]; that bait costs 4 marks on a real paper. Dashed arrows are only for drive-by mentions: parameters, locals, return types."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q21"],
+      "q": "A Seller object calls the `viewInventory()` method of an Inventory object. What type of relationship does this represent?",
+      "opts": ["Inheritance", "Dependency", "Association", "Aggregation"],
+      "ans": 2,
+      "hints": ["Does Seller keep the Inventory it messages, or mention it in passing?"],
+      "expl": "A Seller messaging an Inventory collaborator is a structural link between peers — solid-line [[association]]. Dependency is the planted near-miss: its dashed arrow marks transient mentions, not an object you keep and call. No is-a ([[inheritance]]) and no whole-part ([[aggregation]]) appears anywhere in the stem."
+    },
+    {
+      "t": "story",
+      "title": "The implements flip",
+      "text": "Now the exam's favourite landmine. `UPIPayment` **implements** the interface `PaymentMethod`. Most courses casually call that inheritance — this exam does not.\n\nAn [[interface]] has no fields and no method bodies. There is nothing to inherit — only a contract to satisfy. UML names this [[realization]]: dashed line, hollow triangle at the interface. And in UML's own rulebook, realization is classified as a kind of **[[dependency]]**.\n\nThe dashed line is the tell, and the change-propagation test confirms the direction: change the interface and every implementer must change — never the reverse."
+    },
+    {
+      "t": "tablefill",
+      "hint": "**Fill the notation legend** — line style and arrow end carry the meaning.",
+      "cols": ["relationship", "line", "marker at the target"],
+      "rows": [
+        ["inheritance", "solid", "hollow triangle"],
+        ["realization", { "ans": "dashed" }, "hollow triangle"],
+        ["association", { "ans": "solid" }, "plain line"],
+        ["dependency", "dashed", "open arrowhead"],
+        ["composition", "solid", { "ans": "filled diamond" }]
+      ],
+      "bank": ["dashed", "solid", "filled diamond", "hollow diamond"],
+      "expl": "Realization borrows inheritance's hollow triangle, but its DASHED shaft files it under the dependency family. Composition's diamond is filled because the whole owns the part's lifetime; hollow would be [[aggregation]]."
+    },
+    {
+      "t": "worked",
+      "h": "The change-propagation test",
+      "intro": "Fresh names: interface `Notifier` declares `send(msg)`; class `SMSNotifier` implements it.",
+      "steps": [
+        {
+          "prompt": "`Notifier` gains a new method signature. Who is forced to change?",
+          "opts": ["SMSNotifier — it must supply the new body", "nobody — implementers are unaffected"],
+          "ans": 0,
+          "reveal": "Implementers chase the contract — so the dependency arrow points FROM SMSNotifier TO Notifier."
+        },
+        {
+          "prompt": "`SMSNotifier` rewrites all its internals. Must `Notifier` change?",
+          "opts": ["no — an interface never depends on its implementer", "yes — both always move together"],
+          "ans": 0,
+          "reveal": "Direction is one-way. 'The interface depends on the class' is a planted MSQ option — always false."
+        },
+        {
+          "prompt": "So SMSNotifier → Notifier is drawn as —",
+          "opts": ["dashed line, hollow triangle", "solid line, hollow triangle"],
+          "ans": 0,
+          "reveal": "Dashed = dependency family. A solid triangle would claim inheritance — but there is no state to inherit."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q9"],
+      "q": "A software module defines an interface **PaymentMethod**. Another class **UPIPayment** implements this interface. What kind of relationship does UPIPayment have with PaymentMethod?",
+      "opts": ["Inheritance", "Composition", "Dependency", "Aggregation"],
+      "ans": 2,
+      "hints": ["What does an interface actually give you to inherit?", "Dashed line, hollow triangle — which family owns dashed lines?"],
+      "expl": "Implements = [[realization]] — dashed line, hollow triangle — and UML's metamodel files realization under [[dependency]]. Inheritance is the bait: an interface has no fields or bodies, so nothing is inherited. Change-propagation confirms it: alter PaymentMethod and UPIPayment must change, never the reverse. Composition and aggregation are whole-part links — nothing is contained here.",
+      "why": {
+        "q": "Quick why-check — 'implements' lands on dependency because:",
+        "opts": ["an interface offers no state or bodies — only a contract the class must track", "payment classes change too frequently for inheritance"],
+        "ans": 0,
+        "txt": "exactly — realization is a kind of dependency, and the dashed line is the giveaway."
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "Item implements Purchasable. **Tap the true claim.**",
+      "a": { "txt": "Purchasable depends on Item", "ok": false },
+      "b": { "txt": "Item depends on Purchasable", "ok": true },
+      "expl": "Change Purchasable and Item must follow; change Item and the interface never notices. An interface never depends on its implementer — and both real MSQs coming up plant a false 'the interface depends on some class' option. Reject it on sight."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q29"],
+      "q": "An e-commerce platform: each **Customer** can have one or more **Order** objects; each **Order** contains multiple **Item** objects; an Item can belong to categories such as **Electronics**, **Clothing** and **Books**; a **Cart** lets customers manage items before ordering; **Item** implements the **Purchasable** interface — any change to Purchasable requires corresponding changes in Item. Identify the correct class relationship(s).",
+      "opts": [
+        "Item is a subclass of Order",
+        "Electronics, Clothing and Books are subclasses of Item",
+        "Order is a composition of Item",
+        "Purchasable depends on Item"
+      ],
+      "ans": [1, 2],
+      "hints": ["Check each claim's verb: is-a, contains, or depends?", "Direction test: change Purchasable — who breaks?"],
+      "expl": "'Belong to categories' is is-a → the three are subclasses of Item; 'Order contains Items' with owned lifetime → filled-diamond [[composition]]. 'Item is a subclass of Order' flips part-of into is-a, and 'Purchasable depends on Item' reverses the dependency arrow. **Partial marking**: a missed correct or an extra wrong both cost — pick exactly these two."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q59"],
+      "q": "An online ed-tech student portal: each **Student** is enrolled in multiple **Courses**; each **Course** contains different **Module** objects; modules can belong to categories such as **VideoLecture**, **Assignment** and **Quiz**; a **PaymentSystem** class handles course payments; **Module** implements the **Assessable** interface so that all modules can be evaluated. Identify the correct class relationship(s).",
+      "opts": [
+        "Module is a subclass of PaymentSystem",
+        "VideoLecture, Assignment and Quiz are subclasses of Module",
+        "Course is a composition of Module",
+        "Assessable depends on PaymentSystem"
+      ],
+      "ans": [1, 2],
+      "hints": ["Same skeleton as the last one — swap the domain.", "'Contains', with the course owning its modules → which diamond?"],
+      "expl": "Same skeleton, new domain: category names → subclasses of Module; 'Course contains Modules' → filled-diamond [[composition]]. Module is content while PaymentSystem moves money — no is-a; and Assessable is an [[interface]] Module realises, with no link to payments at all. **Partial marking** again: exactly two, never spray."
+    },
+    {
+      "t": "story",
+      "title": "Statics or dynamics?",
+      "text": "Relationships drawn, one decision remains: which UML picture answers the ask?\n\nAsk a single question — is the request about **structure frozen in time**, or **things happening over time**? Classes, attributes and relationships → a [[class diagram]], the static map. Objects sending each other time-ordered messages → a [[sequence diagram]], the film strip of one scenario.\n\nThe near-miss lives inside 'over time': an [[activity diagram]] shows a process's steps and decisions — but never which objects message which. When a stem says 'how objects interact', only sequence answers it."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each ask. The test: **frozen structure, object messages, or step flow?**",
+      "buckets": ["class diagram", "sequence diagram", "activity diagram"],
+      "items": [
+        { "txt": "📋 show every class, its attributes and their relationships", "k": 0 },
+        { "txt": "📨 show Customer, Cart and PaymentGateway exchanging calls in order during checkout", "k": 1 },
+        { "txt": "🔀 show the steps and decision branches of the refund process", "k": 2 },
+        { "txt": "🧭 show which objects message each other when a user logs in", "k": 1 },
+        { "txt": "🗺️ map the design's structure for a review meeting", "k": 0 },
+        { "txt": "⚙️ flowchart the approve / reject decisions of a leave request", "k": 2 }
+      ],
+      "expl": "Inside 'dynamic' hides the exam's fork: activity shows a flow of steps, sequence shows the OBJECTS and the messages between them. 'How objects interact' always lands on sequence — activity is the planted runner-up."
+    },
+    {
+      "t": "chunks",
+      "hint": "A fresh stem. **Tap the phrase that forces 'sequence diagram'** over activity.",
+      "pre": "Q:",
+      "multi": false,
+      "chunks": [
+        { "txt": "To model", "ok": false },
+        { "txt": "how objects exchange messages", "ok": true },
+        { "txt": "during the return-and-refund", "ok": false },
+        { "txt": "workflow", "ok": false }
+      ],
+      "expl": "'Workflow' pulls toward activity — but 'objects exchanging messages' overrides it: that is UML's interaction family, the [[sequence diagram]]. Read the stem for WHO TALKS, not what flows."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q25"],
+      "q": "You are working on a seller portal project. Your teammate suggests creating a diagram that shows the classes involved, their attributes, and their relationships, to facilitate a design discussion. Which UML diagram should you use in this situation?",
+      "opts": ["Sequence Diagram", "State Machine Diagram", "Class Diagram", "Activity Diagram"],
+      "ans": 2,
+      "hints": ["Attributes and relationships — frozen structure or things happening over time?"],
+      "expl": "Classes + attributes + relationships is the static structural view — the [[class diagram]]. Sequence shows messages over time; state machine tracks one object's states; activity flowcharts a process. None of those three can carry attribute definitions."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q25"],
+      "q": "Your system supports an 'Add to Cart and Purchase' workflow. To model how different objects interact during this process, which UML diagram would be most appropriate?",
+      "opts": ["Class Diagram", "Sequence Diagram", "Activity Diagram", "Component Diagram"],
+      "ans": 1,
+      "hints": ["'How objects interact' — who talks to whom, in time order."],
+      "expl": "'How different objects interact' means lifelines exchanging time-ordered messages — the [[sequence diagram]]. Activity is the planted near-miss: it shows the flow of actions but never which object messages which. Class is static structure; component shows build-and-deploy units."
+    }
+  ]
+}

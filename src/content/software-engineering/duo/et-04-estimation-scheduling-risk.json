@@ -1,0 +1,401 @@
+{
+  "id": "se-et-estimation-scheduling-risk",
+  "title": "Plan the project: effort, time, risk",
+  "sub": "COCOMO · expert judgement · WBS→network→Gantt · exposure = P×I",
+  "marks": "44 marks · asked in all 5 papers",
+  "glyph": "📅",
+  "appearances": 12,
+  "terms": ["COCOMO", "EAF", "expert judgement", "Delphi technique", "WBS", "activity network", "Gantt chart", "risk exposure", "technical risk"],
+  "gloss": {
+    "COCOMO": ["COCOMO — COnstructive COst MOdel: Effort = a·(KLOC)^b person-months", "A formula that turns lines of code into months of work; a and b depend on the project's mode."],
+    "KLOC": ["KLOC — Kilo Lines Of Code, thousands of lines", "1,00,000 lines = 100 KLOC. The size number COCOMO eats."],
+    "person-month": ["PERSON-MONTH — one person working for one month", "The effort unit: 10 person-months = 1 person for 10 months, or 2 people for 5."],
+    "organic": ["ORGANIC MODE — small, familiar, in-house project, experienced team (a = 2.4, b = 1.05)", "Routine software by a small team that has done it before. Cheapest mode."],
+    "semi-detached": ["SEMI-DETACHED MODE — medium size, mixed team, some rigid constraints (a = 3.0, b = 1.12)", "The in-between mode: neither routine nor hardware-bound."],
+    "embedded": ["EMBEDDED MODE — software welded to hardware under tight real-time constraints (a = 3.6, b = 1.20)", "Code that drives physical devices — drivers, controllers. The costliest mode."],
+    "EAF": ["EAF — Effort Adjustment Factor: product of 15 cost drivers, multiplies the nominal effort", "A difficulty dial: EAF above 1 makes the project harder → MORE effort; below 1 → less."],
+    "expert judgement": ["EXPERT JUDGEMENT — experienced people estimate from similar past projects", "Just ask the seniors. No formula, no anonymity, no rounds."],
+    "Delphi technique": ["DELPHI TECHNIQUE — experts estimate anonymously; a coordinator circulates summaries; rounds repeat until estimates converge", "Expert judgement with rules: anonymity + coordinator + repeated rounds."],
+    "WBS": ["WBS — Work Breakdown Structure: decompose the project into smaller, assignable tasks", "The to-do tree: big project → activities → tasks someone can own. No ordering, no dates."],
+    "activity network": ["ACTIVITY NETWORK — directed graph of tasks with durations; arrows are dependencies (basis of PERT/CPM)", "Shows what must finish before what — and which tasks can run in parallel. Time, never cost."],
+    "Gantt chart": ["GANTT CHART — horizontal bars over a calendar; each bar is a task, its length the duration", "The calendar picture: when each task starts and ends. No dependency arrows."],
+    "critical path": ["CRITICAL PATH — the longest dependent chain through the activity network", "The chain with zero slack: delay any task on it and the whole project slips."],
+    "risk exposure": ["RISK EXPOSURE = probability × impact (also called assessed risk or risk value)", "How scary a risk is overall: how likely × how bad."],
+    "project risk": ["PROJECT RISK — threat to the plan: schedule, budget, staffing, resources", "The plan is in danger: will it arrive on time and on budget?"],
+    "technical risk": ["TECHNICAL RISK — threat to the build's quality or feasibility: unfamiliar tech, component shortfalls, missing know-how", "The build is in danger: can it be made right at all?"],
+    "business risk": ["BUSINESS RISK — threat to the product's market value: no demand, strategy shift, lost support", "The point is in danger: will anyone want it once it ships?"]
+  },
+  "scenarios": {
+    "SMART": "A company is building a **smart home controller** integrating lighting, HVAC (heating, ventilation, air-conditioning) and security cameras. It requires **hardware-specific drivers** plus application-level software. COCOMO constants — organic: **a = 2.4, b = 1.05** · semi-detached: **a = 3.0, b = 1.12** · embedded: **a = 3.6, b = 1.20**."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Guessing before building",
+      "text": "The client asks *how long and how much?* before a single line of code exists. Estimation answers, from two ends.\n\nThe human end: ask seniors who have built similar systems — that is [[expert judgement]]. Add rules — anonymous estimates, a coordinator, repeated rounds until the numbers converge — and it becomes the [[Delphi technique]]. The exam lives in the gap between those two.\n\nThe formula end: [[COCOMO]]. Measure size in [[KLOC]], classify the project's **mode**, and effort = a·(KLOC)^b [[person-month]]s; cost drivers then scale that by the [[EAF]]. The whole battle is the mode — the wrong mode produces a clean, wrong number."
+    },
+    {
+      "t": "contrast",
+      "hint": "[[COCOMO]] has three modes: [[organic]], [[semi-detached]], [[embedded]]. One of these projects is **embedded** — tap it.",
+      "a": { "txt": "⚙️ washing-machine controller reading sensors and driving the motor in real time", "ok": true },
+      "b": { "txt": "📒 leave-tracking web app by a small in-house team that has built three like it", "ok": false },
+      "expl": "Code welded to hardware under real-time constraints = [[embedded]] — a = 3.6, b = 1.20, the costliest mode. The familiar in-house app is [[organic]] (a = 2.4, b = 1.05). Classifying the mode IS the exam question; the arithmetic is just the receipt."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each project into its [[COCOMO]] mode. Test: **how tightly is it tied to hardware and rigid real-time constraints?**",
+      "img": "/duo-assets/software-engineering/AN-2024T3-AN_p13_669ae797f1.jpeg",
+      "buckets": ["organic", "semi-detached", "embedded"],
+      "items": [
+        { "txt": "🏠 smart-home controller with hardware drivers for lights, HVAC, cameras", "k": 2 },
+        { "txt": "📒 payroll app by a small in-house team that has shipped three before", "k": 0 },
+        { "txt": "🚦 traffic-signal firmware with strict real-time timing", "k": 2 },
+        { "txt": "🛒 mid-size e-commerce site, mixed junior-senior team, some fixed interfaces", "k": 1 },
+        { "txt": "📱 simple attendance tracker on familiar tools, experienced developers", "k": 0 }
+      ],
+      "expl": "Hardware drivers or real-time device control → [[embedded]] (a = 3.6, b = 1.20) — the exam's smart-home controller lives here. Small, familiar, experienced → [[organic]]. Mid-size, mixed team, some rigid constraints → [[semi-detached]] (a = 3.0, b = 1.12). Mode picks a and b, and a and b decide the answer."
+    },
+    {
+      "t": "worked",
+      "h": "The COCOMO machine",
+      "intro": "A metro ticket-gate controller — hardware drivers, real-time — is sized at **10,000 lines = 10 [[KLOC]]**. Run effort = a·(KLOC)^b:",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Hardware-bound, real-time → which constants?",
+          "opts": ["a = 3.6, b = 1.20", "a = 2.4, b = 1.05"],
+          "ans": 0,
+          "reveal": "Mode FIRST, always. Embedded = 3.6 and 1.20; organic's 2.4 and 1.05 is the planted wrong pair."
+        },
+        {
+          "prompt": "$10^{1.2}$ equals —",
+          "opts": ["\\approx 15.85", "12"],
+          "ans": 0,
+          "reveal": "Never multiply the base by the exponent. $10^{1.2} \\approx 15.85$ — powers of 10 read straight off."
+        },
+        {
+          "prompt": "Nominal effort = 3.6 × 15.85 ≈ —",
+          "opts": ["57 person-months", "19 person-months"],
+          "ans": 0,
+          "reveal": "3.6 × 15.85 = 57.06 ≈ 57 person-months. That is the NOMINAL effort — size and mode only."
+        },
+        {
+          "prompt": "Cost drivers say it is harder than nominal: [[EAF]] = 1.5. Final effort?",
+          "opts": ["57 × 1.5 ≈ 86", "57 ÷ 1.5 = 38"],
+          "ans": 0,
+          "reveal": "Intermediate COCOMO MULTIPLIES: final = nominal × EAF. EAF above 1 must increase effort — any final below nominal is instantly wrong."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "A 100-[[KLOC]] embedded project needs $100^{1.2}$. Compare:",
+      "a": "$100^{1.2}$",
+      "b": "120",
+      "ans": ">",
+      "expl": "Split the exponent: $100^{1.2} = (10^2)^{1.2} = 10^{2.4} \\approx 251.19$. Reading it as 100 × 1.2 = 120 is the classic slip. 251.19 is the number every COCOMO option set is built from."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q30"],
+      "scenario": "SMART",
+      "q": "Considering that the source code is **1,00,000 lines** (= **100** [[KLOC]]), what is the initial estimated effort for the project?",
+      "opts": ["303 person-month", "208 person-month", "522 person-month", "905 person-month"],
+      "ans": 3,
+      "hints": ["Hardware drivers + real devices → which mode?", "$100^{1.2} = 10^{2.4} \\approx 251.19$"],
+      "expl": "Hardware drivers → [[embedded]]: 3.6 × 100^1.2 = 3.6 × 251.19 ≈ **905** person-months. 303 is the organic answer and 522 the semi-detached one — the wrong-mode traps. Classify first; the arithmetic is just the receipt."
+    },
+    {
+      "t": "compare",
+      "q": "A project's nominal effort is 200 [[person-month]]s and its [[EAF]] is 0.9. Compare:",
+      "a": "final effort",
+      "b": "nominal effort (200)",
+      "ans": "<",
+      "expl": "EAF 0.9 < 1 → the drivers make it easier → final = 200 × 0.9 = 180, below nominal. Flip it: an EAF above 1 must push effort UP — on the exam, any final-effort option at or below nominal is dead on arrival."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 2 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q31"],
+      "scenario": "SMART",
+      "q": "Considering the effort adjustment factor is **1.62**, what is the final estimated effort for the project?",
+      "opts": ["1467 person-month", "491 person-month", "524 person-month", "907 person-month"],
+      "ans": 0,
+      "hints": ["[[EAF]] multiplies the nominal 905", "EAF > 1 → the answer must exceed 905"],
+      "expl": "[[EAF]] multiplies the nominal effort: 905 × 1.62 ≈ **1467** person-months. 907 is the nominal with the EAF forgotten; 491 is the organic nominal with the EAF (303 × 1.62) — right formula, wrong mode; 524 is the semi-detached nominal. EAF above 1 must increase effort, so every option at or below 905 dies instantly."
+    },
+    {
+      "t": "chunks",
+      "hint": "This scenario is [[Delphi technique]], not plain [[expert judgement]]. **Tap every phrase that makes it Delphi.**",
+      "render": "text",
+      "multi": true,
+      "chunks": [
+        { "txt": "Five senior engineers", "ok": false },
+        { "txt": "estimate the project's effort", "ok": false },
+        { "txt": "anonymously,", "ok": true },
+        { "txt": "a coordinator circulates the summaries,", "ok": true },
+        { "txt": "and revision rounds repeat", "ok": true },
+        { "txt": "until the estimates converge.", "ok": true }
+      ],
+      "expl": "Anonymity, a coordinator, repeated rounds, convergence — those mechanics ARE [[Delphi technique]]. Strip all four away and 'senior engineers estimate the project' is plain [[expert judgement]]. The papers describe the stripped version and plant Delphi as the trap."
+    },
+    {
+      "t": "contrast",
+      "hint": "One team is using plain [[expert judgement]]. **Tap it.**",
+      "a": { "txt": "👥 PM sits with two senior devs who built a similar billing system; they give a figure from experience", "ok": true },
+      "b": { "txt": "📮 experts submit private estimates to a moderator, see the anonymous spread, re-estimate over three rounds", "ok": false },
+      "expl": "Seniors giving a figure from experience = [[expert judgement]]. The second team has anonymity + a moderator + repeated rounds — that is [[Delphi technique]]. If the stem never mentions those mechanics, never pick Delphi."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q53"],
+      "q": "A software company is estimating cost and effort for a new **inventory management system**. The project manager decides to **consult senior developers who have worked on similar projects** before to get an estimate. Which estimation technique is being used?",
+      "opts": ["COCOMO Model", "Expert Judgement", "Delphi Technique", "Heuristic Estimation"],
+      "ans": 1,
+      "why": {
+        "q": "Quick why-check — it is NOT Delphi because:",
+        "opts": ["no anonymity, no coordinator, no rounds are described", "Delphi never involves experts"],
+        "ans": 0,
+        "txt": "exactly — Delphi = expert judgement + those mechanics; absent the mechanics, it is plain consultation."
+      },
+      "expl": "Experience-based, no formula, no structured rounds → **Expert Judgement**. [[Delphi technique]] is the planted trap — it needs anonymity, a coordinator and convergence rounds, none of which appear. COCOMO and heuristic estimation compute from a formula, and nothing is computed here."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q18"],
+      "q": "A project manager asks **senior developers who have worked on similar systems** to provide cost and effort estimates **based on their experience**. Which estimation technique is being used?",
+      "opts": ["Heuristic estimation", "COCOMO model", "Expert judgment", "Delphi technique"],
+      "ans": 2,
+      "expl": "Same recipe, new paper: experience + no formula + no rounds = **expert judgment**. Delphi is planted again and fails for the same reason — no anonymity, no coordinator, no iteration. A formula-free scenario also kills COCOMO and heuristic estimation."
+    },
+    {
+      "t": "story",
+      "title": "Three pictures of time",
+      "text": "Effort estimated — now lay the work on a calendar. Scheduling is a fixed pipeline of three pictures.\n\nFirst the [[WBS]]: break the project into smaller, assignable tasks — a to-do tree, no ordering yet. Then the [[activity network]]: wire those tasks with arrows — what must finish before what — each task tagged with its duration; the arrows also expose which tasks are independent and can run **in parallel**. Finally the [[Gantt chart]]: bars on a calendar, each bar one task, its length the duration.\n\nOne question each: WBS — *what work?* Network — *in what order?* Gantt — *when exactly?* The exam tests what each picture can NOT show."
+    },
+    {
+      "t": "order",
+      "hint": "**Put the scheduling pipeline in order.**",
+      "items": [
+        "Break the project into assignable tasks (WBS)",
+        "Estimate each task's duration",
+        "Draw the activity network of dependencies",
+        "Find the critical path",
+        "Allocate resources and draw the Gantt chart"
+      ],
+      "render": "text",
+      "expl": "Decompose → estimate → sequence → [[critical path]] → resources and Gantt. You cannot wire dependencies between tasks you have not listed yet — the [[WBS]] always comes first."
+    },
+    {
+      "t": "classify",
+      "hint": "Three pictures, one job each. **Which picture shows this?**",
+      "buckets": ["WBS", "activity network", "Gantt chart"],
+      "items": [
+        { "txt": "splits 'build payment module' into six assignable tasks", "k": 0 },
+        { "txt": "an arrow from *design DB* to *write queries*", "k": 1 },
+        { "txt": "reveals that testing and documentation can run in parallel", "k": 1 },
+        { "txt": "a bar stretching from March 3 to March 17", "k": 2 },
+        { "txt": "a hierarchy of work packages — no dates, no ordering", "k": 0 },
+        { "txt": "read a task's duration off the length of its bar", "k": 2 }
+      ],
+      "expl": "Decomposition into assignable tasks → [[WBS]]; arrows, dependencies and parallelism → [[activity network]]; calendar bars → [[Gantt chart]]. Notice what never appeared: cost. No scheduling picture shows money — 'estimated cost per task' is a planted false option."
+    },
+    {
+      "t": "contrast",
+      "hint": "[[WBS]] and [[activity network]] — **tap the true claim.**",
+      "a": { "txt": "the activity network replaces the WBS — you can skip decomposition", "ok": false },
+      "b": { "txt": "the activity network sequences the tasks the WBS produced", "ok": true },
+      "expl": "The network needs a task list to wire up, and the [[WBS]] supplies it — sequencing complements decomposition, never replaces it. 'Replaces the need for a WBS' is a planted false option in the 2025-Sep MSQ."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every true claim** about a classic [[Gantt chart]].",
+      "items": [
+        { "txt": "each bar is one task", "ok": true },
+        { "txt": "a bar's length shows the task's duration", "ok": true },
+        { "txt": "arrows show which task depends on which", "ok": false },
+        { "txt": "each bar shows one employee's working hours", "ok": false },
+        { "txt": "it lays the schedule of tasks out over time", "ok": true },
+        { "txt": "it shows each task's estimated cost", "ok": false }
+      ],
+      "expl": "Bars are TASKS: length = duration, laid out over time. Employee hours live in a resource chart, dependency arrows in the [[activity network]], cost in the budget — all three are planted falses in real papers."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q20"],
+      "q": "Before creating a schedule, a team **identifies all major project activities** and **divides them into smaller, assignable tasks**. Which project scheduling activity is being performed?",
+      "opts": ["Determining the critical path", "Creating an activity network", "Allocating resources", "Developing a work breakdown structure"],
+      "ans": 3,
+      "expl": "Identify activities and split them into smaller assignable tasks = developing the [[WBS]] — step one of the pipeline. An activity network needs dependencies (none mentioned), the [[critical path]] needs that network, and resources come after both."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q12"],
+      "q": "Which of the following are true regarding an **Activity Network**?",
+      "opts": [
+        "It helps identify independent tasks that can be done in parallel",
+        "It replaces the need for a Work Breakdown Structure",
+        "It represents the estimated cost for each task",
+        "It visually shows task dependencies and durations"
+      ],
+      "ans": [0, 3],
+      "expl": "A network shows dependencies + durations, and tasks with no path between them can run in parallel — both trues. It carries time, never cost, and it sequences the [[WBS]]'s tasks rather than replacing it. **Partial marking**: a missed correct or an extra wrong both cost."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q10"],
+      "q": "Which of the following are true about **Gantt Charts**?",
+      "opts": [
+        "Each bar represents an employee's working hours",
+        "The length of a bar represents task duration",
+        "Gantt charts show task dependencies through arrows",
+        "Gantt charts visually represent the schedule of tasks over time"
+      ],
+      "ans": [1, 3],
+      "expl": "Bar = task, length = duration, laid over time — the two schedule claims are true. Employees belong to a resource chart and dependency arrows to the [[activity network]] — the two planted falses. **Partial marking**: pick exactly the two trues."
+    },
+    {
+      "t": "story",
+      "title": "One multiplication, three ways",
+      "text": "Schedules meet reality: developers quit, libraries disappoint. You cannot fix every risk, so you rank them.\n\nEach risk gets two numbers: **probability** — how likely, 0 to 1 — and **impact** — how bad if it strikes, on a 1–4 scale. Their product is [[risk exposure]]: the expected pain. Highest exposure gets mitigated first.\n\nOne equation — exposure = P × impact — but the exam reads it three ways. Given P and impact: multiply and rank. Given exposure and impact: divide to recover P. Given exposure and P: divide to recover impact. The trap, every time: reading one column when the question asked about another."
+    },
+    {
+      "t": "build",
+      "hint": "The table gives exposure and impact but asks for probability. **Build the rearrangement.**",
+      "pre": "P =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["exposure", "impact", "probability", "P × I"],
+      "ans": ["exposure", "impact"],
+      "render": "text",
+      "expl": "[[risk exposure]] = P × impact, so P = exposure ÷ impact. Same algebra sideways: impact = exposure ÷ P. Which column you divide by is where the marks die."
+    },
+    {
+      "t": "worked",
+      "h": "Read the table three ways",
+      "intro": "Fresh table, two risks. Risk X: P = **0.4**, impact = **2** · Risk Y: exposure = **1.2**, impact = **4**.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Risk X's exposure = ?",
+          "opts": ["0.4 × 2 = 0.8", "0.4 + 2 = 2.4"],
+          "ans": 0,
+          "reveal": "Exposure MULTIPLIES: expected pain, not a sum. X's exposure is 0.8."
+        },
+        {
+          "prompt": "Risk Y's probability = ?",
+          "opts": ["1.2 ÷ 4 = 0.30", "1.2 × 4 = 4.8"],
+          "ans": 0,
+          "reveal": "Given exposure and impact, DIVIDE to recover P. Multiplying gives 4.8 — not even a legal probability."
+        },
+        {
+          "prompt": "Which risk is more PROBABLE?",
+          "opts": ["Risk X", "Risk Y"],
+          "ans": 0,
+          "reveal": "Compare P with P: 0.4 > 0.30 — X, even though Y's exposure (1.2) is bigger than X's (0.8). Columns answer different questions; this exact bait decides a 4-mark question."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "**Recover each probability** from its row.",
+      "cols": ["Risk", "Impact", "Exposure", "P"],
+      "rows": [
+        ["Server crash", "2", "1.4", { "ans": 0.7 }],
+        ["Scope creep", "4", "1.6", { "ans": 0.4 }],
+        ["Key dev leaves", "1", "0.9", { "ans": 0.9 }]
+      ],
+      "expl": "Divide across each row: P = exposure ÷ impact. The biggest exposure (1.6, scope creep) is NOT the most likely risk — 'key dev leaves' wins on probability (0.9) despite the smallest exposure. Different columns answer different questions."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q13"],
+      "q": "A project manager prepares a risk table with probabilities and numerical impact levels for each identified risk. Which of the following combinations would receive the **highest priority**?",
+      "opts": [
+        "Probability: 20%, Impact: 2",
+        "Probability: 80%, Impact: 3",
+        "Probability: 50%, Impact: 4",
+        "Probability: 90%, Impact: 3"
+      ],
+      "ans": 3,
+      "hints": ["Priority = exposure = P × impact, per row", "20% = 0.2 — multiply as fractions"],
+      "expl": "Priority = [[risk exposure]] = P × impact: the rows give 0.4, 2.4, 2.0 and **2.7** — so 90% × 3 wins. The biggest single impact (4) manages only 2.0: neither factor alone decides. Multiply every row, then rank."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q11"],
+      "q": "A project manager identifies a risk with a probability of **0.5**, and the [[risk exposure]] is **1.5**. Impact scale — Negligible = **1**, Marginal = **2**, Critical = **3**, Catastrophic = **4**. What is the impact level of this risk?",
+      "opts": ["Negligible", "Marginal", "Critical", "Catastrophic"],
+      "ans": 2,
+      "hints": ["exposure = P × impact — the unknown is impact"],
+      "expl": "The unknown is a factor, so divide: impact = 1.5 ÷ 0.5 = 3 → **Critical**. Multiplying instead gives 0.5 × 1.5 = 0.75, which is not even on the 1–4 scale."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q21"],
+      "q": "Risk assessment table, rows as (Impact, Assessed risk): Schedule Slippage (**3**, **0.9**) · Gold plating (**1**, **0.4**) · Shortcomings in external components (**3**, **0.6**) · Insufficient domain knowledge (**2**, **1.0**). Which risk is **most probable** to occur in the given project?",
+      "opts": ["Schedule Slippage", "Gold plating", "Shortcomings in external components", "Insufficient domain knowledge"],
+      "ans": 3,
+      "hints": ["'Assessed risk' = exposure = P × impact — the question asks for P", "Divide each row: exposure ÷ impact"],
+      "expl": "Most PROBABLE → divide the impact out: 0.9÷3 = 0.30, 0.4÷1 = 0.40, 0.6÷3 = 0.20, 1.0÷2 = **0.50** — insufficient domain knowledge. Schedule slippage's 0.9 is the bait: it looks dominant, but it is exposure — divide by impact 3 and P is just 0.30, below even gold plating's 0.40. 'Assessed risk' means [[risk exposure]], not probability."
+    },
+    {
+      "t": "story",
+      "title": "Name the source, not the wound",
+      "text": "Ranking says which risk to fight first; classification says what KIND it is — because the cure differs.\n\nThree bins. [[project risk]]: threats to the plan — schedule, budget, staffing. [[technical risk]]: threats to the build itself — unfamiliar technology, a component that cannot do the job, a team that does not understand the product. [[business risk]]: threats to the product's value — nobody wants it, the strategy moves on.\n\nThe exam's twist: classify by the **source**, never the symptom. A knowledge gap will certainly slip the schedule — but the slip is fallout. Ask what is fundamentally at fault; that is the bin."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every technical risk.** Test: is the build itself — technology or know-how — at fault?",
+      "items": [
+        { "txt": "🧑‍💻 the lead developer resigns mid-project", "ok": false },
+        { "txt": "🧩 the chosen payment library turns out unable to handle refunds", "ok": true },
+        { "txt": "📉 a rival launches the same product first", "ok": false },
+        { "txt": "🤖 nobody on the team has ever built a recommender system", "ok": true },
+        { "txt": "💸 the sprint budget runs out early", "ok": false }
+      ],
+      "expl": "The library gap and the missing know-how threaten whether the thing can be built right — [[technical risk]], even though both will cause delays. The resignation and the budget hit the plan → [[project risk]]. The rival hits the market → [[business risk]]."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort by **what is fundamentally at fault** — the plan, the build, or the market.",
+      "buckets": ["project risk", "technical risk", "business risk"],
+      "items": [
+        { "txt": "⏱ the effort estimates were far too optimistic", "k": 0 },
+        { "txt": "🔌 the mapping API cannot return routes offline, which the client needs", "k": 1 },
+        { "txt": "🛒 market interest collapses before launch", "k": 2 },
+        { "txt": "🧠 no one on the team understands the insurance domain being automated", "k": 1 },
+        { "txt": "👋 two testers get pulled onto another project", "k": 0 },
+        { "txt": "🏦 management withdraws funding support for the product", "k": 2 }
+      ],
+      "expl": "A component shortfall or a domain-knowledge gap is build-side → [[technical risk]], even when the visible damage is delay. People, estimates and budget → [[project risk]]; funding support and demand → [[business risk]]. The papers bin by source every time."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q13"],
+      "q": "Which of the following risks arises when the development team has **insufficient knowledge of the product**?",
+      "opts": ["Technical risks", "Project risks", "Business risks", "None of these"],
+      "ans": 0,
+      "expl": "A product-knowledge gap threatens whether the product gets built correctly → **Technical risks**. Project risk is the bait: the schedule slippage the gap causes is a symptom, and risks are binned by source. Business risk would need the market involved."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q39"],
+      "q": "A team building an **AI-powered chatbot** for customer service realises late that the **third-party AI module** they integrated does **not support some key languages** their client requires. What type of risk does this represent?",
+      "opts": ["Business Risk", "Project Risk", "Technical Risk", "None of these"],
+      "ans": 2,
+      "expl": "A chosen component that cannot deliver a required capability is a **Technical Risk** — the technology is what is at fault. The late discovery will cost schedule, but that is fallout, not source. The client still wants the chatbot, so business risk is out."
+    }
+  ]
+}

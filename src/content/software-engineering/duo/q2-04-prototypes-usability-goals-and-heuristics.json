@@ -1,0 +1,407 @@
+{
+  "id": "se-q2-prototypes-usability-goals-and-heuristics",
+  "title": "Show it before you build it",
+  "sub": "prototype ladder · usability goals · Nielsen heuristics",
+  "marks": "46 marks · asked in all 5 sittings",
+  "glyph": "🪜",
+  "appearances": 11,
+  "terms": [
+    "prototype",
+    "storyboard",
+    "paper prototype",
+    "digital mock-up",
+    "interactive prototype",
+    "learnability",
+    "efficiency",
+    "heuristic",
+    "recognition over recall"
+  ],
+  "gloss": {
+    "prototype": [
+      "PROTOTYPE — a cheap, throwaway version of the product built to be tested",
+      "Something users can look at and react to before any real code exists."
+    ],
+    "storyboard": [
+      "STORYBOARD — a fixed sequence of sketched frames narrating one usage story",
+      "Like a comic strip: the user WATCHES the story unfold, they can't steer it."
+    ],
+    "paper prototype": [
+      "PAPER PROTOTYPE — hand-drawn screens; a human swaps sheets when the user 'taps'",
+      "The user drives, a person plays computer. Cheap, and editable with a pen mid-meeting."
+    ],
+    "digital mock-up": [
+      "DIGITAL MOCK-UP — computer-drawn screens that look real but compute nothing",
+      "PowerPoint/Figma pictures, maybe hyperlinked. Clickable, yes — but every element is just a picture."
+    ],
+    "interactive prototype": [
+      "INTERACTIVE PROTOTYPE — a running artefact with real behaviour, on fabricated data",
+      "Actual software you can operate; the database behind it is fake."
+    ],
+    "usability goals": [
+      "USABILITY GOALS — the measurable qualities you evaluate a design against",
+      "Effectiveness, efficiency, learnability, memorability, safety — each answers a different question."
+    ],
+    "effectiveness": [
+      "EFFECTIVENESS — can users complete the task accurately and completely at all?",
+      "If the task fails or gives wrong results, effectiveness is the broken goal."
+    ],
+    "efficiency": [
+      "EFFICIENCY — how little time/effort a PRACTISED user needs for a routine task",
+      "Fewer taps for someone who already knows the system."
+    ],
+    "learnability": [
+      "LEARNABILITY — how easily a FIRST-TIME user gets started and reaches competence",
+      "Tutorials, wizards, templates and clear labels all feed this goal."
+    ],
+    "memorability": [
+      "MEMORABILITY — after time away, can a user become proficient again without relearning?",
+      "The 'used it in January, back in July' goal."
+    ],
+    "safety": [
+      "SAFETY (error tolerance) — dangerous mistakes are hard to make and easy to recover from",
+      "Confirmations and undo protect the user from irreversible slips."
+    ],
+    "heuristic": [
+      "HEURISTIC — a rule of thumb you check a UI design against (Nielsen's list)",
+      "Not a law — a tested guideline like 'show status' or 'prevent errors'."
+    ],
+    "show status": [
+      "SHOW STATUS (visibility of system status) — keep users informed about what's going on",
+      "Progress bars, order trackers, 'saving…' — feedback on anything long-running."
+    ],
+    "prevent errors": [
+      "PREVENT ERRORS — design so the invalid action can't happen in the first place",
+      "Grey out impossible dates instead of apologising after the mistake."
+    ],
+    "flexibility": [
+      "FLEXIBILITY (and efficiency of use) — a visible route for novices, an accelerator for experts",
+      "Menus for beginners, Ctrl+C for pros — two paths to one goal."
+    ],
+    "freedom": [
+      "FREEDOM (user control) — never trap the user; let them escape, undo, and commit when THEY choose",
+      "No forced login walls, always an exit."
+    ],
+    "recognition over recall": [
+      "RECOGNITION OVER RECALL — show options so users don't have to remember them",
+      "About memory load while navigating the UI. Offered in every exam heuristic question — never the key."
+    ]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "A startup shows you app screens made in PowerPoint. The slides are hyperlinked — tap a drawn button and the next screen appears. Is this an interactive app?",
+      "opts": [
+        "Yes — you can click it and it responds",
+        "No — you're just flipping between pictures"
+      ],
+      "ans": 1,
+      "expl": "Each click only jumps to another static picture — nothing is computed, so nothing truly interacts. If your gut said yes, you just walked into this exam's favourite prototype trap. This lesson builds the test that catches it."
+    },
+    {
+      "t": "story",
+      "title": "Build something to look at",
+      "text": "A client says \"the app should be easy to use.\" You can't test a sentence — but you can test a thing. A [[prototype]] is a cheap, throwaway version of the product, built so users can react to something real before code exists.\n\nPrototypes climb a fidelity ladder. A [[storyboard]] (SB) is a comic strip of frames — the user watches a story unfold. A [[paper prototype]] (PP) is hand-drawn screens a facilitator swaps when the user \"taps\" — the user drives. A [[digital mock-up]] (DM) is computer-drawn and visually complete — but every element is a picture. An [[interactive prototype]] (IP) actually runs: real behaviour on fabricated data.\n\nEvery exam paper hands you a scenario and asks: which rung?",
+      "graph": {
+        "nodes": [
+          { "id": "SB", "x": 0, "y": 3 },
+          { "id": "PP", "x": 2, "y": 2 },
+          { "id": "DM", "x": 4, "y": 1 },
+          { "id": "IP", "x": 6, "y": 0 }
+        ],
+        "edges": ["SB>PP", "PP>DM", "DM>IP"]
+      }
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange the ladder** — lowest fidelity first.",
+      "items": [
+        "Storyboard",
+        "Paper prototype",
+        "Digital mock-up",
+        "Interactive prototype"
+      ],
+      "expl": "Fidelity climbs: watched frames → hand-swapped paper → clickable pictures → running software on fake data. Cost climbs the same way, which is why you prototype low before you build high."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is a [[paper prototype]], not a [[storyboard]]. **Tap it.**",
+      "a": {
+        "txt": "🎞️ eight sketched frames pinned in a row; the team follows the customer's journey frame by frame",
+        "ok": false
+      },
+      "b": {
+        "txt": "📄 sketched screens in a pile; when the user taps a drawn button, the designer slides the next sheet on top",
+        "ok": true
+      },
+      "expl": "The pinned frames run in a fixed order — the audience only watches: that is a storyboard. In the pile, the user's tap decides which sheet comes next — the user drives while a human plays computer: paper prototype. Watched vs driven is the whole distinction."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q10"],
+      "q": "During a client meeting, a UX designer presents hand-drawn sketches of different screens on paper to demonstrate navigation flow. The client suggests some changes, which the designer applies immediately. Which type of prototype is being used?",
+      "opts": [
+        "Storyboard",
+        "Paper prototype",
+        "Interactive prototype",
+        "Digital mock-up"
+      ],
+      "ans": 1,
+      "expl": "Hand-drawn, on paper, redrawn on the spot — the bottom rung: paper prototype. Storyboard is the planted trap: also hand-drawn, but a storyboard is a fixed narrative the client would only watch, while these sketches stand in for screens and change on demand. Instant pen-and-paper editing is exactly the advantage paper has over digital tools."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q9"],
+      "q": "Multiple screens of a mobile application are drawn on paper, and switching between screens is simulated manually during discussions with users. Which prototyping technique is being used?",
+      "opts": [
+        "Storyboarding",
+        "Paper prototyping",
+        "Digital mock-ups",
+        "Coding a beta version"
+      ],
+      "ans": 1,
+      "expl": "Same recipe, new nouns: drawn on paper plus a human manually simulating the screen switches = paper prototyping. The user drives the transitions, so it is not a storyboard they merely watch. A beta version is the opposite end of the ladder — real code in real users' hands."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is a real [[interactive prototype]]. **Tap it.**",
+      "a": {
+        "txt": "🖼️ hyperlinked Figma frames — any tap jumps to the next pre-drawn picture",
+        "ok": false
+      },
+      "b": {
+        "txt": "💻 a rough web app — type any name at checkout and the confirmation screen greets that name",
+        "ok": true
+      },
+      "expl": "Hyperlinks jump between static pictures — nothing is computed, however clickable it feels: that is a digital mock-up. The web app takes arbitrary input and responds to it — real behaviour. \"Clickable\" is not \"interactive\": the deciding property is whether anything is computed."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each prototype. One test: **is anything computed?**",
+      "buckets": ["digital mock-up", "interactive prototype"],
+      "items": [
+        { "txt": "🖼️ Balsamiq wireframes exported as linked screens — each tap shows the next image", "k": 0 },
+        { "txt": "🛒 a demo store that totals whatever items you add to the cart", "k": 1 },
+        { "txt": "📽️ Google Slides of an app, hyperlinked so testers can walk one fixed path", "k": 0 },
+        { "txt": "📱 a test app where searching any word filters a fake product list", "k": 1 }
+      ],
+      "expl": "Linked pictures — however polished — compute nothing: digital mock-ups. Totalling a cart or filtering a search responds to arbitrary input: interactive prototypes running on fabricated data. The medium doesn't decide; computation does."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q100"],
+      "q": "A startup developing a food-delivery app has created clickable images of app screens using PowerPoint, and asks users to try placing a test order. What kind of prototype is being used?",
+      "opts": [
+        "Storyboard",
+        "Paper prototype",
+        "Digital mock-up",
+        "Interactive prototype"
+      ],
+      "ans": 2,
+      "expl": "PowerPoint can only produce static pictures plus hyperlinks — users navigate images, but no order is created and no logic runs: digital mock-up. Interactive prototype is the planted trap you met in the opening guess: \"clickable\" feels interactive, but a hyperlink jump computes nothing. Digital medium + appearance only = mock-up."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q7"],
+      "q": "A prototype is presented as a web application along with some fabricated data. Determine the prototype type that has been provided.",
+      "opts": [
+        "Storyboards",
+        "Paper prototype",
+        "Digital mock-ups",
+        "Interactive prototype"
+      ],
+      "ans": 3,
+      "expl": "It runs — a real web application the user can operate — and fabricated data stands in for the real back end: interactive prototype, the top rung. Digital mock-up is the near-miss: also digital, but a mock-up is a picture that cannot execute. Data being displayed at all implies running screens that respond to it."
+    },
+    {
+      "t": "story",
+      "title": "What are we measuring?",
+      "text": "The prototype is in the user's hands. What exactly do you evaluate? \"Easy to use\" splits into [[usability goals]], and each answers a different question. [[effectiveness]] — can the task be completed at all? [[efficiency]] — how few steps for a practised user? [[learnability]] — how fast does a first-time user get going? [[memorability]] — after months away, must you relearn everything? [[safety]] — are dangerous mistakes hard to make and easy to undo?\n\nThe exam's favourite trick: describe a slow user, then make you decide — slow because they are new (learnability), or slow despite knowing the system (efficiency)? One word in the stem decides."
+    },
+    {
+      "t": "contrast",
+      "hint": "One clinic reports an [[effectiveness]] problem. **Tap it.**",
+      "a": {
+        "txt": "🧾 submitting a lab report takes staff 14 clicks, every single time",
+        "ok": false
+      },
+      "b": {
+        "txt": "🚫 one in five lab reports silently fails to save at all",
+        "ok": true
+      },
+      "expl": "Effectiveness asks: can the task be completed correctly at all? A report that fails to save is an effectiveness failure. Fourteen clicks for practised staff is an efficiency problem — possible, just expensive."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each complaint. Ask: **who is struggling — new, practised, or returning?**",
+      "buckets": ["learnability", "efficiency", "memorability"],
+      "items": [
+        { "txt": "🆕 a nurse on day one can't find where to admit a patient", "k": 0 },
+        { "txt": "⚡ a cashier who bills all day wants fewer taps per sale", "k": 1 },
+        { "txt": "🔁 back from six months' leave, a teacher has to rediscover the gradebook", "k": 2 },
+        { "txt": "🧭 first-time filers give up before finishing the sign-up form", "k": 0 },
+        { "txt": "⌨️ a daily user still needs nine keystrokes for one routine entry", "k": 1 },
+        { "txt": "📅 an app used once a year feels brand-new every January", "k": 2 }
+      ],
+      "expl": "The user's history decides the goal, not the complaint. Day one or first-time → learnability; practised but slow → efficiency; back after a gap → memorability. The exam plants efficiency against learnability and hangs the whole answer on one word — new or returning."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q9"],
+      "q": "A hospital management system introduces a new appointment booking interface. Users complain that it takes them a long time to figure out how to add or delete a patient record, and no tutorial or guided steps are provided. Which usability goal is not satisfied?",
+      "opts": ["Learnability", "Memorability", "Effectiveness", "Efficiency"],
+      "ans": 0,
+      "expl": "\"Takes a long time to figure out\" on a new interface, with no tutorial — a first-encounter problem: learnability. Efficiency is the planted trap: \"takes a long time\" sounds like speed, but efficiency measures a practised user executing a known routine. Here the time goes into discovering the procedure, not running it."
+    },
+    {
+      "t": "chunks",
+      "hint": "A feature is described below. **Tap the one word-group** that decides which usability goal it improves.",
+      "multi": false,
+      "chunks": [
+        { "txt": "A returning customer", "ok": true },
+        { "txt": "re-orders groceries", "ok": false },
+        { "txt": "in two taps", "ok": false },
+        { "txt": "thanks to a saved cart", "ok": false }
+      ],
+      "expl": "\"In two taps\" tells you something got faster — but faster for whom? \"Returning\" decides: a practised user, so the goal is [[efficiency]], not [[learnability]]. Swap \"returning\" for \"first-time\" and the very same feature would grade as learnability."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q8"],
+      "q": "An e-commerce website allows returning customers to purchase items quickly by saving delivery addresses and payment details. This design primarily improves:",
+      "opts": ["Effectiveness", "Efficiency", "Learnability", "Safety"],
+      "ans": 1,
+      "expl": "\"Returning customers … purchase quickly\" — same task, fewer steps, for a practised user: efficiency. Learnability is the planted mirror of the previous question: it belongs to first-time users, and these customers already know the system. Effectiveness is unchanged — checkout was always possible, it is just cheaper now."
+    },
+    {
+      "t": "taps",
+      "hint": "A tax app for first-timers. **Tap every feature that cuts what a newcomer must already know.**",
+      "items": [
+        { "txt": "🧙 a guided step-by-step walkthrough of each section", "ok": true },
+        { "txt": "⌨️ a Ctrl+Z shortcut to undo the last entry", "ok": false },
+        { "txt": "📋 a pre-filled example return for a typical salaried filer", "ok": true },
+        { "txt": "🔒 passwords must contain symbols and numbers", "ok": false },
+        { "txt": "❓ every field label carries a plain-language tooltip", "ok": true }
+      ],
+      "expl": "Walkthroughs, worked examples and tooltips carry knowledge the novice lacks — that is [[learnability]]. A shortcut only helps someone who already knows it exists (efficiency plus error recovery), and password rules are security friction, not learning support. Test every feature with: does it reduce required prior knowledge?"
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q111"],
+      "q": "A team is designing a new tax filing software for first-time users. Which of the following features would most likely improve the learnability of their system?",
+      "opts": [
+        "Step-by-step wizard that guides users through each section",
+        "Ability to undo recent entries using a shortcut",
+        "Templates for common user profiles (e.g., salaried, freelancer)",
+        "Strong password requirement with special characters and numbers"
+      ],
+      "ans": [0, 2],
+      "expl": "Wizards and profile templates carry the knowledge a first-time filer lacks — both raise learnability. The undo shortcut is error recovery plus efficiency (a novice doesn't know shortcuts exist), and password rules are pure security friction. **Partial marking**: a missed correct or an extra wrong both cost — pick exactly these two."
+    },
+    {
+      "t": "story",
+      "title": "Rules that deliver the goals",
+      "text": "Goals tell you what to measure — not how to design. Jakob Nielsen distilled decades of UI failures into [[heuristic]]s: rules of thumb you check a design against. The exam tests four — sometimes a design that breaks a rule, sometimes one that honours it, never by name. [[show status]] — keep the user informed about what is going on. [[prevent errors]] — make the invalid action impossible, don't apologise after it. [[flexibility]] — give novices a visible route and experts an accelerator to the same goal. [[freedom]] — never trap the user; let them escape, undo, and choose when to commit.\n\nOne more heuristic haunts every option list: [[recognition over recall]] — show options so users don't have to memorise them. It is offered in all four exam questions. It is never the answer."
+    },
+    {
+      "t": "classify",
+      "hint": "Match each symptom to the missing rule. Ask: **what should the design have done?**",
+      "buckets": ["show status", "prevent errors", "freedom"],
+      "items": [
+        { "txt": "⏳ a file upload runs three minutes with no progress bar", "k": 0 },
+        { "txt": "📆 a booking form happily accepts a check-out date before check-in", "k": 1 },
+        { "txt": "🚪 a survey app has no back button and no way to quit halfway", "k": 2 },
+        { "txt": "🔇 after tapping Pay, the screen sits frozen with no acknowledgement", "k": 0 },
+        { "txt": "✈️ a travel site lets you pick departure dates in the past", "k": 1 },
+        { "txt": "📝 a wizard forces account creation before showing anything at all", "k": 2 }
+      ],
+      "expl": "No feedback on an ongoing operation → show status. An invalid action left easy to perform → prevent errors. A compulsion, or a state with no exit → freedom (user control). Diagnose by the symptom, never by the app."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these designs shows [[flexibility]]. **Tap it.**",
+      "a": {
+        "txt": "📂 all commands sit in visible menus, so nobody must memorise anything",
+        "ok": false
+      },
+      "b": {
+        "txt": "🖱️ beginners reach Print through the File menu; power users hit Ctrl+P",
+        "ok": true
+      },
+      "expl": "Two routes to one goal — a discoverable path for novices plus an accelerator for experts — is flexibility and efficiency of use. Visible-menus-so-nothing-is-memorised is [[recognition over recall]]: it is about memory load, not speed. The exam offers recognition over recall in every heuristic question — and it is never the key."
+    },
+    {
+      "t": "classify",
+      "hint": "The exam's last confusable pair. **Faster second route, or an escape hatch?**",
+      "buckets": ["flexibility", "freedom"],
+      "items": [
+        { "txt": "💬 a chat app: tap-to-reply menus for everyone, typed /commands for power users", "k": 0 },
+        { "txt": "↩️ sent a mail by mistake? an Unsend button works for ten seconds", "k": 1 },
+        { "txt": "⭐ filters you use often can be saved as one-tap presets", "k": 0 },
+        { "txt": "🚪 the setup wizard shows a Skip button on every step", "k": 1 }
+      ],
+      "expl": "A second, faster route — or letting users tailor frequent actions — is [[flexibility]]. Undo, skip and exit keep the user in charge of when to commit: that is [[freedom]]. Flexibility adds a path; freedom removes a trap."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q57"],
+      "q": "A food delivery application lets users search for restaurants, place orders, and track deliveries. However, the application fails to provide any real-time updates about the progress of the order or the delivery. Which design heuristic is lacking in this scenario?",
+      "opts": ["Freedom", "Flexibility", "Recognition over recall", "Show status"],
+      "ans": 3,
+      "expl": "A long-running operation with zero feedback about where it stands — visibility of system status, this course's \"show status\". Recognition over recall is the standing distractor: it concerns memory load while navigating the UI, not reporting an ongoing process. Freedom would need a trapped user; flexibility would need accelerators."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q14"],
+      "q": "An organization's mobile app lets employees apply for leave. To select dates, it pops out a calendar; however, the calendar cannot highlight the holidays separately. As a result, there is a huge chance that an employee will apply for leaves on holidays. Which heuristic of UI evaluation is missing in the mobile app?",
+      "opts": [
+        "Prevent errors",
+        "Recognition over recall",
+        "Provide help",
+        "Flexibility"
+      ],
+      "ans": 0,
+      "expl": "The design makes a wrong entry easy to commit — the missing rule is error prevention: mark or block holiday dates so the slip cannot happen. Recognition over recall is the strongest trap (users must recall the holiday list), but that heuristic covers memory load while navigating, and the stem's named harm is a wrong application. \"Provide help\" would bolt documentation onto a design that should simply not offer the invalid dates.",
+      "why": {
+        "q": "Quick why-check — recognition over recall loses because:",
+        "opts": [
+          "the stem's harm is a wrong entry the design should have blocked",
+          "holidays are impossible for anyone to remember"
+        ],
+        "ans": 0,
+        "txt": "exactly — when the stem ends in a mistake the UI invited, the heuristic is prevent errors."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q11"],
+      "q": "A new user opens a document editor and navigates menus to copy text, while an experienced user immediately uses Ctrl+C. Which design heuristic is being demonstrated?",
+      "opts": [
+        "Recognition over recall",
+        "Flexibility",
+        "Freedom",
+        "Providing help"
+      ],
+      "ans": 1,
+      "expl": "A novice's visible menu route and an expert's Ctrl+C accelerator coexisting for the same task — flexibility and efficiency of use, exactly the pair you tapped on the contrast card earlier. Recognition over recall only explains the menu half; the shortcut half relies on recall, so it cannot be the demonstrated heuristic. Novice path + expert shortcut → flexibility, every time."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q10"],
+      "q": "An e-commerce website allows users to browse products and check prices without requiring them to log in. Which heuristic for action does this design decision support?",
+      "opts": ["Freedom", "Flexibility", "Recognition over recall", "Consistency"],
+      "ans": 0,
+      "expl": "Removing the login compulsion leaves the user in charge — explore, leave, or commit when they choose: user control and freedom. Flexibility would add a faster second route for experts; this removes a barrier for everyone. Consistency is about uniform words and behaviours — and recognition over recall, offered for the fourth time, is once again not the key."
+    }
+  ]
+}

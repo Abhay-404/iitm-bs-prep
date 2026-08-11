@@ -1,0 +1,331 @@
+{
+  "id": "me-q1-marginal-average-product",
+  "title": "One more worker, everything frozen",
+  "sub": "MP vs AP · linear MP · chain rule · MRTS",
+  "marks": "12 marks over 5 sittings · asked in all 5 papers",
+  "glyph": "🏭",
+  "appearances": 12,
+  "terms": ["marginal product", "average product", "MPL", "MPK", "MRTS", "isoquant"],
+  "gloss": {
+    "marginal product": ["MARGINAL PRODUCT (MP) — the extra output from ONE more unit of one input, all other inputs held constant", "Freeze everything else, add one worker (or machine), watch output move. That change is the MP."],
+    "average product": ["AVERAGE PRODUCT (AP) — total output ÷ total units of that input", "Output per worker on average. A ratio of totals — not what the NEXT worker adds."],
+    "MPL": ["MPL — marginal product of labour: ∂Q/∂L, with K frozen", "The extra output the next worker adds while the machines stay put."],
+    "MPK": ["MPK — marginal product of capital: ∂Q/∂K, with L frozen", "The extra output one more machine adds while the workforce stays put."],
+    "labour": ["LABOUR (L) — worker-hours employed, priced at the wage w", "The human input: tailors, cooks, coders."],
+    "capital": ["CAPITAL (K) — machines and equipment, priced at the rental rate r", "The non-human input: looms, ovens, computers."],
+    "production function": ["PRODUCTION FUNCTION — the formula Q(L, K) turning inputs into output", "A recipe: feed in labour L and capital K, it tells you the output Q."],
+    "chain rule": ["CHAIN RULE — derivative of the OUTER layer × derivative of the INSIDE", "For a bracket raised to a power: bring the power down, then multiply by the inside's derivative."],
+    "MRTS": ["MRTS of labour for capital — MPL ÷ MPK, the isoquant's swap rate", "How much capital you can release per extra unit of labour, keeping output exactly unchanged."],
+    "isoquant": ["ISOQUANT — the curve of all (L, K) combinations giving the SAME output", "Like a contour line on a map: walk along it and output never changes."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The hiring question",
+      "text": "Week 5 hands you a factory instead of a shopping basket. Inputs go in — [[labour]] L and [[capital]] K — and the [[production function]] Q(L, K) says how much comes out.\n\nThe owner's real question is never \"how much do we make?\" It is \"what would ONE more worker add?\" — because that decides whether to hire her. To answer it honestly you must freeze everything else: same machines, same hours, one extra worker, watch Q move. That number is the [[marginal product]].\n\nThere is a lazier number — total output ÷ total workers, the [[average product]]. All five sittings pay a mark for telling the two apart, so that is where we start."
+    },
+    {
+      "t": "guess",
+      "q": "Gut call: a chai stall's **2** workers make **100** cups a day. A third joins — output becomes **130**. What is the third worker's own contribution?",
+      "opts": ["30 — the jump that happened when she joined", "43.3 — the new output per worker"],
+      "ans": 0,
+      "expl": "She changed output by 130 − 100 = 30 — that is her margin. 130 ÷ 3 = 43.3 spreads everyone's work evenly and hides who added what. That split — the NEXT unit's contribution versus the per-unit average — is exactly what five papers grade."
+    },
+    {
+      "t": "taps",
+      "hint": "A tailoring shop wonders what hiring changes. **Tap every experiment that isolates the marginal product of labour.**",
+      "items": [
+        { "txt": "🧵 hire one more tailor, machines untouched, record the output change", "ok": true },
+        { "txt": "🧵🖨️ hire one more tailor AND rent one more machine, record the change", "ok": false },
+        { "txt": "➗ divide the day's total shirts by the number of tailors", "ok": false },
+        { "txt": "🖨️ add one more machine, tailors unchanged, record the change", "ok": false },
+        { "txt": "📊 with machines fixed, compare output at 7 tailors versus 8", "ok": true }
+      ],
+      "expl": "Only the frozen-everything-else experiments isolate labour's [[marginal product]]. Adding a machine alongside means the extra shirts belong to nobody in particular — that measures scale, not MP. Dividing totals is the [[average product]], and the machines-only experiment is [[MPK]]. All three wrong moves appear as options in the papers."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two numbers from the same shop floor. **Tap the marginal product.**",
+      "a": { "txt": "📈 the 8th tailor joined and daily output went 70 → 82: credit her 12 shirts", "ok": true },
+      "b": { "txt": "➗ 82 shirts ÷ 8 tailors: 10.25 shirts per tailor", "ok": false },
+      "expl": "The 12 is a CHANGE caused by one extra unit of labour — [[marginal product]]. The 10.25 is a ratio of totals — [[average product]] — and it quietly credits every tailor with part of everyone else's work. Marginal asks what moved; average asks what each gets on paper."
+    },
+    {
+      "t": "classify",
+      "hint": "Six phrases, straight from the papers' option grids. **Sort each definition into its bucket.**",
+      "buckets": ["marginal product", "average product", "broken definition"],
+      "items": [
+        { "txt": "extra output from one more unit of labour, all other inputs held constant", "k": 0 },
+        { "txt": "a firm's total output divided by total labour input", "k": 1 },
+        { "txt": "extra output from one more unit of labour while other inputs also vary", "k": 2 },
+        { "txt": "total output divided by total capital input", "k": 1 },
+        { "txt": "extra output from one more unit of capital, labour held fixed", "k": 0 },
+        { "txt": "extra output from one more unit of labour while labour is held constant", "k": 2 }
+      ],
+      "expl": "The 'also vary' phrase breaks the freeze — if capital moves too, the extra output is unattributable, so it measures scale, not MP. The last one is self-contradictory: add labour while holding labour constant. Both broken phrases sit as live options in the 2026 papers; the frozen clause and the right input are the two things every definition question tests."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark", "2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q169", "managerial-economics-quiz-1-2025-jan-q227"],
+      "q": "The marginal product of labour is defined as",
+      "opts": [
+        "a firm’s total output divided by total labour input",
+        "the extra output produced by employing one more unit of labour while allowing other inputs to vary",
+        "the extra output produced by employing one more unit of labour while holding other inputs constant",
+        "the extra output produced by employing one more unit of capital while holding labour input constant"
+      ],
+      "ans": 2,
+      "expl": "One more unit of LABOUR, everything else frozen. Totals-divided is the [[average product]]; 'allowing other inputs to vary' breaks the freeze and measures scale; the capital version is [[MPK]] wearing labour's question. Two sittings asked this word-for-word.",
+      "why": {
+        "q": "Quick why-check — 'holding other inputs constant' matters because:",
+        "opts": ["only then is the extra output attributable to labour alone", "it makes the extra output larger"],
+        "ans": 0,
+        "txt": "exactly — freeze everything else, and whatever moves is labour's doing."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-jan-q5"],
+      "q": "The marginal product of capital is defined as",
+      "opts": [
+        "a firm’s total output divided by total labour input",
+        "the extra output produced by employing one more unit of labour while allowing other inputs to vary",
+        "the extra output produced by employing one more unit of labour while holding other inputs constant",
+        "the extra output produced by employing one more unit of capital while holding other input constant"
+      ],
+      "ans": 3,
+      "expl": "Same grid, different star: now the question wants CAPITAL, and three of the four options talk about labour. The tidy 'one more unit of labour, others constant' line is a perfect definition — of [[MPL]], the wrong input. Read the stem's noun first, then hunt the frozen clause."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q4"],
+      "q": "The marginal product of capital (MPK) is defined as",
+      "opts": [
+        "a firm’s total output divided by total capital input",
+        "the extra output produced by employing one more unit of capital while allowing other inputs to vary",
+        "the extra output produced by employing one more unit of capital while holding other inputs constant",
+        "the extra output produced by employing one more unit of labour while holding labour input constant"
+      ],
+      "ans": 2,
+      "expl": "One more unit of capital, other inputs frozen. Totals-divided is the average product of capital; 'allowing other inputs to vary' is the broken freeze again; and the last option adds labour while holding labour constant — self-contradictory, straight from your sorting round. Same recipe as the previous question, new wording."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q5"],
+      "q": "The average product of labour (APL) is defined as",
+      "opts": [
+        "a firm’s total output divided by total labour input",
+        "the extra output produced by employing one more unit of capital while allowing other inputs to vary",
+        "the extra output produced by employing one more unit of capital while holding other inputs constant",
+        "the extra output produced by employing one more unit of labour while holding labour input constant"
+      ],
+      "ans": 0,
+      "expl": "[[average product]] = Q ÷ L, a ratio of totals — the one definition here with no 'extra output' in it. Every 'one more unit' option is a marginal concept; one of them is even the CORRECT definition of [[MPK]], planted to catch anyone matching by familiarity instead of by concept. Average divides; marginal differentiates."
+    },
+    {
+      "t": "story",
+      "title": "When the factory is a formula",
+      "text": "Now the [[production function]] arrives as algebra. Say Q = 9L + 4K. Hire one more worker: L rises by 1, Q rises by exactly 9 — whatever L and K already were. For a LINEAR function the [[marginal product]] of an input is just its coefficient: constant forever, no diminishing returns, the hundredth worker as good as the first.\n\nTwo papers hand you exactly this and ask for [[MPL]] and [[MPK]] as bare numbers — the easiest marks in the lesson, IF you don't touch the decoys: the input prices w and r printed beside the function never enter a marginal product. Both papers even make the K-coefficient equal the rental rate, daring you to think they're related."
+    },
+    {
+      "t": "worked",
+      "h": "Read the marginal products off",
+      "intro": "Fresh numbers: **Q = 7L + 3K**, wages **₹4** per worker, machine rent **₹9** per machine.",
+      "steps": [
+        {
+          "prompt": "[[MPL]] $= \\partial Q/\\partial L$: differentiate with K frozen — the 3K term becomes —",
+          "opts": ["0 — it dies", "3"],
+          "ans": 0,
+          "reveal": "A frozen term is a constant, and constants have no slope."
+        },
+        {
+          "prompt": "so MPL = —",
+          "opts": ["7", "7L"],
+          "ans": 0,
+          "reveal": "The coefficient IS the marginal product — every extra worker adds 7, first or hundredth."
+        },
+        {
+          "prompt": "[[MPK]] = —",
+          "opts": ["3", "9"],
+          "ans": 0,
+          "reveal": "3, from the technology. The ₹9 rent is a market price — prices never enter a marginal product."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Two linear functions. **Fill in both marginal products** by reading coefficients.",
+      "cols": ["function", "MPL", "MPK"],
+      "rows": [
+        ["Q = 12L + 6K", "12", "6"],
+        ["Q = 3L + 8K", { "ans": 3 }, { "ans": 8 }]
+      ],
+      "bank": ["3", "8", "3L", "8K"],
+      "expl": "Differentiate and the other term dies: MPL is the number glued to L, MPK the number glued to K. No prices, no levels of L or K needed — linear technology's marginal products are constants baked into the formula."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q218"],
+      "eq": "Q = 10L + 2K   (w = \\$5, r = \\$2)",
+      "q": "Marginal Product of Labour [[MPL]] is ______",
+      "ans": 10,
+      "speed": true,
+      "expl": "The coefficient on L: [[MPL]] = **10**, constant at every L and K. The wage \\$5 is a decoy — marginal products come from the technology, never the price list."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q219"],
+      "eq": "Q = 10L + 2K   (w = \\$5, r = \\$2)",
+      "q": "Marginal Product of Capital [[MPK]] is ______",
+      "ans": 2,
+      "speed": true,
+      "expl": "The coefficient on K: [[MPK]] = **2**. Yes, the rental rate is also \\$2 — a coincidence of this data set, not a rule: the coefficient lives in the technology, r lives in the market."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q269"],
+      "eq": "Q = 5L + 2K   (w = \\$5, r = \\$2)",
+      "q": "Marginal Product of Labour [[MPL]] is ______",
+      "ans": 5,
+      "speed": true,
+      "expl": "Same recipe, new digits: the L-coefficient is **5**. That it equals the wage \\$5 here means nothing — read the technology, ignore the prices."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q270"],
+      "eq": "Q = 5L + 2K   (w = \\$5, r = \\$2)",
+      "q": "Marginal Product of Capital [[MPK]] is ______",
+      "ans": 2,
+      "speed": true,
+      "expl": "The K-coefficient: [[MPK]] = **2**, and once more it happens to equal r = \\$2. Two papers plant this same coincidence — it stays a coincidence."
+    },
+    {
+      "t": "story",
+      "title": "When the formula bends",
+      "text": "Real technologies bend. The 2026 paper uses $Q = (L^{0.5} + K^{0.5})^2$ — a bracket, squared. A [[marginal product]] is still \"differentiate with respect to one input, freeze the other\", but now that takes the [[chain rule]]: bring the outer square down first, then multiply by the derivative of the inside.\n\nTwo things always happen. The 2 from the square meets the ½ from the root, and they cancel. And the input you differentiated is left wearing a NEGATIVE half power — $L^{-0.5}$ inside [[MPL]], $K^{-0.5}$ inside [[MPK]]. That signature lets you execute wrong options on sight, which is exactly how the paper wants this solved."
+    },
+    {
+      "t": "worked",
+      "h": "The squared bracket, one layer at a time",
+      "intro": "Freeze capital so that $\\sqrt{K} = 4$, and the function collapses to $Q = (L^{0.5} + 4)^2$. Differentiate with respect to L:",
+      "steps": [
+        {
+          "prompt": "outer layer first — the square comes down: $dQ/dL = 2(L^{0.5} + 4) \\times$ —",
+          "opts": ["the derivative of the inside", "nothing — finished"],
+          "ans": 0,
+          "reveal": "The chain rule never stops at the outer layer: multiply by the inside's derivative, always."
+        },
+        {
+          "prompt": "inside the bracket the frozen 4 dies, and $L^{0.5}$ becomes —",
+          "opts": ["$0.5L^{-0.5}$", "$0.5L^{0.5}$"],
+          "ans": 0,
+          "reveal": "Power rule: the 0.5 comes down in front and the power DROPS by one, to −0.5. Negative."
+        },
+        {
+          "prompt": "so MPL $= 2(L^{0.5} + 4) \\times 0.5L^{-0.5}$ = —",
+          "opts": ["$(L^{0.5} + 4)L^{-0.5}$", "$2(L^{0.5} + 4)L^{0.5}$"],
+          "ans": 0,
+          "reveal": "The 2 and the 0.5 cancel; the negative half power on L survives — the signature."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "For $Q = (L^{0.5} + K^{0.5})^2$, think before computing. **Tap every statement that must be TRUE of MPL.**",
+      "items": [
+        { "txt": "it carries a factor $L^{-0.5}$", "ok": true },
+        { "txt": "it carries a factor $K^{-0.5}$", "ok": false },
+        { "txt": "the 2 from the square and the 0.5 from the root cancel", "ok": true },
+        { "txt": "the bracket $(L^{0.5} + K^{0.5})$ survives, un-differentiated", "ok": true },
+        { "txt": "every power in it stays positive", "ok": false }
+      ],
+      "expl": "Differentiating with respect to L touches only L: the inner derivative is $0.5L^{-0.5}$, so $L^{-0.5}$ must appear and $K^{-0.5}$ cannot. The outer 2 meets the inner 0.5 and dies. On the exam that kills any option with a positive power or the wrong variable before you compute a thing."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q9"],
+      "q": "Airframe production is CES: $Q = (L^{0.5} + K^{0.5})^2$, with labour at **\\$10**/unit and capital at **\\$1**/unit. What is the marginal product of labour ([[MPL]])?",
+      "opts": [
+        "$(L^{0.5} + K^{0.5})L^{-0.5}$",
+        "$(L^{0.5} + K^{0.5})K^{-0.5}$",
+        "$(L^{0.5} + K^{0.5})K$",
+        "$(L^{0.5} + K^{0.5})L$"
+      ],
+      "ans": 0,
+      "expl": "Chain rule: $2(L^{0.5}+K^{0.5}) \\times 0.5L^{-0.5}$ — the 2 and the ½ cancel, leaving the bracket times $L^{-0.5}$. The $K^{-0.5}$ option differentiated the wrong variable, and both positive-power options forgot that differentiating $L^{0.5}$ must knock the power negative."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q10"],
+      "q": "Same airframe technology, $Q = (L^{0.5} + K^{0.5})^2$. What is the marginal product of capital ([[MPK]])?",
+      "opts": [
+        "$(L^{0.5} + K^{0.5})K^{-0.5}$",
+        "$(L^{0.5} + K^{0.5})L^{-0.5}$",
+        "$(L^{0.5} + K^{0.5})L$",
+        "$(L^{0.5} + K^{0.5})K$"
+      ],
+      "ans": 0,
+      "expl": "The exact K-mirror: bracket times $K^{-0.5}$, because now the inner derivative is $0.5K^{-0.5}$ with L frozen. Same two executions as before — wrong variable dies, positive power dies. Symmetry of the CES form guarantees MPK is MPL with the letters swapped."
+    },
+    {
+      "t": "story",
+      "title": "The swap rate",
+      "text": "Last object. If workers and machines can substitute, there is a swap rate: how much [[capital]] can you release when one more labour-hour arrives, keeping output exactly unchanged? Walk along an [[isoquant]] — the curve of all (L, K) mixes producing the same Q — and that swap rate is its slope: the [[MRTS]].\n\nIt ties the lesson together, because MRTS of labour for capital = [[MPL]] ÷ [[MPK]] — what the incoming input adds, over what the outgoing input gives up. The 2026 paper hands you MPL and the MRTS and asks for MPK: one division, one classic flip to avoid, and one balance check that exposes the flip every time."
+    },
+    {
+      "t": "build",
+      "hint": "The swap rate is a ratio of marginal products. **Assemble MRTS of labour for capital.**",
+      "pre": "\\mathrm{MRTS}_{L,K} =",
+      "slots": 2,
+      "sep": "\\; \\div \\;",
+      "bank": ["MP_L", "MP_K", "w", "r", "Q"],
+      "ans": ["MP_L", "MP_K"],
+      "render": "math",
+      "expl": "The input being ADDED — labour, the one named first — goes on top: [[MRTS]] = [[MPL]] ÷ [[MPK]]. Building w ÷ r instead gives the price ratio, a market fact that belongs to the tangency lesson, not to the technology. Flipping the two MPs is the exam's favourite wrong answer, and the next screen shows the audit that catches it."
+    },
+    {
+      "t": "worked",
+      "h": "Divide by a fraction, then audit it",
+      "intro": "Fresh numbers: [[MPL]] = **36** kg per labour-hour, and the [[MRTS]] of labour for capital is **1/3**.",
+      "steps": [
+        {
+          "prompt": "MRTS = 1/3 says: one extra labour-hour lets you release — machine-hours, output unchanged",
+          "opts": ["1/3", "3"],
+          "ans": 0,
+          "reveal": "MRTS is capital released per unit of labour added — a swap rate, read directly."
+        },
+        {
+          "prompt": "MRTS = MPL ÷ MPK, so 1/3 = 36/MPK, giving MPK = —",
+          "opts": ["108", "12"],
+          "ans": 0,
+          "reveal": "Dividing by 1/3 multiplies by 3: 36 × 3 = 108. The 12 is the flipped-formula slip."
+        },
+        {
+          "prompt": "audit: +1 labour-hour adds 36 kg; releasing 1/3 machine-hour removes 1/3 × 108 = —",
+          "opts": ["36 kg — net zero, balanced", "108 kg"],
+          "ans": 0,
+          "reveal": "Gained = released is the isoquant's law. The flipped 12 fails it: 1/3 × 12 = 4 kg, not 36."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-jan-q19"],
+      "q": "The [[MPL]] in the production of chips is **50 kg** of chips per hour. The [[MRTS]] of hours of labour for hours of machine capital is **1/4**. What is the [[MPK]], in kg per hour? (only write the number)",
+      "ans": 200,
+      "expl": "MRTS = MPL ÷ MPK → 1/4 = 50/MPK → MPK = 50 × 4 = **200**. The flipped formula gives 12.5, and the audit executes it: +1 labour-hour adds 50 kg, but releasing ¼ of a 12.5-MP machine-hour returns barely 3 kg — output could not stay constant. With 200: ¼ × 200 = 50, net zero, exactly as an isoquant demands."
+    }
+  ]
+}

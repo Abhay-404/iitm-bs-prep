@@ -1,0 +1,285 @@
+{
+  "id": "q1-l7-cost-minimisation",
+  "title": "Cost minimisation",
+  "exam": "Quiz-1",
+  "week": 5,
+  "order": 7,
+  "marksPerSitting": 7.2,
+  "recurs": "5/5",
+  "concept": "cost-minimisation",
+  "prereqs": [
+    "q1-l6-mrts",
+    "q1-l5-technology-families"
+  ],
+  "glossary": [
+    {
+      "term": "isoquant",
+      "gloss": "Every mix of workers and machines that makes the SAME output. Iso = same, quant = quantity."
+    },
+    {
+      "term": "isocost",
+      "gloss": "Every mix of workers and machines that costs the SAME money. Iso = same, cost = cost."
+    },
+    {
+      "term": "tangency",
+      "gloss": "The one point where two curves just touch instead of crossing."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "big": "29%",
+      "text": "Cost minimisation is the single biggest item in Quiz-1 — **29% of the marks**, in all five past papers. It is one question block with several blanks. We will build it letter by letter, starting with what the letters mean."
+    },
+    {
+      "kind": "formula",
+      "lead": "Every question in this block is about **two inputs** and **one output**.",
+      "tex": "q = 50\\sqrt{L \\cdot K}",
+      "where": [
+        {
+          "sym": "q",
+          "say": "output",
+          "means": "how many units the firm makes — the thing being produced"
+        },
+        {
+          "sym": "Q",
+          "say": "output, capital letter",
+          "means": "the same thing as q; the papers use both letters for output"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "units of the worker input — hours, or number of workers hired"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "units of the machine input — machines rented, or machine-hours used"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "A firm hires 40 workers and rents 10 machines. Which letter counts the machines?",
+      "options": [
+        "$L$ — labour",
+        "$K$ — capital"
+      ],
+      "answer": 1,
+      "why": "$K$ counts machines, $L$ counts workers, and $q$ is the output the two of them produce together."
+    },
+    {
+      "kind": "formula",
+      "lead": "Now the price tags. Add them up and you have the firm's bill.",
+      "tex": "TC = w \\cdot L + r \\cdot K",
+      "where": [
+        {
+          "sym": "TC",
+          "say": "total cost",
+          "means": "the whole bill for the inputs the firm hires"
+        },
+        {
+          "sym": "w",
+          "say": "wage",
+          "means": "what one unit of labour costs — the price of one worker-hour"
+        },
+        {
+          "sym": "r",
+          "say": "rental rate",
+          "means": "what one unit of capital costs — the price of one machine-hour"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "how many units of labour the firm decides to hire"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "how many units of capital the firm decides to rent"
+        }
+      ]
+    },
+    {
+      "kind": "teach",
+      "visual": "isoquant-isocost",
+      "text": "Green curve: every $L$ and $K$ mix that makes the same $q$ — an [isoquant](g). Orange line: every mix with the same $TC$ — an [isocost](g). You want the **cheapest** point that is still on green."
+    },
+    {
+      "kind": "check",
+      "prompt": "Which point on the green curve is the cheapest one?",
+      "options": [
+        "Where green and orange **cross**",
+        "Where they just **touch**"
+      ],
+      "answer": 1,
+      "why": "If they cross you can always slide along green onto a cheaper orange line. At a touch there is nowhere cheaper left to go."
+    },
+    {
+      "kind": "formula",
+      "lead": "The green curve's steepness has a name.",
+      "tex": "MRTS = \\frac{MP_L}{MP_K}",
+      "where": [
+        {
+          "sym": "MRTS",
+          "say": "swap rate",
+          "means": "how much capital you can drop when you add one worker, output unchanged"
+        },
+        {
+          "sym": "MP",
+          "say": "marginal product",
+          "means": "the extra output one more unit of that input brings in"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "the subscript: this is the marginal product of one more worker"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "the subscript: this is the marginal product of one more machine"
+        }
+      ]
+    },
+    {
+      "kind": "formula",
+      "lead": "At the cheapest point, the two steepnesses match. That is the whole rule.",
+      "tex": "MRTS = \\frac{w}{r}",
+      "where": [
+        {
+          "sym": "MRTS",
+          "say": "swap rate",
+          "means": "what the technology lets you swap — the isoquant's steepness"
+        },
+        {
+          "sym": "w",
+          "say": "wage",
+          "means": "price of one unit of labour, sitting on top"
+        },
+        {
+          "sym": "r",
+          "say": "rental rate",
+          "means": "price of one unit of capital, sitting underneath"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "So the cost-minimising condition is:",
+      "options": [
+        "$MRTS = w/r$",
+        "$MRTS = r/w$"
+      ],
+      "answer": 0,
+      "why": "Labour is on top inside $MRTS$, so labour's price $w$ goes on top too. Flipping it to $r/w$ is the most common slip in this topic."
+    },
+    {
+      "kind": "teach",
+      "text": "Same rule, said differently: $MP_L/w = MP_K/r$. The last rupee spent on a worker must buy exactly as much extra output as the last rupee spent on a machine."
+    },
+    {
+      "kind": "recipe",
+      "title": "Three moves, in this order",
+      "lines": [
+        "Set $MRTS = w/r$. This gives you a ratio, such as $K/L$.",
+        "Feed that ratio into the output equation the question gives you.",
+        "Solve for one input, then substitute back for the other one."
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "$w = 5$, $r = 20$, and here $MRTS = K/L$. So $K/L$ is:",
+      "options": [
+        "$1/4$",
+        "$4$"
+      ],
+      "answer": 0,
+      "why": "$w/r = 5/20 = 1/4$. The 2025-May twin swaps the two prices to $w = 20$ and $r = 5$, and keys $4$ instead."
+    },
+    {
+      "kind": "teach",
+      "text": "Output must hit 1000: $50\\sqrt{L \\cdot K} = 1000$, so $L \\cdot K = 400$. Substitute $K = L/4$: $L^2 = 1600$, giving $L^* = 40$ and $K^* = 10$."
+    },
+    {
+      "kind": "check",
+      "prompt": "The paper asks for both blanks. $L^* = 40$, so $K^*$ is:",
+      "options": [
+        "$10$",
+        "$40$"
+      ],
+      "answer": 0,
+      "why": "$L \\cdot K = 400$ and $L = 40$, so $K = 10$. Writing $40$ into both blanks is the reflex this pair of questions is built to catch."
+    },
+    {
+      "kind": "teach",
+      "visual": "technology-shapes",
+      "text": "All of that needed a **curved** isoquant. Straight-line and L-shaped isoquants have no tangency point at all, so this recipe finds nothing there. Check the shape of the production function before you reach for it."
+    },
+    {
+      "kind": "trap",
+      "text": "The bait in every sitting: using $MRTS = w/r$ on a straight-line technology. It hands you a tidy number, and that tidy number is always sitting in the options waiting to be picked."
+    },
+    {
+      "kind": "check",
+      "prompt": "A chair takes 4 hours of labour **or** machinery, in any combination. Use tangency?",
+      "options": [
+        "Yes — set $MRTS = w/r$",
+        "No — that isoquant is a straight line"
+      ],
+      "answer": 1,
+      "why": "\"Either, in any combination\" is a straight-line isoquant. There is no touching point to find, so the answer sits at a corner. Lesson 7b handles it."
+    },
+    {
+      "kind": "compare",
+      "title": "The twin papers, prices swapped",
+      "left": "**2025-Jan**: $w = 5$, $r = 20$. Then $K/L = 1/4$, and producing 1000 units gives $L^* = 40$, $K^* = 10$.",
+      "right": "**2025-May**: $w = 20$, $r = 5$. Same output, but now $K/L = 4$, so the two answers trade places: $L^* = 10$, $K^* = 40$.",
+      "verdict": "Word for word the same question. Recompute $w/r$ every time; a remembered number from the other sitting is exactly wrong."
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q214"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q215"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q264"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q265"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q11"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q12"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q13"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q10"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q171"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q213"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q263"
+    }
+  ]
+}

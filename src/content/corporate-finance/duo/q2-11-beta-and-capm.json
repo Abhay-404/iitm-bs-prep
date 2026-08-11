@@ -1,0 +1,213 @@
+{
+  "id": "cf-q2-beta-and-capm",
+  "title": "Only the co-movement gets paid",
+  "sub": "β = ρ·σA/σM · SML pricing · the premium flip · β>1 shortcut",
+  "marks": "22 marks · asked in all 4 sittings",
+  "glyph": "📈",
+  "appearances": 7,
+  "terms": ["beta", "systematic risk", "CAPM", "market risk premium"],
+  "gloss": {
+    "beta": ["BETA (β) — Cov(r_A, r_M) ÷ Var(r_M) = ρ × σ_A/σ_M: the asset's systematic-risk multiplier", "How many percent the asset moves, on average, when the market moves 1%."],
+    "systematic risk": ["SYSTEMATIC RISK — the co-moving slice of volatility that diversification cannot wash away", "What survives L6's washing machine — the only risk the market pays for."],
+    "idiosyncratic risk": ["IDIOSYNCRATIC RISK — the asset's private noise, uncorrelated with the market", "Diversifies away across many holdings, so it earns NO premium."],
+    "correlation": ["CORRELATION (ρ) — co-movement scaled to the range −1 to +1 (re-gloss from L6)", "ρ alone is NOT beta: multiply by σ_A/σ_M first."],
+    "standard deviation": ["STANDARD DEVIATION (σ) — the typical distance of returns from their mean (re-gloss from L6)", "Total volatility — of which only the correlated slice matters in this lesson."],
+    "CAPM": ["CAPM — Capital Asset Pricing Model: r = r_f + β(r_m − r_f)", "Risk-free base plus β market-premiums: the straight-line price of systematic risk."],
+    "Security Market Line": ["SECURITY MARKET LINE (SML) — the CAPM equation drawn: expected return against beta", "Starts at r_f, passes the market at β = 1; every fairly-priced asset sits on it."],
+    "market risk premium": ["MARKET RISK PREMIUM — (r_m − r_f): the market's excess return over risk-free", "The bracket. When a stem says 'premium', the subtraction is ALREADY done."],
+    "risk-free rate": ["RISK-FREE RATE (r_f) — the return on a guaranteed asset (β = 0)", "The SML's intercept — added back once, never levered by β."]
+  },
+  "scenarios": {},
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: stock one is a steady giant that tracks the market closely. Stock two is a wild small-cap that swings four times harder — but mostly to its own private drummer. A big market crash hits tomorrow. Which stock do you expect to fall MORE?",
+      "opts": ["The steady tracker — it follows the market down", "The wild one — bigger swings mean bigger falls"],
+      "ans": 0,
+      "expl": "The crash is a MARKET move, and the tracker moves with the market; the wild one's swings are mostly its own weather, unrelated to the storm. Volatility and market-sensitivity are different things — this lesson gives the sensitivity a number, and that number a price."
+    },
+    {
+      "t": "story",
+      "title": "The slice that survives the wash",
+      "text": "L6 ended with a washing machine: spread money across enough uncorrelated bets and their private noise shrinks toward nothing. So the market REFUSES to pay for washable risk — an asset's [[idiosyncratic risk]] is your problem, not its price. Only the slice that moves WITH the market survives diversification: the [[systematic risk]].\n\nThat slice has a number: [[beta]]. β = Cov(r_A, r_M) ÷ Var(r_M), which unpacks to ρ × σ_A/σ_M — [[correlation]], scaled by how large the asset's swings are relative to the market's. β < 1 defensive, β = 1 market-like, β > 1 aggressive.\n\nThe exam's favourite surprise: an asset far more volatile than the market that still lands BELOW 1 — because only its thin correlated slice is systematic."
+    },
+    {
+      "t": "build",
+      "hint": "Beta from first principles. **Build the definition.**",
+      "pre": "\\beta_A =",
+      "slots": 2,
+      "sep": "\\; \\div \\;",
+      "bank": ["\\mathrm{Cov}(r_A, r_M)", "\\mathrm{Var}(r_M)", "\\mathrm{Var}(r_A)", "\\sigma_M"],
+      "ans": ["\\mathrm{Cov}(r_A, r_M)", "\\mathrm{Var}(r_M)"],
+      "render": "math",
+      "expl": "β = Cov(r_A, r_M) ÷ Var(r_M): co-movement with the market, priced in units of the MARKET's variance. Dividing by Var(r_A) scores the asset against its own noise — mostly diversifiable, mostly irrelevant. Substituting Cov = ρσ_Aσ_M collapses it to the exam's working form: β = ρ × σ_A/σ_M."
+    },
+    {
+      "t": "worked",
+      "h": "A wild stock, scored",
+      "intro": "Fresh asset: σ_A = **24%**, the market σ_M = **8%**, correlation **ρ = 0.3**. Score its beta.",
+      "steps": [
+        {
+          "prompt": "β = ρ × (σ_A/σ_M) = 0.3 × (24/8) = —",
+          "opts": ["0.3 × 3 = 0.9", "0.3 — the correlation IS beta"],
+          "ans": 0,
+          "reveal": "Correlation equals β only when the two σ's match. This asset swings three times as hard as the market, so the 0.3 gets scaled by the ratio 3."
+        },
+        {
+          "prompt": "Cross-check from the definition: Cov = 0.3 × 0.24 × 0.08 = 0.00576; Var_M = 0.08² = 0.0064; β = —",
+          "opts": ["0.00576 ÷ 0.0064 = 0.9 ✓", "0.00576 ÷ 0.24² = 0.1"],
+          "ans": 0,
+          "reveal": "Divide by the MARKET's variance, never the asset's own — the asset's total volatility is mostly private noise that a portfolio washes out."
+        },
+        {
+          "prompt": "Verdict: three times the market's volatility, yet β = 0.9 means —",
+          "opts": ["slightly DEFENSIVE — only the correlated slice co-moves", "wildly aggressive — it's 3× as volatile"],
+          "ans": 0,
+          "reveal": "Total volatility is not priced risk. β alone hands out the label: below 1 defensive, above 1 aggressive — whatever the raw σ says."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Compute β = ρ × σ_A/σ_M in your head. **Sort each asset.**",
+      "buckets": ["defensive (β < 1)", "aggressive (β > 1)"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🏦 ρ = 0.5 · σ_A 10% · σ_M 20%", "k": 0 },
+        { "txt": "🚀 ρ = 0.9 · σ_A 30% · σ_M 10%", "k": 1 },
+        { "txt": "🎢 ρ = 0.1 · σ_A 50% · σ_M 10%", "k": 0 },
+        { "txt": "🏭 ρ = 0.8 · σ_A 15% · σ_M 10%", "k": 1 }
+      ],
+      "expl": "Betas: 0.25, 2.7, 0.5, 1.2. The rollercoaster is the lesson: five times the market's volatility, β only 0.5 — a near-zero correlation strips almost all of it out of the systematic column. Big σ with small ρ can be tamer than modest σ with big ρ."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark", "2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q229", "corporate-finance-quiz-2-2025-sep-q228"],
+      "q": "An asset A has a [[correlation]] of **0.2** with the market and a standard deviation of **20%**. If the market return has a standard deviation of **5%**, what is the beta of asset A?",
+      "opts": ["-0.2", "0.2", "0.8", "3.2"],
+      "ans": 2,
+      "hints": ["β = ρ × σ_A/σ_M — scale the correlation by the volatility ratio", "cross-check: Cov = 0.002, Var_M = 0.0025"],
+      "expl": "β = 0.2 × (20/5) = 0.2 × 4 = **0.8** — or Cov 0.002 ÷ Var_M 0.0025. The bare 0.2 is the correlation reported as beta (right only when σ_A = σ_M), −0.2 flips a plainly positive correlation's sign, and 3.2 mangles the ratio. Four times the market's volatility, yet defensive — the same numbers were graded in two sittings.",
+      "why": {
+        "q": "Quick why-check — β lands below 1 despite 4× the volatility because:",
+        "opts": ["only the correlated slice of volatility is systematic; the rest diversifies away and earns nothing", "beta always shrinks for volatile assets"],
+        "ans": 0,
+        "txt": "exactly — β prices co-movement, not commotion. The uncorrelated bulk washes out in any diversified portfolio."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q253"],
+      "q": "Asset A has a [[correlation]] of **0.4** with the market and a standard deviation of **16%**. If the market return has a standard deviation of **4%**, what is the beta of asset A?",
+      "opts": ["1.6", "-0.6", "0.75", "2.5"],
+      "ans": 0,
+      "expl": "β = 0.4 × (16/4) = **1.6** — aggressive: a 1% market move drags A about 1.6% on average. −0.6 would need a NEGATIVE correlation, and ρ here is +0.4; ignoring ρ altogether gives 4, and neither 0.75 nor 2.5 survives the definition cross-check Cov 0.00256 ÷ Var_M 0.0016 = 1.6. Same recipe as the 0.8 twin, one sitting over — recompute, never recall."
+    },
+    {
+      "t": "story",
+      "title": "The market's price list",
+      "graph": {
+        "nodes": [
+          { "id": "F", "x": 0, "y": 4, "h": "β = 0: r_f" },
+          { "id": "M", "x": 2, "y": 2, "h": "β = 1: the market" },
+          { "id": "A", "x": 4, "y": 0, "h": "β = 2: two premiums up" }
+        ],
+        "edges": ["F-M", "M-A"]
+      },
+      "text": "Once only [[systematic risk]] pays, pricing becomes a straight line — drawn above. Anchor at β = 0: a riskless asset earns the [[risk-free rate]]. One full unit of market risk (β = 1) earns the market's excess over risk-free — the [[market risk premium]], (r_m − r_f). β units earn β premiums. Stacked: **r = r_f + β(r_m − r_f)** — the [[Security Market Line]], [[CAPM]]'s price list.\n\nTwo readings before any arithmetic. One: β multiplies only the BRACKET — never the whole market return — and r_f is added back once, unlevered. Two: some stems hand you the premium with the subtraction ALREADY done; the word 'premium' is the flag.\n\nAnd a free shortcut: a β > 1 asset must out-earn the market itself."
+    },
+    {
+      "t": "chunks",
+      "hint": "The [[CAPM]] machine, in pieces. **Tap the piece that β multiplies.**",
+      "pre": "r_i = r_f + \\beta_i \\times",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "(r_m - r_f)", "ok": true },
+        { "txt": "r_m", "ok": false },
+        { "txt": "r_f", "ok": false }
+      ],
+      "expl": "β levers the EXCESS return only — the bracket (r_m − r_f). Multiplying the whole market return overpays every asset, and levering r_f makes no sense: the risk-free base is added back once, outside the multiplication. Bracket first, scale second, base last."
+    },
+    {
+      "t": "worked",
+      "h": "Three moves up the line",
+      "intro": "Fresh sheet: r_f = **2%**, expected market return **11%**, asset β = **1.5**.",
+      "steps": [
+        {
+          "prompt": "Bracket first: (11 − 2)% = —",
+          "opts": ["9% — the market's excess over risk-free", "11% — the whole market return"],
+          "ans": 0,
+          "reveal": "The bracket is what one unit of β earns: the market risk premium, not the market's whole return."
+        },
+        {
+          "prompt": "Scale by β: 1.5 × 9% = 13.5%. Then —",
+          "opts": ["add r_f back once: 2 + 13.5 = 15.5%", "done — 13.5% is the expected return"],
+          "ans": 0,
+          "reveal": "13.5% is only the asset's risk premium. The SML starts at r_f, so the base is added back, unlevered — forgetting it is this family's favourite wrong option."
+        },
+        {
+          "prompt": "Sanity: β > 1, so the answer must —",
+          "opts": ["beat the market's 11% — and 15.5% does", "sit between r_f and the market return"],
+          "ans": 0,
+          "reveal": "Aggressive assets must out-earn the market they amplify. On the exam, this one check often eliminates every option except the key."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "An asset has β = 1.3. Under CAPM, compare:",
+      "a": "the asset's expected return",
+      "b": "the market's expected return",
+      "ans": ">",
+      "expl": "β > 1 means more than one full market premium stacked on r_f, so the asset must clear the market's own return. Run this check BEFORE the arithmetic: any option at or below the market return is dead on arrival for an aggressive asset."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q238"],
+      "q": "If the risk-free rate of return is **6%** and the expected market return is **12%**, and the beta of an asset is **2**, what is the expected return of the asset according to the capital asset pricing model? $(r_i = r_f + \\beta_i(r_m - r_f))$",
+      "opts": ["6%", "12%", "18%", "24%"],
+      "ans": 2,
+      "hints": ["bracket first: 12 − 6", "then ×2, then add the 6 back once"],
+      "expl": "Bracket 12 − 6 = 6; scale 2 × 6 = 12; base back: 6 + 12 = **18%**. The 24% card is β × the WHOLE market return (2 × 12) — the classic CAPM kill; 12% is the market itself (β = 1 behaviour), and 6% ignores β entirely. SML check: 6 → 12 → 18 at β = 0, 1, 2 — a straight line."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q256"],
+      "q": "Suppose the risk-free rate of return is **8%** and the expected market return is **18%**. If the beta of an asset is **1.5**, what is the expected return of the asset according to the capital asset pricing model? $(r_i = r_f + \\beta_i(r_m - r_f))$",
+      "opts": ["7%", "19%", "15%", "23%"],
+      "ans": 3,
+      "expl": "β > 1 first: anything at or below the market's 18% dies — 15% (the scaled premium with r_f forgotten) and 7% (below even the risk-free floor) go instantly. Between the two survivors, arithmetic decides: bracket 10, × 1.5 = 15, + 8 = **23%**. 19% clears the shortcut but reconciles with no CAPM step — the cross-check kills it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q236"],
+      "q": "The risk-free rate of return is **6%** and the expected market return is **15%**. If the beta (β) of an asset is **1.2**, what is the expected return of the asset according to the Capital Asset Pricing Model (CAPM)?",
+      "opts": ["16.8%", "12.0%", "10.8%", "14.4%"],
+      "ans": 0,
+      "expl": "β = 1.2 > 1, so the answer must beat the market's 15% — only **16.8%** qualifies; the other three all sit below 15% and die on the shortcut alone. Confirm: bracket 9, × 1.2 = 10.8, + 6 = 16.8%. The 10.8% card is the premium missing its base; 12.0% and 14.4% are brackets built from the wrong pair — neither uses the true 9%."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two stems, same asset, r_f = 4%. **Tap the stem where the bracket is ALREADY done for you.**",
+      "a": { "txt": "🏷️ \"the market risk premium is 13%\"", "ok": true },
+      "b": { "txt": "📈 \"the expected market return is 13%\"", "ok": false },
+      "expl": "'Risk premium' IS the bracket — feed 13% straight to β; subtracting the 4% again double-charges and underpays the asset. 'Market return' still owes the subtraction: bracket = 13 − 4 = 9%. One word moves the bracket by exactly r_f — read it before touching the formula."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q13"],
+      "q": "A portfolio has a beta of **1.5**. The risk-free rate is **5%** and the **[[market risk premium]] is 8%**. According to CAPM, what is the expected return?",
+      "opts": ["5%", "10%", "12%", "17%"],
+      "ans": 3,
+      "hints": ["'premium' — the bracket is already computed", "5 + 1.5 × 8"],
+      "expl": "The stem says PREMIUM — the bracket is done: 5 + 1.5 × 8 = 5 + 12 = **17%**. The 12% card is the scaled premium with the risk-free base forgotten; 5% is the β = 0 answer; subtracting 5 from the 8 again (a 3% bracket) underpays. One word — 'premium' — was the entire question."
+    }
+  ]
+}

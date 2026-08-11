@@ -1,0 +1,533 @@
+{
+  "id": "st-q1-coverage-criteria-subsumption",
+  "title": "The coverage ladder and its gap",
+  "sub": "coverage criteria · prime paths · subsumption",
+  "marks": "36 marks · asked in 4 of 5 papers",
+  "glyph": "🪜",
+  "appearances": 7,
+  "terms": [
+    "coverage criterion",
+    "test path",
+    "simple path",
+    "prime path",
+    "edge-pair coverage",
+    "subsumption"
+  ],
+  "gloss": {
+    "coverage criterion": [
+      "COVERAGE CRITERION — a rule that turns a graph into test requirements",
+      "A rulebook: 'your test runs must touch THESE things' — nodes, edges, or paths."
+    ],
+    "test requirement": [
+      "TEST REQUIREMENT — one item on the coverage checklist",
+      "A specific node, edge or path that some test run must touch."
+    ],
+    "test path": [
+      "TEST PATH — a path from the initial node to a final node",
+      "One full run of the program on the map: starts at entry, ends at an exit. May repeat nodes."
+    ],
+    "CFG": [
+      "CFG — Control Flow Graph: the program drawn as a map",
+      "Chunks of straight-line code become nodes; the possible jumps between them become edges."
+    ],
+    "node coverage": [
+      "NODE COVERAGE — visit every node; on a CFG this is statement coverage",
+      "Every box on the map gets stepped on at least once."
+    ],
+    "edge coverage": [
+      "EDGE COVERAGE — traverse every edge; on a CFG this is branch coverage",
+      "Every arrow gets walked, so every decision goes both ways."
+    ],
+    "statement coverage": [
+      "STATEMENT COVERAGE — every statement executes at least once",
+      "The classical name for node coverage on a CFG — the weakest rung."
+    ],
+    "branch coverage": [
+      "BRANCH COVERAGE — every decision's true AND false exits taken",
+      "The classical name for edge coverage on a CFG."
+    ],
+    "edge-pair coverage": [
+      "EDGE-PAIR COVERAGE (EPC) — every reachable path of length ≤ 2",
+      "Every two-arrows-in-a-row combo — including a self-loop taken twice: [n,n,n]."
+    ],
+    "simple path": [
+      "SIMPLE PATH — no node repeats, except first = last is allowed",
+      "A path that never rambles; one clean lap round a cycle still counts."
+    ],
+    "prime path": [
+      "PRIME PATH — a maximal simple path",
+      "A simple path you cannot stretch by even one step at either end."
+    ],
+    "complete path coverage": [
+      "COMPLETE PATH COVERAGE (CPC) — every test path in the graph must run",
+      "The greediest rulebook: execute literally every entry-to-exit path."
+    ],
+    "acyclic": [
+      "ACYCLIC — a graph with no cycles and no self-loops",
+      "No way to walk in circles: every path must end."
+    ],
+    "self-loop": [
+      "SELF-LOOP — an edge from a node back to itself",
+      "n → n: one hop that stays put. Legal, tiny, and exam-famous."
+    ],
+    "subsumption": [
+      "SUBSUMPTION — criterion A subsumes B if satisfying A always satisfies B",
+      "Pay for the stronger checklist and the weaker one gets ticked automatically."
+    ],
+    "BFS": [
+      "BFS — Breadth-First Search: explore a graph level by level",
+      "Visit the start, then everything one hop away, then two hops — each node touched once."
+    ],
+    "All-Uses": [
+      "ALL-USES COVERAGE — for each def-use pair, tour one def-clear path",
+      "From every place a variable is written, reach every place that value is read."
+    ],
+    "du-path": [
+      "DU-PATH — a simple, def-clear path from a def to a use",
+      "Write x, walk to a read of x with no re-write in between, never rambling."
+    ]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call before we start: your tests ran **every line** of the program. Did every `if` necessarily get tested both ways?",
+      "opts": [
+        "Yes — running every line covers every decision",
+        "No — something can still hide"
+      ],
+      "ans": 1,
+      "expl": "`if (c) buy();` with c true runs every line — yet the no-buy path never happened. Every line can run while a decision's other exit stays untested. This chapter builds checklists that can't be fooled — five rulebooks, stacked from lazy to impossible."
+    },
+    {
+      "t": "story",
+      "title": "The inspector's checklist",
+      "text": "'I tested it' is not evidence. An examiner wants a checklist: which parts of the program did your runs actually touch?\n\nSo the course draws the program as a map — a [[CFG]]: chunks of code as nodes, jumps as edges. A [[coverage criterion]] is a rulebook that turns the map into [[test requirement]]s — concrete things your runs must touch. Each run is a [[test path]]: it starts at the entry node and ends at an exit.\n\nFive rulebooks, increasingly greedy: touch every node, every edge, every pair of edges in a row, every [[prime path]] (coming soon), every path there is. This chapter climbs that ladder — and finds exactly where it breaks.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 4, "y": 1 },
+          { "id": "4", "x": 6, "y": 1 }
+        ],
+        "edges": ["1>2", "2>2", "2>3", "3>4"],
+        "start": "1",
+        "goal": "4"
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "Map above: initial node 1, final node 4. **Tap every listing that is a real [[test path]].**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 4, "y": 1 },
+          { "id": "4", "x": 6, "y": 1 }
+        ],
+        "edges": ["1>2", "2>2", "2>3", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "items": [
+        { "txt": "[1, 2, 3, 4]", "ok": true },
+        { "txt": "[2, 3, 4]", "ok": false },
+        { "txt": "[1, 2, 2, 3, 4]", "ok": true },
+        { "txt": "[1, 2, 3]", "ok": false }
+      ],
+      "expl": "A [[test path]] is a full run: initial node 1 to the final node 4, nothing less. [2,3,4] starts mid-map and [1,2,3] stops early — a real execution can do neither. [1,2,2,3,4] is fine: test paths may repeat nodes, and the [[self-loop]] 2→2 is a legal step."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each [[test requirement]] into its rulebook. **Length 0 → node, 1 → edge, 2 → edge-pair.**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 4, "y": 1 },
+          { "id": "4", "x": 6, "y": 1 }
+        ],
+        "edges": ["1>2", "2>2", "2>3", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "buckets": ["node coverage", "edge coverage", "edge-pair coverage"],
+      "items": [
+        { "txt": "[3]", "k": 0 },
+        { "txt": "[2, 2]", "k": 1 },
+        { "txt": "[2, 2, 2]", "k": 2 },
+        { "txt": "[2, 3]", "k": 1 },
+        { "txt": "[1, 2, 3]", "k": 2 },
+        { "txt": "[4]", "k": 0 }
+      ],
+      "expl": "[[node coverage]] demands length-0 paths (single nodes), [[edge coverage]] length-1, [[edge-pair coverage]] everything up to length 2. The self-loop earns real entries: [2,2] is a genuine edge, and [2,2,2] — the loop twice in a row — is a genuine edge-pair. Papers love pretending [2,2,2] isn't on the list — it is."
+    },
+    {
+      "t": "contrast",
+      "hint": "`if (c) S1; else S2;` is drawn above. **Tap the test set that achieves [[edge coverage]].**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1 },
+          { "id": "2", "x": 2, "y": 0 },
+          { "id": "3", "x": 2, "y": 2 },
+          { "id": "4", "x": 4, "y": 1 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "a": { "txt": "one run: c = true", "ok": false },
+      "b": { "txt": "two runs: c = true, then c = false", "ok": true },
+      "expl": "One c-true run walks 1→2→4 and never touches edge 1→3, so a whole exit of the decision goes untested. Forcing every edge forces every decision both ways — that is why edge coverage's classical twin is [[branch coverage]]."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each classical promise under the graph rulebook that **delivers it automatically**.",
+      "buckets": ["node coverage", "edge coverage"],
+      "items": [
+        { "txt": "every statement executes at least once", "k": 0 },
+        { "txt": "every decision takes both its exits", "k": 1 },
+        { "txt": "every basic block of code gets visited", "k": 0 },
+        { "txt": "the loop body runs on one test and is skipped on another", "k": 1 }
+      ],
+      "expl": "On a [[CFG]] the old names line up exactly: [[node coverage]] = [[statement coverage]], [[edge coverage]] = [[branch coverage]]. Decision nodes are the only ones with two exit arrows, so walking every edge is precisely taking every branch. Entering AND skipping a loop is just the guard's two exit edges again."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q12"],
+      "q": "Edge coverage on a CFG is equivalent to which of the following classical coverage criteria?",
+      "opts": [
+        "Loop coverage",
+        "Branch coverage",
+        "Decision coverage",
+        "Statement coverage"
+      ],
+      "ans": 1,
+      "hints": ["Edges out of a decision node ARE its branches."],
+      "expl": "Edge coverage forces both exits of every decision node — the classical name the course keys is **branch coverage**. 'Decision coverage' is the planted near-synonym: it belongs to the logic-criteria family, not to the graph translation. Statement coverage is [[node coverage]]'s twin one rung down, and loop coverage is about iteration counts, which edges never force."
+    },
+    {
+      "t": "story",
+      "title": "The top rung snaps",
+      "text": "The greediest rulebook — [[complete path coverage]], every single path from entry to exit — sounds like perfection. One `while` loop kills it.\n\nA loop lets a run go round 0 times, once, twice… every lap count is a *different* complete path, so the checklist never ends. No finite test suite can tick an infinite list. That is why CPC is called infeasible.\n\nBut notice the fine print: remove every loop and the list turns finite again. A CFG made only of if/else — [[acyclic]] — may have just a handful of complete paths. So CPC is *generally* infeasible, yet MAY be feasible for *some* CFGs. The exams grade that exact wording."
+    },
+    {
+      "t": "worked",
+      "h": "Count the complete paths",
+      "intro": "Fresh map: guard at node 7, loop body at 8, exit at 9. List every complete path from 6 to 9.",
+      "graph": {
+        "nodes": [
+          { "id": "6", "x": 0, "y": 0 },
+          { "id": "7", "x": 2, "y": 0 },
+          { "id": "8", "x": 4, "y": 0 },
+          { "id": "9", "x": 2, "y": 2 }
+        ],
+        "edges": ["6>7", "7>8", "8>7", "7>9"],
+        "start": "6",
+        "goal": "9"
+      },
+      "steps": [
+        {
+          "prompt": "The zero-lap path — skip the loop entirely:",
+          "opts": ["[6, 7, 9]", "[6, 7, 8, 9]"],
+          "ans": 0,
+          "reveal": "6→7→9 skips the body. No edge 8→9 exists — the only way out of the body is back through the guard 7."
+        },
+        {
+          "prompt": "Exactly one lap round the body:",
+          "opts": ["[6, 7, 8, 7, 9]", "[6, 7, 8, 8, 9]"],
+          "ans": 0,
+          "reveal": "Body, then back through the guard, then exit. Every lap threads …8→7… before it can leave."
+        },
+        {
+          "prompt": "Two laps, three laps… the complete-path checklist:",
+          "opts": ["never ends — one new path per lap count", "stops at 10 paths"],
+          "ans": 0,
+          "reveal": "Each lap count is a brand-new complete path, so the requirement set is infinite — no finite suite can finish it. That is why [[complete path coverage]] is called infeasible."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "No loop anywhere on this map. **Is [[complete path coverage]] feasible here?**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1 },
+          { "id": "2", "x": 2, "y": 0 },
+          { "id": "3", "x": 2, "y": 2 },
+          { "id": "4", "x": 4, "y": 1 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "a": { "txt": "feasible", "ok": true },
+      "b": { "txt": "infeasible", "ok": false },
+      "expl": "Exactly two complete paths exist — [1,2,4] and [1,3,4] — a checklist you can finish. Branches only multiply paths finitely; loops are what make the list infinite. So CPC MAY be feasible for some CFGs: the [[acyclic]] ones."
+    },
+    {
+      "t": "chunks",
+      "hint": "A classmate's revision note. **Tap the words that make it false.**",
+      "chunks": [
+        { "txt": "Complete path coverage", "ok": false },
+        { "txt": "is always", "ok": true },
+        { "txt": "infeasible", "ok": false }
+      ],
+      "expl": "Loopy CFGs → infinite checklist, infeasible; loop-free CFGs → finite, feasible — so 'always' overclaims and sinks the sentence. Papers grade the quantifier: 'CPC may be feasible for SOME CFGs' is true, while 'always infeasible' and 'always feasible' are both false."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 6 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q28"],
+      "q": "Complete path coverage on a CFG becomes infeasible due to which of the following reasons?",
+      "opts": [
+        "Due to presence of multiple branches",
+        "Due to presence of multiple terminal nodes",
+        "Due to presence of loops",
+        "Complete path coverage is always feasible"
+      ],
+      "ans": 2,
+      "hints": ["Which option creates an **infinite** checklist, not just a big one?"],
+      "expl": "One loop = a fresh complete path for every lap count — an infinite checklist no finite suite can finish. 'Multiple branches' is the planted trap: 20 loop-free ifs give at most $2^{20}$ ≈ a million paths — enormous but finite, so feasible in principle. Multiple terminal nodes merely split a finite list into groups."
+    },
+    {
+      "t": "story",
+      "title": "Long, but never rambling",
+      "text": "We still want loops tested — without demanding infinity. The trick: keep only the longest paths that never repeat themselves.\n\nA [[simple path]] repeats no node — with one mercy: the first and last node may match, so one full lap round a cycle still counts. A [[prime path]] is a simple path that is *maximal*: stretch it one step at either end and it stops being simple.\n\nSo a prime path can BE a cycle — but it can never carry a cycle buried inside it, because the buried lap would repeat a node mid-path. The result is a finite list that still forces loops to run. Next: learn to spot them, and see what [[edge-pair coverage]] demands at a [[self-loop]]."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each path from the map. **No node repeats — except first = last is allowed.**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0 },
+          { "id": "2", "x": 2, "y": 0 },
+          { "id": "3", "x": 4, "y": 0 },
+          { "id": "4", "x": 2, "y": 2 }
+        ],
+        "edges": ["1>2", "2>3", "3>2", "2>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "buckets": ["simple", "not simple"],
+      "items": [
+        { "txt": "[1, 2, 3]", "k": 0 },
+        { "txt": "[2, 3, 2]", "k": 0 },
+        { "txt": "[1, 2, 3, 2]", "k": 1 },
+        { "txt": "[3, 2, 3, 2]", "k": 1 },
+        { "txt": "[1, 2, 3, 2, 4]", "k": 1 },
+        { "txt": "[3, 2, 4]", "k": 0 }
+      ],
+      "expl": "[2,3,2] closes back onto its own start — one full lap, still a [[simple path]]. [1,2,3,2] and [3,2,3,2] repeat a node with different ends, so they ramble — not simple. And [1,2,3,2,4]: not simple, yet a perfectly legal [[test path]] — runs may ramble, simple paths may not."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every [[prime path]]** — the maximal simple paths of this map.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0 },
+          { "id": "2", "x": 2, "y": 0 },
+          { "id": "3", "x": 4, "y": 0 },
+          { "id": "4", "x": 2, "y": 2 }
+        ],
+        "edges": ["1>2", "2>3", "3>2", "2>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "items": [
+        { "txt": "[2, 3]", "ok": false },
+        { "txt": "[1, 2, 3]", "ok": true },
+        { "txt": "[3, 2, 3]", "ok": true },
+        { "txt": "[1, 2, 3, 2]", "ok": false },
+        { "txt": "[2, 3, 2]", "ok": true }
+      ],
+      "expl": "[2,3] is simple but sits inside [1,2,3] — not maximal, so not prime. A prime path may BE a cycle — [2,3,2] and [3,2,3] are both prime, each rotation counting separately — but it can never CONTAIN one: [1,2,3,2] repeats node 2 mid-path, so it isn't even simple. Maximal AND simple — both words must hold."
+    },
+    {
+      "t": "taps",
+      "hint": "[[edge-pair coverage]] demands every reachable path of length ≤ 2. **Tap everything on its list.**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 4, "y": 1 }
+        ],
+        "edges": ["1>2", "2>2", "2>3"],
+        "start": "1",
+        "goal": "3"
+      },
+      "items": [
+        { "txt": "[2, 2]", "ok": true },
+        { "txt": "[2, 2, 2]", "ok": true },
+        { "txt": "[1, 2, 3]", "ok": true },
+        { "txt": "[1, 2, 2, 3]", "ok": false },
+        { "txt": "[2, 2, 2, 2]", "ok": false }
+      ],
+      "expl": "'Up to length 2' keeps every edge and every pair: the [[self-loop]] edge [2,2] and the double-lap pair [2,2,2] are both on EPC's list. 'EPC does not require self-loops to be visited' is a paper's planted false statement. [1,2,2,3] and [2,2,2,2] have length 3 — beyond the list."
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange the cheap-coverage recipe**: test paths for node and edge coverage, via BFS.",
+      "items": [
+        "Run [[BFS]] from the initial node",
+        "Record the tree path that first reaches each node and edge",
+        "Extend each recorded path onward to a final node",
+        "Collect the finished paths — node and edge coverage achieved"
+      ],
+      "expl": "A small tweak to [[BFS]] hands you test paths for node AND edge coverage, because those criteria need each thing visited just once. [[prime path]]s are different: BFS never goes round a cycle twice, so enumerating primes needs its own extend-and-prune search."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q8"],
+      "q": "Judge each statement about structural graph coverage criteria:\ni) Prime paths are maximal simple paths.\nii) Edge-pair coverage does not require self-loops to be visited.\niii) Test paths to achieve node and edge coverage can be obtained by simple modifications to the BFS algorithm over graphs.",
+      "opts": [
+        "Statement i) and iii) are correct. Statement ii) is incorrect.",
+        "Statement i) is correct. Statement ii) and iii) are incorrect.",
+        "Statement ii) and iii) are correct. Statement i) is incorrect.",
+        "Statement i) and ii) are correct. Statement iii) is incorrect."
+      ],
+      "ans": 0,
+      "hints": ["EPC's list is every path of length ≤ 2 — is the self-loop edge [n,n] on it?"],
+      "expl": "i) 'Maximal simple path' IS the definition of a prime path — true. ii) EPC lists every path of length ≤ 2: the self-loop edge [n,n] and the pair [n,n,n] are on the list, so it DOES require self-loops — false. iii) A tweaked [[BFS]] reaches every node and edge once, which is all node and edge coverage need — true."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q197"],
+      "q": "Judge each statement about structural graph coverage criteria:\ni) A test path always begins with the initial vertex and ends in the final vertex.\nii) A prime path may contain cycles within it as a subpath.\niii) Complete path coverage may be feasible for some CFGs.",
+      "opts": [
+        "Statement i) and iii) are correct. Statement ii) is incorrect.",
+        "Statement i) is correct. Statement ii) and iii) are incorrect.",
+        "Statement ii) and iii) are correct. Statement i) is incorrect.",
+        "Statement i) and ii) are correct. Statement iii) is incorrect."
+      ],
+      "ans": 0,
+      "hints": ["A cycle INSIDE a path repeats a node mid-path — still simple?"],
+      "expl": "i) Initial vertex to final vertex is the definition of a [[test path]] — true. ii) A prime path is simple, and a cycle sitting inside it would repeat a node mid-path — it may BE a cycle, never carry one inside — false. iii) [[acyclic]] CFGs have finitely many complete paths, so CPC may be feasible for some — true."
+    },
+    {
+      "t": "story",
+      "title": "Pay once at the top",
+      "text": "Why chase prime paths at all? Because of [[subsumption]]: criterion A subsumes B when any test set satisfying A automatically satisfies B. Pay at the top, and the lower rungs come free.\n\nTour every prime path and every node and edge gets visited on the way, since each sits inside some prime path. Even [[All-Uses]] — the data-flow rulebook demanding a run from each place a variable is written to each place it is read — rides free, because those [[du-path]]s are simple too.\n\nBut the net only holds SIMPLE paths. One requirement you'd swear is weaker slips straight through it — and a tiny [[self-loop]] is about to show you the hole."
+    },
+    {
+      "t": "worked",
+      "h": "The gap in the net",
+      "intro": "Prime path coverage looks stronger than edge-pair coverage. Watch a self-loop break that claim.",
+      "graph": {
+        "nodes": [
+          { "id": "5", "x": 0, "y": 1 },
+          { "id": "6", "x": 2, "y": 1 },
+          { "id": "7", "x": 4, "y": 1 }
+        ],
+        "edges": ["5>6", "6>6", "6>7"],
+        "start": "5",
+        "goal": "7"
+      },
+      "steps": [
+        {
+          "prompt": "[6, 6, 6] — simple or not?",
+          "opts": ["not simple — node 6 appears three times", "simple — it starts and ends at 6"],
+          "ans": 0,
+          "reveal": "The mercy covers ONE repeat: the two ends. [6,6] is simple; [6,6,6] has an extra middle 6 — not simple, so it can never be prime."
+        },
+        {
+          "prompt": "So the prime paths of this map are:",
+          "opts": ["[5, 6, 7] and [6, 6]", "[5, 6, 7] and [6, 6, 6]"],
+          "ans": 0,
+          "reveal": "[5,6,6] and [6,6,7] repeat 6 with different ends — not simple. Only [5,6,7] and the one-lap cycle [6,6] are maximal simple paths."
+        },
+        {
+          "prompt": "One test path [5, 6, 6, 7] — does it tour both prime paths?",
+          "opts": ["yes — PPC satisfied by one run", "no — it repeats node 6"],
+          "ans": 0,
+          "reveal": "Test paths may repeat; touring just means containing the prime path as a subpath. One run, PPC done."
+        },
+        {
+          "prompt": "Edge-pair [6, 6, 6] under that same run:",
+          "opts": ["missed — the loop ran once, never twice in a row", "covered — the loop was taken"],
+          "ans": 0,
+          "reveal": "PPC satisfied, EPC violated: prime path coverage does NOT subsume edge-pair coverage. This three-node map is the exam's favourite counterexample."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Your suite tours every prime path. **Sort what comes free from what escapes.**",
+      "buckets": ["guaranteed free by PPC", "escapes PPC"],
+      "items": [
+        { "txt": "node coverage", "k": 0 },
+        { "txt": "edge coverage", "k": 0 },
+        { "txt": "edge-pair coverage", "k": 1 },
+        { "txt": "All-Uses coverage", "k": 0 },
+        { "txt": "complete path coverage", "k": 1 }
+      ],
+      "expl": "Nodes, edges and [[du-path]]s are all simple, and every simple path sits inside some prime path — toured free. [[edge-pair coverage]] escapes through the self-loop: EPC demands [n,n,n], which is not simple, so no prime path carries it. [[complete path coverage]]'s arrow points the other way — CPC subsumes PPC. Two escapees, and the papers test both."
+    },
+    {
+      "t": "contrast",
+      "hint": "Top of the ladder. **Tap the criterion that subsumes the other.**",
+      "a": { "txt": "complete path coverage", "ok": true },
+      "b": { "txt": "prime path coverage", "ok": false },
+      "expl": "Touring EVERY path certainly tours every prime path, so CPC subsumes PPC — never the reverse. On the exam's MSQ, 'PPC subsumes complete path coverage' is the arrow-flipped bait. Above PPC only CPC remains, and it is usually infeasible anyway."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q192"],
+      "q": "Judge each statement:\ni) Prime path coverage subsumes node and edge coverage.\nii) Prime path coverage does not subsume edge-pair coverage.",
+      "opts": [
+        "Statement i) is correct and Statement ii) is incorrect.",
+        "Statement ii) is correct and Statement i) is incorrect.",
+        "Both statements are incorrect.",
+        "Both statements are correct."
+      ],
+      "ans": 3,
+      "hints": ["Statement ii) SAYS 'does not' — recall the self-loop's [n,n,n]."],
+      "expl": "i) Every node and edge lies on some prime path (extend it maximally), so touring all primes visits them all — true. ii) The self-loop gap: EPC demands [2,2,2], which is not simple, so no prime path forces the double lap — PPC really does NOT subsume EPC — also true. Both statements stand.",
+      "why": {
+        "q": "Quick why-check — PPC misses edge-pair coverage because:",
+        "opts": [
+          "[n,n,n] is not simple, so it lies on no prime path",
+          "prime paths are always shorter than edge-pairs"
+        ],
+        "ans": 0,
+        "txt": "Exactly — at a self-loop EPC demands a non-simple path, and PPC's net holds only simple ones."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q7"],
+      "q": "Judge each statement about structural graph coverage criteria:\ni) Prime path coverage always subsumes edge-pair coverage.\nii) A prime path is also a simple path.\niii) Complete path coverage may be feasible for some CFGs.",
+      "opts": [
+        "Statement i) and iii) are correct. Statement ii) is incorrect.",
+        "Statement ii) and iii) are correct. Statement i) is incorrect.",
+        "Statement i) and ii) are correct. Statement iii) is incorrect.",
+        "Statement i) is correct. Statement ii) and iii) are incorrect."
+      ],
+      "ans": 1,
+      "hints": ["'Always' — does the self-loop counterexample let that survive?"],
+      "expl": "i) 'Always' fails at a self-loop: [n,n,n] is EPC's demand but lies on no prime path, so PPC does not subsume EPC — incorrect. ii) Prime = maximal SIMPLE path, so every prime path is simple by definition — correct. iii) Loop-free CFGs keep the complete-path list finite — correct. Same statement-combo recipe as 2025-Sep and 2026-Jan, reshuffled."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q14"],
+      "q": "Prime path coverage subsumes which of the following coverage criteria for control and data flow graphs? (select all that apply)",
+      "opts": [
+        "Edge-pair coverage",
+        "All Uses Coverage",
+        "Edge coverage",
+        "Complete path coverage"
+      ],
+      "ans": [1, 2],
+      "hints": [
+        "Simple paths ride free — which option demands a NON-simple path?",
+        "Arrow direction: does PPC sit above or below complete path coverage?"
+      ],
+      "expl": "Edges and [[du-path]]s are simple, and every simple path extends to a prime path — so PPC delivers edge coverage and All-Uses free. Edge-pair escapes via the self-loop's [n,n,n], and complete path coverage subsumes PPC, not the reverse. **Partial marking**: a missed correct or an extra wrong both cost — pick exactly these two."
+    }
+  ]
+}

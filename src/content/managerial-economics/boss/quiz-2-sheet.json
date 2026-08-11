@@ -1,0 +1,131 @@
+{
+  "title": "ME Quiz-2 — Boss Night-Before Sheet",
+  "sub": "Twelve lessons, every trap priced with its value — read the ask's polarity before you compute anything.",
+  "sections": [
+    {
+      "h": "Ordinal utility & monotonic transformations",
+      "items": [
+        { "k": "anchor", "txt": "Monotonic relabel (×5, +10, U² on positives): **rank-facts survive** — curve shapes and membership, MRS, the chosen bundle. Only the labels on curves change." },
+        { "k": "trap", "txt": "**MU changes** — scaled by f′(U): the ×5 test sends MU 2 → 10. MRS = MU_x ÷ MU_y **survives**: the stretch cancels top and bottom (10/20 = 1/2)." },
+        { "k": "convention", "txt": "Quasi-linear = v(x) + y: **linear in exactly ONE good** — 'non-linear in both' (2025-Jan) and 'linear in both' (2026-Jan) are BOTH False; ax + by = perfect substitutes." },
+        { "k": "anchor", "txt": "Quasi-linear ⇒ **marginal utility of income constant** — every spare ₹ flows to the + y term and buys exactly 1 util, rich or poor. Keyed True." },
+        { "k": "trap", "txt": "2024 compounds: Jan asks 'correct' → **All of these**; May asks 'incorrect' → the MU line with 'not' bolted on. Polarity first, options second." }
+      ]
+    },
+    {
+      "h": "Corner solutions (U = xy + 10x)",
+      "items": [
+        { "k": "formula", "txt": "**MU_x = y + 10, MU_y = x** — the partner stays behind. MU_y holds no y ⇒ 'MU of y independent of y' is TRUE; 'independent of x' is a different letter-hunt." },
+        { "k": "trap", "txt": "2025-Jan re-pairs the statements ('of x' vs 'of y') → key flips to **Both**. Same function, mutated wording — match options by text." },
+        { "k": "recipe", "txt": "Tangency first: (y + 10)/x = 1/2 + budget forces **y = −2.5** — infeasible ⇒ corner. Never box a negative quantity as an answer." },
+        { "k": "anchor", "txt": "Bang per buck picks the corner: food (y + 10)/1 ≥ 10 beats clothing x/2 ≤ 5 everywhere → **x* = 10, y* = 0** (5 = half-split reflex; 2.5 = 10/4)." },
+        { "k": "trap", "txt": "2025-Jan swaps 'corner point' for 'lies on Y-axis': (10, 0) sits on the **X-axis**, so every listed claim dies → key **None**." }
+      ]
+    },
+    {
+      "h": "Interior tangency — 2026's flip (Anita)",
+      "items": [
+        { "k": "trap", "txt": "U = FC + F: MU_F = C + 1, MU_C = F — **each moves with the OTHER good → 'None'**; the 2025 cousin (xy + 10x, re-paired) keyed 'Both'. FC entangles; the lone +F is not quasi-linear." },
+        { "k": "recipe", "txt": "Interior recipe: MRS(F for C) = MU_F/MU_C = p_F/p_C → budget → **door check: both quantities > 0**. Anita: F* = **12**, C* = **5**, U = **72**." },
+        { "k": "anchor", "txt": "2026 turned the corner block INTERIOR: the **tangency option is TRUE**. Corner vs interior lives in the data — pattern-matchers paid all six marks." },
+        { "k": "convention", "txt": "MRS at any interior optimum = the price ratio, read off the price tags: **0.5** here; the reciprocal 2 is the planted direction error ('of F for C' puts F on top)." }
+      ]
+    },
+    {
+      "h": "Awareness, elasticity & incidence dials",
+      "items": [
+        { "k": "convention", "txt": "Awareness nests: **TOM ≤ unaided ≤ total** — stricter question, smaller %. 'TOM ≥ unaided' keyed False; 'total ≥ unaided' True." },
+        { "k": "recipe", "txt": "Firm vs market |E|: alone, own slope only (−100 → 100 × 300/9700 ≈ **3.09**); both fares together, slopes nearly cancel (−2 → **0.031**). Say what was held fixed." },
+        { "k": "formula", "txt": "Buyers' share of a quantity tax = **e_s ÷ (e_s + |e_d|)** — the OTHER side's elasticity on top. Rises with e_s, falls with |e_d|." },
+        { "k": "anchor", "txt": "Dial stops: e_s = 0 → sellers pay ALL (share 0); |e_d| = 0 → buyers pay ALL (share 1). **The trapped side pays.**" },
+        { "k": "trap", "txt": "2024 compounds flip the dial directions: Jan (LESS-elastic supply + MORE-elastic demand) → **None**; May (MORE + LESS) → **Both**. Verdict each limb alone." }
+      ]
+    },
+    {
+      "h": "Tax wedge (cigarettes & the 2026 market)",
+      "items": [
+        { "k": "recipe", "txt": "No policy: equate the price lines — cigarettes settle at **(Q*, P*) = (7, 3)**. Tax t: **PB − PS = t**, each side on its OWN curve at one Q: 10 − Q = (Q − 4) + t." },
+        { "k": "anchor", "txt": "₹1 tax → 6.5 / PB 3.5 / PS 2.5; ₹2 → 6 / 4 / 2. **Audit: gap = t, Q fell**, price moves sum to the tax (±0.50 each at equal slopes)." },
+        { "k": "trap", "txt": "'Tax on producers' (2026) changes NOTHING: Ps = Pd − 6 → Qt = **4 M**, **PB = 12** (the 14 = 8 + full \\$6 pass-through bait), PS = 6. The steeper side eats more (\\$4 of \\$6 on buyers)." },
+        { "k": "convention", "txt": "Kinked supply (Qs = 0 below \\$2): after every solve, **branch-check Ps ≥ 2** — a big enough tax genuinely closes the market." }
+      ]
+    },
+    {
+      "h": "Subsidy wedge — the government acts weird",
+      "items": [
+        { "k": "formula", "txt": "Subsidy flips the wedge: **P_S = P_B + s** and trade GROWS. Writing − s rebuilds the tax — the most-paid-for sign error in the family." },
+        { "k": "anchor", "txt": "Cigarettes ₹1: Q **7.5**, PB **2.5**, PS **3.5** — the tax answers with the price labels swapped; ₹2: **8 / 2 / 4**. Gap check: PS − PB = s." },
+        { "k": "anchor", "txt": "2026 \\$3: Q 6 → **7**, PB 8 → **6**, PS **9** — buyers pocket \\$2 of the \\$3: **the steeper (less elastic) side captures more**, whoever the cheque names." },
+        { "k": "trap", "txt": "Outlay = s × **post-subsidy Q**, written in the ask's bracket: ₹2 × 8k = **16,000 RUPEES** (naked 16 loses the mark; 14,000 pays the dead Q = 7); 2026: 3 × 7 = **21 million** (18 = dead Q)." }
+      ]
+    },
+    {
+      "h": "Price controls & the welfare ledger",
+      "items": [
+        { "k": "recipe", "txt": "Binding check (ceiling below / floor above P* = \\$8), then the **short side trades: min(Qd, Qs)** at the control price — 4 units under both 2024 controls." },
+        { "k": "anchor", "txt": "\\$6 ceiling: Qd 7, Qs 4 → shortage **3** (2 = measured against the dead Q* = 6). \\$12 floor: excess supply **6** (10 − 4, both read AT \\$12)." },
+        { "k": "formula", "txt": "Areas stand on **traded units only**: ceiling CS = ½(14 + 6)×4 = **40**, PS = ½·4·4 = **8**; floor CS = ½·4·8 = **16**, PS = ½(10 + 6)×4 = **32**." },
+        { "k": "trap", "txt": "DWL spans **Q_traded → Q\\*** — ½·2·6 = **6** under BOTH controls; stretching across the shortage/excess manufactures 9 and 18. Ledger law: ΔCS + ΔPS + DWL = 0." },
+        { "k": "anchor", "txt": "Exam-intel: 2024-Jan printed no key for its DWL — **6** stands verified by ledger, triangle and mirror routes." }
+      ]
+    },
+    {
+      "h": "Competitive firm (MC = 3 + 2q, P = 9)",
+      "items": [
+        { "k": "recipe", "txt": "Price-taker: MR = P, so **set P = MC**: 9 = 3 + 2q → **q* = 3** (dropping the intercept solves 9 = 2q and lands near the 4/5 options)." },
+        { "k": "formula", "txt": "PS triangle = **½ × q* × (P − MC(0))** = ½·3·6 = **9** — the height lives at the START; the final gap is 0. Cross-route: TR − VC = 27 − 18." },
+        { "k": "trap", "txt": "The planted **6 = PS − FC = profit, a different question** — producer surplus never charges fixed cost; profit = PS − FC comes one subtraction later." },
+        { "k": "anchor", "txt": "Verdict: PS 9 > FC 3 → **positive economic profit** — 'zero profit' is the long-run slogan, not this snapshot. 2025-May's AVC/MC data clash: EVERY reading still says positive." }
+      ]
+    },
+    {
+      "h": "Monopoly (Q = 53 − P, MC = 5)",
+      "items": [
+        { "k": "formula", "txt": "MR from straight-line demand: **same intercept, twice the slope** (P = 53 − Q → MR = 53 − 2Q). MR < P always; stop at MR = MC." },
+        { "k": "recipe", "txt": "The full run: 53 − 2Q = 5 → **Q* = 24**; price off the DEMAND curve → **P* = 29** (5 = the read-off-MR trap); profit (29 − 5) × 24 = **576** (696 = revenue alone)." },
+        { "k": "anchor", "txt": "Linear demand + flat MC ⇒ monopoly output = **half** the competitive (24 vs 48). 26.5 = forgot to double the slope." },
+        { "k": "trap", "txt": "**Elastic region only**: MR = P(1 − 1/|e|) > 0 needs |e| > 1 — 'always produces in the INELASTIC region' keyed False in two papers." },
+        { "k": "convention", "txt": "Natural monopoly is a **cost fact** — one network ₹110 beats two at ₹180 — never a licence to price; keyed True as a definition." }
+      ]
+    },
+    {
+      "h": "Pricing power (Ageless, |e| = 1.25, MC = $1)",
+      "items": [
+        { "k": "formula", "txt": "Markup rule: **P = MC × |e|/(|e| − 1)** = 1 × 1.25/0.25 = **\\$5** — five times cost because demand is barely elastic. Lerner check: (P − MC)/P = 1/|e| = 0.8." },
+        { "k": "trap", "txt": "The \\$1.5 bn R&D is **sunk** — in neither MR nor MC, so it can never move the price; \\$1 is the competitive P = MC reflex, \\$1.25 = MC × |e| is a formula that doesn't exist." },
+        { "k": "anchor", "txt": "Patent-expiry chain: substitutes flood in → |e_d| rises → markup 1/|e| shrinks → price slides toward MC. Keyed 'Both' beside the sunk-cost line, twice." },
+        { "k": "trap", "txt": "Peak-load flip: 'makes consumers **better** off' (2024-Jan → **Both**) vs '**worse** off' (2024-May → **I only**). Read statement II letter by letter." }
+      ]
+    },
+    {
+      "h": "Game theory: dominance & Nash",
+      "items": [
+        { "k": "formula", "txt": "Weak dominance = never worse in ANY column + **strictly better somewhere** (ties allowed); strict needs a strict win in EVERY column — one tie kills it." },
+        { "k": "anchor", "txt": "T/M/B board (1,0 / 2,0 / 2,1): M wd T **True** (three papers, word-identical), B wd M **True**, M wd B **False** (0 < 1 at R), B STRICTLY dom M **False** (the 2 = 2 tie)." },
+        { "k": "recipe", "txt": "4×4 Airbus: the \\$8.5 row beats every row in every column (95 > 91 is the squeaker) → **3 strategies dominated**; pin \\$8.5, Boeing best-replies 229 → **(\\$8.5, \\$12.5)**." },
+        { "k": "trap", "txt": "Weak ties forbid deletion: the coordination game keys **Both (D, R) and (U, L)** — the tied (1,1) cell survives the unilateral-deviation test. Test all four cells." }
+      ]
+    },
+    {
+      "h": "Monopsony: the single buyer's mark-down",
+      "items": [
+        { "k": "formula", "txt": "MFC from a linear supply: wage bill (a + bn)n → **intercept stays, slope doubles** (1000 + 75n → 1000 + 150n)." },
+        { "k": "recipe", "txt": "Quantity from **MRP = MFC**, wage from **SUPPLY at n***: TAs 29000 = 275n → **105**, W = 1000 + 75(105) = **8875** (word-identical in three papers); nurses **100**, W = **13000**." },
+        { "k": "trap", "txt": "The wage never comes off MRP (**16875**) or MFC (**16750**) — that gap is monopsonistic exploitation; the competitive benchmark (145, 11875) shows under-hire AND under-pay." },
+        { "k": "trap", "txt": "2026 units: MRP = 10 × 5 = 50 flat; 50 = 2 + 4L → L = 12 **thousand hours** → type **12000** (the raw 12 costs 2 marks); w* = 2 + 2(12) = **26** per hour — no ×1000 on the wage." }
+      ]
+    },
+    {
+      "h": "Convention flips — read the stem first",
+      "items": [
+        { "k": "convention", "txt": "One word flips keys: 'correct'/'incorrect', 'changes'/'does not change', peak-load 'better'/'worse', monopolist 'elastic'/'inelastic' region. **Re-derive; never recall a letter.**" },
+        { "k": "convention", "txt": "Option lists mutate between sittings: 'corner point' → 'lies on Y-axis' flips the key to **None**; the MU statements re-pair (one-true → Both); Anita flips corner to interior. **Match by text.**" },
+        { "k": "convention", "txt": "Wedges: tax **PB − PS = t** (Q falls); subsidy **PS = PB + s** (Q grows); 'collected from producers/buyers' changes nothing — the curves decide incidence." },
+        { "k": "convention", "txt": "Government bills pay on the **post-policy quantity**, converted at the ask's bracket: **16,000 rupees** (not 16), **21 million** (not the dead-Q 18)." },
+        { "k": "convention", "txt": "Surplus areas stand on **traded units only**; every DWL triangle ends at Q* — never across the shortage or the unsold pile." },
+        { "k": "convention", "txt": "Units are load-bearing: Q 'in thousands' keys accept 7 or 7000; L 'in thousands of hours' demands **12000** when the ask says hours — but the per-hour wage stays 26." },
+        { "k": "trap", "txt": "Dominance is pairwise and directional: M-beats-T proves nothing about M-vs-B, and one tie anywhere kills 'strict'. Every pair gets its own two-column test." }
+      ]
+    }
+  ]
+}

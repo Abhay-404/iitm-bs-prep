@@ -1,0 +1,324 @@
+{
+  "id": "me-q1-cost-algebra",
+  "title": "One cost line, four answers",
+  "sub": "FC split · AFC · MC · AVC · ATC check",
+  "marks": "2–3 marks/sitting · asked in all 5 papers",
+  "glyph": "₹",
+  "appearances": 13,
+  "terms": ["TC", "FC", "VC", "AFC", "AVC", "ATC", "MC"],
+  "gloss": {
+    "TC": ["TC — TOTAL COST: everything the firm spends at output q", "The whole bill, written as a formula in q: fixed part + variable part."],
+    "FC": ["FC — FIXED COST: the constant term of TC", "What must be paid even at q = 0 — rent, licences, EMIs. Never moves with output."],
+    "VC": ["VC — VARIABLE COST: every term of TC that carries q", "The part of the bill that grows with output — zero when nothing is produced."],
+    "AFC": ["AFC = FC ÷ q — AVERAGE FIXED COST", "The fixed lump spread per unit. It only ever falls as q rises."],
+    "AVC": ["AVC = VC ÷ q — AVERAGE VARIABLE COST", "Variable cost per unit. Dividing by q drops each power by one — no doubling."],
+    "ATC": ["ATC = TC ÷ q = AFC + AVC — AVERAGE TOTAL COST", "The whole bill per unit — the exam's favourite wrong answer to AFC and AVC questions."],
+    "MC": ["MC = dTC/dq — MARGINAL COST: the cost of ONE more unit", "The slope of TC: constants die, a plain q keeps its coefficient, q² doubles into 2q."]
+  },
+  "scenarios": {
+    "LIN": "The short-run cost function of a company is **TC = 200 + 55q**, where TC is total cost and q is the quantity of output.",
+    "J25B": "A company's short-run total cost function: **TC = 200 + 50q + q²**, where q is units of output. (Cost function restated from the paper.)",
+    "M25B": "A company's short-run total cost function: **TC = 300 + 50q + q²**, where q is units of output. (Cost function restated from the paper.)",
+    "M26B": "The short-run cost function of a company: **TC = 300 + 25Q + 2Q²**, where Q is the number of units produced."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The bill that won't switch off",
+      "text": "Ravi shuts his chai cart for a day. No milk bought, no gas burned — yet the month's **rent still arrives**.\n\nEvery firm's bill splits this way. Write total cost as a formula in output q — say [[TC]] = 90 + 35q — and the split is visible: the constant 90 is [[FC]], the fixed cost, exactly what TC equals at q = 0. Everything glued to q — here 35q — is [[VC]], the variable cost: zero when shut, growing with every glass.\n\nAnd since each glass adds the same ₹35, the variable cost *per glass* — [[AVC]], VC ÷ q — is simply 35, at any output.\n\nThe papers hand you one TC line and pay a mark for every number you can read off it. This chapter is that reading skill."
+    },
+    {
+      "t": "chunks",
+      "hint": "New stall, curvier bill: TC = 180 + 40q + 3q². It shuts for a day, so q = 0. **Tap what still gets paid.**",
+      "pre": "TC =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "180", "ok": true },
+        { "txt": "+ 40q", "ok": false },
+        { "txt": "+ 3q²", "ok": false }
+      ],
+      "expl": "Set q = 0: 40q and 3q² vanish, **180** survives — that loner is [[FC]]. Everything glued to q is [[VC]] = 40q + 3q². Curvy or straight, the split is the same one move."
+    },
+    {
+      "t": "classify",
+      "hint": "Ravi's books, plus two formula pieces. Same test every time: **does it move when output moves?**",
+      "buckets": ["fixed", "variable"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🏪 stall rent — ₹3,000/mo", "k": 0 },
+        { "txt": "🥛 milk — ₹9 a glass", "k": 1 },
+        { "txt": "💳 EMI on the tea machine, same amount monthly", "k": 0 },
+        { "txt": "🧾 one-time food-safety licence", "k": 0 },
+        { "txt": "the 240 in TC = 240 + 14q", "k": 0 },
+        { "txt": "the 14q in TC = 240 + 14q", "k": 1 },
+        { "txt": "📦 disposable cups — one sleeve per 50 glasses", "k": 1 }
+      ],
+      "expl": "The EMI is the trap — owning the machine feels output-linked, but the cheque is identical whether he sells 0 or 500 glasses: fixed. Milk, cups and the 14q rise with every unit; rent, licence and the 240 never move. In a formula the test is even faster: no q, no variation."
+    },
+    {
+      "t": "worked",
+      "h": "One line, three answers",
+      "intro": "A fresh cart: TC = 130 + 45q, in rupees. Read everything off the one line:",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "FC =",
+          "opts": ["130", "45"],
+          "ans": 0,
+          "reveal": "The survivor at q = 0. The 45 belongs to each glass, not to the fixed pile."
+        },
+        {
+          "prompt": "AVC at q = 10 =",
+          "opts": ["45", "13"],
+          "ans": 0,
+          "reveal": "VC = 45q, so VC ÷ q = 45 at ANY output — the 10 was a decoy. (13 is 130/10: that's AFC, the wrong pile.)"
+        },
+        {
+          "prompt": "ATC — the WHOLE bill per glass, TC ÷ q — at q = 10 =",
+          "opts": ["58", "45"],
+          "ans": 0,
+          "reveal": "TC(10) = 580, so 580/10 = 58 — the fixed 130 sneaks back in as 13 per glass. AVC ≠ ATC: the papers live in that gap."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": [
+        "managerial-economics-quiz-1-2024-may-q172",
+        "managerial-economics-quiz-1-2026-jan-q20"
+      ],
+      "scenario": "LIN",
+      "q": "What is the company's fixed cost?",
+      "ans": 200,
+      "hints": ["set q = 0 — what survives?"],
+      "expl": "Kill q: TC(0) = **200**, the bill that survives zero output. 55 is the per-unit variable cost and 255 is TC at q = 1 — both planted slips. Word-identical in 2024-May and 2026-Jan."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": [
+        "managerial-economics-quiz-1-2024-may-q173",
+        "managerial-economics-quiz-1-2026-jan-q21"
+      ],
+      "scenario": "LIN",
+      "q": "If the company produced **100** units of goods, what would be its average variable cost?",
+      "ans": 55,
+      "hints": ["VC = 55q — divide it by q"],
+      "expl": "VC = 55q, so AVC = 55q/q = **55** — at 100 units or any units. **57** is the trap: that's ATC (5,700/100), the fixed cost smuggled back in per unit. On a straight-line bill AVC = MC = 55 everywhere.",
+      "why": {
+        "q": "Why didn't the '100 units' matter?",
+        "opts": ["VC is a straight line through zero, so per-unit VC is the same at every q", "because 100 is a round number"],
+        "ans": 0,
+        "txt": "exactly — 55q ÷ q = 55 no matter what q is. The number to watch is the coefficient, not the output."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Spreading the rent",
+      "text": "The stall's ₹180 rent never shrinks — but share it across more glasses and each glass carries less of it.\n\nThat per-glass share is [[AFC]], average fixed cost: FC ÷ q. Ten glasses: ₹18 each. A hundred and twenty: ₹1.50. It falls forever and never quite reaches zero — accountants call this *spreading the overhead*.\n\nEvery sitting asks for AFC, and every sitting the same wrong pile beckons: dividing the **whole** bill by q. That builds [[ATC]] — average *total* cost, a different animal that includes the variable spend. AFC divides the constant alone.\n\nSo the recipe is two reads: find the constant, divide by the asked output. Nothing else from the TC line is allowed in."
+    },
+    {
+      "t": "tablefill",
+      "hint": "The stall's rent is ₹180/mo — TC = 180 + 40q + 3q². **Fill in AFC as output grows.**",
+      "cols": ["q", "AFC = 180 ÷ q"],
+      "rows": [
+        ["10", "18"],
+        ["20", { "ans": 9 }],
+        ["40", { "ans": 4.5 }]
+      ],
+      "expl": "180/20 = 9 and 180/40 = 4.50 — the same lump spread thinner, so [[AFC]] only ever falls. Notice what never entered a cell: the 40q + 3q² part. Fixed only."
+    },
+    {
+      "t": "build",
+      "hint": "Build average fixed cost. **Tap chips to fill the blanks.**",
+      "pre": "[[AFC]] =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["FC", "TC", "VC", "q", "MC"],
+      "ans": ["FC", "q"],
+      "render": "math",
+      "expl": "AFC = FC ÷ q — the constant alone over output. Grab TC and you've built [[ATC]]; grab VC and you've built [[AVC]] — the papers plant both as answers."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q223"],
+      "scenario": "J25B",
+      "q": "What will be the average fixed cost if the company produces **100** units?",
+      "ans": 2,
+      "hints": ["only the constant is fixed", "200 ÷ 100"],
+      "expl": "AFC = FC/q = 200/100 = **2**. Divide the whole bill instead and you get ATC = 15,200/100 = 152 — the wrong-pile trap. The 50q + q² is variable; it never enters AFC."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q266"],
+      "scenario": "M25B",
+      "q": "What will be the average fixed cost if the company produces **50** units?",
+      "ans": 6,
+      "hints": ["same recipe: constant ÷ output"],
+      "expl": "300/50 = **6** — same recipe, new digits. 106 is the divide-TC trap (ATC = 5,300/50); dividing the variable pile instead builds AVC — also planted. AFC wants the constant alone."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q21"],
+      "scenario": "M26B",
+      "q": "What will be the average fixed cost if the company produces **100** units?",
+      "ans": 3,
+      "hints": ["the 25Q and 2Q² never enter AFC"],
+      "expl": "300/100 = **3**. Divide TC and you get ATC = 22,800/100 = 228; divide the variable part and you get 225 — both are planted wrong answers. Third board, same two reads: constant, then divide."
+    },
+    {
+      "t": "story",
+      "title": "What does the next glass cost?",
+      "text": "Rent is history; milk for the *next* glass is a decision. Firms live on that question — **what does one more unit cost?** — and its answer is [[MC]], marginal cost: the slope of the TC line, found by the derivative.\n\nThree rules run the machine. A constant **dies** — one more glass never changes the rent. A plain q term keeps its coefficient — that charge repeats every unit. And a square drops its power down to multiply: q² becomes 2q, so whatever coefficient sits on q² gets **doubled**.\n\nOne warning from the answer keys: they want the smooth derivative, not the unit-by-unit subtraction TC(q) − TC(q−1). The subtraction lands a rupee or two off — and gets marked wrong."
+    },
+    {
+      "t": "worked",
+      "h": "The derivative machine",
+      "intro": "The stall's bill again: TC = 180 + 40q + 3q². Feed it through, term by term:",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "the 180 becomes —",
+          "opts": ["0 — it dies", "180"],
+          "ans": 0,
+          "reveal": "One more glass changes nothing about the rent. Fixed cost never touches MC."
+        },
+        {
+          "prompt": "the 40q becomes —",
+          "opts": ["40", "40q"],
+          "ans": 0,
+          "reveal": "A plain q term keeps its coefficient: every extra glass adds this 40."
+        },
+        {
+          "prompt": "the 3q² becomes —",
+          "opts": ["6q", "3q"],
+          "ans": 0,
+          "reveal": "The power 2 drops down and multiplies the 3: 6q. The 2 comes DOWN — it never just disappears."
+        },
+        {
+          "prompt": "so MC at q = 12 =",
+          "opts": ["112", "76"],
+          "ans": 0,
+          "reveal": "40 + 6(12) = 112. 76 is 40 + 3(12) — the un-doubled impostor. Hold that thought."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student differentiates TC = 240 + 14q + 5q² for MC. **Tap the wrong line.**",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "MC = dTC/dq", "ok": false },
+        { "txt": "240 → 0", "ok": false },
+        { "txt": "14q → 14", "ok": false },
+        { "txt": "5q² → 5q", "ok": true }
+      ],
+      "expl": "5q² differentiates to **10q** — the power 2 multiplies the 5. Writing 5q is division's move (q²/q), not the derivative's. Every sitting plants exactly this un-doubled answer."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q224"],
+      "scenario": "J25B",
+      "q": "What is the marginal cost of the company at q = **25**?",
+      "ans": 100,
+      "hints": ["constant dies, q² doubles: MC = 50 + 2q"],
+      "expl": "MC = 50 + 2q → 50 + 50 = **100**. The 200 died; q² doubled into 2q. 50 forgets the q² term entirely, and 99 is the subtraction TC(25) − TC(24) — the key takes the derivative."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q267"],
+      "scenario": "M25B",
+      "q": "What is the marginal cost of the company at q = **50**?",
+      "ans": 150,
+      "hints": ["same machine, new point"],
+      "expl": "MC = 50 + 2q → 50 + 100 = **150** — same derivative, new point. 149 is the discrete step TC(50) − TC(49); 106 is ATC (5,300/50). Differentiate, then substitute."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q22"],
+      "scenario": "M26B",
+      "q": "What is the marginal cost of the company at Q = **25**?",
+      "ans": 125,
+      "hints": ["the 2 in 2Q² comes down: MC = 25 + 4Q"],
+      "expl": "MC = 25 + 4Q → 25 + 100 = **125**: the power 2 multiplies the coefficient 2, giving 4Q. Writing 25 + 2Q — the un-doubled impostor you already tapped — forgets that multiplication. 87 is ATC (2,175/25); 127 is the discrete step."
+    },
+    {
+      "t": "story",
+      "title": "Divide, then certify",
+      "text": "Last machine. On a curved bill the variable cost per unit is no longer one flat number — [[AVC]] = VC ÷ q must be computed: divide every variable term by q, and each power steps **down once**. q²/q = q, coefficient untouched — no doubling. Doubling is the derivative's move; division is gentler, and the exam pays a mark for knowing which is which.\n\nThen the free insurance: [[ATC]] = AFC + AVC, always. Work out the per-unit trio and the identity certifies all three in one line.\n\nOne more free read: wherever [[MC]] sits above AVC, the next unit costs more than the average so far — so the average is being pulled **upward**."
+    },
+    {
+      "t": "worked",
+      "h": "Divide, don't differentiate",
+      "intro": "Same stall: VC = 40q + 3q². Share the variable pile per glass:",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "(40q + 3q²) ÷ q =",
+          "opts": ["40 + 3q", "40 + 6q"],
+          "ans": 0,
+          "reveal": "Each power drops once: 40q/q = 40, 3q²/q = 3q. 40 + 6q is MC — the doubled twin."
+        },
+        {
+          "prompt": "AVC at q = 12 =",
+          "opts": ["76", "112"],
+          "ans": 0,
+          "reveal": "40 + 36 = 76. And 112 was MC at the same output — MC > AVC, so the average is being dragged up: AVC rising."
+        },
+        {
+          "prompt": "Certificate — AFC(12) = 15, AVC = 76, so ATC must be:",
+          "opts": ["91", "88"],
+          "ans": 0,
+          "reveal": "15 + 76 = 91, and directly: TC(12) = 180 + 480 + 432 = 1,092, 1,092/12 = 91 ✓. Three answers certified in one addition."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "VC = 20q + 4q². One of these is [[AVC]]. **Tap it.**",
+      "a": { "txt": "20 + 4q", "ok": true },
+      "b": { "txt": "20 + 8q", "ok": false },
+      "expl": "Dividing by q drops each power once and leaves coefficients alone: AVC = 20 + 4q. 20 + 8q is MC, the derivative's doubled twin. One move apart on paper, 2× apart in value — this is the fork the next three questions grade."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q225"],
+      "scenario": "J25B",
+      "q": "What is the average variable cost at q = **25**?",
+      "ans": 75,
+      "speed": true,
+      "expl": "(50q + q²)/q = 50 + q → **75**. 83 is ATC — the 200 left inside; 100 is MC. Certificate: AFC 8 + AVC 75 = 83 = ATC ✓."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q268"],
+      "scenario": "M25B",
+      "q": "What is the average variable cost at q = **50**?",
+      "ans": 100,
+      "speed": true,
+      "expl": "50 + q → **100** at q = 50. Certificate: AFC 6 + AVC 100 = 106 = ATC ✓. 150 is MC — division never doubles the coefficient."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q23"],
+      "scenario": "M26B",
+      "q": "What is the average variable cost at Q = **25**?",
+      "ans": 75,
+      "speed": true,
+      "expl": "(25Q + 2Q²)/Q = 25 + 2Q → **75**. Certificate: AFC 12 + AVC 75 = 87 = ATC ✓. MC = 125 sits well above 75 — the 4Q belongs to the derivative, never to AVC."
+    }
+  ]
+}

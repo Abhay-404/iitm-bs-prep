@@ -1,0 +1,500 @@
+{
+  "id": "dl-q1-backprop",
+  "title": "Backward: the chain rule earns its keep",
+  "sub": "ŷ−y shortcut · hidden-layer chain · fan-in sum · symmetry trap",
+  "marks": "19 marks bank-wide · asked in 4 of 5 papers",
+  "glyph": "⛓️",
+  "appearances": 7,
+  "terms": ["backpropagation", "chain rule", "error signal", "gradient", "sigmoid derivative"],
+  "gloss": {
+    "backpropagation": ["BACKPROPAGATION — the backward pass", "Start at the loss, walk backwards to each weight, multiplying the local slopes you pass on the way."],
+    "chain rule": ["CHAIN RULE — effects through a chain multiply", "When a change passes through several steps, multiply each step's effect to get the total effect."],
+    "error signal": ["ERROR SIGNAL — ŷ − y, prediction minus target", "The gradient sitting at an output: what the net said minus what it should have said."],
+    "gradient": ["GRADIENT — which way the loss tilts", "The slope of the loss with respect to one weight; descent moves the weight AGAINST it."],
+    "sigmoid derivative": ["SIGMOID DERIVATIVE — h(1−h)", "The sigmoid's slope, read off its own output h; at most 0.25, and near zero when h is near 0 or 1."],
+    "softmax": ["SOFTMAX — scores → probabilities", "Exponentiate each output score and divide by their total: positive numbers that sum to 1."],
+    "cross-entropy": ["CROSS-ENTROPY LOSS — −log(probability of the true class)", "Zero when the net is 100% sure and right; explodes as confidence in the truth drops."],
+    "sigmoid": ["SIGMOID σ — the 0-to-1 squasher", "σ(z) = 1/(1+e⁻ᶻ): any number becomes something strictly between 0 and 1; σ(0) = 0.5."],
+    "logit": ["LOGIT (pre-activation a) — the raw score", "The weighted sum a neuron computes BEFORE the squashing function (sigmoid or softmax) is applied."],
+    "one-hot": ["ONE-HOT LABEL — 1 at the true class, 0 elsewhere", "The target vector y: a single 1 marking the right answer, zeros everywhere else."],
+    "gradient descent": ["GRADIENT DESCENT — w ← w − η × gradient", "Nudge every weight a small step against its gradient; a zero gradient means that weight doesn't move."]
+  },
+  "scenarios": {
+    "NET113": "The paper's net: one input → **one** hidden [[sigmoid]] neuron → **3** [[softmax]] outputs, no biases. Givens: **W₁ = 1**, **x = 2**, **W₂ = (w₂₁₁, w₂₂₁, w₂₃₁) = (−1, 1, 2)**, [[one-hot]] label **y = (0, 1, 0)**. Earlier parts found **h₁ = σ(2) = 0.88** and **ŷ = (0.05, 0.28, 0.67)**. Sheet rule: consider up to **two digits after the decimal** for all calculations.",
+    "ZEROW2": "One hidden [[sigmoid]] layer, weights **W₁ random**; [[softmax]] output layer, weights **W₂ = all zeros**; biases zero. You train with stochastic [[gradient descent]] (SGD)."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call, before we start: a network answers 'which of 10 categories?' and picks the RIGHT one with 99% confidence. How big a lesson should it take from this example?",
+      "opts": ["Big — success! push harder the same way", "Tiny — almost nothing left to learn here"],
+      "ans": 1,
+      "expl": "Learning runs on the leftover error, and at 99%-sure-and-right there is almost none — the push is tiny. One 2026 question grades that exact number, and this lesson builds the machinery: how the error travels backwards to price a push for EVERY weight. If you said big, that instinct is what the next half hour replaces."
+    },
+    {
+      "t": "story",
+      "title": "The blame problem",
+      "text": "Training means nudging weights downhill on the loss — and for that, every weight needs its [[gradient]]: which way, how hard. A real network has thousands of weights; testing each one by nudging it would take thousands of forward passes per step. Hopeless.\n\nThe trick: the error flows BACKWARDS through the same wires the signal flowed forward. Each layer takes the blame arriving from above, multiplies in its own local slope, and passes the rest upstream. Total effect through a chain = the links multiplied. That is [[backpropagation]]: the [[chain rule]], organized.\n\nThis act: walk one chain backwards, link by link, and cash it in on a 4-mark paper question."
+    },
+    {
+      "t": "contrast",
+      "hint": "Milk up ₹1 at the dairy. Stall cost rises ₹2 per milk-rupee; menu price rises ₹3 per cost-rupee. **Tap the cup's rise.**",
+      "a": { "txt": "☕ up ₹5", "ok": false },
+      "b": { "txt": "☕ up ₹6", "ok": true },
+      "expl": "₹1 → ₹2 of cost → 2 × 3 = **₹6** on the menu: effects through a chain MULTIPLY — that's the [[chain rule]]. ₹5 is the adding trap: links never add, they multiply. [[backpropagation]] is this exact walk taken backwards through a network, one local slope per link."
+    },
+    {
+      "t": "worked",
+      "h": "Links of the chain",
+      "intro": "Fresh regression net, forward pass already done (drawn above): hidden sigmoids gave h₁ = 0.8 and h₂ = 0.5, linear output ŷ = 5h₁ − 2h₂ = 3, target y = 2, input x = −2. Loss L = ½(ŷ − y)² — now walk BACKWARDS from L to the x→h₁ weight w₁.",
+      "render": "math",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x=−2" },
+          { "id": "h1", "x": 2, "y": 0, "h": "h₁=0.8" },
+          { "id": "h2", "x": 2, "y": 2, "h": "h₂=0.5" },
+          { "id": "out", "x": 4, "y": 1, "h": "ŷ=3" }
+        ],
+        "edges": ["x>h1", "x>h2", "h1>out", "h2>out"]
+      },
+      "steps": [
+        {
+          "prompt": "First link, the loss itself. With the ½, dL/dŷ = —",
+          "opts": ["ŷ − y = 3 − 2 = 1", "2(ŷ − y) = 2"],
+          "ans": 0,
+          "reveal": "The ½ cancels the square's 2, leaving ŷ − y. No ½ printed in the stem? Then it IS 2(ŷ − y) — read the loss every time."
+        },
+        {
+          "prompt": "Next link: ŷ = 5h₁ − 2h₂, and the output is LINEAR — no squash. Through this link the h₁-path picks up a factor of —",
+          "opts": ["5 — just the wire's weight", "5 × ŷ(1 − ŷ)"],
+          "ans": 0,
+          "reveal": "A linear output adds no derivative factor — squash factors appear only where squashers sit."
+        },
+        {
+          "prompt": "Now cross the hidden sigmoid. Its local slope ∂h₁/∂a₁ = h₁(1 − h₁) = —",
+          "opts": ["0.8 × 0.2 = 0.16", "0.8"],
+          "ans": 0,
+          "reveal": "A sigmoid's slope reads off its own output: the [[sigmoid derivative]] h(1−h), never h alone. Every hidden sigmoid you cross multiplies one in."
+        },
+        {
+          "prompt": "Last link: a₁ = w₁x, so ∂a₁/∂w₁ = x = −2. Multiply the whole chain: 1 × 5 × 0.16 × (−2) = —",
+          "opts": ["−1.6", "+1.6"],
+          "ans": 0,
+          "reveal": "Four links — (ŷ−y) × output weight × h(1−h) × input — and the input's sign rides along."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Blame shrinks every time it crosses a sigmoid — by that unit's slope, the [[sigmoid derivative]] h(1−h). Compare the slopes:",
+      "a": "h(1−h) when h = 0.5",
+      "b": "h(1−h) when h = 0.99",
+      "ans": ">",
+      "expl": "0.5 × 0.5 = 0.25 versus 0.99 × 0.01 ≈ 0.01. The slope never beats 0.25, and a saturated unit (h near 0 or 1) passes back almost nothing. That shrink is why skipping — or keeping — the h(1−h) factor moves answers by whole factors of ten."
+    },
+    {
+      "t": "order",
+      "hint": "Same net as the worked example. **Arrange the backward walk** from the loss down to w₁.",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x=−2" },
+          { "id": "h1", "x": 2, "y": 0, "h": "h₁=0.8" },
+          { "id": "h2", "x": 2, "y": 2, "h": "h₂=0.5" },
+          { "id": "out", "x": 4, "y": 1, "h": "ŷ=3" }
+        ],
+        "edges": ["x>h1", "x>h2", "h1>out", "h2>out"]
+      },
+      "items": [
+        "Start at the loss: dL/dŷ = ŷ − y = 1",
+        "Cross the output wire: × w₃ = 5",
+        "Cross the hidden sigmoid: × h₁(1 − h₁) = 0.16",
+        "Land on w₁: × its input x = −2"
+      ],
+      "render": "text",
+      "expl": "The walk retraces the forward wiring in reverse — loss → output → hidden unit → weight — one local slope per link, product −1.6. h₂'s branch never appears: w₁ doesn't touch it. On longer chains, walking in wiring order is how you keep factors from going missing."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q47"],
+      "q": "Regression net: **one** input, **two** [[sigmoid]] hidden neurons, **linear** output ŷ = w₃h₁ + w₄h₂, loss L = ½(ŷ − y)², no biases. Given: w₁ = **1**, w₂ = **1**, w₃ = **8**, w₄ = **−4**, x = **−logₑ3**, y = **1 + 1/logₑ3**. The earlier part found h₁ = h₂ = **0.25** and ŷ = **1**. Enter the value of $\\partial L/\\partial w_1$.",
+      "ans": 1.5,
+      "hints": ["Four links: **(ŷ−y) × w₃ × h₁(1−h₁) × x**.", "(−1/ln 3) and (−ln 3) cancel to **+1**."],
+      "expl": "(ŷ − y) = 1 − (1 + 1/ln 3) = −1/ln 3; × w₃ = 8; × h₁(1−h₁) = 0.25 × 0.75 = 0.1875; × x = −ln 3 — the two log factors cancel to +1, leaving 8 × 0.1875 = **1.5**. Both the error and the input are negative, so the product is positive; the ugly givens were engineered to cancel. Skip the [[sigmoid derivative]] and you get 8; drop the input factor and you get −1.37; one lost sign gives −1.5."
+    },
+    {
+      "t": "story",
+      "title": "One subtraction",
+      "text": "Every backward walk starts at the output layer — and there, the exam hides a gift.\n\nFor [[softmax]] with [[cross-entropy]] loss, the first link ∂L/∂aₖ looks like it needs the whole messy softmax Jacobian. It doesn't. The log's derivative and the softmax's derivative cancel each other, and everything collapses to one line:\n\n$\\partial L/\\partial a_k = \\hat y_k - y_k$ — prediction minus target, one number per output. We derive it once, then it answers entire exam questions in a single subtraction.\n\nAnd the same collapse appears wherever cross-entropy meets its matching squasher — a sigmoid output too. Learn the subtraction; skip the Jacobian."
+    },
+    {
+      "t": "worked",
+      "h": "Derive it once",
+      "intro": "A 3-class [[softmax]] head predicted ŷ = (0.2, 0.7, 0.1); the true class is 2, so y = (0, 1, 0) and the [[cross-entropy]] loss reads L = −log ŷ₂. Find ∂L/∂a₂ — the first link — and watch the collapse.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Nudge the true class's [[logit]] a₂ up a little: ŷ₂ grows, so L = −log ŷ₂ goes —",
+          "opts": ["down — so the gradient must be negative", "up — any change adds loss"],
+          "ans": 0,
+          "reveal": "Raising the right class's score always helps; whatever we derive must come out negative here."
+        },
+        {
+          "prompt": "Rewrite: $L = -\\log \\hat y_2 = -a_2 + \\log(e^{a_1}+e^{a_2}+e^{a_3})$. The −a₂ term slopes −1; the log-sum term's slope w.r.t. a₂ is $e^{a_2}/\\sum_k e^{a_k}$, which is exactly —",
+          "opts": ["ŷ₂ — the softmax output itself", "y₂ — the label"],
+          "ans": 0,
+          "reveal": "So ∂L/∂a₂ = ŷ₂ − 1, and in general ∂L/∂aₖ = ŷₖ − yₖ: prediction minus target, no Jacobian."
+        },
+        {
+          "prompt": "Use it here: ∂L/∂a₂ = 0.7 − 1 = —",
+          "opts": ["−0.3", "+0.3"],
+          "ans": 0,
+          "reveal": "Negative, as step 1 predicted — descent subtracts, so a₂ gets pushed UP."
+        },
+        {
+          "prompt": "And at wrong class 1, where y₁ = 0: ∂L/∂a₁ = —",
+          "opts": ["0.2 − 0 = 0.2", "0.2 − 1 = −0.8"],
+          "ans": 0,
+          "reveal": "Wrong classes keep their ŷ (positive: push that logit down); only the true class subtracts 1."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "The [[error signal]] ŷ − y at six outputs. Same test each card: **negative or positive?**",
+      "buckets": ["negative", "positive"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "true class · ŷ = 0.60", "k": 0 },
+        { "txt": "wrong class · ŷ = 0.25", "k": 1 },
+        { "txt": "true class · ŷ = 0.95", "k": 0 },
+        { "txt": "wrong class · ŷ = 0.02", "k": 1 },
+        { "txt": "true class · ŷ = 0.10", "k": 0 },
+        { "txt": "wrong class · ŷ = 0.97", "k": 1 }
+      ],
+      "expl": "True class: subtract 1 — always negative, even 0.95 − 1 = −0.05, tiny but below zero. Wrong class: subtract 0 — always positive, even at ŷ = 0.02. Confidence sets the SIZE of the push, never its sign."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Softmax gave ŷ; the label y is [[one-hot]]. **Fill every ŷ − y.**",
+      "cols": ["class", "ŷ", "y", "ŷ − y"],
+      "rows": [
+        ["1", "0.05", "0", { "ans": 0.05 }],
+        ["2", "0.85", "1", { "ans": -0.15 }],
+        ["3", "0.10", "0", { "ans": 0.1 }]
+      ],
+      "expl": "Only row 2 subtracts a 1 — the [[one-hot]] label bites exactly once: 0.85 − 1 = −0.15; the wrong classes keep their ŷ as-is. Three logits, three subtractions, whole gradient vector done. Every output-layer question in the bank starts from this little table."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q17"],
+      "q": "A feedforward net sorts products into **10** categories from **50** features: hidden layer 1 (**64** [[sigmoid]] neurons), hidden layer 2 (**32** sigmoid neurons), [[softmax]] output, [[cross-entropy]] loss L = −log ŷ_l where l is the true class. On a training example the softmax gives the true class **ŷ_l = 0.99**. What is $\\partial \\mathcal{L}/\\partial a_{3,l}$, the gradient at the true class's [[logit]]? Enter the answer correct to two decimal places.",
+      "ans": -0.01,
+      "range": [-0.03, 0.01],
+      "hints": ["**Prediction minus target** at that logit — nothing else.", "y_l = 1 for the true class: subtract the whole 1."],
+      "why": {
+        "q": "Quick why-check — the sign is negative because:",
+        "opts": ["the true class's target 1 is subtracted", "gradients at confident outputs are always negative"],
+        "ans": 0,
+        "txt": "ŷ_l − 1 < 0 whenever ŷ_l < 1 — descent then RAISES the true logit, the right direction."
+      },
+      "expl": "ŷ_l − y_l = 0.99 − 1 = **−0.01** — negative and nearly zero is CORRECT: 99% sure and right leaves almost nothing to learn, and descent nudges the true logit gently up. +0.01 is the dropped-sign trap; 0.01 = −log 0.99 is the loss VALUE, not the gradient; −1.01 = −1/0.99 stopped at ∂L/∂ŷ before the softmax folded in. One subtraction, three marks — the 64/32 architecture is stage dressing."
+    },
+    {
+      "t": "worked",
+      "h": "From logit to weight",
+      "intro": "Fresh net, drawn above: one hidden unit outputs h = 0.6, feeding three [[softmax]] outputs through wires w_A = 1, w_B = −1, w_C = 2, and softmax gave ŷ = (0.32, 0.10, 0.58). True class is B, so y = (0, 1, 0) — now price an output WEIGHT's gradient.",
+      "render": "math",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x" },
+          { "id": "h", "x": 2, "y": 1, "h": "h=0.6" },
+          { "id": "A", "x": 4, "y": 0, "h": "ŷ=0.32" },
+          { "id": "B", "x": 4, "y": 1, "h": "ŷ=0.10 ✓" },
+          { "id": "C", "x": 4, "y": 2, "h": "ŷ=0.58" }
+        ],
+        "edges": ["x>h", "h>A", "h>B", "h>C"]
+      },
+      "steps": [
+        {
+          "prompt": "[[error signal]]s first, ŷ − y per output. A: 0.32, C: 0.58, and at the true class B: —",
+          "opts": ["0.10 − 1 = −0.90", "0.10"],
+          "ans": 0,
+          "reveal": "Only the true class subtracts 1; wrong classes keep their ŷ."
+        },
+        {
+          "prompt": "w_C sits on the wire h → C, and a_C = w_C·h. So ∂L/∂w_C = (error at its head) × (signal at its tail) = —",
+          "opts": ["0.58 × 0.6 ≈ 0.35", "0.58 × 2 = 1.16"],
+          "ans": 0,
+          "reveal": "Error at the head × INPUT at the tail. A weight's own value (here 2) never enters its own gradient."
+        },
+        {
+          "prompt": "Same recipe on the true class's wire: ∂L/∂w_B = (−0.90)(0.6) = −0.54, so descent will —",
+          "opts": ["raise w_B — boosting the right class", "shrink w_B"],
+          "ans": 0,
+          "reveal": "Descent subtracts the gradient: negative gradient ⇒ the weight grows. Confident-but-wrong C gets shrunk (+0.35); the true class gets boosted."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "Same net. A student computed ∂L/∂w_C like this. **Tap the wrong factor.**",
+      "pre": "∂L/∂w_C =",
+      "render": "text",
+      "multi": false,
+      "graph": {
+        "nodes": [
+          { "id": "h", "x": 0, "y": 1, "h": "h=0.6" },
+          { "id": "A", "x": 3, "y": 0, "h": "ŷ=0.32" },
+          { "id": "B", "x": 3, "y": 1, "h": "ŷ=0.10 ✓" },
+          { "id": "C", "x": 3, "y": 2, "h": "ŷ=0.58 · w_C=2" }
+        ],
+        "edges": ["h>A", "h>B", "h>C"]
+      },
+      "chunks": [
+        { "txt": "0.58", "ok": false },
+        { "txt": "× 2", "ok": true }
+      ],
+      "expl": "The 2 is w_C's OWN value — a weight never appears in its own gradient. The tail signal is h = 0.6, so ∂L/∂w_C = 0.58 × 0.6 ≈ 0.35, not 1.16. Multiplying by the weight instead of its input is the planted wrong turn on every output-weight question."
+    },
+    {
+      "t": "taps",
+      "scenario": "NET113",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x=2" },
+          { "id": "h1", "x": 2, "y": 1, "h": "h₁=0.88" },
+          { "id": "o1", "x": 4, "y": 0, "h": "ŷ₁=0.05" },
+          { "id": "o2", "x": 4, "y": 1, "h": "ŷ₂=0.28" },
+          { "id": "o3", "x": 4, "y": 2, "h": "ŷ₃=0.67" }
+        ],
+        "edges": ["x>h1", "h1>o1", "h1>o2", "h1>o3"]
+      },
+      "hint": "The paper names weights layer, TO-neuron, FROM-neuron. **Tap the wire w₂₃₁ names.**",
+      "items": [
+        { "txt": "x → h₁", "ok": false },
+        { "txt": "h₁ → output 1", "ok": false },
+        { "txt": "h₁ → output 2", "ok": false },
+        { "txt": "h₁ → output 3", "ok": true }
+      ],
+      "expl": "w₂₃₁ = layer **2**'s weight INTO output neuron 3, FROM hidden unit 1 — its value here is 2, and its gradient is exactly what the next question grades. Misread it as h₁ → output 1 and every number after is garbage. Also note the sheet's standing order: round to two decimals at every step."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q55"],
+      "scenario": "NET113",
+      "q": "Use [[cross-entropy]] loss and compute the [[gradient]] of **w₂₃₁** (consider up to two digits after the decimal for all the calculations).",
+      "ans": 0.59,
+      "range": [0.54, 0.64],
+      "hints": ["Shortcut first: **error at output 3** = ŷ₃ − y₃.", "Then × the wire's tail signal, **h₁ = 0.88**."],
+      "expl": "[[error signal]] at output 3: ŷ₃ − y₃ = 0.67 − 0 = 0.67; × its tail signal h₁ = 0.88 → **0.59**. Output 3 is wrong yet loudest, so the gradient is positive — descent will shrink that wire. 1.34 multiplied by the weight's own value 2 instead of h₁; −0.63 is a different weight's gradient (0.28 − 1 belongs to w₂₂₁). Full precision gives 0.5927 — the band 0.54–0.64 absorbs every two-decimal rounding path."
+    },
+    {
+      "t": "story",
+      "title": "Blame adds up",
+      "text": "So far every weight sat on a single path to the loss. Deeper weights don't get that luxury: a hidden unit usually feeds EVERY output above it, so its blame arrives along several wires at once.\n\nThe rule: ∂L/∂h is the SUM over all outgoing paths — each path contributing (error at its head) × (weight on its wire). Forget one path, lose the mark; the papers plant exactly that miss.\n\nAfter the sum, the walk continues exactly as in Act 1: cross the unit's own sigmoid (× h(1−h)), then land on the weight (× its input). Sum, shrink, land."
+    },
+    {
+      "t": "worked",
+      "h": "One walk, three paths",
+      "intro": "Fresh net, forward pass done: x = 3 feeds one hidden [[sigmoid]] giving h = 0.9, and wires w_A = 1, w_B = −1, w_C = 2 lead to [[softmax]] ŷ = (0.28, 0.05, 0.68). True class is B, y = (0, 1, 0) — walk all the way back to the x→h weight.",
+      "render": "math",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x=3" },
+          { "id": "h", "x": 2, "y": 1, "h": "h=0.9" },
+          { "id": "A", "x": 4, "y": 0, "h": "ŷ=0.28" },
+          { "id": "B", "x": 4, "y": 1, "h": "ŷ=0.05 ✓" },
+          { "id": "C", "x": 4, "y": 2, "h": "ŷ=0.68" }
+        ],
+        "edges": ["x>h", "h>A", "h>B", "h>C"]
+      },
+      "steps": [
+        {
+          "prompt": "[[error signal]]s: A: 0.28, C: 0.68, and at the true class B: —",
+          "opts": ["0.05 − 1 = −0.95", "0.05"],
+          "ans": 0,
+          "reveal": "Same subtraction as always — the shortcut opens every walk."
+        },
+        {
+          "prompt": "Blame reaching h — every path is (error at head) × (wire's weight), then SUM: 0.28(1) + (−0.95)(−1) + 0.68(2) = —",
+          "opts": ["2.59 — all three paths", "0.95 — only the true-class path"],
+          "ans": 0,
+          "reveal": "0.28 + 0.95 + 1.36 = 2.59. h feeds ALL THREE outputs, so all three blame it — dropping paths is the planted exam error."
+        },
+        {
+          "prompt": "Cross h's own sigmoid: × h(1−h) = 0.9 × 0.1 = —",
+          "opts": ["0.09", "0.9"],
+          "ans": 0,
+          "reveal": "The [[sigmoid derivative]] again — read off the output, and it shrinks the blame hard."
+        },
+        {
+          "prompt": "Land on the weight: × x = 3. Total 2.59 × 0.09 × 3 = (two decimals) —",
+          "opts": ["0.70", "7.77 — the sigmoid slope skipped"],
+          "ans": 0,
+          "reveal": "Sum, shrink, land: (Σ error×wire) × h(1−h) × input. Skipping h(1−h) inflates the answer tenfold."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "One unit, two outputs — wires and head-errors drawn above. **Tap the correct ∂L/∂h.**",
+      "graph": {
+        "nodes": [
+          { "id": "h", "x": 0, "y": 1, "h": "h" },
+          { "id": "o1", "x": 3, "y": 0, "h": "error +0.4 · wire 2" },
+          { "id": "o2", "x": 3, "y": 2, "h": "error −0.9 · wire 1" }
+        ],
+        "edges": ["h>o1", "h>o2"]
+      },
+      "a": { "txt": "0.4(2) + (−0.9)(1) = −0.1", "ok": true },
+      "b": { "txt": "(−0.9)(1) = −0.9", "ok": false },
+      "expl": "Both outputs blame h, so both paths count: 0.8 − 0.9 = **−0.1**. −0.9 kept only one path — the forgotten-path trap, and here it even flips the size of the push by 9×. Sum first, always; the sigmoid shrink and the input come after."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q56"],
+      "scenario": "NET113",
+      "q": "Same net, one layer deeper: use [[cross-entropy]] loss and compute the gradient of **W₁**, the weight between input and hidden layer (consider up to two digits after the decimal for all the calculations).",
+      "ans": 0.12,
+      "range": [0.06, 0.18],
+      "hints": ["h₁ feeds **all three** outputs — sum all three paths first.", "(Σ errorₖ × w₂ₖ₁) × **h₁(1−h₁)** × x."],
+      "expl": "Blame at h₁ sums all three paths: 0.05(−1) + (−0.72)(1) + 0.67(2) = 0.57; then × h₁(1−h₁) = 0.88 × 0.12 = 0.1056, × x = 2 → **0.12**. The mandated two-decimal rounding forks here: writing the sigmoid slope as 0.11 gives 0.57 × 0.11 × 2 = 0.1254 → 0.13 — the band 0.06–0.18 absorbs both forks, so don't panic. Keeping only the true-class path gives (−0.72)(1) × 0.1056 × 2 = −0.15, the forgotten-path trap; skipping h(1−h) gives 1.14, far outside the band."
+    },
+    {
+      "t": "contrast",
+      "hint": "Binary net: output [[sigmoid]] gives ŷ = 0.75, [[cross-entropy]] loss, true y = 1. **Tap the output-logit gradient** ∂L/∂a.",
+      "a": { "txt": "−0.25", "ok": true },
+      "b": { "txt": "−1.33", "ok": false },
+      "expl": "Sigmoid + cross-entropy collapses exactly like softmax: ∂L/∂a = ŷ − y = 0.75 − 1 = **−0.25**. −1.33 = −1/0.75 is only ∂L/∂ŷ — halfway, before the sigmoid's own slope ŷ(1−ŷ) = 0.1875 folds in ((−1/0.75) × 0.1875 = −0.25: same place, longer road). Every pairing in these papers — softmax+CE, sigmoid+CE, ½-squared+linear — starts the walk at prediction minus target."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same collapse, flipped label: the [[sigmoid]] output gives ŷ = 0.6, and the true label is y = 0. **Tap ∂L/∂a.**",
+      "a": { "txt": "0.6 − 0 = +0.6", "ok": true },
+      "b": { "txt": "0.6 − 1 = −0.4", "ok": false },
+      "expl": "Subtract the label you were GIVEN: y = 0 here, so ∂L/∂a = ŷ − 0 = **+0.6** — positive, and descent pushes the logit down, away from a wrong lean. −0.4 subtracted a 1 that isn't there. The paper's binary question runs y = 1: same subtraction first, then the familiar walk × v₁ × h₁(1−h₁) × x."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q13"],
+      "q": "Binary classifier: **one** input, **two** [[sigmoid]] hidden neurons, sigmoid output, [[cross-entropy]] loss. Given: w₁ = **1**, w₂ = **−1**, b₁₁ = b₁₂ = **0**, v₁ = v₂ = **1**, b₂₁ = **1**, x = **1**, y = **1**. The earlier part found h₁ = **0.73**, h₂ = **0.27**, ŷ = **0.88**. Compute $\\partial L/\\partial w_1$, correct to two decimal places.",
+      "ans": -0.02,
+      "range": [-0.04, 0],
+      "hints": ["Start at the collapse: **∂L/∂a_out = ŷ − y**.", "Then × v₁ × **h₁(1−h₁)** × x."],
+      "expl": "(ŷ − y) = 0.88 − 1 = −0.12; × v₁ = 1; × h₁(1−h₁) = 0.73 × 0.27 = 0.20 at two decimals; × x = 1 → −0.12 × 0.20 = −0.024 → **−0.02** (full precision −0.0234, same band). Negative is right: raising w₁ raises h₁, then ŷ, toward y = 1 — the loss falls. +0.02 drops the sign; −0.12 forgot the hidden sigmoid slope; h₂ and v₂ never enter, because w₁ doesn't touch that path."
+    },
+    {
+      "t": "story",
+      "title": "The warning, explained",
+      "text": "The representation chapter warned: never start a layer's weights all equal. Backprop is the reason.\n\nBlame travels THROUGH the weights. Twin units — same incoming weights, same outgoing weights — produce the same output, receive the same blame, get the same [[gradient]], take the same update. Equal they start, equal they stay, forever: width the network can never use.\n\nZero weights are the extreme case: a closed valve. An all-zero layer passes NO blame upstream, so whatever sits behind it learns nothing that step. The exam builds exactly this net — W₁ random, W₂ all zeros, one step of SGD — and asks which weights move."
+    },
+    {
+      "t": "worked",
+      "h": "The closed valve",
+      "intro": "Fresh 2-class net, drawn above: random W₁ gave hidden [[sigmoid]] outputs h₁ = 0.6, h₂ = 0.8, but ALL FOUR output weights are 0, so both output [[logit]]s are 0. True class is 1, y = (1, 0) — take one step of [[gradient descent]].",
+      "render": "math",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x" },
+          { "id": "h1", "x": 2, "y": 0, "h": "h₁=0.6" },
+          { "id": "h2", "x": 2, "y": 2, "h": "h₂=0.8" },
+          { "id": "o1", "x": 4, "y": 0, "h": "a=0" },
+          { "id": "o2", "x": 4, "y": 2, "h": "a=0" }
+        ],
+        "edges": ["x>h1", "x>h2", "h1>o1", "h1>o2", "h2>o1", "h2>o2"]
+      },
+      "steps": [
+        {
+          "prompt": "[[softmax]] of the logits (0, 0) = —",
+          "opts": ["(0.5, 0.5) — equal scores share equally", "(0, 0) — zero in, zero out"],
+          "ans": 0,
+          "reveal": "Zero LOGITS still make probabilities — a uniform ŷ. The loss is real and nonzero."
+        },
+        {
+          "prompt": "[[error signal]] at the outputs: ŷ − y = (0.5, 0.5) − (1, 0) = —",
+          "opts": ["(−0.5, 0.5)", "(0, 0)"],
+          "ans": 0,
+          "reveal": "Nonzero loss, nonzero error at the outputs — nothing is stuck yet."
+        },
+        {
+          "prompt": "To reach W₁, blame must ride back along the output wires: ∂L/∂h₁ = (−0.5)(0) + (0.5)(0) = —",
+          "opts": ["0 — every path is × 0", "still (−0.5, 0.5)"],
+          "ans": 0,
+          "reveal": "Blame travels THROUGH weights, and zero weights are a closed valve: ∂L/∂W₁ = 0 exactly, whatever σ′ and x are."
+        },
+        {
+          "prompt": "But W₂'s OWN gradient = error × its input. For the h₁ → class-1 wire: (−0.5)(0.6) = —",
+          "opts": ["−0.3 — that weight moves", "0 — it's a zero weight"],
+          "ans": 0,
+          "reveal": "A weight's gradient uses its INPUT and the error, never its own value — W₂ escapes zero in one step; W₁ waits a turn."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Same valve net, same single step. Sort each quantity: **exactly zero, or nonzero?**",
+      "buckets": ["exactly zero", "nonzero"],
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x" },
+          { "id": "h1", "x": 2, "y": 0, "h": "h₁=0.6" },
+          { "id": "h2", "x": 2, "y": 2, "h": "h₂=0.8" },
+          { "id": "o1", "x": 4, "y": 0, "h": "W₂=0" },
+          { "id": "o2", "x": 4, "y": 2, "h": "W₂=0" }
+        ],
+        "edges": ["x>h1", "x>h2", "h1>o1", "h1>o2", "h2>o1", "h2>o2"]
+      },
+      "items": [
+        { "txt": "ŷ − y at the output logits", "k": 1 },
+        { "txt": "∂L/∂h₁", "k": 0 },
+        { "txt": "∂L/∂W₂", "k": 1 },
+        { "txt": "∂L/∂W₁", "k": 0 }
+      ],
+      "expl": "ŷ is uniform and y is [[one-hot]] — never equal, so ŷ − y ≠ 0, and W₂'s own gradient (error × h) is nonzero because a sigmoid's h can't be 0. But every path back to the hidden layer rides a zero wire: ∂L/∂h₁ = 0, hence ∂L/∂W₁ = 0. A nonzero loss does NOT move every weight — that instinct is what the next two questions grade."
+    },
+    {
+      "t": "contrast",
+      "hint": "Twin start, drawn above: both hidden units carry incoming row (1, 1) AND outgoing weight 1. After **100 descent steps** they are —",
+      "graph": {
+        "nodes": [
+          { "id": "x1", "x": 0, "y": 0, "h": "x₁" },
+          { "id": "x2", "x": 0, "y": 2, "h": "x₂" },
+          { "id": "n1", "x": 2, "y": 0, "h": "w = (1, 1)" },
+          { "id": "n2", "x": 2, "y": 2, "h": "w = (1, 1)" },
+          { "id": "o", "x": 4, "y": 1, "h": "ŷ" }
+        ],
+        "edges": ["x1>n1", "x1>n2", "x2>n1", "x2>n2", "n1>o", "n2>o"]
+      },
+      "a": { "txt": "still identical", "ok": true },
+      "b": { "txt": "finally different", "ok": false },
+      "expl": "Same inputs, same weights ⇒ same output h; same outgoing wire ⇒ same blame back; same blame × same inputs ⇒ same gradient ⇒ same update — equal they stay, every step, forever. The second unit adds nothing the first didn't: that is the symmetry trap, and why hidden weights are initialized RANDOMLY. The exam's W₂ = 0 net dodges it — its zero layer is the OUTPUT, whose rows get different errors ŷₖ − yₖ."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q61"],
+      "scenario": "ZEROW2",
+      "q": "After **one** iteration of gradient descent, will the new weight for **W₁** be the same as the previous weight?",
+      "opts": ["Yes", "No"],
+      "ans": 0,
+      "notSure": true,
+      "expl": "Yes — unchanged. The error ŷ − y at the outputs is nonzero, but to reach W₁ it must ride through W₂ = 0: every path is × 0, so ∂L/∂W₁ = 0 and W₁ − η·0 = W₁. 'Nonzero loss ⇒ every weight moves' is exactly the instinct this grades — a closed valve passes no blame. The positive sigmoid slope and the nonzero x cannot rescue a zero factor."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q62"],
+      "scenario": "ZEROW2",
+      "q": "Same setup, same single iteration: will the new weight for **W₂** be the same as the previous weight?",
+      "opts": ["Yes", "No"],
+      "ans": 1,
+      "notSure": true,
+      "expl": "No — W₂ moves immediately: its own [[gradient]] is (ŷ − y) × h, error times its INPUT, and a sigmoid's h is strictly between 0 and 1, never zero. The valve blocks blame going PAST it, not blame landing ON it — so from iteration 2, W₂ ≠ 0 and W₁ starts learning too. No twin-lock either: the rows of W₂ receive DIFFERENT errors (the true class gets ŷ − 1, the rest ŷ), so they split at once. Zeroing an output layer costs one step; equal weights in a hidden layer cost the width forever."
+    }
+  ]
+}

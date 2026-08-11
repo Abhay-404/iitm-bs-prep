@@ -1,0 +1,123 @@
+---
+id: q1-l3-marginal-cuts-average
+title: Marginal cuts average
+exam: Quiz-1
+week: 5
+order: 3
+marksPerSitting: 1.2
+recurs: "3/5"
+concept: marginal-average-relationship
+prereqs: [q1-l2-cost-algebra]
+questionIds:
+  - managerial-economics-quiz-1-2026-jan-q6
+  - managerial-economics-quiz-1-2025-jan-q228
+  - managerial-economics-quiz-1-2024-may-q170
+  - managerial-economics-quiz-1-2026-jan-q7
+  - managerial-economics-quiz-1-2026-jan-q8
+  - managerial-economics-quiz-1-2026-jan-q9
+glossary:
+  - term: marginal cost
+    gloss: What the very next unit adds to total cost.
+  - term: average total cost
+    gloss: Total cost shared out over the units you made.
+  - term: average variable cost
+    gloss: Variable cost shared out over the units you made.
+  - term: marginal product
+    gloss: The extra output from one more worker, everything else unchanged.
+  - term: average product
+    gloss: Total output shared out over all the workers.
+  - term: extremum
+    gloss: A turning point — the top of a hump or the bottom of a valley.
+  - term: U-shaped
+    gloss: Falls first, then rises, so its turning point is a lowest point.
+---
+
+<Hook>
+You are averaging 30 with the bat after ten innings. Score 60 today and your
+average climbs; score 10 and it slides. Score exactly 30 and it does not move at
+all. That last case — the innings that equals your average — is a mark on this
+paper, in one form or another, in three sittings out of five.
+</Hook>
+
+<Idea>
+A marginal value always drags the average towards itself. So the average can
+only stop changing at the exact moment the two are equal — and a place where an
+average stops changing is a turning point of that average. One theorem, and the
+paper sells it to you four different ways.
+</Idea>
+
+<Recipe title="Answering any marginal-versus-average question">
+1. **Name the pair.** For costs it is <T>marginal cost</T> against
+   <T>average total cost</T> (or against <T>average variable cost</T>). For
+   production it is <T>marginal product</T> against <T>average product</T>.
+2. **Compare, do not compute.** Only three cases exist:
+   - marginal above average $\Rightarrow$ the average is **rising**;
+   - marginal below average $\Rightarrow$ the average is **falling**;
+   - marginal equal to average $\Rightarrow$ the average is at a turning point.
+3. **Pick the right turning point from the shape.** Cost curves are
+   <T>U-shaped</T>, so their <T>extremum</T> is a **minimum**. Product curves are
+   hump-shaped, so their extremum is a **maximum**. Say it to yourself as:
+   **costs bottom out, products top out.**
+4. **For a true/false stem**, rewrite the sentence as one of the three lines in
+   step 2. If the inequality has been flipped, the statement is false. Nothing
+   else needs checking.
+5. **Judge each true/false item on its own.** A run of them is not designed to
+   alternate.
+</Recipe>
+
+<Worked qid="managerial-economics-quiz-1-2026-jan-q6">
+**The stem: "If marginal costs equal average total costs".**
+
+Write $ATC = TC/q$ and differentiate:
+
+$$\frac{d(ATC)}{dq} = \frac{MC - ATC}{q}$$
+
+Since $q > 0$, the slope of $ATC$ takes the sign of $MC - ATC$. When
+$MC = ATC$ the slope is zero, so $ATC$ is stationary. $ATC$ is U-shaped — it
+falls while $MC$ sits below it, and rises once $MC$ is above it — so the
+stationary point is the **bottom**. The correct statement is the one saying
+**average total costs are minimised**. The same question, word for word and with
+the same key, appears in 2025-Jan (qid
+`managerial-economics-quiz-1-2025-jan-q228`) and 2024-May (qid
+`managerial-economics-quiz-1-2024-may-q170`).
+
+**The same theorem, production side.** $AP_L = q/L$ gives
+$d(AP_L)/dL = (MP_L - AP_L)/L$, so the 2026-Jan trio falls out immediately:
+
+- *"When average product is decreasing in labor, marginal product is greater than
+  average product."* Falling average needs the marginal **below**. **False.**
+- *"When average product is increasing in labor, marginal product is less than
+  average product."* Rising average needs the marginal **above**. **False.**
+- *"When average product APL is at a maximum, then marginal product is equal to
+  average product."* That is the theorem itself. **True.**
+
+Numbers make it obvious. Four workers producing 40 units give $AP = 10$. If the
+fifth worker adds 5, output is 45 and $AP = 9$: the average fell because the
+marginal underperformed it. If the fifth adds 20, output is 60 and $AP = 12$.
+</Worked>
+
+<Trap>
+**The wrong extremum.** In *"If marginal costs equal average total costs"*, the
+planted statement is **"average total costs are maximized"**. It is chosen for
+the student who has genuinely learnt that the marginal curve cuts the average at
+a turning point but cannot remember which one — and the confusion is honest,
+because the *product* version of this very theorem really does give a maximum.
+Anchor it: costs bottom out, products top out. The two statements saying
+**"average total costs are falling"** and **"average total costs are rising"** are
+the correct answers to the *other* two cases of step 2, dropped in to reward
+half-knowledge.
+
+**The true/false streak.** 2026-Jan ran the three product statements above
+consecutively. Their answers are **False, False, True**. A student who notices
+the first two are false and assumes the paper is "testing a pattern" — or who
+flips the third to break a run — throws away a mark. The first two are false for
+the *same single reason*: each has the inequality between marginal and average
+back to front. The third is a different sentence entirely, and it is true.
+
+**Reading "decreasing in labor" as being about the marginal.** In *"When average
+product is decreasing in labor..."*, the thing that is decreasing is the
+**average** product. The stem is written in a true-sounding direction on purpose.
+Underline which curve the verb belongs to before you decide.
+</Trap>
+
+<Practice />

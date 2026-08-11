@@ -1,0 +1,376 @@
+{
+  "id": "dl-et-count-vectors",
+  "title": "Count the company a word keeps",
+  "sub": "one-hot · vocab bookkeeping · co-occurrence · PMI · SVD",
+  "marks": "19 marks bank-wide · 4/5 papers, rising hard",
+  "glyph": "📚",
+  "appearances": 7,
+  "terms": ["one-hot encoding", "word embedding", "distributional hypothesis", "vocabulary", "stop word", "lemmatization", "co-occurrence matrix", "context window", "PMI", "SVD"],
+  "gloss": {
+    "one-hot encoding": ["ONE-HOT ENCODING — a length-V vector: 1 at the word's own slot, 0 everywhere else", "Every word gets its own switch; exactly one switch is on."],
+    "word embedding": ["WORD EMBEDDING — a short dense vector (say 300 numbers) learned for each word", "A compact number-code where similar words end up with similar codes."],
+    "distributional hypothesis": ["DISTRIBUTIONAL HYPOTHESIS — 'you shall know a word by the company it keeps'", "Words that appear near the same neighbours tend to mean similar things."],
+    "vocabulary": ["VOCABULARY (V) — the SET of distinct word types in the corpus", "Every different word listed once, however many times it repeats."],
+    "token": ["TOKEN — one occurrence of a word in the running text", "'chai chai chai' is three tokens."],
+    "type": ["TYPE — a distinct word form", "'chai chai chai' is three tokens but one type."],
+    "stop word": ["STOP WORD — a filler word (the, in, and…) deleted before counting", "Grammar glue with no content — swept away first, but ONLY if the paper says so."],
+    "lemmatization": ["LEMMATIZATION — merging word forms into one root (learn, learning → learn)", "NOT applied unless the question asks — learn and learning stay separate entries."],
+    "co-occurrence matrix": ["CO-OCCURRENCE MATRIX X — rows and columns are words; cell (i, j) counts how often word j appears in word i's window", "A giant tally sheet of who stands next to whom."],
+    "context window": ["CONTEXT WINDOW — how far around a word you look; window 1 = one word left, one right", "The word's immediate neighbourhood on the CLEANED text."],
+    "PMI": ["PMI(w, c) = ln( observed count ÷ count expected under independence ) = ln( X[w,c]·N / (row total · column total) )", "Do these two words meet more than chance predicts? Positive = attract, zero = chance, negative = avoid."],
+    "ln": ["ln — the natural logarithm", "ln x > 0 when x > 1, ln 1 = 0, ln x < 0 when x < 1 — the sign only needs the fraction's side of 1."],
+    "SVD": ["SVD — Singular Value Decomposition; truncated SVD keeps the top k directions of a matrix", "A compressor: the huge sparse count table becomes short dense vectors, one per word."],
+    "sparse": ["SPARSE — almost every entry is zero", "A table that is mostly silence."],
+    "dense": ["DENSE — almost every entry is non-zero", "Every slot of the vector carries information."],
+    "dot product": ["DOT PRODUCT — multiply matching slots, add them up: [1,0,0]·[0,1,0] = 1·0 + 0·1 + 0·0 = 0", "Slot-by-slot multiply-and-add; big when the vectors point the same way."]
+  },
+  "scenarios": {
+    "CANTEEN": "Canteen-review corpus, two sentences:\n1. *students drink the hot chai in canteen*\n2. *teachers drinking chai in canteen*\nStop words to delete: **'the'**, **'in'**.",
+    "MLCORPUS": "A corpus of two sentences:\n1. *Machine learning models learn patterns from data and improve with experience.*\n2. *Deep learning models learn complex patterns from large data.*",
+    "LIBRARY": "Three sentences:\n1. *students read the books in library*\n2. *teachers read the books after class*\n3. *students and teachers discuss in library*\nStop words removed: **'the'**, **'in'**, **'and'**. [[context window]] = **1** (one word left, one right)."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Every word a stranger",
+      "text": "A computer cannot read *chai* — it needs numbers. The oldest trick: give every word its own slot. With a [[vocabulary]] of V words, word number i becomes a length-V vector: all 0s except a single 1 at slot i — that is [[one-hot encoding]].\n\nBut watch the geometry. Two different words never share a slot, so *king* sits exactly as far from *queen* as from *banana*. Equal distance everywhere: the vector stores an index, not a meaning.\n\nThe fix is old linguistics — *you shall know a word by the company it keeps*: the [[distributional hypothesis]]. Words that appear near the same neighbours mean similar things. So this chapter counts company: who stands next to whom inside a small [[context window]], recorded in one giant table. Geometry with meaning starts there."
+    },
+    {
+      "t": "worked",
+      "h": "One-hot under the microscope",
+      "intro": "Vocabulary {chai, tea, cricket}: chai = [1,0,0], tea = [0,1,0], cricket = [0,0,1]. Probe the geometry:",
+      "steps": [
+        {
+          "prompt": "[[dot product]] chai · tea = 1·0 + 0·1 + 0·0 =",
+          "opts": ["0", "1"],
+          "ans": 0,
+          "reveal": "The 1s sit in different slots, so they never line up — every pair of distinct one-hot vectors dots to 0."
+        },
+        {
+          "prompt": "chai and cricket are unrelated drinks-vs-sport. Their dot product is —",
+          "opts": ["also 0", "smaller than chai · tea"],
+          "ans": 0,
+          "reveal": "Also exactly 0. Related or unrelated, one-hot cannot tell the difference."
+        },
+        {
+          "prompt": "distance chai↔tea = √(1² + 1²) = √2. distance chai↔cricket =",
+          "opts": ["√2 — identical", "larger — they differ more"],
+          "ans": 0,
+          "reveal": "Every distinct pair sits exactly √2 apart. Equidistant strangers — no meaning lives in this geometry."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "One-hot vectors over a vocabulary of 10,000 words:",
+      "a": "distance(doctor, nurse)",
+      "b": "distance(doctor, samosa)",
+      "ans": "=",
+      "expl": "Both are √2 — every distinct one-hot pair is, whatever V. If your gut said '<', that gut feeling is exactly the meaning one-hot fails to store. Fixing this is the whole point of embeddings."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q2"],
+      "q": "What is the primary advantage of [[word embedding]]s compared to [[one-hot encoding]]?",
+      "opts": [
+        "Simpler implementation",
+        "Captures semantic relationships",
+        "They automatically correct spelling errors",
+        "Word embeddings are sparser than one-hot encoding"
+      ],
+      "ans": 1,
+      "expl": "Embeddings put meaning into the geometry — *king* lands near *queen*, far from *banana* — while every one-hot pair sits at the same √2. 'Sparser' is inverted: one-hot is the sparsest vector possible (one 1 in V slots) and embeddings are [[dense]]. Nothing in either scheme fixes spelling, and embeddings must be *trained*, so they are not simpler."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Corpus: *amma makes chai* · *amma makes dosa*. Window 1 = immediate neighbours only. **Fill the missing counts.**",
+      "cols": ["X[i,j]", "amma", "makes", "chai", "dosa"],
+      "rows": [
+        ["amma", "0", { "ans": 2 }, "0", "0"],
+        ["makes", "2", "0", { "ans": 1 }, "1"],
+        ["chai", "0", "1", "0", "0"],
+        ["dosa", "0", { "ans": 1 }, "0", "0"]
+      ],
+      "expl": "*amma* stands beside *makes* in both sentences → X[amma, makes] = 2; *chai* and *dosa* each touch *makes* once. With a symmetric window the matrix is symmetric — X[dosa, makes] mirrors X[makes, dosa]. Cell (i, j) always reads: how often word j appeared beside word i."
+    },
+    {
+      "t": "contrast",
+      "hint": "X[chai, makes] = 1 in amma's table. **Tap the correct reading** of that cell.",
+      "a": { "txt": "🔢 'makes' appeared beside 'chai' exactly once", "ok": true },
+      "b": { "txt": "📏 'chai' and 'makes' are 1.0 similar", "ok": false },
+      "expl": "Cells are raw COUNTS of company, never similarity scores — similarity comes later, from comparing whole rows. Mixing the two is the exam's favourite wrong option on the definition question."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-an-q2"],
+      "q": "What is a [[co-occurrence matrix]] in the context of Natural Language Processing?",
+      "opts": [
+        "A matrix representing similarity scores between documents",
+        "A matrix where rows and columns represent words, and each cell indicates how frequently two words appear together in a context",
+        "A matrix that stores only the most frequent word in each document",
+        "A neural network used to compute word embeddings directly"
+      ],
+      "ans": 1,
+      "expl": "Rows and columns are words; cell (i, j) counts how often word j turned up in word i's window — exactly the tally you filled for amma's kitchen. 'Similarity scores between documents' is a different matrix, and the 'neural network' option describes word2vec: the co-occurrence matrix is counted DATA, not a model."
+    },
+    {
+      "t": "story",
+      "title": "The clerk's rules",
+      "text": "Before any counting, the exam makes you a clerk: build the [[vocabulary]] V. Three rules, each hiding a trap.\n\nOne — if the paper names [[stop word]]s, delete exactly those, FIRST. Names none? Delete nothing.\n\nTwo — no [[lemmatization]] unless asked: *learn* and *learning* are different surface forms, so they are different entries.\n\nThree — V is a set of [[type]]s, not a pile of [[token]]s: a word seen five times enters once.\n\nThen the ledger's shape. The [[co-occurrence matrix]] needs one row per vocabulary word — that is forced. The columns are the context words you *choose* to watch — any subset — so columns can shrink below |V|, but can never exceed it."
+    },
+    {
+      "t": "worked",
+      "h": "Build V for the canteen",
+      "scenario": "CANTEEN",
+      "intro": "Two sentences, a named stop-word list. Play the clerk:",
+      "steps": [
+        {
+          "prompt": "Delete 'the', 'in' FIRST. Sentence 1 (7 tokens) keeps 5; sentence 2 (5 tokens) keeps —",
+          "opts": ["4", "5"],
+          "ans": 0,
+          "reveal": "teachers drinking chai canteen — only 'in' was there to sweep. Cleaned corpus: 5 + 4 = 9 tokens."
+        },
+        {
+          "prompt": "'drink' (S1) vs 'drinking' (S2) — with no lemmatization they count as",
+          "opts": ["2 separate types", "1 type"],
+          "ans": 0,
+          "reveal": "Nobody asked you to merge word forms — surface forms stay separate. Merging here silently loses a mark."
+        },
+        {
+          "prompt": "'chai' and 'canteen' appear in BOTH sentences. Each enters V —",
+          "opts": ["once", "twice"],
+          "ans": 0,
+          "reveal": "V is a SET of types: repeats add nothing."
+        },
+        {
+          "prompt": "V = {students, drink, hot, chai, canteen, teachers, drinking} → |V| =",
+          "opts": ["7", "9"],
+          "ans": 0,
+          "reveal": "7. The 9 is the cleaned TOKEN count — corpus length, not vocabulary. Merging drink/drinking would give 6, also wrong."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "scenario": "CANTEEN",
+      "hint": "Scan the corpus left to right. **Does each token add a new entry** to V?",
+      "buckets": ["adds a new entry", "adds nothing"],
+      "mode": "tap",
+      "items": [
+        { "txt": "the (sentence 1)", "k": 1 },
+        { "txt": "hot (sentence 1)", "k": 0 },
+        { "txt": "teachers (sentence 2)", "k": 0 },
+        { "txt": "drinking (sentence 2)", "k": 0 },
+        { "txt": "chai (sentence 2)", "k": 1 },
+        { "txt": "in (sentence 2)", "k": 1 }
+      ],
+      "expl": "'drinking' DOES enter — no lemmatization means *drink* and *drinking* are strangers, and merging them is the 13-instead-of-14 exam trap. *chai*'s second visit adds nothing: types count once. Stop words never enter at all."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q13"],
+      "scenario": "MLCORPUS",
+      "q": "Build a [[vocabulary]] from this corpus and enter its size.",
+      "ans": 14,
+      "hints": ["**No stop-word list is given** — delete nothing.", "learn ≠ learning: **count distinct surface forms**."],
+      "expl": "Sentence 1 gives 11 distinct types; sentence 2 adds only *deep, complex, large* → 11 + 3 = **14**. **20** is the token-count trap (corpus length, not vocabulary); **13** merges learn/learning — lemmatization was never asked. No stop-word list is printed here, so nothing gets deleted."
+    },
+    {
+      "t": "build",
+      "hint": "Assemble the legal shape of the matrix. **Rows first, then columns.**",
+      "pre": "co-occurrence matrix size =",
+      "slots": 2,
+      "sep": " × ",
+      "bank": ["exactly |V|", "token count", "anything 1…|V|", "anything > |V|"],
+      "ans": ["exactly |V|", "anything 1…|V|"],
+      "render": "text",
+      "expl": "Rows are forced — every vocabulary word gets its row, no more, no fewer. Columns are the context set you CHOOSE, so any count from 1 up to |V| is legal — but never beyond, because only |V| words exist to serve as context. The token count shapes nothing."
+    },
+    {
+      "t": "taps",
+      "scenario": "CANTEEN",
+      "hint": "Canteen corpus, |V| = 7. **Tap every legal size** (rows × context columns).",
+      "items": [
+        { "txt": "7 × 7", "ok": true },
+        { "txt": "7 × 3", "ok": true },
+        { "txt": "9 × 7", "ok": false },
+        { "txt": "6 × 7", "ok": false },
+        { "txt": "7 × 9", "ok": false }
+      ],
+      "expl": "Rows must be exactly 7 — so 9×7 (token count smuggled into the rows) and 6×7 (lemma-merged rows) both die. Columns may restrict to any subset: 7×3 is fine. But 7×9 asks for 9 context words when only 7 exist — columns can shrink, never grow."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q14"],
+      "scenario": "MLCORPUS",
+      "q": "A [[co-occurrence matrix]] of size m × n is built: each **row** is a vocabulary word, the **columns** correspond to the word's context. Which could be valid sizes? (select all)",
+      "opts": ["20 × 20", "14 × 14", "14 × 13", "11 × 12", "14 × 7", "12 × 15"],
+      "ans": [1, 2, 4],
+      "expl": "Rows are forced: m = |V| = **14**; columns are a chosen context subset, so any 1 ≤ n ≤ 14 passes — **14×14, 14×13, 14×7**. 20×20 smuggles in the token count, 11×12 uses only sentence 1's types, and 12×15 wants 15 contexts when only 14 words exist. Partial marking: every stray tick costs — test m = 14 first, then n ≤ 14."
+    },
+    {
+      "t": "story",
+      "title": "Is 2 a lot?",
+      "text": "You can build V. Now slide the [[context window]] — but over the CLEANED text. In *read the books*, delete *the* and suddenly *read* touches *books*; skip the sweep and your count reads zero. Deleted words close the gap.\n\nAnd once you have a count… is 2 impressive? A word like *canteen* appears everywhere, so it co-occurs with everything — raw counts reward loudness, not friendship.\n\n[[PMI]] fixes the judgment: compare the observed count with what pure chance would predict if the two words ignored each other. Take [[ln]] of that ratio. Above chance → positive. Exactly chance → zero. Below chance → negative. Attraction, in one signed number."
+    },
+    {
+      "t": "worked",
+      "h": "Count after the sweep",
+      "scenario": "CANTEEN",
+      "intro": "Window 1, target pair (chai, canteen). Count X[chai, canteen]:",
+      "steps": [
+        {
+          "prompt": "Raw S1 ends '…hot chai in canteen'. After deleting 'in', chai's right neighbour is —",
+          "opts": ["canteen", "still nothing — 'in' blocked it"],
+          "ans": 0,
+          "reveal": "Deletion closes the gap: the window slides over the CLEANED sentence, students drink hot chai canteen."
+        },
+        {
+          "prompt": "So sentence 1 contributes X[chai, canteen] =",
+          "opts": ["1", "0"],
+          "ans": 0,
+          "reveal": "1. Skip the sweep and you would read 0 — the classic lost mark on this family."
+        },
+        {
+          "prompt": "S2 cleaned: 'teachers drinking chai canteen'. This sentence adds —",
+          "opts": ["1 more", "0 — already counted"],
+          "ans": 0,
+          "reveal": "chai touches canteen again, and every sentence contributes independently."
+        },
+        {
+          "prompt": "Total X[chai, canteen] =",
+          "opts": ["2", "1"],
+          "ans": 0,
+          "reveal": "1 + 1 = 2. Recipe: sweep stop words → slide window 1 → sum over sentences."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "scenario": "CANTEEN",
+      "hint": "A student computed X[chai, canteen] = 0. **Tap the wrong step.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "1. window = 1: look one word left, one right", "ok": false },
+        { "txt": "2. scan the RAW sentences for neighbours of 'chai'", "ok": true },
+        { "txt": "3. chai's neighbours found: 'hot' and 'in'", "ok": false },
+        { "txt": "4. 'canteen' never adjacent → X = 0", "ok": false }
+      ],
+      "expl": "Step 2 is the crime: stop words are deleted FIRST, then the window slides. On the cleaned text chai touches canteen in both sentences → **2**, not 0. Steps 3–4 are honest bookkeeping of a doomed method."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-fn-q14"],
+      "scenario": "LIBRARY",
+      "q": "Construct the [[co-occurrence matrix]] X (rows = target words, columns = context words). Enter the value of X[read, books].",
+      "ans": 2,
+      "hints": ["**Delete the stop words first**, then slide the window.", "Each sentence contributes **independently** — sum them."],
+      "expl": "Cleaned: *students read books library* and *teachers read books after class* — 'read' touches 'books' once in each → 1 + 1 = **2**. **0** is the skipped-sweep trap ('read THE books' is not adjacent in raw text); **1** forgets that the sentences count independently."
+    },
+    {
+      "t": "worked",
+      "h": "The attraction test",
+      "intro": "Canteen matrix facts: X[chai, canteen] = 2, row total for chai = 4, column total for canteen = 2, grand total N = 14. Is 2 a lot?",
+      "steps": [
+        {
+          "prompt": "If chai and canteen ignored each other: expected count = (4 × 2) / 14 ≈",
+          "opts": ["0.57", "8"],
+          "ans": 0,
+          "reveal": "8/14 ≈ 0.57 — what pure chance predicts for this cell. That is the independence baseline."
+        },
+        {
+          "prompt": "Observed 2 vs expected 0.57 → the ratio 2/0.57 =",
+          "opts": ["3.5 — above chance", "0.29 — below chance"],
+          "ans": 0,
+          "reveal": "2 × 14 / (4 × 2) = 28/8 = 3.5: they meet 3.5× more often than chance. Attraction."
+        },
+        {
+          "prompt": "PMI = ln(3.5). The ln of a number above 1 is —",
+          "opts": ["positive", "negative"],
+          "ans": 0,
+          "reveal": "ln 3.5 ≈ 1.25 > 0. The whole sign question collapses to: is observed above or below expected?"
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "One comparison decides the sign: **observed vs expected**. Sort each cell's [[PMI]].",
+      "buckets": ["positive", "zero", "negative"],
+      "mode": "tap",
+      "items": [
+        { "txt": "observed 2, chance predicts 0.5", "k": 0 },
+        { "txt": "observed 1, chance predicts 1", "k": 1 },
+        { "txt": "observed 1, chance predicts 4", "k": 2 },
+        { "txt": "observed 6, chance predicts 6", "k": 1 },
+        { "txt": "observed 3, chance predicts 0.8", "k": 0 },
+        { "txt": "observed 2, chance predicts 5", "k": 2 }
+      ],
+      "expl": "PMI = [[ln]](observed/expected): ratio above 1 → positive, exactly 1 → ln 1 = 0, below 1 → negative. No calculator needed — only which side of 1 the fraction lands. A positive COUNT does not mean positive PMI: observed 2 against expected 5 is negative."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-fn-q15"],
+      "scenario": "LIBRARY",
+      "q": "Based on the co-occurrence matrix constructed previously, determine whether [[PMI]](read, books) is positive, zero, or negative. (Use natural log.)",
+      "opts": ["Positive", "Zero", "Negative"],
+      "ans": 0,
+      "expl": "Row total for read = 4, column total for books = 4, grand total N = 20 → PMI = ln(2·20 / (4·4)) = ln 2.5 ≈ 0.92 > 0 → **Positive**. Independence predicts only 4·4/20 = 0.8 meetings; we observed 2 — attraction, 2.5× above chance.",
+      "why": {
+        "q": "Quick why-check — it is positive because:",
+        "opts": ["observed 2 beats the chance prediction 0.8", "2 is a positive count"],
+        "ans": 0,
+        "txt": "exactly — the sign compares observed to EXPECTED, never the raw count to zero."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Shrink the ledger",
+      "text": "On a real corpus the ledger explodes: |V| = 100,000 means a 100,000 × 100,000 matrix — ten billion cells, almost all zero. Huge, [[sparse]], and mostly silence.\n\n[[SVD]] is the compressor. Factorise the matrix, keep only the top k directions of variation (k ≈ 300), and every word collapses to a short [[dense]] vector.\n\nBetter still: words that keep similar company land close together even if they never once co-occurred — in amma's kitchen, *chai* and *dosa* never stand adjacent (X[chai, dosa] = 0), yet both stand beside *makes*. That hidden closeness is latent semantic similarity.\n\nThose short dense vectors are your first real [[word embedding]]s — the objects word2vec will soon learn directly."
+    },
+    {
+      "t": "contrast",
+      "hint": "SVD's gift is **similarity the raw counts never show**. Tap the pair that needs it.",
+      "a": { "txt": "🍛 chai & dosa — X[chai, dosa] = 0, but both stand beside makes", "ok": true },
+      "b": { "txt": "👩‍🍳 amma & makes — adjacent in both sentences, X = 2", "ok": false },
+      "expl": "amma–makes attraction already sits in the raw cell X[amma, makes] = 2 — no factorisation needed. chai–dosa share COMPANY without ever sharing a window, so only the compressed directions place them together: that is latent semantic similarity, the exam's keyed phrase."
+    },
+    {
+      "t": "classify",
+      "hint": "Same information, two forms. **Where does each property live?**",
+      "buckets": ["raw count matrix", "after truncated SVD"],
+      "mode": "tap",
+      "items": [
+        { "txt": "most entries are 0", "k": 0 },
+        { "txt": "each word's vector has |V| components", "k": 0 },
+        { "txt": "each word's vector has k ≪ |V| components", "k": 1 },
+        { "txt": "almost every entry is non-zero", "k": 1 },
+        { "txt": "vector length grows as the vocabulary grows", "k": 0 },
+        { "txt": "directly usable as word embeddings", "k": 1 }
+      ],
+      "expl": "SVD trades a huge [[sparse]] table for short [[dense]] vectors of fixed length k. That is the exam's exact option set: sparsity killed, latent similarity surfaced, low-dimensional embeddings produced. The vocabulary itself never changes size — only the representation does."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-fn-q16"],
+      "scenario": "LIBRARY",
+      "q": "Which of the following problems of the [[co-occurrence matrix]] are addressed by applying Singular Value Decomposition ([[SVD]])? Choose all the correct options.",
+      "opts": [
+        "High dimensional representation",
+        "Sparse matrix with many zeros",
+        "Captures latent semantic similarity between words",
+        "Increases vocabulary size",
+        "Produces dense low-dimensional embeddings"
+      ],
+      "ans": [1, 2, 4],
+      "expl": "Keyed: **sparsity, latent semantic similarity, dense low-dimensional embeddings**. 'High dimensional representation' is defensible, but this paper's key treats it as redundant with the low-dimensional-embeddings option — leave it unticked and take the marks. 'Increases vocabulary size' is nothing SVD touches: it factorises a fixed |V|×|V| table. Partial marking: the tempting extra tick is exactly where this question bleeds."
+    }
+  ]
+}

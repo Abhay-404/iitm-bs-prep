@@ -1,0 +1,361 @@
+{
+  "id": "st-q1-integration-and-interfaces",
+  "title": "Seams, fakes and the assembly order",
+  "sub": "modules · interfaces · drivers & stubs · integration order",
+  "marks": "~13 marks/sitting · asked in all 5 papers",
+  "glyph": "🔌",
+  "appearances": 13,
+  "terms": ["module", "interface", "message passing", "procedure call", "test driver", "test stub"],
+  "gloss": {
+    "module": ["MODULE — a self-contained element of a system", "One piece of the program with its own boundary — it can be built and tested on its own."],
+    "interface": ["INTERFACE — the mechanism for passing control and data between modules", "The only door between two modules — calls, messages, shared memory or files all go through it."],
+    "unit testing": ["UNIT TESTING — testing one module in isolation", "Checking each piece by itself, before wiring pieces together."],
+    "integration testing": ["INTEGRATION TESTING — testing the interfaces where modules meet", "After each piece works alone, test whether they work TOGETHER."],
+    "procedure call": ["PROCEDURE CALL INTERFACE — one module calls another's function; data rides in the parameters", "A normal function call inside the same running program."],
+    "shared memory": ["SHARED MEMORY INTERFACE — modules read and write one common block of memory", "Both sides look at the same RAM — needs them on the same machine."],
+    "message passing": ["MESSAGE PASSING INTERFACE — one side sends a request, the other sends a response", "How things talk over a network — app to server, client to mail server."],
+    "external file": ["EXTERNAL FILE INTERFACE — one module writes a file that another later reads", "Communication through a saved file or database record, not a live connection."],
+    "test driver": ["TEST DRIVER — replaces the component that takes care of the control and/or the calling", "A fake CALLER — throwaway code that feeds your module inputs from above."],
+    "test stub": ["TEST STUB — a skeletal implementation of a module that the component under test calls", "A fake CALLEE — returns canned answers so your module can run."],
+    "top-down": ["TOP-DOWN INTEGRATION — start at the root module and work downward, faking callees with stubs", "Build from the top of the tree; missing lower modules become stubs."],
+    "bottom-up": ["BOTTOM-UP INTEGRATION — start at the leaf modules and work upward, faking callers with drivers", "Build from the leaves; missing callers become drivers."],
+    "sandwich": ["SANDWICH INTEGRATION — top-down and bottom-up at once, meeting in a middle layer", "Both directions together — so it needs BOTH stubs and drivers."],
+    "big bang": ["BIG BANG INTEGRATION — assemble every module at once and test the whole system", "Throw everything together in one go — no fakes needed, but hard to find which seam broke."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call before we start: two teams build a mobile app and its server. Each half passes ALL of its own tests. They wire the halves together for the first time — does the whole thing work?",
+      "opts": ["Probably yes — both halves are fully tested", "Probably not — something new can still break"],
+      "ans": 1,
+      "expl": "Most first wirings fail — not inside the halves, but at the seam where they meet: wrong formats, wrong order, wrong assumptions. That seam is called an [[interface]], and testing seams is this whole chapter."
+    },
+    {
+      "t": "story",
+      "title": "A system in pieces",
+      "text": "A real system is too big to build — or test — as one lump. So designers cut it into [[module]]s: self-contained pieces, each with its own job, each testable on its own. That is [[unit testing]], and it can pass perfectly.\n\nBut modules must cooperate. Everything they exchange — control (\"run now\") and data (\"with these numbers\") — crosses through an [[interface]]. Modules never reach inside each other; the interface is the only door.\n\nSo after every unit test passes, the risk left in the system lives at the doors: wrong parameter order, wrong units, wrong protocol. Hunting those faults is [[integration testing]] — this chapter builds its toolkit."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two textbook definitions. **Tap the one that describes an interface.**",
+      "a": { "txt": "🧩 a self-contained element of the system, with its own job, testable on its own", "ok": false },
+      "b": { "txt": "🚪 the mechanism that passes control and data between two elements", "ok": true },
+      "expl": "The self-contained piece is the [[module]]; the door between pieces — carrying control (\"run\") and data (\"with this\") — is the [[interface]]. The exam quotes both definitions word for word."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each fact. Test: **is it about one piece, or the door between pieces?**",
+      "buckets": ["module", "interface"],
+      "items": [
+        { "txt": "🧩 a self-contained element of a system", "k": 0 },
+        { "txt": "🚪 mechanism for passing control and data between elements", "k": 1 },
+        { "txt": "📦 encapsulates functionality behind one boundary", "k": 0 },
+        { "txt": "📜 defines the permitted interactions without exposing internals", "k": 1 },
+        { "txt": "🔬 can be compiled and unit-tested largely on its own", "k": 0 },
+        { "txt": "🐛 where wrong-parameter-order faults hide after unit testing", "k": 1 }
+      ],
+      "expl": "\"Defines the permitted interactions without exposing internals\" trips people — hiding sounds like the module's encapsulation, but here it is the interface doing it: it shows WHAT you may call, never HOW it works. Two papers quote these exact lines."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q22"],
+      "q": "Consider the following statements and choose the appropriate option.\ni) A module or a component is a self-contained element of a system.\nii) Interfaces implement a mechanism for passing control and data between modules.",
+      "opts": [
+        "Statement i) is correct and Statement ii) is incorrect.",
+        "Statement ii) is correct and Statement i) is incorrect.",
+        "Both statements are incorrect.",
+        "Both statements are correct."
+      ],
+      "ans": 3,
+      "expl": "Both are the definitions you just sorted: [[module]] = self-contained element, [[interface]] = the mechanism carrying control and data. The half-right options bet you will doubt one of them — don't. Together they explain why post-unit-test risk sits at interfaces."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q3"],
+      "q": "Consider the following statements regarding software design and choose the correct option.\ni) A module encapsulates functionality and interacts with other modules through well-defined interfaces.\nii) Interfaces define the permitted interactions between modules without exposing internal implementation details.",
+      "opts": [
+        "Statement i) is correct and Statement ii) is incorrect.",
+        "Statement ii) is correct and Statement i) is incorrect.",
+        "Both statements are incorrect.",
+        "Both statements are correct."
+      ],
+      "ans": 3,
+      "expl": "Same recipe, new wording: encapsulate + well-defined interfaces = [[module]]; permitted interactions without exposing internals = [[interface]]. Both correct again. \"Without exposing internal details\" is a feature, not an error — hiding the implementation is the interface's whole point."
+    },
+    {
+      "t": "story",
+      "title": "Four doors",
+      "text": "HOW does data actually cross an [[interface]]? Four ways — and the exam asks \"which is this?\" in almost every sitting.\n\n1. [[procedure call]] — one module calls another's method; data rides in the parameters. Same program, same address space.\n\n2. [[shared memory]] — both modules read and write one common block of memory. Same machine.\n\n3. [[message passing]] — one side packages a request, sends it over a channel, and gets a response back. This is how anything talks across a network.\n\n4. [[external file]] — one module writes a file; another reads it later.\n\nTwo deciding questions: where do the two sides live, and does the data move by call, by memory, by message, or by file?"
+    },
+    {
+      "t": "taps",
+      "hint": "Five exchanges — **tap every one where a request goes out and a response comes back.**",
+      "items": [
+        { "txt": "📱 app sends a request to a server; the server sends results back", "ok": true },
+        { "txt": "🧮 `Stats.mean(marks)` runs inside the same program", "ok": false },
+        { "txt": "🗂️ payroll writes `salary.csv` tonight; a report tool reads it tomorrow", "ok": false },
+        { "txt": "💬 chat client sends a message to the chat server and waits for the reply", "ok": true },
+        { "txt": "🧠 two processes read and write one shared block of RAM", "ok": false }
+      ],
+      "expl": "Two request/response exchanges over a channel — [[message passing]]. The other three are the other doors: a [[procedure call]] (same program), an [[external file]] (write now, read later) and [[shared memory]] (one common block). One question decides: how does the data cross?"
+    },
+    {
+      "t": "contrast",
+      "hint": "Both look like calls. **Tap the real procedure call** — same program, data in the parameters.",
+      "a": { "txt": "🖥️ `ModuleA` invokes `ModuleB.render(width, height)` in the same running program", "ok": true },
+      "b": { "txt": "🌐 a weather app \"calls\" the forecast API on a distant server", "ok": false },
+      "expl": "Only the same-program call is a [[procedure call]]: control transfers, data rides in the parameters, control returns. The network \"call\" is physically carried as request/response messages — [[message passing]], every single time the exam says \"over the network\". RPC only looks like a call."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each exchange. Ask: **call, message, or file?**",
+      "buckets": ["procedure call", "message passing", "external file"],
+      "items": [
+        { "txt": "🛒 `Cart.total(items)` invoked with a parameter; result returned", "k": 0 },
+        { "txt": "🌦️ weather app requests today's forecast from a server", "k": 1 },
+        { "txt": "🪵 logger writes `events.log`; an analyser reads it later that night", "k": 2 },
+        { "txt": "🏧 ATM sends a withdrawal request to the bank server and waits for approval", "k": 1 },
+        { "txt": "⚙️ `ModuleA.setup(p1, p2)` — the data travels in the parameters", "k": 0 },
+        { "txt": "💾 backup job writes a dump file the restore tool reads next week", "k": 2 }
+      ],
+      "expl": "The ATM is the trap — it FEELS like calling the bank, but the request crosses a network, so it is [[message passing]]. \"Data travels in the parameters\" is the procedure-call signature; \"writes now, reads later\" is the file signature. These phrases decide every exam version."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q18"],
+      "q": "A mobile app sends a request over the network to the server, to retrieve results of students in a particular subject. Upon receiving the request, the server responds back with the results data for that subject. In this scenario, which type of interface exists between the mobile app and the server?",
+      "opts": [
+        "Shared memory interface",
+        "Message-passing interface",
+        "Procedure call interface",
+        "External file interface"
+      ],
+      "ans": 1,
+      "expl": "Request over a network + response back = [[message passing]]. Phone and server share no memory and no call stack — \"procedure call\" is the planted near-miss, but a network call is carried by messages. Every request/response scenario in this course keys message passing.",
+      "why": {
+        "q": "Quick why-check — message passing and not procedure call, because:",
+        "opts": ["the request crosses a network as a message", "the server has a method that the app invokes directly"],
+        "ans": 0,
+        "txt": "exactly — separate machines, no shared call stack; the \"call\" is physically carried as messages."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q196"],
+      "q": "There are two modules in a program, `ModuleA` and `ModuleB`. `ModuleA` calls the method `setup(String parameter1, String parameter2)` in `ModuleB`; the data is passed through the parameters in the method. Which type of interface does this scenario represent?",
+      "opts": [
+        "Shared memory interface",
+        "Procedure call interface",
+        "Message passing interface",
+        "External file interface"
+      ],
+      "ans": 1,
+      "expl": "A direct method call with the data riding in the parameters, inside one program — [[procedure call]]. No channel, no network, no file: the two strings never leave the call stack. Contrast with the previous slide — no network means not message passing."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q7"],
+      "q": "An email client application sends a request to a mail server; the mail server then responds with new email messages for the user. Which type of interface does this scenario represent?",
+      "opts": [
+        "External file interface",
+        "Message passing interface",
+        "Procedure call interface",
+        "Shared memory interface"
+      ],
+      "ans": 1,
+      "expl": "Same recipe, new story: request → response between separate machines = [[message passing]]. \"External file\" would need one side writing a file the other reads later — nothing here does. A remote mail server shares neither memory nor an address space with the client."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q6"],
+      "q": "A user is browsing a website. She types a query in a text box and clicks Search. Upon clicking the Search button, a request is made to the server, which then retrieves the relevant items and returns a response. Which type of interface does this scenario represent?",
+      "opts": [
+        "Procedure call interface",
+        "Shared memory interface",
+        "External file interface",
+        "Message passing interface"
+      ],
+      "ans": 3,
+      "expl": "Third sitting, same recipe: the browser packages the query as a request, the server returns a response — [[message passing]]. Procedure call is again the tempting distractor: a browser cannot push a stack frame onto the server's call stack."
+    },
+    {
+      "t": "story",
+      "title": "Faking the neighbours",
+      "text": "You want to test module M alone — but M lives in a call chain. Above it, a caller hands it work; below it, a helper does work FOR it. During development those neighbours often do not exist yet.\n\nSo you fake them. The fake caller — code that takes care of the control and the calling, feeding M inputs from above — is a [[test driver]]. The fake callee — a skeletal implementation returning canned answers so M can run — is a [[test stub]].\n\nDrivers drive from above; stubs stand in below. The exam tests these with two mirror sentences, nearly word for word — the next screens teach you which words belong to which.",
+      "graph": {
+        "nodes": [
+          { "id": "Top", "x": 1, "y": 0, "h": "caller" },
+          { "id": "M", "x": 1, "y": 1, "h": "under test" },
+          { "id": "Leaf", "x": 1, "y": 2, "h": "callee" }
+        ],
+        "edges": ["Top>M", "M>Leaf"],
+        "start": "M"
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "M is under test; both neighbours are missing. **Tap the fake that is a stub.**",
+      "graph": {
+        "nodes": [
+          { "id": "Top", "x": 1, "y": 0, "h": "missing" },
+          { "id": "M", "x": 1, "y": 1, "h": "under test" },
+          { "id": "Leaf", "x": 1, "y": 2, "h": "missing" }
+        ],
+        "edges": ["Top>M", "M>Leaf"],
+        "start": "M"
+      },
+      "a": { "txt": "🎛️ throwaway code that builds inputs and calls M from above", "ok": false },
+      "b": { "txt": "🦴 skeletal fake of the module M calls, returning canned answers", "ok": true },
+      "expl": "The fake callee below M is the [[test stub]]; the fake caller above is the [[test driver]]. Direction is everything: who calls whom."
+    },
+    {
+      "t": "chunks",
+      "hint": "The exam's actual fill-blank sentence. **Tap the phrase that forces the answer \"driver\".**",
+      "pre": "____ is a software component or test tool that",
+      "multi": false,
+      "chunks": [
+        { "txt": "replaces a component", "ok": false },
+        { "txt": "that takes care of the control and/or the calling", "ok": true },
+        { "txt": "of a software component", "ok": false }
+      ],
+      "expl": "\"Control and/or the calling\" = the CALLER — its replacement is the [[test driver]]. The stub sentence mirrors it: \"a SKELETAL implementation … used to test a component that CALLS the stub\" — the word stub even sits inside its own definition. Match the words, not the vibe."
+    },
+    {
+      "t": "classify",
+      "hint": "Six fakes from real projects. Sort: **does it call your module, or get called by it?**",
+      "buckets": ["test driver", "test stub"],
+      "items": [
+        { "txt": "🎛️ throwaway `main()` that builds arrays and invokes `sort()` on them", "k": 0 },
+        { "txt": "🦴 skeletal `Weather.today()` that always answers \"sunny\"", "k": 1 },
+        { "txt": "🧪 a JUnit `@Test` method that calls `Primes.containsPrime(...)` and checks the result", "k": 0 },
+        { "txt": "💳 fake payment gateway that instantly replies APPROVED to your checkout code", "k": 1 },
+        { "txt": "📞 script that repeatedly calls `login()` with different passwords", "k": 0 },
+        { "txt": "🗄️ dummy database layer returning the same canned row for every query", "k": 1 }
+      ],
+      "expl": "The JUnit `@Test` method is the trap — the exam offers \"test method\" as an option, but functionally it CALLS your module from above, so it acts as the [[test driver]]. Everything your module calls and you faked — payment, weather, database — is a [[test stub]]."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q24"],
+      "q": "Fill in the blank with the appropriate option.\n_______________ is a software component or test tool that replaces a component that takes care of the control and/or the calling of a software component.",
+      "opts": ["Test driver", "Test suite", "Test method", "Test stub"],
+      "ans": 0,
+      "expl": "\"Control and/or the calling\" — the caller — so its replacement is the [[test driver]]. \"Test stub\" is the mirror trap: a stub replaces the CALLEE. A suite is just a collection of tests and a method is one test — neither replaces a missing component."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q195"],
+      "q": "A ____________ is a skeletal implementation of a software module, used to develop or test a component that calls the stub or depends on it.\nFill in the blank with the correct option.",
+      "opts": ["test method", "test driver", "test stub", "test suite"],
+      "ans": 2,
+      "expl": "\"Skeletal implementation\" + \"a component that CALLS it\": the thing replaced is the callee, so [[test stub]]. Giveaway — the word \"stub\" appears inside its own definition. \"Test driver\" is the mirror sentence, keyed by \"control and/or the calling\" instead."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q5"],
+      "q": "A ____________ is a software component or test tool that replaces a component that takes care of the control and/or the calling of a software component.\nFill in the blank with the correct option.",
+      "opts": ["test method", "test suite", "test driver", "test stub"],
+      "ans": 2,
+      "expl": "Same sentence as 2025-May, new sitting — \"control and/or the calling\" still means the caller, so [[test driver]]. This mirror pair has already filled blanks in three of the five sittings; the deciding words never change."
+    },
+    {
+      "t": "story",
+      "title": "The scaffolding bill",
+      "text": "Units tested, fakes understood — in what ORDER do you wire the modules together? The order decides how many fakes you must build.\n\n[[top-down]]: start at the root, descend. Callers always exist; missing callees become stubs. It suits clean hierarchical designs — there IS a top to start from.\n\n[[bottom-up]]: start at the leaves, climb. Callees exist; missing callers become drivers.\n\n[[sandwich]]: both directions at once, meeting in a middle layer — pay for stubs AND drivers.\n\n[[big bang]]: throw every module together at once and test the whole system. No fakes at all — but when it fails, the fault could hide behind ANY door in the system.\n\nOne rule generates the whole table: whoever is missing gets faked.",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 2, "y": 0, "h": "root" },
+          { "id": "B", "x": 1, "y": 1 },
+          { "id": "C", "x": 3, "y": 1 },
+          { "id": "D", "x": 0, "y": 2, "h": "leaf" },
+          { "id": "E", "x": 2, "y": 2, "h": "leaf" },
+          { "id": "F", "x": 4, "y": 2, "h": "leaf" }
+        ],
+        "edges": ["A>B", "A>C", "B>D", "B>E", "C>F"]
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "**Where does top-down integration shine?** Tap the design.",
+      "a": { "txt": "🌳 one root module, clean layers below it", "ok": true },
+      "b": { "txt": "🕸️ a flat web — every module calls every other", "ok": false },
+      "expl": "[[top-down]] needs a well-defined top to start descending from — a hierarchy is its home ground. The exam statement \"top-down does not work well for hierarchical design\" INVERTS this; it is false. Remember which way round."
+    },
+    {
+      "t": "tablefill",
+      "hint": "One rule — **whoever is missing gets faked**. Fill the scaffolding bill.",
+      "cols": ["strategy", "scaffolding needed"],
+      "rows": [
+        ["Top-down", "stubs only"],
+        ["Bottom-up", { "ans": "drivers only" }],
+        ["Sandwich", { "ans": "stubs + drivers" }],
+        ["Big bang", { "ans": "neither" }]
+      ],
+      "bank": ["drivers only", "stubs + drivers", "neither", "stubs only"],
+      "expl": "Bottom-up climbs from the leaves — the callers are missing, so drivers. [[sandwich]] runs both directions, so it pays both bills. [[big bang]] assembles everything at once — nothing missing, nothing faked — but a failure could then hide behind any interface in the system."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every strategy that needs at least one test driver.**",
+      "items": [
+        { "txt": "💥 big bang", "ok": false },
+        { "txt": "⬇️ top-down", "ok": false },
+        { "txt": "⬆️ bottom-up", "ok": true },
+        { "txt": "🥪 sandwich", "ok": true }
+      ],
+      "expl": "Drivers replace missing CALLERS — bottom-up always, and [[sandwich]] too, because of its bottom-up half; that forgotten half is the exam's favourite miss. Top-down is the mirror trap: it needs stubs, not drivers."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q198"],
+      "q": "The ________ approach to integration testing does not require the use of test stubs or test drivers.\nFill in the blank with the correct option.",
+      "opts": ["bottom-up", "top-down", "sandwich", "big bang"],
+      "ans": 3,
+      "expl": "Fakes exist only to replace MISSING neighbours; [[big bang]] assembles everything at once, so nothing is missing — no stubs, no drivers. The price: when it fails, the fault could be at any interface. Bottom-up needs drivers, top-down stubs, sandwich both."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q6"],
+      "q": "In the ____________ approach for integration testing, all individually tested modules are put together to construct the entire system, which is tested as a whole.\nFill in the blank with the correct option.",
+      "opts": ["Top-down", "Bottom-up", "Big bang", "Sandwich"],
+      "ans": 2,
+      "expl": "\"ALL put together\" + \"tested as a whole\" = [[big bang]] — the same fact as the last slide, asked from the definition side. The other three are incremental: they add modules a few at a time. Exam-intel: big bang's advantage is zero scaffolding; its cost is fault localisation."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q29"],
+      "q": "Which of the following integration testing techniques require the use of test drivers?",
+      "opts": ["Big bang", "Top-down", "Sandwich", "Bottom-up"],
+      "ans": [2, 3],
+      "hints": ["Recall the bill: **who is missing** in each strategy?", "Sandwich contains a **bottom-up half**."],
+      "expl": "Bottom-up fakes missing callers — drivers; [[sandwich]] contains a bottom-up half, so it needs drivers too — the easy miss you tapped earlier. Top-down is the mirror trap (stubs), big bang needs neither. **Partial marking**: dropping Sandwich or adding Top-down both cost — apply the table, never spray."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 6 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q27"],
+      "q": "Consider the following statements regarding the approaches in integration testing:\ni) In big bang approach, the entire system is tested as a whole.\nii) Sandwich approach uses a mix of top-down and bottom-up testing approaches.\niii) Top-down approach does not work well for systems with hierarchical design.\nChoose the correct option.",
+      "opts": [
+        "Statement i) and iii) are correct. Statement ii) is incorrect.",
+        "Statement i) is correct. Statement ii) and iii) are incorrect.",
+        "Statement ii) and iii) are correct. Statement i) is incorrect.",
+        "Statement i) and ii) are correct. Statement iii) is incorrect."
+      ],
+      "ans": 3,
+      "hints": ["Test statement iii) against the **tree-vs-web cards**."],
+      "expl": "i) is the [[big bang]] definition and ii) is the [[sandwich]] definition — both correct. iii) inverts the truth: a hierarchy is exactly where [[top-down]] works BEST, because there is a clear top to descend from. The 6 marks here are for spotting that one inversion."
+    }
+  ]
+}

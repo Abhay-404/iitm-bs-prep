@@ -1,0 +1,332 @@
+{
+  "id": "st-q2-active-clause-pairs",
+  "title": "Active pairs: flip a, watch p",
+  "sub": "determination · active rows · CACC · RACC",
+  "marks": "5–6 marks/Q · in all 5 papers",
+  "glyph": "🔀",
+  "appearances": 6,
+  "terms": [
+    "predicate",
+    "clause",
+    "major clause",
+    "determination",
+    "CACC",
+    "RACC"
+  ],
+  "gloss": {
+    "predicate": [
+      "PREDICATE — the whole boolean decision, like p = a ∧ (b ∨ c)",
+      "The full condition inside an if(): it evaluates to T or F."
+    ],
+    "clause": [
+      "CLAUSE — one atomic piece of the predicate: a, b or c on its own",
+      "A single letter/condition with no ∧, ∨, ¬ inside it."
+    ],
+    "major clause": [
+      "MAJOR CLAUSE — the clause the question puts under test",
+      "The one the question names ('…pairs for clause a'); every other clause is a minor."
+    ],
+    "minor clause": [
+      "MINOR CLAUSE — every clause that is NOT the one under test",
+      "The bystanders — CACC lets them drift between the two tests, RACC freezes them."
+    ],
+    "determination": [
+      "DETERMINATION (pₓ) — clause x determines p when flipping x alone flips p",
+      "A T in the pₓ column means: change just x on that row and p changes too — x is in control."
+    ],
+    "active": [
+      "ACTIVE — the major clause determines p on that row (its pₓ = T)",
+      "A row where the major is in control — the only rows an ACC pair may use."
+    ],
+    "CACC": [
+      "CACC — Correlated Active Clause Coverage: major active in both rows, major flips, p flips; minors may change",
+      "Pair ANY active T-row of the major with ANY active F-row — the minors are free."
+    ],
+    "RACC": [
+      "RACC — Restricted Active Clause Coverage: a CACC pair whose minor clauses are identical in both rows",
+      "Only the major moves — every RACC pair is also a CACC pair, never the reverse."
+    ]
+  },
+  "scenarios": {
+    "ANDOR": "Practice [[predicate]]: **p = a ∧ (b ∨ c)** · truth table, **blank = F**\n`#  a  b  c │ p  pa pb pc`\n`1  T  T  T │ T  T`\n`2  T  T    │ T  T  T`\n`3  T     T │ T  T     T`\n`4  T       │       T  T`\n`5     T  T │    T`\n`6     T    │    T`\n`7        T │    T`\n`8          │`",
+    "TRIPLE": "Second practice [[predicate]]: **p = a ∨ b ∨ c** · **blank = F**\n`#  a  b  c │ p  pa pb pc`\n`1  T  T  T │ T`\n`2  T  T    │ T`\n`3  T     T │ T`\n`4  T       │ T  T`\n`5     T  T │ T`\n`6     T    │ T     T`\n`7        T │ T        T`\n`8          │    T  T  T`"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "One picture, five papers",
+      "text": "Every Quiz-2 sitting prints the same artifact: a [[predicate]] p built from three [[clause]]s a, b, c, plus its 8-row truth table — **blank cells mean F**. Next to p sit three extra columns: $p_a$, $p_b$, $p_c$. Each is a [[determination]] flag: a T means *flip that clause alone and p flips too* — on that row, the clause is in control.\n\nWhy testers care: to prove a test really exercised clause x, x has to matter — toggling it must change the outcome. Rows where the [[major clause]]'s flag is T are its [[active]] rows.\n\nThe whole chapter is one drill: find the major's active rows, split them by the major's value, pair across the split. First, learn to read the picture."
+    },
+    {
+      "t": "taps",
+      "scenario": "ANDOR",
+      "hint": "Fresh table above, blank = F. **Tap every row where clause a is active** ($p_a$ = T).",
+      "items": [
+        { "txt": "Row 1", "ok": true },
+        { "txt": "Row 4", "ok": false },
+        { "txt": "Row 5", "ok": true },
+        { "txt": "Row 7", "ok": true },
+        { "txt": "Row 8", "ok": false }
+      ],
+      "expl": "Only the pa column matters: T in rows 1, 2, 3, 5, 6, 7. Row 4 has a = T yet a blank flag — a clause can be true and still powerless (b and c both F keep p at F either way). Row 5 is the reverse trap: p = F, yet a is [[active]] — active is about p FLIPPING, not p being true."
+    },
+    {
+      "t": "classify",
+      "hint": "p = a ∧ (b ∨ c), no table this time. **Flip a in your head — sort each row.**",
+      "buckets": ["a is in control", "a is powerless"],
+      "items": [
+        { "txt": "a=T, b=T, c=F", "k": 0 },
+        { "txt": "a=T, b=F, c=F", "k": 1 },
+        { "txt": "a=F, b=T, c=T", "k": 0 },
+        { "txt": "a=F, b=F, c=F", "k": 1 },
+        { "txt": "a=F, b=F, c=T", "k": 0 }
+      ],
+      "expl": "One test decides: is b ∨ c true? If yes, a's flip passes straight through to p; if b and c are both F, p is stuck at F whichever way a points. That is all a [[determination]] column is — this check, precomputed for you. Note that a = F rows can still be active: control is about what WOULD happen if a flipped."
+    },
+    {
+      "t": "story",
+      "title": "Pair across the split",
+      "text": "You have active rows. Now build the experiment: one test with the major clause **true**, one with it **false** — and because the major is in control on both rows, p flips on its own.\n\nThat is [[CACC]] — *Correlated* Active Clause Coverage. Correlated means only p's flip is demanded: the [[minor clause]]s are free to drift between the two tests. So every combination counts — **any T-side row × any F-side row** is a legal pair.\n\nThe 2024-Sep paper asks you to harvest the complete set. Practice table first."
+    },
+    {
+      "t": "worked",
+      "scenario": "ANDOR",
+      "h": "Harvest every pair",
+      "intro": "Major clause a on the table above. Let's collect the full [[CACC]] set.",
+      "steps": [
+        {
+          "prompt": "Step 1 — a's active rows are:",
+          "opts": ["1, 2, 3, 5, 6, 7", "every row where p = T"],
+          "ans": 0,
+          "reveal": "Read only the pa column — six Ts. 'p = T' is a different column, and the classic mis-read."
+        },
+        {
+          "prompt": "Step 2 — split by a's value. The a = T side is:",
+          "opts": ["rows 1, 2, 3", "rows 5, 6, 7"],
+          "ans": 0,
+          "reveal": "a = T in rows 1–3 (p = T there); a = F in rows 5–7 (p = F there). p flips on its own — a is in control."
+        },
+        {
+          "prompt": "Step 3 — total CACC pairs:",
+          "opts": ["3 × 3 = 9 — any cross pairing", "3 — match them one-to-one"],
+          "ans": 0,
+          "reveal": "Minors may drift, so EVERY T-side × F-side combination is legal. One-to-one matching is a stricter idea you'll meet next act."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "scenario": "ANDOR",
+      "hint": "Still major a. **Tap every legal CACC pair.**",
+      "items": [
+        { "txt": "(1,5)", "ok": true },
+        { "txt": "(2,7)", "ok": true },
+        { "txt": "(3,6)", "ok": true },
+        { "txt": "(1,3)", "ok": false },
+        { "txt": "(5,7)", "ok": false },
+        { "txt": "(4,8)", "ok": false }
+      ],
+      "expl": "(1,3) never toggles a (both T-side); (5,7) never flips p; (4,8) pairs two rows where $p_a$ is blank. (2,7) and (3,6) count even though b and c drift — that freedom is the 'correlated' in [[CACC]]. Any active T-row × any active F-row: 3 × 3 = 9 legal pairs on this table."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q38"],
+      "q": "Predicate **p = (a ∧ b) ∨ (c ∧ ¬b)** with its truth table in the figure (blank = F). Identify the option that covers **all** the CACC pairs for clause **a**.",
+      "opts": [
+        "(1,5), (1,6), (2,5), (2,6)",
+        "(3,4), (3,8), (7,4), (7,8)",
+        "(1,5), (2,6)",
+        "(2,4), (5,7)"
+      ],
+      "ans": 0,
+      "hints": ["Read the $p_a$ column: T in rows 1, 2, 5, 6", "Split by a's value, then cross every combination"],
+      "expl": "$p_a$ = T exactly where b = T: rows 1, 2 (a = T side) and 5, 6 (a = F side) — CACC takes every cross pairing, 2 × 2 = 4 pairs. (1,5), (2,6) alone is the under-count trap — a stricter criterion's subset. (3,4), (3,8), (7,4), (7,8) live where $p_a$ is blank, and (2,4), (5,7) never even flip a."
+    },
+    {
+      "t": "story",
+      "title": "Freeze the minors",
+      "text": "A scientist would object to CACC: if b and c also moved between your two tests, maybe *they* flipped p, not a. Fair.\n\n[[RACC]] — *Restricted* Active Clause Coverage — answers it: keep the minors **identical** in both rows, so the major is the only thing that moves. A true controlled experiment.\n\nOne consequence does most of the exam work: **RACC ⊆ CACC**. You never hunt for new pairs — take the CACC pairs you already have and *filter* out any whose minors changed. The papers know it too: the full CACC set is always planted as an option on the RACC question, and the RACC subset on the CACC one."
+    },
+    {
+      "t": "contrast",
+      "scenario": "ANDOR",
+      "hint": "Both are CACC pairs for a. **Tap the one that is also RACC.**",
+      "a": { "txt": "(2,7)", "ok": false },
+      "b": { "txt": "(2,6)", "ok": true },
+      "expl": "Rows 2 and 6 read (b,c) = (T,F) in BOTH — only a moved, a controlled experiment: that is [[RACC]]. In (2,7) the minors changed alongside a — still a fine CACC pair, but banned by the restriction."
+    },
+    {
+      "t": "classify",
+      "scenario": "ANDOR",
+      "hint": "All five are CACC-legal pairs for a. **Identical minors, or not?**",
+      "buckets": ["RACC", "CACC only"],
+      "items": [
+        { "txt": "(1,5)", "k": 0 },
+        { "txt": "(1,6)", "k": 1 },
+        { "txt": "(3,7)", "k": 0 },
+        { "txt": "(2,5)", "k": 1 },
+        { "txt": "(3,6)", "k": 1 }
+      ],
+      "expl": "Read (b,c) in both rows — identical means [[RACC]]: (1,5) holds (T,T) twice, (3,7) holds (F,T) twice. The other three each let a minor drift, so they stay CACC-only. Filter, never re-hunt: RACC ⊆ CACC."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q39"],
+      "q": "Same table: **p = (a ∧ b) ∨ (c ∧ ¬b)**, blank = F. Identify the option that covers **all** the RACC pairs for clause **a**.",
+      "opts": [
+        "(1,5), (1,6), (2,5), (2,6)",
+        "(3,4), (3,8), (7,4), (7,8)",
+        "(1,5), (2,6)",
+        "(2,4), (5,7)"
+      ],
+      "ans": 2,
+      "hints": ["Start from the four CACC pairs you just found", "Keep only pairs whose (b,c) match in both rows"],
+      "expl": "Filter the four CACC pairs by minors: rows 1 & 5 both read (b,c) = (T,T) and rows 2 & 6 both read (T,F) — so (1,5), (2,6) survive. (1,6) and (2,5) change c alongside a — CACC-only. The full four-pair option is the previous question's answer, planted here: [[RACC]] ⊆ [[CACC]], 2 of the 4 survive.",
+      "why": {
+        "q": "Quick why-check — (1,6) is out because:",
+        "opts": ["c changes between rows 1 and 6", "p fails to flip between them"],
+        "ans": 0,
+        "txt": "exactly — RACC lets ONLY the major move; p does flip there, that part was never the problem."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q26"],
+      "q": "Predicate **p = a ∧ ¬b ∧ (a ∨ c)** with its truth table in the figure (blank = F). With reference to the row numbers (Row#), identify the option that covers **all** the RACC pairs for clause **a**.",
+      "opts": [
+        "(3,7), (3,8), (4,7), (4,8)",
+        "(3,7), (4,8)",
+        "(1,3), (2,4)",
+        "No feasible pairs for P = T and (1,5), (1,6), (2,5), (2,6) for P = F"
+      ],
+      "ans": 1,
+      "hints": ["a ∧ (a ∨ c) = a, so p = a ∧ ¬b — the printed $p_a$ column already shows it", "Group rows 3, 4, 7, 8 by their (b,c) values"],
+      "expl": "Absorption first: a ∧ (a ∨ c) = a, so p = a ∧ ¬b and $p_a$ = ¬b — rows 3, 4, 7, 8 are active, exactly as the printed column says. Match minors: (b,c) = (F,T) pairs 3 with 7; (F,F) pairs 4 with 8. The four-pair option is the CACC set — (3,8) and (4,7) let c drift. (1,3), (2,4) varies b, not a; the 'no feasible pairs' option describes inactive-clause coverage, a different criterion."
+    },
+    {
+      "t": "taps",
+      "scenario": "ANDOR",
+      "hint": "New major: clause b. **Tap the one RACC pair for b.**",
+      "items": [
+        { "txt": "(2,4)", "ok": true },
+        { "txt": "(2,6)", "ok": false },
+        { "txt": "(1,4)", "ok": false },
+        { "txt": "(4,8)", "ok": false }
+      ],
+      "expl": "Major b means read the $p_b$ column and freeze (a,c): $p_b$ = T only in rows 2 and 4, and both hold (a,c) = (T,F) — (2,4) is the pair. Every other option drags in a row whose $p_b$ is blank. First move on ANY pair option: check the determination flag in BOTH rows."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q25"],
+      "q": "Predicate **p = (a ∧ c) ∨ ¬b** with its truth table in the figure (blank = F). Considering the row numbers (#), which of the following is a RACC pair for clause **b**?",
+      "opts": [
+        "(2, 4)",
+        "(2, 5)",
+        "(4, 6)",
+        "(3, 8)"
+      ],
+      "ans": 0,
+      "hints": ["Major is b — read $p_b$, freeze (a, c)"],
+      "expl": "New major, new column: $p_b$ = ¬(a ∧ c), blank only in rows 1 and 3. Rows 2 and 4 flip b while both minors hold at (a,c) = (T,F) — the RACC pair. (4, 6) flips a alongside b — legal for CACC, which is exactly the planted trap — while (2, 5) never even flips b (b = T in both rows), failing every ACC criterion. (3, 8) uses row 3, where $p_b$ is blank."
+    },
+    {
+      "t": "story",
+      "title": "When only one pair exists",
+      "text": "Newer papers shrink the question: not 'cover ALL pairs' but 'which of these IS a pair?' Two situations decide it.\n\nSometimes [[determination]] is *rare* — the $p_a$ column holds just two Ts, so the T-side and F-side have one row each and [[CACC]] collapses to exactly one pair.\n\nSometimes two options both satisfy CACC's letter — then the key rewards the pair that also survives [[RACC]]'s stricter reading: identical minors. Either way the opening move never changes: **check the determination flag in both rows first** — it kills most options instantly."
+    },
+    {
+      "t": "worked",
+      "scenario": "TRIPLE",
+      "h": "When the column runs dry",
+      "intro": "Second practice table above: p = a ∨ b ∨ c, major clause a. Watch what rarity does.",
+      "steps": [
+        {
+          "prompt": "Scan $p_a$ — a is active in:",
+          "opts": ["rows 4 and 8 only", "all seven rows where p = T"],
+          "ans": 0,
+          "reveal": "With b or c true, p = T no matter what a does. a rules only when b and c are both F — rows 4 and 8."
+        },
+        {
+          "prompt": "T-side {4} × F-side {8} — the complete CACC set is:",
+          "opts": ["just (4,8)", "(4,8) and (8,4) — two pairs"],
+          "ans": 0,
+          "reveal": "1 × 1 = 1 pair, and (8,4) is the same pair written backwards. Rare determination collapses the whole question to one answer."
+        },
+        {
+          "prompt": "Bonus check — is (4,8) also RACC?",
+          "opts": ["yes — (b,c) = (F,F) in both rows", "no — p flips between the rows"],
+          "ans": 0,
+          "reveal": "Minors frozen at (F,F), so it passes the stricter test too. p flipping is REQUIRED by both criteria — it never disqualifies."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "scenario": "TRIPLE",
+      "hint": "Same table. **Tap the ONLY legal CACC pair for a.**",
+      "items": [
+        { "txt": "(4,8)", "ok": true },
+        { "txt": "(1,8)", "ok": false },
+        { "txt": "(4,7)", "ok": false },
+        { "txt": "(3,8)", "ok": false }
+      ],
+      "expl": "(1,8) and (3,8) die at the flag check — rows 1 and 3 have $p_a$ blank. (4,7): p = T in both rows, nothing flips, and row 7 isn't active for a either. Flag check in BOTH rows first — it killed every wrong option at once."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q11"],
+      "q": "Predicate **p = ¬c ∨ (a ∧ ¬b)** with its truth table in the figure (blank = F). Considering the row numbers (#), which of the following is a CACC pair for clause **a**?",
+      "opts": [
+        "(3,7)",
+        "(3,8)",
+        "(3,6)",
+        "(2,5)"
+      ],
+      "ans": 0,
+      "hints": ["Count the Ts in the $p_a$ column — there are only two"],
+      "expl": "$p_a$ = ¬b ∧ c here: true only in rows 3 and 7, so the whole CACC set collapses to the single pair (3,7) — a flips T→F, p flips T→F. Rows 6 and 8 have c = F, where ¬c already makes p = T whatever a does — $p_a$ blank. (2,5) never touches an active row. Rare [[determination]] = one possible answer."
+    },
+    {
+      "t": "classify",
+      "scenario": "ANDOR",
+      "hint": "Back on the practice table, major a. Every exam option is one of three species — **flag check first, then minors**.",
+      "buckets": ["not a CACC pair", "CACC only", "CACC and RACC"],
+      "items": [
+        { "txt": "(4,6)", "k": 0 },
+        { "txt": "(2,7)", "k": 1 },
+        { "txt": "(2,6)", "k": 2 },
+        { "txt": "(6,8)", "k": 0 },
+        { "txt": "(1,7)", "k": 1 }
+      ],
+      "expl": "(4,6) and (6,8) each touch a row where $p_a$ is blank — dead before any minor-reading, and (6,8) never even flips a. (2,7) and (1,7) are honest CACC pairs whose minors drift. Only (2,6) holds (b,c) = (T,F) in both rows — CACC and [[RACC]] at once. That three-way triage is the whole modern question."
+    },
+    {
+      "t": "contrast",
+      "scenario": "ANDOR",
+      "hint": "A paper offers both as 'a CACC pair' — both truly qualify. **Tap the one the key rewards.**",
+      "a": { "txt": "(3,5)", "ok": false },
+      "b": { "txt": "(3,7)", "ok": true },
+      "expl": "(3,7) keeps (b,c) = (F,T) in both rows — CACC and [[RACC]] at once, safe under every reading of the definition. (3,5) is CACC-legal but lets b drift. When two options both fit CACC, the key picks the identical-minors pair — 2025-Sep keyed exactly this way."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q37"],
+      "q": "Predicate **p = (b ∧ ¬c) ∨ ¬a** with its truth table in the figure (blank = F). Considering the row numbers (#), which of the following is a CACC pair for clause **a**?",
+      "opts": [
+        "(2,5)",
+        "(2,6)",
+        "(1,5)",
+        "(1,8)"
+      ],
+      "ans": 2,
+      "hints": ["Check $p_a$ in BOTH rows — row 2 fails it", "Two options fit CACC's letter; take identical minors"],
+      "expl": "Row 2 has $p_a$ = F (with b = T, c = F, p = T whatever a does), so (2,5) and (2,6) die at the flag check. (1,5) flips a, flips p, is active in both rows — and its minors sit at (T,T) twice, so it is CACC and RACC at once. (1,8) also satisfies the bare CACC definition (both rows active, a flips, p flips) — it just isn't the keyed, restriction-safe choice. When two options qualify, pick the identical-minors pair."
+    }
+  ]
+}

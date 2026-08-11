@@ -1,0 +1,329 @@
+{
+  "id": "me-q2-elasticity-and-incidence",
+  "title": "Who knows you, and who pays the tax",
+  "sub": "awareness funnel · firm vs market |E| · tax incidence",
+  "marks": "9 marks over 5 sittings · asked in all 5 papers",
+  "glyph": "⚖️",
+  "appearances": 12,
+  "terms": ["top-of-mind", "unaided awareness", "total awareness", "point elasticity", "tax incidence", "buyers' share"],
+  "gloss": {
+    "top-of-mind": ["TOP-OF-MIND (TOM) — the % who name the brand FIRST, unprompted", "The strictest test: your brand is the first word out of their mouth."],
+    "unaided awareness": ["UNAIDED AWARENESS — the % who name the brand anywhere in their unprompted list", "They remembered you on their own — first, third or last, no list shown."],
+    "total awareness": ["TOTAL AWARENESS — unaided + aided: they name it OR recognise it from a shown list", "The loosest test: recall it themselves, or tick it off the card."],
+    "point elasticity": ["POINT ELASTICITY — E = (dQ/dP) × (P/Q): demand slope times price-over-quantity (Quiz-1's recipe)", "How many % quantity moves per 1% price move, read off the demand line at one point."],
+    "cross-price effect": ["CROSS-PRICE EFFECT — the coefficient on the RIVAL's price in your demand curve", "Rival raises fares → some of their passengers become yours: a plus sign on their price."],
+    "elastic": ["ELASTIC — |E| > 1: quantity responds proportionally more than price", "Customers are nimble — a small price change triggers a big reaction."],
+    "inelastic": ["INELASTIC — |E| < 1: quantity barely responds to price", "Customers are stuck — the price moves, they keep buying anyway."],
+    "tax incidence": ["TAX INCIDENCE — who actually bears a tax, whatever the law says", "The law names who hands over the cheque; elasticities decide who ends up poorer."],
+    "quantity tax": ["QUANTITY TAX — a fixed ₹ amount per unit sold (per-unit tax)", "₹5 on every kg, no matter what the price is."],
+    "buyers' share": ["BUYERS' SHARE — fraction of a per-unit tax borne by buyers = e_s ÷ (e_s + |e_d|)", "Your share of the tax carries the OTHER side's elasticity on top."],
+    "elasticity of supply": ["ELASTICITY OF SUPPLY (e_s) — % change in quantity supplied per 1% price change", "How nimbly sellers can scale output up or down when the price moves."],
+    "perfectly inelastic": ["PERFECTLY INELASTIC — elasticity 0: a vertical curve, quantity fixed whatever the price", "That side cannot budge — and the side that cannot budge pays."]
+  },
+  "scenarios": {
+    "AIR": "Kolkata–Delhi is flown by **two airlines**. Estimated round-trip demands: $Q_I = 10000 - 100P_I + 99P_A$ (Indigo) and $Q_A = 10000 - 100P_A + 99P_I$ (Air India), where $P_I$ and $P_A$ are the two fares. **Both airlines charge \\$300.**",
+    "BUS": "Two bus lines run Chennai→Bengaluru. RedBus demand: $Q_R = 2000 - 40P_R + 38P_B$; BlueBus mirrors it: $Q_B = 2000 - 40P_B + 38P_R$. **Both charge ₹100.**"
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: the government puts a ₹10-per-litre tax on petrol and collects it from PUMP OWNERS. Who ends up actually paying most of it?",
+      "opts": ["The pump owners — the tax is charged to them", "Mostly drivers — the pumps pass it on"],
+      "ans": 1,
+      "expl": "If you said the pump owners, the law is with you — the economics isn't: pump prices climb within days, and the tax walks across the counter. Exactly who ends up poorer, and by what precise fraction, is the second half of this lesson. First, a quicker question: does anyone even know your brand exists?"
+    },
+    {
+      "t": "story",
+      "title": "Three questions, three circles",
+      "text": "Before a firm prices anything, it measures the demand living in people's heads. Surveys probe a brand three ways, from brutal to gentle: name the FIRST brand that comes to mind ([[top-of-mind]]); name every brand you can ([[unaided awareness]]); here is a list — which do you recognise ([[total awareness]])?\n\nEach question is a looser filter than the last, so each catches everyone the stricter one caught, plus more. Three nested circles: TOM inside unaided inside total.\n\nThe exam's move is to state an inequality between two circles and ask true or false. Hold one line and you cannot be fooled: **stricter question, smaller percentage**."
+    },
+    {
+      "t": "order",
+      "hint": "Three survey filters for one brand. **Arrange from strictest filter to loosest.**",
+      "items": [
+        "named FIRST, unprompted — [[top-of-mind]]",
+        "named ANYWHERE, unprompted — [[unaided awareness]]",
+        "named OR recognised from a shown list — [[total awareness]]"
+      ],
+      "render": "text",
+      "expl": "Strictest to loosest: first-name-only → any unprompted mention → mention or recognition. Each looser gate keeps everyone the stricter one passed and admits more, so the percentages can only grow along the chain. Stricter question, smaller number — the whole act in one line."
+    },
+    {
+      "t": "classify",
+      "hint": "A cola survey about the brand Sip-Up. **Sort each respondent by the strictest metric they qualify for.**",
+      "buckets": ["top-of-mind", "unaided (not first)", "aided recognition only"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🥤 'name one cola' → says Sip-Up straight away", "k": 0 },
+        { "txt": "🗒️ recites six colas; Sip-Up comes third", "k": 1 },
+        { "txt": "👀 can't recall it, but picks Sip-Up off the printed card", "k": 2 },
+        { "txt": "🎯 asked for brands, leads with Sip-Up, then names two more", "k": 0 },
+        { "txt": "📇 remembers it only when the logo is shown", "k": 2 },
+        { "txt": "🔚 names Sip-Up unprompted, but last of the lot", "k": 1 }
+      ],
+      "expl": "Leading with the name is [[top-of-mind]] — and that person automatically counts in unaided and total too. Any unprompted mention lands in [[unaided awareness]]; recognition off the card adds them only to [[total awareness]]. The circles nest — that nesting is worth the next two marks."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two survey reports for one brand. **Tap the report that is impossible.**",
+      "a": { "txt": "📊 unaided 34% · total 51%", "ok": false },
+      "b": { "txt": "📈 top-of-mind 48% · unaided 31%", "ok": true },
+      "expl": "48/31 is impossible: every first-namer is a namer, so [[top-of-mind]] can never beat unaided. 34/51 is routine — the 17-point gap is people who only recognise the brand once the card is shown. When a report violates the nesting, the report is wrong."
+    },
+    {
+      "t": "tf",
+      "badges": ["2024-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q229"],
+      "q": "Total awareness % will always be higher than or at least equal to unaided awareness %.",
+      "ans": true,
+      "expl": "True — total = unaided + aided recognisers, and that add-on can never be negative: everyone who names the brand unprompted sits inside the total circle by construction. Equality happens only in the corner case where nobody needs the prompt. Loosest filter, biggest number."
+    },
+    {
+      "t": "tf",
+      "badges": ["2024-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q230"],
+      "q": "Top of mind awareness % will always be higher than or at least equal to unaided awareness %.",
+      "ans": false,
+      "expl": "False — first-namers are a subset of all-namers, so TOM % ≤ unaided %, with equality only if every mention is a first mention. 'Top of mind' SOUNDS like the biggest number, but it is the strictest filter, and stricter means fewer. This is the impossible 48/31 report from earlier, now in exam clothes."
+    },
+    {
+      "t": "story",
+      "title": "Alone at the counter vs together",
+      "text": "Costume change: from heads to price tags. Quiz-1 gave you [[point elasticity]] — E = slope × P ÷ Q, read at one point on the demand curve; that recipe carries over unchanged.\n\nBut on a route served by two rivals, 'the' elasticity depends on WHAT YOU HOLD FIXED. Cut your fare alone and you loot your rival's passengers — quantity leaps, your demand looks jumpy. Move BOTH fares together and nobody can defect; the only question left is fly or don't fly — demand barely breathes.\n\nSame market, two experiments, answers a hundred-fold apart. That gap is the whole economics of rivalry versus cartel — and 2025-May pays a mark for each experiment."
+    },
+    {
+      "t": "chunks",
+      "scenario": "BUS",
+      "hint": "RedBus's demand curve, in pieces. **Tap the piece that is RedBus's OWN-price effect.**",
+      "pre": "Q_R =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "2000", "ok": false },
+        { "txt": "-\\ 40P_R", "ok": true },
+        { "txt": "+\\ 38P_B", "ok": false }
+      ],
+      "expl": "−40P_R is the own-price effect: MY fare moves MY tickets, 40 per rupee. +38P_B is the [[cross-price effect]] — BlueBus raising fares gifts passengers to RedBus — and 2000 is baseline riders. Own beats cross by only 2 per line; hold that tiny gap, it runs the market question."
+    },
+    {
+      "t": "worked",
+      "h": "Two experiments, one route",
+      "scenario": "BUS",
+      "intro": "Fresh numbers, both fares at ₹100. Run the firm experiment, then the market one.",
+      "steps": [
+        {
+          "prompt": "RedBus tickets: 2000 − 40(100) + 38(100) = ?",
+          "opts": ["1800", "−2000 — something's off"],
+          "ans": 0,
+          "reveal": "2000 − 4000 + 3800 = 1800. The rival's +38P_B term is load-bearing: drop it and quantity goes negative — the tell-tale sign you ignored the cross term."
+        },
+        {
+          "prompt": "RedBus cuts alone, BlueBus frozen. dQ_R/dP_R = ?",
+          "opts": ["−40 — the coefficient on MY price", "−2 — fold in the +38"],
+          "ans": 0,
+          "reveal": "With P_B frozen, +38P_B is a constant — only the own coefficient slopes. |E| = 40 × 100 ÷ 1800 ≈ 2.2: [[elastic]], because passengers can defect to BlueBus."
+        },
+        {
+          "prompt": "Now BOTH raise fares together (P_R = P_B = P). Market Q = Q_R + Q_B has slope —",
+          "opts": ["−4 — own and cross nearly cancel", "−80 — add the two −40s"],
+          "ans": 0,
+          "reveal": "Each line's −40 own effect is offset by its rival's +38 gift: (−40 + 38) twice = −4. Market demand: Q = 4000 − 4P."
+        },
+        {
+          "prompt": "Market |E| at ₹100: 4 × 100 ÷ 3600 ≈ ?",
+          "opts": ["0.11 — barely reacts", "2.2 — same as one firm"],
+          "ans": 0,
+          "reveal": "Q = 4000 − 400 = 3600, so |E| ≈ 0.11 — twenty times tamer than one firm alone. Together, the only escape left is not travelling: this is why cartels can raise prices."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Same route, both fares at the same level. Compare the magnitudes:",
+      "a": "|E| when one line cuts its fare alone",
+      "b": "|E| when both fares move together",
+      "ans": ">",
+      "expl": "2.2 against 0.11 — twenty-fold. Alone, most of the response is defection to the rival; together, defection is impossible and only the travel-or-don't margin remains. Never quote 'the' elasticity without saying what was held fixed."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q46"],
+      "scenario": "AIR",
+      "q": "Both airlines charge **\\$300** for the round trip. What is the price elasticity of demand for **Indigo** flights between Kolkata and Delhi? (ignore the sign)",
+      "ans": 3.09,
+      "range": [2.9, 3.1],
+      "hints": ["Indigo's quantity first: 10000 − 100(300) + 99(300)", "own slope is −100 · |E| = 100 × 300 ÷ Q"],
+      "expl": "Q_I = 10000 − 30000 + 29700 = **9700**, own slope −100, so |E| = 100 × 300 ÷ 9700 ≈ **3.09** — [[elastic]], because Indigo alone loses passengers to Air India. Using the 99 gives 3.06, the cross elasticity — a near-miss that answers a different question. A negative quantity means you dropped the +99P_A term."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q47"],
+      "scenario": "AIR",
+      "q": "What is the **market-level** price elasticity of demand for air travel between Kolkata and Delhi when both airlines charge **\\$300**? (ignore the sign)",
+      "ans": 0.031,
+      "range": [0.029, 0.031],
+      "hints": ["set P_I = P_A = P and ADD the two demand curves", "the market slope is −2, not −200"],
+      "expl": "Adding the demands with P_I = P_A = P: Q = 20000 − 2P → 19400 at \\$300, so |E| = 2 × 300 ÷ 19400 ≈ **0.031** — deeply [[inelastic]], a hundred times tamer than Indigo's 3.09, because together the airlines face only the fly-or-don't margin. The −2 is (−100 + 99) counted twice. Adding own slopes to get −200 rebuilds ≈ 3.09 — the firm answer wearing a market costume."
+    },
+    {
+      "t": "story",
+      "title": "Who really pays the tax",
+      "text": "A ₹5 [[quantity tax]] is stamped on sellers — the cheque comes from their side of the counter. But the shop price buyers face rises, and part of that ₹5 quietly crosses over. [[tax incidence]] asks where the burden truly lands, whatever the law says.\n\nThe answer never reads the statute; it reads nimbleness. Whichever side can walk away — swap brands, shut the stall — escapes. The side that cannot budge pays. One fraction carries it all: [[buyers' share]] = e_s ÷ (e_s + |e_d|), where e_s is the [[elasticity of supply]] and |e_d| its demand twin.\n\nNotice the twist before the exam exploits it: YOUR share carries the OTHER side's elasticity upstairs. Half this lesson's questions are that one fraction, dressed six ways."
+    },
+    {
+      "t": "build",
+      "hint": "The incidence fraction. **Tap chips to build the buyers' share of a tax.**",
+      "pre": "[[buyers' share]] =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["e_s", "|e_d|", "e_s + |e_d|", "e_s - |e_d|"],
+      "ans": ["e_s", "e_s + |e_d|"],
+      "render": "math",
+      "expl": "[[buyers' share]] = e_s ÷ (e_s + |e_d|): the OTHER side's elasticity rides upstairs. Put |e_d| on top instead and you have built the SELLERS' share — a correct formula answering the wrong question, which is exactly how this family's traps are built."
+    },
+    {
+      "t": "worked",
+      "h": "Turn the dials",
+      "intro": "Fresh dials: e_s = 1, |e_d| = 3. Watch the [[buyers' share]] as one dial turns at a time.",
+      "steps": [
+        {
+          "prompt": "buyers' share = 1 ÷ (1 + 3) = ?",
+          "opts": ["1/4 — buyers mostly escape", "3/4 — buyers mostly pay"],
+          "ans": 0,
+          "reveal": "Demand (3) is the nimble side here, so buyers dodge and the stuck sellers eat 3/4. The inelastic side pays."
+        },
+        {
+          "prompt": "Supply dial up: e_s 1 → 9, |e_d| stays 3. New share = 9 ÷ 12 = ?",
+          "opts": ["3/4 — buyers now pay MORE", "1/4 — unchanged"],
+          "ans": 0,
+          "reveal": "Nimbler SELLERS shove the burden across the counter: the buyers' share rises with e_s — from 1/4 to 3/4 here."
+        },
+        {
+          "prompt": "Reset, demand dial up instead: |e_d| 3 → 9, e_s = 1. The share 1 ÷ 10 has —",
+          "opts": ["FALLEN — nimbler buyers escape harder", "RISEN — more elastic means more"],
+          "ans": 0,
+          "reveal": "1/10 < 1/4: |e_d| lives only in the DENOMINATOR of the buyers' share. 'More elastic ⇒ bigger share' is a symmetry that does not exist — direction depends on WHICH dial turned."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "One dial turns each time. **Which way does the buyers' share of the tax go?**",
+      "buckets": ["buyers' share rises", "buyers' share falls"],
+      "mode": "tap",
+      "items": [
+        { "txt": "supply becomes MORE own-price elastic", "k": 0 },
+        { "txt": "demand becomes MORE own-price elastic", "k": 1 },
+        { "txt": "supply becomes LESS own-price elastic", "k": 1 },
+        { "txt": "demand becomes LESS own-price elastic", "k": 0 },
+        { "txt": "🏭 sellers can switch the factory to another product overnight", "k": 0 },
+        { "txt": "🚬 buyers are hooked — they buy the same amount at any price", "k": 0 }
+      ],
+      "expl": "Two facts cover all six: the share RISES with e_s and FALLS with |e_d|. The 'LESS elastic' items are the same dials run backwards — one word flips the verdict, so read the direction before the noun. The factory is a nimble seller (share rises); the hooked buyer is stuck demand (share rises too)."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 0.5 marks", "2026-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q214", "managerial-economics-quiz-2-2026-jan-q5"],
+      "q": "The fraction of [[quantity tax]] paid by buyers rises as supply becomes more own-price elastic.",
+      "ans": true,
+      "expl": "TRUE — e_s sits in the numerator of the [[buyers' share]]: turn it up and the fraction climbs (with |e_d| = 1, e_s going 1 → 3 lifts the share 1/2 → 3/4, the paper's own check). Nimble sellers withdraw output unless compensated, so the buyers' price must carry nearly the whole tax. Identical statement graded in two papers — a free half-mark twice."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 0.5 marks", "2026-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q215", "managerial-economics-quiz-2-2026-jan-q6"],
+      "q": "The fraction of [[quantity tax]] paid by buyers rises as demand becomes more own-price elastic.",
+      "ans": false,
+      "expl": "FALSE — |e_d| lives only in the DENOMINATOR: turn it up and the buyers' share falls (e_s = 1, |e_d| going 1 → 4 drops it 1/2 → 1/5). The reflex 'more elastic ⇒ bigger share' is the planted symmetry error: elastic buyers can walk away, so sellers must eat the tax. Twin of the previous statement, opposite verdict — the pair is designed to punish letter-memory."
+    },
+    {
+      "t": "story",
+      "title": "The dials at their stops",
+      "text": "Push a dial to its stop and the fraction turns binary. e_s = 0 — [[perfectly inelastic]], vertical supply, a harvest already picked: buyers' share = 0 ÷ (0 + |e_d|) = 0, so sellers swallow the whole tax. |e_d| = 0 — vertical demand, medicine that must be bought: share = e_s ÷ (e_s + 0) = 1, buyers swallow it all.\n\nFour words hold both stops: **the trapped side pays**.\n\nOne last costume. The 2024 papers pack two dial-claims into a single 'choose the correct alternative' MCQ. Verdict each limb on its own, THEN look at the options — 'Both' and 'None' are honest answers in that family."
+    },
+    {
+      "t": "contrast",
+      "hint": "A ₹5-per-kg tax lands on each market. **Tap the market where SELLERS swallow the entire ₹5.**",
+      "a": { "txt": "🥕 today's carrot harvest — already picked, sells whatever the price (e_s = 0)", "ok": true },
+      "b": { "txt": "💊 insulin buyers — must buy the dose whatever the price (|e_d| = 0)", "ok": false },
+      "expl": "The carrots: e_s = 0 traps the SELLERS — buyers' share = 0 ÷ (0 + |e_d|) = 0, the buyer price never moves, and the growers hand over the ₹5. Insulin is the mirror: |e_d| = 0 makes the buyers' share e_s ÷ (e_s + 0) = 1. Find the vertical curve first, then bill that side."
+    },
+    {
+      "t": "tablefill",
+      "hint": "**Fill the buyers' share** (in %) at each posture of the dials.",
+      "cols": ["case", "buyers' share %"],
+      "rows": [
+        ["e_s = 0 — vertical supply", { "ans": 0 }],
+        ["|e_d| = 0 — vertical demand", { "ans": 100 }],
+        ["e_s = |e_d| — evenly matched", "50"]
+      ],
+      "expl": "Vertical supply: 0 ÷ (0 + |e_d|) = 0% on buyers — sellers eat everything. Vertical demand: e_s ÷ (e_s + 0) = 100% on buyers. Evenly matched dials split the tax down the middle — every question in this family is one of these three postures or a step between them."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-May · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q70"],
+      "q": "The entire burden of a [[quantity tax]] falls on buyers when the price elasticity of supply is zero.",
+      "ans": false,
+      "expl": "False — e_s = 0 means the SELLERS are the trapped side: buyers' share = 0 ÷ (0 + |e_d|) = 0, the buyer price never moves, and sellers absorb everything. The statement pins a true outcome on the wrong curve: buyers pay 100% when DEMAND is perfectly inelastic, or when supply is perfectly ELASTIC. Swapping e_s = 0 for e_s → ∞ is exactly the mix-up the paper is fishing for."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-May · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q71"],
+      "q": "If demand is [[perfectly inelastic]], consumers bear the full incidence of a per-unit tax.",
+      "ans": true,
+      "expl": "True — |e_d| = 0 gives buyers' share = e_s ÷ (e_s + 0) = 1: buyers who must have the dose pay the full tax, rupee for rupee. Quantity never moves, so there is no deadweight loss either — which is why fuel and tobacco carry the heavy taxes. Mirror twin of the carrot case you just solved."
+    },
+    {
+      "t": "taps",
+      "hint": "Four claims about the buyers' share of a tax. **Tap every TRUE claim.**",
+      "items": [
+        { "txt": "it rises as supply becomes MORE elastic", "ok": true },
+        { "txt": "it rises as demand becomes MORE elastic", "ok": false },
+        { "txt": "it rises as supply becomes LESS elastic", "ok": false },
+        { "txt": "it rises as demand becomes LESS elastic", "ok": true }
+      ],
+      "expl": "Only supply-up and demand-down are true — e_s upstairs, |e_d| downstairs, nothing else to memorise. Each false claim is a true one with the dial direction flipped, and the papers love serving flipped pairs to catch letter-memory. Verdict the words in front of you, never last year's key."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q233"],
+      "q": "Choose the correct alternative:",
+      "opts": [
+        "The fraction of quantity tax paid by buyers rises as supply becomes less own-price elastic",
+        "The fraction of quantity tax paid by buyers rises as demand becomes more own-price elastic",
+        "Both the fraction of quantity tax paid by buyers rises as supply becomes less own-price elastic & the fraction of quantity tax paid by buyers rises as demand becomes more own-price elastic",
+        "None"
+      ],
+      "ans": 3,
+      "hints": ["verdict each limb alone — which dial, which direction?", "LESS elastic supply shrinks the numerator e_s"],
+      "expl": "The supply limb runs its dial backwards — LESS elastic supply shrinks e_s, so the share FALLS (e_s 2 → 0.5 at |e_d| = 1 drops it 2/3 → 1/3) — and the demand limb is the symmetry error you already stepped around: more elastic demand also lowers the share. Both limbs false ⇒ **None**. 'Both' is bait for anyone pattern-matching the true versions without reading the directions."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-may-q104"],
+      "q": "Choose the correct alternative:",
+      "opts": [
+        "The fraction of quantity tax paid by buyers rises as supply becomes more own-price elastic",
+        "The fraction of quantity tax paid by buyers rises as demand becomes less own-price elastic",
+        "Both The fraction of quantity tax paid by buyers rises as supply becomes more own-price elastic and The fraction of quantity tax paid by buyers rises as demand becomes less own-price elastic",
+        "None of these"
+      ],
+      "ans": 2,
+      "hints": ["same skeleton as the last question — but re-read each direction", "supply MORE elastic and demand LESS elastic both push the share the same way"],
+      "expl": "This time both limbs run the dials correctly — supply MORE elastic lifts the share (1/2 → 3/4 in the paper's check) and demand LESS elastic lifts it too — so **Both** is the key. Same skeleton as the January paper with the directions repaired: verdict each limb fresh, because recalling the other sitting's answer by letter is the trap. A compound MCQ is just two T/Fs stapled together.",
+      "why": {
+        "q": "Quick why-check — e_s sits upstairs in the buyers' share because:",
+        "opts": ["your burden tracks the OTHER side's nimbleness — if sellers can dodge, you pay", "buyers pay more whenever buyers themselves are more elastic"],
+        "ans": 0,
+        "txt": "exactly — each side's share carries the opponent's elasticity on top; the trapped side pays."
+      }
+    }
+  ]
+}

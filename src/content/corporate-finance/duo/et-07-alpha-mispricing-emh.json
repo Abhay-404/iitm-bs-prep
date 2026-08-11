@@ -1,0 +1,302 @@
+{
+  "id": "cf-et-alpha-mispricing-emh",
+  "title": "Grading stocks against the line",
+  "sub": "α = expected − required · four synonyms · beat-the-market trap · EMH",
+  "marks": "40 marks · asked in all 5 papers",
+  "glyph": "⚖️",
+  "appearances": 13,
+  "terms": ["alpha", "SML", "underpriced", "overpriced", "EMH"],
+  "gloss": {
+    "CAPM": ["CAPM — CAPITAL ASSET PRICING MODEL: required return = r_f + β × (E[r_M] − r_f)", "The fair-pay formula: risk-free base plus beta times the market's premium."],
+    "beta": ["BETA (β) — the stock's dose of market risk; the market itself has β = 1", "β above 1 amplifies market swings — so CAPM demands MORE than the market's return."],
+    "market risk premium": ["MARKET RISK PREMIUM — E[r_M] − r_f: what the market pays above the risk-free rate", "The thing beta multiplies. Never multiply beta by the raw market return."],
+    "SML": ["SML — SECURITY MARKET LINE: CAPM-required return plotted against beta", "The fair-pay line. ON it = fairly priced; above it = bargain; below it = rip-off."],
+    "alpha": ["ALPHA (α) — expected return MINUS CAPM-required return, strictly in that order", "The verdict number: positive = pays more than its risk demands; negative = pays less."],
+    "underpriced": ["UNDERPRICED — today's price is too LOW, so the expected return is too high: α > 0", "Cheap ticket, fat return — sits above the SML; the CAPM verdict is BUY."],
+    "overpriced": ["OVERPRICED — today's price is too HIGH, so the expected return is too low: α < 0", "Costly ticket, thin return — sits below the SML; the CAPM verdict is SELL."],
+    "EMH": ["EMH — EFFICIENT MARKET HYPOTHESIS: prices fully reflect all available information", "If it is knowable, it is already in the price — no trading rule on known info wins consistently."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a friend's stock tip returned **20%** last year while the market returned **11%**. Did the tip genuinely 'beat the market'?",
+      "opts": ["Can't say yet — how much RISK was the tip carrying?", "Yes — 20 is bigger than 11"],
+      "ans": 0,
+      "expl": "A high-risk stock is REQUIRED to beat the market just to break even on a risk-adjusted basis — 20% might be less than its risk deserved. This lesson builds the single number that settles every such argument, and the exam pays 40 marks across all five papers for it."
+    },
+    {
+      "t": "story",
+      "title": "The verdict number",
+      "graph": {
+        "nodes": [
+          { "id": "rf", "x": 0, "y": 3, "h": "r_f at β = 0" },
+          { "id": "M", "x": 2, "y": 1.8, "h": "market: β = 1" },
+          { "id": "H", "x": 3.4, "y": 0.96, "h": "β > 1: a higher bar" },
+          { "id": "U", "x": 2.6, "y": 0.8, "h": "α > 0" },
+          { "id": "O", "x": 2.6, "y": 2.1, "h": "α < 0" }
+        ],
+        "edges": ["rf-M", "M-H"]
+      },
+      "text": "This track's CAPM lesson built the fair-pay line drawn above: the [[SML]], where a stock carrying dose β of market risk must pay r_f + β × the [[market risk premium]]. This lesson GRADES stocks against it.\n\nYour analyst hands you a FORECAST — what she believes the stock will return. [[CAPM]] hands you the REQUIREMENT — what that beta deserves. The gap is [[alpha]]: α = expected − required, strictly in that order. Flip the subtraction and only the sign changes — fatal, because the sign IS the verdict.\n\nFive papers run this one subtraction on new digits. Two habits score it: multiply β by the PREMIUM, never the raw market return, and always write the expected return first."
+    },
+    {
+      "t": "build",
+      "hint": "The verdict, assembled. **Build alpha.**",
+      "pre": "\\alpha =",
+      "slots": 2,
+      "sep": "\\; - \\;",
+      "bank": ["\\text{expected return}", "\\text{CAPM-required return}", "\\text{market return}", "r_f"],
+      "ans": ["\\text{expected return}", "\\text{CAPM-required return}"],
+      "render": "math",
+      "expl": "Expected first, requirement subtracted — reverse them and the sign flips, and the sign-flipped twin is this family's favourite planted option. The benchmark is the CAPM requirement for YOUR beta, never the market's raw return and never r_f alone. Order is the whole answer."
+    },
+    {
+      "t": "worked",
+      "h": "Grade a stock, twice",
+      "intro": "Fresh board: r_f = **3%**, expected market return **11%**, stock beta **0.9**. Your analyst forecasts **13.2%**.",
+      "steps": [
+        {
+          "prompt": "The [[market risk premium]] = 11 − 3 =",
+          "opts": ["8% — beta multiplies THIS", "11% — beta multiplies the market return"],
+          "ans": 0,
+          "reveal": "Beta scales the reward ABOVE the risk-free floor. Multiplying the raw 11% is the exam's standing slip."
+        },
+        {
+          "prompt": "Required return = 3 + 0.9 × 8 =",
+          "opts": ["10.2%", "12.9% — that's 3 + 0.9 × 11"],
+          "ans": 0,
+          "reveal": "The bar this beta must clear: 10.2%. The 12.9 is what the raw-market slip produces."
+        },
+        {
+          "prompt": "α for the 13.2% forecast = 13.2 − 10.2 =",
+          "opts": ["+3.0% — expected minus required", "−3.0% — required minus expected"],
+          "ans": 0,
+          "reveal": "Positive: the stock pays 3 points more than its risk demands. Order of subtraction decides the sign, and the sign is the verdict."
+        },
+        {
+          "prompt": "Same stock, but a gloomier analyst forecasts only 7.7%: α =",
+          "opts": ["7.7 − 10.2 = −2.5%", "2.5% — magnitude is what matters"],
+          "ans": 0,
+          "reveal": "Keep the minus: a negative α is a different verdict, not a smaller one. Same recipe grades both directions."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q15"],
+      "q": "Your expected return on a stock is **14%**. The stock has a beta of **1.5**. If the risk-free rate is **5%** and the expected market return is **10%**, what is the stock's alpha (in percent)?",
+      "opts": ["-2.0%", "-1.5%", "1.5%", "2.0%"],
+      "ans": 2,
+      "hints": ["Premium first (10 − 5), then the bar, then expected minus bar"],
+      "expl": "Premium = 5; required = 5 + 1.5 × 5 = 12.5%; α = 14 − 12.5 = **+1.5%** — above the [[SML]], [[underpriced]]. The −1.5% is the wrong-order subtraction (12.5 − 14); 2.0% would need β = 1.4. Expected first, premium not raw market — every time."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q15"],
+      "speed": true,
+      "q": "Your expected return on a stock is **15%**. The stock has a beta of **1.5**. If the risk-free rate is **4%** and the expected market return is **10%**, what is the stock's alpha (in percent)?",
+      "opts": ["-2.0%", "-1.0%", "1.0%", "2.0%"],
+      "ans": 3,
+      "expl": "Premium = 6; required = 4 + 1.5 × 6 = 13%; α = 15 − 13 = **+2.0%**. −2.0% is the flipped order; the ±1.0% pair comes from a mangled premium. Same recipe, new digits."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q24"],
+      "speed": true,
+      "q": "Your expected return on a stock is **18%**. The stock has a beta of **1.6**. If the risk-free rate is **4%** and the expected market return is **12%**, what is the stock's alpha (in percent)?",
+      "opts": ["-2.4%", "-1.2%", "1.2%", "2.4%"],
+      "ans": 2,
+      "expl": "Premium = 8; required = 4 + 1.6 × 8 = 16.8%; α = 18 − 16.8 = **+1.2%**. −1.2% is the order flip, and the ±2.4% pair rides raw-market-style slips — beta multiplies the premium, never the 12% itself."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q24"],
+      "speed": true,
+      "q": "Your expected return on a stock is **16%**. The stock has a beta of **1.8**. If the risk-free rate is **4%** and the expected market return is **12%**, what is the stock's alpha (in percent)?",
+      "opts": ["-2.4%", "-1.5%", "1.5%", "2.4%"],
+      "ans": 0,
+      "expl": "Required = 4 + 1.8 × 8 = 18.4%; α = 16 − 18.4 = **−2.4%** — this family's first negative verdict: below the [[SML]], [[overpriced]], sell. +2.4% is the flipped order, and the sign is the entire answer. 16% is a fine return — just not for β = 1.8."
+    },
+    {
+      "t": "story",
+      "title": "Four names, one number",
+      "text": "Why does a too-LOW expected return mean the price is too HIGH? Expected return ≈ future cash ÷ today's price, minus one. Overpay today and tomorrow's return mechanically shrinks — price and expected return are one lever seen from two ends.\n\nSo α's sign fixes four statements at once: α > 0 ⇔ above the [[SML]] ⇔ [[underpriced]] ⇔ buy. α < 0 ⇔ below ⇔ [[overpriced]] ⇔ sell. The exam's MSQs shuffle the four names — and the chain never crosses: 'underpriced' can never share a key with 'sell'.\n\nOne more blade: a stock can beat the MARKET and still be a sell. A β above 1 raises its bar ABOVE the market's return — the benchmark is never the market, it is your beta's requirement."
+    },
+    {
+      "t": "classify",
+      "hint": "One sign, four synonyms. **Sort each statement by the α it implies.**",
+      "buckets": ["α > 0 — above the SML", "α < 0 — below the SML"],
+      "items": [
+        { "txt": "🏷️ the stock is underpriced", "k": 0 },
+        { "txt": "🏷️ the stock is overpriced", "k": 1 },
+        { "txt": "🛒 a CAPM investor should buy it", "k": 0 },
+        { "txt": "📤 a CAPM investor should sell it", "k": 1 },
+        { "txt": "📈 the forecast return exceeds the beta-required return", "k": 0 },
+        { "txt": "💸 today's price is too high for the cash it will deliver", "k": 1 }
+      ],
+      "expl": "All six are re-wordings of one number's sign: positive [[alpha]] = above the line = [[underpriced]] = buy; negative = below = [[overpriced]] = sell. The price statement is the mechanism — overpaying today IS what drags the expected return below the bar. Four names, one verdict; the exam's MSQs mix the vocabularies on purpose."
+    },
+    {
+      "t": "compare",
+      "q": "Fresh stock: β = **1.4**, r_f = **5%**, expected market return **12%**. Compare:",
+      "a": "the return CAPM requires of this stock",
+      "b": "the market's own 12%",
+      "ans": ">",
+      "expl": "Required = 5 + 1.4 × 7 = 14.8% — a β above 1 hoists the bar ABOVE the market. So a 14% forecast would beat the market's 12% and still sit 0.8 below its own bar: negative α, a sell. Beating the market is not the test; beating your beta's bar is."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q44"],
+      "q": "Overpriced stocks would lie below the security market line.",
+      "ans": true,
+      "expl": "Overpriced means today's price is too high, which drags the expected return BELOW the CAPM requirement — a negative [[alpha]], a point below the [[SML]]: **TRUE**. The chain runs one way: above = underpriced = buy, below = overpriced = sell. Swapping the halves is the only way to miss this."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q64"],
+      "q": "Your opinion is that Akola Inc stock has an expected rate of return of **12%**. Akola Inc has a beta of **1.6**. The risk-free rate of return is **6%**, and the expected market rate of return is **10%**. According to the capital asset pricing model — (select all that apply)",
+      "opts": [
+        "Akola Inc stock is overpriced.",
+        "Akola Inc stock is underpriced.",
+        "Akola Inc has an alpha of 0.4%.",
+        "Akola Inc has an alpha of -0.4%."
+      ],
+      "ans": [0, 3],
+      "hints": ["Bar = 6 + 1.6 × 4; then expected minus bar; then the synonym chain"],
+      "expl": "Required = 6 + 1.6 × 4 = 12.4%; α = 12 − 12.4 = **−0.4%** → below the line, **overpriced** — even though 12% beats the market's 10%. The +0.4% option is the required-minus-expected flip: right magnitude, wrong verdict. **Partial marking**: tick exactly the overpriced + −0.4% pair — a missed correct or an extra wrong both cost."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q28"],
+      "q": "A money manager calculates that JLK Inc stock has an expected rate of return of **14%**. JLK Inc has a beta of **1.5**. The risk-free rate of return is **6%**, and the expected market rate of return is **12%**. Which of the following statements are correct? (select all)",
+      "opts": [
+        "JLK stock is overpriced.",
+        "JLK stock is underpriced.",
+        "JLK stock would lie above the security market line.",
+        "JLK stock would lie below the security market line."
+      ],
+      "ans": [0, 3],
+      "hints": ["The bar: 6 + 1.5 × 6 — does 14% clear it?"],
+      "expl": "Required = 6 + 1.5 × 6 = 15%; the 14% forecast falls short → negative α, below the [[SML]], **overpriced** — despite beating the market's 12%, because the β = 1.5 bar sits at 15%. The two keyed statements are one fact in two vocabularies: overpriced always pairs with 'below'. **Partial marking**: two ticks, agreeing in direction — never mix camps."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q28"],
+      "q": "A money manager calculates that JLK Inc stock has an expected rate of return of **16%**. JLK Inc has a beta of **1.5**. The risk-free rate of return is **6%**, and the expected market rate of return is **12%**. Which of the following statements are correct? (select all)",
+      "opts": [
+        "JLK stock is overpriced.",
+        "JLK stock is underpriced.",
+        "JLK stock would lie above the security market line.",
+        "JLK stock would lie below the security market line."
+      ],
+      "ans": [1, 2],
+      "expl": "Same board, new forecast: 16% clears the same 15% bar → α = +1%, **underpriced**, **above the line** — the twin sitting's verdict flipped by a single number, which is exactly why memorised verdicts die here. Underpriced pairs with 'above'; the chain never crosses. **Partial marking**: exactly two ticks, same camp."
+    },
+    {
+      "t": "taps",
+      "hint": "An MSQ lists several verdicts at once. **Tap every pair that can legitimately be keyed together.**",
+      "items": [
+        { "txt": "🔗 underpriced + above the SML", "ok": true },
+        { "txt": "🔗 overpriced + a CAPM investor should sell", "ok": true },
+        { "txt": "🔗 underpriced + a CAPM investor should sell", "ok": false },
+        { "txt": "🔗 negative alpha + a CAPM investor should buy", "ok": false },
+        { "txt": "🔗 positive alpha + above the SML", "ok": true }
+      ],
+      "expl": "α's sign fixes all four synonyms at once, so a key can never mix camps: 'underpriced + sell' and 'negative α + buy' are internal contradictions. On the exam's MSQs that consistency is a free elimination — scan the ticks you're about to make and check they tell ONE story. One number, four names, zero crossings."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q30"],
+      "q": "OPQ Inc. has an expected return of **15%** and a beta of **1.8**. The risk-free rate is **6%** and the expected return on the market portfolio is **12%**. Select the correct statements according to CAPM. (select all)",
+      "opts": [
+        "The required expected return for OPQ Inc. should be 16.8%.",
+        "OPQ Inc. stock is underpriced.",
+        "OPQ Inc. has an Alpha of -1.8%.",
+        "An investor following the CAPM recommendation should sell OPQ Inc. shares."
+      ],
+      "ans": [0, 2, 3],
+      "hints": ["Bar = 6 + 1.8 × 6; then the sign; then the chain"],
+      "expl": "Required = 6 + 1.8 × 6 = **16.8%**; α = 15 − 16.8 = **−1.8%**; negative → overpriced → **sell**: three ticks telling one story. 'Underpriced' would contradict the sell it shares the list with — the consistency kill you just drilled. And here is the bait in full: 15% beats the 12% market, yet loses to its own bar. **Partial marking**: three ticks — not two, not four.",
+      "why": {
+        "q": "Why is 'it returns 15% against a 12% market' not a buy argument?",
+        "opts": ["β = 1.8 sets this stock's bar at 16.8% — the benchmark is beta-adjusted, never the market", "the market return never matters in CAPM"],
+        "ans": 0,
+        "txt": "exactly — beat YOUR bar, not the market's. β > 1 lifts the bar above the market return itself."
+      }
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q30"],
+      "q": "KLM Inc. has an expected return of **12%** and a beta of **1.6**. The risk-free rate is **6%** and the expected return on the market portfolio is **10%**. Select the correct statements according to CAPM. (select all)",
+      "opts": [
+        "The required expected return for KLM Inc. should be 12.4%.",
+        "KLM Inc. stock is overpriced.",
+        "KLM Inc. has a positive Alpha of 0.4%.",
+        "An investor following the CAPM recommendation should sell KLM Inc. shares."
+      ],
+      "ans": [0, 1, 3],
+      "expl": "Required = 6 + 1.6 × 4 = **12.4%**; α = 12 − 12.4 = −0.4% — NEGATIVE, so the 'positive Alpha of 0.4%' option is the sign-flip wearing MSQ clothing. Overpriced + sell + the 12.4% bar: three consistent ticks. **Partial marking**: the one wrong option differs by a single adjective — read 'positive' before you tick."
+    },
+    {
+      "t": "story",
+      "title": "The market eats its own alphas",
+      "text": "If a stock wears a fat positive [[alpha]], everyone who computes it buys — and the buying raises today's price, which lowers the expected return, which shrinks α toward zero. Hunted hard enough, alpha dies on contact.\n\nThat end-state has a name: the [[EMH]] — prices fully reflect all AVAILABLE information, so no trader can use what is already knowable to out-predict the market consistently. Three strengths of 'available': past prices (weak form), all public information (semi-strong), everything including private (strong).\n\nMind what it does NOT say: returns are not zero — bearing systematic risk still pays — and prices need not look 'right' in hindsight. The papers grade the hypothesis as stated, word by word: one flipped clause flips the key."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two summaries of market efficiency. **Tap the claim the EMH actually makes.**",
+      "a": { "txt": "📰 what is knowable is already in the price — no rule built on known information wins consistently", "ok": true },
+      "b": { "txt": "🧠 a genuinely skilled trader can consistently beat the market", "ok": false },
+      "expl": "The [[EMH]] is an absorption claim: available information is already priced, so only unpredictable NEWS moves prices. Consistent out-performance by skill is precisely what it denies — streaks are risk compensation, luck in a large crowd, or eaten by costs. Hold the distinction: the papers grade these sentences word by word."
+    },
+    {
+      "t": "classify",
+      "hint": "Six claims about efficient markets. **Sort each: does the EMH assert it, or deny it?**",
+      "buckets": ["the EMH asserts this", "the EMH denies this"],
+      "items": [
+        { "txt": "🧾 prices already reflect all available information", "k": 0 },
+        { "txt": "🏆 an experienced trader can consistently beat the market average", "k": 1 },
+        { "txt": "🚫 no trading rule built on known information wins consistently", "k": 0 },
+        { "txt": "📉 past price charts reliably pick tomorrow's winners", "k": 1 },
+        { "txt": "⚡ only new, unanticipated information moves prices", "k": 0 },
+        { "txt": "0️⃣ efficient markets mean stock returns should be zero", "k": 1 }
+      ],
+      "expl": "The EMH asserts absorption — knowable information is priced in, so only surprises move prices and no known-information rule wins consistently. It denies consistent out-performance, whether by chart-readers or 'experienced traders'. It never says returns are zero: systematic risk still earns its premium. The papers ask all three shades as True/False, word by word."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q45"],
+      "q": "The efficient-market hypothesis says that financial markets are effective in processing and reflecting all available information.",
+      "ans": true,
+      "expl": "That sentence IS the [[EMH]] — **TRUE**. Whether real markets fully live up to it (bubbles, anomalies) is a different debate; the exam asks what the hypothesis SAYS. The three forms — weak, semi-strong, strong — differ only in how much counts as 'available'."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q10"],
+      "q": "The Efficient Market Hypothesis asserts that a trader should not be able to use any available information to predict future returns better than the market can.",
+      "ans": true,
+      "expl": "Prices already embed available information, so only NEW information moves them — and news is by definition unpredictable: **TRUE**, the EMH's core corollary. One flipped clause can turn such a sentence false — re-derive from the words, never from a remembered verdict."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q10"],
+      "q": "The Efficient Market Hypothesis asserts that an experienced trader can consistently achieve higher returns than the market average.",
+      "ans": false,
+      "expl": "'Can consistently beat the market' is precisely what the [[EMH]] denies — apparent streaks are risk compensation, luck, or eaten by trading costs: **FALSE**. Same skeleton as the sibling sentence you just judged, one clause flipped, key inverted — the 2026 mirror design in action. The hypothesis is the intellectual case for passive index investing."
+    }
+  ]
+}

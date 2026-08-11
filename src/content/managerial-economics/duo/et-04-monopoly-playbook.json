@@ -1,0 +1,324 @@
+{
+  "id": "me-et-monopoly-playbook",
+  "title": "Name the price, read it off demand",
+  "sub": "MR=MC recipe · thousands trap · MC=0 landlord · binding wall",
+  "marks": "16 marks · asked in 4 of 5 papers",
+  "glyph": "👑",
+  "appearances": 16,
+  "terms": ["monopolist", "MR", "inverse demand", "capacity constraint"],
+  "gloss": {
+    "monopolist": ["MONOPOLIST — the only seller in the market; it chooses its price instead of taking it", "No rival to undercut you — you pick your point on the demand curve."],
+    "MR": ["MR — MARGINAL REVENUE: the revenue from selling one more unit; below P for a monopolist", "Selling one more forces a price cut on every unit already sold, so the extra revenue is less than the price."],
+    "MC": ["MC — MARGINAL COST: the cost of producing the next unit (Quiz-1's slope of total cost)", "What one more unit adds to the bill."],
+    "AC": ["AC — AVERAGE COST = total cost ÷ Q; when AC is constant, MC = AC and there is no fixed cost", "The per-unit bill; when it is flat, the next unit costs exactly the average."],
+    "TR": ["TR — TOTAL REVENUE = P × Q", "Price times units sold."],
+    "inverse demand": ["INVERSE DEMAND — the demand curve solved for P: price as a function of quantity", "Flip Q = 53 − P into P = 53 − Q before touching MR."],
+    "capacity constraint": ["CAPACITY CONSTRAINT — a hard ceiling on how much you can sell (stock, seats, flats)", "The wall: when it sits before the MR = 0 point, sell everything and price off demand."]
+  },
+  "scenarios": {
+    "B1": "A [[monopolist]] faces the demand curve **P = 11 − Q**, where P is in \\$ per unit and **Q is in thousands of units**. It has a constant average cost of **\\$6** per unit.",
+    "B2": "A [[monopolist]] faces the demand curve **P = 48 − 6Q**, where P is in \\$ per unit and **Q is in thousands of units**. It has a constant average cost of **\\$12** per unit.",
+    "B3": "A [[monopolist]] produces at a constant average (and marginal) cost of **AC = MC = \\$5**. It faces the market demand curve **Q = 53 − P**.",
+    "APT": "The week-1 apartments market: a [[monopolist]] apartment owner has **60 apartments**, and the demand curve he faces is **D(p) = 100 − 2p**."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The seller who names the price",
+      "text": "Until now the market handed your firm its price. A [[monopolist]] stands alone — it NAMES the price. But even alone it obeys the demand curve: name a higher price, sell fewer units.\n\nThat tilt changes the revenue arithmetic. Selling one more unit means cutting the price on EVERY unit already sold, so the extra revenue — [[MR]] — always sits below the price. For a straight-line demand, MR keeps the intercept and falls twice as fast.\n\nThe whole playbook is four lines: write [[TR]], take MR, set MR = [[MC]], then read the price off the DEMAND curve — never off MR. And when a paper says average cost is constant, that is a gift: MC = [[AC]], and no fixed bill hides anywhere."
+    },
+    {
+      "t": "build",
+      "hint": "Straight-line demand P = a − bQ. **Build its MR.**",
+      "pre": "MR =",
+      "slots": 2,
+      "sep": " − ",
+      "bank": ["a", "2a", "bQ", "2bQ"],
+      "ans": ["a", "2bQ"],
+      "render": "math",
+      "expl": "MR = a − 2bQ: same intercept, TWICE the slope — the price cut lands on every unit already being sold, so revenue falls twice as fast as the price line. Tapping bQ rebuilds demand itself; 2a doubles the wrong piece. This one line converts every board in this lesson."
+    },
+    {
+      "t": "worked",
+      "h": "Four lines on a fresh board",
+      "graph": {
+        "nodes": [
+          { "id": "I", "x": 0, "y": 0, "h": "₹19" },
+          { "id": "D", "x": 6, "y": 4, "h": "demand" },
+          { "id": "M", "x": 3, "y": 4, "h": "MR" },
+          { "id": "C0", "x": 0, "y": 3, "h": "MC = 3" },
+          { "id": "C1", "x": 6, "y": 3 },
+          { "id": "X", "x": 2.25, "y": 3, "h": "Q*" },
+          { "id": "P", "x": 2.25, "y": 1.5, "h": "P*" }
+        ],
+        "edges": ["I-D", "I-M", "C0-C1", "X>P"],
+        "start": "X",
+        "goal": "P"
+      },
+      "intro": "Fresh board in ₹: demand **P = 19 − 2Q** with **Q in thousands**, constant **AC = MC = ₹3**. Drawn above: demand and MR share the intercept, MR dives twice as fast, and the arrow is the final move.",
+      "steps": [
+        {
+          "prompt": "TR = (19 − 2Q)Q. So MR = ?",
+          "opts": ["19 − 4Q — same intercept, twice the slope", "19 − 2Q — same as demand"],
+          "ans": 0,
+          "reveal": "Differentiate 19Q − 2Q²: MR = 19 − 4Q. Only a price-taker keeps MR equal to the price line."
+        },
+        {
+          "prompt": "Set MR = MC: 19 − 4Q = 3 → Q* = ?",
+          "opts": ["4", "8"],
+          "ans": 0,
+          "reveal": "4Q = 16 → Q* = 4. The 8 comes from P = MC — the COMPETITIVE rule; a monopolist stops earlier on purpose."
+        },
+        {
+          "prompt": "The price: P* = ?",
+          "opts": ["19 − 2(4) = 11 — off the demand curve", "3 — where MR landed"],
+          "ans": 0,
+          "reveal": "MR = MC = 3 is the stopping CONDITION, not the price tag. Ride the arrow up: buyers pay what demand says at Q* — ₹11."
+        },
+        {
+          "prompt": "Q is in thousands. Profit = (11 − 3) × 4,000 = ?",
+          "opts": ["₹32,000", "₹32"],
+          "ans": 0,
+          "reveal": "Margin 8 on 4,000 units. The raw thousands arithmetic 8 × 4 = 32 is in thousand-₹ — convert before you write. Constant AC = MC means no fixed bill to subtract."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "render": "text",
+      "multi": false,
+      "hint": "A student ran the fresh board like this. **Tap the wrong line.**",
+      "pre": "steps:",
+      "chunks": [
+        { "txt": "MR = 19 − 4Q", "ok": false },
+        { "txt": "19 − 4Q = 3 → Q* = 4", "ok": false },
+        { "txt": "P* = 3", "ok": true },
+        { "txt": "π = (P* − AC) × Q*", "ok": false }
+      ],
+      "expl": "Q* was right — but the price must come off DEMAND: P* = 19 − 2(4) = 11. MR = MC = 3 is the condition, not the price; on the exam boards the same slip reads 12 off P = 48 − 6Q and 5 off the 53-board. The last line is sound — margin times quantity IS the profit when AC is constant."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q268"],
+      "scenario": "B1",
+      "q": "What are the monopolist's profit-maximizing price and quantity?",
+      "opts": [
+        "Profit maximizing price = 2.5 and Profit maximizing quantity = 4500",
+        "Profit maximizing price = 8.5 and Profit maximizing quantity = 2500",
+        "Profit maximizing price = 4.5 and Profit maximizing quantity = 8500",
+        "Profit maximizing price = 5.5 and Profit maximizing quantity = 2500"
+      ],
+      "ans": 1,
+      "hints": ["MR = 11 − 2Q; set it equal to MC = 6", "price comes off the DEMAND curve"],
+      "expl": "MR = 11 − 2Q = 6 → Q* = 2.5 thousand = **2,500 units**, and demand prices it: P* = 11 − 2.5 = **8.5**. The (5.5, 2500) card is the killer — right quantity, wrongly-sourced price. The 2.5 and 4.5 prices even sit below AC = 6: a monopolist never prices below its constant average cost.",
+      "why": {
+        "q": "Quick why-check — the price comes from the demand curve because:",
+        "opts": ["MR = MC only picks the QUANTITY; what buyers will pay for it is read off demand", "the MR line shows what buyers actually pay"],
+        "ans": 0,
+        "txt": "exactly — the condition finds Q*, and demand prices it. MR below the price is the whole point of monopoly."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q269"],
+      "scenario": "B1",
+      "q": "The resulting profit will be",
+      "opts": ["4250", "6250", "5060", "6850"],
+      "ans": 1,
+      "hints": ["profit = (P − AC) × Q, in actual units"],
+      "expl": "(8.5 − 6) × 2,500 = 2.5 × 2,500 = **6,250** — or the long way, TR 21,250 − TC 15,000. Forgetting that Q is in thousands leaves 2.5 × 2.5 = 6.25, which isn't even on the list: the options are already in plain dollars. Constant AC means margin × quantity is the WHOLE profit — no fixed bill exists."
+    },
+    {
+      "t": "contrast",
+      "hint": "Fresh board again: Q is in THOUSANDS and Q* = 4. The blank reads 'Q* = ____ units'. **Tap what you type.**",
+      "a": { "txt": "4000", "ok": true },
+      "b": { "txt": "4", "ok": false },
+      "expl": "Solve in the model's scale, answer in the blank's: 4 thousand = **4,000 units**. Quantities and profits carry the ×1000; prices never do — they are per unit already. When a board says thousands, the typed blank expects the converted number."
+    },
+    {
+      "t": "contrast",
+      "hint": "The May board hands you **Q = 53 − P**, demand written backwards. Tap the correct first move.",
+      "a": { "txt": "rewrite it as P = 53 − Q, then take MR", "ok": true },
+      "b": { "txt": "differentiate as-is: MR = 53 − 2P", "ok": false },
+      "expl": "MR lives in price-as-a-function-of-quantity land — build the [[inverse demand]] FIRST (here a clean swap: P = 53 − Q), then double the slope: MR = 53 − 2Q. Differentiating the Q-form with respect to P produces a number that answers no question on the paper."
+    },
+    {
+      "t": "speedintro"
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q26"],
+      "scenario": "B2",
+      "q": "What is the monopolist's profit-maximizing price? P* = ____",
+      "ans": 30,
+      "speed": true,
+      "expl": "MR = 48 − 12Q = 12 → Q* = 3, and demand prices it: P* = 48 − 18 = **30**. Both classic slips land on 12 here — reading the price off MR (48 − 36) and using the competitive rule P = MC. Prices never carry the thousands scaling."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q27"],
+      "scenario": "B2",
+      "q": "What is the monopolist's profit-maximizing quantity, in units? Q* = ____",
+      "ans": 3000,
+      "speed": true,
+      "expl": "MR = MC gives Q = 3 on a board written in THOUSANDS — the blank wants units: **3,000**. Typing 3 is the scale trap this key punishes: solve in thousands, answer in units. Benchmark check: a competitive market would produce double, 6 thousand."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q28"],
+      "scenario": "B2",
+      "q": "The resulting profit to the monopolist will be (in \\$): π = ____",
+      "ans": 54000,
+      "speed": true,
+      "expl": "(30 − 12) × 3,000 = **54,000** — or TR 90,000 − TC 36,000. The raw thousands arithmetic 18 × 3 = 54 is in thousand-dollars; the blank wants plain dollars. Nothing fixed to subtract: AC is constant."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q332"],
+      "scenario": "B3",
+      "q": "Calculate the profit-maximizing price (in \\$) for this monopolist. P* = ____",
+      "ans": 29,
+      "speed": true,
+      "expl": "Invert first: P = 53 − Q, so MR = 53 − 2Q = 5 → Q* = 24, and P* = 53 − 24 = **29**. Setting demand itself equal to MC is the most common kill here — it yields the competitive 48-units-at-\\$5 outcome, not the monopoly answer. Keep the P/Q pair straight for the neighbouring blank."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q333"],
+      "scenario": "B3",
+      "q": "Calculate the profit-maximizing quantity for this monopolist. Q* = ____",
+      "ans": 24,
+      "speed": true,
+      "expl": "53 − 2Q = 5 → Q* = **24** — exactly half the competitive 48, the standard halving under linear demand with constant MC. 29 is the price (the swap slip on twin blanks); 26.5 is half the intercept, which would be right only if MC were 0."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q334"],
+      "scenario": "B3",
+      "q": "What will be the profit of this monopolist? Profit = ____",
+      "ans": 576,
+      "speed": true,
+      "expl": "(29 − 5) × 24 = 24 × 24 = **576**; the margin equalling the quantity is a coincidence of this board, not a rule. The long route agrees: TR 696 − TC 120. Constant AC = MC = 5 means no fixed bill — 696 alone (revenue) forgets the cost entirely."
+    },
+    {
+      "t": "story",
+      "title": "The landlord's empty flats",
+      "text": "The May papers strip the playbook to its skeleton. A landlord owns flats that are ALREADY BUILT: letting one more tenant in costs him nothing — MC = 0. Then profit IS revenue, and MR = [[MC]] collapses to: **stop where MR hits zero** — the top of the revenue hill.\n\nHere is the scandal: if he owns MORE flats than that hilltop quantity, he leaves the extras EMPTY on purpose. Filling them means cutting the rent for every existing tenant, and the discount costs more than the new rent brings in. Vacancy isn't failure — it is the playbook working.\n\nA fresh landlord first; then the paper's, asked word-for-word in BOTH May sittings."
+    },
+    {
+      "t": "worked",
+      "h": "Rent, don't build",
+      "intro": "A landlord owns **45 identical flats**, already built, and faces demand **Q = 84 − 2p**. Letting one more tenant costs him nothing.",
+      "steps": [
+        {
+          "prompt": "First move — demand is written backwards. p = ?",
+          "opts": ["42 − Q/2", "84 − Q/2"],
+          "ans": 0,
+          "reveal": "Divide the whole curve by 2: the [[inverse demand]] is p = (84 − Q)/2 = 42 − Q/2. MR then keeps the 42 and doubles the slope: MR = 42 − Q."
+        },
+        {
+          "prompt": "MC = 0, so he stops where —",
+          "opts": ["MR = 0: let 42 flats at p = 21", "all 45 flats are let"],
+          "ans": 0,
+          "reveal": "With nothing saved by producing less, profit is pure revenue — and revenue peaks where MR = 42 − Q hits zero: Q = 42, rent = 42 − 21 = ₹21."
+        },
+        {
+          "prompt": "So 3 flats sit empty. Filling all 45 needs p = 42 − 22.5 = 19.5. Keep the 3 empty?",
+          "opts": ["yes — 21 × 42 = 882 beats 19.5 × 45 = 877.5", "no — never waste stock"],
+          "ans": 0,
+          "reveal": "Filling the last flats cuts the rent on EVERY tenant, and the discount outweighs the new rent. Deliberate vacancy is profit maximisation, not failure."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "The fresh landlord's menu (Q = 84 − 2p, 45 flats). **Fill the two revenue cells.**",
+      "cols": ["rent p", "flats let", "revenue"],
+      "rows": [
+        ["23", "38", "874"],
+        ["21", "42", { "ans": 882 }],
+        ["19.5", "45", { "ans": 877.5 }]
+      ],
+      "expl": "The hill crests at 21/42: 882 beats both neighbours. A cheaper rent fills more flats yet earns LESS — past MR = 0 every extra tenant subtracts revenue. The crest, not his stock of 45, fixes the answer."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 1 mark", "2025-May FN · 1 mark"],
+      "qids": [
+        "managerial-economics-end-term-2025-may-an-q336",
+        "managerial-economics-end-term-2025-may-fn-q328"
+      ],
+      "scenario": "APT",
+      "q": "What price would this monopolist set? ____",
+      "ans": 25,
+      "hints": ["existing flats: MC = 0 — climb the revenue hill", "invert: p = 50 − Q/2, so MR = 50 − Q"],
+      "expl": "The flats are sunk, MC = 0: MR = 50 − Q hits zero at Q = 50, safely within his 60 — so p = 50 − 25 = **25**. Filling all 60 needs p = 20 and earns 1,200 < 1,250: he prefers vacancies to discounts. Word-identical in both May sittings — two marks for one calculation."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 1 mark", "2025-May FN · 1 mark"],
+      "qids": [
+        "managerial-economics-end-term-2025-may-an-q337",
+        "managerial-economics-end-term-2025-may-fn-q329"
+      ],
+      "scenario": "APT",
+      "q": "How many apartments will he offer for rent? ____",
+      "ans": 50,
+      "hints": ["how many tenants show up at his chosen rent?"],
+      "expl": "D(25) = 100 − 50 = **50** flats let — and 10 sit deliberately vacant, because the 51st tenant needs a rent cut on all 50 and MR is already 0 there. 60 is the fill-your-stock reflex (revenue 1,200 < 1,250); 100 is the demand intercept, not stock he owns."
+    },
+    {
+      "t": "story",
+      "title": "When the wall is too close",
+      "text": "One twist left. Suppose the landlord's stock is SMALLER than the hilltop quantity — the [[capacity constraint]] binds. At the wall, MR is still positive: every flat he lets, up to the very last one he owns, still adds revenue. So he sells out — all of it — and charges whatever the demand curve pays for exactly that stock.\n\nNotice what died: MR = MC found nothing feasible here. This is a CORNER solution — the wall picks the quantity, demand picks the price. And the unconstrained numbers do NOT carry over: new wall, recompute from scratch.\n\nThe paper asks both cases back-to-back precisely to catch the carry-over."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same fresh landlord, hilltop at 42 flats — but now he owns only **28**. Tap his best move.",
+      "a": { "txt": "let all 28 at p = 42 − 14 = 28", "ok": true },
+      "b": { "txt": "keep the hilltop rent of 21 anyway", "ok": false },
+      "expl": "MR at the wall is 42 − 28 = 14 > 0 — every flat up to the 28th still adds revenue, so he sells out and charges what demand pays for 28 flats: ₹28 each, revenue 784. Renting at 21 still lets only 28 (that's all he owns) and burns it down to 588. The wall picks Q; demand picks p."
+    },
+    {
+      "t": "compare",
+      "q": "The 28-flat landlord (hilltop at 42). Compare:",
+      "a": "the rent he sets, selling out at 28 flats",
+      "b": "the unconstrained hilltop rent (21)",
+      "ans": ">",
+      "expl": "28 > 21: when the wall sits inside the revenue hill, scarcity pushes the rent UP — he prices the stock off the demand curve. If your constrained answer ever comes out BELOW the unconstrained one, you carried a number across the sub-questions."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 1 mark", "2025-May FN · 1 mark"],
+      "qids": [
+        "managerial-economics-end-term-2025-may-an-q338",
+        "managerial-economics-end-term-2025-may-fn-q330"
+      ],
+      "scenario": "APT",
+      "q": "What price would he set if he had 40 apartments? ____",
+      "ans": 30,
+      "hints": ["is the hilltop quantity (50) still feasible with 40 flats?", "sell out, then price the stock: 100 − 2p = 40"],
+      "expl": "The hilltop wants 50 flats but only 40 exist — the wall binds: MR at 40 is 50 − 40 = 10 > 0, so he lets all 40 at the rent that clears them: 100 − 2p = 40 → p = **30**. Carrying 25 over from the 60-flat case is the planted slip — a binding wall RAISES the rent (revenue check: 30 × 40 = 1,200 beats 25 × 40 = 1,000)."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 1 mark", "2025-May FN · 1 mark"],
+      "qids": [
+        "managerial-economics-end-term-2025-may-an-q339",
+        "managerial-economics-end-term-2025-may-fn-q331"
+      ],
+      "scenario": "APT",
+      "q": "How many would he rent if he had 40 apartments? ____",
+      "ans": 40,
+      "hints": ["MR at the wall = 50 − 40 = 10 — still positive"],
+      "expl": "MR stays positive all the way to the wall, so he rents **all 40** — nothing is worth holding back. Answering 50 fails physically (he doesn't own 50), and 30 is the price for the neighbouring blank — the swap slip. Withholding only ever pays when stock EXCEEDS the MR = 0 quantity."
+    }
+  ]
+}

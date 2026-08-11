@@ -1,0 +1,331 @@
+{
+  "id": "me-et-risk-uncertainty",
+  "title": "Same average, different animal",
+  "sub": "expected value · variance · expected utility · attitude · threshold decisions",
+  "marks": "20 marks bank-wide · asked in 4 of 5 papers",
+  "glyph": "🎲",
+  "appearances": 12,
+  "terms": ["expected value", "variance", "expected utility", "risk-averse", "risk-loving", "risk-neutral"],
+  "gloss": {
+    "expected value": ["EXPECTED VALUE (EV) — the probability-weighted average payoff", "Multiply each payoff by its probability and add: EV = Σ p·x. The gamble's long-run average."],
+    "variance": ["VARIANCE — probability-weighted average SQUARED distance from the mean", "Var = Σ p·(payoff − EV)². Bigger variance = payoffs scattered wider = riskier."],
+    "expected utility": ["EXPECTED UTILITY (EU) — average the UTILITY of each payoff, not the payoff", "Transform first, weight second: EU = Σ p·U(x). Never apply U to the average."],
+    "risk-averse": ["RISK-AVERSE — concave U (√I, log I): dislikes spread", "Of two equal-mean gambles, always picks the lower-variance one."],
+    "risk-loving": ["RISK-LOVING — convex U (I²): enjoys spread", "Big wins count extra under a convex curve — of two equal-mean gambles, the higher-variance one wins."],
+    "risk-neutral": ["RISK-NEUTRAL — linear U: only the mean matters", "Ranks gambles purely by EV; variance is invisible to a straight line."],
+    "concave": ["CONCAVE — bends flatter as income grows", "Each extra rupee adds LESS utility than the one before — the √ shape."],
+    "convex": ["CONVEX — bends steeper as income grows", "Each extra rupee adds MORE utility than the one before — the I² shape."]
+  },
+  "scenarios": {
+    "PRODUCTS": "Two investments (2026-Jan, both sessions; payoff table restated — the AN paper's figure is lost): **gourmet marmite**, the love-it-or-hate-it FIRST product, pays \\$**0.5M** with probability **0.3**, \\$**1M** with **0.4**, \\$**1.5M** with **0.3**. **Gourmet honey**, the milder SECOND product, pays \\$**0.5M** with **0.2**, \\$**1M** with **0.6**, \\$**1.5M** with **0.2**.",
+    "MBA": "**The MBA decision** (2025-May, both sessions): getting an MBA costs **10** (income lost while studying included). Future income value:\n\n— **strong** market (probability **p**): **32** with the MBA, **12** without\n\n— **average** market (probability **0.5**): **16** with, **8** without\n\n— **weak** market (probability **0.5 − p**): **12** with, **4** without"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Gambles need a ruler",
+      "text": "Every choice in this chapter is a gamble: a list of payoffs, each with a probability attached. The exam's first ruler for a gamble is the [[expected value]] — multiply each payoff by its chance, add them up, and you have the gamble's long-run average.\n\nThe papers hand you two rival products — love-it-or-hate-it gourmet marmite and mild gourmet honey — whose tables differ only in how the probability is spread. You will discover that the mean flatly refuses to separate them.\n\nSo the lesson climbs a ladder: first the average, then the spread around the average, then the chooser's taste for that spread — and finally one complete decision, an MBA, priced under an unknown probability p."
+    },
+    {
+      "t": "worked",
+      "h": "Two carts, one average",
+      "intro": "Fresh gambles: an idli cart pays ₹**2/4/6 lakh** a season with probabilities **0.25/0.5/0.25**; a momo cart pays the same **2/4/6** with **0.4/0.2/0.4**.",
+      "steps": [
+        {
+          "prompt": "Sanity first: 0.25 + 0.5 + 0.25 = —",
+          "opts": ["1 — a legal probability table", "0.75 — something is missing"],
+          "ans": 0,
+          "reveal": "Probabilities must always sum to 1 — check it before any averaging. This habit earns a mark later in the lesson."
+        },
+        {
+          "prompt": "EV(idli) = 0.25(2) + 0.5(4) + 0.25(6) = —",
+          "opts": ["0.5 + 2 + 1.5 = ₹4 lakh", "2 + 4 + 6 = ₹12 lakh — add the payoffs"],
+          "ans": 0,
+          "reveal": "Every payoff enters SCALED by its chance. Forgetting the weights tripled the answer here."
+        },
+        {
+          "prompt": "EV(momo) = 0.4(2) + 0.2(4) + 0.4(6) = —",
+          "opts": ["0.8 + 0.8 + 2.4 = ₹4 lakh — a tie", "₹4.8 lakh — heavier tails push it up"],
+          "ans": 0,
+          "reveal": "Shifting weight SYMMETRICALLY into the tails leaves the mean alone: two different gambles, one EV. The average cannot choose."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Idli cart: ₹2/4/6 lakh at 0.25/0.5/0.25. Momo cart: same payoffs at 0.4/0.2/0.4. Compare:",
+      "a": "EV(idli)",
+      "b": "EV(momo)",
+      "ans": "=",
+      "expl": "Both are ₹4 lakh — the momo cart moved 0.15 of probability from the middle to EACH tail, and the two moves cancel in the mean. When means tie, the ranking must come from somewhere else: the spread. That is the whole design of the exam's product pair."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan AN · 1 mark", "2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q16", "managerial-economics-end-term-2026-jan-fn-q19"],
+      "scenario": "PRODUCTS",
+      "q": "Expected value of the **first** product is __________ (in \\$)",
+      "ans": "1 million",
+      "accept": ["1million", "1000000"],
+      "hints": ["EV = Σ p·x down the marmite column", "Answer in full dollars — the key takes 1000000-style or 'x million'"],
+      "expl": "0.3(0.5) + 0.4(1) + 0.3(1.5) = 0.15 + 0.40 + 0.45 = \\$**1 million**. The distribution is symmetric about the middle payoff, so the mean HAS to be the centre — a free arithmetic check. Beware the unweighted shortcut (0.5+1+1.5)/3: it matches here only because of that symmetry."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan AN · 1 mark", "2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q17", "managerial-economics-end-term-2026-jan-fn-q20"],
+      "scenario": "PRODUCTS",
+      "q": "Expected value of the **second** product is __________ (in \\$)",
+      "ans": "1 million",
+      "accept": ["1million", "1000000"],
+      "hints": ["Same recipe, honey's weights: 0.2 / 0.6 / 0.2"],
+      "expl": "0.2(0.5) + 0.6(1) + 0.2(1.5) = 0.10 + 0.60 + 0.30 = \\$**1 million** again. The two products TIE on the mean — exactly like the two carts — so nothing about the choice is settled yet. That tie is the setup for every remaining mark in this family."
+    },
+    {
+      "t": "story",
+      "title": "The spread decides",
+      "text": "When two gambles tie on the mean, the decision moves to the SPREAD. The exam's ruler for spread is the [[variance]]: take each payoff's distance from the mean, square it, weight it by probability, add.\n\nSquaring does two jobs. It kills the sign — below-mean and above-mean misses both count. And it punishes far misses more than near ones. Notice what it does to the middle payoff: sitting exactly ON the mean, it contributes nothing. Variance lives entirely in the tails.\n\nSo read the tables, not the totals: whichever gamble parks more probability at the extremes is the wobblier one. Measure the two carts first, then let the exam's two products face the same ruler."
+    },
+    {
+      "t": "worked",
+      "h": "Measuring the wobble",
+      "intro": "Back to the carts (mean ₹4 lakh each): idli 2/4/6 at **0.25/0.5/0.25**, momo at **0.4/0.2/0.4**.",
+      "steps": [
+        {
+          "prompt": "Distances from the mean 4: payoffs 2, 4, 6 give deviations —",
+          "opts": ["−2, 0, +2 → squared: 4, 0, 4", "2, 4, 6 — use the payoffs directly"],
+          "ans": 0,
+          "reveal": "Variance squares DISTANCES from the mean, never raw payoffs. The middle one, on the mean, is already dead."
+        },
+        {
+          "prompt": "Var(idli) = 0.25(4) + 0.5(0) + 0.25(4) = —",
+          "opts": ["1 + 0 + 1 = 2", "4 — the squares just add"],
+          "ans": 0,
+          "reveal": "Weight the squared deviations by probability. Only the two tails contributed."
+        },
+        {
+          "prompt": "Var(momo) = 0.4(4) + 0.2(0) + 0.4(4) = —",
+          "opts": ["1.6 + 0 + 1.6 = 3.2 — wobblier", "2 — same as the idli cart"],
+          "ans": 0,
+          "reveal": "Same payoffs, same mean, MORE tail weight → more variance. The momo cart is the riskier gamble."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Same payoffs ₹2/4/6 lakh, same mean 4. **Tap the riskier cart.**",
+      "a": { "txt": "🥟 momo cart — probabilities 0.4 / 0.2 / 0.4", "ok": true },
+      "b": { "txt": "🍚 idli cart — probabilities 0.25 / 0.5 / 0.25", "ok": false },
+      "expl": "With means equal, risk IS tail weight: the momo cart holds 0.8 in the tails against the idli's 0.5, so Var 3.2 beats 2. At a shared mean, 'riskier' and 'higher variance' are the same sentence said twice — the exam's multi-select pairs them deliberately."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan AN · 2 marks", "2026-Jan FN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q18", "managerial-economics-end-term-2026-jan-fn-q21"],
+      "scenario": "PRODUCTS",
+      "q": "Choose the correct alternative(s). (select all)",
+      "opts": [
+        "The second product is riskier than the first product",
+        "Second product has lower variance than the first product",
+        "First product has a lower variance than the second product",
+        "The first product is riskier than the second product"
+      ],
+      "ans": [1, 3],
+      "hints": ["Deviations from the shared mean are ±0.5 or 0 — square, weight, add", "Same mean → 'riskier' and 'higher variance' must point at the SAME product"],
+      "expl": "Var(marmite) = 0.3(0.25) + 0.3(0.25) = 0.15 against Var(honey) = 0.2(0.25) + 0.2(0.25) = 0.10 — so the SECOND has the lower variance and the FIRST is riskier: one fact, two sentences, select both. The other two options simply reverse the comparison. Partial marking: a missed correct or an extra wrong both cost — pick exactly the pair."
+    },
+    {
+      "t": "story",
+      "title": "Attitude is the tiebreak",
+      "text": "Same mean, different variance — who wins now depends on WHO IS CHOOSING. The exam encodes taste as the SHAPE of a utility function U(I), and runs the same two products under two different shapes in two different sittings.\n\n[[concave]] U (√I — the flattening curve drawn above) makes each extra rupee worth less: spread hurts, and the chooser is [[risk-averse]]. [[convex]] U (I² — the steepening curve) makes big wins count extra: spread pays, and the chooser is [[risk-loving]]. A straight-line U is [[risk-neutral]]: only the mean matters, and for tied products it shrugs.\n\nOne rule does all the computing. [[expected utility]] transforms each payoff FIRST, then averages. Average first and transform after, and the risk — and the question — vanish.",
+      "graph": {
+        "nodes": [
+          { "id": "O", "x": 0, "y": 3 },
+          { "id": "s1", "x": 1, "y": 1.6 },
+          { "id": "s2", "x": 2, "y": 1.1 },
+          { "id": "s3", "x": 3, "y": 0.85 },
+          { "id": "s4", "x": 4, "y": 0.7, "h": "√I — flattens: averse" },
+          { "id": "c1", "x": 1, "y": 2.85 },
+          { "id": "c2", "x": 2, "y": 2.5 },
+          { "id": "c3", "x": 3, "y": 1.8 },
+          { "id": "c4", "x": 4, "y": 0.4, "h": "I² — steepens: loving" }
+        ],
+        "edges": ["O-s1", "s1-s2", "s2-s3", "s3-s4", "O-c1", "c1-c2", "c2-c3", "c3-c4"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "One gamble, two temperaments",
+      "intro": "Fresh choice: a 50–50 gamble paying ₹**4 lakh** or ₹**16 lakh**, against a sure ₹**10 lakh** — same mean.",
+      "steps": [
+        {
+          "prompt": "Risk-averse U = √I. EU(gamble) = 0.5·√4 + 0.5·√16 = —",
+          "opts": ["0.5(2) + 0.5(4) = 3", "√10 ≈ 3.16 — root the average"],
+          "ans": 0,
+          "reveal": "Transform each payoff FIRST, then weight. Rooting the average is the trap that erases the risk entirely."
+        },
+        {
+          "prompt": "The sure ₹10 lakh gives U = √10 ≈ 3.16. The risk-averse chooser —",
+          "opts": ["takes the sure thing — 3.16 beats 3", "gambles — the means are equal anyway"],
+          "ans": 0,
+          "reveal": "Concave U shrinks the big win's contribution: at equal means, spread only hurts. EU below U(mean) is the averse signature."
+        },
+        {
+          "prompt": "Same gamble, risk-LOVING U = I²: E[I²] = 0.5(16) + 0.5(256) = 136 vs the sure 10² = 100. She —",
+          "opts": ["gambles — convexity rewards spread", "still takes the sure thing"],
+          "ans": 0,
+          "reveal": "The convex curve overweights the ₹16 win. Same data, opposite verdict — the attitude IS the answer."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each utility function by the chooser it describes. **The shape decides, never the coefficients.**",
+      "buckets": ["risk-averse", "risk-neutral", "risk-loving"],
+      "mode": "tap",
+      "items": [
+        { "txt": "U = √I", "k": 0 },
+        { "txt": "U = 25I²", "k": 2 },
+        { "txt": "U = 3I", "k": 1 },
+        { "txt": "U = √(25I)", "k": 0 },
+        { "txt": "U = I²", "k": 2 },
+        { "txt": "U = 7I + 2", "k": 1 }
+      ],
+      "expl": "Squares and any upward bend are [[convex]] → [[risk-loving]]; roots and logs bend flat → [[risk-averse]]; straight lines are [[risk-neutral]]. The 25 in 25I² and √(25I) is loud but powerless — a positive constant never changes the bend. Those two dressed-up functions are EXACTLY the ones the two sittings print."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q19"],
+      "scenario": "PRODUCTS",
+      "q": "A **risk-loving** decision maker has the utility function U(I) = 25I², where I denotes the payoff of the product. Choose the correct alternative(s) for this risk-loving decision maker. (select all)",
+      "opts": [
+        "Expected utility of investing in gourmet marmite is more than expected utility of investing in gourmet honey",
+        "A risk-loving decision maker prefers investing in gourmet honey to investing in gourmet marmite",
+        "Expected utility of investing in gourmet marmite is less than expected utility of investing in gourmet honey",
+        "A risk-loving decision-maker prefers investing in gourmet marmite to investing in gourmet honey"
+      ],
+      "ans": [0, 3],
+      "hints": ["Square each payoff first: E[I²] = Σ p·I², then ×25", "Convex U + equal means → the higher-variance product must win"],
+      "expl": "E[I²]: marmite 0.3(0.25) + 0.4(1) + 0.3(2.25) = 1.15 beats honey 0.05 + 0.6 + 0.45 = 1.10, so EU = 28.75 vs 27.5 — marmite's EU is MORE and she PREFERS marmite: two sentences, one fact, select both. Shortcut: E[I²] = Var + (EV)² = 1 + Var, so the riskier product wins automatically under this convex U. Partial marking: exactly that pair, nothing extra."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q22"],
+      "scenario": "PRODUCTS",
+      "q": "A **risk-averse** decision maker has the utility function U(I) = √(25I) (restated from the paper's figure), where I denotes the payoff of the product. Choose the correct alternative(s) for this risk-averse decision maker. (select all)",
+      "opts": [
+        "Expected utility of investing in gourmet marmite is more than expected utility of investing in gourmet honey",
+        "A risk averse decision maker prefers investing in gourmet honey to investing in gourmet marmite",
+        "Expected utility of investing in gourmet marmite is less than expected utility of investing in gourmet honey",
+        "A risk averse decision maker prefers investing in gourmet marmite to investing in gourmet honey"
+      ],
+      "ans": [1, 2],
+      "hints": ["Root each payoff FIRST: U = √12.5, √25, √37.5 — then weight", "Concave U + equal means → the lower-variance product must win"],
+      "expl": "Transform first: U(0.5) = 3.536, U(1) = 5, U(1.5) = 6.124; then EU(marmite) = 4.898 < EU(honey) = 4.932 — so marmite's EU is LESS and the averse chooser prefers HONEY: select both. Rooting the \\$1M average instead gives 5 for both products and destroys the comparison — transform-then-average is the whole mark. Same table as the previous sitting, opposite attitude, opposite key. Partial marking: exactly two picks."
+    },
+    {
+      "t": "story",
+      "title": "A whole decision, one unknown",
+      "text": "The block's finale is a complete decision: get an MBA costing 10, or keep your job — with income in three future job markets, and the strong market's probability unknown, just 'p'. The weak market gets what is left, 0.5 − p, because probabilities must sum to 1.\n\nThe recipe: write each branch's [[expected value]] as a formula in p — the cost belongs INSIDE the MBA branch — then set the two branches against each other. Their tie-point becomes a threshold in p. One sitting asks when you GET the degree, its twin asks when you DON'T: one boundary, two directions.\n\nAnd the final mark hangs on a convention: the stated cost of 10 always stands, and any 'price the university charges' comes ON TOP, eating into your surplus."
+    },
+    {
+      "t": "chunks",
+      "scenario": "MBA",
+      "hint": "The MBA table just landed above. **Tap the market where the degree adds the most.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "strong: 32 with vs 12 without", "ok": true },
+        { "txt": "average: 16 with vs 8 without", "ok": false },
+        { "txt": "weak: 12 with vs 4 without", "ok": false }
+      ],
+      "expl": "Gains of 20 vs 8 vs 8 — the MBA pays off mainly in a STRONG market, which is why its unknown probability p decides the whole question. And note the bottom row's probability 0.5 − p: the three chances must sum to 1."
+    },
+    {
+      "t": "worked",
+      "h": "Threshold on fresh numbers",
+      "intro": "Fresh decision: a coaching course costs ₹**6**; income **20/10/8** with it across strong/average/weak markets, **10/6/4** without; probabilities p, **0.5**, **0.5 − p**.",
+      "steps": [
+        {
+          "prompt": "Sanity: p + 0.5 + (0.5 − p) = —",
+          "opts": ["exactly 1, whatever p is (p ≤ 0.5)", "1 + p — it grows with p"],
+          "ans": 0,
+          "reveal": "The p's cancel: the table is legal for any p up to 0.5. That is where the 0.5 − p comes from."
+        },
+        {
+          "prompt": "EV(course) = 20p + 10(0.5) + 8(0.5 − p) − 6 = —",
+          "opts": ["12p + 3", "12p + 9 — leave the fee out"],
+          "ans": 0,
+          "reveal": "20p + 5 + 4 − 8p − 6 = 12p + 3. The fee is part of the course branch — subtract it INSIDE."
+        },
+        {
+          "prompt": "EV(skip) = 10p + 6(0.5) + 4(0.5 − p) = 6p + 5. The course wins when —",
+          "opts": ["12p + 3 ≥ 6p + 5 → p ≥ 1/3", "always — 20 beats 10 in every state"],
+          "ans": 0,
+          "reveal": "Set the branches against each other; the threshold sits where they tie (6p = 2). Below it, skip: the fee outweighs the likely gain."
+        },
+        {
+          "prompt": "At p = 0.45: course 8.4, skip 7.7. The academy adds an EXTRA fee on top of the 6 — at most —",
+          "opts": ["0.7 — exactly the surplus", "8.4 — everything the course brings"],
+          "ans": 0,
+          "reveal": "The stated cost stands; an add-on can eat the surplus (8.4 − 7.7) until the two sides tie, and no more."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Fresh course: you TAKE it when p ≥ 1/3. **Tap when you SKIP it.**",
+      "a": { "txt": "p ≤ 1/3 — same boundary, other side", "ok": true },
+      "b": { "txt": "p ≥ 2/3 — double the boundary", "ok": false },
+      "expl": "One threshold cuts the p-line in two: take on one side, skip on the other, indifferent exactly at 1/3. 'Get' and 'not get' share the SAME fraction with the inequality flipped — and the exam's twin sittings ask one direction each over one shared option set."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q326"],
+      "scenario": "MBA",
+      "q": "For which values of p will you decide to **get** an MBA?",
+      "opts": ["p ≥ 1/4", "p ≥ 1/6", "p ≤ 1/4", "p ≤ 1/6"],
+      "ans": 1,
+      "hints": ["EV(MBA) = 32p + 16(0.5) + 12(0.5 − p) − 10; EV(stay) = 12p + 8(0.5) + 4(0.5 − p)", "Simplify both, then find the tie"],
+      "expl": "EV(MBA) = 20p + 4 (the cost 10 already inside) against EV(stay) = 8p + 6; the MBA wins when 20p + 4 ≥ 8p + 6, i.e. 12p ≥ 2 → **p ≥ 1/6**. Direction check at p = 0: 4 vs 6, you stay — so the GET-region must sit at HIGH p, killing both ≤ options. Solve the tie rather than guessing the fraction: 1/4 is the neighbouring bait."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q334"],
+      "scenario": "MBA",
+      "q": "For which values of p will you decide **not** to get an MBA?",
+      "opts": ["p ≥ 1/4", "p ≥ 1/6", "p ≤ 1/4", "p ≤ 1/6"],
+      "ans": 3,
+      "hints": ["Same branches, same tie at p = 1/6 — which side is 'not get'?"],
+      "expl": "The tie is unchanged at p = 1/6; 'NOT get' is the other side of the same boundary: **p ≤ 1/6**. At p = 0 staying wins (6 > 4), confirming the no-MBA region hugs LOW p. Same numbers as the twin sitting, mirrored ask — read the direction word before touching the fractions.",
+      "why": {
+        "q": "Why did the key flip from ≥ to ≤ across sittings?",
+        "opts": ["the ask flipped from 'get' to 'NOT get' — the 1/6 boundary never moved", "the threshold itself changed between papers"],
+        "ans": 0,
+        "txt": "exactly — one boundary, two directions. The twin sittings share the option set and mirror the question."
+      }
+    },
+    {
+      "t": "compare",
+      "q": "Fresh course again, now p = 0.35: EV(course) = 12(0.35) + 3 = 7.2, EV(skip) = 7.1. Compare:",
+      "a": "the highest EXTRA fee the academy can add",
+      "b": "the EV gap, 7.2 − 7.1",
+      "ans": "=",
+      "expl": "The add-on eats surplus until the two branches tie, so its ceiling IS the gap — 0.1 here — while the already-stated course cost never gets replaced. Charge a paisa more and you skip. That on-top convention is exactly how the paper's 'highest price' question wants to be read."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 2 marks", "2025-May FN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q335", "managerial-economics-end-term-2025-may-fn-q327"],
+      "scenario": "MBA",
+      "q": "If p = **0.4**, what is the highest price the university can charge for you to be willing to go ahead and get an MBA?",
+      "ans": 2.8,
+      "hints": ["Weak-market probability is 0.5 − 0.4 = 0.1; probabilities must sum to 1", "The stated cost 10 stands — the university's charge comes ON TOP, eating only the surplus"],
+      "expl": "E[MBA income] = 0.4(32) + 0.5(16) + 0.1(12) = 22 and E[stay] = 9.2; net of the standing cost, 22 − 10 = 12, so an extra charge X obeys 12 − X ≥ 9.2 → X ≤ **2.8**. **12.8** (= 22 − 9.2) is the wrong reading that lets the fee REPLACE the 10 — the key keeps the 10 and prices only the surplus. Both 2025-May sessions, identical digits."
+    }
+  ]
+}

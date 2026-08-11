@@ -1,0 +1,350 @@
+{
+  "id": "cf-q2-minimum-variance-portfolios",
+  "title": "The calmest mix of risky things",
+  "sub": "min σ² s.t. Σw = 1 · closed form · inverse-variance · GMV return · ρ = −1",
+  "marks": "27 marks summed · asked in 3 of 4 sittings",
+  "glyph": "🧺",
+  "appearances": 9,
+  "terms": ["GMV portfolio", "full-investment constraint", "covariance", "correlation", "precision"],
+  "gloss": {
+    "portfolio": ["PORTFOLIO — a mix of assets held together, described by its weights", "w₁ of your money in one asset, w₂ in another; the weights say where each rupee sits."],
+    "weight": ["WEIGHT (wᵢ) — the fraction of total money placed in asset i", "All the weights of a fully invested portfolio add up to 1."],
+    "variance": ["VARIANCE (σ²) — the average squared swing of a return around its mean", "The risk number this whole lesson minimises; σ is its square root."],
+    "covariance": ["COVARIANCE (σ₁₂) — how two returns move TOGETHER", "Positive: in sync; zero: unrelated; negative: one zigs when the other zags. σ₁₂ = ρσ₁σ₂."],
+    "correlation": ["CORRELATION (ρ) — covariance rescaled to lie between −1 and +1", "If the stem prints ρ, multiply back — σ₁₂ = ρσ₁σ₂ — before anything enters a formula."],
+    "GMV portfolio": ["GMV PORTFOLIO — the Global Minimum Variance mix: least risk among all fully invested portfolios", "The single calmest combination; found from risk inputs alone — expected returns play no part."],
+    "full-investment constraint": ["FULL-INVESTMENT CONSTRAINT — w₁ + w₂ + … = 1", "Every rupee placed somewhere. Without it, all-zero weights would 'win' with zero variance and no portfolio."],
+    "expected return": ["EXPECTED RETURN (E[r]) — the probability-weighted average return", "For a portfolio: the weight-weighted average of the assets' expected returns."],
+    "precision": ["PRECISION — 1/σ², the reciprocal of variance", "Uncorrelated assets get GMV weights proportional to precision, and Var_min = 1 ÷ (sum of precisions)."]
+  },
+  "scenarios": {
+    "PAIR24": "The 2024-Sep asset pair — Asset 1: expected return **0.10**, standard deviation **0.20**. Asset 2: expected return **0.20**, standard deviation **0.30**. Covariance **σ₁₂ = 0.02**.",
+    "PAIR25": "Two assets — Asset 1: expected rate of return **0.10**, standard deviation **0.20**. Asset 2: expected rate of return **0.25**, standard deviation **0.40**. Covariance **σ₁₂ = 0.03**.",
+    "PAIR26": "Two assets — Asset 1: expected rate of return **0.15**, standard deviation **0.20**. Asset 2: expected rate of return **0.20**, standard deviation **0.30**. Correlation **ρ₁₂ = 0.3**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: your money sits in a calm fund. A friend suggests moving a slice into a WILDER fund. Could that move ever make your overall risk SMALLER?",
+      "opts": ["No — adding wild can only add risk", "Yes — if the two don't move in step"],
+      "ans": 1,
+      "expl": "When the funds don't move in step, one's bad day is partly the other's ordinary day — swings offset, and the mix can be calmer than the calm fund alone. There is exactly one calmest mix, it has a closed-form recipe, and three sittings spend 27 marks on it."
+    },
+    {
+      "t": "story",
+      "title": "The calmest mix exists — and has a formula",
+      "text": "Mixing isn't averaging risk: swings partly cancel, so a [[portfolio]] can be calmer than its calmest ingredient. This lesson finds the calmest of all — the [[GMV portfolio]].\n\nThe setup is an honest minimisation. Objective: portfolio [[variance]], σ_p² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂σ₁₂. Constraint: the [[full-investment constraint]] w₁ + w₂ = 1 — every rupee placed. The constraint is not decoration: without it, all-zero weights give 'zero variance' and no portfolio at all.\n\nCalculus hands two assets a closed form:\n\nw₁ = (σ₂² − σ₁₂) ÷ (σ₁² + σ₂² − 2σ₁₂).\n\nThe OTHER asset's variance rides on top; the −2σ₁₂ stays in the basement. Expected returns appear nowhere — least-risk is a risk-only question."
+    },
+    {
+      "t": "taps",
+      "hint": "The GMV minimisation programme. **Tap every statement that is TRUE of it.**",
+      "items": [
+        { "txt": "the objective being minimised is the portfolio VARIANCE", "ok": true },
+        { "txt": "the constraint is w₁ + w₂ + … = 1", "ok": true },
+        { "txt": "without the constraint, all-zero weights would 'win' with zero variance", "ok": true },
+        { "txt": "the assets' expected returns enter the optimisation", "ok": false },
+        { "txt": "the constraint forces all weights to be equal", "ok": false }
+      ],
+      "expl": "Variance is the target, full investment is the leash, and the leash is what makes the problem real — w = 0 everywhere is 'riskless' only because it's no portfolio. [[expected return]]s play no role in FINDING the GMV mix. Equal weights are sometimes the SOLUTION (identical uncorrelated assets), never the constraint."
+    },
+    {
+      "t": "contrast",
+      "hint": "Three uncorrelated assets, one shared σ². One of these is the CONSTRAINT you minimise subject to. **Tap it.**",
+      "a": { "txt": "w₁ + w₂ + w₃ = 1", "ok": true },
+      "b": { "txt": "w₁ = w₂ = w₃", "ok": false },
+      "expl": "The budget — every rupee placed — is the constraint. Equal weights is what the SOLUTION turns out to be in this symmetric case; imposing it as the constraint assumes the answer and still pins nothing down. Constraint in, conclusion out — never the reverse."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q234"],
+      "q": "For a three-asset portfolio of uncorrelated assets, w₁, w₂, w₃ are the weights and σ² is the common (same for all three) variance. The portfolio variance is σ_p² = w₁²σ² + w₂²σ² + w₃²σ². To find the Global Minimum Variance (GMV) portfolio, you would minimize σ_p² subject to:",
+      "opts": [
+        "$w_1 = w_2 = w_3$",
+        "$w_1 + w_2 + w_3 = 1$",
+        "$w_1 = w_2 = w_3 = 1$",
+        "$w_1 + w_2 + w_3 = 0$"
+      ],
+      "ans": 1,
+      "hints": ["Which condition says 'every rupee is invested somewhere'?"],
+      "expl": "The [[full-investment constraint]] w₁ + w₂ + w₃ = 1 — that is the whole economic content. Equal weights is the CONCLUSION the Lagrangian delivers here, not the constraint; weights all equal to 1 is a 300%-invested impossibility; summing to 0 is a self-financing long–short book under which w = 0 is feasible and no GMV exists. Constraint first, solution second."
+    },
+    {
+      "t": "build",
+      "hint": "The two-asset GMV weight for Asset 1. **Build the fraction.**",
+      "pre": "w₁ =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["σ₂² − σ₁₂", "σ₁² + σ₂² − 2σ₁₂", "σ₁² − σ₁₂", "σ₁² + σ₂²", "σ₁ + σ₂"],
+      "ans": ["σ₂² − σ₁₂", "σ₁² + σ₂² − 2σ₁₂"],
+      "render": "text",
+      "expl": "The OTHER asset's variance (σ₂²) leads the numerator, and the −2σ₁₂ must stay in the denominator. Starting with σ₁² swaps the weights; dropping −2σ₁₂ is the classic partial substitution; σ₁ + σ₂ belongs to a different world entirely — the ρ = −1 special case at the end of this lesson."
+    },
+    {
+      "t": "worked",
+      "h": "Five sevenths",
+      "intro": "Fresh pair: fund variances **σ₁² = 0.03**, **σ₂² = 0.06**, covariance **σ₁₂ = 0.01**.",
+      "steps": [
+        {
+          "prompt": "Numerator for w₁ — whose variance leads? σ₂² − σ₁₂ = —",
+          "opts": ["0.06 − 0.01 = 0.05", "0.03 − 0.01 = 0.02"],
+          "ans": 0,
+          "reveal": "The OTHER asset's variance on top. Starting with your own asset's variance computes the other asset's weight."
+        },
+        {
+          "prompt": "Denominator: 0.03 + 0.06 − 2(0.01) = —",
+          "opts": ["0.07", "0.09 — skip the covariance"],
+          "ans": 0,
+          "reveal": "Both variances in, TWICE the covariance out. Dropping −2σ₁₂ is the exam's favourite partial substitution."
+        },
+        {
+          "prompt": "w₁ = 0.05/0.07 = 5/7 ≈ 71.43%, so the calmer fund holds —",
+          "opts": ["the bigger share", "the smaller share"],
+          "ans": 0,
+          "reveal": "71.43% against 28.57%. The lower-variance asset always hogs the GMV pie."
+        },
+        {
+          "prompt": "Check: σ_p² at these weights ≈ 0.0243, versus the calmer fund's own 0.03 —",
+          "opts": ["lower — the mix beats the calmest asset", "higher — mixing added risk"],
+          "ans": 0,
+          "reveal": "0.0243 < 0.03: diversification in one line. A GMV answer that isn't below both assets' variances is wrong."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q247"],
+      "scenario": "PAIR24",
+      "q": "What are the weights of Asset 1 and Asset 2 in the minimum variance portfolio?",
+      "opts": ["77.78%, 22.22%", "22.22%, 77.78%", "55.56%, 44.44%", "44.44%, 55.56%"],
+      "ans": 0,
+      "hints": ["Variances first: 0.04 and 0.09; then (σ₂² − σ₁₂) over (σ₁² + σ₂² − 2σ₁₂)"],
+      "expl": "w₁ = (0.09 − 0.02)/(0.04 + 0.09 − 0.04) = 0.07/0.09 = **77.78%**, leaving 22.22%. The mirrored **22.22/77.78** loads most money on the RISKIER asset — variance 0.0633 versus the optimum's 0.0356, so the swap can never minimise. Eyeball rule: the calmer asset (σ = 0.20) must take the larger share."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q245"],
+      "scenario": "PAIR25",
+      "q": "What are the weights of Asset 1 and Asset 2 in the minimum variance portfolio?",
+      "opts": ["93%, 7%", "83%, 17%", "73%, 27%", "63%, 37%"],
+      "ans": 0,
+      "hints": ["σ₂² = 0.16 now — square the 0.40 before anything else"],
+      "expl": "w₁ = (0.16 − 0.03)/(0.04 + 0.16 − 0.06) = 0.13/0.14 = **93%**, with 7% in Asset 2. Dropping the −2σ₁₂ gives 0.13/0.20 = 65% — the partial-substitution family the wrong options live near — and variance rises steadily as you move away from 93% (83/17 already scores ≈ 0.0406 against the optimum's 0.0393). Same recipe as 2024-Sep, wilder second asset, even harder tilt to the calm one."
+    },
+    {
+      "t": "story",
+      "title": "Why the calm asset hogs the pie",
+      "text": "Read the formula's verdict. With zero [[covariance]] it collapses to w₁ = σ₂²/(σ₁² + σ₂²): weights proportional to [[precision]] — 1/σ². VARIANCES, not σ's. A fund with half the σ has a QUARTER of the variance, so it earns four times the pull, not two — inverse-σ weighting is the exam's planted impostor.\n\nStretch to ANY number of uncorrelated assets and the logic scales: wᵢ ∝ 1/σᵢ², and the minimised variance collapses to one clean reciprocal, Var_min = 1 ÷ Σ(1/σᵢ²) — always below the best single asset.\n\nOne piece of fine print before the formula ever runs: if the stem prints [[correlation]] instead of covariance, convert first — σ₁₂ = ρσ₁σ₂."
+    },
+    {
+      "t": "compare",
+      "q": "Zero covariance. Fund L has variance 0.01; fund M has variance 0.06. In the GMV portfolio, compare —",
+      "a": "L's weight",
+      "b": "M's weight",
+      "ans": ">",
+      "expl": "L is six times more precise (1/0.01 = 100 vs 1/0.06 ≈ 16.7), so it takes the lion's share. The calm asset always out-weighs the wild one in a GMV mix — an answer that feeds the wild asset more is wrong before any arithmetic."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same funds L and M, zero covariance. **Fill the precision and the weight.**",
+      "cols": ["fund", "σ²", "precision 1/σ²", "GMV weight"],
+      "rows": [
+        ["L", "0.01", { "ans": 100 }, "85.7%"],
+        ["M", "0.06", "16.67", { "ans": 14.3 }]
+      ],
+      "expl": "Precisions 100 and 16.67 sum to 116.67; each weight is its own [[precision]] over that sum — 100/116.67 = 85.7% and 16.67/116.67 = **14.3%**. Inverse-VARIANCE, delivered: the fund with a sixth of the variance gets six times the weight."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q15"],
+      "q": "There are two assets: Asset X (r_X = **0.12**, σ_X = **0.2**) and Asset Y (r_Y = **0.15**, σ_Y = **0.3**). The covariance between the two assets is **σ_XY = 0**. What is the Global Minimum Variance (GMV) weight for Asset X? (Note: r and σ are the expected rate of return and standard deviation of an asset.)",
+      "opts": ["30.77%", "40.00%", "60.00%", "69.23%"],
+      "ans": 3,
+      "hints": ["Zero covariance: w_X = σ_Y²/(σ_X² + σ_Y²) — variances, not σ's"],
+      "expl": "w_X = 0.09/(0.04 + 0.09) = **69.23%** — equivalently precisions 25 vs 11.11, giving 25/36.11. The **60.00%** is the inverse-σ impostor (0.3/0.5) and **40.00%** its complement; **30.77%** hands Asset X the WILD asset's share. The printed returns 0.12 and 0.15 never enter — GMV is a risk-only computation.",
+      "why": {
+        "q": "Quick why-check — variances (not σ's) set the weights because:",
+        "opts": ["the thing being minimised is variance, so pull scales with 1/σ²", "standard deviations can't be added"],
+        "ans": 0,
+        "txt": "exactly — halve the σ and you quarter the variance: four times the pull, not two."
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Many calm-ish funds, one reciprocal",
+      "intro": "Fresh trio, all uncorrelated, same mean: variances **0.05**, **0.10**, **0.20**.",
+      "steps": [
+        {
+          "prompt": "Precisions 1/σ²: —",
+          "opts": ["20, 10, 5", "0.05, 0.10, 0.20"],
+          "ans": 0,
+          "reveal": "Flip each variance. The precisions sum to 35."
+        },
+        {
+          "prompt": "GMV weight of the calmest fund = 20/35 = —",
+          "opts": ["57.1%", "33.3% — equal thirds"],
+          "ans": 0,
+          "reveal": "Weights ∝ precision: 57.1%, 28.6%, 14.3%. Equal thirds is only right when the variances are equal."
+        },
+        {
+          "prompt": "The minimised variance itself: Var_min = 1/Σ(1/σᵢ²) = 1/35 ≈ —",
+          "opts": ["0.0286", "0.05 — the best single fund"],
+          "ans": 0,
+          "reveal": "One clean reciprocal — and 0.0286 < 0.05, beating the best single asset. Diversification is arithmetic, not a slogan."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q239"],
+      "q": "Suppose there are 4 assets that are uncorrelated. One may invest in any one or in any combination of them. The mean rate of return is 10%, and it is the same for each of the assets. The variances are σ₁² = **0.10**, σ₂² = **0.20**, σ₃² = **0.30**, σ₄² = **0.40**. What is the minimum variance that can be obtained in a portfolio consisting of these four assets?",
+      "opts": ["0.048", "0.078", "0.120", "0.250"],
+      "ans": 0,
+      "hints": ["Var_min = 1 ÷ (sum of the precisions 1/σᵢ²)"],
+      "expl": "Precisions: 10 + 5 + 3.33 + 2.5 = 20.83, so Var_min = 1/20.83 = **0.048** (weights 48/24/16/12%). The floor check kills the far options: holding asset 1 alone already achieves 0.10, and diversification only improves on that — **0.120** and **0.250** are impossible on sight. Equal weights would give 0.0625, still beaten by the precision-weighted mix."
+    },
+    {
+      "t": "classify",
+      "hint": "Before the formula runs, one reading step: **is the risk link already a covariance, or a correlation to convert?**",
+      "buckets": ["covariance — plug straight in", "correlation — convert: σ₁₂ = ρσ₁σ₂"],
+      "items": [
+        { "txt": "σ₁₂ = 0.045 given in the stem", "k": 0 },
+        { "txt": "ρ = 0.2 with σ₁ = 0.25, σ₂ = 0.5", "k": 1 },
+        { "txt": "the covariance is stated as 0.025", "k": 0 },
+        { "txt": "ρ = −0.4 with σ₁ = 0.1, σ₂ = 0.3", "k": 1 },
+        { "txt": "the assets are uncorrelated", "k": 0 },
+        { "txt": "correlation 0.6, σ's 0.2 and 0.25", "k": 1 }
+      ],
+      "expl": "A [[covariance]] drops into the formula as printed; a [[correlation]] must be multiplied back first — σ₁₂ = ρσ₁σ₂ — and 'uncorrelated' just means σ₁₂ = 0. Feeding ρ where σ₁₂ belongs poisons both the numerator and the denominator at once."
+    },
+    {
+      "t": "contrast",
+      "hint": "The stem prints ρ = 0.2 with σ₁ = 0.25 and σ₂ = 0.5. **Tap what enters the GMV formula as σ₁₂.**",
+      "a": { "txt": "0.2 × 0.25 × 0.5 = 0.025", "ok": true },
+      "b": { "txt": "0.2, as printed", "ok": false },
+      "expl": "Correlation is covariance with the units stripped off; multiply the two σ's back on before the formula sees it. Plugging the raw ρ = 0.2 in place of σ₁₂ = 0.025 inflates the risk link eightfold here and wrecks every downstream digit."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q26"],
+      "scenario": "PAIR26",
+      "q": "What are the weights of Asset 1 and Asset 2 in the minimum variance portfolio?",
+      "opts": ["83.2%, 16.8%", "76.6%, 23.4%", "62.4%, 37.6%", "48.3%, 51.7%"],
+      "ans": 1,
+      "hints": ["Convert first: σ₁₂ = 0.3 × 0.20 × 0.30", "Then (σ₂² − σ₁₂)/(σ₁² + σ₂² − 2σ₁₂)"],
+      "expl": "Convert: σ₁₂ = 0.3 × 0.20 × 0.30 = 0.018; then w₁ = (0.09 − 0.018)/(0.13 − 0.036) = 0.072/0.094 = **76.6%**, leaving 23.4%. The positive correlation pushes the tilt BEYOND the zero-covariance benchmark (0.09/0.13 = 69.2%) — overlap between the assets makes the wild one even less useful. **62.4/37.6** lives near the inverse-σ impostor (0.3/0.5 = 60%), and near-equal **48.3/51.7** ignores the variance gap altogether."
+    },
+    {
+      "t": "story",
+      "title": "What the calmest mix earns",
+      "text": "The weights came from risk alone — the expected returns sat idle through the whole minimisation. Now they get their turn: once the GMV weights exist, the portfolio's [[expected return]] is the plain weighted average,\n\nE[r] = w₁r̄₁ + w₂r̄₂.\n\nThat buys a free eyeball check. The GMV mix leans hard on the calmer asset, and calm assets in these papers earn less — so the GMV return must land CLOSE to the safe asset's return, a little above it, and far below the two assets' midpoint. In a four-option list, that one observation usually leaves a single survivor before you multiply anything."
+    },
+    {
+      "t": "worked",
+      "h": "The idle numbers wake up",
+      "intro": "The fresh pair from before sits at GMV weights **5/7 and 2/7**; the funds return **6%** and **20%**.",
+      "steps": [
+        {
+          "prompt": "Did the 6% and 20% affect the WEIGHTS we found?",
+          "opts": ["no — the weights used risk inputs only", "yes — returns always matter"],
+          "ans": 0,
+          "reveal": "GMV is located by variances and covariance alone. Returns only price the point after it's found."
+        },
+        {
+          "prompt": "E[r] = (5/7)(6%) + (2/7)(20%) = —",
+          "opts": ["10%", "13% — the midpoint"],
+          "ans": 0,
+          "reveal": "(0.30 + 0.40)/7 = 0.70/7 = 10%. The midpoint belongs to a 50–50 split, and GMV is nowhere near 50–50."
+        },
+        {
+          "prompt": "Eyeball rule: with 71% in the 6% fund, the answer had to sit —",
+          "opts": ["nearer 6% than 20%", "nearer 20% — returns attract"],
+          "ans": 0,
+          "reveal": "The return inherits the tilt. Any option up near the risky asset's return is dead on sight."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "A GMV mix holds 5/7 of a 6%-return fund and 2/7 of a 20%-return fund. Compare —",
+      "a": "the GMV portfolio's expected return",
+      "b": "the 50–50 midpoint, 13%",
+      "ans": "<",
+      "expl": "The GMV tilt toward the calm, low-return fund drags the average below any even split: 10% < 13%. Whenever the calm asset earns less, the GMV return hugs the safe end — the eyeball check that clears option lists."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q248"],
+      "scenario": "PAIR24",
+      "q": "What is the expected rate of return of the minimum variance portfolio?",
+      "opts": ["12.22%", "14.44%", "15.56%", "17.78%"],
+      "ans": 0,
+      "hints": ["Weights 7/9 and 2/9 through the returns 0.10 and 0.20"],
+      "expl": "E[r] = (7/9)(0.10) + (2/9)(0.20) = 1.1/9 = **12.22%**. **17.78%** runs the SWAPPED weights (2/9 on the calm asset) — most money in the risky asset can't be a minimum-variance mix; 14.44% and 15.56% carry the earlier wrong weight vectors forward. Eyeball: heavy tilt to the 10% asset means the answer must sit just above 10%."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q246"],
+      "scenario": "PAIR25",
+      "q": "What is the expected rate of return of the minimum variance portfolio?",
+      "opts": ["11.07%", "13.87%", "15.37%", "16.53%"],
+      "ans": 0,
+      "hints": ["Weights 13/14 and 1/14 through 0.10 and 0.25"],
+      "expl": "E[r] = (13/14)(0.10) + (1/14)(0.25) = 1.55/14 = **11.07%**. With 93% sitting in the 10% asset, the answer must hover barely above 10 — which erases 13.87, 15.37 and 16.53 before any multiplication; each of them belongs to a wrong, flatter weight vector. Same recipe as 2024-Sep, tighter tilt."
+    },
+    {
+      "t": "story",
+      "title": "ρ = −1: the perfect cancel",
+      "text": "One correlation is magic. At ρ = −1 the two returns move in exact opposition, and the variance formula collapses into a perfect square:\n\nσ_p² = (w₁σ₁ − w₂σ₂)², so σ_p = |w₁σ₁ − w₂σ₂|.\n\nA square can be driven to exactly ZERO: set w₁σ₁ = w₂σ₂, giving w₁ = σ₂/(σ₁ + σ₂). This is the one place the σ-based split is legitimate — you are cancelling equal-and-opposite swings, not weighting variances. Two risky assets, one riskless portfolio.\n\nAt any ρ above −1 the cancellation is imperfect and zero variance is unreachable: 'not possible' is true everywhere EXCEPT this boundary. Read the printed ρ before passing judgement."
+    },
+    {
+      "t": "worked",
+      "h": "Building a riskless thing from two risky ones",
+      "intro": "Fresh pair at **ρ = −1**: σ₁ = **5%**, σ₂ = **15%**.",
+      "steps": [
+        {
+          "prompt": "At ρ = −1 the portfolio risk is σ_p = —",
+          "opts": ["|w₁σ₁ − w₂σ₂|", "w₁σ₁ + w₂σ₂"],
+          "ans": 0,
+          "reveal": "The perfect square: opposite movers SUBTRACT. The plus version belongs to ρ = +1."
+        },
+        {
+          "prompt": "Zero risk needs w₁ × 5 = (1 − w₁) × 15, so w₁ = —",
+          "opts": ["15/20 = 75%", "5/20 = 25%"],
+          "ans": 0,
+          "reveal": "w₁ = σ₂/(σ₁ + σ₂): the CALMER asset gets the σ-share of the wilder one. 20w₁ = 15."
+        },
+        {
+          "prompt": "Check: |0.75 × 5 − 0.25 × 15| = —",
+          "opts": ["|3.75 − 3.75| = 0", "1.25"],
+          "ans": 0,
+          "reveal": "Exactly zero — the two swings are equal and opposite. Only ρ = −1 allows this."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Two risky assets with ρ = −0.9. **Tap the truth about a zero-variance mix.**",
+      "a": { "txt": "impossible — only ρ = −1 cancels perfectly", "ok": true },
+      "b": { "txt": "possible — strong negative correlation is enough", "ok": false },
+      "expl": "At ρ = −0.9 a cross-term of 2w₁w₂(−0.9)σ₁σ₂ survives and the square never closes: variance can be shrunk, not zeroed. Zero variance from risky parts exists at exactly ρ = −1 and nowhere else — 'strong negative' is not 'perfect'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q10"],
+      "q": "Given two assets with σ₁ = **10%** and σ₂ = **20%** and correlation **ρ = −1**. What is the weight of Asset 1 (w₁) that results in a zero-variance portfolio? (Note: σᵢ represents the standard deviation of the rate of return for an Asset i.)",
+      "opts": ["1.5", "0.67", "0.5", "It is not possible to create a zero-variance portfolio."],
+      "ans": 1,
+      "hints": ["ρ = −1: set w₁σ₁ = w₂σ₂ and solve", "w₁ = σ₂/(σ₁ + σ₂)"],
+      "expl": "w₁ = σ₂/(σ₁ + σ₂) = 20/30 = **0.67**, so 2/3 in the calm asset offsets 1/3 in the double-volatility one: (2/3)×10 = (1/3)×20 — the swings cancel exactly. **0.5** leaves |5 − 10| = 5% of risk (equal weights need equal σ's); **1.5** inverts the ratio and shorting amplifies the swing to 25%. 'Not possible' would be right at ANY ρ above −1 — but the stem prints exactly −1, the one magic boundary."
+    }
+  ]
+}

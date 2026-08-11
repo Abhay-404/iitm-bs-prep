@@ -1,0 +1,332 @@
+{
+  "id": "me-et-equilibrium-surplus-pizza-tax",
+  "title": "One pizza market, ten marks",
+  "sub": "equilibrium · surplus triangles · tax wedge · welfare ledger",
+  "marks": "15 marks · same 10 asks in 2 papers (1m + 0.5m)",
+  "glyph": "🍕",
+  "appearances": 20,
+  "terms": ["tax wedge", "incidence", "deadweight loss", "consumer surplus", "producer surplus"],
+  "gloss": {
+    "equilibrium": ["EQUILIBRIUM — the price and quantity where demand meets supply", "The market's resting point: buyers and sellers want the same quantity at the same price. From Quiz-1's mechanics."],
+    "choke price": ["CHOKE PRICE — the price where demand hits zero", "The demand curve's intercept (₹300 for pizza): the top corner of the consumer-surplus triangle."],
+    "consumer surplus": ["CONSUMER SURPLUS (CS) — the triangle between the demand curve and the price paid", "What buyers would have paid minus what they did pay, over units actually bought."],
+    "producer surplus": ["PRODUCER SURPLUS (PS) — the triangle between the price received and the supply curve", "Revenue above what sellers needed to supply each unit, over units actually sold."],
+    "tax wedge": ["TAX WEDGE — the gap t between the buyer's price and the seller's price", "With a per-unit tax: P_b − P_s = t, always. Solve with this wedge instead of redrawing curves."],
+    "tax revenue": ["TAX REVENUE — t × the quantity traded AFTER the tax", "The government taxes only pizzas that still exist; the tax shrinks its own base."],
+    "deadweight loss": ["DEADWEIGHT LOSS (DWL) — surplus destroyed by the trades the tax kills", "The triangle with height t and base = the LOST units: ½ × t × (Q_before − Q_after)."],
+    "incidence": ["TAX INCIDENCE — who actually bears the tax", "The economic split between buyers and sellers — set by curve steepness, never by who legally hands over the money."]
+  },
+  "scenarios": {
+    "PIZZA": "The market demand curve for pizzas is **P = 300 − Q** and the market supply curve is **P = 60 + 2Q**. A tax of **t = 15 INR** is imposed on each unit of pizza sold."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: the government slaps a ₹15 tax on every pizza sold, collected from the pizzeria. Who actually pays it?",
+      "opts": ["The pizzeria — the tax is on them", "Both sides share it, whoever writes the cheque"],
+      "ans": 1,
+      "expl": "The pizzeria writes the cheque, then raises the price — so you pay part of it too. HOW the ₹15 splits depends on which curve is steeper, not on who the law names. Ten exam questions — asked twice, word for word — ride on this one market."
+    },
+    {
+      "t": "story",
+      "title": "One market, ten questions",
+      "text": "This block is the End-Term's gift: ONE pizza market — demand P = 300 − Q, supply P = 60 + 2Q — sliced into ten tiny questions, and the whole set reappears word for word in a second paper.\n\nEverything hangs on three anchors. Where the curves cross, the market clears: the [[equilibrium]] (Q*, P*). Above the price, buyers keep the triangle up to the [[choke price]] — that is [[consumer surplus]]. Below the price, sellers keep the triangle down to the supply intercept — [[producer surplus]].\n\nWe rehearse every move on a practice market first, then run the pizza board for marks: anchors and triangles now, the tax next, the damage report last.",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 0, "y": 0, "h": "choke" },
+          { "id": "B", "x": 4, "y": 4 },
+          { "id": "C", "x": 0, "y": 3.5, "h": "intercept" },
+          { "id": "E", "x": 4, "y": 0.5 },
+          { "id": "M", "x": 2, "y": 2, "h": "(Q*, P*)" }
+        ],
+        "edges": ["A-B", "C-E"],
+        "start": "M"
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Anchor the practice market",
+      "intro": "Practice board: demand **P = 120 − Q**, supply **P = 30 + 2Q**. Every pizza move rehearses here first.",
+      "steps": [
+        {
+          "prompt": "Where do the curves cross? 120 − Q = 30 + 2Q →",
+          "opts": ["90 = 3Q → Q* = 30", "150 = Q → Q* = 150"],
+          "ans": 0,
+          "reveal": "Collect Q on one side: 120 − 30 = 3Q. Then P* = 120 − 30 = 90 — and supply agrees: 30 + 60 = 90."
+        },
+        {
+          "prompt": "Consumer surplus — the triangle from the ₹120 choke down to ₹90, over 30 units:",
+          "opts": ["½ × 30 × (120 − 90) = 450", "½ × 30 × 120 = 1,800"],
+          "ans": 0,
+          "reveal": "Height = choke MINUS price paid. Surplus counts only value above what buyers hand over."
+        },
+        {
+          "prompt": "Producer surplus — between ₹90 and the supply line, down to the ₹30 intercept:",
+          "opts": ["½ × 30 × (90 − 30) = 900", "½ × 30 × 90 = 1,350"],
+          "ans": 0,
+          "reveal": "Height = price minus the intercept — the first unit was already nearly worth supplying at ₹30."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Practice market, cleared at (30, ₹90). Compare —",
+      "a": "consumer surplus",
+      "b": "producer surplus",
+      "ans": "<",
+      "expl": "CS = ½ × 30 × 30 = 450; PS = ½ × 30 × 60 = 900. The supply side is steeper — harder to replace, so it hoards the bigger triangle. Park that instinct: steepness will also decide who eats the tax."
+    },
+    {
+      "t": "tablefill",
+      "scenario": "PIZZA",
+      "hint": "The exam board itself. **Read its two anchors** off the curves.",
+      "cols": ["anchor", "value (INR)"],
+      "rows": [
+        ["choke price — P where demand hits 0", { "ans": 300 }],
+        ["supply intercept — price of the very first pizza", { "ans": 60 }]
+      ],
+      "bank": ["300", "60", "240", "2"],
+      "expl": "Demand P = 300 − Q chokes at 300; supply P = 60 + 2Q starts at 60. The option lists dress these anchors up as fake equilibria (60 and 180 will appear as 'prices') — anchors are triangle corners, not market outcomes."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 0.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q288", "managerial-economics-end-term-2025-may-an-q322"],
+      "scenario": "PIZZA",
+      "q": "The equilibrium quantity and price before incidence of tax are",
+      "opts": ["P*=80 INR, Q*=220 units", "P*=220 INR, Q*=80 units", "P*=180 INR, Q*=60 units", "P*=60 INR, Q*=180 units"],
+      "ans": 1,
+      "expl": "300 − Q = 60 + 2Q → 240 = 3Q → Q* = 80, then P* = 300 − 80 = 220 (supply agrees: 60 + 160). The swapped pair 'P* = 80, Q* = 220' is the label trap, and 60 is just the supply intercept. These two numbers anchor all nine questions that follow."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 0.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q289", "managerial-economics-end-term-2025-may-an-q323"],
+      "scenario": "PIZZA",
+      "q": "Consumer surplus before incidence of tax is",
+      "opts": ["INR 4500", "INR 2700", "INR 3200", "INR 4200"],
+      "ans": 2,
+      "expl": "CS = ½ × 80 × (300 − 220) = ½ × 80 × 80 = **3,200** — base and height match because demand's slope is 1. Spending 220 × 80 = 17,600 is revenue, never surplus. Park 3,200: the tax questions grade the CHANGE from it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 0.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q290", "managerial-economics-end-term-2025-may-an-q324"],
+      "scenario": "PIZZA",
+      "q": "Producer surplus before incidence of tax is",
+      "opts": ["INR 6400", "INR 4600", "INR 3700", "INR 2700"],
+      "ans": 0,
+      "expl": "PS = ½ × 80 × (220 − 60) = **6,400** — the height runs down to the ₹60 intercept, not to zero. Check: CS + PS = 9,600 = ½ × 80 × (300 − 60) ✓. Sellers hold twice the surplus because supply is steeper — the same steepness will make them eat more of the tax."
+    },
+    {
+      "t": "story",
+      "title": "A wedge, not a shift",
+      "text": "Now the ₹15 tax lands. Don't redraw curves — split the price. The buyer pays P_b, the seller keeps P_s, the taxman pockets the gap: the [[tax wedge]] law, P_b − P_s = t, always.\n\nSellers still need their supply price, so buyers face it PLUS the tax: 300 − Q = (60 + 2Q) + 15. One equation, one smaller quantity — some pizzas are no longer worth their taxed price.\n\nThen each side reads its own curve: P_b off demand, P_s off supply. The wedge is a built-in certificate — if P_b − P_s isn't exactly the tax, the answer is wrong. And it never matters who legally hands the money over."
+    },
+    {
+      "t": "build",
+      "hint": "The wedge law. **Build what a per-unit tax forces on the two prices.**",
+      "pre": "P_b =",
+      "slots": 2,
+      "sep": " ",
+      "bank": ["P_s", "+ t", "- t", "P^*", "+ 2t"],
+      "ans": ["P_s", "+ t"],
+      "render": "math",
+      "expl": "The buyer's price sits exactly t above the seller's: $P_b = P_s + t$. Not the old P* — after the tax NOBODY trades at 220; the market splits into two prices with the taxman between them."
+    },
+    {
+      "t": "worked",
+      "h": "Drive the wedge",
+      "intro": "Practice market, tax **₹9**: sellers still need P_s = 30 + 2Q; buyers face 9 more.",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 0, "y": 0, "h": "₹120" },
+          { "id": "B", "x": 4, "y": 4 },
+          { "id": "C", "x": 0, "y": 3.5, "h": "₹30" },
+          { "id": "E", "x": 4, "y": 0.5 },
+          { "id": "F", "x": 0, "y": 1.6, "h": "P_b" },
+          { "id": "G", "x": 4, "y": 1.6 },
+          { "id": "H", "x": 0, "y": 2.3, "h": "P_s" },
+          { "id": "I", "x": 4, "y": 2.3 }
+        ],
+        "edges": ["A-B", "C-E", "F-G", "H-I"]
+      },
+      "steps": [
+        {
+          "prompt": "The taxed market's one equation:",
+          "opts": ["120 − Q = 39 + 2Q", "120 − Q = 30 + 2Q — the tax cancels out"],
+          "ans": 0,
+          "reveal": "The wedge never cancels: P_b − P_s = 9 must hold. Collecting from buyers instead gives the same equation — statutory side is irrelevant."
+        },
+        {
+          "prompt": "Solve it: 120 − 39 = 3Q →",
+          "opts": ["Q = 27", "Q = 30 — taxes don't change quantity"],
+          "ans": 0,
+          "reveal": "Trade shrinks 30 → 27. Those 3 lost pizzas will be the deadweight base."
+        },
+        {
+          "prompt": "Buyers now pay —",
+          "opts": ["120 − 27 = ₹93", "90 + 9 = ₹99"],
+          "ans": 0,
+          "reveal": "Read P_b off DEMAND at the new Q. Buyers bear the whole tax only if supply is perfectly flat."
+        },
+        {
+          "prompt": "Sellers now keep —",
+          "opts": ["30 + 2(27) = ₹84", "90 − 9 = ₹81"],
+          "ans": 0,
+          "reveal": "Off SUPPLY. Certificate: 93 − 84 = 9 = t — if the gap isn't the tax, the answer is wrong."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Practice market after the ₹9 tax: Q = 27. **Tap where the buyer's price is read.**",
+      "a": { "txt": "off the demand curve: 120 − 27", "ok": true },
+      "b": { "txt": "off the supply curve: 30 + 2(27)", "ok": false },
+      "expl": "Buyers live on demand: P_b = ₹93. The supply read-off, ₹84, is the SELLER'S keep — the exam's favourite swap is serving each side the other's price. One curve per side, always, then check the gap equals t."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 0.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q291", "managerial-economics-end-term-2025-may-an-q325"],
+      "scenario": "PIZZA",
+      "q": "The equilibrium quantity after the incidence of tax is",
+      "opts": ["Q*=60 units", "Q*=80 units", "Q*=75 units", "Q*=180 units"],
+      "ans": 2,
+      "expl": "Wedge in: 300 − Q = (60 + 2Q) + 15 → 225 = 3Q → **Q* = 75**. Quick check: ΔQ = −t/(slope sum) = −15/3 = −5, so 80 → 75 ✓. 80 is the pre-tax quantity — a tax must shrink trade; collecting from buyers instead still gives 75."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 0.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q292", "managerial-economics-end-term-2025-may-an-q326"],
+      "scenario": "PIZZA",
+      "q": "The new price that the buyer pays after incidence of tax is",
+      "opts": ["P=220 INR", "P=190 INR", "P=180 INR", "P=225 INR"],
+      "ans": 3,
+      "expl": "Read demand at Q = 75: P_b = 300 − 75 = **225**. Not 235 — buyers bear only ₹5 of the ₹15, because supply is the steeper side. 220 is yesterday's price, before the wedge."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 0.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q293", "managerial-economics-end-term-2025-may-an-q327"],
+      "scenario": "PIZZA",
+      "q": "The net price received by the seller after incidence of tax",
+      "opts": ["P=220 INR", "P=225 INR", "P=190 INR", "P=210 INR"],
+      "ans": 3,
+      "expl": "Read supply at Q = 75: P_s = 60 + 150 = **210** — or 225 − 15. Certificate: 225 − 210 = 15 = t, so both prices stand. 225 is the BUYER'S gross price, the classic swap here."
+    },
+    {
+      "t": "story",
+      "title": "The damage report",
+      "text": "Four numbers close the block. Consumers lose surplus — they pay more and buy less. Producers lose — they keep less and sell less. The government gains [[tax revenue]], but only on pizzas that still exist: t × the NEW quantity. And the trades the tax killed take their surplus to the grave — the [[deadweight loss]], a small triangle whose base is the LOST units and whose height is the tax.\n\nThe four are chained by an iron identity: **ΔCS + ΔPS = revenue + DWL**. Whatever the two sides lose either reaches the treasury or burns.\n\nCompute any three and the fourth has nowhere to hide — nor does any option the examiner planted."
+    },
+    {
+      "t": "worked",
+      "h": "Close the practice ledger",
+      "intro": "Practice market after the ₹9 tax: Q fell 30 → 27, P_b = ₹93, P_s = ₹84.",
+      "steps": [
+        {
+          "prompt": "CS fell from 450 to ½ × 27 × (120 − 93) = 364.5. Consumers' loss:",
+          "opts": ["450 − 364.5 = 85.5", "3 × 27 = 81 — the rectangle alone"],
+          "ans": 0,
+          "reveal": "Rectangle 81 (₹3 more on 27 pizzas) PLUS the lost-units sliver ½ × 3 × 3 = 4.5."
+        },
+        {
+          "prompt": "PS fell from 900 to ½ × 27 × (84 − 30) = 729. Sellers' loss:",
+          "opts": ["900 − 729 = 171", "6 × 27 = 162 — the rectangle alone"],
+          "ans": 0,
+          "reveal": "162 plus ½ × 6 × 3 = 9. Sellers lose double the buyers — remember whose curve is steeper."
+        },
+        {
+          "prompt": "The government collects —",
+          "opts": ["9 × 27 = 243", "9 × 30 = 270"],
+          "ans": 0,
+          "reveal": "Tax the pizzas that exist AFTER the tax — the base shrank to 27."
+        },
+        {
+          "prompt": "Deadweight loss —",
+          "opts": ["½ × 9 × 3 = 13.5", "½ × 9 × 27 = 121.5"],
+          "ans": 0,
+          "reveal": "Base = the 3 LOST units, never the 27 alive. Ledger check: 85.5 + 171 = 256.5 = 243 + 13.5 ✓."
+        }
+      ]
+    },
+    {
+      "t": "order",
+      "hint": "**Put the full tax recipe in order** — it runs every question in this block.",
+      "items": [
+        "Solve P_b = P_s + t for the new quantity",
+        "Read P_b off demand, P_s off supply; check P_b − P_s = t",
+        "Rebuild each side's triangle with ITS new price and the new quantity",
+        "Revenue = t × new Q; DWL = ½ × t × lost units; check losses = revenue + DWL"
+      ],
+      "expl": "Quantity first — every later number stands on it. Prices next, each from its own curve. Triangles, then the ledger, whose identity certifies all ten answers at once."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 0.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q294", "managerial-economics-end-term-2025-may-an-q328"],
+      "scenario": "PIZZA",
+      "q": "The loss in consumer surplus due to incidence of tax is",
+      "opts": ["527.5 INR", "387.5 INR", "478.5 INR", "268.5 INR"],
+      "ans": 1,
+      "expl": "New CS = ½ × 75 × (300 − 225) = 2,812.5, so the loss is 3,200 − 2,812.5 = **387.5**. Decomposition check: ₹5 × 75 = 375 plus ½ × 5 × 5 = 12.5 on the lost pizzas. Using 220 instead of the buyer price 225 gives 3,000 and a 'loss' of 200 — which isn't offered, the exam's hint to recompute."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 0.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q295", "managerial-economics-end-term-2025-may-an-q329"],
+      "scenario": "PIZZA",
+      "q": "The loss in producer surplus due to incidence of tax is",
+      "opts": ["INR 565", "INR 845", "INR 775", "INR 695"],
+      "ans": 2,
+      "expl": "New PS = ½ × 75 × (210 − 60) = 5,625; loss = 6,400 − 5,625 = **775**. Decompose: ₹10 × 75 = 750 plus ½ × 10 × 5 = 25. Twice the consumers' 387.5 — exactly the slope ratio; using the buyer's 225 in PS would show a gain, impossible under a tax."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 0.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q296", "managerial-economics-end-term-2025-may-an-q330"],
+      "scenario": "PIZZA",
+      "q": "The total tax revenue is",
+      "opts": ["INR 1255", "INR 1075", "INR 1535", "INR 1125"],
+      "ans": 3,
+      "expl": "Revenue = t × post-tax quantity = 15 × 75 = **1,125**. The bait is 15 × 80 = 1,200 — the tax shrank its own base to 75, and 1,200 isn't even offered. Ledger: losses 387.5 + 775 = 1,162.5 exceed what the treasury collects — the overshoot is the deadweight loss, coming next."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 0.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q297", "managerial-economics-end-term-2025-may-an-q331"],
+      "scenario": "PIZZA",
+      "q": "Deadweight loss of tax is",
+      "opts": ["INR 48.5", "INR 37.5", "INR 89.5", "INR 68.5"],
+      "ans": 1,
+      "expl": "DWL = ½ × t × lost units = ½ × 15 × (80 − 75) = **37.5**. The base is the 5 pizzas that died, never the 75 alive (that error gives 562.5). Ledger certificate: 387.5 + 775 − 1,125 = 37.5 ✓ — the whole block closes to the paisa."
+    },
+    {
+      "t": "story",
+      "title": "Who really pays?",
+      "text": "The ₹15 was never going to split evenly — and the law had no say in it. Tax [[incidence]] is decided by steepness: the steeper curve belongs to the side that can't walk away, and the side that can't walk away eats more of the wedge.\n\nThe split reads straight off the slopes: each side bears its own slope over the sum of slopes. Pizza demand has slope 1, supply slope 2 — buyers eat ₹5, sellers ₹10, a 1:2 split fixed the moment the curves were drawn.\n\nOne last drill and the chapter is yours: cross, triangles, wedge, ledger, split."
+    },
+    {
+      "t": "classify",
+      "hint": "Read only the slopes. **Sort each market: who bears more of a per-unit tax?**",
+      "buckets": ["buyers bear more", "sellers bear more", "equal split"],
+      "items": [
+        { "txt": "demand slope 1, supply slope 3", "k": 1 },
+        { "txt": "demand slope 5, supply slope 1", "k": 0 },
+        { "txt": "demand slope 2, supply slope 2", "k": 2 },
+        { "txt": "supply perfectly flat (slope 0)", "k": 0 },
+        { "txt": "demand nearly vertical, supply gentle", "k": 0 }
+      ],
+      "expl": "Each side bears its own slope over the sum — the steeper (less responsive) side can't run, so it eats more. Flat supply pushes the ENTIRE tax onto buyers; near-vertical demand does the same. Pizza: demand 1, supply 2 → buyers ⅓, sellers ⅔."
+    },
+    {
+      "t": "compare",
+      "q": "The pizza market's ₹15 wedge. Compare —",
+      "a": "the buyers' share of the tax",
+      "b": "the sellers' share of the tax",
+      "ans": "<",
+      "expl": "₹5 versus ₹10: supply (slope 2) is steeper than demand (slope 1), so sellers absorb two-thirds. Check it on the prices: 225 − 220 = 5 above, 220 − 210 = 10 below — the split is a free sanity check on both price answers."
+    }
+  ]
+}

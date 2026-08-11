@@ -1,0 +1,93 @@
+---
+id: q1-l10-subgames-spe
+title: Subgames & SPE
+exam: Quiz-1
+week: 9
+order: 10
+marksPerSitting: 0.6
+recurs: "1/5"
+concept: game-theory-spe
+prereqs: []
+questionIds:
+  - managerial-economics-quiz-1-2024-may-q164
+  - managerial-economics-quiz-1-2024-may-q163
+glossary:
+  - term: extensive form
+    gloss: The game drawn as a tree, so you can see who moves first and who moves after.
+  - term: subgame
+    gloss: Any single decision point plus everything that can happen after it, treated as a game on its own.
+  - term: backward induction
+    gloss: Solve the last move first, then work upwards assuming everyone below plays their best move.
+  - term: subgame perfect equilibrium
+    gloss: A set of plans that is still the best play starting from every point in the tree, not just from the start.
+  - term: Nash equilibrium
+    gloss: Nobody can do better by changing their own plan while everyone else keeps theirs.
+  - term: non-credible threat
+    gloss: A threat you would never actually carry out, because doing so would hurt you. It should not scare anyone.
+---
+
+<Hook>
+A shopkeeper tells you he will burn the shop down before selling to you at a
+discount. You know he would never do it. So it changes nothing about what you offer.
+</Hook>
+
+<Idea>
+When players move one after another, you solve the game from the **last** move
+backwards. That is <T>backward induction</T>, and what survives it is a
+<T>subgame perfect equilibrium</T> — the equilibrium that throws out plans resting
+on a <T>non-credible threat</T>.
+</Idea>
+
+<Recipe title="Solve a sequential game">
+1. Draw the tree (<T>extensive form</T>) and write both players' payoffs at every
+   ending. If the stem only ranks outcomes, use ordinal numbers: 2 for best, 1 for
+   middle, 0 for worst, separately for each player.
+2. **Count the <T>subgame</T>s** if asked: one for every decision point that could
+   stand alone as its own game, *including the very start*. So
+   subgames = 1 (the whole game) + the number of later decision points.
+3. Go to the **last** decision point. Pick the mover's highest payoff there. Cross
+   out the other branch.
+4. Move up one level. The earlier player now compares only the branches that
+   survived. Pick their best.
+5. Report the surviving plan for **each** player, in order.
+</Recipe>
+
+<Worked qid="managerial-economics-quiz-1-2024-may-q164">
+Player 1 chooses E (enter) or N (not enter). If E, player 2 chooses A (accommodate)
+or F (fight). Turn the stated rankings into payoffs (player 1, player 2):
+
+- N → $(1, 2)$ — player 2's best outcome, player 1's middle one.
+- E then A → $(2, 1)$ — player 1's best outcome.
+- E then F → $(0, 0)$ — both players' worst outcome.
+
+**Last move first.** Player 2 only moves after E, and there compares $A \to 1$
+against $F \to 0$. So player 2 plays **A**.
+
+**Fold it back.** Player 1 now knows entering leads to A, worth 2, while staying out
+is worth 1. Since $2 > 1$, player 1 plays **E**.
+
+The subgame perfect equilibrium is **(E, A)**.
+
+The companion item `managerial-economics-quiz-1-2024-may-q163` asks how many
+subgames the tree in that paper has, and the verified answer is **3**. Apply step 2
+to read that backwards: 3 = the whole game + two later decision points. (The figure
+itself is missing from our source, so take the count as the rule applied, not as a
+tree we can show you.)
+</Worked>
+
+<Trap>
+The option **"(N, F)"** is not a careless mistake — it is a genuine
+<T>Nash equilibrium</T>. If player 2 has committed to fighting, staying out really
+is player 1's best reply, and player 2 never has to follow through. It dies only to
+subgame perfection: in the part of the tree after E, fighting gives player 2 its
+*worst* outcome, so "I will fight" is a threat nobody should believe. A student who
+learned Nash but never met SPE picks it, and the whole question exists to catch that.
+
+The option **"Both (N, F) and (E, A)"** catches the student who spots that both are
+Nash and stops there. Only one of them survives backward induction.
+
+Remember the direction: every subgame perfect equilibrium is a Nash equilibrium, but
+**not** every Nash equilibrium is subgame perfect.
+</Trap>
+
+<Practice />

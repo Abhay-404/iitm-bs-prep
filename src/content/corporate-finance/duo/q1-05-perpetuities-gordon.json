@@ -1,0 +1,350 @@
+{
+  "id": "cf-q1-perpetuities-gordon",
+  "title": "Pricing forever, one division",
+  "sub": "PV of dated flows · C/r · C₁/(r−g) · the clock · Gordon",
+  "marks": "40 marks · asked in all 4 sittings",
+  "glyph": "♾️",
+  "appearances": 10,
+  "terms": ["present value", "perpetuity", "growing perpetuity", "annuity", "Gordon model"],
+  "gloss": {
+    "present value": ["PRESENT VALUE (PV) — what a future cash flow is worth today", "Run compounding backwards: PV = CF/(1+r)ᵗ. Money's value depends on its date."],
+    "discount rate": ["DISCOUNT RATE (r) — the interest rate that shrinks future money to today", "The r in (1+r)ᵗ; also called cost of capital or required return. From L1's compounding equation FV = PV(1+r)ⁿ."],
+    "perpetuity": ["PERPETUITY — a fixed payment C every year, forever", "Worth C/r — and that value is dated one period BEFORE the first payment."],
+    "growing perpetuity": ["GROWING PERPETUITY — first payment C₁ next year, then growing at g forever", "Worth C₁/(r − g), valid only while r > g. C₁ is already next year's payment — never gross it up."],
+    "annuity": ["ANNUITY — a fixed payment for a FINITE number of years", "A perpetuity with its tail chopped off: PV = C × [1 − (1+r)⁻ⁿ]/r."],
+    "Gordon model": ["GORDON GROWTH MODEL — a stock priced as its growing dividend stream", "Intrinsic value P₀* = D₁/(r − g); compare with the market price to call BUY or SELL."],
+    "dividend yield": ["DIVIDEND YIELD — D₁/P₀, the cash slice of a stock's return", "Total return r = dividend yield + growth, so g = r − D₁/P₀."],
+    "intrinsic value": ["INTRINSIC VALUE — what the model says the asset is truly worth", "Worth more than it costs → underpriced → buy; worth less → overpriced → sell."]
+  },
+  "scenarios": {},
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a family trust promises ₹1,000 every year, forever. Infinite payments — is the promise worth an infinite amount today?",
+      "opts": ["Yes — it never stops paying", "No — it's worth a surprisingly finite sum"],
+      "ans": 1,
+      "expl": "Rupees arriving in 2090 are worth almost nothing today, and that shrinkage wins the race against infinity: the endless stream collapses to one finite division. This lesson prices infinity twice — as pensions and as stocks — for 40 marks spread across all four sittings."
+    },
+    {
+      "t": "story",
+      "title": "Money has a date",
+      "text": "L1 built the compounding machine: money grows forward by FV = PV(1+r)ⁿ. Run it BACKWARDS and you can price the future: a cash flow arriving in year t is worth CF/(1+r)ᵗ today — its [[present value]], shrunk by the [[discount rate]].\n\nTwo rules do all the work. The exponent is the cash flow's OWN date — year-6 money divides by (1+r)⁶ no matter where it sits in a list. And once every flow has been dragged to t = 0, plain addition is legal: PVs add because they all live at the same date. Raw future rupees never add — they live at different dates.\n\nEvery sitting opens with exactly this: a few dated cash flows, one rate, one sum."
+    },
+    {
+      "t": "worked",
+      "h": "Discount, then add",
+      "intro": "Fresh stream at r = 10%: **₹1,210** at the end of year 2 and **₹2,662** at the end of year 3.",
+      "graph": {
+        "nodes": [
+          { "id": "0", "x": 0, "y": 2, "h": "today" },
+          { "id": "1", "x": 1.3, "y": 2 },
+          { "id": "2", "x": 2.6, "y": 2, "h": "₹1,210" },
+          { "id": "3", "x": 3.9, "y": 2, "h": "₹2,662" }
+        ],
+        "edges": ["0-1", "1-2", "2-3"]
+      },
+      "steps": [
+        {
+          "prompt": "The year-2 rupees, dragged to today:",
+          "opts": ["1210 ÷ 1.1² = 1210 ÷ 1.21 = 1,000", "1210 ÷ 1.1 = 1,100"],
+          "ans": 0,
+          "reveal": "Two years of waiting → the exponent is 2. One division undoes two years of compounding."
+        },
+        {
+          "prompt": "The year-3 rupees:",
+          "opts": ["2662 ÷ 1.331 = 2,000", "2662 ÷ 1.21 = 2,200"],
+          "ans": 0,
+          "reveal": "1.1³ = 1.331. Each flow uses ITS OWN date as the exponent."
+        },
+        {
+          "prompt": "The stream's total value today:",
+          "opts": ["1,000 + 2,000 = 3,000", "1210 + 2662 = 3,872"],
+          "ans": 0,
+          "reveal": "PVs add — both numbers now live at t = 0. The raw flows (3,872) never add: they live at different dates."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student prices ₹4,400 arriving at the end of year 6 (r = 10%). **Tap the wrong step.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "the cash arrives at the end of year 6", "ok": false },
+        { "txt": "it is the 3rd flow in the list, so divide by 1.1³ = 1.331", "ok": true },
+        { "txt": "PV = 4,400 ÷ 1.331 ≈ 3,306", "ok": false }
+      ],
+      "expl": "Line 2 is the killer: the exponent is the YEAR OF ARRIVAL, never the list position — divide by 1.1⁶ = 1.771561, giving PV ≈ 2,484. Line 3's arithmetic is faithful; it just computes a wrong setup. Both 2024-Sep and 2025-Jan plant an under-discounted value of this family in their option lists — a number sitting between the true PV and the raw sum."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q275"],
+      "q": "An investment is expected to yield Rs **3,000** in three years, Rs **5,000** in 5 years, and Rs **7,000** in seven years. What is the present value of this investment if the constant rate of interest is **10%** annually? (Rounded off to the nearest integer)",
+      "opts": ["Rs 15000", "Rs 11598", "Rs 10000", "Rs 8951"],
+      "ans": 3,
+      "hints": ["**Exponents are the arrival years** — 3, 5 and 7, not 1, 2, 3"],
+      "expl": "3000/1.331 + 5000/1.61051 + 7000/1.9487171 = 2,253.94 + 3,104.61 + 3,592.11 = 8,950.66 → **Rs 8951** to the nearest rupee. 15,000 is the undiscounted sum; 11,598 is an under-discounted mismatch (too few periods somewhere — it sits between the true PV and the raw sum); 10,000 is a round decoy. Dates power the exponents: 3, 5, 7."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q113"],
+      "q": "An investment is expected to yield Rs **2,000** in two years, Rs **4,000** in 4 years, and Rs **6,000** in six years. If the constant rate of return is **10%** (compounded annually), what is the present value of this investment (rounded off to the nearest integer)?",
+      "opts": ["Rs 12,000", "Rs 8,196", "Rs 7,772", "Rs 6,000"],
+      "ans": 2,
+      "expl": "Same recipe, new digits: 2000/1.21 + 4000/1.4641 + 6000/1.771561 = 1,652.89 + 2,732.05 + 3,386.84 = **7,772**. 12,000 is the raw sum, 8,196 an under-discounted near-miss (too few periods somewhere), 6,000 just the biggest single flow. Watch the fade: the year-6 rupees contribute barely half their face value."
+    },
+    {
+      "t": "story",
+      "title": "Streams that never end",
+      "text": "What about a payment that repeats forever? Infinity collapses to one division: a level stream of C per year, first payment next year, is worth C/r — the [[perpetuity]]. At 10%, ₹100-forever is worth exactly ₹1,000, because far-future payments shrink geometrically and the whole series sums like a GP.\n\nIf the stream GROWS at g per year, only the gap fights the growth: PV = C₁/(r − g) — the [[growing perpetuity]], valid only while r > g.\n\nTwo conventions carry the marks. C₁ is already NEXT year's payment — never gross it up by (1+g). And g is SUBTRACTED from r: growth shrinks the divisor and swells the value, never the reverse."
+    },
+    {
+      "t": "compare",
+      "q": "₹660 arrives next year, r = 8%. Compare —",
+      "a": "PV if the payment stays level forever",
+      "b": "PV if it grows 2% a year forever",
+      "ans": "<",
+      "expl": "Level: 660/0.08 = 8,250. Growing: 660/(0.08 − 0.02) = 660/0.06 = 11,000. Growth shrinks the divisor, so the growing stream is worth MORE — pricing it with plain C/r is the exam's favourite underestimate."
+    },
+    {
+      "t": "build",
+      "hint": "The growing stream's divisor. **Complete the formula.**",
+      "pre": "PV = C₁ ÷",
+      "slots": 1,
+      "sep": " ",
+      "bank": ["(r − g)", "r", "g", "(r + g)"],
+      "ans": ["(r − g)"],
+      "render": "text",
+      "expl": "Divide by the GAP r − g, valid only when r > g. Dividing by r alone prices a frozen stream (too low); by g alone means nothing; (r + g) shrinks the value in the wrong direction. And C₁ is already next year's payment — the formula's output is automatically today's value."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q279"],
+      "q": "What is the present value of a cash flow stream that pays Rs **3,000** next year, grows at a rate of **3%** per year thereafter and faces a cost of capital of **9%** per year?",
+      "opts": ["Rs 100,000", "Rs 50,000", "Rs 33,333", "Rs 9,000"],
+      "ans": 1,
+      "expl": "C₁ = 3,000 is already next year's flow: PV = 3000/(0.09 − 0.03) = 3000/0.06 = **50,000**. 33,333 = 3000/0.09 froze the growth — the level-perpetuity slip; 100,000 divides by g alone. Multiple check: 1/0.06 ≈ 16.7 times the first payment."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q115"],
+      "q": "What is the present value of a perpetuity that pays Rs **800** next year, grows at a rate of **2%** per year thereafter and faces a cost of capital of **10%** per year?",
+      "opts": ["Rs 40,000", "Rs 10,000", "Rs 8,000", "Rs 4,000"],
+      "ans": 1,
+      "expl": "800/(0.10 − 0.02) = 800/0.08 = **10,000**. 8,000 forgets the growth (800/0.10), 40,000 divides by g (800/0.02), and 4,000 ADDS g to r. Same recipe as 2024-Sep, new digits — the divisor is always the gap."
+    },
+    {
+      "t": "story",
+      "title": "Read the clock on C/r",
+      "text": "One timing convention causes more wrong answers than any formula: C/r dates the value ONE period BEFORE the first payment. First payment next year → C/r is already today's value. First payment '10 years from today' → C/r lands at year 9, and you still owe nine years of discounting.\n\nThe same clock prices streams that END. An n-year [[annuity]] is a perpetuity with its tail chopped off: today's perpetuity minus the deferred tail that starts after year n. That one subtraction IS the annuity formula: PV = C × [1 − (1+r)⁻ⁿ]/r.\n\nThe 2026 paper weaponises the clock: double the cash, delay the start — which wins? Never compare raw amounts; compare dated values."
+    },
+    {
+      "t": "worked",
+      "h": "The clock check",
+      "intro": "Fresh deal: **₹550 forever**, first payment at the end of year 3; r = 10%.",
+      "graph": {
+        "nodes": [
+          { "id": "0", "x": 0, "y": 2, "h": "today" },
+          { "id": "1", "x": 1, "y": 2 },
+          { "id": "2", "x": 2, "y": 2, "h": "C/r lives HERE" },
+          { "id": "3", "x": 3, "y": 2, "h": "₹550 starts" },
+          { "id": "4", "x": 4, "y": 2, "h": "₹550…" }
+        ],
+        "edges": ["0-1", "1-2", "2-3", "3-4"]
+      },
+      "steps": [
+        {
+          "prompt": "550/0.10 = 5,500 — but AT WHICH DATE is that the value?",
+          "opts": ["t = 2, one period before the first payment", "t = 3, the day of the first payment"],
+          "ans": 0,
+          "reveal": "C/r always sits one step ahead of the cash — the formula assumes the first payment is one period away."
+        },
+        {
+          "prompt": "So the value today is:",
+          "opts": ["5,500 ÷ 1.1² = 5,500 ÷ 1.21 = 4,545.45", "5,500 ÷ 1.331 = 4,132.23"],
+          "ans": 0,
+          "reveal": "Discount exactly 2 years — the formula already ate the wait until the first payment. Discounting 3 double-counts a year."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Same ₹550-forever, r = 10%, two start dates. Compare —",
+      "a": "PV if payments start NEXT year",
+      "b": "PV if payments start at the end of year 3",
+      "ans": ">",
+      "expl": "Next-year start: 550/0.10 = 5,500 dated today. Year-3 start: 4,545.45 — the delay burns roughly ₹955. Deferral always costs at a positive rate, and doubling the cash does not automatically pay for it — the exam is about to test exactly that."
+    },
+    {
+      "t": "worked",
+      "h": "The perpetuity with an end",
+      "intro": "Fresh mini-annuity: **₹100** at the ends of years 1 and 2 only; r = 10%.",
+      "steps": [
+        {
+          "prompt": "Start from the infinite version: ₹100 forever from next year =",
+          "opts": ["100 ÷ 0.10 = 1,000 today", "100 × 2 = 200"],
+          "ans": 0,
+          "reveal": "The perpetuity is the raw material — worth 1,000 dated today."
+        },
+        {
+          "prompt": "The unwanted tail — ₹100 forever starting year 3 — is worth 1,000 at t = 2, i.e. today:",
+          "opts": ["1,000 ÷ 1.21 = 826.45", "1,000 ÷ 1.331 = 751.32"],
+          "ans": 0,
+          "reveal": "The clock rule again: C/r sits at t = 2 for a year-3 start; discount 2 years."
+        },
+        {
+          "prompt": "So the 2-year annuity is worth:",
+          "opts": ["1,000 − 826.45 = 173.55", "1,000 + 826.45 = 1,826.45"],
+          "ans": 0,
+          "reveal": "Whole perpetuity minus the deferred tail = just the years you keep."
+        },
+        {
+          "prompt": "Brute-force check — discount the two payments directly:",
+          "opts": ["100/1.1 + 100/1.21 = 90.91 + 82.64 = 173.55 ✓", "100 + 100 = 200"],
+          "ans": 0,
+          "reveal": "Identical. That subtraction, done in general, is the annuity factor [1 − (1+r)⁻ⁿ]/r."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "The n-year [[annuity]]'s multiplier. **Complete the formula.**",
+      "pre": "PV = C ×",
+      "slots": 1,
+      "sep": " ",
+      "bank": ["[1 − (1+r)⁻ⁿ] ÷ r", "[(1+r)ⁿ − 1] ÷ r", "n ÷ r", "1 ÷ (r − g)"],
+      "ans": ["[1 − (1+r)⁻ⁿ] ÷ r"],
+      "render": "text",
+      "expl": "The bracket is the perpetuity's 1/r times [1 − (1+r)⁻ⁿ] — the share left after the tail is chopped. [(1+r)ⁿ − 1]/r grows money FORWARD (a future-value factor); n/r skips discounting; 1/(r − g) belongs to the growing perpetuity."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q60"],
+      "q": "What is the present value of an annuity that pays Rs **1,000** for the next **25 years** (beginning next year) and faces a cost of capital of **5%**? (Nearest integer value)",
+      "opts": ["Rs 25,000", "Rs 18,394", "Rs 14,094", "Rs 12,500"],
+      "ans": 2,
+      "hints": ["1.05²⁵ = 3.386355 — build the factor [1 − 1/3.386355]/0.05"],
+      "expl": "Factor = [1 − 1/3.386355]/0.05 = 14.09394, so PV = **14,094**. Benchmark: ₹1,000 forever at 5% would be 20,000 — the 25-year slice keeps 70% of it and the deferred tail holds the rest (14,094 + 5,906 = 20,000 ✓). 25,000 is the raw sum; 18,394 claims 92% of the ₹20,000 perpetuity, but 25 years at 5% keeps only 70%; 12,500 is an arbitrary halving."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q10"],
+      "q": "Project A pays Rs **500** forever starting next year. Project B pays Rs **1,000** forever, starting **10 years from today**. If the interest rate is **10%**, which project has a higher Present Value (PV) today?",
+      "opts": ["Project A", "Project B", "Both have equal PV", "Cannot be determined"],
+      "ans": 0,
+      "hints": ["**C/r sits one period before** B's first payment — then discount that lump back"],
+      "expl": "A: 500/0.10 = 5,000. B: C/r dates one period early → 1000/0.10 = 10,000 at t = 9, then ÷1.1⁹ = 2.357948 → **4,241** — double the cash still loses, because nine years of waiting cost a factor of 2.36 > 2. Even under the t = 10 reading (3,855) the ranking holds. 'Cannot be determined' ignores that every input is on the page."
+    },
+    {
+      "t": "story",
+      "title": "A share is a dividend stream",
+      "text": "What is a share of stock actually worth? Its future dividends, priced like any stream. Next year's dividend D₁, growing at g forever, required return r: [[intrinsic value]] P₀* = D₁/(r − g). That is the [[Gordon model]] — a [[growing perpetuity]] wearing a suit.\n\nThe exam template: compute P₀*, compare with the market price. Model above market → underpriced → BUY; model below market → overpriced → SELL. Three sittings run this very stem — and the VERDICT flips with the numbers, so compute, never pattern-match.\n\nThe fourth sitting runs it backwards: r splits into the [[dividend yield]] D₁/P₀ plus growth, so when the paper asks for the growth rate, g = r − D₁/P₀."
+    },
+    {
+      "t": "worked",
+      "h": "Price a fresh stock",
+      "intro": "Fresh ticker: market price **₹320**, next year's dividend **₹21**, growth **4%**, required return **10%**.",
+      "steps": [
+        {
+          "prompt": "Intrinsic value:",
+          "opts": ["21 ÷ (0.10 − 0.04) = 21 ÷ 0.06 = 350", "21 × 1.04 ÷ 0.06 = 364"],
+          "ans": 0,
+          "reveal": "D₁ = 21 is ALREADY next year's dividend — grossing it up by (1+g) double-counts a year of growth."
+        },
+        {
+          "prompt": "Model 350 vs market 320 — the verdict:",
+          "opts": ["underpriced — it costs less than it is worth", "overpriced — the model came out higher"],
+          "ans": 0,
+          "reveal": "Model ABOVE market means the market is undercharging: underpriced. Underpriced → buy; overpriced → sell."
+        },
+        {
+          "prompt": "Second route — at ₹320 the implied return is 21/320 + 4% ≈",
+          "opts": ["10.6% — above the 10% you require", "6.6% — the yield alone"],
+          "ans": 0,
+          "reveal": "Return = dividend yield + growth. Rearranged, g = r − D₁/P₀ — the 2026 paper asks exactly that."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Fresh tickers, one division each. **Swipe each stock: buy or sell?**",
+      "buckets": ["underpriced → buy", "overpriced → sell"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "D₁ = 12, r − g = 5%, market price 250", "k": 1 },
+        { "txt": "D₁ = 9, r − g = 6%, market price 140", "k": 0 },
+        { "txt": "D₁ = 22, r − g = 8%, market price 290", "k": 1 },
+        { "txt": "D₁ = 13, r − g = 5%, market price 240", "k": 0 }
+      ],
+      "expl": "One division each: 240 < 250 sell; 150 > 140 buy; 275 < 290 sell; 260 > 240 buy. The verdict lives in the COMPARISON, not the template — the exam flips it between sittings with a single digit."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q282"],
+      "q": "The LIC stock is trading at Rs **400** today. LIC is expected to pay a dividend of Rs **30** per share next year. If the growth rate of the LIC dividend is **4%** every year and the appropriate rate of return is **10%** per year, then according to the Gordon growth model",
+      "opts": [
+        "The LIC stock is underpriced, and an investor should buy LIC shares.",
+        "The LIC stock is overpriced, and an investor should buy LIC shares.",
+        "The LIC stock is underpriced, and an investor should sell LIC shares.",
+        "The LIC stock is overpriced, and an investor should sell LIC shares."
+      ],
+      "ans": 0,
+      "expl": "P₀* = 30/(0.10 − 0.04) = **500** > 400 market → underpriced → BUY. Cross-check: implied return 30/400 + 4% = 11.5% beats the 10% required — attractive by either route. The two self-contradictory pairs (overpriced-buy, underpriced-sell) die before any arithmetic."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q117"],
+      "q": "The LIC stock is trading at Rs **800** today. LIC is expected to pay a dividend of Rs **50** per share next year. If the growth rate of the LIC dividend is **4%** every year and the appropriate rate of return is **10%** per year, then according to the Gordon growth model",
+      "opts": [
+        "The LIC stock is underpriced, and an investor should buy LIC shares.",
+        "The LIC stock is overpriced, and an investor should buy LIC shares.",
+        "The LIC stock is underpriced, and an investor should sell LIC shares.",
+        "The LIC stock is overpriced, and an investor should sell LIC shares."
+      ],
+      "ans": 0,
+      "expl": "50/0.06 = **833.33** > 800 → underpriced, BUY again. Forgetting to subtract g gives 50/0.10 = 500 < 800 and flips the verdict — the single most common slip on this template. Same words as 2024-Sep; the numbers, not the memory, must decide."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q50"],
+      "q": "The PVC stock is trading at Rs **300** today. PVC is expected to pay a dividend of Rs **20** per share next year. If the growth rate of the PVC dividend is **3%** every year and the appropriate rate of return is **10%** per year, then according to the Gordon growth model",
+      "opts": [
+        "The PVC stock is underpriced, and an investor should buy PVC shares.",
+        "The PVC stock is overpriced, and an investor should buy PVC shares.",
+        "The PVC stock is underpriced, and an investor should sell PVC shares.",
+        "The PVC stock is overpriced, and an investor should sell PVC shares."
+      ],
+      "ans": 3,
+      "expl": "20/(0.10 − 0.03) = 20/0.07 = **285.71** < 300 market → OVERPRICED → SELL. Two sittings said BUY; this one flips on the same template — exactly why pattern-matching dies here. Underpriced-sell and overpriced-buy stay self-contradictory whatever the numbers."
+    },
+    {
+      "t": "build",
+      "hint": "The [[Gordon model]], run backwards for growth. **Complete it.**",
+      "pre": "g = r −",
+      "slots": 1,
+      "sep": " ",
+      "bank": ["D₁ ÷ P₀", "P₀ ÷ D₁", "D₁ × g", "r ÷ 2"],
+      "ans": ["D₁ ÷ P₀"],
+      "render": "text",
+      "expl": "The [[dividend yield]] D₁/P₀ is the slice of return paid in cash; growth is whatever remains of r. Fresh check: r = 13%, D₁ = 8, P₀ = 200 → yield 4% → g = 9%. P₀/D₁ is the price MULTIPLE, not a rate — mixing them up hands back nonsense percentages."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q5"],
+      "q": "A company's stock is currently trading at Rs **500**. It is expected to pay a dividend of Rs **25** next year. If the required rate of return is **12%** and the dividend is expected to grow at a constant rate, what is the implied growth rate according to the Gordon Growth Model?",
+      "opts": ["5%", "6%", "7%", "8%"],
+      "ans": 2,
+      "expl": "g = r − D₁/P₀ = 12% − 25/500 = 12% − 5% = **7%**. 5% is the dividend yield itself — the other half of the return split. Verify by plugging back: 25/(0.12 − 0.07) = 500 ✓, the quoted price exactly; 6% and 8% give 416.67 and 625 instead."
+    }
+  ]
+}

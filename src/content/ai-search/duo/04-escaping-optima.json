@@ -1,0 +1,234 @@
+{
+  "id": "ai-q1-escaping-optima",
+  "title": "Stuck on a hill: now what?",
+  "sub": "restarts · annealing · tour counting · CNF",
+  "marks": "~2.7 marks/sitting · asked in 3 of 6 papers",
+  "glyph": "🌡️",
+  "appearances": 8,
+  "terms": ["iterated hill climbing", "tabu search", "simulated annealing", "temperature", "sigmoid", "perturbation", "CNF", "2-city exchange", "3-edge exchange"],
+  "gloss": {
+    "hill climbing": ["HILL CLIMBING — move to the best neighbour while it improves", "Keep stepping to the best next option; the moment nothing is better, stop. That stop is the whole problem."],
+    "local minima": ["LOCAL MINIMA — better than every neighbour, yet not the global best", "Bottoms of small dips where improve-only search gets stuck; for maximisation the mirror is a small peak."],
+    "iterated hill climbing": ["ITERATED HILL CLIMBING — hill climbing rerun from many random starts, keep the best", "Got stuck? Teleport to a random new start and climb again; after N tries return the best summit found."],
+    "tabu search": ["TABU SEARCH — always move to the best neighbour, even a worse one; recent states are banned", "Keeps a short 'just visited' blacklist so it can step downhill without sliding straight back."],
+    "simulated annealing": ["SIMULATED ANNEALING (SA) — accept good moves always; bad moves with probability e^(−|ΔE|/T)", "Starts hot and reckless to roam, cools into a strict climber."],
+    "temperature": ["TEMPERATURE (T) — the knob controlling how often bad moves get accepted", "High T = adventurous, T near 0 = strict; SA lowers it gradually on a schedule."],
+    "sigmoid": ["SIGMOID RULE — accept ANY randomly picked move with P = 1/(1+e^(−ΔE/T))", "One S-shaped formula gambles on every move, good or bad — unlike SA, which never gambles on good ones."],
+    "ΔE": ["ΔE (delta E) — eval(new) − eval(current)", "The score change a move would cause; for maximisation, positive ΔE means the new node is better."],
+    "perturbation": ["PERTURBATION — a small edit to ONE existing solution, producing a neighbour", "Nudge the current tour a little; never rebuilds it, never needs a second tour."],
+    "constructive": ["CONSTRUCTIVE HEURISTIC — builds a solution from scratch, piece by piece", "Starts with nothing, assembles one full tour, then stops — it never walks a landscape."],
+    "MoveGen": ["MoveGen — the neighbours function of local search", "Feed it the current solution; it returns every solution one small edit away."],
+    "TSP": ["TSP — Travelling Salesman Problem", "Visit every city exactly once and return home, keeping the round trip as short as possible."],
+    "tour": ["TOUR — a closed round-trip visiting every city exactly once", "One loop; rotations and reversals of the same loop are the SAME tour."],
+    "2-city exchange": ["2-CITY EXCHANGE — swap the positions of two cities in the tour sequence", "Pick two cities and trade their seats; the tour changes, everything else stays."],
+    "3-edge exchange": ["3-EDGE EXCHANGE — cut 3 edges of the tour, reconnect the 3 segments a new way", "Snip the loop in three places and re-stitch it into a different loop."],
+    "SAT": ["SAT (satisfiability) — find true/false values that make a logic formula true", "Local search's other playground: flip one variable at a time, climbing toward more satisfied clauses."],
+    "CNF": ["CNF (Conjunctive Normal Form) — an AND of OR-clauses", "∧ only on the outside, ∨ only inside, ¬ only on letters."],
+    "DNF": ["DNF (Disjunctive Normal Form) — an OR of AND-terms; CNF's mirror image", "∨ outside, ∧ inside — looks like CNF with the symbols swapped."],
+    "clause": ["CLAUSE — literals joined only by ∨; a single literal counts as a clause", "One OR-group, like (A ∨ ¬B) — or even just (¬D) alone."],
+    "literal": ["LITERAL — a variable or its negation", "A or ¬A, nothing fancier — no brackets, no ∧, no ∨."]
+  },
+  "scenarios": {},
+  "slides": [
+    {
+      "t": "guess",
+      "q": "[[hill climbing]] just died on a small peak: every neighbour looks worse, answer NIL. Gut call: can stepping DOWNHILL on purpose ever be the smart move?",
+      "opts": ["Never — only ever climb", "Yes — down now can mean higher later"],
+      "ans": 1,
+      "expl": "Every escape trick in this lesson — random restarts, [[tabu search]]'s banned list, [[simulated annealing]]'s hot phase — works by sometimes moving AWAY from a small peak. Climbing-only is exactly what got stuck."
+    },
+    {
+      "t": "taps",
+      "hint": "A trekker is stuck on a small peak — every step looks worse. **Tap every tactic that could reach a higher peak.**",
+      "items": [
+        { "txt": "🚁 helicopter-drop somewhere random, climb again", "ok": true },
+        { "txt": "🎲 sometimes step downhill on purpose", "ok": true },
+        { "txt": "📝 note recent spots, refuse to revisit them", "ok": true },
+        { "txt": "🧗 keep taking the best upward step", "ok": false }
+      ],
+      "expl": "The best-upward-step is the trap — that is plain [[hill climbing]], the very habit that got stuck. Random re-drops are [[iterated hill climbing]], deliberate downhill steps are [[simulated annealing]], and the no-revisit notebook is [[tabu search]]."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q17"],
+      "q": "Which of the following algorithms are designed to escape [[local minima]]?",
+      "opts": ["Hill Climbing", "Iterated Hill Climbing", "Nearest Neighbour Heuristic for TSP", "Tabu Search"],
+      "ans": [1, 3],
+      "expl": "Restart-and-reclimb is [[iterated hill climbing]]; the no-revisit memory is [[tabu search]] — both engineered escapes. Plain Hill Climbing, one word away, IS the trap: it halts at the first peak. Nearest Neighbour is [[constructive]] — it builds one tour and never walks a landscape, so it has nothing to escape. Partial marking: each wrong tick costs."
+    },
+    {
+      "t": "worked",
+      "h": "The sigmoid thermostat",
+      "intro": "'Sometimes step downhill' needs a dial — Stochastic Hill Climbing accepts a randomly picked move with $P = 1/(1+e^{-\\Delta E/T})$, the [[temperature]] T setting the gamble. Feed it clean numbers: [[ΔE]] = +2 for a good move, −2 for a bad one.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Icy: T = 0.01, good move (+2). $-\\Delta E/T = -200$ and $e^{-200} \\approx 0$, so P →",
+          "opts": ["1/(1+0) = 1 — near-certain", "1/(1+1) = 0.5 — coin flip"],
+          "ans": 0,
+          "reveal": "Cold makes good moves near-certain."
+        },
+        {
+          "prompt": "Still icy, bad move (−2). $-\\Delta E/T = +200$ and $e^{200}$ is huge, so P →",
+          "opts": ["1/(1+huge) ≈ 0 — near-impossible", "≈ 0.5 — coin flip"],
+          "ans": 0,
+          "reveal": "T→0: good → 1, bad → 0 — the [[sigmoid]] freezes into greedy climbing."
+        },
+        {
+          "prompt": "Blazing: T = 1000, ANY move. $\\Delta E/T \\approx 0$, so P →",
+          "opts": ["1/(1+e^0) = 0.5 — every move a coin flip", "1 for good, 0 for bad"],
+          "ans": 0,
+          "reveal": "T→∞ ignores quality entirely — a pure random walk at 0.5."
+        }
+      ]
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q18"],
+      "q": "Stochastic Hill Climbing moves from N to a randomly selected neighbour x with probability $P = 1/(1+e^{-\\Delta E/T})$, where T ≥ 0 is the [[temperature]] and [[ΔE]] = eval(x) − eval(N) (maximisation: positive ΔE means x is better). Select the correct statement(s).",
+      "opts": [
+        "When T tends to INF, the probability of choosing good moves increases.",
+        "When T tends to INF, the probability of choosing bad moves decreases.",
+        "When T tends to 0, the probability of choosing good moves increases.",
+        "When T tends to 0, the probability of choosing bad moves decreases."
+      ],
+      "ans": [2, 3],
+      "expl": "You just froze this thermostat: T→0 sends good moves to P ≈ 1 and bad moves to P ≈ 0. The two T→INF options are mirror bait — heat squashes EVERY move to a 0.5 coin flip, so good moves fall and bad moves rise. Partial marking: ticking a T→INF twin costs real marks."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two acceptance rules. One NEVER gambles on a good move — takes it with certainty at any T. **Tap that rule.**",
+      "a": { "txt": "🌡️ [[simulated annealing]]: good move → always accept; bad move → accept with $e^{-|\\Delta E|/T}$", "ok": true },
+      "b": { "txt": "📈 [[sigmoid]] rule: EVERY move accepted with $1/(1+e^{-\\Delta E/T})$", "ok": false },
+      "expl": "SA only rolls dice on BAD moves; the sigmoid gambles on everything. At T = 0 both freeze into [[hill climbing]] — accept only if better. At T → ∞, SA accepts everything: a random walk. Swapping those two limits is the exam's favourite bait."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q21"],
+      "q": "In the [[simulated annealing]] schedule, if the [[temperature]] parameter T drops to absolute zero very early in the search, the algorithm will move from the current node N to a random neighbour X __________ .",
+      "opts": ["only if N is better than X", "only if X is better than N", "unconditionally (resulting in a random walk)"],
+      "ans": 1,
+      "expl": "Frozen SA = [[hill climbing]]: $e^{-|\\Delta E|/T} \\to 0$ kills every worsening move, and better moves were always accepted anyway. 'Unconditionally (random walk)' is the T → ∞ limit — the swapped-limits bait you just sorted. 'Only if N is better' inverts the test: it would accept only worse moves."
+    },
+    {
+      "t": "classify",
+      "hint": "Every climber needs a [[MoveGen]]. [[TSP]] toolbox sort — one test per tool: **how many complete tours does it need as input?**",
+      "buckets": ["edits ONE tour", "builds from NOTHING", "needs TWO parents"],
+      "items": [
+        { "txt": "🔁 [[2-city exchange]] — swap two cities' seats", "k": 0 },
+        { "txt": "🏙️ Nearest Neighbour — hop to nearest unvisited city", "k": 1 },
+        { "txt": "✂️ [[3-edge exchange]] — cut 3 edges, re-stitch the loop", "k": 0 },
+        { "txt": "🧬 single-point crossover — splice two tours together", "k": 2 },
+        { "txt": "💰 Greedy — keep adding the cheapest legal edge", "k": 1 }
+      ],
+      "expl": "One-tour editors are [[perturbation]] operators — the [[MoveGen]] of local search. Build-from-nothing tools are [[constructive]]. Crossover is the planted stranger: it splices TWO parent tours, so it is genetic-algorithm recombination, not a perturbation — a perturbation edits exactly one."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q18"],
+      "q": "Perturbation method(s) used for [[TSP]] tour creation is/are __________ .",
+      "opts": ["2-city exchange operator", "3-edge exchange operator", "single-point crossover operator", "Nearest Neighbour Heuristic"],
+      "ans": [0, 1],
+      "expl": "Your sort exactly: the two exchanges edit one existing tour — [[perturbation]]. Nearest Neighbour is [[constructive]], and single-point crossover needs two parents. Partial marking: ticking crossover 'because it changes tours' is the classic overreach."
+    },
+    {
+      "t": "worked",
+      "h": "Count tours without listing",
+      "intro": "Your two exchange tools walk the space of [[tour]]s — so how many distinct tours can **5** cities A–E even form? Decide what NOT to double-count.",
+      "steps": [
+        {
+          "prompt": "A-B-C-D-E-A vs B-C-D-E-A-B are —",
+          "opts": ["one tour — same loop, rotated", "two different tours"],
+          "ans": 0,
+          "reveal": "Fix one start city; only the other (N−1)! orderings can differ."
+        },
+        {
+          "prompt": "A-B-C-D-E-A vs A-E-D-C-B-A are —",
+          "opts": ["one tour — same loop, reversed", "two different tours"],
+          "ans": 0,
+          "reveal": "Same edges in both directions — divide by 2. Distinct tours = (N−1)!/2."
+        },
+        {
+          "prompt": "So 5 cities give —",
+          "opts": ["(5−1)!/2 = 24/2 = 12", "5!/2 = 120/2 = 60"],
+          "ans": 0,
+          "reveal": "N! would count every rotation; the formula is always (N−1)!/2."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q19"],
+      "q": "What is the total number of [[tour]]s possible for **4** cities?",
+      "ans": 3,
+      "expl": "(4−1)!/2 = 6/2 = **3**. Answering **6** forgets the ÷2 for reversals, 24 counts every rotation, and 12 halves 4! but forgets to fix the start."
+    },
+    {
+      "t": "compare",
+      "q": "For one **4-city** [[tour]]:",
+      "a": "2-city swaps you can perform — C(4,2)",
+      "b": "distinct neighbour tours those swaps produce",
+      "ans": ">",
+      "expl": "C(4,2) = 6 swaps, but only **3** tours exist at all — you just computed (4−1)!/2 — so at most 2 can be neighbours. Swapping the two opposite cities of a 4-loop redraws the SAME loop: operations ≠ unique results."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q20"],
+      "q": "Given a **4**-city tour as input, how many unique tours (unique neighbours) will be generated by a [[MoveGen]] using the [[2-city exchange]] operator?",
+      "ans": 2,
+      "expl": "Only 3 tours exist and the six swaps reach both of the others: 3 − 1 = **2**. **6** = C(4,2) counts swap operations, not unique tours — the stem saying 'unique' twice is the tell. Same collapse you judged one slide ago."
+    },
+    {
+      "t": "order",
+      "hint": "The [[3-edge exchange]]'s turn. **Arrange its child-tour count**, first step on top.",
+      "items": [
+        "✂️ Cut 3 edges — the tour falls apart into 3 segments",
+        "🔄 Re-loop the segments: 2 cyclic orders × 2³ flips ÷ 2 = 8 tours",
+        "➖ Drop the original tour: 8 − 1 = 7",
+        "🕵️ Drop the 3 single-flips that re-use a cut edge (2-opt in disguise): 7 − 3 = 4"
+      ],
+      "expl": "Stopping at **7** is the exam's favourite — pure combinatorics, before checking which re-loops actually replace all three cut edges. Three of the seven put one original edge straight back, so a true [[3-edge exchange]] has **4** children."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q133"],
+      "q": "For the case of [[3-edge exchange]], how many child tours are possible? (Assume that no pair of edges from the selected **3** edges share any city in common.)",
+      "ans": 4,
+      "expl": "8 re-loops − 1 original − 3 two-opt impostors = **4** — the recipe you just ordered. **7** is the trap: it keeps the three re-loops that quietly restore a cut edge."
+    },
+    {
+      "t": "taps",
+      "hint": "[[TSP]] isn't the only landscape — [[SAT]] search climbs on logic formulas. **Tap every formula already in [[CNF]].**",
+      "items": [
+        { "txt": "(P ∨ Q) ∧ (¬Q ∨ R)", "ok": true },
+        { "txt": "(P ∧ Q) ∨ (¬Q ∧ R)", "ok": false },
+        { "txt": "P ∧ ¬Q ∧ R", "ok": true },
+        { "txt": "P ∨ ¬Q ∨ R", "ok": true },
+        { "txt": "P ∨ (Q ∧ R)", "ok": false }
+      ],
+      "expl": "CNF = AND of OR-clauses: ∧ outside, ∨ inside, ¬ only on letters. P ∧ ¬Q ∧ R is three unit [[clause]]s — one [[literal]] each — joined by ∧, and P ∨ ¬Q ∨ R is ONE big clause: both are legal [[CNF]], the two shapes students wrongly reject. (P ∧ Q) ∨ (¬Q ∧ R) is the mirror image, [[DNF]] — an ∨ on the outside kills CNF, as does any ∧ hiding inside a ∨."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q17"],
+      "q": "Select the formulas that are in Conjunctive Normal Form ([[CNF]]).",
+      "opts": [
+        "(A ∧ B) ∨ (¬B ∧ C) ∨ (¬D)",
+        "(A ∨ B) ∧ (¬B ∨ C) ∧ (¬D)",
+        "A ∧ B ∧ ¬C ∧ D",
+        "A ∨ B ∨ ¬C ∨ D",
+        "A ∨ (B ∧ (¬C ∨ ¬D))"
+      ],
+      "ans": [1, 2, 3],
+      "expl": "The three shapes you just tapped, in exam clothes: an AND-of-ORs, an all-∧ chain of unit clauses, and one bare ∨ chain — all [[CNF]]. The ∨-of-∧s option is the [[DNF]] mirror; the nested one hides an ∧ inside an ∨. Partial marking: rejecting the two bare chains is where the marks leak."
+    }
+  ]
+}

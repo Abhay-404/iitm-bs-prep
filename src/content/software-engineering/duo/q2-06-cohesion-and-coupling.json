@@ -1,0 +1,237 @@
+{
+  "id": "se-q2-cohesion-and-coupling",
+  "title": "One job inside, no strings outside",
+  "sub": "cohesion ladder · coupling ladder · high cohesion, low coupling",
+  "marks": "6 marks/sitting · asked in all 5 papers",
+  "glyph": "🧩",
+  "appearances": 7,
+  "terms": ["module", "cohesion", "coupling", "procedural cohesion", "communicational cohesion", "sequential cohesion", "content coupling", "common coupling", "control coupling", "data coupling"],
+  "gloss": {
+    "module": ["MODULE — one named box of code (a file, class or function group) doing one piece of the job", "Like one shop in a mall — its own name, its own counter."],
+    "cohesion": ["COHESION — how strongly the parts INSIDE one module belong together. Want it HIGH.", "Does this one box do one job, or is it a junk drawer?"],
+    "coupling": ["COUPLING — how much modules depend on EACH OTHER. Want it LOW.", "If I edit this box, how many other boxes feel it?"],
+    "procedural cohesion": ["PROCEDURAL COHESION — distinct, loosely related tasks grouped only because they run in a fixed order", "The glue is the running order — nothing else."],
+    "communicational cohesion": ["COMMUNICATIONAL COHESION — different operations that all work on the SAME data structure", "Many hands, one shared notebook."],
+    "sequential cohesion": ["SEQUENTIAL COHESION — a chain where the output of one step is the input of the next", "An assembly line: each step feeds the next."],
+    "functional cohesion": ["FUNCTIONAL COHESION — every part serves ONE single well-defined task. The best level.", "One box, one job, one verb — like computeSquareRoot."],
+    "temporal cohesion": ["TEMPORAL COHESION — parts grouped only because they run at the same TIME (everything at startup)", "Together because of the clock, not the job."],
+    "content coupling": ["CONTENT COUPLING — one module reads or writes another module's INTERNALS. The worst level.", "Reaching into someone else's drawer and rearranging it."],
+    "common coupling": ["COMMON COUPLING — several modules read/write the same GLOBAL data (a shared database counts)", "Everyone scribbles on one shared whiteboard."],
+    "control coupling": ["CONTROL COUPLING — a passed flag tells the callee WHICH internal branch to run", "The argument is an order, not an ingredient."],
+    "data coupling": ["DATA COUPLING — modules pass only the simple data items actually needed. The best level.", "Hand over just the ingredient, nothing else."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Two report cards",
+      "text": "Big programs are split into [[module]]s — named boxes of code, each doing a piece of the job. Any split can be graded, and software engineers grade it on two independent axes.\n\nLook INSIDE one box: do its parts belong together, or is it a junk drawer? That is [[cohesion]] — you want it HIGH.\n\nNow look BETWEEN boxes: how tangled are they? If editing one module makes others fail, they depend on each other too much. That is [[coupling]] — you want it LOW.\n\nThe whole chapter is one slogan — **high cohesion, low coupling** — plus two ladders that say exactly how high and how low. First, learn to tell the axes apart."
+    },
+    {
+      "t": "taps",
+      "hint": "A code review left five remarks. **Tap every remark about connections BETWEEN modules.**",
+      "items": [
+        { "txt": "🧾 `Billing` also resizes images and emails birthday wishes", "ok": false },
+        { "txt": "🔌 `Login` reads a variable declared inside `Payments`", "ok": true },
+        { "txt": "🗃️ `utils.py` holds 40 functions with nothing in common", "ok": false },
+        { "txt": "📢 every module reads and writes one global `config` list", "ok": true },
+        { "txt": "🔀 `Search` mixes ranking logic with printer-driver code", "ok": false }
+      ],
+      "expl": "Between boxes = [[coupling]]: reading another module's insides, or everyone sharing one global. Inside one box = [[cohesion]]: a module hoarding unrelated jobs. Same review, two different axes — the exam grades them separately."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two sick projects. **Tap the one whose disease is coupling.**",
+      "a": { "txt": "🧯 Project A: `ReportModule` formats reports, backs up files and pings Slack", "ok": false },
+      "b": { "txt": "💥 Project B: one edit in `TaxModule` broke `Payroll`, `Invoice` and `Audit`", "ok": true },
+      "expl": "Project B is the ripple effect — a local edit causing non-local damage is the textbook symptom of high [[coupling]]. Project A's module does three unrelated jobs: that is LOW [[cohesion]], a within-module disease. The exam loves swapping these two words."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q14"],
+      "q": "A developer changes code in **one** module, and **multiple** other modules start failing due to dependencies. Which issue does this illustrate?",
+      "opts": ["Poor data cohesion", "High coupling", "High cohesion", "Good modular design"],
+      "ans": 1,
+      "expl": "One edit, many failures — the ripple effect — is the definition of high [[coupling]]. 'Poor data cohesion' is not a real term, and high [[cohesion]] is a GOOD property, planted for word-confusers. Cohesion lives within a module; breakage BETWEEN modules always points at coupling."
+    },
+    {
+      "t": "story",
+      "title": "A ladder with seven rungs",
+      "text": "Saying 'high cohesion' isn't enough — the exam asks HOW high. Textbooks rank cohesion on a seven-rung ladder, worst to best:\n\ncoincidental < logical < temporal < procedural < communicational < sequential < functional.\n\nYou never memorise essays about each rung. Every exam stem hands you one deciding clause. Parts glued only by **the order they run in** → [[procedural cohesion]]. Different operations all touching **one shared data structure** → [[communicational cohesion]]. Each step's **output feeding the next step's input** → [[sequential cohesion]]. One single well-defined job → [[functional cohesion]], the top rung.\n\nFind the clause, name the rung.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 3, "h": "coincidental" },
+          { "id": "2", "x": 1, "y": 2.5, "h": "logical" },
+          { "id": "3", "x": 2, "y": 2, "h": "temporal" },
+          { "id": "4", "x": 3, "y": 1.5, "h": "procedural" },
+          { "id": "5", "x": 4, "y": 1, "h": "communicational" },
+          { "id": "6", "x": 5, "y": 0.5, "h": "sequential" },
+          { "id": "7", "x": 6, "y": 0, "h": "functional" }
+        ],
+        "edges": ["1>2", "2>3", "3>4", "4>5", "5>6", "6>7"],
+        "goal": "7"
+      }
+    },
+    {
+      "t": "chunks",
+      "hint": "A module's description. **Tap the clause that fixes its cohesion level.**",
+      "pre": "TicketCounter module:",
+      "multi": false,
+      "chunks": [
+        { "txt": "sellTicket(), refund(), dailyTally() —", "ok": false },
+        { "txt": "three distinct, loosely related jobs,", "ok": false },
+        { "txt": "always executed one after the other", "ok": true }
+      ],
+      "expl": "'One after the other' — order is the only glue, and order-as-glue is [[procedural cohesion]]. 'Distinct, loosely related' rules out the higher rungs but names no rung by itself. Exam stems plant the deciding clause verbatim — hunt it."
+    },
+    {
+      "t": "classify",
+      "hint": "Name the rung. **Ask: what glues the parts — order, shared data, or an output chain?**",
+      "buckets": ["procedural", "communicational", "sequential"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🏪 closeSale(): updateLedger(), printReceipt(), reorderCheck() — unrelated jobs, fixed running order", "k": 0 },
+        { "txt": "📒 `Wallet`: addMoney(), spend(), showBalance() — all read and write one balance record", "k": 1 },
+        { "txt": "🚿 rawWater → filter() → purify() → bottle(), each step feeds the next", "k": 2 },
+        { "txt": "🧾 four functions that each edit the same invoice table", "k": 1 },
+        { "txt": "🍜 order → cook → pack → deliver, every stage consumes the previous stage's output, one meal delivered", "k": 2 },
+        { "txt": "🧹 nightly job: archiveLogs(), then emailSummary(), then rebuildIndex() — different purposes, must run in this sequence", "k": 0 }
+      ],
+      "expl": "The glue decides: order alone → procedural, one shared data structure → communicational, output-feeds-input → sequential. The meal chain's 'one meal delivered' whispered functional — but the output chain is the marker, and that exact trap returns in a real paper below. Running 'in sequence' WITHOUT data flowing between steps stays procedural."
+    },
+    {
+      "t": "contrast",
+      "hint": "Both serve one main goal. **Tap the one with sequential cohesion.**",
+      "a": { "txt": "🎯 `computeGST()` — one module, one well-defined calculation, describable by a single verb", "ok": false },
+      "b": { "txt": "⛓️ scan() → parse() → format() → save(), each output becoming the next input", "ok": true },
+      "expl": "'One main goal' is true of BOTH — it never separates [[sequential cohesion]] from [[functional cohesion]]. The separator is the chain: distinct steps whose outputs feed the next step → sequential. One indivisible task named by one verb → functional, the top rung."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q47"],
+      "q": "An online store's inventory module holds `UpdateStock()`, `GenerateInventoryReport()` and `SendLowStockNotification()`. The three functions are **loosely related in purpose** — several distinct tasks — but they are **executed one after the other**. Which type of cohesion does the module have?",
+      "opts": ["Coincidental cohesion", "Procedural cohesion", "Communicational cohesion", "Sequential Cohesion"],
+      "ans": 1,
+      "expl": "'Executed one after the other', purposes loosely related — order is the glue → [[procedural cohesion]]. Not coincidental: running in one procedure IS a relationship. Not sequential: nothing says the report consumes the stock update's output. Not communicational: the stem stresses distinct purposes, never a shared data structure."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q9"],
+      "q": "A module `Deque` maintains a **doubly linked list** and has these functions: `push_back(e)` — add element at the back; `push_front(e)` — add at the front; `pop_back()` — remove from the back; `pop_front()` — remove from the front. Identify the type of cohesion of module `Deque`.",
+      "opts": ["Sequential cohesion", "Communicational cohesion", "Procedural cohesion", "Coincidental cohesion"],
+      "ans": 1,
+      "hints": ["What do all four functions share?", "**One doubly linked list** — different operations, one data structure."],
+      "expl": "Four different operations, one shared doubly linked list → [[communicational cohesion]]. No pipeline exists (push_front never feeds pop_back), killing sequential; no fixed running order, killing procedural. A purist would call a clean data type like this functional — but functional is NOT offered, so take the best rung on the list. Always classify relative to the options given."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q15"],
+      "q": "A module performs a sequence of operations where **each step depends on the previous one**, but all steps contribute to **one main goal**. This is an example of:",
+      "opts": ["Functional cohesion", "Sequential cohesion", "Coincidental cohesion", "Temporal cohesion"],
+      "ans": 1,
+      "hints": ["'One main goal' fits two rungs — it cannot decide.", "**Each step depends on the previous one** — which rung is that chain?"],
+      "expl": "'Each step depends on the previous one' is the output-feeds-input chain → [[sequential cohesion]]. 'One main goal' is the functional bait you already dodged — a chain of distinct steps is not one indivisible task. [[temporal cohesion]] would need parts sharing only a moment in time, like everything inside an initialise() routine."
+    },
+    {
+      "t": "story",
+      "title": "Six flavours of tangled",
+      "text": "Coupling has a ladder too — six rungs, worst to best:\n\ncontent > common > external > control > stamp > data.\n\nAgain one clause decides. A module reaching into another's **internals** — editing its private variables — is [[content coupling]], the worst: no interface, no safety. Several modules sharing **one global store** (a shared database counts) is [[common coupling]]. A passed **flag that picks the callee's branch** is [[control coupling]] — the argument is an order, not an ingredient. Passing **just the simple data needed** is [[data coupling]], the best you can do while still talking.\n\nSpot the clause, name the rung — then we grade both axes on one stem, the exam's favourite ambush.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 2.5, "h": "content" },
+          { "id": "2", "x": 1, "y": 2, "h": "common" },
+          { "id": "3", "x": 2, "y": 1.5, "h": "external" },
+          { "id": "4", "x": 3, "y": 1, "h": "control" },
+          { "id": "5", "x": 4, "y": 0.5, "h": "stamp" },
+          { "id": "6", "x": 5, "y": 0, "h": "data" }
+        ],
+        "edges": ["1>2", "2>3", "3>4", "4>5", "5>6"],
+        "goal": "6"
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "Two ways `Billing` can use `Accounts`. **Tap the content coupling.**",
+      "a": { "txt": "📮 calls `Accounts.getBalance(custID)` and uses the returned number", "ok": false },
+      "b": { "txt": "🧨 writes a new value straight into `Accounts`' private `balance` variable", "ok": true },
+      "expl": "Editing another module's private insides is [[content coupling]] — the worst rung, because any refactor of `Accounts` silently breaks `Billing`. The other card passes one needed value through a public door: [[data coupling]], the best rung. Internals versus interface is the whole test."
+    },
+    {
+      "t": "classify",
+      "hint": "Name the coupling. **Ask: internals touched, global shared, or a flag steering the callee?**",
+      "buckets": ["content", "common", "control"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🕳️ `Cart` increments a counter declared inside `Stock`", "k": 0 },
+        { "txt": "🗄️ `Orders`, `Refunds` and `Reports` all read and write one global `sales` table", "k": 1 },
+        { "txt": "🚦 caller passes `mode = 2`; the callee's if-else picks archive / delete / restore by it", "k": 2 },
+        { "txt": "🪝 `Playlist` jumps into the middle of `Player`'s code to reuse ten lines", "k": 0 },
+        { "txt": "🚩 `Checkout` passes an `action` value that chooses which branch `Shipping` runs", "k": 2 },
+        { "txt": "🌐 every module reads and updates one shared global `session` object", "k": 1 }
+      ],
+      "expl": "Touching another module's insides — its variables or its code — is [[content coupling]]; one shared global store is [[common coupling]]; a passed value that picks the callee's branch is [[control coupling]]. Watch the `action` item: it LOOKS like an ordinary argument, but its job is steering, not being processed. Role decides, never syntax."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q13"],
+      "q": "Module `M1` directly modifies variables **inside** module `M2` by referencing its **internal implementation**. What is this type of coupling?",
+      "opts": ["Data coupling", "Common coupling", "Content coupling", "Control coupling"],
+      "ans": 2,
+      "expl": "'Modifies variables inside… internal implementation' is [[content coupling]] verbatim — the worst rung; M2's encapsulation is destroyed. [[common coupling]] is the near-trap, but a global belongs to NEITHER module — here M1 invades data private to M2. [[data coupling]] is the opposite: only needed values, passed through the interface."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q109"],
+      "q": "In an e-commerce system, `SellerModule` calls a function in `InventoryModule` using a variable `operationFlag` to decide whether to **view, add, or delete** a product. Which type of coupling is present?",
+      "opts": ["Control Coupling", "Content Coupling", "Data Coupling", "Common Coupling"],
+      "ans": 0,
+      "hints": ["Does `operationFlag` get processed, or does it pick a branch?"],
+      "expl": "`operationFlag` tells the callee WHAT TO DO, not what to work on → [[control coupling]]. [[data coupling]] is the planted trap — the flag travels like a normal argument, but its role is steering the callee's branch. Nothing is global (kills common) and nobody touches internals (kills content)."
+    },
+    {
+      "t": "chunks",
+      "hint": "Grade the coupling axis. **Tap the clause that makes these modules tightly coupled.**",
+      "pre": "Hospital design:",
+      "multi": false,
+      "chunks": [
+        { "txt": "separate modules for appointments, billing and pharmacy,", "ok": false },
+        { "txt": "each focused on its own task,", "ok": false },
+        { "txt": "all reading and writing one shared patient database", "ok": true }
+      ],
+      "expl": "'One shared database' is [[common coupling]] — near the worst rung, so the design is tightly coupled. The first two clauses describe what each module does INSIDE: that is the [[cohesion]] axis, and there this design scores well. One stem, two axes, graded separately."
+    },
+    {
+      "t": "contrast",
+      "hint": "Fitness app: `Steps`, `Sleep`, `Diet` each do exactly one job; all write one global `stats` store. **Tap the true report card.**",
+      "a": { "txt": "high cohesion · loosely coupled", "ok": false },
+      "b": { "txt": "high cohesion · tightly coupled", "ok": true },
+      "expl": "One-job modules → high [[cohesion]]; one shared global store → [[common coupling]] → tightly coupled. 'High cohesion and loosely coupled' is the textbook IDEAL — which is exactly why papers plant it: it grades the slogan, not the stem. Uncomfortable combinations can be true."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q48"],
+      "q": "An e-commerce platform has different modules handling **product listings**, **customer orders** and **payment transactions**. Each module focuses on its own task, but they all need to access a **shared order database** to retrieve and update order statuses, customer information and payment details. Identify the correct statement about the modules.",
+      "opts": [
+        "The modules have high cohesion and are highly coupled.",
+        "The modules have low cohesion and are highly coupled.",
+        "The modules have low cohesion and are loosely coupled.",
+        "The modules have high cohesion and are loosely coupled."
+      ],
+      "ans": 0,
+      "hints": ["Grade the two axes separately, one clause each.", "A **shared database** = common coupling — near the worst rung."],
+      "expl": "Grade each axis alone: 'each module focuses on its own task' → high [[cohesion]]; 'all access a shared order database' → [[common coupling]] → highly coupled. The ideal-sounding 'high cohesion and loosely coupled' is planted for anyone who stopped reading halfway. Shared database or global data almost always means tightly coupled, however clean each module looks inside.",
+      "why": {
+        "q": "Why-check — the modules are HIGHLY coupled because:",
+        "opts": ["they all read and write one shared order database", "the three modules run one after the other"],
+        "ans": 0,
+        "txt": "exactly — shared global data is common coupling, near the worst rung of the ladder."
+      }
+    }
+  ]
+}

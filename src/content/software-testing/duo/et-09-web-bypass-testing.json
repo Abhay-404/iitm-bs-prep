@@ -1,0 +1,335 @@
+{
+  "id": "st-et-web-bypass-testing",
+  "title": "Lie to the browser, test the server",
+  "sub": "web stack · layers · value / parameter / control-flow bypass · replay",
+  "marks": "35 marks over 5 papers · asked in every sitting",
+  "glyph": "🌐",
+  "appearances": 7,
+  "terms": [
+    "static web page",
+    "dynamic web page",
+    "web service",
+    "data representation layer",
+    "bypass testing",
+    "value level",
+    "parameter level",
+    "control flow level",
+    "user-session data based testing"
+  ],
+  "gloss": {
+    "static web page": [
+      "STATIC WEB PAGE — a file stored as the author wrote it",
+      "Every visitor gets byte-identical HTML: unvarying and the same to all users."
+    ],
+    "dynamic web page": [
+      "DYNAMIC WEB PAGE — created by a program on demand",
+      "The HTML does not exist until a request arrives; a server program builds it for you."
+    ],
+    "web site": [
+      "WEB SITE — a collection of pages and software elements",
+      "Related semantically by content and syntactically through links — bigger than one page."
+    ],
+    "web service": [
+      "WEB SERVICE — software that lets machines interact over a network",
+      "No human screen: one program calls another and gets data back (JSON, XML)."
+    ],
+    "presentation layer": [
+      "PRESENTATION LAYER — the user interface (HTML/CSS)",
+      "Everything the user sees and clicks in the browser."
+    ],
+    "data content layer": [
+      "DATA CONTENT LAYER — computation and data access",
+      "The server-side code that works things out and fetches or saves the data."
+    ],
+    "data representation layer": [
+      "DATA REPRESENTATION LAYER — in-memory data storage",
+      "The shape data takes while a request is being handled: objects, parsed JSON, result sets."
+    ],
+    "data storage layer": [
+      "DATA STORAGE LAYER — permanent data storage",
+      "The database or file store; it survives long after the request has finished."
+    ],
+    "client-side validation": [
+      "CLIENT-SIDE VALIDATION — input rules enforced by the browser",
+      "maxlength, required, dropdowns, JavaScript checks — helpful, but easy to switch off."
+    ],
+    "bypass testing": [
+      "BYPASS TESTING — deliberately defeat the client's checks",
+      "Send the server a request the browser would have refused, and see whether the server validates."
+    ],
+    "value level": [
+      "VALUE LEVEL BYPASS TESTING — violate ONE field's own rule",
+      "Too long, wrong type, out of range, not in the dropdown, required field left empty."
+    ],
+    "parameter level": [
+      "PARAMETER LEVEL BYPASS TESTING — violate a rule BETWEEN parameters",
+      "Each value is legal alone, but the combination or the parameter set is not."
+    ],
+    "control flow level": [
+      "CONTROL FLOW LEVEL BYPASS TESTING — violate the ORDER of pages",
+      "Direct URL, Back button, skipped step — reach a page the navigation would never allow."
+    ],
+    "user-session data based testing": [
+      "USER-SESSION DATA BASED TESTING — replay captured real sessions",
+      "The server logs what real users did; those logged requests are replayed as test cases."
+    ]
+  },
+  "scenarios": {
+    "MESS": "Hostel mess portal — the booking form's browser-side rules:\n`rollno` — text, `maxlength=8`\n`meals` — number, `min=1`, `max=30`\n`plan` — dropdown: `veg` or `non-veg`\n`rate` — hidden field, fixed at `70`\nPrinted on the page: `meals × rate` must equal the amount paid.\nPages are meant to be walked in order: `/login` → `/plan` → `/pay` → `/receipt`"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "What the web is made of",
+      "text": "Every other question on this exam tests a program in one file. A web app is not that.\n\nIts pages come in two kinds: a [[static web page]] is a file written once, identical for every visitor; a [[dynamic web page]] does not exist until a request arrives and a server program builds it. Link many pages together and you get a [[web site]]; remove the human interface entirely and you get a [[web service]] — software talking to software.\n\nUnderneath, the work splits into four layers: what the user sees, what computes, what the data looks like in memory, where it lives permanently. Both facts are asked as matching questions, nearly every sitting."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these pages is built fresh by a program for each request. **Tap it.**",
+      "a": { "txt": "📄 `/hostel/rules.html` — the warden typed it in 2019 and uploaded the file", "ok": false },
+      "b": { "txt": "🍽️ `/mess/bill` — a server program reads your roll number and queries the meals table", "ok": true },
+      "expl": "The rules file is a [[static web page]]: the same bytes reach every visitor. The bill page does not exist until you ask for it — a server program assembles it per request, which is a [[dynamic web page]]. Uploaded once versus generated on demand is the entire test."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every entry where software talks to software** — no human interface involved.",
+      "items": [
+        { "txt": "💳 a payment endpoint your app POSTs JSON to, and gets JSON back", "ok": true },
+        { "txt": "🏫 40 linked pages under one college domain, sharing a menu bar", "ok": false },
+        { "txt": "🚂 a train-status API a mobile app calls every 5 minutes", "ok": true },
+        { "txt": "📰 a news portal's home page with headlines and links", "ok": false },
+        { "txt": "🌦️ a weather feed returning XML to whichever program requests it", "ok": true }
+      ],
+      "expl": "Machine-to-machine over a network is a [[web service]]. A collection of pages related semantically by content and syntactically through links is a [[web site]]. The give-away is who reads the response: another program, or a person."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q6"],
+      "q": "Match each category of entity on the world wide web with the correct description. Column A — **1** Static Web Page · **2** Dynamic Web Page · **3** Web Sites · **4** Web Services. Column B — **A** this type of web page is unvarying and the same to all users · **B** it is a collection of web pages and associated software elements related semantically by content and syntactically through links · **C** this type of web page is created by a program on demand · **D** it is a system of software that allows machines to interact with each other through a network.",
+      "opts": [
+        "1 - B, 2 - C, 3 - A, 4 - D",
+        "1 - A, 2 - D, 3 - B, 4 - C",
+        "1 - A, 2 - C, 3 - B, 4 - D",
+        "1 - B, 2 - A, 3 - D, 4 - C"
+      ],
+      "ans": 2,
+      "expl": "Static → A (unvarying, same to all users), dynamic → C (created by a program on demand), site → B (a linked collection), service → D (machines interacting over a network). The near-miss swaps 1 and 3, calling a single static page a collection of linked pages. Anchor on 2 → C first: only one description says on demand."
+    },
+    {
+      "t": "order",
+      "hint": "**Stack the four layers**, from what the user touches down to what survives after the request ends.",
+      "items": [
+        "[[presentation layer]]",
+        "[[data content layer]]",
+        "[[data representation layer]]",
+        "[[data storage layer]]"
+      ],
+      "expl": "Top to bottom: the screen, the code that computes, the shape data takes in memory during the request, the disk it rests on. Column A of the exam's table prints exactly these four names in exactly this order. Learn the order and half the matching is free."
+    },
+    {
+      "t": "contrast",
+      "hint": "A server program totals your order and reads the orders table. **Tap the layer that work belongs to.**",
+      "a": { "txt": "[[data content layer]]", "ok": true },
+      "b": { "txt": "[[data representation layer]]", "ok": false },
+      "expl": "Computation plus data access is the [[data content layer]] — Column B prints it in those very words. The [[data representation layer]] holds no logic; it is only the in-memory shape the data takes while the request runs. That one pairing eliminates two of the four options instantly."
+    },
+    {
+      "t": "classify",
+      "hint": "Six artefacts from one request. **Sort each by the layer it lives in.**",
+      "buckets": ["presentation", "in-memory representation", "permanent storage"],
+      "items": [
+        { "txt": "🎨 the checkout page's HTML and CSS", "k": 0 },
+        { "txt": "🧾 a Java `Order` object built while handling this request", "k": 1 },
+        { "txt": "🗄️ the `orders` table in MySQL on disk", "k": 2 },
+        { "txt": "🖱️ the Submit button and its client-side script", "k": 0 },
+        { "txt": "📦 the JSON body parsed into a dictionary for this request", "k": 1 },
+        { "txt": "📁 the uploaded invoice PDF kept in the file store", "k": 2 }
+      ],
+      "expl": "Two words settle all six: memory versus permanent. Objects and parsed JSON vanish when the request ends — [[data representation layer]]. Tables and files outlive it — [[data storage layer]], and the exam's favourite wrong option reverses exactly this pair."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q62"],
+      "q": "The table lists the layers of a web application. Match each layer in Column A with its correct purpose in Column B. Column A — **1** Presentation Layer · **2** Data Content Layer · **3** Data Representation Layer · **4** Data Storage Layer. Column B — **A** In memory data storage · **B** Permanent data storage · **C** Computation and data access · **D** User interface (HTML/CSS).",
+      "opts": [
+        "1 - C, 2 - D, 3 - A, 4 - B",
+        "1 - D, 2 - C, 3 - B, 4 - A",
+        "1 - D, 2 - C, 3 - A, 4 - B",
+        "1 - B, 2 - A, 3 - C, 4 - D"
+      ],
+      "ans": 2,
+      "expl": "Anchor 1 → D (that option literally names HTML/CSS) and 2 → C; those two alone kill half the list. The survivors differ only on 3 and 4, and representation is in-memory (A) while storage is permanent (B). **1 - D, 2 - C, 3 - B, 4 - A** is the reversal trap: it would make the layer named Storage the temporary one."
+    },
+    {
+      "t": "story",
+      "title": "The browser can be lied to",
+      "text": "Type 500 into a field the page caps at 30 and the browser stops you. Now switch JavaScript off, or edit the HTML, or post the request straight from a script — nobody stops you.\n\nThat is the whole problem: [[client-side validation]] is a convenience, not a guard, and the server must check everything again. [[bypass testing]] builds exactly those illegal requests on purpose and watches what the server does.\n\nOffutt splits them by WHAT is violated. One field's own rule → [[value level]]. A rule linking two fields → [[parameter level]]. The order in which pages must be visited → [[control flow level]]. Four sittings out of five ask you to name the level from a single sentence."
+    },
+    {
+      "t": "taps",
+      "scenario": "MESS",
+      "hint": "**Tap every request that breaks one field's OWN rule** — leave the rest alone.",
+      "items": [
+        { "txt": "🆔 `rollno=21F1000345678` — 13 characters posted", "ok": true },
+        { "txt": "🥗 `plan=jain` posted straight to the server", "ok": true },
+        { "txt": "🍛 `meals=45` for the month", "ok": true },
+        { "txt": "🗑️ the `rate` parameter deleted from the request entirely", "ok": false },
+        { "txt": "🧾 `/receipt` opened before `/pay` was ever visited", "ok": false }
+      ],
+      "expl": "The first three each violate one field's own constraint — length over 8, a value outside the dropdown, a number past `max=30` — that is [[value level]]. Deleting `rate` attacks the parameter SET, not a value, so it is [[parameter level]]. Reaching `/receipt` early breaks the page order — [[control flow level]]."
+    },
+    {
+      "t": "contrast",
+      "scenario": "MESS",
+      "hint": "Every single value below is legal on its own. **Tap the request that still breaks a rule.**",
+      "a": { "txt": "`meals=20`, `rate=70`, `amount=1400`", "ok": false },
+      "b": { "txt": "`meals=20`, `rate=70`, `amount=140`", "ok": true },
+      "expl": "Each field passes its own check: 20 sits inside 1–30 and 70 is the fixed rate. Only the RELATIONSHIP is broken — `meals × rate` = 20 × 70 = 1400, not 140. A constraint linking parameters is [[parameter level]]; a single field's own constraint would have been [[value level]]."
+    },
+    {
+      "t": "classify",
+      "hint": "Six crafted requests. **Sort each by what it violates** — a value, a relationship, or the page order.",
+      "buckets": ["value level", "parameter level", "control flow level"],
+      "items": [
+        { "txt": "📏 a 200-character string posted into a `maxlength=10` name box", "k": 0 },
+        { "txt": "🔀 `startDate=2026-05-10` sent with `endDate=2026-05-02`", "k": 1 },
+        { "txt": "🔗 typing `/checkout/confirm` in the address bar with an empty cart", "k": 2 },
+        { "txt": "🔤 letters posted into a field the form restricts to digits", "k": 0 },
+        { "txt": "➕ the same parameter sent twice in one request", "k": 1 },
+        { "txt": "↩️ pressing Back and re-posting a completed payment step", "k": 2 }
+      ],
+      "expl": "One field's own rule → [[value level]]; a rule linking parameters, including duplicated or missing ones → [[parameter level]]; wrong ORDER of pages or requests → [[control flow level]]. The date pair is the classic trap: both are perfectly valid dates, so it can never be value level. Read the stem for its noun — value, parameter, or sequence."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q61"],
+      "q": "Which type of client-side testing verifies if a web application adequately evaluates **invalid inputs**?",
+      "opts": [
+        "Control flow level bypass testing",
+        "Value level bypass testing",
+        "Parameter level bypass testing",
+        "User-session data based testing"
+      ],
+      "ans": 1,
+      "expl": "Invalid INPUTS means single values failing their own checks — too long, wrong type, out of range, not in the list. Parameter level would need a relationship between two inputs; control flow level would need a broken page order. Never match by letter: all five bypass questions shuffle this same four-option set.",
+      "why": {
+        "q": "Quick why-check — invalid inputs points at value level because:",
+        "opts": ["the rule broken belongs to one field alone", "the request skipped a page in the sequence"],
+        "ans": 0,
+        "txt": "exactly — one field, one rule, one violation."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q5"],
+      "q": "Which type of client-side testing tries to check for issues related to **relationships among different parameters** of an input?",
+      "opts": [
+        "Parameter level bypass testing",
+        "Control flow level bypass testing",
+        "Value level bypass testing",
+        "User-session data based testing"
+      ],
+      "ans": 0,
+      "expl": "Relationships among parameters is the definition of parameter level bypass testing — the broken `meals × rate = amount` trio you tapped is exactly that. Value level is the near-miss: it checks each value alone against its own constraint, and every value in that trio was individually legal. Same four options as the previous question; the paper printed them in a different order."
+    },
+    {
+      "t": "contrast",
+      "graph": {
+        "nodes": [
+          { "id": "login", "x": 0, "y": 1 },
+          { "id": "plan", "x": 1.6, "y": 1 },
+          { "id": "pay", "x": 3.2, "y": 1 },
+          { "id": "receipt", "x": 4.8, "y": 1 }
+        ],
+        "edges": ["login>plan", "plan>pay", "pay>receipt"],
+        "start": "login",
+        "goal": "receipt"
+      },
+      "hint": "The intended page order is drawn above. **Tap the request that violates that order itself.**",
+      "a": { "txt": "🔗 `GET /receipt?id=88` typed into the address bar right after login", "ok": true },
+      "b": { "txt": "✏️ `POST /pay` carrying `meals=-4`", "ok": false },
+      "expl": "Reaching `/receipt` without walking `/plan` and `/pay` breaks the sequence the application assumes — [[control flow level]]. The negative `meals` violates one field's own range and stays [[value level]] however the request was sent. Direct URL, Back button, skipped step: one level, three disguises."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-fn-q51"],
+      "q": "Which type of client-side testing executes test cases that **break the normal execution sequence** of a web application?",
+      "opts": [
+        "Parameter level bypass testing",
+        "Control flow level bypass testing",
+        "Value level bypass testing",
+        "User-session data based testing"
+      ],
+      "ans": 1,
+      "expl": "Execution SEQUENCE is the order of pages and requests, so this is control flow level bypass testing. Nothing here touches a field's content (value level) or the parameter set (parameter level). Same recipe, new wording — the noun in the stem picks the level."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q6"],
+      "q": "Which type of client-side testing attempts to bypass security or business logic by **directly accessing a specific URL** and breaking the normal sequence?",
+      "opts": [
+        "Parameter level bypass testing",
+        "Control flow level bypass testing",
+        "Value level bypass testing",
+        "User-session data based testing"
+      ],
+      "ans": 1,
+      "expl": "Directly accessing a URL is the skipped-step move you tapped on the drawn page flow — control flow level bypass testing. Two sittings asked this same idea in different words around the same four options. Match by meaning; the letter is worthless."
+    },
+    {
+      "t": "story",
+      "title": "The option that is never a bypass",
+      "text": "One name in that four-option list is not a bypass technique at all, and it appears in every one of these questions as a decoy.\n\n[[user-session data based testing]] works from the other end. The server already logs what real users did — every URL, every name/value pair, every session. Capture those logs, replay them as test cases, recombine them into new sessions, and you have a suite built from genuine traffic.\n\nSo the tell is one word. Bypass testing CONSTRUCTS requests a real browser would never send; user-session testing REPLAYS requests real browsers did send. When a stem says replay, captured or logged sessions, it is the only right answer — and when it does not, it is never right."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these suites was built from the server's access logs. **Tap it.**",
+      "a": { "txt": "🎥 2,000 request sequences recorded from last term's real users, re-sent against the new build", "ok": true },
+      "b": { "txt": "✂️ a request written by hand with the `rate` parameter removed", "ok": false },
+      "expl": "Captured-then-replayed traffic is [[user-session data based testing]] — every one of those requests was legal when it happened. The hand-built one is [[bypass testing]], whatever level it targets. If a real browser could have sent it, it is not a bypass test."
+    },
+    {
+      "t": "taps",
+      "hint": "Five stem phrases. **Tap the ones whose answer is user-session data based testing.**",
+      "items": [
+        { "txt": "…replays recorded user sessions against the new build of the application", "ok": true },
+        { "txt": "…verifies that the application adequately evaluates invalid inputs", "ok": false },
+        { "txt": "…checks issues related to relationships among different parameters", "ok": false },
+        { "txt": "…builds tests by recombining request sequences captured in server logs", "ok": true },
+        { "txt": "…breaks the normal execution sequence by opening a URL directly", "ok": false }
+      ],
+      "expl": "Replay, captured, logged sessions — those words, and only those, point at [[user-session data based testing]]. Invalid input → [[value level]], relationships → [[parameter level]], broken sequence → [[control flow level]]. Careful with re-posting a completed step: that stays control flow, because YOU crafted the out-of-order request instead of replaying a logged one."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q6"],
+      "q": "Which type of client-side testing executes test cases that **replay user interactions** with the web application?",
+      "opts": [
+        "Parameter level bypass testing",
+        "Control flow level bypass testing",
+        "Value level bypass testing",
+        "User-session data based testing"
+      ],
+      "ans": 3,
+      "expl": "Replaying real interactions is user-session data based testing — logged request streams re-sent as tests. All three bypass options construct requests a real browser would refuse to send, so none of them replays anything. This decoy sits in all five of these questions and wins only when the stem says replay or captured sessions."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every technique that deliberately builds a request a real browser would refuse to send.**",
+      "items": [
+        { "txt": "[[value level]] bypass testing", "ok": true },
+        { "txt": "[[parameter level]] bypass testing", "ok": true },
+        { "txt": "[[control flow level]] bypass testing", "ok": true },
+        { "txt": "[[user-session data based testing]]", "ok": false }
+      ],
+      "expl": "Three of the four are bypass levels: all of them defeat [[client-side validation]] on purpose. The fourth replays traffic that already happened, which is why it is the odd one out and the answer only to replay stems. Every one of these five questions prints this exact four-item list, shuffled."
+    }
+  ]
+}

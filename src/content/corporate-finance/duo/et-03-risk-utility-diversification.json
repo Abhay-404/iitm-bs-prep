@@ -1,0 +1,382 @@
+{
+  "id": "cf-et-risk-utility-diversification",
+  "title": "Risk before return",
+  "sub": "certainty equivalent · safe assets · two-asset toolkit · frontier · bank ratios",
+  "marks": "34 marks bank-wide · asked in all 5 papers",
+  "glyph": "🛡️",
+  "appearances": 13,
+  "terms": ["certainty equivalent", "safe asset", "covariance", "GMVP", "efficient frontier", "capital ratio"],
+  "gloss": {
+    "risk-averse": ["RISK-AVERSE — prefers a sure amount to a gamble of equal expected value (Quiz-2)", "Concave utility: losses hurt more than equal gains please."],
+    "utility": ["UTILITY U(W) — the satisfaction score attached to wealth W (Quiz-2)", "Bent functions like √W grow ever slower — the curvature that creates risk aversion."],
+    "expected utility": ["EXPECTED UTILITY — the probability-weighted average of the UTILITIES of each outcome", "Score each end-wealth first, then average — never average the wealth itself."],
+    "certainty equivalent": ["CERTAINTY EQUIVALENT — the sure wealth with the same utility as the gamble: invert U at E[U]", "What the gamble is truly worth to this investor — below expected wealth whenever U is concave."],
+    "risk premium": ["RISK PREMIUM — expected wealth minus the certainty equivalent", "What the investor would sacrifice to swap the gamble for certainty."],
+    "safe asset": ["SAFE ASSET — pays (nearly) the SAME in every future state", "A T-bill's ₹100 arrives in boom and bust alike; payoff variance ≈ 0."],
+    "diversification": ["DIVERSIFICATION — combining assets that don't move together to cut portfolio risk", "The cross term of the variance is the only term that can go negative — feed it low or negative ρ."],
+    "correlation": ["CORRELATION ρ — how two returns co-move, from −1 (always opposite) to +1 (lockstep)", "At ρ = −1 the right weights cancel risk to exactly zero."],
+    "covariance": ["COVARIANCE — ρ × σ_A × σ_B: co-movement in return units", "The number the variance formula actually eats, inside 2·w_A·w_B·Cov."],
+    "GMVP": ["GMVP — GLOBAL MINIMUM VARIANCE PORTFOLIO: the tip of the bullet, least variance of all", "The split point: efficient frontier above it, dominated portfolios below."],
+    "efficient frontier": ["EFFICIENT FRONTIER — the branch of the minimum-variance set ABOVE the GMVP", "Highest expected return per level of risk; nothing dominates these portfolios."],
+    "capital": ["BANK CAPITAL — assets minus liabilities: the owners' loss-absorbing cushion (Quiz-2)", "The slice that takes losses before depositors are touched."],
+    "capital ratio": ["CAPITAL RATIO — capital ÷ total assets = (A − L)/A", "The cushion as a share of the balance sheet; liabilities/assets is the DEBT ratio — the impostor."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a coin flip either doubles your ₹10,000 or halves it. Someone offers a guaranteed ₹12,000 instead. Take the sure money?",
+      "opts": ["No — the gamble averages ₹12,500, which is more", "Yes — the sure ₹12,000 feels worth more"],
+      "ans": 1,
+      "expl": "Most people take the sure thing even though the gamble averages 0.5(20,000) + 0.5(5,000) = ₹12,500 — losing hurts more than winning pleases. That instinct is risk aversion, and this lesson prices it exactly: the sure amount a gamble truly equals sits BELOW its average, and the exam asks for that number to two decimals."
+    },
+    {
+      "t": "story",
+      "title": "Average utilities, not wealth",
+      "text": "Quiz-2's risk machinery returns with exam-grade numbers. A [[risk-averse]] investor has a bent — concave — [[utility]] of wealth, like U = √W: each extra rupee adds a little less joy. Concavity has a price sheet: a gamble is worth its [[expected utility]], never its expected wealth.\n\nThe recipe never changes. List the end-wealth in each state, take U of EACH, weight by probabilities — that is E[U]. Then invert the utility to find the sure wealth with the same score: the [[certainty equivalent]]. The sure rate it implies sits BELOW the gamble's expected return, and the gap is the [[risk premium]].\n\nAverage the utilities, then invert. Averaging wealth first answers a different question — the expected return — and the papers key the number sitting just BENEATH it."
+    },
+    {
+      "t": "worked",
+      "h": "Perfect squares, on purpose",
+      "intro": "Fresh investor: utility **U = √W**, wealth ₹**400** thousand, an asset returning **+21%** (probability 0.75) or **−19%** (probability 0.25) by year-end. Find the sure rate x% worth the same.",
+      "steps": [
+        {
+          "prompt": "End-wealth in the two states: 400 × 1.21 and 400 × 0.81 = —",
+          "opts": ["484 and 324", "421 and 381"],
+          "ans": 0,
+          "reveal": "Returns multiply wealth: 484 and 324 — both perfect squares, chosen so the roots are exact."
+        },
+        {
+          "prompt": "Expected UTILITY = 0.75√484 + 0.25√324 = 0.75(22) + 0.25(18) = —",
+          "opts": ["21", "20 — average the two wealths first, then root"],
+          "ans": 0,
+          "reveal": "16.5 + 4.5 = 21. Utilities average — rooting the average wealth computes a different (bigger) number."
+        },
+        {
+          "prompt": "Invert: the sure wealth with utility 21 is 21² = 441, so x = 41/400 = —",
+          "opts": ["10.25%", "41%"],
+          "ans": 0,
+          "reveal": "Un-do the utility, then read the rate off the starting wealth: 441/400 − 1 = 10.25%."
+        },
+        {
+          "prompt": "Sanity: the gamble's expected wealth is 0.75(484) + 0.25(324) = 444, an 11% expected return. The 10.25% must sit —",
+          "opts": ["below 11% — concavity charges a risk premium", "above 11%"],
+          "ans": 0,
+          "reveal": "Certainty equivalent < expected wealth, always, for a risk-averse investor. The 3-thousand gap (444 − 441) is the premium."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Rohit has √W utility and faces a fair-odds gamble on his wealth. Compare:",
+      "a": "his [[certainty equivalent]]",
+      "b": "the gamble's expected wealth",
+      "ans": "<",
+      "expl": "Concave utility scores the downside more heavily than the upside, so the sure wealth matching the gamble's E[U] lands strictly below its expected wealth — the gap is the [[risk premium]]. On the exam this shows up as the keyed rate sitting just beneath the easy-to-compute expected return."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q20"],
+      "q": "Kartik's utility is **U(W) = √W**, where W is his wealth. He currently has **100 thousand dollars**, invested in an asset returning **+10%** with probability **0.75** or **−10%** with probability **0.25** by year-end. This gives him as much expected utility as risk-free bonds at **x%** per year. What is x?",
+      "opts": ["-1.45%", "0.00%", "2.45%", "4.81%"],
+      "ans": 3,
+      "hints": ["E[U] = 0.75√110 + 0.25√90 — then square it", "The answer must sit just below the 5% expected return"],
+      "expl": "E[U] = 0.75√110 + 0.25√90 = 10.2378; invert: 10.2378² = 104.81 → **x = 4.81%**. The gamble's expected return is 0.75(10) − 0.25(10) = 5%, and concavity prices the sure rate just beneath it — the 0.19-thousand gap is the [[risk premium]]. 0.00% and −1.45% would mean a 75%-win gamble is worth nothing or less — absurd; 2.45% charges far too big a penalty for √W on a ±10% bet."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q20"],
+      "q": "Kartik's utility is **U(W) = √(2W)**, where W is his wealth. He currently has **200 thousand dollars**, invested in an asset returning **+5%** with probability **0.75** or **−5%** with probability **0.25** by year-end. This gives him as much expected utility as risk-free bonds at **x%** per year. What is x?",
+      "opts": ["-1.45%", "0.00%", "2.45%", "4.34%"],
+      "ans": 2,
+      "hints": ["E[U] = 0.75√420 + 0.25√380", "Square, halve, then read the rate off 200"],
+      "expl": "√(2W) world: E[U] = 0.75√420 + 0.25√380 = 20.2438 → 2W = 20.2438² = 409.81 → W = 204.91 → **x = 2.45%**. The expected return is 0.75(5) − 0.25(5) = 2.5%, so the sure rate must land just beneath — and 4.34% sits ABOVE it, impossible for a risk-averse investor. Same recipe as the AN sitting with a new curve and a smaller gamble: re-derive, never recall."
+    },
+    {
+      "t": "story",
+      "title": "Same in every state",
+      "text": "What makes an asset SAFE? Not a brand name — a payoff table. A [[safe asset]] pays (nearly) the SAME in every future state: a T-bill's ₹100 arrives in boom and bust alike. Different payoffs across states is the definition of RISKY — the exam prints this sentence inverted and grades the flip.\n\nNow combine risky assets. [[diversification]] works through the cross term of the portfolio variance — the only term that can be negative. Assets that move OPPOSITE each other ([[correlation]] below zero) cancel each other's swings, and at ρ = −1 the right weights erase risk entirely.\n\nUmbrellas and ice-cream: each risky alone, steady together. Two True/False questions ride on exactly these two sentences."
+    },
+    {
+      "t": "classify",
+      "hint": "Read each payoff pattern. Same test every time: **does the payoff change across states?**",
+      "buckets": ["safe asset", "risky asset"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🏛️ pays ₹105 next year whether the economy booms or crashes", "k": 0 },
+        { "txt": "📈 pays ₹200 in a boom, ₹20 in a recession", "k": 1 },
+        { "txt": "🧾 T-bill: ₹100 face value, delivered in (almost) every scenario", "k": 0 },
+        { "txt": "☂️ umbrella firm: profits in a rainy year, losses in a dry one", "k": 1 },
+        { "txt": "🧪 drug-startup equity: jackpot on approval, nothing on rejection", "k": 1 },
+        { "txt": "🏦 insured fixed deposit repaying the same amount in all states", "k": 0 }
+      ],
+      "expl": "One test: variance of the payoff across states. Same-everywhere = [[safe asset]]; spread-out = risky, however respectable the name. This is also why safe assets earn the LOW expected return — certainty is the luxury being paid for."
+    },
+    {
+      "t": "worked",
+      "h": "The cancelling pair",
+      "intro": "Umbrella stock and ice-cream stock: **σ = 20% each**, moving **always opposite** (ρ = −1). Mix them 50/50.",
+      "steps": [
+        {
+          "prompt": "σ_p² = w²σ² + w²σ² + 2·w·w·ρ·σ·σ. With ρ = −1 the last term is —",
+          "opts": ["negative — it SUBTRACTS risk", "zero — correlation never matters"],
+          "ans": 0,
+          "reveal": "The cross term is the only one that can go negative — it is where diversification lives."
+        },
+        {
+          "prompt": "Compute: 0.25(0.04) + 0.25(0.04) + 2(0.25)(−1)(0.2)(0.2) = —",
+          "opts": ["0.01 + 0.01 − 0.02 = 0 — risk erased", "0.02 — the terms add"],
+          "ans": 0,
+          "reveal": "A perfectly hedged 50/50 pair: every up in one is an equal down in the other. σ_p = 0."
+        },
+        {
+          "prompt": "Same two stocks at ρ = +1 instead: σ_p = —",
+          "opts": ["20% — no risk removed at all", "0% still"],
+          "ans": 0,
+          "reveal": "Lockstep movers diversify nothing: 0.01 + 0.01 + 0.02 = 0.04 → σ_p = 20%. Opposite movement is the best case, not a problem."
+        }
+      ]
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q52"],
+      "q": "An asset is considered safe if it gives the holder different payoffs across a wide variety of possible future scenarios.",
+      "ans": false,
+      "expl": "**False** — the definition is inverted: a [[safe asset]] pays the SAME across scenarios (a T-bill's ₹100 in boom and bust); different payoffs across states is the definition of RISKY. Equity — big in booms, little in busts — is the archetype the sentence actually describes. Low payoff variance is the whole point, and it is why safe assets earn the low expected return."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q39"],
+      "q": "Diversification works well if two investment opportunities always move in the opposite direction.",
+      "ans": true,
+      "expl": "**True** — always-opposite means ρ = −1, [[diversification]]'s best case: the cross term 2w_Aw_Bρσ_Aσ_B turns maximally negative. With σ = 20% each and a 50/50 split, σ_p² = 0.01 + 0.01 − 0.02 = 0 — risk erased entirely. Diversification needs assets that DON'T move together; opposite movement is perfect, not a problem."
+    },
+    {
+      "t": "story",
+      "title": "The two-asset toolkit",
+      "text": "Numbers now. Three moves price every two-asset portfolio.\n\n[[covariance]] first: Cov = ρ·σ_A·σ_B — correlation times BOTH sigmas. Expected return second: E(r_p) is weight-linear, so a long-only portfolio can never leave the band between the two assets' own returns. Risk third: σ_p² = w_A²σ_A² + w_B²σ_B² + 2w_Aw_B·Cov — and its square root sits BELOW the weighted average of the sigmas whenever ρ < 1: the diversification discount.\n\nSlide the weights and plot every mix: the locus bows left into a bullet. Its tip — the [[GMVP]] — has the least variance of all; only the branch above the tip is the [[efficient frontier]]; everything below is dominated.\n\nMSQ warning: verify each statement independently — this exam sometimes keys every option true."
+    },
+    {
+      "t": "worked",
+      "h": "Three moves on a fresh pair",
+      "intro": "Fresh securities — A: E(r) = **10%**, σ = **16%**; B: E(r) = **24%**, σ = **28%**; correlation **ρ = 0.5**. Price the 50/50 portfolio.",
+      "steps": [
+        {
+          "prompt": "Move 1 — Cov = 0.5 × 0.16 × 0.28 = —",
+          "opts": ["0.0224", "0.5 — correlation IS covariance"],
+          "ans": 0,
+          "reveal": "Correlation times BOTH sigmas, in decimals: 0.0224 (i.e. 2.24%). ρ alone is unit-free — the formula needs the sigmas back."
+        },
+        {
+          "prompt": "Move 2 — E(r_p) = 0.5(10%) + 0.5(24%) = —",
+          "opts": ["17%", "depends on the correlation"],
+          "ans": 0,
+          "reveal": "Expected returns are weight-linear, always — correlation never touches the mean."
+        },
+        {
+          "prompt": "Move 3 — σ_p² = 0.25(0.0256) + 0.25(0.0784) + 2(0.25)(0.0224) = 0.0064 + 0.0196 + 0.0112 = 0.0372, so σ_p = —",
+          "opts": ["19.29% — below the 22% sigma average", "22% — sigmas average like returns"],
+          "ans": 0,
+          "reveal": "√0.0372 = 0.1929. The full formula ALWAYS lands below the weighted-average sigma when ρ < 1 — that shortfall is the diversification gain."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student prices the same 50/50 pair. **Tap the wrong line.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "Cov = 0.5 × 0.16 × 0.28 = 0.0224", "ok": false },
+        { "txt": "E(r_p) = 0.5(10%) + 0.5(24%) = 17%", "ok": false },
+        { "txt": "σ_p = 0.5(16%) + 0.5(28%) = 22%", "ok": true }
+      ],
+      "expl": "Sigmas never average — the third line skips the whole variance formula. The truth is σ_p² = 0.0064 + 0.0196 + 0.0112 = 0.0372 → σ_p = 19.29%, BELOW 22%: with ρ < 1 the weighted-average sigma always overstates portfolio risk. Returns average; risks compound through the formula."
+    },
+    {
+      "t": "compare",
+      "q": "Long-only portfolio of A (E = 10%) and B (E = 24%), any weights ≥ 0:",
+      "a": "the highest expected return reachable",
+      "b": "24%",
+      "ans": "=",
+      "expl": "Weight-linearity traps a long-only E(r_p) inside [10%, 24%]; the top of the band is 100% in B — anything beyond needs to SHORT A and lever into B. When an MSQ claims some higher return is 'not possible without short selling', check it against the band's top."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q27"],
+      "q": "Security A has an expected return of **12%** and a standard deviation of **10%**. Security B has an expected return of **18%** and a standard deviation of **20%**. Their returns have a correlation coefficient of **0.6**. Select the correct statements.",
+      "opts": [
+        "The covariance of security A and security B is 1.2%.",
+        "If an investor invests 50% of wealth in each security, then his portfolio's expected return is 15%.",
+        "If an investor invests 50% of wealth in each security, then his portfolio's standard deviation is 13.60%.",
+        "If short selling is not allowed, it is not possible to build a portfolio with expected return of 20%."
+      ],
+      "ans": [0, 1, 2, 3],
+      "hints": ["Cov = 0.6 × 0.10 × 0.20; then the three moves", "Long-only band: [12%, 18%]"],
+      "expl": "All four survive checking: Cov = 0.6 × 0.10 × 0.20 = 0.012 = 1.2%; E = 0.5(12) + 0.5(18) = 15%; σ_p² = 0.0025 + 0.0100 + 0.0060 = 0.0185 → σ_p = 13.60%; and long-only returns live in [12%, 18%], so 20% is out of reach. **Partial marking**: tick all four — a set can carry no distractor, so verify each line instead of hunting for one. Note 13.60% beats the 15% sigma average — the ρ = 0.6 discount at work.",
+      "why": {
+        "q": "Quick why-check — σ_p (13.60%) lands below the 15% average of sigmas because:",
+        "opts": ["ρ < 1 makes the cross term smaller than perfect lockstep would", "half the money sits in the safer asset"],
+        "ans": 0,
+        "txt": "exactly — only at ρ = 1 do sigmas average; anything less is a diversification discount."
+      }
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q27"],
+      "q": "Security A has an expected return of **14%** and a standard deviation of **20%**. Security B has an expected return of **18%** and a standard deviation of **25%**. Their returns have a correlation coefficient of **0.8**. Select the correct statements.",
+      "opts": [
+        "The covariance of security A and security B is 1.5%.",
+        "If an investor invests 50% of wealth in each security, then his portfolio's expected return is 16%.",
+        "If an investor invests 50% of wealth in each security, then his portfolio's standard deviation is 21.36%.",
+        "If short selling is not allowed, it is not possible to build a portfolio with expected return of 20%."
+      ],
+      "ans": [1, 2, 3],
+      "hints": ["Recompute the covariance in decimals before trusting the printed 1.5%"],
+      "expl": "Cov = 0.8 × 0.20 × 0.25 = **0.04 = 4%**, so the printed 1.5% is the one false line here. The rest verify: E = 16%; σ_p² = 0.01 + 0.015625 + 0.02 = 0.045625 → 21.36% (below the 22.5% sigma average even at ρ = 0.8); the long-only band tops out at 18%, so 20% is unreachable. **Partial marking**: tick exactly three — read the printed NUMBER, never a remembered shape."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q69"],
+      "q": "Security A has an expected return of **14%** and a standard deviation of **20%**. Security B has an expected return of **18%** and a standard deviation of **25%**. Their returns have a correlation coefficient of **0.8**. Select the correct statements.",
+      "opts": [
+        "The covariance of security A and security B is 4%.",
+        "If an investor invests half of his wealth in security A and remaining half wealth in security B, then his portfolio's expected return is 16%.",
+        "If an investor invests half of his wealth in security A and remaining half wealth in security B, then his portfolio's standard deviation is 21.36%.",
+        "If an investor wants to build a portfolio with expected rate of return 15%, then he should invest 75% of wealth in security A and remaining 25% wealth in security B."
+      ],
+      "ans": [0, 1, 2, 3],
+      "hints": ["Target 15%: solve 14w + 18(1 − w) = 15 yourself"],
+      "expl": "Same board, two changes: the covariance line now SAYS 4% — true (0.8 × 0.20 × 0.25 = 0.04) — and a target-return line appears: 14w_A + 18(1 − w_A) = 15 → w_A = 0.75, so 75% in A, 25% in B ✓; all four tick under **partial marking**. A 15% target sits far nearer A's 14% than B's 18%, so A must dominate the mix. Exam-intel: the original paper printed those weights against the wrong securities (25/75 yields 0.25(14) + 0.75(18) = 17%, not 15%) yet keyed the line correct — the bank carries the corrected wording; always derive weights yourself."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two portfolios share σ = 20%, one on each branch of the bullet (drawn). **Tap the one an investor keeps.**",
+      "graph": {
+        "nodes": [
+          { "id": "u2", "x": 4, "y": 0, "h": "high E(r)" },
+          { "id": "u1", "x": 2, "y": 1 },
+          { "id": "g", "x": 1, "y": 2, "h": "GMVP — the tip" },
+          { "id": "d1", "x": 2, "y": 3 },
+          { "id": "d2", "x": 4, "y": 4, "h": "low E(r)" }
+        ],
+        "edges": ["g-u1", "u1-u2", "g-d1", "d1-d2"],
+        "goal": "g"
+      },
+      "a": { "txt": "the one on the branch ABOVE the tip — more return at the same risk", "ok": true },
+      "b": { "txt": "the one on the branch BELOW — same risk, less return", "ok": false },
+      "expl": "Straight above every lower-branch portfolio sits an upper-branch one with the same σ and a higher expected return — the lower branch is dominated, dead capital. The upper branch above the [[GMVP]] is the [[efficient frontier]]; the tip itself is the least-variance portfolio of all."
+    },
+    {
+      "t": "classify",
+      "hint": "Five portfolio descriptions. **Place each on the bullet.**",
+      "buckets": ["efficient frontier", "dominated (below the tip)", "the GMVP itself"],
+      "mode": "tap",
+      "items": [
+        { "txt": "highest expected return available at its level of risk", "k": 0 },
+        { "txt": "a portfolio directly above it offers more return at the same σ", "k": 1 },
+        { "txt": "the single lowest-variance portfolio of all", "k": 2 },
+        { "txt": "no rational mean-variance investor ever holds it", "k": 1 },
+        { "txt": "where every risk-averse investor's risky-asset choice lives", "k": 0 }
+      ],
+      "expl": "The [[GMVP]] splits the minimum-variance bullet: above it, undominated portfolios — the [[efficient frontier]]; below it, portfolios beaten at their own σ. 'Minimum variance set' names the whole curve; 'efficient' names only the upper branch."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q16"],
+      "q": "The part of the minimum variance set that lies below the global minimum variance portfolio is called the efficient frontier.",
+      "ans": false,
+      "expl": "**False** — the branch BELOW the [[GMVP]] is the dominated half: directly above each of its points sits a portfolio with the same σ and more expected return. The [[efficient frontier]] is the branch ABOVE the tip. One word carries the whole key."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q16"],
+      "q": "The part of the minimum variance set that lies above the global minimum variance portfolio is called the efficient frontier.",
+      "ans": true,
+      "expl": "**True** — above the [[GMVP]] every portfolio delivers the highest return available at its risk level; nothing dominates it, and that is the definition of the [[efficient frontier]]. This is the other session's sentence with one word flipped ('below' → 'above') and the key inverted with it — 2026 mirrors its True/False section this way throughout, so re-read the word, never the remembered verdict."
+    },
+    {
+      "t": "story",
+      "title": "Banks are levered portfolios",
+      "text": "A bank is a portfolio wearing a suit: assets on one side, funded mostly by liabilities (deposits) plus a thin slice of owners' [[capital]] that absorbs losses first. The identity: Assets = Liabilities + Capital.\n\nThe [[capital ratio]] puts CAPITAL over assets — (A − L)/A. Liabilities over assets is the DEBT ratio, its complement and its impostor: a 92% debt ratio means an 8% cushion, not a safe bank. Whatever the ratio is called, check the NUMERATOR.\n\nBecause the cushion is thin, regulators bolt on safeguards: capital requirements, asset restrictions, reserve requirements, deposit insurance — the four-tool kit against runs and collapse. The closing True/False pair simply checks you recognise the kit in any pairing."
+    },
+    {
+      "t": "worked",
+      "h": "Read a balance sheet",
+      "intro": "Fresh bank: total assets ₹**250** crore, liabilities ₹**225** crore.",
+      "steps": [
+        {
+          "prompt": "Capital = 250 − 225 = —",
+          "opts": ["₹25 crore — the owners' cushion", "₹225 crore — what it owes"],
+          "ans": 0,
+          "reveal": "Assets = Liabilities + Capital, so capital is the leftover slice that absorbs losses first."
+        },
+        {
+          "prompt": "Capital ratio = 25/250 = —",
+          "opts": ["10%", "90%"],
+          "ans": 0,
+          "reveal": "CAPITAL over assets. A thin cushion: lose 10% of asset value and the owners are wiped out."
+        },
+        {
+          "prompt": "Liabilities/assets = 225/250 = 90%. That number is —",
+          "opts": ["the DEBT ratio — the capital ratio's impostor", "another name for the capital ratio"],
+          "ans": 0,
+          "reveal": "Same balance sheet, opposite meaning: 90% debt-funded is the complement of the 10% cushion. Check the numerator, not the name."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "A regulator's toolkit draft. **Tap every genuine safeguard against banking collapse.**",
+      "items": [
+        { "txt": "🧱 capital requirements — minimum equity per unit of assets", "ok": true },
+        { "txt": "🚧 asset restrictions — limits on what banks may hold", "ok": true },
+        { "txt": "💧 reserve requirements — a fraction of deposits kept liquid", "ok": true },
+        { "txt": "🛡️ deposit insurance — small depositors repaid if the bank fails", "ok": true },
+        { "txt": "💸 guaranteeing shareholders a minimum dividend", "ok": false },
+        { "txt": "🕳️ encouraging banks to hold only long-term illiquid loans", "ok": false }
+      ],
+      "expl": "The four-tool kit: more skin in the game (capital), capped asset risk (restrictions), a liquidity buffer (reserves), and no reason to run (insurance — at the price of moral hazard, which is why it pairs with supervision). Dividend guarantees protect the wrong side, and MORE illiquid assets is the run-vulnerability itself."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q6"],
+      "q": "A bank's capital ratio is defined as the ratio of its liabilities to its total assets.",
+      "ans": false,
+      "expl": "**False** — liabilities/assets is the DEBT ratio. The [[capital ratio]] puts CAPITAL on top: (assets − liabilities)/assets; a bank with 100 of assets and 92 of liabilities has a capital ratio of 8%, while the statement's ratio reads 92% — opposite meanings. The numerator of any capital measure is capital, never liabilities."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q6"],
+      "q": "A bank's leverage ratio is defined as the ratio of its liabilities to its total assets.",
+      "ans": false,
+      "expl": "**False** again — this twin renames the ratio ('leverage ratio'), but liabilities/assets is still the debt ratio: the leverage ratio is capital/total assets (Basel's version keeps Tier-1 capital on top). Note the mirror did NOT flip the key this time: both wordings misdefine a capital-side measure with a liability-side ratio. Check the numerator, not the name."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q7"],
+      "q": "Capital requirements and asset restrictions are governance tools to develop safeguards against banking collapse.",
+      "ans": true,
+      "expl": "**True** — capital requirements force more owner skin in the game and a bigger buffer to absorb losses before insolvency; asset restrictions cap how risky the asset side may get. Both are textbook prudential tools against bank failure and runs."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q7"],
+      "q": "Reserve requirements and deposit insurance are governance tools to develop safeguards against banking collapse.",
+      "ans": true,
+      "expl": "**True** — reserve requirements guarantee a liquidity buffer against ordinary withdrawals; deposit insurance removes the depositor's reason to run at all (its moral-hazard side effect is why it pairs with supervision and capital rules). The two sessions name different pairs from the same four-tool kit — capital requirements, asset restrictions, reserve requirements, deposit insurance — and every pairing is a genuine safeguard."
+    }
+  ]
+}

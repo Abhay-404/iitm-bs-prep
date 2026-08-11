@@ -1,0 +1,400 @@
+{
+  "id": "st-et-fsm-testing",
+  "title": "Ride the arrows to the double circle",
+  "sub": "artifact→model · FSM traces · acceptance · TR counts",
+  "marks": "~5 marks/sitting · in all 5 papers",
+  "glyph": "🎯",
+  "appearances": 6,
+  "terms": [
+    "FSM",
+    "sequencing constraint",
+    "start state",
+    "accepting state",
+    "self-loop",
+    "state coverage",
+    "transition coverage",
+    "test requirement"
+  ],
+  "gloss": {
+    "FSM": [
+      "FSM — Finite State Machine: circles (states) joined by labelled arrows",
+      "A drawing of every situation a system can be in, and which input moves it where."
+    ],
+    "state": [
+      "STATE — one situation the machine can be in",
+      "One circle of the drawing — like 'logged in' or 'door unlocked'."
+    ],
+    "transition": [
+      "TRANSITION — one labelled arrow from a state to a state",
+      "Read the input on the label, ride the arrow, arrive at the next state."
+    ],
+    "start state": [
+      "START STATE — where every trace begins",
+      "The circle pointed at by the arrow that comes from nowhere."
+    ],
+    "accepting state": [
+      "ACCEPTING STATE — the double circle; accepted strings END here",
+      "Finish your whole string on this circle and the machine says yes."
+    ],
+    "self-loop": [
+      "SELF-LOOP — an arrow from a state back to itself",
+      "It consumes its symbol without moving you anywhere."
+    ],
+    "sequencing constraint": [
+      "SEQUENCING CONSTRAINT — a rule about the ORDER operations may happen in",
+      "'Open the file before you read it' — a rule about order, not about values."
+    ],
+    "CFG": [
+      "CFG — Control Flow Graph: one method's statements and the jumps between them",
+      "A map of the code inside a single function."
+    ],
+    "call graph": [
+      "CALL GRAPH — nodes are methods, edges mean 'may call'",
+      "Who calls whom across the program — nothing about order or state."
+    ],
+    "state coverage": [
+      "STATE COVERAGE — every state visited by some test · TRs = number of states",
+      "Touch every circle at least once; count circles to count requirements."
+    ],
+    "transition coverage": [
+      "TRANSITION COVERAGE — every transition taken by some test · TRs = number of arrows",
+      "Ride every arrow at least once; count arrows to count requirements."
+    ],
+    "test requirement": [
+      "TEST REQUIREMENT (TR) — one thing the test set must touch",
+      "A checklist line: 'visit state 4', 'ride arrow Q'. Coverage = tick every line."
+    ]
+  },
+  "scenarios": {
+    "DOOR": "A door lock reads keypresses `a` / `b`, one at a time:\n`S1 --a--> S2`\n`S1 --b--> S2`\n`S2 --a--> S2   (self-loop)`\n`S2 --b--> S3`\n`S3 = double circle (accepting), no arrows out`"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Three jobs, three maps",
+      "text": "Testers never test the raw thing — they draw a map of it first, then cover the map. But which map? Inside one method, the statements and jumps form a [[CFG]] — that is where branch and path coverage live. Zoom out to design and integration and the question becomes who may call whom: a [[call graph]]. And some rules live in neither — 'you cannot read() before open()', 'no withdraw() before login()'. Those are [[sequencing constraint]]s: rules about ORDER. Order needs memory, and the map with memory is the [[FSM]] — circles for situations, labelled arrows for moves. The exam opens this chapter by asking exactly this: which artifact gets which map."
+    },
+    {
+      "t": "classify",
+      "hint": "Three maps, one test every time: **what do the nodes stand for?**",
+      "buckets": ["CFG", "call graph", "FSM"],
+      "items": [
+        { "txt": "every if/else route inside one method's body", "k": 0 },
+        { "txt": "which of 30 modules may invoke which, to order integration", "k": 1 },
+        { "txt": "a file object: read() legal only between open() and close()", "k": 2 },
+        { "txt": "does some input skip the while-loop inside parse()?", "k": 0 },
+        { "txt": "an ATM: card, then PIN, then amount — each step only after the last", "k": 2 },
+        { "txt": "deciding which stubs to write before module B's callees exist", "k": 1 }
+      ],
+      "expl": "Nodes name the map: statements inside one method → [[CFG]], methods calling methods → [[call graph]], situations a system can be in → [[FSM]]. Only the FSM remembers what already happened, so only it can police order."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these testing jobs needs an [[FSM]]. **Tap it.**",
+      "a": { "txt": "🔀 check every branch of validate(pin)'s if/else ladder", "ok": false },
+      "b": { "txt": "🏧 withdraw() must be rejected until login() has happened", "ok": true },
+      "expl": "'Until login() has happened' is a rule about order — a [[sequencing constraint]], and order needs states: logged-out vs logged-in. Checking an if/else ladder lives inside one method — [[CFG]] territory."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN"],
+      "qids": ["software-testing-end-term-2025-may-fn-q52"],
+      "q": "Match each software artifact with the graph based model used to test it — **1** Source Code · **2** Design and Integration · **3** Sequencing Constraints; models: **A** Finite State Machines · **B** Control Flow Graphs · **C** Call Graphs.",
+      "opts": [
+        "1 - A, 2 - C, 3 - B",
+        "1 - A, 2 - B, 3 - C",
+        "1 - B, 2 - C, 3 - A",
+        "1 - B, 2 - A, 3 - C"
+      ],
+      "ans": 2,
+      "hints": ["Order rules → the model with **states**"],
+      "expl": "Source code = statements in one method → [[CFG]] (B); design and integration = who calls whom → [[call graph]] (C); [[sequencing constraint]]s = rules of order → [[FSM]] (A). The near-miss 1-B, 2-A, 3-C keeps source code right but hands order rules to a call graph — a call graph records who MAY call whom, never in what order."
+    },
+    {
+      "t": "story",
+      "title": "Ride the arrows",
+      "scenario": "DOOR",
+      "graph": {
+        "nodes": [
+          { "id": "S1", "x": 0, "y": 0 },
+          { "id": "S2", "x": 2, "y": 0, "h": "loop: a" },
+          { "id": "S3", "x": 4, "y": 0, "h": "accepting" }
+        ],
+        "edges": ["S1>S2", "S2>S2", "S2>S3"],
+        "start": "S1",
+        "goal": "S3"
+      },
+      "text": "How does the exam ask? It draws a machine and hands you strings. Reading rules: the arrow that appears from nowhere marks the [[start state]] — every trace begins there. Each symbol of your string must ride one matching arrow out of the current state; an arrow looping back to its own state is a [[self-loop]] — it consumes its symbol without moving you. The double circle is the [[accepting state]]: a string is accepted iff its trace ends exactly there. Two ways to die: the current state has no arrow for the next symbol (stuck — rejected), or the symbols run out anywhere off the double circle (rejected). Below, a fresh door-lock machine — next, we trace it."
+    },
+    {
+      "t": "worked",
+      "h": "The trace machine",
+      "intro": "Same door machine (setup above). Trace the string `aba`, one symbol per arrow.",
+      "scenario": "DOOR",
+      "graph": {
+        "nodes": [
+          { "id": "S1", "x": 0, "y": 0 },
+          { "id": "S2", "x": 2, "y": 0, "h": "loop: a" },
+          { "id": "S3", "x": 4, "y": 0, "h": "accepting" }
+        ],
+        "edges": ["S1>S2", "S2>S2", "S2>S3"],
+        "start": "S1",
+        "goal": "S3"
+      },
+      "steps": [
+        {
+          "prompt": "Symbol 1 is `a`, you stand at S1 — you move to",
+          "opts": ["S2 — ride the a arrow out of S1", "S3 — straight to the double circle"],
+          "ans": 0,
+          "reveal": "One symbol, one arrow: the only a out of S1 lands in S2."
+        },
+        {
+          "prompt": "Symbol 2 is `b`, at S2 — you move to",
+          "opts": ["S3 — the b arrow exits to the double circle", "S2 — the self-loop absorbs it"],
+          "ans": 0,
+          "reveal": "The self-loop reads a, not b. Match the LABEL, not the habit."
+        },
+        {
+          "prompt": "Symbol 3 is `a`, at S3 —",
+          "opts": ["stuck — S3 has no arrows out", "back to S1 to reuse the a arrow"],
+          "ans": 0,
+          "reveal": "No arrow for the symbol = the trace dies. `aba` is REJECTED."
+        },
+        {
+          "prompt": "So which of these IS accepted?",
+          "opts": ["both `ab` and `aab`", "only `ab`"],
+          "ans": 0,
+          "reveal": "The self-loop absorbs any number of a's — the pattern is (a|b)·a*·b, always ending on the b into S3."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Same machine. Trace each string — **accepted means the trace ENDS at S3.**",
+      "scenario": "DOOR",
+      "graph": {
+        "nodes": [
+          { "id": "S1", "x": 0, "y": 0 },
+          { "id": "S2", "x": 2, "y": 0, "h": "loop: a" },
+          { "id": "S3", "x": 4, "y": 0, "h": "accepting" }
+        ],
+        "edges": ["S1>S2", "S2>S2", "S2>S3"],
+        "start": "S1",
+        "goal": "S3"
+      },
+      "buckets": ["accepted", "rejected"],
+      "items": [
+        { "txt": "`ab`", "k": 0 },
+        { "txt": "`ba`", "k": 1 },
+        { "txt": "`aaab`", "k": 0 },
+        { "txt": "`abb`", "k": 1 },
+        { "txt": "`bab`", "k": 0 },
+        { "txt": "`b`", "k": 1 }
+      ],
+      "expl": "`ba` is the sneaky one — every arrow exists, but the trace parks at S2, and parking off the double circle means rejected. `abb` dies AT S3: no arrows out, so any symbol after the entering `b` kills the trace. Accepted: `ab`, `aaab`, `bab` — each ends on the b into S3."
+    },
+    {
+      "t": "taps",
+      "hint": "The 2025 May-AN paper's machine. **Tap every statement the picture supports.**",
+      "img": "/duo-assets/software-testing/AN-2025T2-AN_p11_9eb3dc0aeb.jpeg",
+      "items": [
+        { "txt": "the [[self-loop]] at S₂ reads 1", "ok": true },
+        { "txt": "the curved arrow over the top reads 0", "ok": false },
+        { "txt": "S₃ is the double circle", "ok": true },
+        { "txt": "S₃ has an arrow going out", "ok": false },
+        { "txt": "the only arrow into S₃ reads 0", "ok": true }
+      ],
+      "expl": "The top curve is S₁'s second way into S₂ and it reads 1, not 0. S₃ has no exits at all — and its only entry reads 0. Put those two facts together yourself before the next question."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN"],
+      "qids": ["software-testing-end-term-2025-may-an-q72"],
+      "q": "Which of the following strings can be accepted by the given FSM? (S₁ is the [[start state]]; both **0** and **1** move S₁→S₂; the [[self-loop]] at S₂ reads **1**; S₂→S₃ on **0**; S₃ is the double circle with no exits.)",
+      "opts": [
+        "A string of only ones",
+        "A string starting with one, followed by zeros, and ending with a one",
+        "A string starting with zero, followed by ones, and ending with a zero",
+        "A string starting with a zero and ending with ones"
+      ],
+      "ans": 2,
+      "hints": [
+        "S₃ has **no exits** — accepted strings end on its entry symbol",
+        "The only arrow into S₃ reads 0"
+      ],
+      "expl": "S₃'s only entry is the 0 leaving S₂, and S₃ has no exits — so every accepted string ends in 0, which kills the other three options at a glance. Trace `0110`: S₁→S₂, loop, loop, into S₃ ✓. Pattern: any first symbol, then 1s, then a final 0.",
+      "why": {
+        "q": "Why-check — every accepted string here ends in 0 because:",
+        "opts": [
+          "the only arrow into S₃ reads 0, and S₃ has no exits",
+          "strings on this machine must alternate 0s and 1s"
+        ],
+        "ans": 0,
+        "txt": "forced entry symbol + dead-end accepting state = forced final symbol."
+      }
+    },
+    {
+      "t": "chunks",
+      "hint": "The FN sitting flipped the labels. **Tap the symbol every accepted string must end with.**",
+      "img": "/duo-assets/software-testing/FN-2025T2-FN-QP1-2025T2-FN-QP2_p11_df7c860999.jpeg",
+      "pre": "every accepted string must end in",
+      "chunks": [
+        { "txt": "0", "ok": false },
+        { "txt": "1", "ok": true }
+      ],
+      "expl": "This twin flipped the alphabet: the [[self-loop]] now reads 0 and the only entry to S₃ reads 1, so accepted strings end in 1. Recycling the AN answer (ends in 0) is the planted cross-sitting trap."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN"],
+      "qids": ["software-testing-end-term-2025-may-fn-q62"],
+      "q": "Which of the following strings can be accepted by the given FSM? (S₁ is the [[start state]]; both **0** and **1** move S₁→S₂; the [[self-loop]] at S₂ reads **0**; S₂→S₃ on **1**; S₃ is the double circle with no exits.)",
+      "opts": [
+        "A string of only zeros",
+        "A string starting with one, followed by zeros, and ending with a one",
+        "A string starting with a one and ending with zeros",
+        "A string starting with a one, followed by zeros, and ending with a zero"
+      ],
+      "ans": 1,
+      "hints": ["Same skeleton, **flipped labels** — re-read the arrow into S₃"],
+      "expl": "Only one option ends in 1: trace `1001` — S₁→S₂, 0-loop, 0-loop, final 1 into S₃ ✓. 'Only zeros' and both 'ending with zero(s)' options park at S₂ — ends-in-0 was the AN sitting's rule, and recycling it here is the planted trap. Pattern: (0|1)·0*·1."
+    },
+    {
+      "t": "story",
+      "title": "Arrows are one-way streets",
+      "img": "/duo-assets/software-testing/AN-Sw-Testing_p16_cc48e80527.png",
+      "text": "September grew the machine: four states, six arrows, letters instead of bits. The new danger is direction. Two arrows may share a label yet make different journeys — here `d` from S₁ drives to S₃, while `d` from S₂ drives to S₄. And the bottom pair only looks like a two-way road: `c` runs S₃→S₄, `e` runs S₄→S₃, never the reverse. Read the machine as undirected and you will accept strings it actually kills. Every arrowhead is a one-way sign — check it before you ride."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Read the arrowheads on the figure. **Complete the transition table.**",
+      "img": "/duo-assets/software-testing/AN-Sw-Testing_p16_cc48e80527.png",
+      "cols": ["From", "Input", "To"],
+      "rows": [
+        ["S₁", "a", "S₂"],
+        ["S₂", "d", { "ans": "S₄" }],
+        ["S₁", "d", { "ans": "S₃" }],
+        ["S₄", "e", { "ans": "S₃" }]
+      ],
+      "bank": ["S₃", "S₄", "S₁", "S₃"],
+      "expl": "The two `d` arrows share a label but not a destination: S₁'s d lands in S₃, S₂'s d in S₄. And `e` runs S₄→S₃ only — from S₃ the only exit is `c`. Read arrowheads before tracing anything."
+    },
+    {
+      "t": "classify",
+      "hint": "Trace on the figure; arrowheads decide. **Accepted = the trace ends at S₄.**",
+      "img": "/duo-assets/software-testing/AN-Sw-Testing_p16_cc48e80527.png",
+      "buckets": ["accepted", "rejected"],
+      "items": [
+        { "txt": "`dc`", "k": 0 },
+        { "txt": "`ade`", "k": 1 },
+        { "txt": "`abad`", "k": 0 },
+        { "txt": "`adc`", "k": 1 },
+        { "txt": "`dcec`", "k": 0 },
+        { "txt": "`bd`", "k": 1 }
+      ],
+      "expl": "`adc` is the direction trap — after `ad` you sit at S₄, and `c` only runs S₃→S₄: stuck. `ade` rides legally but parks at S₃; `bd` dies immediately (no `b` leaves S₁). `dc`, `abad`, `dcec` all finish on the double circle S₄."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-testing-end-term-2025-sep-an-q17"],
+      "q": "Which of the following strings can be accepted by the given FSM? (Start S₁, double circle S₄; arrows: S₁—a→S₂, S₂—b→S₁, S₁—d→S₃, S₂—d→S₄, S₃—c→S₄, S₄—e→S₃.)",
+      "opts": ["abed", "adec", "abde", "ad"],
+      "ans": [1, 3],
+      "hints": [
+        "Arrows are **one-way**: e runs S₄→S₃ only",
+        "After `ab` you are back at S₁"
+      ],
+      "expl": "`ad` (S₁→S₂→S₄) and `adec` (S₁→S₂→S₄→S₃→S₄) end on the double circle. `abed` dies — after `ab` you are back at S₁, which has no `e`; `abde` dies at S₃ because `e` runs S₄→S₃ only, the undirected-reading trap. **Partial marking**: a missed correct and an extra wrong both cost."
+    },
+    {
+      "t": "story",
+      "title": "Count, then trace",
+      "img": "/duo-assets/software-testing/AN-Sw-Testing_p12_ca37fc999b.png",
+      "text": "2026 kept the trace and added bookkeeping. An [[FSM]] is a graph, so graph-coverage vocabulary applies word for word: [[state coverage]] wants every circle visited — one [[test requirement]] per state; [[transition coverage]] wants every arrow ridden — one per arrow. Counting requirements is free marks: count circles, count arrowheads, self-crossing arcs included. And one last sting: a string can ride real arrows the whole way and still be rejected, because its trace ends off the double circle. A legal path is not an accepted string. This machine carries both 2026 questions — count it, then trace it."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Fresh machine. **One TR per circle, one TR per arrow** — count both.",
+      "graph": {
+        "nodes": [
+          { "id": "K", "x": 0, "y": 0 },
+          { "id": "L", "x": 2, "y": 0 },
+          { "id": "M", "x": 4, "y": 1 },
+          { "id": "N", "x": 2, "y": 2 }
+        ],
+        "edges": ["K>K", "K>L", "L>M", "L>N", "M>N", "N>K"],
+        "start": "K"
+      },
+      "cols": ["criterion", "how many TRs?"],
+      "rows": [
+        ["state coverage — visit every circle", { "ans": "4" }],
+        ["transition coverage — ride every arrow", { "ans": "6" }]
+      ],
+      "bank": ["4", "6", "5", "7"],
+      "expl": "Four circles → 4 TRs; six arrows → 6 TRs. The [[self-loop]] at K is a full [[transition]] — forgetting it gives the planted 5. Requirements count the machine's structure, not its strings."
+    },
+    {
+      "t": "compare",
+      "q": "One more fresh machine, two self-loops this time (drawn above). Count its TRs:",
+      "graph": {
+        "nodes": [
+          { "id": "G", "x": 0, "y": 0 },
+          { "id": "H", "x": 2, "y": 0 },
+          { "id": "J", "x": 4, "y": 1 },
+          { "id": "K", "x": 2, "y": 2 }
+        ],
+        "edges": ["G>H", "H>J", "J>K", "K>G", "G>J", "H>H", "K>K"],
+        "start": "G"
+      },
+      "a": "TRs for [[state coverage]]",
+      "b": "TRs for [[transition coverage]]",
+      "ans": "<",
+      "expl": "Four circles → **4** TRs; seven arrows → **7** TRs. Each [[self-loop]] is a full [[transition]] — miss the two loops and the arrow count silently drops by two. Count arrowheads, not gaps between circles."
+    },
+    {
+      "t": "contrast",
+      "hint": "Trace both on the figure. **Tap the accepted string.**",
+      "img": "/duo-assets/software-testing/AN-Sw-Testing_p12_ca37fc999b.png",
+      "a": { "txt": "`V`", "ok": true },
+      "b": { "txt": "`AW`", "ok": false },
+      "expl": "`AW` rides two real arrows (1→2→5) — a perfectly legal path that parks at state 5: rejected, because accepted means ending on the double circle. `V` is one hop, 1→6, straight onto it ✓."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan AN"],
+      "qids": ["software-testing-end-term-2026-jan-an-q17"],
+      "q": "Start state **1**, accepting state **6** (double circle). Which of the following are correct regarding the given FSM?",
+      "opts": [
+        "There are 8 test requirements for state coverage",
+        "Sequence `ABDWQ` can be accepted by this FSM",
+        "There are 6 test requirements for state coverage",
+        "Sequence `AWVXY` can be accepted by this FSM"
+      ],
+      "ans": [1, 2],
+      "hints": [
+        "State coverage: one TR per **circle**",
+        "Trace both sequences — check where each ends, or dies"
+      ],
+      "expl": "Six circles → **6** state-coverage TRs; 8 matches nothing here. `ABDWQ` runs 1→2→3→2→5→6 and ends on the double circle ✓; `AWVXY` dies at its third symbol — no V arrow leaves state 5. **Partial marking**: pick exactly the two."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan FN"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q17"],
+      "q": "Start state **1**, accepting state **6** (double circle). Which of the following are correct regarding the given FSM?",
+      "opts": [
+        "Sequence `ACVXY` can be accepted by this FSM",
+        "There are 11 test requirements for transition coverage",
+        "There are 5 test requirements for transition coverage",
+        "Sequence `ACAWQ` can be accepted by this FSM"
+      ],
+      "ans": [1, 3],
+      "hints": [
+        "A legal path must also **end at 6** to be accepted",
+        "One TR per arrow — count every arrowhead"
+      ],
+      "expl": "`ACVXY` traces cleanly (1→2→1→6→5→4) but parks at state 4 — a legal path, still a rejected string. `ACAWQ` runs 1→2→1→2→5→6 ✓. Count the arrows: A, B, C, D, U, V, W, P, Q, X, Y → **11** TRs; 5 is a decoy that counts nothing. **Partial marking** applies."
+    }
+  ]
+}

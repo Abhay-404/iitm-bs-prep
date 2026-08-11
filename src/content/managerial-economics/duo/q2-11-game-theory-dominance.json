@@ -1,0 +1,240 @@
+{
+  "id": "me-q2-game-theory-dominance",
+  "title": "Cross out, then stand still",
+  "sub": "strict vs weak dominance · iterated elimination · best reply · Nash",
+  "marks": "7 marks over 5 sittings · asked in all 5 papers",
+  "glyph": "♟️",
+  "appearances": 9,
+  "terms": ["strict dominance", "weak dominance", "dominant strategy", "best reply", "Nash equilibrium"],
+  "gloss": {
+    "game matrix": ["GAME MATRIX — a payoff table: rows = one player's strategies, columns = the other's", "Each cell shows what happens when those two choices meet."],
+    "payoff": ["PAYOFF — the number a player earns in a given cell", "Profit, utility, satisfaction — the score each player is trying to maximise."],
+    "strict dominance": ["STRICT DOMINANCE — strategy s beats s' STRICTLY in every column", "Better against everything the opponent can do. One tie anywhere and strict is dead."],
+    "weak dominance": ["WEAK DOMINANCE — never worse anywhere, strictly better somewhere", "Ties are allowed — but at least one column must be a genuine strict win."],
+    "dominant strategy": ["DOMINANT STRATEGY — one strategy that dominates every other strategy you have", "The no-brainer move: whatever the opponent does, nothing of yours does better."],
+    "iterated elimination": ["ITERATED ELIMINATION — delete dominated strategies, then re-test the smaller game", "Each deletion can expose new dominance; repeat until nothing more dies."],
+    "best reply": ["BEST REPLY — your highest-payoff choice GIVEN the opponent's fixed move", "Freeze their choice, scan your own payoffs along it, pick the biggest."],
+    "Nash equilibrium": ["NASH EQUILIBRIUM — a cell where no player gains by switching alone", "Hold the other player fixed; if neither one-person switch strictly helps, nobody moves."]
+  },
+  "scenarios": {
+    "TMB": "The exam's recurring matrix. Player 1 picks the row (**T, M or B**), Player 2 picks the column (**L or R**); only **Player 1's** [[payoff]]s are shown:\n`T:  L→1   R→0`\n`M:  L→2   R→0`\n`B:  L→2   R→1`",
+    "DUEL": "Fresh 2×2 duel — Rani picks row **A or B**, Sona picks column **X or Y**; cells are **(Rani, Sona)**:\n`A:  X→(5, 10)   Y→(7, 12)`\n`B:  X→(6, 8)    Y→(9, 6)`",
+    "AIRBUS": "Airbus picks its price in \\$ (rows), Boeing its price in \\$ (columns); each cell is **(Airbus profit, Boeing profit)**:\n`          B:10.5     B:11.5     B:12.5     B:13.5`\n`A:6.5    66, 190   68, 199   70, 198   73, 191`\n`A:7.5    79, 201   82, 211   85, 214   89, 208`\n`A:8.5    82, 212   86, 224   90, 229   95, 225`\n`A:9.5    75, 223   80, 237   85, 244   91, 245`",
+    "COORD": "Player 1 picks **U or D**, Player 2 picks **L or R**; each cell is **(Player 1, Player 2)**:\n`U:  L→(1, 1)   R→(1, 1)`\n`D:  L→(1, 1)   R→(2, 2)`",
+    "MEET": "Fresh game: Asha picks row **P or Q**, Bela picks column **X or Y**; cells are **(Asha, Bela)**:\n`P:  X→(6, 6)   Y→(6, 6)`\n`Q:  X→(6, 6)   Y→(9, 9)`"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Cross out what you'd never play",
+      "text": "A [[game matrix]] looks scary; the exam's first tool makes it smaller. If one of YOUR strategies is beaten by another of your strategies no matter what the opponent does, cross it out — you would simply never play it.\n\nTwo grades of beaten. [[strict dominance]]: the winner is strictly better in EVERY column — a single tie breaks it. [[weak dominance]]: never worse anywhere, and strictly better in at least one column — ties allowed, one strict win required.\n\nTwo housekeeping facts the papers grade: you judge dominance on YOUR OWN [[payoff]]s alone (the opponent's numbers are irrelevant), and five sittings run this test on one tiny matrix — swapping the words strict and weak to flip the key."
+    },
+    {
+      "t": "guess",
+      "q": "Gut call: you run a snack stall. Whatever price your rival sets, your **₹20** menu earns you more than your **₹35** menu. Keep the ₹35 option in consideration?",
+      "opts": ["No — it loses in every scenario, so it's dead", "Yes — the rival might still surprise me"],
+      "ans": 0,
+      "expl": "If ₹35 is beaten no matter what the rival does, no surprise can rescue it — that is [[strict dominance]], and crossing such strategies out is the whole first half of this lesson. The interesting fights are the ones with TIES, where the exam swaps one word to flip the answer."
+    },
+    {
+      "t": "worked",
+      "h": "The column-by-column test",
+      "intro": "Only YOUR payoffs, rows are your strategies: `P: X→5  Y→6` and `Q: X→5  Y→9`. Does Q dominate P — and in which sense?",
+      "steps": [
+        {
+          "prompt": "column X: Q gives 5, P gives 5 —",
+          "opts": ["a tie — strict dominance is already dead", "a tie — dominance of every kind is dead"],
+          "ans": 0,
+          "reveal": "One tie kills STRICT only. Weak survives: 'never worse' still holds."
+        },
+        {
+          "prompt": "column Y: Q gives 9, P gives 6 —",
+          "opts": ["the strict win that weak dominance requires", "irrelevant — column X already tied"],
+          "ans": 0,
+          "reveal": "Weak dominance = never worse everywhere PLUS strictly better somewhere. Both boxes now ticked."
+        },
+        {
+          "prompt": "verdict: Q — P",
+          "opts": ["weakly dominates", "strictly dominates"],
+          "ans": 0,
+          "reveal": "Tie somewhere + strict win somewhere = WEAK. Strict would need a strict win in every single column."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Two row-pairs, your payoffs only. **Tap the pair where the first row STRICTLY dominates the second.**",
+      "a": { "txt": "🅰 `7, 8` vs `5, 6`", "ok": true },
+      "b": { "txt": "🅱 `7, 8` vs `5, 8`", "ok": false },
+      "expl": "7 > 5 and 8 > 6 — strictly better in both columns: strict. In the second pair the 8 = 8 tie is fatal to strict, though [[weak dominance]] still holds there (never worse, strictly better in column one). One tie is the entire distance between the two words."
+    },
+    {
+      "t": "classify",
+      "hint": "First row vs second row, five fresh pairs. **Sort each relationship.**",
+      "buckets": ["strictly dominates", "weakly dominates", "neither"],
+      "items": [
+        { "txt": "⚔️ `8, 9` vs `6, 7`", "k": 0 },
+        { "txt": "⚔️ `8, 7` vs `8, 5`", "k": 1 },
+        { "txt": "⚔️ `9, 5` vs `7, 6`", "k": 2 },
+        { "txt": "⚔️ `6, 6` vs `6, 6`", "k": 2 },
+        { "txt": "⚔️ `9, 8` vs `7, 8`", "k": 1 }
+      ],
+      "expl": "Losing even ONE column (9,5 vs 7,6 loses the second) means no dominance at all, whatever happens elsewhere. The all-tie pair is the planted one: never worse, yes — but [[weak dominance]] still demands one strict win, and there is none. Strict only when every column is a strict win."
+    },
+    {
+      "t": "compare",
+      "scenario": "TMB",
+      "q": "Reading the exam's recurring board (above):",
+      "a": "B's payoff when Player 2 plays L",
+      "b": "B's payoff when Player 2 plays R",
+      "ans": ">",
+      "expl": "Row B reads 2 against L and 1 against R — rows are YOUR strategies, columns are the opponent's moves. Every dominance test on this board is two such reads per pair of rows. And the board showing only Player 1's numbers is not a defect: for Player 1's own dominance questions, that is all you ever need."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 0.5 marks", "2025-May · 0.5 marks", "2026-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q219", "managerial-economics-quiz-2-2025-may-q50", "managerial-economics-quiz-2-2026-jan-q8"],
+      "scenario": "TMB",
+      "q": "M weakly dominates T",
+      "ans": true,
+      "expl": "Column L: 2 > 1, a strict win; column R: 0 = 0, a tie — never worse plus better somewhere is exactly [[weak dominance]]: **True**, in all three papers that asked this word-for-word. The tie baits False, but ties are precisely what 'weak' tolerates (strict is what the tie would kill). Player 2's missing payoffs are irrelevant to Player 1's own dominance."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q220"],
+      "scenario": "TMB",
+      "q": "B weakly dominates M",
+      "ans": true,
+      "expl": "Tie at L (2 = 2), strict win at R (1 > 0): weak dominance again — **True**. Chain the family: M weakly beats T, B weakly beats M, and B beats T in BOTH columns (2 > 1, 1 > 0 — that one is even strict). [[iterated elimination]] of the weakly dominated rows leaves B as Player 1's survivor."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-May · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q51"],
+      "scenario": "TMB",
+      "q": "M weakly dominates B",
+      "ans": false,
+      "expl": "Column R sinks it: M gives 0, B gives 1 — worse even once means NO dominance of any kind: **False**. Dominance is directional: it is B that weakly dominates M, and the L-column tie lures 'equally good, so True'. M beating T earlier says nothing about M versus B — every pair gets its own test."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q9"],
+      "scenario": "TMB",
+      "q": "B strictly dominates M",
+      "ans": false,
+      "expl": "B vs M: strict win at R (1 > 0) but a tie at L (2 = 2) — one tie and STRICT is dead: **False**. The very same pair passes the WEAK test (2025-Jan asked exactly that, keyed True): the adverb is the entire question. Read strict/weak before you read the matrix."
+    },
+    {
+      "t": "story",
+      "title": "The same test, sixteen cells",
+      "text": "2024 blows the matrix up to 4×4: Airbus picks a row price, Boeing a column price, and every cell now holds TWO numbers — (Airbus, Boeing). The dominance test does not change: compare two of Airbus's rows using only the FIRST numbers, column by column, all four columns.\n\nTwo new moves ride on top. Counting: with four strategies, at most three can be strictly dominated — the dominating row cannot beat itself. And the equilibrium: once dominance pins Airbus's row, Boeing stops fighting a matrix and simply takes its [[best reply]] — its own biggest payoff ALONG THAT ROW. Pin the row, best-reply on it: that two-step is the whole equilibrium question."
+    },
+    {
+      "t": "worked",
+      "h": "Pin the row, then best-reply",
+      "intro": "Work the fresh duel above — Rani first, then Sona.",
+      "scenario": "DUEL",
+      "steps": [
+        {
+          "prompt": "Rani's rows, column by column: B vs A is 6 vs 5 (X) and 9 vs 7 (Y) — so B —",
+          "opts": ["strictly dominates A — judged on Rani's numbers alone", "can't be judged without Sona's numbers"],
+          "ans": 0,
+          "reveal": "Strictly better in every column = strict dominance, and only the row player's own payoffs enter the test."
+        },
+        {
+          "prompt": "Rani therefore plays B. Sona, reading her OWN payoffs along row B only — 8 (X) versus 6 (Y) — best-replies —",
+          "opts": ["X", "Y"],
+          "ans": 0,
+          "reveal": "With the row pinned, the opponent just takes the biggest of THEIR numbers on that row: 8 > 6."
+        },
+        {
+          "prompt": "the dominance equilibrium of the duel is —",
+          "opts": ["(B, X)", "(A, Y)"],
+          "ans": 0,
+          "reveal": "Pin the dominant row, best-reply on it. Check: from (B, X) neither player gains by moving alone."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "scenario": "DUEL",
+      "q": "Sona knows Rani's row is pinned at B. Compare her two options:",
+      "a": "Sona's payoff from replying X",
+      "b": "Sona's payoff from replying Y",
+      "ans": ">",
+      "expl": "Along row B her numbers are 8 and 6, so X wins — a [[best reply]] reads your OWN payoffs along the pinned row and nothing else. Note Sona had no [[dominant strategy]] of her own (Y is better on row A, X on row B): the equilibrium needed Rani's pin first. The 4×4 below is this exact comparison, one row, four columns."
+    },
+    {
+      "t": "contrast",
+      "scenario": "AIRBUS",
+      "hint": "New board. In the cell where Airbus prices \\$7.5 and Boeing \\$11.5 you read `82, 211`. **Tap the correct split.**",
+      "a": { "txt": "💰 Airbus 82, Boeing 211", "ok": true },
+      "b": { "txt": "💰 Airbus 211, Boeing 82", "ok": false },
+      "expl": "Row player first — the scenario line fixes the order (Airbus profit, Boeing profit). Misread the pair and every verdict flips. Airbus's dominance checks use only FIRST numbers; Boeing's best reply uses only SECOND numbers."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q236"],
+      "scenario": "AIRBUS",
+      "q": "How many strategies/actions of Airbus are strictly dominated?",
+      "opts": ["1", "2", "3", "4"],
+      "ans": 2,
+      "expl": "Airbus's \\$8.5 row (82, 86, 90, 95) strictly beats every other row in every column — against \\$9.5 it's 82>75, 86>80, 90>85 and the squeaker 95>91, the narrow margin where under-counters stop at 2. So all three other prices are strictly dominated: **3**, and \\$8.5 is Airbus's [[dominant strategy]]. Four is impossible — a strategy cannot strictly dominate itself."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q237"],
+      "scenario": "AIRBUS",
+      "q": "Dominant strategy equilibrium of this game will be",
+      "opts": ["(\\$8.5, \\$10.5)", "(\\$8.5, \\$11.5)", "(\\$8.5, \\$12.5)", "(\\$8.5, \\$13.5)"],
+      "ans": 2,
+      "expl": "Airbus is pinned at \\$8.5; Boeing reads its OWN numbers along that row — 212, 224, 229, 225 — and best-replies \\$12.5, the cell (90, 229). Boeing has no dominant strategy of its own (its best column moves with the row), which is why the reasoning is iterated: pin first, reply second. Stability check: from (\\$8.5, \\$12.5), every unilateral move loses the mover money."
+    },
+    {
+      "t": "story",
+      "title": "When nothing can be crossed out",
+      "text": "2024-May's game has no strict dominance anywhere — row D only WEAKLY beats U (they tie against L). Weak ties make deletion unsafe: cross out U and you may throw away a genuine outcome. So the exam switches tools: [[Nash equilibrium]].\n\nA cell is Nash if NEITHER player can gain by changing their move ALONE — hold the other's choice fixed, test one switch each, look for a STRICT gain. No strict gain for anyone: nobody moves, the cell is an equilibrium. Run the test on all four cells; never trust instinct.\n\nThe punchline: ties keep UGLY cells alive. A mediocre tied cell that nobody can improve alone is just as much an equilibrium as the outcome everyone prefers."
+    },
+    {
+      "t": "classify",
+      "scenario": "MEET",
+      "hint": "Fresh game above. Test every cell: can EITHER player gain by switching alone? **Sort all four cells.**",
+      "buckets": ["Nash — nobody moves", "not Nash — someone deviates"],
+      "items": [
+        { "txt": "🤝 (P, X)", "k": 0 },
+        { "txt": "🚪 (P, Y)", "k": 1 },
+        { "txt": "🚪 (Q, X)", "k": 1 },
+        { "txt": "🤝 (Q, Y)", "k": 0 }
+      ],
+      "expl": "At (P, X) both possible switches earn the same 6 — no STRICT gain, so it is Nash, ugly as it looks. (P, Y) dies to Asha jumping to Q (9 > 6); (Q, X) dies to Bela jumping to Y (9 > 6); (Q, Y) at (9, 9) survives everything. Two equilibria — the ties protect the bad one."
+    },
+    {
+      "t": "contrast",
+      "scenario": "MEET",
+      "hint": "Q never does worse than P and sometimes better. **Tap the safe way to treat P.**",
+      "a": { "txt": "✂️ delete P — dominated is dominated", "ok": false },
+      "b": { "txt": "🔍 keep P and test its cells — weak ties can hide equilibria", "ok": true },
+      "expl": "Q only WEAKLY dominates P (they tie against X), and deleting a weakly dominated row can throw away a real equilibrium — you just saw (P, X) survive the Nash test. Only STRICT elimination is always safe. On the real board next, test all four cells — never delete first."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2024-may-q107"],
+      "scenario": "COORD",
+      "q": "Nash equilibrium in this game is (are)",
+      "opts": ["(D, R)", "(U, L)", "Both (D, R) and (U,L)", "None of these"],
+      "ans": 2,
+      "expl": "Run the unilateral test on all four cells: at (U, L) every switch still earns 1 — no strict gain, Nash; at (D, R) = (2, 2) every switch drops to 1 — Nash; (U, R) and (D, L) each die to one player jumping to a 2. D only WEAKLY dominates U (tie against L), so nothing could be deleted and BOTH survive. Picking (D, R) alone misses the coordination failure the tie keeps alive.",
+      "why": {
+        "q": "Quick why-check — (U, L) survives because:",
+        "opts": ["neither player gains STRICTLY by switching alone", "it gives the highest total payoff"],
+        "ans": 0,
+        "txt": "exactly — Nash asks only about unilateral strict gains, never about being best overall."
+      }
+    }
+  ]
+}

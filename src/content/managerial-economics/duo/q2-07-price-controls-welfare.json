@@ -1,0 +1,318 @@
+{
+  "id": "me-q2-price-controls-welfare",
+  "title": "Ceilings, floors, burnt surplus",
+  "sub": "binding controls · short side · CS/PS areas · DWL",
+  "marks": "16 marks · the two 2024 papers' heavy block",
+  "glyph": "⚖️",
+  "appearances": 8,
+  "terms": ["price ceiling", "price floor", "short side", "consumer surplus", "producer surplus", "deadweight loss"],
+  "gloss": {
+    "equilibrium": ["EQUILIBRIUM — the price where Qd = Qs", "The market's no-referee resting point: buyers' and sellers' desired quantities match. From Quiz-1's demand-supply mechanics."],
+    "price ceiling": ["PRICE CEILING — a legal MAXIMUM price", "Rent caps, fare caps: the price may not go above this line. Meant to shield buyers."],
+    "price floor": ["PRICE FLOOR — a legal MINIMUM price", "Farm support prices, minimum wages: the price may not fall below this line. Meant to shield sellers."],
+    "binding": ["BINDING — a control that actually changes the outcome", "A ceiling binds only BELOW the market price; a floor only ABOVE it. Otherwise the market never touches the fence."],
+    "short side": ["SHORT SIDE — whichever of Qd, Qs is smaller at the controlled price", "Nobody can be forced to trade, so the smaller number sets the quantity that actually changes hands: trade = min(Qd, Qs)."],
+    "shortage": ["SHORTAGE — excess demand: Qd − Qs at the controlled price", "Under a binding ceiling, buyers want more than sellers bring; the gap is the queue of empty-handed buyers."],
+    "excess supply": ["EXCESS SUPPLY — Qs − Qd at the controlled price", "Under a binding floor, sellers bring more than buyers take; the gap sits unsold."],
+    "consumer surplus": ["CONSUMER SURPLUS (CS) — the area between the demand curve and the price, over the units actually bought", "What buyers would have paid minus what they did pay — their slice of the pie."],
+    "producer surplus": ["PRODUCER SURPLUS (PS) — the area between the price and the supply curve, over the units actually sold", "Revenue minus what the units cost to bring to market — the sellers' slice."],
+    "deadweight loss": ["DEADWEIGHT LOSS (DWL) — total surplus that vanishes when trades die", "Surplus destroyed, not transferred: the triangle between the curves over the units no longer traded."],
+    "inverse demand": ["INVERSE DEMAND — the demand curve written as a price: P(Q)", "Flip Q = 10 − 0.5P into P = 20 − 2Q so you can read heights off the curve for area calculations."]
+  },
+  "scenarios": {
+    "MKT": "The 2024 exam market (both sittings): demand **Qd = 10 − 0.5P**; supply **Qs = −2 + P** for **P ≥ 2** (sellers supply nothing below \\$2). 2024-Jan imposes a **price ceiling of \\$6**; 2024-May imposes a **price floor of \\$12**. Rationing is efficient: highest-value buyers and lowest-cost sellers trade first."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: onion prices spike, so the government caps them well below the market rate. Do MORE onions reach buyers than before?",
+      "opts": ["Yes — cheaper onions, more sold", "No — fewer onions show up at all"],
+      "ans": 1,
+      "expl": "At a forced low price, farmers bring less to market — buyers queue for a SMALLER pile than before. Price controls protect one side and shrink the trade itself. This chapter puts exact numbers — and 16 exam marks — on that shrinkage."
+    },
+    {
+      "t": "story",
+      "title": "The referee price",
+      "text": "Left alone, a market settles where the two schedules agree — the [[equilibrium]]: every buyer who'll pay the price finds a seller who'll take it.\n\nGovernments sometimes overrule that price. A [[price ceiling]] is a legal MAXIMUM — rent caps, fare caps — meant to shield buyers. A [[price floor]] is a legal MINIMUM — farm support prices — meant to shield sellers. A control matters only if it is [[binding]]: a ceiling must sit BELOW the market price, a floor ABOVE it, or nothing changes.\n\nOnce it binds, buyers and sellers want DIFFERENT quantities. Nobody can be forced to trade — so the smaller number wins. The [[short side]] of the market sets what actually changes hands. Everything in this chapter follows from that one rule."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Fresh market: Qd = 22 − P, Qs = P − 2 (nothing below ₹2). **Fill the missing quantities.**",
+      "cols": ["P (₹)", "Qd = 22 − P", "Qs = P − 2"],
+      "rows": [
+        ["12", "10", "10"],
+        ["7", { "ans": 15 }, "5"],
+        ["17", "5", { "ans": 15 }]
+      ],
+      "bank": ["15", "15", "29", "19"],
+      "expl": "At ₹12 the wants match — that is the [[equilibrium]], no referee involved. Push the price to ₹7 and buyers want 15 while only 5 units appear; lift it to ₹17 and sellers bring 15 while buyers take 5. Mismatch at the controlled price is this whole lesson."
+    },
+    {
+      "t": "classify",
+      "hint": "The fresh market clears at ₹12. **Sort each referee price: binds, or does nothing?**",
+      "buckets": ["binds", "does nothing"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "ceiling at ₹7", "k": 0 },
+        { "txt": "ceiling at ₹14", "k": 1 },
+        { "txt": "floor at ₹17", "k": 0 },
+        { "txt": "floor at ₹10", "k": 1 },
+        { "txt": "ceiling at ₹20", "k": 1 }
+      ],
+      "expl": "A ceiling binds only BELOW the market price — it must push down; a floor binds only ABOVE — it must push up. A ₹14 or ₹20 maximum and a ₹10 minimum leave the ₹12 market untouched: the fence stands where the market never goes. The exam's controls all bind, but the check costs one comparison."
+    },
+    {
+      "t": "worked",
+      "h": "Short side rules",
+      "intro": "Ceiling ₹7 on the fresh market: buyers want **15**, sellers bring **5**.",
+      "steps": [
+        {
+          "prompt": "How many units actually trade?",
+          "opts": ["5 — you can't force sellers to sell", "15 — demand decides"],
+          "ans": 0,
+          "reveal": "Trade = min(Qd, Qs). The short side always sets the quantity."
+        },
+        {
+          "prompt": "The shortage is —",
+          "opts": ["15 − 5 = 10", "10 − 5 = 5"],
+          "ans": 0,
+          "reveal": "Shortage = Qd − Qs at the CONTROL price — the cheap price pulls in extra buyers (15, not the old 10)."
+        },
+        {
+          "prompt": "Mirror world — floor ₹17: sellers bring 15, buyers take 5. The excess supply is —",
+          "opts": ["15 − 5 = 10", "15 − 10 = 5"],
+          "ans": 0,
+          "reveal": "Same subtraction, other side: Qs − Qd at the floor. The unsold pile, measured at the controlled price."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "scenario": "MKT",
+      "hint": "The exam's own market. **Find its free-market anchors** before any referee arrives.",
+      "cols": ["anchor", "value"],
+      "rows": [
+        ["P* — the price where Qd = Qs", { "ans": 8 }],
+        ["Q* — units traded there", { "ans": 6 }],
+        ["choke price — the P where Qd hits 0", { "ans": 20 }]
+      ],
+      "bank": ["8", "6", "20", "12"],
+      "expl": "10 − 0.5P = −2 + P → 12 = 1.5P → P* = \\$8, and Q* = 10 − 4 = 6. Demand dies at \\$20 — the top anchor surplus triangles will hang from; sellers quit below \\$2 — the bottom anchor. Both 2024 papers control exactly this market."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q246"],
+      "scenario": "MKT",
+      "q": "What is the size of the [[shortage]] in the market with the **\\$6 price ceiling**?",
+      "ans": 3,
+      "expl": "At \\$6: Qd = 10 − 3 = 7 and Qs = −2 + 6 = 4, so shortage = 7 − 4 = **3**. The planted wrong answer is 2 (old Q* of 6 minus 4) — but the cheap price pulls in EXTRA buyers, so measure excess demand at \\$6, never against the dead equilibrium. Only 4 units trade — the [[short side]]."
+    },
+    {
+      "t": "story",
+      "title": "The welfare ledger",
+      "text": "Is a control good or bad? Economists keep score in surplus.\n\nA buyer who would pay \\$20 but pays \\$8 walks away \\$12 happier — [[consumer surplus]], the area between the demand curve and the price line, over units actually bought. Sellers mirror it: [[producer surplus]] is the area between the price and the supply curve. To read those heights, each curve must be written as a price — the [[inverse demand]]: flip Qd = 10 − 0.5P into P = 20 − 2Q.\n\nCS plus PS is the market's whole pie. When a control kills trades both sides wanted, their surplus is not transferred anywhere — it evaporates. That vanished slice is the [[deadweight loss]], and the exam prices it to the dollar.",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 0, "y": 0, "h": "choke $20" },
+          { "id": "B", "x": 4, "y": 4 },
+          { "id": "C", "x": 0, "y": 3.5, "h": "$2" },
+          { "id": "E", "x": 4, "y": 0.5 },
+          { "id": "M", "x": 2, "y": 2, "h": "P*, Q*" }
+        ],
+        "edges": ["A-B", "C-E"],
+        "start": "M"
+      }
+    },
+    {
+      "t": "build",
+      "hint": "From Qd = 10 − 0.5P, **build the inverse demand** — price as a function of quantity.",
+      "pre": "P =",
+      "slots": 2,
+      "sep": " − ",
+      "bank": ["20", "2Q", "10", "0.5Q", "40"],
+      "ans": ["20", "2Q"],
+      "render": "math",
+      "expl": "Solve for P: 0.5P = 10 − Q → P = 20 − 2Q — the 0.5 flips into ×2, and the intercept is the \\$20 choke price you already found. Supply flips the same way: Qs = −2 + P becomes P = Q + 2. Every area in this chapter hangs between these two lines."
+    },
+    {
+      "t": "worked",
+      "h": "Score the ceiling",
+      "intro": "Fresh market: inverse demand P = 22 − Q, inverse supply P = Q + 2, free point (Q = 10, ₹12). Ceiling ₹7 → only **5** units trade.",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 0, "y": 0, "h": "₹22" },
+          { "id": "B", "x": 4, "y": 4 },
+          { "id": "C", "x": 0, "y": 3.5, "h": "₹2" },
+          { "id": "E", "x": 4, "y": 0.5 },
+          { "id": "F", "x": 0, "y": 2.6, "h": "ceiling ₹7" },
+          { "id": "G", "x": 4, "y": 2.6 }
+        ],
+        "edges": ["A-B", "C-E", "F-G"]
+      },
+      "steps": [
+        {
+          "prompt": "First, the free-market CS — the triangle from the ₹22 choke down to ₹12, over 10 units:",
+          "opts": ["½ × 10 × 10 = 50", "22 × 10 = 220"],
+          "ans": 0,
+          "reveal": "Base = units traded, height = choke − price. PS mirrors it below: ½ × 10 × 10 = 50. Free total = 100."
+        },
+        {
+          "prompt": "Now the ceiling, 5 units. PS = area between ₹7 and the supply line P = Q + 2:",
+          "opts": ["½ × 5 × 5 = 12.5", "½ × 15 × 5 = 37.5"],
+          "ans": 0,
+          "reveal": "Height starts at 7 − 2 = 5 and closes to 0 at Q = 5. Only SOLD units earn surplus."
+        },
+        {
+          "prompt": "CS: demand heights above ₹7 run from 15 (at Q = 0) to 10 (at Q = 5):",
+          "opts": ["½ × (15 + 10) × 5 = 62.5", "½ × 15 × 15 = 112.5"],
+          "ans": 0,
+          "reveal": "A trapezoid — and its base is the 5 TRADED units, never the 15 demanded."
+        },
+        {
+          "prompt": "Ceiling total = 12.5 + 62.5 = 75. The deadweight loss:",
+          "opts": ["100 − 75 = 25", "shortage 10 × ₹7 = 70"],
+          "ans": 0,
+          "reveal": "DWL = free total − controlled total. Check: triangle between the curves over the 5 lost units, ½ × 5 × 10 = 25 ✓."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "A binding ceiling: buyers want 15, only 5 units exist. **Tap the base every surplus area stands on.**",
+      "a": { "txt": "the 5 traded units", "ok": true },
+      "b": { "txt": "the 15 demanded units", "ok": false },
+      "expl": "Only 5 units exist — surplus lives on real trades; the other 10 would-be buyers leave with nothing. An area drawn over the DEMANDED quantity scores units nobody got, which is the exam's favourite wrong area. Same discipline for sellers under a floor: only units actually SOLD count."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q247"],
+      "scenario": "MKT",
+      "q": "With the **\\$6 price ceiling** in place, what is the [[producer surplus]]?",
+      "ans": 8,
+      "expl": "4 units trade at \\$6; supply line P = Q + 2 → height 6 − 2 = 4 at Q = 0, closing to 0 at Q = 4: PS = ½ × 4 × 4 = **8**. Down from 18 in the free market — the ceiling guts sellers. Using Qd = 7 as the base is the planted error: only 4 units were ever produced."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q248"],
+      "scenario": "MKT",
+      "q": "With the **\\$6 price ceiling**, what is the [[consumer surplus]]?",
+      "ans": 40,
+      "expl": "Demand heights above \\$6: 20 − 6 = 14 at Q = 0 and 12 − 6 = 6 at Q = 4 → trapezoid ½ × (14 + 6) × 4 = **40**. Consumers GAIN versus the free market's 36: +8 transferred from sellers minus 4 lost on the two dead trades. The bait is 49 = ½ × 14 × 7 — a triangle over 7 demanded units that were never all available. This assumes the 4 units reach the highest-value buyers — the paper's efficient-rationing convention."
+    },
+    {
+      "t": "contrast",
+      "hint": "Fresh ceiling ₹7: trade fell 10 → 5, buyers want 15. **Tap the deadweight-loss region.**",
+      "a": { "txt": "between the curves, from Q = 5 to Q = 10", "ok": true },
+      "b": { "txt": "between the curves, from Q = 5 to Q = 15", "ok": false },
+      "expl": "DWL lives on trades that USED to be worth making — from 5 back up to the free-market 10; here ½ × 5 × 10 = 25. Units from 10 to 15 were never worth producing, so stretching the triangle across the whole shortage is the oversized-triangle bait. The lost-trade span ends at Q*, always."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q249"],
+      "scenario": "MKT",
+      "q": "With the **\\$6 price ceiling**, what is the [[deadweight loss]]?",
+      "ans": 6,
+      "expl": "Ledger route: free total = 36 + 18 = 54; ceiling total = 40 + 8 = 48; DWL = **6**. Triangle check: from Q = 4 to Q* = 6, gap = 12 − 6 = 6 at Q = 4 → ½ × 2 × 6 = 6 ✓. Spanning the shortage (Q = 4 to 7) gives the bait 9. Exam-intel: this paper printed no official key — 6 is verified by three independent routes."
+    },
+    {
+      "t": "story",
+      "title": "Flip the referee",
+      "text": "May 2024: the very same market, but the referee switches sides — a **\\$12 floor**, a legal minimum above the free \\$8 (think farm support prices).\n\nNow sellers rush in with 10 units and buyers retreat to 4. The queue of empty-handed buyers is replaced by a pile of unsold goods — [[excess supply]]. The [[short side]] switched from sellers to buyers, but the rule didn't: 4 units trade, again.\n\nAnd the money reverses. Under the ceiling, consumers gained at sellers' expense; under the floor, producers feast while consumers pay more for less. That reversal is the whole politics of price floors — and the whole of May's question set."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Fresh market again, now a **floor of ₹17**. Fill its numbers.",
+      "cols": ["quantity", "value"],
+      "rows": [
+        ["Qd at ₹17 (= 22 − 17)", { "ans": 5 }],
+        ["Qs at ₹17 (= 17 − 2)", { "ans": 15 }],
+        ["units that actually trade", { "ans": 5 }]
+      ],
+      "bank": ["5", "5", "15", "10"],
+      "expl": "Buyers shrink to 5, sellers swell to 15 — an [[excess supply]] of 10 sits unsold. Trade = min(5, 15) = 5: the [[short side]] is now the buyers. Every ceiling recipe survives; only the geometry flips vertically."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2024-may-q114"],
+      "scenario": "MKT",
+      "q": "What is the size of the [[excess supply]] in the market with the **\\$12 price floor**?",
+      "ans": 6,
+      "expl": "At \\$12: Qs = −2 + 12 = 10 and Qd = 10 − 6 = 4, so excess supply = 10 − 4 = **6**, all unsold. Both quantities are read AT \\$12 — mixing in the old equilibrium manufactures the baits 4 (= 10 − 6) and 2 (= 6 − 4). Trade is 4, the short side — consumers now."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2024-may-q115"],
+      "scenario": "MKT",
+      "q": "With the **\\$12 price floor**, what is the [[consumer surplus]]?",
+      "ans": 16,
+      "expl": "4 units at \\$12; demand height 20 − 12 = 8 at Q = 0, closing to 0 exactly at Q = 4 (the demand price there is 12): a clean triangle, CS = ½ × 4 × 8 = **16**. Down from 36 — consumers pay more for less. No trapezoid this time: the floor happens to meet demand right at the traded quantity."
+    },
+    {
+      "t": "contrast",
+      "hint": "Floor ₹17, 5 units sell, supply line P = Q + 2. **Tap the producer-surplus region.**",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 0, "y": 0, "h": "₹22" },
+          { "id": "B", "x": 4, "y": 4 },
+          { "id": "C", "x": 0, "y": 3.5, "h": "₹2" },
+          { "id": "E", "x": 4, "y": 0.5 },
+          { "id": "F", "x": 0, "y": 1.2, "h": "floor ₹17" },
+          { "id": "G", "x": 4, "y": 1.2 }
+        ],
+        "edges": ["A-B", "C-E", "F-G"]
+      },
+      "a": { "txt": "between ₹17 and the supply line, over the 5 sold units", "ok": true },
+      "b": { "txt": "between ₹17 and the supply line, over all 15 offered units", "ok": false },
+      "expl": "PS = ½ × (15 + 10) × 5 = 62.5 — heights 17 − 2 = 15 down to 17 − 7 = 10, over the SOLD 5 only. The 10 unsold units never earn revenue; counting them is the floor's version of the demanded-units bait. Note the mirror: under the floor PS is the trapezoid, exactly as CS was under the ceiling."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2024-may-q116"],
+      "scenario": "MKT",
+      "q": "With the **\\$12 price floor**, what is the [[producer surplus]]?",
+      "ans": 32,
+      "expl": "Sellers get \\$12 on 4 units; heights above the supply line: 12 − 2 = 10 at Q = 0 and 12 − 6 = 6 at Q = 4 → PS = ½ × (10 + 6) × 4 = **32** (rectangle 24 + triangle 8, if you prefer). Up from 18 — the floor is a gift to producers, and that is the farm-lobby arithmetic in one number. Scoring all 10 offered units counts crops that rot unsold; the 4 sales go to the lowest-cost sellers — the stated convention."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2024-may-q117"],
+      "scenario": "MKT",
+      "q": "With the **\\$12 price floor**, what is the [[deadweight loss]]?",
+      "ans": 6,
+      "expl": "Ledger: floor total = 16 + 32 = 48 against the free 54 → DWL = **6**, identical to the ceiling's. Triangle check: Q = 4 to 6, gap 12 − 6 = 6 → ½ × 2 × 6 = 6 ✓. Stretching the triangle over the excess supply (Q = 4 to 10) manufactures 18 — the oversized-triangle bait again; unsold output is not destroyed value."
+    },
+    {
+      "t": "story",
+      "title": "One ledger, two mirrors",
+      "text": "Line the two policies up. Ceiling \\$6: consumers 36 → 40, producers 18 → 8. Floor \\$12: consumers 36 → 16, producers 18 → 32. Both strangle trade to the same 4 units — the two control prices are just the demand and supply heights at Q = 4 — so both kill the same two trades and burn the same [[deadweight loss]] of 6.\n\nEvery row obeys one law: **ΔCS + ΔPS + DWL = 0**. Whatever one side loses either lands in the other side's pocket or evaporates — there is no third place.\n\nThat identity is a free self-check: compute any two pieces and the third has nowhere to hide. Controls choose who gets robbed; they never avoid the burning."
+    },
+    {
+      "t": "tablefill",
+      "hint": "The ledger law: **ΔCS + ΔPS + DWL = 0**. Fill the missing swings versus the free market.",
+      "cols": ["swing", "ceiling \\$6", "floor \\$12"],
+      "rows": [
+        ["ΔCS", "+4", { "ans": -20 }],
+        ["ΔPS", { "ans": -10 }, "+14"],
+        ["DWL", "6", "6"]
+      ],
+      "bank": ["-20", "-10", "+14", "-16"],
+      "expl": "Ceiling: +4 − 10 + 6 = 0 ✓. Floor: −20 + 14 + 6 = 0 ✓ — consumers lose 20, producers pocket 14, and 6 evaporates. The transfer flips sign between the two policies; the burning never does."
+    },
+    {
+      "t": "compare",
+      "q": "Same market, both 2024 controls — each strangles trade to 4 units. Compare —",
+      "a": "DWL under the \\$6 ceiling",
+      "b": "DWL under the \\$12 floor",
+      "ans": "=",
+      "expl": "Both kill the same two trades (Q from 4 back to 6), so both burn the same 6 of surplus. Controls differ in WHO they rob, not in what they waste — the transfer flips, the triangle doesn't."
+    }
+  ]
+}

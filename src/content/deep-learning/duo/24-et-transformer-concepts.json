@@ -1,0 +1,607 @@
+{
+ "id": "dl-et-transformer-concepts",
+ "title": "Attention is all you need",
+ "sub": "parallelism · multi-head · masking · cross-attention",
+ "marks": "19 marks bank-wide · asked in 4 of 5 papers",
+ "glyph": "👀",
+ "appearances": 7,
+ "terms": [
+  "self-attention",
+  "query",
+  "key",
+  "value",
+  "multi-head attention",
+  "head",
+  "subspace",
+  "masked self-attention",
+  "cross-attention",
+  "feed-forward network"
+ ],
+ "gloss": {
+  "RNN": [
+   "RNN — Recurrent Neural Network: sₜ = f(Uxₜ + Wsₜ₋₁)",
+   "Reads a sequence one token at a time, carrying a memory from the previous step."
+  ],
+  "LSTM": [
+   "LSTM — Long Short-Term Memory, an RNN with gates",
+   "A recurrent cell whose gated memory cₜ still depends on cₜ₋₁ — one step at a time."
+  ],
+  "Transformer": [
+   "TRANSFORMER — the attention-only sequence model (2017)",
+   "Replaces recurrence with attention so every token is processed at once."
+  ],
+  "self-attention": [
+   "SELF-ATTENTION — each token scores every token in its OWN sequence",
+   "Every word asks 'who here matters to me?' and blends the answers — all pairs in one matrix multiply."
+  ],
+  "query": [
+   "QUERY (Q) — the question a token asks: Q = HWᑫ",
+   "What this token wants to know about the others."
+  ],
+  "key": [
+   "KEY (K) — a token's label for being found: K = HWᴷ",
+   "What each token offers to be matched against a query."
+  ],
+  "value": [
+   "VALUE (V) — the content handed over: V = HWᵛ",
+   "What actually gets blended once the match strengths are known."
+  ],
+  "softmax": [
+   "SOFTMAX — turns scores into positive weights that sum to 1",
+   "Big score → big share; a score of −∞ → a share of exactly zero."
+  ],
+  "logits": [
+   "LOGITS — the raw scores fed INTO softmax",
+   "The pre-softmax numbers; here, the scaled dot products QKᵀ/√d_k."
+  ],
+  "multi-head attention": [
+   "MULTI-HEAD ATTENTION — h attention runs in parallel, each with its own Wᵢᑫ, Wᵢᴷ, Wᵢᵛ",
+   "Several narrow readers, each watching a different kind of relationship; outputs concatenated."
+  ],
+  "head": [
+   "HEAD — one of the h parallel attention units",
+   "One reader with its own projections, working in a d/h-dimensional slice."
+  ],
+  "subspace": [
+   "SUBSPACE — a low-dimensional slice of the d-dimensional embedding space",
+   "A narrow view of each token; different heads use different slices."
+  ],
+  "masked self-attention": [
+   "MASKED SELF-ATTENTION — decoder self-attention with −∞ ADDED on future positions",
+   "Adds 0 (allowed) or −∞ (future, blocked) to the logits so softmax gives the future weight 0."
+  ],
+  "cross-attention": [
+   "CROSS-ATTENTION — decoder queries the encoder: Q from decoder, K and V from encoder",
+   "The decoder asks; the encoder's outputs answer."
+  ],
+  "encoder": [
+   "ENCODER — the transformer half that READS the source sequence",
+   "Turns the input sentence into a stack of context-rich vectors."
+  ],
+  "decoder": [
+   "DECODER — the transformer half that WRITES the output sequence",
+   "Generates the target one token at a time, consulting the encoder as it goes."
+  ],
+  "teacher forcing": [
+   "TEACHER FORCING — training with the TRUE target tokens fed as input",
+   "All target words are on the table during training — which is why masking is needed."
+  ],
+  "feed-forward network": [
+   "FFN — the transformer block's two-layer MLP, applied position-wise",
+   "The same little network runs on every token's vector separately — no mixing across tokens."
+  ],
+  "position-wise": [
+   "POSITION-WISE — applied to each position independently, with the same weights",
+   "Token 1 and token 50 go through the identical mini-network, separately."
+  ]
+ },
+ "slides": [
+  {
+   "t": "story",
+   "title": "One token at a time",
+   "text": "A translation model reads *The train to Chennai leaves at nine*. An [[RNN]] processes it like a queue at a railway counter — token 1, then token 2 — because its memory $s_t = f(Ux_t + Ws_{t-1})$ needs $s_{t-1}$ first. Seven tokens, seven steps, strictly in order — even during training, when the whole sentence is already on the table. A GPU with thousands of cores sits waiting on one dependency.\n\n[[self-attention]] fires the queue. Every token makes a [[query]], a [[key]] and a [[value]], and ONE matrix multiply compares all pairs at once — sequential depth falls from O(T) to O(1).\n\nThis chapter is what that trade buys: speed, heads, masks, and a block diagram worth 19 marks."
+  },
+  {
+   "t": "classify",
+   "hint": "One test decides: **does this computation need the previous step's output?** Sort each.",
+   "buckets": [
+    "must wait (serial)",
+    "all at once (parallel)"
+   ],
+   "mode": "tap",
+   "items": [
+    {
+     "txt": "$s_t = f(Ux_t + Ws_{t-1})$",
+     "k": 0
+    },
+    {
+     "txt": "$Q = HW^Q$ for the whole sequence matrix $H$",
+     "k": 1
+    },
+    {
+     "txt": "$\\mathrm{softmax}(QK^\\top/\\sqrt{d_k})\\,V$",
+     "k": 1
+    },
+    {
+     "txt": "[[LSTM]] cell state $c_t$ built from $c_{t-1}$",
+     "k": 0
+    }
+   ],
+   "expl": "The recurrence needs $s_{t-1}$'s OUTPUT before $s_t$ can start — T steps, strictly in order, O(T) sequential depth. $Q=HW^Q$ and the softmax act on the whole sequence at once: O(1) sequential steps. That drop is the transformer's entire training speed-up."
+  },
+  {
+   "t": "taps",
+   "hint": "Transformers vs RNNs on long sequences. **Tap every claim that is actually true.**",
+   "items": [
+    {
+     "txt": "parallel computation across all tokens during training",
+     "ok": true
+    },
+    {
+     "txt": "lower memory usage",
+     "ok": false
+    },
+    {
+     "txt": "smaller model size",
+     "ok": false
+    },
+    {
+     "txt": "simpler architecture",
+     "ok": false
+    },
+    {
+     "txt": "distant tokens interact in one hop, not T hops",
+     "ok": true
+    }
+   ],
+   "expl": "Only parallelism and the one-hop shortcut survive. Memory goes the other way — the attention score table is T×T per head, versus an RNN's single hidden state. And with $W^Q, W^K, W^V, W^O$ in every layer, transformers are bigger and busier, not smaller or simpler. All three false claims are printed as exam options."
+  },
+  {
+   "t": "mcq",
+   "badges": [
+    "2025-Sep FN · 2 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-sep-fn-q3"
+   ],
+   "q": "What is the primary advantage of [[Transformer]] encoders over [[RNN]] encoders for long sequences?",
+   "opts": [
+    "Lower memory usage",
+    "Parallelization during training",
+    "Smaller model size",
+    "Simpler architecture"
+   ],
+   "ans": 1,
+   "expl": "No recurrence, so all T positions compute in one matrix multiply — **parallelization during training**. Memory is the reverse story (the score table is T×T), and transformers are neither smaller nor simpler than a recurrent cell.",
+   "why": {
+    "q": "Quick why-check — parallel training is possible because:",
+    "opts": [
+     "no position needs the previous position's output first",
+     "attention has fewer parameters per layer"
+    ],
+    "ans": 0,
+    "txt": "exactly — kill the $s_{t-1}$ dependency and all T positions compute at once."
+   }
+  },
+  {
+   "t": "contrast",
+   "hint": "Transformers DO train faster on long sequences. **Tap the claim that explains why.**",
+   "a": {
+    "txt": "matrix multiplies over all tokens at once keep a GPU's thousands of cores busy",
+    "ok": true
+   },
+   "b": {
+    "txt": "attention layers hold fewer parameters, so each update step is cheaper",
+    "ok": false
+   },
+   "expl": "The speed-up is CAUSED by parallelism: deleting the $s_{t-1}$ dependency is the mechanism, and dense matrix multiplies map perfectly onto GPU hardware. Parameter count actually goes UP, so the other card is doubly wrong. On assertion–reason questions, 'both true' is not enough — ask whether statement I is the mechanism behind statement II."
+  },
+  {
+   "t": "mcq",
+   "badges": [
+    "2026-Jan AN · 3 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2026-jan-an-q11"
+   ],
+   "q": "Motivation for using Transformers instead of RNN-based sequence models — which option is correct?\n\nStatement I: Transformers allow parallel computation across tokens in a sequence during training, whereas RNNs process tokens sequentially across time steps.\n\nStatement II: Transformers reduce training time significantly for long sequences compared to RNN-based models.",
+   "opts": [
+    "Both Statement I and Statement II are true, and Statement I is the correct explanation of Statement II",
+    "Both Statement I and Statement II are true, but Statement I is not the correct explanation of Statement II",
+    "Statement I is true, but Statement II is false",
+    "Statement I is false, but Statement II is true"
+   ],
+   "ans": 0,
+   "hints": [
+    "Both facts are true — is one the **mechanism** of the other?"
+   ],
+   "expl": "Both statements are true, and I is the mechanism of II — removing the sequential dependency is exactly what cuts wall-clock training time. 'True but not the correct explanation' only fits when the two facts are independent; here one causes the other."
+  },
+  {
+   "t": "story",
+   "title": "Eight readers, one page",
+   "text": "One attention head gives each token ONE [[softmax]] weighting over the sentence. But grammar links, pronoun references and next-door neighbours are different relationships — a single head must average them all into one muddy distribution.\n\nThe fix is [[multi-head attention]]: h [[head]]s, each with its OWN projections $W_i^Q, W_i^K, W_i^V$ into a narrow [[subspace]] of width d/h. Each head reads the sentence its own way; the h outputs are concatenated and mixed by $W^O$. SEPARATE projections are the entire point — make them identical and every head computes the same map.\n\nOne guardrail: dot products grow with dimension, so scores are divided by $\\sqrt{d_k}$ — $d_k$ is the head's width, d/h — before softmax, keeping it out of its flat, gradient-killing ends."
+  },
+  {
+   "t": "chunks",
+   "hint": "Scaled dot-product attention. **Tap the piece that stops the logits blowing up** when $d_k$ is large.",
+   "pre": "Attention(Q, K, V) =",
+   "render": "math",
+   "multi": false,
+   "chunks": [
+    {
+     "txt": "\\mathrm{softmax}\\Big(",
+     "ok": false
+    },
+    {
+     "txt": "QK^\\top",
+     "ok": false
+    },
+    {
+     "txt": "\\div \\sqrt{d_k}",
+     "ok": true
+    },
+    {
+     "txt": "\\Big)\\,V",
+     "ok": false
+    }
+   ],
+   "expl": "For unit-variance entries, $\\mathrm{Var}(q^\\top k)=d_k$ — raw logits grow like $\\sqrt{d_k}$. Big logits saturate softmax: one weight → 1, the rest → 0, gradients ≈ 0. Dividing by $\\sqrt{d_k}$ restores variance 1, whatever $d_k$ is."
+  },
+  {
+   "t": "contrast",
+   "hint": "Skip the ÷$\\sqrt{d_k}$ at a large $d_k$. **Tap what actually goes wrong.**",
+   "a": {
+    "txt": "softmax saturates — one weight ≈ 1, the rest ≈ 0, gradients ≈ 0",
+    "ok": true
+   },
+   "b": {
+    "txt": "the attention weights stop summing to 1",
+    "ok": false
+   },
+   "expl": "Raw logits have variance $d_k$, so large $d_k$ spreads them wide and softmax parks in its flat ends — learning stalls. Softmax ALWAYS normalises to 1; that is never the failure. The ÷$\\sqrt{d_k}$ exists to keep the logits' variance at 1 for any $d_k$."
+  },
+  {
+   "t": "worked",
+   "h": "Count the projections",
+   "intro": "Model width **d = 512**, heads **h = 8**, so each head works in $d_k = 512/8 = 64$ dimensions. Count the Q/K/V parameters:",
+   "steps": [
+    {
+     "prompt": "one head's $W_1^Q$ maps 512 → 64, so its parameters number —",
+     "opts": [
+      "512 × 64 = 32,768",
+      "512 × 512 = 262,144"
+     ],
+     "ans": 0,
+     "reveal": "Each head projects into a NARROW 64-dim subspace — the ÷h in the width is the whole trick."
+    },
+    {
+     "prompt": "one head needs all three of $W^Q, W^K, W^V$ —",
+     "opts": [
+      "3 × 32,768 = 98,304",
+      "just 32,768 — they are shared"
+     ],
+     "ans": 0,
+     "reveal": "Three separate matrices per head. Q, K and V never share a projection."
+    },
+    {
+     "prompt": "all 8 heads together —",
+     "opts": [
+      "8 × 98,304 = 786,432 = 3·512², same as single-head",
+      "8 × 786,432 — grows with the head count"
+     ],
+     "ans": 0,
+     "reveal": "h × 3·d·(d/h) = 3d² — the h cancels. 16 heads? Still 3d². Head count NEVER changes the Q/K/V total."
+    },
+    {
+     "prompt": "now force all 8 heads to learn IDENTICAL matrices — distinct attention maps computed:",
+     "opts": [
+      "1 — it collapses to single-head attention",
+      "still 8 different maps"
+     ],
+     "ans": 0,
+     "reveal": "Identical projections ⇒ identical heads; concat + W^O is then just ONE head with one linear map. Separate projections are what multi-head buys."
+    }
+   ]
+  },
+  {
+   "t": "compare",
+   "q": "Same model width **d = 512**, total Q/K/V projection parameters:",
+   "a": "with h = 4 heads (each 512 → 128)",
+   "b": "with h = 16 heads (each 512 → 32)",
+   "ans": "=",
+   "expl": "$h \\times 3d(d/h) = 3d^2$ both times — 786,432, the number you just built. Quadruple the heads and each head's width quarters; the total never moves. 'More heads ⇒ more parameters' is a planted exam option, and it is false."
+  },
+  {
+   "t": "classify",
+   "hint": "Sort each claim: **true of multi-head attention, or true of pooling?**",
+   "buckets": [
+    "multi-head attention",
+    "pooling / stride"
+   ],
+   "mode": "tap",
+   "items": [
+    {
+     "txt": "different heads specialise in different token relationships",
+     "k": 0
+    },
+    {
+     "txt": "reduces the sequence length before the next layer",
+     "k": 1
+    },
+    {
+     "txt": "output has exactly one row per input token",
+     "k": 0
+    },
+    {
+     "txt": "a 2×2 window with stride 2 halves the grid",
+     "k": 1
+    }
+   ],
+   "expl": "Attention is length-preserving: n tokens in, n rows out — the residual $H+\\mathrm{MHA}(H)$ could not even be added otherwise. Shrinking the sequence is pooling's job. The exam plants 'reduce sequence length' as a fake purpose of multi-head attention."
+  },
+  {
+   "t": "mcq",
+   "badges": [
+    "2026-Jan AN · 2 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2026-jan-an-q12"
+   ],
+   "q": "Role of Multi-Head Attention in the Transformer — identify the truth values of the two statements.\n\nStatement I: Multi-Head Attention allows different heads to learn different contextual relationships or representation subspaces among tokens in the same sequence.\n\nStatement II: Multi-Head Attention is used mainly to reduce the sequence length before passing the output to the feed-forward layer.",
+   "opts": [
+    "Statement I is True, Statement II is False",
+    "Statement I is False, Statement II is True",
+    "Both Statement I and Statement II are True",
+    "Both Statement I and Statement II are False"
+   ],
+   "ans": 0,
+   "hints": [
+    "n tokens go in — **how many rows come out** of attention?"
+   ],
+   "expl": "**I True, II False.** Subspace specialisation is the paper's stated motivation for multiple heads. II describes pooling — attention outputs exactly one row per token, so nothing gets shorter before the [[feed-forward network]]."
+  },
+  {
+   "t": "msq",
+   "badges": [
+    "2026-Jan FN · 3 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2026-jan-fn-q13"
+   ],
+   "q": "A transformer uses scaled dot-product attention $\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}\\!\\left(\\frac{Q^\\top K}{\\sqrt{d_k}}\\right)V^\\top$ with fixed input size and embedding dimension **d**; it may use single-head or multi-head attention. Which statements are correct? (select all)",
+   "opts": [
+    "Scaling by $\\sqrt{d_k}$ helps prevent the dot-product values from becoming too large when $d_k$ is high",
+    "In multi-head attention, all heads share the same learned projections of Q, K, V",
+    "If all attention heads learn identical projection matrices, multi-head attention behaves equivalently to single-head attention",
+    "For a fixed embedding dimension, increasing the number of heads always increases the total number of parameters in the query, key and value projections"
+   ],
+   "ans": [
+    0,
+    2
+   ],
+   "hints": [
+    "Compute $h \\times 3d(d/h)$ — does **h survive**?"
+   ],
+   "expl": "$\\mathrm{Var}(q^\\top k)=d_k$, so ÷$\\sqrt{d_k}$ keeps softmax unsaturated; and identical projections make every head compute the same map — concat + $W^O$ collapses to one head. Sharing projections is the design's opposite, and the head count fails because $h\\cdot 3d\\cdot(d/h)=3d^2$, h-independent. **Partial marking**: one stray pick or one miss both cost — never spray."
+  },
+  {
+   "t": "story",
+   "title": "Writing with a blindfold",
+   "text": "Now the [[decoder]] — the half that WRITES the output. At test time it writes one token at a time, but during training [[teacher forcing]] puts ALL target tokens on the table at once, so it too trains in parallel. That creates a cheating risk: position i could peek at the tokens after i.\n\nDiscipline 1 — [[masked self-attention]]: a mask M is ADDED to the [[logits]] before softmax. 0 where looking is allowed — $j \\le i$: the past, and the token itself — and $-\\infty$ on the future. Softmax turns $-\\infty$ into weight exactly 0.\n\nDiscipline 2 — [[cross-attention]]: the decoder must also consult the source, so queries come from the decoder while keys and values come from the [[encoder]]'s output."
+  },
+  {
+   "t": "tablefill",
+   "hint": "Rows $i$ = query position, columns $j$ = key position, t = 4. **Fill the three missing mask entries.**",
+   "cols": [
+    "i \\ j",
+    "j=1",
+    "j=2",
+    "j=3",
+    "j=4"
+   ],
+   "rows": [
+    [
+     "i=1",
+     "0",
+     {
+      "ans": "−∞"
+     },
+     "−∞",
+     "−∞"
+    ],
+    [
+     "i=2",
+     "0",
+     {
+      "ans": "0"
+     },
+     "−∞",
+     "−∞"
+    ],
+    [
+     "i=3",
+     "0",
+     "0",
+     "0",
+     "−∞"
+    ],
+    [
+     "i=4",
+     "0",
+     "0",
+     "0",
+     {
+      "ans": "0"
+     }
+    ]
+   ],
+   "bank": [
+    "0",
+    "−∞",
+    "1",
+    "t",
+    "0"
+   ],
+   "expl": "The diagonal (j = i) satisfies j ≤ i — a token always sees itself, so $M_{ii}=0$, never 1. The **1** chip is the multiplicative-mask reflex; this mask is ADDED to logits, so 'allowed' means add nothing. Strictly above the diagonal sits −∞, which softmax turns into weight 0."
+  },
+  {
+   "t": "compare",
+   "q": "Masked self-attention, additive mask $M$, sequence length **t = 6**:",
+   "a": "$\\sum_i M_{ii}$ — the diagonal sum",
+   "b": "6",
+   "ans": "<",
+   "expl": "Every diagonal entry is 0, so the sum is 0 < 6. A multiplicative 0/1 mask would put 1s on the diagonal and sum to t = 6 — that is the planted trap. The −∞ entries live strictly ABOVE the diagonal, never on it."
+  },
+  {
+   "t": "mcq",
+   "badges": [
+    "2025-Sep AN · 3 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-sep-an-q4"
+   ],
+   "q": "Masked self-attention in the Transformer decoder: let $M \\in \\mathbb{R}^{t\\times t}$ be the ADDITIVE mask applied to the scaled dot-product scores (logits) before the softmax. If the sequence length is **t**, what is $\\sum_{i=1}^{t} M_{ii}$, the summation of all diagonal elements of $M$?",
+   "opts": [
+    "$-\\infty$",
+    "$\\infty$",
+    "0",
+    "$t$",
+    "Indeterminate"
+   ],
+   "ans": 2,
+   "hints": [
+    "The mask is **added** to logits — what does 'allowed' add?",
+    "The diagonal is a token seeing **itself** — always allowed."
+   ],
+   "expl": "j = i satisfies j ≤ i, so every $M_{ii}=0$ and the sum is **0** for any t. **t** is the multiplicative 0/1 trap — 1s on the diagonal belong to a mask that MULTIPLIES, not adds. −∞ is the sum strictly ABOVE the diagonal, not on it."
+  },
+  {
+   "t": "classify",
+   "hint": "The decoder's cross-attention block. **Which side supplies each piece?**",
+   "buckets": [
+    "from the decoder",
+    "from the encoder"
+   ],
+   "mode": "tap",
+   "items": [
+    {
+     "txt": "the queries Q",
+     "k": 0
+    },
+    {
+     "txt": "the keys K",
+     "k": 1
+    },
+    {
+     "txt": "the values V",
+     "k": 1
+    },
+    {
+     "txt": "the target tokens written so far",
+     "k": 0
+    }
+   ],
+   "expl": "Q from the decoder — what it is asking — while K and V come from the encoder output, the source it consults. Memory hook: **the decoder asks, the encoder answers.** Flip it and the source sentence would be querying a target that doesn't exist yet."
+  },
+  {
+   "t": "taps",
+   "hint": "Multi-head cross attention. **Tap every true statement.**",
+   "items": [
+    {
+     "txt": "keys and values are taken from the encoder outputs",
+     "ok": true
+    },
+    {
+     "txt": "queries come from the decoder",
+     "ok": true
+    },
+    {
+     "txt": "all heads use one shared set of projection matrices",
+     "ok": false
+    },
+    {
+     "txt": "each head attends in its own representation subspace",
+     "ok": true
+    },
+    {
+     "txt": "it prevents the decoder from seeing future target tokens",
+     "ok": false
+    }
+   ],
+   "expl": "Shared projections would make every head identical — multi-head would collapse to single-head, so each head owns its $W_i^Q, W_i^K, W_i^V$. And blocking the future is the MASKED self-attention sublayer's job, not cross-attention's."
+  },
+  {
+   "t": "mcq",
+   "badges": [
+    "2025-Sep AN · 3 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-sep-an-q3"
+   ],
+   "q": "Which of the following is **not** true about multi-head cross attention?",
+   "opts": [
+    "Keys and values are taken from the encoder outputs",
+    "Queries come from the decoder outputs",
+    "All heads attend to identical features due to shared projection matrices",
+    "Each head learns to attend to different representation subspaces"
+   ],
+   "ans": 2,
+   "hints": [
+    "Which claim would make **every head compute the same map**?"
+   ],
+   "expl": "Projections are per-head — sharing them would collapse all heads into one attention map, single-head with extra bookkeeping. The other three ARE the definition: K and V from the encoder, Q from the decoder, heads specialising in subspaces."
+  },
+  {
+   "t": "story",
+   "title": "The assembled block",
+   "text": "One piece left. After attention has mixed information ACROSS tokens, each token's vector visits the [[feed-forward network]] — a small two-layer MLP. It is [[position-wise]]: the SAME weights applied to every token independently, no mixing between positions. Attention talks across the sentence; the FFN thinks inside each token.\n\nThe block diagram now assembles itself. Encoder layer: self-attention, then FFN. Decoder layer: masked self-attention, then cross-attention, then FFN — every sublayer wrapped in a residual connection.\n\nThe exam prints this as a four-row matching table: encoder attention, masked attention, cross-attention, FFN. Match each to its one-line job and the final 3 marks are free."
+  },
+  {
+   "t": "contrast",
+   "hint": "The block's feed-forward network. **Tap the true description.**",
+   "a": {
+    "txt": "one MLP, same weights, applied to each token's vector separately",
+    "ok": true
+   },
+   "b": {
+    "txt": "one MLP over the whole sequence flattened into a single long vector",
+    "ok": false
+   },
+   "expl": "Position-wise: identical weights run independently at every position, so sequence length never touches the FFN's parameter count. Flattening would weld the layer to one fixed sequence length and kill the per-token parallelism the architecture was built for."
+  },
+  {
+   "t": "order",
+   "hint": "The exam's table names the sublayers. **Put the decoder layer's three sublayers in order**, input to output.",
+   "img": "/duo-assets/deep-learning/FN-Deep-Learning_p4_7fd9371fc0.png",
+   "items": [
+    "masked self-attention over the tokens written so far",
+    "cross-attention — Q from the decoder, K and V from the encoder",
+    "position-wise feed-forward network"
+   ],
+   "expl": "First read what's written so far (masked), then consult the source (cross), then let each position think alone (FFN). The encoder layer is the same minus the two decoder-only disciplines: self-attention, then FFN."
+  },
+  {
+   "t": "mcq",
+   "badges": [
+    "2026-Jan FN · 3 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2026-jan-fn-q6"
+   ],
+   "q": "Match the attention mechanism in Column I with the correct description in Column II.",
+   "opts": [
+    "P→2, Q→3, R→1, S→4",
+    "P→3, Q→1, R→2, S→4",
+    "P→3, Q→2, R→1, S→4",
+    "P→4, Q→2, R→3, S→1"
+   ],
+   "ans": 2,
+   "hints": [
+    "**Masking** exists only in the decoder's self-attention — never in the encoder.",
+    "The decoder **asks**; the encoder's outputs answer."
+   ],
+   "expl": "Encoder attention is unmasked and all-to-all (P→3); masking blocks future targets in the decoder (Q→2); cross-attention pulls Q from the decoder, K/V from the encoder (R→1); the FFN is position-wise, after attention, in both halves (S→4). The distractor mappings either mask the encoder (P→2) or swap masking with cross-attention (Q→1, R→2). Exam-intel: the paper's printed key is blank — this mapping is derived and verified."
+  }
+ ]
+}

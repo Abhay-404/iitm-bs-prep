@@ -1,0 +1,148 @@
+---
+id: q1-l7-cost-minimisation
+title: Cost minimisation
+exam: Quiz-1
+week: 5
+order: 7
+marksPerSitting: 3.4
+recurs: "5/5"
+concept: cost-minimisation
+prereqs: [q1-l4-marginal-product, q1-l5-technology-families]
+questionIds:
+  - managerial-economics-quiz-1-2025-may-q264
+  - managerial-economics-quiz-1-2025-may-q265
+  - managerial-economics-quiz-1-2025-jan-q214
+  - managerial-economics-quiz-1-2025-jan-q215
+  - managerial-economics-quiz-1-2026-jan-q10
+  - managerial-economics-quiz-1-2026-may-q11
+  - managerial-economics-quiz-1-2026-may-q12
+  - managerial-economics-quiz-1-2026-may-q13
+glossary:
+  - term: isoquant
+    gloss: A line joining every input combination that makes the same output.
+  - term: isocost line
+    gloss: A line joining every input combination that costs the same total amount. Its steepness is the price ratio w/r.
+  - term: MRTS
+    gloss: How much capital you can drop when you add one more worker, output unchanged. It equals MPL divided by MPK.
+  - term: tangency
+    gloss: The point where the isocost line just touches the isoquant without crossing it. The cheapest way to hit the output target.
+  - term: interior solution
+    gloss: An answer that uses a positive amount of both inputs, as opposed to a corner where one input is zero.
+  - term: bang per buck
+    gloss: Extra output bought by one more rupee spent on an input. MPL/w for labour, MPK/r for capital.
+  - term: output constraint
+    gloss: The equation saying the input bundle must actually produce the target quantity.
+---
+
+<Hook>
+To build 121,000 airframes, the firm in the 2026-May paper hires 1,000 workers
+and rents 100,000 machines — a hundred machines for every single worker. Not
+because the workers are useless. Because a machine costs $1 an hour and a worker
+costs $10.
+</Hook>
+
+<Idea>
+There are many input mixes that hit your output target. The cheapest one spends
+the next rupee wherever it buys the most extra output — so you keep shifting
+money towards the better buy until neither input is better any more. That
+equality, <T>bang per buck</T> equal on both sides, *is* cost minimisation.
+
+$$\frac{MP_L}{w} = \frac{MP_K}{r} \qquad\Longleftrightarrow\qquad \underbrace{\frac{MP_L}{MP_K}}_{MRTS} = \frac{w}{r}$$
+
+Drawn on a graph: the cheapest <T>isocost line</T> that still reaches the
+isoquant just kisses it, and for a smooth technology that touching point uses
+some of both inputs — an <T>interior solution</T>.
+</Idea>
+
+<Recipe title="Step 0: which technology is this? Then the method.">
+
+**Read the production function before you write a single formula.** The exam
+uses three kinds and they need three different methods.
+
+- Inputs **multiplied**, with fractional powers — $q = 50\sqrt{LK}$,
+  $q = (\sqrt{L}+\sqrt{K})^2$, $q = 10L^{1/2}K^{1/2}$ — smooth curved
+  <T>isoquant</T>. **Use steps 1–5 below.**
+- Inputs **added** — $q = 10L + 2K$ — or the stem says the job takes so many
+  hours "of labour or machinery in any combination". Straight-line isoquant, no
+  <T>tangency</T>. **Corner method, next lesson.**
+- The stem says "requires exactly", or the function is $q = \min(\alpha L, \beta K)$.
+  Fixed recipe. **Corner method, next lesson.**
+
+For the smooth case:
+
+1. Differentiate: $MP_L = \partial q/\partial L$ and $MP_K = \partial q/\partial K$.
+2. Form the <T>MRTS</T>, $MP_L / MP_K$. The bracket or coefficient almost always
+   cancels and you are left with something clean like $K/L$.
+3. Set it equal to $w/r$ — **wage on top, because $MP_L$ is on top.** Rearrange to
+   get one input in terms of the other, e.g. $K = 4L$.
+4. Substitute that into the <T>output constraint</T> and solve for $L^*$. A number,
+   not a ratio.
+5. Feed $L^*$ back into step 3 to get $K^*$. Then, if asked,
+   $TC = wL^* + rK^*$.
+
+**Sanity check before you write anything down:** you must end up with *more of
+the cheaper input*. If $r < w$ and your answer has more labour than capital, you
+inverted the ratio.
+
+</Recipe>
+
+<Worked qid="managerial-economics-quiz-1-2025-may-q264">
+
+The figure gives $q = 50\sqrt{LK}$, with $w = \$20$ and $r = \$5$. Produce 1,000
+units a year.
+
+**Step 1 — marginal products.** Write it as $q = 50L^{1/2}K^{1/2}$.
+
+$$MP_L = 25\sqrt{K/L} \qquad MP_K = 25\sqrt{L/K}$$
+
+**Step 2 — MRTS.** The 25s cancel and the two square roots combine:
+
+$$\frac{MP_L}{MP_K} = \frac{\sqrt{K/L}}{\sqrt{L/K}} = \frac{K}{L}$$
+
+**Step 3 — set it equal to the price ratio.** $\dfrac{K}{L} = \dfrac{w}{r} = \dfrac{20}{5} = 4$, so $K = 4L$.
+Labour costs four times as much, so use four times as much capital. That matches
+the sanity check.
+
+**Step 4 — output constraint.** $50\sqrt{LK} = 1000 \Rightarrow \sqrt{LK} = 20 \Rightarrow LK = 400$.
+Substitute $K = 4L$:
+
+$$L \cdot 4L = 400 \;\Rightarrow\; L^2 = 100 \;\Rightarrow\; \mathbf{L^* = 10}$$
+
+**Step 5 — the other half of the block.** $K^* = 4 \times 10 = \mathbf{40}$. That
+is a separately marked question in the same paper
+(`managerial-economics-quiz-1-2025-may-q265`) and it is worth exactly as much as
+the $L^*$ half.
+
+**Check.** Output: $50\sqrt{10 \times 40} = 50 \times 20 = 1000$. ✓
+Cost: $20(10) + 5(40) = \$400$.
+
+</Worked>
+
+<Trap>
+
+**1. Inverting the price ratio.** This is the exam's favourite, and it is
+booby-trapped: the very next sitting asks the *identical sentence* with the two
+prices swapped. In `managerial-economics-quiz-1-2025-jan-q214` the same
+$q = 50\sqrt{LK}$ and the same 1,000 units appear with $w = \$5$, $r = \$20$, and
+the answers become $L^* = 40$, $K^* = 10$. So a student who writes
+$K/L = r/w$ on the 2025-May paper produces 40 and 10 — the twin sitting's key,
+a clean and completely wrong pair. There is no rescue from memory here; only the
+sanity check *more of the cheap input* saves you.
+
+**2. Reversing the pair when you report it.** The 2-mark ordered-pair item asks
+for the mix as (labour, capital) and lists the option reading **"5, 20"** right
+next to the option reading **"20, 5"**. Same two numbers, one is right. Read
+which input the stem names first.
+
+**3. Applying the tangency recipe to a straight-line technology.** For
+$q = 10L + 2K$, $MP_L/MP_K = 10/2 = 5$, a constant. Setting $5 = w/r$ is not an
+equation you can solve for $L$ — it is either true everywhere or nowhere. If the
+inputs are *added*, stop and switch methods.
+
+**4. Stopping at the ratio.** $K = 4L$ is not an answer. The blank wants a
+number, which only appears after you push the ratio through the output
+constraint.
+
+</Trap>
+
+<Practice />

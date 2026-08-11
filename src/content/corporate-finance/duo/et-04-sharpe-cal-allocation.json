@@ -1,0 +1,341 @@
+{
+  "id": "cf-et-sharpe-cal-allocation",
+  "title": "One ratio, one line, one seat",
+  "sub": "Sharpe = excess/σ · CAL slope · A = 2k · y* · wealth chain",
+  "marks": "44 marks · asked in all 5 papers",
+  "glyph": "📐",
+  "appearances": 13,
+  "terms": ["Sharpe ratio", "excess return", "capital allocation line", "risk aversion coefficient", "optimal risky weight"],
+  "gloss": {
+    "Sharpe ratio": ["SHARPE RATIO — excess return per unit of total risk: S = (E(r) − r_f)/σ", "The reward-to-variability ratio, and the slope of the CAL. The −r_f is load-bearing."],
+    "excess return": ["EXCESS RETURN (risk premium) — E(r) − r_f", "What the asset pays ABOVE the sleep-safe rate; the only reward risk gets credit for."],
+    "risk-free rate": ["RISK-FREE RATE (r_f) — the certain return on government-style paper", "What money earns with zero risk; the CAL's intercept."],
+    "standard deviation": ["STANDARD DEVIATION (σ) — the spread of returns: TOTAL risk (from Quiz-2)", "The Sharpe ratio's denominator; for a y-mix with cash, σ_p = y × σ."],
+    "capital allocation line": ["CAPITAL ALLOCATION LINE (CAL) — every mix of one risky asset with risk-free cash", "A straight line from (0, r_f) through the asset in (σ, E) space; its slope IS the Sharpe ratio."],
+    "risk aversion coefficient": ["RISK-AVERSION COEFFICIENT (A) — the penalty weight in U = μ − (A/2)σ²", "Papers print U = μ − kσ²: match k = A/2, so A = 2k. μ − 5σ² means A = 10, never 5."],
+    "optimal risky weight": ["OPTIMAL RISKY WEIGHT — y* = (E(r) − r_f)/(Aσ²)", "The utility-maximising fraction of wealth in the risky asset. σ is SQUARED; the ½ has already cancelled."]
+  },
+  "scenarios": {},
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: Fund X earned **14%** last year but swung wildly; Fund Y earned **11%** smoothly. A bank FD paid **6.5%**. Is X automatically the better fund?",
+      "opts": ["Yes — 14 beats 11, end of story", "No — the extra return might not cover the extra risk"],
+      "ans": 1,
+      "expl": "Raw return ignores what you endured to earn it — finance prices the RIDE, not just the destination. The tool is one fraction worth 44 marks across all five papers, and it doubles as a straight line you can sit anywhere on. By the end you'll also know exactly where on that line YOU belong."
+    },
+    {
+      "t": "story",
+      "title": "The price of a bumpy ride",
+      "text": "How much extra return did each unit of risk actually buy? That is the [[Sharpe ratio]]:\n\nS = (E(r) − r_f) ÷ σ.\n\nThe numerator is the [[excess return]] — earned ABOVE the [[risk-free rate]], because r_f is what your money makes while asleep; only the excess is risk's reward. Dropping the −r_f is the exam's favourite mangling: it inflates every ratio and makes the number drift with interest rates even when the asset's trade-off never moved. The denominator is σ, the [[standard deviation]] — TOTAL risk, straight from Quiz-2.\n\nOne fraction. Five papers grade it — as a definition, as a slope, and as an equation solved for whichever letter the paper hides."
+    },
+    {
+      "t": "chunks",
+      "hint": "S = (E(r) − r_f) ÷ σ. **Tap the piece that separates Sharpe from a naive return-per-risk ratio.**",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "E(r)", "ok": false },
+        { "txt": "-\\; r_f", "ok": true },
+        { "txt": "\\div\\; \\sigma", "ok": false }
+      ],
+      "expl": "The subtraction is load-bearing: 16% earned while r_f pays 7% is only 9 points of genuine reward, so S = 0.9 — not 16/10 = 1.6. Drop the −r_f and a rate hike flatters every fund on earth without any fund improving. σ divides because the ratio prices TOTAL risk."
+    },
+    {
+      "t": "compare",
+      "q": "Fresh asset: E(r) = 16%, σ = 10%, r_f = 7%. Compare —",
+      "a": "the true Sharpe ratio",
+      "b": "the ratio computed without subtracting r_f",
+      "ans": "<",
+      "expl": "0.9 versus 1.6 — dropping the −r_f always inflates. On two papers that inflated number sits as a live option; computing both takes ten seconds and inoculates you for good."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q53"],
+      "q": "Sharpe ratio is defined as the ratio of expected return of the asset to the standard deviation of excess returns.",
+      "opts": ["TRUE", "FALSE"],
+      "ans": 1,
+      "expl": "**FALSE** — the numerator must be the EXCESS return E(r) − r_f; the statement quietly hands it the raw expected return. Quick check: E 12%, r_f 2%, σ 20% → true Sharpe 0.5, the statement's version 0.6 — a different, meaningless object. One dropped subtraction flips the key."
+    },
+    {
+      "t": "story",
+      "title": "A ratio you can live on",
+      "graph": {
+        "nodes": [
+          { "id": "F", "x": 0, "y": 3, "h": "(0, r_f)" },
+          { "id": "K", "x": 2.5, "y": 1.5, "h": "risky asset (σ, E)" },
+          { "id": "X", "x": 4.5, "y": 0.3 }
+        ],
+        "edges": ["F-K", "K-X"]
+      },
+      "text": "Put a fraction y of your wealth in the risky asset, the rest in cash at r_f. Then E_p = r_f + y × (E − r_f) and σ_p = y × σ — both scale linearly in y, so every possible mix sits on ONE straight line from (0, r_f) through the asset: the [[capital allocation line]], drawn above.\n\nIts slope is exactly the [[Sharpe ratio]] — reward gained per unit of risk accepted as you walk up the line. Slope and ratio are one number; an option set asserting two different values for them is arithmetically impossible.\n\nAnd S = (E − r_f)/σ has three other letters. Each sitting hides a different one — solve for r_f, or for σ. One equation, any unknown."
+    },
+    {
+      "t": "worked",
+      "h": "Walk the line",
+      "intro": "Fresh asset: E(r) = **16%**, σ = **10%**, r_f = **7%**.",
+      "steps": [
+        {
+          "prompt": "Slope of the CAL through this asset:",
+          "opts": ["(16 − 7)/10 = 0.9", "16/10 = 1.6"],
+          "ans": 0,
+          "reveal": "Slope = Sharpe: excess over σ. The 1.6 is the dropped-r_f mangle wearing a slope costume."
+        },
+        {
+          "prompt": "Put 55% of your money in the asset (y = 0.55). Your mix:",
+          "opts": ["σ_p = 5.5%, E_p = 7 + 0.9 × 5.5 = 11.95%", "σ_p = 10%, E_p = 16% — mixing changes nothing"],
+          "ans": 0,
+          "reveal": "Risk and reward both scale by y, so the point (5.5, 11.95) sits exactly on the line — that is WHY it is a line."
+        },
+        {
+          "prompt": "A paper hands you S = 0.9 and σ = 10% but hides r_f. Then r_f =",
+          "opts": ["16 − 0.9 × 10 = 7%", "0.9 × 16 = 14.4%"],
+          "ans": 0,
+          "reveal": "Premium = S × σ, then subtract from E. Multiplying S by E is the classic dead end — it never touches σ."
+        },
+        {
+          "prompt": "Another paper hides σ instead: S = 1.2 with a 10.2-point premium. Then σ =",
+          "opts": ["10.2 ÷ 1.2 = 8.5%", "10.2 × 1.2 = 12.24%"],
+          "ans": 0,
+          "reveal": "Divide the premium BY the ratio. Sanity fence: S above 1 puts σ BELOW the premium; S below 1 pushes σ above it — fence any option list before computing."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "One equation, a different hole each row. **Fill the missing letter.**",
+      "cols": ["E(r)", "r_f", "σ", "Sharpe"],
+      "rows": [
+        ["16%", "7%", "10%", { "ans": 0.9 }],
+        ["14%", { "ans": 3.2 }, "9%", "1.2"],
+        ["11.5%", "2.5%", { "ans": 7.5 }, "1.2"]
+      ],
+      "bank": ["0.9", "3.2", "7.5", "1.6"],
+      "expl": "Row 1 computes S = 9/10; row 2 runs backwards, r_f = 14 − 1.2 × 9 = 3.2; row 3 solves σ = 9/1.2 = 7.5. Whatever the paper hides, write S = (E − r_f)/σ and solve for the hole — the machine never changes."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q54"],
+      "q": "There is a risky asset that has an expected rate of return of **15%** and a standard deviation of **10%**. If the risk-free rate of return is **4%**, then what is the slope of the capital allocation line passing through the given risky asset?",
+      "opts": ["1.5", "1.1", "1.0", "0.4"],
+      "ans": 1,
+      "expl": "Slope of the CAL = the asset's Sharpe ratio: (15 − 4)/10 = **1.1**. 1.5 = 15/10 is the dropped-r_f mangle from the definition question; 0.4 divides r_f itself by σ — a meaningless ratio. Line and ratio are one number, always."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q61"],
+      "q": "A risky asset has an expected rate of return of **12%** and standard deviation of **20%**. If the Sharpe ratio of this risky asset is **0.5**, then what is the prevailing risk-free rate of return?",
+      "opts": ["2%", "4%", "6%", "8%"],
+      "ans": 0,
+      "speed": true,
+      "expl": "Premium = 0.5 × 20 = 10 points, so r_f = 12 − 10 = **2%** (check: (12 − 2)/20 = 0.5 ✓). Computing 0.5 × 12 = 6 lands on the 6% card — the ratio scales σ, never E."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q6"],
+      "q": "A risky asset has an expected rate of return of **18%** and a standard deviation of **20%**. If the Sharpe ratio of this risky asset is **0.8**, then what is the prevailing risk-free rate of return?",
+      "opts": ["1.00%", "2.00%", "4.00%", "5.00%"],
+      "ans": 1,
+      "speed": true,
+      "expl": "0.8 × 20 = 16 → r_f = 18 − 16 = **2.00%** (check: 16/20 = 0.8 ✓). Same rearrangement, new digits."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q6"],
+      "q": "A risky asset has an expected rate of return of **15%** and a standard deviation of **20%**. If the Sharpe ratio of this risky asset is **0.6**, then what is the prevailing risk-free rate of return?",
+      "opts": ["1.00%", "3.00%", "4.00%", "5.00%"],
+      "ans": 1,
+      "speed": true,
+      "expl": "0.6 × 20 = 12 → r_f = 15 − 12 = **3.00%** (check: 12/20 = 0.6 ✓). The FN/AN twins renumber the same recipe — re-derive, never recall."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q25"],
+      "q": "A risky asset has an expected rate of return of **18%**, and the Sharpe ratio of this risky asset is **0.75**. If the risk-free rate of return is **8%**, then what is the standard deviation of the rate of return of the risky asset?",
+      "opts": ["13.33%", "11.22%", "9.35%", "8.28%"],
+      "ans": 0,
+      "speed": true,
+      "expl": "Premium 18 − 8 = 10, so σ = 10/0.75 = **13.33%**. Sanity fence: with S below 1, σ must EXCEED the 10-point premium — 9.35% and 8.28% die on sight. 0.75 × 18 = 13.5 is the seductive near-miss: subtract r_f first."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q25"],
+      "q": "A risky asset has an expected rate of return of **16%**, and the Sharpe ratio of this risky asset is **0.75**. If the risk-free rate of return is **6%**, then what is the standard deviation of the rate of return of the risky asset?",
+      "opts": ["13.33%", "11.22%", "9.35%", "8.28%"],
+      "ans": 0,
+      "speed": true,
+      "expl": "16 − 6 = 10 again, so σ = 10/0.75 = **13.33%** — different stem, identical answer: the twins share one arithmetic core. Same fence: every option below the 10-point premium is impossible while S < 1."
+    },
+    {
+      "t": "story",
+      "title": "Where on the line do YOU sit?",
+      "text": "The CAL offers every mix from all-cash to all-asset. Which y is YOURS? Quiz-2's utility returns in mean-variance clothes:\n\nU = E(r_p) − (A/2)σ_p², where A is the [[risk aversion coefficient]].\n\nPapers print it compressed as U = μ − kσ². Match coefficients: k = A/2, so **A = 2k** — μ − 5σ² means A = 10, never 5, and halving A doubles your risky share downstream.\n\nMaximise U along the line and one formula falls out: the [[optimal risky weight]] y* = (E − r_f)/(Aσ²). σ is SQUARED, and the ½ has already cancelled into the 2k. Your actual seat: σ_p = y*σ, E_p = r_f + y*(E − r_f)."
+    },
+    {
+      "t": "classify",
+      "hint": "Read each printed utility. **Sort by its true risk-aversion coefficient A.**",
+      "buckets": ["A = 4", "A = 10", "A = 16"],
+      "mode": "tap",
+      "items": [
+        { "txt": "U = μ − 2σ²", "k": 0 },
+        { "txt": "U = μ − 5σ²", "k": 1 },
+        { "txt": "U = μ − 8σ²", "k": 2 },
+        { "txt": "U = μ − ½ · 10 · σ²", "k": 1 }
+      ],
+      "expl": "Printed coefficient k = A/2, so A = 2k: 2→4, 5→10, 8→16. The last card already wears the standard ½·A form, so its A is 10 directly — the same investor as μ − 5σ². Halve instead of double and every allocation downstream doubles."
+    },
+    {
+      "t": "worked",
+      "h": "Take your seat",
+      "intro": "Fresh board: risky E = **13%**, σ = **10%**, r_f = **4.2%**; your utility U = μ − 8σ².",
+      "steps": [
+        {
+          "prompt": "Your risk-aversion coefficient A =",
+          "opts": ["2 × 8 = 16", "8 — read it straight off"],
+          "ans": 0,
+          "reveal": "Match μ − kσ² to μ − (A/2)σ²: k = A/2. The bare-8 reading doubles your risky share two steps from now."
+        },
+        {
+          "prompt": "y* = (0.13 − 0.042) ÷ (16 × 0.10²) =",
+          "opts": ["0.088 ÷ 0.16 = 0.55", "0.088 ÷ 1.6 = 0.055 — σ un-squared"],
+          "ans": 0,
+          "reveal": "σ² = 0.01, so the denominator is 0.16. Un-squared σ shrivels the weight tenfold — a real exam wrong-answer factory."
+        },
+        {
+          "prompt": "The portfolio you actually hold:",
+          "opts": ["σ_p = 0.55 × 10 = 5.5%; E_p = 4.2 + 0.55 × 8.8 = 9.04%", "σ_p = 10%, E_p = 13% — you bought the asset, after all"],
+          "ans": 0,
+          "reveal": "You hold y* OF it: risk and premium both scale by 0.55. The full-asset reading forgets the cash half of your wealth."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "The seat formula's denominator. **Complete it.**",
+      "pre": "y* = (E(r) − r_f) ÷",
+      "slots": 1,
+      "sep": " ",
+      "bank": ["A σ²", "A σ", "(A/2) σ²", "σ²"],
+      "ans": ["A σ²"],
+      "render": "text",
+      "expl": "Denominator = A·σ² — σ squared, and the utility's ½ has ALREADY cancelled (that is exactly why A = 2k matters). (A/2)σ² divides by half as much and doubles y*; A·σ un-squares the risk; bare σ² forgets your risk aversion entirely."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q22"],
+      "q": "A risky asset has an expected rate of return of **15%** and a standard deviation of **25%**. If the risk-free rate is **5%**, select the correct statements.",
+      "opts": [
+        "The Sharpe ratio of the asset is 0.4.",
+        "The risk premium of the asset is 10%.",
+        "The slope of the capital allocation line passing through this asset is 0.8.",
+        "If an investor with utility function U = μ − 2σ² combines this asset with the risk-free asset, the optimal weight allocated to the risky asset is 0.40."
+      ],
+      "ans": [0, 1, 3],
+      "expl": "Premium 15 − 5 = 10% ✓ and Sharpe 10/25 = 0.4 ✓; the slope claim dies because CAL slope ≡ Sharpe — 0.8 and 0.4 cannot coexist in one option set. The weight: A = 2 × 2 = 4, y* = 0.10/(4 × 0.0625) = **0.40** ✓. **Partial marking**: verify every limb — here the slope-ratio contradiction is the lone falsehood."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q22"],
+      "q": "A risky asset has an expected rate of return of **16%** and a standard deviation of **20%**. If the risk-free rate is **4%**, select the correct statements.",
+      "opts": [
+        "The Sharpe ratio of the asset is 0.6.",
+        "The risk premium of the asset is 12%.",
+        "The slope of the capital allocation line passing through this asset is 0.8.",
+        "If an investor with utility function U = μ − 2σ² combines this asset with the risk-free asset, the optimal weight allocated to the risky asset is 0.75."
+      ],
+      "ans": [0, 1, 3],
+      "expl": "Premium 12% ✓, Sharpe 12/20 = 0.6 ✓; 0.8 here is exactly 16/20 — the dropped-r_f mangle dressed as a slope, impossible beside a 0.6 Sharpe. y* = 0.12/(4 × 0.04) = **0.75** ✓. **Partial marking**: the FN twin runs the same skeleton with new digits — recompute each limb."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q31"],
+      "q": "An investor is considering two assets for her portfolio: a risk-free asset with expected return of **4%** and a risky asset with expected return of **10%** and standard deviation of **10%**. Her utility function is **U = μ − 5σ²**. Given this information select the correct statements.",
+      "opts": [
+        "The optimal weight allocated to the risky asset for the investor is 60%.",
+        "The standard deviation of the optimal portfolio is 6%.",
+        "The expected return of the optimal portfolio is 7.6%.",
+        "The Sharpe ratio of the risky asset is 0.6."
+      ],
+      "ans": [0, 1, 2, 3],
+      "expl": "A = 10: y* = 0.06/(10 × 0.01) = 0.60 ✓; σ_p = 0.6 × 10 = 6% ✓; E_p = 4 + 0.6 × 6 = 7.6% ✓; Sharpe = 6/10 = 0.6 ✓ — **all four stand**. Consistency seal: (7.6 − 4)/6 = 0.6, the CAL slope again. **Partial marking** cuts both ways: assuming 'one must be false' costs exactly as much as a wrong tick — verify each limb on its own."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q31"],
+      "q": "An investor is considering two assets for her portfolio: a risk-free asset with expected return of **5%** and a risky asset with expected return of **12%** and standard deviation of **10%**. Her utility function is **U = μ − 5σ²**. Given this information select the correct statements.",
+      "opts": [
+        "The optimal weight allocated to the risky asset for the investor is 70%.",
+        "The standard deviation of the optimal portfolio is 7%.",
+        "The expected return of the optimal portfolio is 9.9%.",
+        "The Sharpe ratio of the risky asset is 0.7."
+      ],
+      "ans": [0, 1, 2, 3],
+      "expl": "A = 10: y* = 0.07/(10 × 0.01) = 0.70 ✓; σ_p = 7% ✓; E_p = 5 + 0.7 × 7 = 9.9% ✓; Sharpe = 7/10 = 0.7 ✓ — all four again. Seal: (9.9 − 5)/7 = 0.7 ✓. **Partial marking**: tick everything you verified, nothing you didn't — some sets simply have no falsehood."
+    },
+    {
+      "t": "story",
+      "title": "Cash the machine",
+      "text": "Why compute y* at all? Because next period's WEALTH depends on it. The chain:\n\nmatch A = 2k → y* = (E − r_f)/(Aσ²) → complete-portfolio return E(r_C) = r_f + y*(E − r_f) → expected wealth W₁ = W₀ × (1 + E(r_C)).\n\nThe 2026 papers grade the whole chain as one typed number, and each accepts a narrow band around the exact value — so small rounding is safe, wrong links are not.\n\nTwo links break most attempts: reading A = k straight off the printed utility (doubles y*, overshoots wealth past the band), and skipping the optimisation to go all-in at the risky return. The chain is four short multiplications — in order, every time."
+    },
+    {
+      "t": "order",
+      "hint": "**Put the wealth chain in order** — each link consumes the previous one's output.",
+      "items": [
+        "Match the printed U = μ − kσ² to A = 2k",
+        "y* = (E(r) − r_f) ÷ (A σ²)",
+        "E(r_C) = r_f + y* × (E(r) − r_f)",
+        "W₁ = W₀ × (1 + E(r_C))"
+      ],
+      "expl": "A feeds y*, y* feeds the portfolio return, the return feeds wealth — strictly downstream. Break the first link (A = k) and every later number inflates; skip the second (y = 1) and you have priced a different, fearless investor."
+    },
+    {
+      "t": "worked",
+      "h": "Grow the ₹200",
+      "intro": "Fresh investor: wealth ₹**200**, r_f = 4.2%, risky E = 13%, σ = 10%, U = μ − 8σ² — from your earlier seat, A = 16 and y* = 0.55.",
+      "steps": [
+        {
+          "prompt": "Complete-portfolio return: E(r_C) = 4.2% + 0.55 × 8.8% =",
+          "opts": ["4.2 + 4.84 = 9.04%", "13% — the risky asset's return"],
+          "ans": 0,
+          "reveal": "y* scales only the PREMIUM; the risk-free base is earned on every rupee. All-in at 13% prices a fearless investor, not this one."
+        },
+        {
+          "prompt": "Expected wealth next period: 200 × 1.0904 =",
+          "opts": ["218.08 → ≈ ₹218", "200 × 1.13 = 226"],
+          "ans": 0,
+          "reveal": "One multiplication finishes the chain. The 226 is the skipped-optimisation reading — the exact thing the exam's band is built to exclude."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q34"],
+      "q": "The risk-free rate of return is **4%**. The optimal risky portfolio has an expected return of **12%** and a standard deviation of **18%**. An investor optimally allocates her total wealth of **100** units between the risk-free asset and the optimal risky portfolio. Her utility function is **U = μ − 5σ²**. What is the expected value of her wealth in the next period? (Round off to the nearest integer)",
+      "ans": 106,
+      "range": [105, 107],
+      "expl": "A = 10; y* = 0.08/(10 × 0.18²) = 0.08/0.324 = 0.2469; E(r_C) = 4% + 0.2469 × 8% = 5.98%; W₁ = 100 × 1.0598 ≈ **106**. Reading A = 5 doubles y* to 0.494 and lands near 108 — outside the accepted band, the 4-mark chain-breaker. All-in at 12% gives 112, further still."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q34"],
+      "q": "The risk-free rate of return is **4%**. The optimal risky portfolio has an expected return of **9%** and a standard deviation of **15%**. An investor optimally allocates her total wealth of **100** units between the risk-free asset and the optimal risky portfolio. Her utility function is **U = μ − 5σ²**. What is the expected value of her wealth in the next period? (Round off to the nearest integer)",
+      "ans": 105,
+      "range": [104, 106],
+      "expl": "A = 10; y* = 0.05/(10 × 0.15²) = 0.05/0.225 = 0.2222; E(r_C) = 4% + 0.2222 × 5% = 5.11%; W₁ = 100 × 1.0511 ≈ **105**. Rupee check: 22.22 × 1.09 + 77.78 × 1.04 = 24.22 + 80.89 = 105.11 ✓. The A = 5 misread gives ≈106.22 and all-in gives 109 — the band shuts out both."
+    }
+  ]
+}

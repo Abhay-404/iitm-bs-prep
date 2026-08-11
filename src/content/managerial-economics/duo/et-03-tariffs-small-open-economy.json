@@ -1,0 +1,407 @@
+{
+  "id": "me-et-tariffs-small-open-economy",
+  "title": "Tariffs at the border: who really pays",
+  "sub": "autarky · world price · tariff ledger · DWL",
+  "marks": "36 marks bank-wide · 4 of 5 papers, twinned AN ≡ FN",
+  "glyph": "🛃",
+  "appearances": 28,
+  "terms": ["world price", "tariff", "imports", "consumer surplus", "producer surplus", "deadweight loss"],
+  "gloss": {
+    "world price": ["WORLD PRICE Pw — the flat price at which any amount can be imported", "A small country buys without budging it. Open the border and the home price falls TO this line."],
+    "tariff": ["TARIFF t — a per-unit duty charged only on IMPORTED units", "While imports still flow, it lifts the internal price to exactly Pw + t. Home-made units never pay it."],
+    "imports": ["IMPORTS — home demand minus home supply at the ruling price", "The gap foreigners fill. Never total consumption, never home output — always the difference."],
+    "consumer surplus": ["CONSUMER SURPLUS (CS) — the triangle between demand and the price line", "What buyers would have paid minus what they did pay: ½ × Q × (choke price − P)."],
+    "producer surplus": ["PRODUCER SURPLUS (PS) — the triangle between the price line and supply", "Revenue above sellers' minimum acceptable price: here ½ × Q × (P − supply's start)."],
+    "deadweight loss": ["DEADWEIGHT LOSS (DWL) — surplus destroyed that NOBODY collects", "The little triangles a tariff burns: trade that was worth more than it cost, now blocked."],
+    "choke price": ["CHOKE PRICE — demand's vertical intercept", "The price at which buying stops entirely (Q = 0); the top corner of the CS triangle."]
+  },
+  "scenarios": {
+    "PENS": "The twinned 2025-May block (AN ≡ FN): domestic ball-pen market **Qd = 100 − P**, **Qs = P**, quantities in **thousands** of pens, P in ₹. Pens can be freely imported at the [[world price]] of **₹20**; the government is planning a [[tariff]] of **₹10** per imported pen.",
+    "OIL": "The twinned 2026-Jan block (AN ≡ FN): India imports ALL its palm oil. Annual demand **Q = 2000 − 4P** (Q in **thousand litres**, P in ₹ per litre). World producers deliver at constant marginal = average cost **₹50**/litre; Indian distributors add **₹10**/litre; the market is competitive. Proposed [[tariff]]: **₹10** per litre.",
+    "UMB": "Teaching board — monsoon umbrellas: domestic demand **Qd = 24 − P**, domestic supply **Qs = P** (Q in thousands, P in ₹); umbrellas importable at a flat [[world price]] of **₹6**; later a **₹2** [[tariff]].",
+    "SUN": "Fresh case — India grows no sunflower oil. Demand **Q = 380 − 3P** (thousand litres); flat world cost **₹42**/litre; distributor margin **₹2**/litre; proposed [[tariff]] **₹8**/litre."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: India puts a **₹10 duty** on imported ball pens. Who mostly ends up paying it?",
+      "opts": [
+        "The foreign exporters — that's the point of a duty",
+        "Indian buyers — the shop price simply rises"
+      ],
+      "ans": 1,
+      "expl": "A small country can't push the world price down — exporters keep charging the same and simply sell fewer pens, while the internal shop price rises by the duty. Indian buyers fund the whole show. Four papers price this exact intuition; by the end you'll hold the full ledger — winners, losers, and a slice nobody gets."
+    },
+    {
+      "t": "story",
+      "title": "Before the border opens",
+      "text": "Four of five End-Term papers spend nine marks each at the border — and every part hangs off one picture.\n\nStart with the border closed. Demand falls, supply climbs, and the market rests where they cross. Buyers who would have paid more than the resting price pocket the difference — stack those savings and you get a triangle: [[consumer surplus]]. Sellers whose costs sit below the price pocket the mirror triangle: [[producer surplus]]. Two areas, one crossing.\n\nThe papers open exactly here: find the closed-market price, then measure both triangles. Warm up on umbrellas, then cash the ball-pen versions.",
+      "graph": {
+        "nodes": [
+          { "id": "choke", "x": 0, "y": 0, "h": "demand's top" },
+          { "id": "🙋", "x": 4, "y": 4, "h": "buyers' line" },
+          { "id": "₹0", "x": 0, "y": 4, "h": "supply's start" },
+          { "id": "🧑‍🏭", "x": 4, "y": 0, "h": "sellers' line" },
+          { "id": "P*", "x": 0, "y": 2 },
+          { "id": "⭐", "x": 2, "y": 2, "h": "the crossing" },
+          { "id": "CS", "x": 0.7, "y": 1.4 },
+          { "id": "PS", "x": 0.7, "y": 2.6 }
+        ],
+        "edges": ["choke-🙋", "₹0-🧑‍🏭", "P*-⭐"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "The closed market",
+      "scenario": "UMB",
+      "intro": "No border yet. Find the umbrella market's own resting point and both triangles.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "One price clears the market: 24 − P = P, so —",
+          "opts": ["2P = 24 → P* = 12, and Q* = 12", "P* = 24 — the intercept is the price"],
+          "ans": 0,
+          "reveal": "Set demand equal to supply, collect, halve. Q* = 12 checks on both curves: 24 − 12 = 12 = Qs."
+        },
+        {
+          "prompt": "[[consumer surplus]]: the [[choke price]] is 24, buyers actually pay 12. The triangle —",
+          "opts": ["½ × 12 × (24 − 12) = 72", "½ × 12 × 24 = 144"],
+          "ans": 0,
+          "reveal": "Height = choke price MINUS the price paid — only the saving counts, never the whole willingness."
+        },
+        {
+          "prompt": "[[producer surplus]]: supply starts at ₹0, so —",
+          "opts": ["½ × 12 × (12 − 0) = 72", "12 × 12 = 144 — price times quantity"],
+          "ans": 0,
+          "reveal": "Triangle again: price minus supply's starting price. P × Q is revenue — a different animal that ignores costs."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "For the closed umbrella market (P* = 12):",
+      "a": "[[consumer surplus]]",
+      "b": "[[producer surplus]]",
+      "ans": "=",
+      "expl": "72 each — demand slope −1 against supply slope +1 makes mirror triangles around the crossing. The ball-pen paper is built on the same ±1 symmetry, so expect its two surplus blanks to mirror each other too — a free cross-check."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 1 mark", "2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q314", "managerial-economics-end-term-2025-may-fn-q316"],
+      "scenario": "PENS",
+      "q": "The equilibrium price of ball pens in the domestic market without any imports will be P* = ______",
+      "ans": 50,
+      "unit": "₹",
+      "expl": "Closed market: 100 − P = P → 2P = 100 → **P\\* = 50**, with Q\\* = 50 checking on both curves. The world price ₹20 belongs to a LATER part — plugging it in here is the named slip; the no-import price comes from the domestic curves alone. Word-for-word twin in both May-2025 sessions."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May AN · 1 mark", "2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q315", "managerial-economics-end-term-2025-may-fn-q317"],
+      "scenario": "PENS",
+      "q": "Consumer surplus in this case (no imports) will be CS = ______",
+      "ans": "1250",
+      "accept": ["1250000"],
+      "expl": "[[consumer surplus]] = ½ × 50 × (100 − 50) = **1250** thousand ₹ (1250000 also accepted): base Q\\* = 50, height = [[choke price]] 100 minus the 50 actually paid. Using the full height 100 gives 2500 — double counting; 50 × 50 = 2500 is expenditure, not surplus."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May AN · 1 mark", "2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q316", "managerial-economics-end-term-2025-may-fn-q318"],
+      "scenario": "PENS",
+      "q": "Producer surplus in this case (no imports) will be PS = ______",
+      "ans": "1250",
+      "accept": ["1250000"],
+      "expl": "[[producer surplus]] = ½ × 50 × (50 − 0) = **1250** (1250000 accepted) — supply starts at the origin, so the height is the whole price. Equal to CS exactly as the umbrella board predicted: slopes ±1, mirror triangles, total closed-market surplus 2500. The rectangle 50 × 50 = 2500 is revenue — the ½ is not optional."
+    },
+    {
+      "t": "story",
+      "title": "The world price slices the picture",
+      "text": "Now open the border. Pens (or umbrellas) are available abroad in ANY quantity at one flat [[world price]] — a small country buys without moving it. So the home price cannot stay above that line: it falls to it.\n\nThe horizontal line slices the domestic picture. Where it meets supply, home firms stop — beyond that foot, making costs more than importing. Where it meets demand, buyers stop. The stretch between the two feet is [[imports]]: the gap foreigners fill.\n\nCheap imports stretch buyers out along demand and shave high-cost home output. Both papers ask you to read the two feet and the gap — three numbers off one line.",
+      "graph": {
+        "nodes": [
+          { "id": "choke", "x": 0, "y": 0 },
+          { "id": "🙋", "x": 4, "y": 4, "h": "buyers' line" },
+          { "id": "₹0", "x": 0, "y": 4 },
+          { "id": "🧑‍🏭", "x": 4, "y": 0, "h": "sellers' line" },
+          { "id": "Pw", "x": 0, "y": 3, "h": "world price" },
+          { "id": "🏠", "x": 1, "y": 3, "h": "home firms stop" },
+          { "id": "🛒", "x": 3, "y": 3, "h": "buyers stop" },
+          { "id": "gap", "x": 2, "y": 3.5, "h": "imports fill this" }
+        ],
+        "edges": ["choke-🙋", "₹0-🧑‍🏭", "Pw-🏠", "🏠-🛒"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Open the border",
+      "scenario": "UMB",
+      "intro": "The umbrella border opens at the world price ₹6. Read the picture left to right.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Home consumption becomes —",
+          "opts": ["Qd = 24 − 6 = 18", "stays 12 — habits don't change"],
+          "ans": 0,
+          "reveal": "Buyers slide down their demand curve to the cheaper world price: more umbrellas than the closed market ever sold."
+        },
+        {
+          "prompt": "Home production becomes —",
+          "opts": ["Qs = 6", "Qs = 18 — firms match demand"],
+          "ans": 0,
+          "reveal": "Firms climb their supply curve only as far as ₹6 justifies; every unit beyond that is cheaper to import than to make."
+        },
+        {
+          "prompt": "[[imports]] = —",
+          "opts": ["18 − 6 = 12 — the gap", "18 — everything consumed"],
+          "ans": 0,
+          "reveal": "Imports are never consumption and never production — always home demand MINUS home supply at the ruling price."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "scenario": "UMB",
+      "hint": "The world price jumps to ₹9 instead. **Fill the three readings.**",
+      "cols": ["at Pw = ₹9", "value (thousands)"],
+      "rows": [
+        ["home demand Qd", { "ans": 15 }],
+        ["home supply Qs", { "ans": 9 }],
+        ["imports (the gap)", { "ans": 6 }]
+      ],
+      "bank": ["15", "9", "6", "24"],
+      "expl": "Qd = 24 − 9 = 15, Qs = 9, gap = 15 − 9 = 6 — same three reads at any world price. The 24 chip is the plant: that's the [[choke price]] intercept, not a quantity anyone trades."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May AN · 1 mark", "2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q317", "managerial-economics-end-term-2025-may-fn-q319"],
+      "scenario": "PENS",
+      "q": "In case of import without tariff, how many total units of ball pens will be imported? ______",
+      "ans": "60",
+      "accept": ["60000"],
+      "expl": "At the [[world price]] ₹20: buyers want 100 − 20 = 80, home firms make Qs = 20, so [[imports]] = 80 − 20 = **60** thousand (60000 accepted). 80 is total consumption and 20 is home output — the two classic wrong entries; imports are only the GAP. 50 is the closed-market quantity, where imports are zero by construction."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May AN · 1 mark", "2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q318", "managerial-economics-end-term-2025-may-fn-q320"],
+      "scenario": "PENS",
+      "q": "In case of import without tariff, how many units of ball pens are being supplied by domestic firms? ______",
+      "ans": "20",
+      "accept": ["20000"],
+      "expl": "Home firms are price-takers at ₹20 and climb their own curve: Qs = P = **20** thousand (20000 accepted). The units whose cost sits between ₹20 and ₹50 stop being made — that retreat IS the efficiency gain from trade. 80 is demand's number; 50 is what they produced when the closed market paid them ₹50."
+    },
+    {
+      "t": "story",
+      "title": "A lift, not a leap",
+      "text": "Now the [[tariff]]. Importers must recover world price + duty, so the internal price lifts to EXACTLY Pw + t — one step up, never a leap back to the closed-market price. As long as imports still flow, the world line plus duty is what rules.\n\nAt the lifted price everything is recounted: buyers retreat up demand, home firms advance up supply, and the import gap shrinks from BOTH ends.\n\nThree parties to book-keep. Home producers: their triangle grows — the paper wants the CHANGE, not the new level. Government: duty × IMPORTED units only, counted after the shrink. Consumers: pay more for less — they fund everyone's gain, plus a little that simply vanishes."
+    },
+    {
+      "t": "worked",
+      "h": "A ₹2 tariff on umbrellas",
+      "scenario": "UMB",
+      "intro": "The government adds ₹2 per imported umbrella. Walk the recount.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "The internal price becomes —",
+          "opts": ["6 + 2 = 8 — world price plus duty", "12 — back to the closed-market price"],
+          "ans": 0,
+          "reveal": "A non-prohibitive [[tariff]] parks the price at Pw + t. Only a duty of ₹6+ (lifting past 12) would kill imports entirely."
+        },
+        {
+          "prompt": "Recount at ₹8: [[imports]] = —",
+          "opts": ["(24 − 8) − 8 = 16 − 8 = 8", "still 12 — the gap is fixed"],
+          "ans": 0,
+          "reveal": "Both feet moved inward: consumption 18 → 16, home output 6 → 8 — the gap narrows from both ends at once."
+        },
+        {
+          "prompt": "Producers: PS was ½·6² = 18, now ½·8² = 32. The paper's blank wants —",
+          "opts": ["the change: 32 − 18 = +14", "the level: 32"],
+          "ans": 0,
+          "reveal": "'How much did surplus CHANGE' is a subtraction of two triangles; quoting the new level alone is the planted slip."
+        },
+        {
+          "prompt": "Government revenue = —",
+          "opts": ["2 × 8 = 16 — duty × imports", "2 × 16 = 32 — duty × every umbrella sold"],
+          "ans": 0,
+          "reveal": "Home-made units pay no import duty — and use the POST-tariff import volume; the duty itself shrank the gap."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Umbrella tariff in place (price ₹6 → ₹8). Compare:",
+      "a": "the new [[producer surplus]] level, ½ × 8 × 8",
+      "b": "the CHANGE in producer surplus the paper asks for",
+      "ans": ">",
+      "expl": "32 versus 14 — the level always dwarfs the change, and only the CHANGE answers 'how much did surplus rise'. Habit: write both triangles, subtract, keep the sign — plus for producers, a [[tariff]] protects them."
+    },
+    {
+      "t": "classify",
+      "scenario": "UMB",
+      "hint": "The ₹2 umbrella tariff lands. **Sort each item.**",
+      "buckets": ["rises", "falls", "unchanged"],
+      "mode": "tap",
+      "items": [
+        { "txt": "the internal price", "k": 0 },
+        { "txt": "imports", "k": 1 },
+        { "txt": "home production", "k": 0 },
+        { "txt": "home consumption", "k": 1 },
+        { "txt": "the world price abroad", "k": 2 },
+        { "txt": "home producers' surplus", "k": 0 }
+      ],
+      "expl": "The price lifts to Pw + t, so home output and producer surplus climb while consumption and imports shrink. The world price itself never hears about a small country's [[tariff]] — which is exactly why foreign exporters bear none of it and home buyers fund everything."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May AN · 1 mark", "2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q319", "managerial-economics-end-term-2025-may-fn-q321"],
+      "scenario": "PENS",
+      "q": "With the tariff, how many units would be imported? ______",
+      "ans": "40",
+      "accept": ["40000"],
+      "expl": "The [[tariff]] lifts the internal price to exactly 20 + 10 = ₹30 — not to the closed-market 50; ₹10 is not prohibitive. Recount: Qd = 70, Qs = 30, [[imports]] = **40** thousand (40000 accepted). The squeeze is two-sided — consumption −10, home output +10 — and 60 is the free-trade gap, before the duty bit."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May AN · 1.5 marks", "2025-May FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q320", "managerial-economics-end-term-2025-may-fn-q322"],
+      "scenario": "PENS",
+      "q": "How much would domestic producer surplus change compared to the case with imports without tariffs, if the government introduces a ₹10 import duty per ball pen? ______",
+      "ans": "250",
+      "accept": ["250000"],
+      "expl": "Origin supply, so PS = ½·Qs·P: free trade ½ × 20 × 20 = 200, with tariff ½ × 30 × 30 = 450; the CHANGE = 450 − 200 = **+250** (250000 accepted). 450 alone is a level — the umbrella slip in exam clothes; and the sign is PLUS, a tariff protects home producers. Consumers lose 750 meanwhile — the biggest mover in the ledger."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May AN · 1.5 marks", "2025-May FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q321", "managerial-economics-end-term-2025-may-fn-q323"],
+      "scenario": "PENS",
+      "q": "How much revenue would the domestic government collect from the imports of ball pens due to this import duty of ₹10? ______",
+      "ans": "400",
+      "accept": ["400000"],
+      "expl": "Only imported pens pay duty: revenue = 10 × post-tariff imports = 10 × 40 = **400** (400000 accepted). 10 × 70 = 700 taxes home-made pens too; 10 × 60 = 600 uses the OLD import volume — the duty itself shrank it. Full ledger: consumers −750, producers +250, government +400 → net −100, the two ½·10·10 [[deadweight loss]] triangles."
+    },
+    {
+      "t": "story",
+      "title": "A country with no producers",
+      "text": "2026's twin swaps pens for palm oil — and deletes the home farmers: India imports ALL of it. World suppliers deliver any amount at one flat cost, distributors add a fixed margin, and competition means zero profit — so the consumer price is just the COST STACK, rupee for rupee. No curves to intersect: cost pins the price, demand alone sets the quantity.\n\nA [[tariff]] drops straight into that stack. A flat supply absorbs nothing, so consumers eat 100% of it.\n\nAnd the ledger now has a hole: no home producers, so no producer gain. Consumers lose a trapezoid; the government pockets only its rectangle. The leftover sliver — [[deadweight loss]] — is bought by nobody. The verdict question writes itself.",
+      "graph": {
+        "nodes": [
+          { "id": "choke", "x": 0, "y": 0, "h": "demand's top" },
+          { "id": "🛒", "x": 4, "y": 4, "h": "buyers' line" },
+          { "id": "cost", "x": 0, "y": 3, "h": "world cost + margin" },
+          { "id": "•", "x": 4, "y": 3 },
+          { "id": "cost+t", "x": 0, "y": 2.3, "h": "stack + tariff" },
+          { "id": "◦", "x": 4, "y": 2.3 }
+        ],
+        "edges": ["choke-🛒", "cost-•", "cost+t-◦"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Sunflower oil, fresh numbers",
+      "scenario": "SUN",
+      "intro": "India grows none of it — run the whole 2026 recipe once on this board.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "No tariff. The consumer price is —",
+          "opts": ["42 + 2 = 44 — cost plus margin, nothing else", "42 — the world cost is the price"],
+          "ans": 0,
+          "reveal": "Competitive distributors earn zero, so price = the full stack. Buyers can never buy at the dockside cost alone."
+        },
+        {
+          "prompt": "Quantity: Q = 380 − 3 × 44 = —",
+          "opts": ["380 − 132 = 248", "380 − 126 = 254"],
+          "ans": 0,
+          "reveal": "3 × 44 = 132. With a flat supply, every quantity question is one substitution into demand."
+        },
+        {
+          "prompt": "An ₹8 tariff lands. Consumer price —",
+          "opts": ["42 + 8 + 2 = 52 — the whole tariff passes through", "48 — split it with the exporters"],
+          "ans": 0,
+          "reveal": "A flat (perfectly elastic) world supply absorbs zero — sellers exit rather than take under 42. New Q = 380 − 156 = 224."
+        },
+        {
+          "prompt": "Consumers' loss between ₹44 and ₹52 —",
+          "opts": ["the trapezoid: ½ × (248 + 224) × 8 = 1888", "the rectangle: 8 × 224 = 1792"],
+          "ans": 0,
+          "reveal": "The 1792 rectangle is what the government pockets; the extra ½ × 8 × 24 = 96 sliver is [[deadweight loss]] — destroyed, not transferred."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Sunflower case, ₹8 tariff. Compare:",
+      "a": "what consumers lose",
+      "b": "what the government gains",
+      "ans": ">",
+      "expl": "1888 > 1792 — and with no home farmers there is no producer gain to plug the 96 gap, so society as a whole is down. This shape is universal: the consumer trapezoid beats the revenue rectangle whenever quantity falls, and the difference is the [[deadweight loss]]. The palm-oil verdict MCQ is this comparison wearing exam clothes."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q20", "managerial-economics-end-term-2026-jan-fn-q23"],
+      "scenario": "OIL",
+      "q": "If there is no tariff, what is the quantity demanded (in **thousand litres**)? ______",
+      "ans": 1760,
+      "expl": "Flat world supply pins the price at the cost stack: 50 + 10 (distribution) = ₹60, then Q = 2000 − 4 × 60 = **1760** thousand litres. Using ₹50 alone gives 1800 — consumers can't buy at the dockside cost; the margin is part of the stack. There is no upward-sloping supply to intersect: cost sets price, demand sets quantity."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q21", "managerial-economics-end-term-2026-jan-fn-q24"],
+      "scenario": "OIL",
+      "q": "If the tariff is imposed, how much will a consumer pay for a litre of palm oil? ______",
+      "ans": 70,
+      "unit": "₹",
+      "expl": "The stack grows by the whole duty: 50 + 10 (tariff) + 10 (distribution) = **₹70** — flat world supply absorbs nothing, so pass-through is 100%. 65 imagines a half-half split, which needs an upward-sloping supply; 60 forgets the tariff; 80 counts something twice."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q22", "managerial-economics-end-term-2026-jan-fn-q25"],
+      "scenario": "OIL",
+      "q": "What is the new quantity demanded now (in **thousand litres**)? ______",
+      "ans": 1720,
+      "expl": "Q = 2000 − 4 × 70 = **1720** thousand litres — down 40 from before, exactly the slope 4 times the ₹10 rise. 1760 forgot the tariff; 1680 priced at ₹80 by stacking something twice. That lost 40 is where the welfare story ends up."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q23", "managerial-economics-end-term-2026-jan-fn-q26"],
+      "scenario": "OIL",
+      "q": "What will be the lost consumer surplus due to the imposed tariff (in **thousand INR**)? ______",
+      "ans": 17400,
+      "expl": "The trapezoid between ₹60 and ₹70: ½ × (1760 + 1720) × 10 = ½ × 3480 × 10 = **17,400** thousand INR. Quoting only the government's rectangle undercounts by the 200-triangle on the litres priced out; 10 × 1760 = 17,600 overcharges litres that already left the market."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q24", "managerial-economics-end-term-2026-jan-fn-q27"],
+      "scenario": "OIL",
+      "q": "Tax revenue for the government will be (in **thousand INR**) ______",
+      "ans": 17200,
+      "expl": "Revenue = 10 × post-tariff imports = 10 × 1720 = **17,200** thousand INR — and here imports equal ALL consumption, since India grows none. 10 × 1760 = 17,600 taxes 40 thousand litres that no longer cross the border. Notice it sits 200 short of the 17,400 consumers lost — hold that for the verdict."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 1.5 marks", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q25", "managerial-economics-end-term-2026-jan-fn-q28"],
+      "scenario": "OIL",
+      "q": "Tariff results in",
+      "opts": [
+        "Net gain for the society",
+        "Net loss for the society",
+        "Neither loss nor gain",
+        "Cannot compute"
+      ],
+      "ans": 1,
+      "expl": "Ledger: consumers −17,400, government +17,200, home producers 0 — there are none — so society nets −200 thousand INR, the ½ × 10 × 40 triangle: a **net loss**. A ball-pen tariff at least buys producer surplus; delete the producers and a tariff is a pure leak. 'Neither' needs perfectly inelastic demand (no lost litres); 'cannot compute' — we just did, exactly."
+    }
+  ]
+}

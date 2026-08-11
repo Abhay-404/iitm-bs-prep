@@ -1,0 +1,380 @@
+{
+  "id": "cf-et-volatility-strategies",
+  "title": "Betting on movement itself",
+  "sub": "straddle |S−K| · break-evens K±(c+p) · straps & strips · why volatility is priced",
+  "marks": "47 marks bank-wide · asked in all 5 papers",
+  "glyph": "🔔",
+  "appearances": 14,
+  "terms": ["straddle", "break-even", "strap", "strip", "volatility"],
+  "gloss": {
+    "call option": ["CALL OPTION — the right (not the duty) to BUY at strike K", "Expiry payoff: max(S_T − K, 0) — worthless below K, rupee-for-rupee above it."],
+    "put option": ["PUT OPTION — the right (not the duty) to SELL at strike K", "Expiry payoff: max(K − S_T, 0) — pays on falls, floored at zero."],
+    "strike price": ["STRIKE PRICE K — the pre-agreed trade price written into the option", "Both straddle legs share ONE strike; that sameness is what makes the V."],
+    "premium": ["PREMIUM — the price paid today to own an option", "Sunk the moment it is paid; a buyer can never lose more than it."],
+    "straddle": ["STRADDLE — buy a call AND a put, same strike, same expiry", "Payoff |S_T − K|: a bet on the SIZE of the move, not its direction."],
+    "strangle": ["STRANGLE — call + put with DIFFERENT strikes, same expiry", "Cheaper than a straddle but needs a bigger move — the exam's favourite straddle imposter."],
+    "break-even": ["BREAK-EVEN — the expiry price where profit is exactly zero", "For a straddle: K ± total premium. Between the two lies the loss valley."],
+    "strap": ["STRAP — 2 calls + 1 put, same strike and expiry", "The doubled calls tilt the volatility bet bullish: the upside arm climbs twice as fast."],
+    "strip": ["STRIP — 1 call + 2 puts, same strike and expiry", "The doubled puts tilt the bet bearish: profit arrives twice as fast on falls."],
+    "volatility": ["VOLATILITY — how widely the stock's future price is expected to swing", "Options price it: floored payoffs mean bigger swings add value to calls AND puts."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a huge court verdict lands next week. You are SURE the stock will move violently — but you have no idea which way. Can you build a position that profits?",
+      "opts": ["yes — bet on the SIZE of the move itself", "no — every profit needs a direction"],
+      "ans": 0,
+      "expl": "You can buy both sides at once — a call for the rise, a put for the fall — and win whenever the move is big enough to pay for the pair. That two-legged bet on movement itself is this lesson, and five papers price it."
+    },
+    {
+      "t": "story",
+      "title": "The bet on movement itself",
+      "text": "From the options lesson: a [[call option]] pays max(S_T − K, 0) and a [[put option]] pays max(K − S_T, 0). Buy BOTH — one call and one put, SAME [[strike price]], SAME expiry — and you hold a [[straddle]].\n\nOne leg pays on each side, never both, so the combined payoff is the distance |S_T − K|: the V drawn below. Direction has stopped mattering; only how FAR the stock travels counts.\n\nEvery leg is bought, so nothing is ever owed: the worst case is losing the whole [[premium]] pair, and it happens at exactly one point — S_T = K, the V's floor, where both options die worthless.",
+      "graph": {
+        "nodes": [
+          { "id": "L", "x": 0, "y": 0, "h": "deep fall — the put pays" },
+          { "id": "V", "x": 3, "y": 4, "h": "S_T = K — both die, whole premium lost" },
+          { "id": "R", "x": 6, "y": 0, "h": "big rise — the call pays" }
+        ],
+        "edges": ["L-V", "V-R"]
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "Build ONE straddle on stock X. **Tap the two legs that belong together.**",
+      "items": [
+        { "txt": "📈 buy a call — strike ₹50, December expiry", "ok": true },
+        { "txt": "📉 buy a put — strike ₹50, December expiry", "ok": true },
+        { "txt": "📉 buy a put — strike ₹45, December expiry", "ok": false },
+        { "txt": "📈 buy a call — strike ₹50, March expiry", "ok": false }
+      ],
+      "expl": "A [[straddle]]'s legs share BOTH coordinates: strike ₹50 AND December. Swap in the ₹45 put and you've built a [[strangle]]; swap in the March call and it's a calendar spread. The exam writes its False statement out of exactly those two adjectives — 'different strike, different expiry'."
+    },
+    {
+      "t": "worked",
+      "h": "One straddle, priced",
+      "intro": "Fresh straddle: buy a call for ₹**6** and a put for ₹**3**, both strike ₹**50**, same expiry.",
+      "steps": [
+        {
+          "prompt": "Total premium at risk = 6 + 3 = —",
+          "opts": ["9 — both legs are paid for", "3 — only the cheaper leg counts"],
+          "ans": 0,
+          "reveal": "Every leg is BOUGHT: both premiums leave your pocket on day one. Netting them (6 − 3) is spread arithmetic — never a straddle's."
+        },
+        {
+          "prompt": "At expiry the combined payoff max(S−50,0) + max(50−S,0) = —",
+          "opts": ["|S − 50| — the distance from the strike", "S − 50, always"],
+          "ans": 0,
+          "reveal": "One leg pays on each side, never both — that is the V. Direction is gone; distance is everything."
+        },
+        {
+          "prompt": "S_T lands exactly on 50: payoff 0, so the result is —",
+          "opts": ["a loss of the full 9 — the maximum possible", "break-even — nothing gained, nothing lost"],
+          "ans": 0,
+          "reveal": "The V's floor touches zero payoff only at K. The whole premium — and never a rupee more — is the worst case for any all-long combo."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same straddle: K = 50, premium 9. **Fill the profit column.**",
+      "cols": ["S_T", "payoff |S − 50|", "profit = payoff − 9"],
+      "rows": [
+        ["50", "0", { "ans": -9 }],
+        ["59", "9", { "ans": 0 }],
+        ["65", "15", { "ans": 6 }]
+      ],
+      "bank": ["-9", "0", "6", "9"],
+      "expl": "The valley floor sits at −9 (the whole premium) and the rim touches zero exactly 9 away from the strike — a 9-point move only just repays the 9 paid. Hold that rim; the next act names it. Beyond it, every extra point of distance is a rupee of profit."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q15"],
+      "q": "A long straddle strategy requires buying both a call and a put option, each with the same strike price and the same expiration date.",
+      "ans": true,
+      "expl": "**True** — same strike, same expiry IS the definition; the payoff collapses to |S_T − K| only because the legs share K. Change either adjective and you have named a different animal — a [[strangle]] (different strikes) or a calendar spread (different expiries). Derive the verdict from the adjectives every time: this sentence family flips one word between sittings."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q15"],
+      "q": "A long straddle strategy requires buying both a call and a put option, each with a different strike price and different expiration date.",
+      "ans": false,
+      "expl": "**False** — a straddle's legs share ONE strike and ONE expiry. 'Different strikes, same expiry' is a [[strangle]]; 'same strike, different expiries' is a calendar spread; different both ways is a diagonal. One changed adjective flipped the truth of the whole sentence — read the words, not your memory of the twin."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q4"],
+      "q": "An investor opts for a straddle strategy by purchasing a call option and a put option with strike price of Rs **70** and expiration time of 3 months. The call option price is Rs **7** and the put option price is Rs **4**. What is the maximum loss the investor can incur with this strategy?",
+      "opts": ["Rs 11", "Rs 3", "Rs 4", "Rs 7"],
+      "ans": 0,
+      "hints": ["Both legs are bought — what is the total cash already out the door?"],
+      "expl": "Both premiums are sunk: worst case = 7 + 4 = **Rs 11**, hit exactly at S_T = 70 where the V's floor touches zero payoff. **Rs 7** and **Rs 4** are single-leg premiums; **Rs 3** nets them (7 − 4) — spread arithmetic that has no meaning here. A long combo can never lose more than it paid."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q4"],
+      "q": "An investor opts for a straddle strategy by purchasing a call option and a put option with strike price of Rs **30** and expiration time of 3 months. The call option price is Rs **3** and the put option price is Rs **4**. What is the maximum loss the investor can incur with this strategy?",
+      "opts": ["Rs 7", "Rs 3", "Rs 4", "Rs 1"],
+      "ans": 0,
+      "hints": ["Premiums add for a buyer of both legs — they never net"],
+      "expl": "3 + 4 = **Rs 7**, the whole outlay, lost only if S_T parks exactly on 30. The single legs (**3**, **4**) and the netted difference (**1**) are the planted slips — both premiums are cash out the door on day one. Same recipe as the previous question, new digits."
+    },
+    {
+      "t": "story",
+      "title": "Outrunning the premium",
+      "text": "The V never pays by itself — you bought it. Profit = |S_T − K| − (c + p): the move must OUT-RUN the total premium before the first rupee arrives.\n\nSo every straddle has two [[break-even]] points, K − (c + p) and K + (c + p) — the rim of the valley drawn below. Between them, loss (deepest at K); beyond either, profit grows point-for-point without limit on the upside.\n\nThe exam's favourite bait in this act is the GROSS payoff dressed up as profit — the in-the-money leg's value with the premiums quietly forgotten. Compute the rim first and the verdict reads itself off the number line.",
+      "graph": {
+        "nodes": [
+          { "id": "L", "x": 0, "y": 0, "h": "profit zone" },
+          { "id": "B1", "x": 1.5, "y": 2, "h": "K − (c+p)" },
+          { "id": "V", "x": 3, "y": 4, "h": "valley floor at K" },
+          { "id": "B2", "x": 4.5, "y": 2, "h": "K + (c+p)" },
+          { "id": "R", "x": 6, "y": 0, "h": "profit zone" }
+        ],
+        "edges": ["L-B1", "B1-V", "V-B2", "B2-R"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Finding the rim",
+      "intro": "Same fresh straddle: K = ₹**50**, call ₹**6** + put ₹**3** = premium ₹**9**.",
+      "steps": [
+        {
+          "prompt": "Profit needs the distance |S_T − 50| to beat —",
+          "opts": ["9 — the whole premium pair", "6 — just the bigger leg"],
+          "ans": 0,
+          "reveal": "Both premiums must be re-earned before profit starts. The move competes with the TOTAL, always."
+        },
+        {
+          "prompt": "So the break-evens sit at 50 − 9 and 50 + 9 = —",
+          "opts": ["41 and 59", "47 and 53 — use the 6 − 3 difference"],
+          "ans": 0,
+          "reveal": "K ± the FULL premium. The difference of premiums builds a rim that doesn't exist."
+        },
+        {
+          "prompt": "S_T finishes at 65: profit = |65 − 50| − 9 = —",
+          "opts": ["6", "15 — the payoff IS the profit"],
+          "ans": 0,
+          "reveal": "Gross payoff minus premium, every time — the bare payoff dressed as profit is the option lists' standing bait."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Same straddle (K = 50, premium 9). The stock expires at 58. Compare:",
+      "a": "the move, |58 − 50|",
+      "b": "the premium, 9",
+      "ans": "<",
+      "expl": "An 8-point move has not yet re-earned the 9 paid, so the position is still inside the valley — profit begins only beyond 59 (or below 41). Judge every straddle finish this way: move versus premium, then read off which side of the rim you stand."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q17"],
+      "q": "A long straddle is executed by buying a one-year call option (price Rs **3**) and a one-year put option (price Rs **5**) with the same strike price of Rs **80**. If the stock price at expiration is Rs **90**, what is the net profit (in Rupees) from this position?",
+      "opts": ["Rs 10", "Rs 5", "Rs 2", "There is a loss"],
+      "ans": 2,
+      "hints": ["Premium pair first: 3 + 5. Then the payoff at 90."],
+      "expl": "Premium = 3 + 5 = 8; payoff at 90 = max(90 − 80, 0) = 10; profit = 10 − 8 = **Rs 2** — equivalently, 90 clears the upper break-even 88 by exactly 2. **Rs 10** is the gross payoff with the premiums forgotten; **Rs 5** repays only one leg. 'There is a loss' holds only strictly between 72 and 88 — and 90 is outside."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q17"],
+      "q": "A long straddle is executed by buying a one-year call option (price Rs **5**) and a one-year put option (price Rs **3**) with the same strike price of Rs **70**. If the stock price at expiration is Rs **80**, what is the net profit (in Rupees) from this position?",
+      "opts": ["Rs 10", "Rs 5", "Rs 2", "There is a loss"],
+      "ans": 2,
+      "hints": ["Break-evens: 70 ± 8 — which side of the rim is 80?"],
+      "expl": "Premium 8 again (5 + 3); payoff = 80 − 70 = 10; profit = 10 − 8 = **Rs 2**, because 80 beats the upper break-even 78 by exactly 2. The gross **10** and the one-leg **5** are the same two baits as ever. Rim first — 62 and 78 — and the verdict falls out of the number line."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q62"],
+      "q": "A one-year call option with a strike price of Rs **20** is selling at a call premium of Rs **2**. A one-year put option with a strike price of Rs **20** is selling at a put premium of Rs **1**. The current share price is Rs **22**. One year later, the share price increases to Rs **25**.",
+      "opts": [
+        "If you purchase one call option and one put option, then you make a profit of Rs 5.",
+        "If you purchase one call option and one put option, then you make a profit of Rs 4.",
+        "If you purchase one call option and one put option, then you make a profit of Rs 3.",
+        "If you purchase one call option and one put option, then you make a profit of Rs 2."
+      ],
+      "ans": 3,
+      "hints": ["Cost 2 + 1 first; then the payoff at 25"],
+      "expl": "Cost = 2 + 1 = 3; at 25 the call pays 5 and the put lapses, so profit = 5 − 3 = **Rs 2** — the stock cleared the upper break-even 23 by exactly 2. 'Profit of Rs 5' hands you the gross payoff; Rs 4 and Rs 3 each forget one of the two premiums. The Rs 22 current price is scenery — profit lives between premiums paid and the expiry price."
+    },
+    {
+      "t": "story",
+      "title": "Tilting the V",
+      "text": "Double one leg and the bet takes a side. Two calls + one put is a [[strap]] — bullish; one call + two puts is a [[strip]] — bearish. The doubled leg counts TWICE in the cost and TWICE in the payoff.\n\nGeometry follows (below): the doubled side's arm climbs at twice the slope, so it re-earns the premium in HALF the distance — its [[break-even]] sits premium ÷ 2 from the strike, while the single side still needs the full premium. A tilted V, deepest still at K.\n\nOne convention is worth marks on its own: a long combo's maximum loss is the premium actually PAID. When a stem prints a risk-free rate beside it, the rate is a decoy — the accepted answer bands exclude the compounded figure.",
+      "graph": {
+        "nodes": [
+          { "id": "L", "x": 0, "y": 1, "h": "single-put arm — slower climb" },
+          { "id": "V", "x": 3, "y": 4, "h": "max loss at K" },
+          { "id": "R", "x": 4.5, "y": 1, "h": "doubled-call arm — twice the slope" }
+        ],
+        "edges": ["L-V", "V-R"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Pricing a strap",
+      "intro": "Fresh tilt: buy **2 calls** (₹**6** each) and **1 put** (₹**8**), all strike ₹**90**, same expiry.",
+      "steps": [
+        {
+          "prompt": "Total cost = 2×6 + 8 = —",
+          "opts": ["20 — the doubled leg pays double", "14 — one of each"],
+          "ans": 0,
+          "reveal": "Two calls, two premiums. Forgetting the doubling is this family's costliest slip."
+        },
+        {
+          "prompt": "S_T = 104: payoff = 2 × max(104 − 90, 0) = 28, so profit = 28 − 20 = —",
+          "opts": ["8", "−6 — count the calls' payoff once"],
+          "ans": 0,
+          "reveal": "The doubled leg doubles BOTH ledger sides: cost AND payoff. Halving either side wrecks the answer."
+        },
+        {
+          "prompt": "Upside break-even: 2(S − 90) = 20 → S = 100, just 10 above the strike; downside: 90 − S = 20 → S = 70, a full 20 below. The strap is —",
+          "opts": ["bullish — the doubled calls halve the upside journey", "neutral — every V is symmetric"],
+          "ans": 0,
+          "reveal": "Slope 2 on the doubled side means half the distance to profit there. A strip (2 puts + 1 call) mirrors the tilt bearishly."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student prices another strap (2 calls at ₹6, 1 put at ₹7; K = 90; S_T = 104). **Tap the wrong line.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "cost = 6 + 7 = 13", "ok": true },
+        { "txt": "payoff = 2 × (104 − 90) = 28", "ok": false },
+        { "txt": "profit = 28 − 13 = 15", "ok": false }
+      ],
+      "expl": "The cost line forgot the SECOND call: true cost = 2×6 + 7 = 19, so the real profit is 28 − 19 = 9, not 15. The payoff line was already honest — it doubled. A doubled leg must be doubled on BOTH sides of the ledger, and the exam checks each side separately."
+    },
+    {
+      "t": "compare",
+      "q": "A strip — 1 call + 2 puts, K = 90, total premium 20. Compare the journeys to profit:",
+      "a": "how far BELOW 90 profit starts",
+      "b": "how far ABOVE 90 profit starts",
+      "ans": "<",
+      "expl": "The doubled puts give the downside arm slope 2: it re-earns the 20 within 10 points (break-even 80), while the single call needs the full 20 (break-even 110). Doubling a leg halves that side's journey — exactly the asymmetry the exam's pick-the-profit-prices questions grade."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q24"],
+      "q": "A trader buys **two call options** on a stock with a strike price of Rs **40** when the call option price is Rs **3**. He also buys **one put option** with the same strike price of Rs **40**, and the put option price is Rs **4**. The trader makes a profit when the stock price at expiration is — (select all)",
+      "opts": ["Rs 32", "Rs 40", "Rs 48", "Rs 56"],
+      "ans": [2, 3],
+      "hints": ["Cost = 2×3 + 4. Break-evens: up 40 + cost/2, down 40 − cost", "Check each price against the rims, not by feel"],
+      "expl": "Cost = 2×3 + 4 = 10; rims: upside 40 + 10/2 = 45, downside 40 − 10 = 30 — profit needs S_T above 45 or below 30, so **48** (2×8 − 10 = +6) and **56** (2×16 − 10 = +22) qualify. **40** is the vertex — everything dies, the whole 10 gone. **32** pays 8 on the put yet still trails the 10 spent: gross payoff is not profit. Partial marking: exactly two picks."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q24"],
+      "q": "A trader buys a **call option** on a stock with a strike price of Rs **40** when the call option price is Rs **4**. He also buys **two put options** with the same strike price of Rs **40**, and the put option price is Rs **3**. The trader makes a profit when the stock price at expiration is — (select all)",
+      "opts": ["Rs 32", "Rs 40", "Rs 48", "Rs 56"],
+      "ans": [0, 3],
+      "hints": ["Doubled PUTS now: the near rim is on the DOWNSIDE, 40 − cost/2"],
+      "expl": "Cost = 4 + 2×3 = 10; the doubled puts pull the lower rim close (40 − 10/2 = 35) while the single call pushes the upper rim out (40 + 10 = 50) — profit at **32** (2×8 − 10 = +6) and **56** (16 − 10 = +6). **48** looks like a win (the call pays 8) but the 10 is not yet recovered: a 2 loss. Same numbers as the strap twin, tilt reversed — count the doubled leg on BOTH cost and payoff. Partial marking: exactly two picks."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q33"],
+      "q": "A one-year European call option with a strike price of Rs **80** sells at Rs **4**; a one-year European put option with the same strike of Rs **80** sells at Rs **6**. The current share price is Rs **75**. One year later, the share price is Rs **96**. If you purchase **two call options and one put option** today, how much profit do you make in one year? (Round off to the nearest integer)",
+      "ans": 18,
+      "range": [17.5, 18.5],
+      "unit": "Rs",
+      "hints": ["Cost = 2×4 + 6; the put simply lapses at 96"],
+      "expl": "Cost = 2×4 + 6 = 14; payoff = 2 × max(96 − 80, 0) = 32, and the put lapses at ZERO (never −16); profit = 32 − 14 = **Rs 18**. Forgetting to double the call COST gives 22; the Rs 75 current price is scenery. Double the leg on both sides of the ledger. Band: 17.5–18.5."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q33"],
+      "q": "A one-year European call option with a strike price of Rs **80** sells at Rs **6**; a one-year European put option with the same strike of Rs **80** sells at Rs **4**. The current share price is Rs **75**. One year later, the share price is Rs **96**. If you purchase **two call options and one put option** today, how much profit do you make in one year? (Round off to the nearest integer)",
+      "ans": 16,
+      "range": [15.5, 16.5],
+      "unit": "Rs",
+      "hints": ["The doubled leg is the ₹6 one this time — cost first"],
+      "expl": "Cost = 2×6 + 4 = 16; payoff = 2×16 = 32; profit = 32 − 16 = **Rs 16** — a 100% return on the premium, because the rally beat the strike by 16 twice over. The put's 0 is a lapse, not a −16; and the doubled calls double the COST too. Band: 15.5–16.5."
+    },
+    {
+      "t": "contrast",
+      "hint": "A long strip costs ₹24 up front; the stem also prints a 5% three-month rate. **Tap its maximum loss.**",
+      "a": { "txt": "₹24 — the premium actually paid", "ok": true },
+      "b": { "txt": "₹25.2 — the premium compounded at 5%", "ok": false },
+      "expl": "A long combo's worst case is the cash that actually left your pocket; the printed rate is a decoy, and the exam's accepted bands deliberately EXCLUDE the compounded figure. Quote the premium, never its future value — the loss happens at the strike, where every option dies worthless."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q35"],
+      "q": "An investor purchases **one call option and two put options** with the same strike price of Rs **65** and maturity of three months. The three-month risk-free rate is **4%**. The price of the call option is Rs **8**, and the price of the put option is Rs **4**. What is the maximum loss (in Rs) the investor may incur with this strategy? (Round off to the nearest integer)",
+      "ans": 16,
+      "range": [15.5, 16.5],
+      "unit": "Rs",
+      "hints": ["Every leg is bought — total the premiums, second put included"],
+      "expl": "All legs are long, so the worst case is the full premium: 8 + 2×4 = **Rs 16**, hit only at S_T = 65 where the tilted V bottoms on zero payoff. Compounding at the printed 4% gives 16.64 — the band 15.5–16.5 deliberately excludes it; the rate is a decoy. 12 forgets the second put. Band: 15.5–16.5.",
+      "why": {
+        "q": "Why-check — the 4% rate is ignored because:",
+        "opts": ["max loss is quoted as the premium actually paid — the band even shuts out 16.64", "interest rates never appear in genuine option questions"],
+        "ans": 0,
+        "txt": "exactly — the convention prices the cash at risk, and the examiners built the accepted band to reject the compounded figure."
+      }
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q35"],
+      "q": "An investor purchases **one call option and two put options** with the same strike price of Rs **65** and maturity of three months. The three-month risk-free rate is **4%**. The price of the call option is Rs **7**, and the price of the put option is Rs **5**. What is the maximum loss (in Rs) the investor may incur with this strategy? (Round off to the nearest integer)",
+      "ans": 17,
+      "range": [16.5, 17.5],
+      "unit": "Rs",
+      "hints": ["7 + 2×5 — and leave the 4% alone"],
+      "expl": "7 + 2×5 = **Rs 17**, the premium actually at risk; the payoff V bottoms at zero on S_T = 65 and never below, so a buyer can lose nothing more. Compounding at 4% gives 17.68 — outside the 16.5–17.5 band, exactly as the convention demands. 12 (7 + 5) counts one put; 5 and 7 are single legs. Band: 16.5–17.5."
+    },
+    {
+      "t": "story",
+      "title": "Why movement costs money",
+      "text": "Who sells you these bets, and why do they charge? Because [[volatility]] itself has a price.\n\nAn option's payoff is FLOORED at zero: wilder swings widen the winning side while the floor caps the losing side. So more volatility raises the value of calls AND puts alike — that asymmetry is the whole reason a straddle costs real money before big news.\n\nThe other dials are directional, and they split the twins. A higher stock price helps the call and hurts the put. A higher strike does the reverse — a put holder gets to SELL for more. A higher interest rate helps the call (you defer paying K) and hurts the put (it delays the K you will receive). One dial at a time, ask: does this raise what the holder collects?"
+    },
+    {
+      "t": "classify",
+      "hint": "One dial turns at a time. **Sort what happens to a CALL's value.**",
+      "buckets": ["call value RISES", "call value FALLS"],
+      "mode": "tap",
+      "items": [
+        { "txt": "📈 the stock price rises", "k": 0 },
+        { "txt": "🎯 the strike is set higher", "k": 1 },
+        { "txt": "🌪 volatility rises", "k": 0 },
+        { "txt": "🏦 the interest rate rises", "k": 0 }
+      ],
+      "expl": "A call loves a higher stock, more [[volatility]], and higher rates (paying K later gets cheaper); only a higher strike hurts it — you'd be buying at a worse price. For a PUT every directional dial flips — stock and rate turn against it, strike turns FOR it — while volatility helps BOTH. Sort by 'what does the holder collect?', never by memory."
+    },
+    {
+      "t": "contrast",
+      "hint": "Overnight, the stock's [[volatility]] doubles; nothing else moves. **Tap the truth.**",
+      "a": { "txt": "🎢 both the call AND the put gain value", "ok": true },
+      "b": { "txt": "📈 only the call gains — swings mean upside", "ok": false },
+      "expl": "Payoffs are floored at zero: extra swing enlarges each option's winning tail while the floor caps its losing tail, so BOTH legs appreciate — vega is positive for calls and puts. That floor is why a straddle buyer pays more when big news is due, and it is the exam's favourite one-variable tap."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q68"],
+      "q": "Suppose only one variable is changed at a time. The value of a **put option** increases with — (select all)",
+      "opts": ["Stock price", "Exercise price", "Volatility of stock price", "Interest rate"],
+      "ans": [1, 2],
+      "hints": ["Ask per dial: does it raise what the put's holder collects — the right to SELL at K?"],
+      "expl": "A higher **exercise price** lifts every possible sale price (max(K − S_T, 0) grows in all states), and **volatility** helps because the floored payoff caps the bad side while widening the good one — select those two. A higher STOCK price shrinks the right-to-sell's worth, and a higher interest rate shrinks the present value of the K you would receive — both push the put DOWN (the call takes the opposite side of both). Partial marking: exactly two picks."
+    }
+  ]
+}

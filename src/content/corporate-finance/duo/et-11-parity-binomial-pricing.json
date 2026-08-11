@@ -1,0 +1,377 @@
+{
+  "id": "cf-et-parity-binomial-pricing",
+  "title": "Pricing without forecasts",
+  "sub": "put-call parity · e^{−rT} · risk-neutral p · tree pricing",
+  "marks": "49 marks bank-wide · asked in all 5 papers",
+  "glyph": "🌳",
+  "appearances": 14,
+  "terms": ["put-call parity", "no-arbitrage", "binomial tree", "risk-neutral probability"],
+  "gloss": {
+    "put-call parity": ["PUT-CALL PARITY — C + Ke^{−rT} = P + S₀, European options, no dividends", "The CALL travels with the DISCOUNTED STRIKE; the PUT travels with the STOCK. Both sides pay max(S_T, K)."],
+    "no-arbitrage": ["NO-ARBITRAGE — identical payoffs must carry identical prices", "If two baskets pay the same in every state, any price gap is free money — so gaps cannot last."],
+    "binomial tree": ["BINOMIAL TREE — one period, two futures: S₀ branches to S_u or S_d", "The simplest possible market — and already enough to price an option exactly."],
+    "risk-neutral probability": ["RISK-NEUTRAL PROBABILITY p — the weight that makes the stock drift at the risk-free rate", "p = [S₀(1+r) − S_d] ÷ (S_u − S_d). A pricing gadget, never a forecast."],
+    "call": ["CALL — the right to BUY at strike K: payoff max(S_T − K, 0) (from the options lesson)", "Worth more with a higher stock, a lower strike, and more time on the clock."],
+    "put": ["PUT — the right to SELL at strike K: payoff max(K − S_T, 0)", "The mirror image: worth more when the stock is lower."],
+    "European option": ["EUROPEAN OPTION — exercisable only AT expiry", "Parity is exact for European options on non-dividend stocks; American options get only inequalities."],
+    "continuous compounding": ["CONTINUOUS COMPOUNDING — discount with e^{−rT}, T in YEARS (Quiz-1's tool)", "Six months at 10% means e^{−0.05} — the product rT, never e^{−r} alone."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: two baskets of securities are GUARANTEED to hand you exactly the same amount in every possible future. Should they cost the same today?",
+      "opts": [
+        "yes — any price gap is free money, and free money gets eaten",
+        "no — they can differ if one basket feels riskier to hold"
+      ],
+      "ans": 0,
+      "expl": "If the cheap basket exists, buy it and sell the dear one: identical futures, pocket the gap today, zero risk. Traders do exactly that until the gap closes — [[no-arbitrage]]. This lesson prices options with that one idea and no forecast of the market anywhere."
+    },
+    {
+      "t": "story",
+      "title": "Two baskets, one price",
+      "text": "The last lessons read option payoffs. Now a trick that prices one option straight off another — no forecasts needed.\n\nBuild two baskets today. Basket one: a [[call]] plus a bond maturing to exactly the strike K. Basket two: a [[put]] (same K, same expiry) plus the stock itself. At expiry BOTH baskets hand you max(S_T, K) — check it state by state on the next screen. Identical payoffs in every state must cost the same today; that is [[no-arbitrage]], and its equation is [[put-call parity]]:\n\nC + Ke^{−rT} = P + S₀\n\nThe pairing is the whole exam: the CALL travels with the DISCOUNTED STRIKE, the PUT with the STOCK. Every wrong version of the equation you will meet mis-pairs them."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Strike ₹50. Basket one: call + bond maturing to 50. Basket two: put + stock. **Fill the expiry payouts.**",
+      "cols": ["at expiry", "call + bond(50)", "put + stock"],
+      "rows": [
+        ["S_T = 38", { "ans": 50 }, "50"],
+        ["S_T = 45", "50", "50"],
+        ["S_T = 62", { "ans": 62 }, "62"]
+      ],
+      "bank": ["50", "62", "38", "112"],
+      "expl": "Below the strike the call dies and the bond's 50 is the whole payout — while the put tops the stock up to exactly 50. Above it, call (12) + bond (50) = 62 = the stock alone. Same number in EVERY state ⇒ same price today: C + PV(50) = P + S₀ — the machine the next act runs."
+    },
+    {
+      "t": "classify",
+      "hint": "Six pieces, two baskets. **Sort each piece into the basket parity puts it in.**",
+      "buckets": ["call-side basket", "put-side basket"],
+      "mode": "tap",
+      "items": [
+        { "txt": "the call itself", "k": 0 },
+        { "txt": "a bond maturing to exactly K", "k": 0 },
+        { "txt": "the put itself", "k": 1 },
+        { "txt": "the stock", "k": 1 },
+        { "txt": "the piece worth Ke^{−rT} today", "k": 0 },
+        { "txt": "the piece that delivers S_T whatever happens", "k": 1 }
+      ],
+      "expl": "Call + discounted strike on one side; put + stock on the other. Mis-pairing — call with stock, put with the bond — is the exam's favourite wrong statement, and it fails numerically the moment you test it. The pairing IS [[put-call parity]]."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q67"],
+      "q": "The put-call parity states that (select all)",
+      "opts": [
+        "The price of a European put option must equal the European call option price plus the present value of the strike price minus the stock price.",
+        "The price of a European call option must equal the European put option price plus the present value of the strike price minus the stock price.",
+        "The price of a European put option must equal the European call option price plus the stock price minus the present value of the strike price.",
+        "The price of a European call option must equal the European put option price plus the stock price minus the present value of the strike price."
+      ],
+      "ans": [0, 3],
+      "hints": ["Solve C + PV(K) = P + S₀ once for P, once for C", "Deep-in-the-money test: a huge S₀ must make the CALL ≈ S₀ − PV(K)"],
+      "expl": "P = C + PV(K) − S₀ and C = P + S₀ − PV(K) — both keep the call-with-discounted-strike, put-with-stock pairing. The other two sentences are each the OTHER instrument's formula wearing the wrong name. Deep-ITM check: with S₀ huge the call must be ≈ S₀ − PV(K), which only the correct pair delivers. Partial marking: exactly these two."
+    },
+    {
+      "t": "story",
+      "title": "Run the machine, both directions",
+      "text": "Parity is a solve-for-anything machine. Given the call: P = C + Ke^{−rT} − S₀. Given the put: C = P + S₀ − Ke^{−rT}.\n\nThe only manual labour is discounting the strike, and these papers say CONTINUOUSLY COMPOUNDED — the factor is e^{−rT} with T in YEARS. Six months at 10% means e^{−0.05}: never e^{−0.10}, never division by (1.10)^{0.5}. The 2026 asks round to the nearest integer and band the answer; the band happens to absorb the simple-discounting digit, but the stated convention is continuous — use it.\n\nTwo free riders from the same logic: a HIGHER strike can only cheapen a call, and on a non-dividend stock a SHORTER life cheapens it too. Standing audit: C − P must equal S₀ − Ke^{−rT}."
+    },
+    {
+      "t": "worked",
+      "h": "Parity, forward gear",
+      "intro": "Fresh market: call C = ₹**12**, strike K = ₹**200**, stock S₀ = ₹**185**, r = **6%** continuously compounded, T = **1 year**. Find the put.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Discount the strike:",
+          "opts": ["200e^{-0.06} = 200(0.941765) = 188.35", "200/1.06 = 188.68 \\text{ — simple division}"],
+          "ans": 0,
+          "reveal": "The stem says CONTINUOUS, so the factor is e^{−rT}. Simple discounting lands close — close is how the exam splits its bands."
+        },
+        {
+          "prompt": "Apply parity for the put:",
+          "opts": ["P = 12 + 188.35 - 185 = 15.35", "P = 12 + 185 - 188.35 = 8.65 \\text{ — stock with the call}"],
+          "ans": 0,
+          "reveal": "Put = call + DISCOUNTED STRIKE − stock. The 8.65 route paired the call with the stock — the classic mis-pair."
+        },
+        {
+          "prompt": "Audit the answer:",
+          "opts": ["C - P = 12 - 15.35 = -3.35 = S_0 - Ke^{-rT} \\;\\checkmark", "\\text{a put can never cost more than its call}"],
+          "ans": 0,
+          "reveal": "C − P must equal S₀ − PV(K) — here −3.35 both ways ✓. Puts outprice calls whenever the stock sits below the discounted strike; no rule forbids it."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Fresh bond leg: strike ₹200, r = 6% continuously compounded, SIX months to expiry. **Tap the discount factor.**",
+      "a": { "txt": "e^{−0.03} — because rT = 0.06 × 0.5", "ok": true },
+      "b": { "txt": "e^{−0.06} — the rate as printed", "ok": false },
+      "expl": "T rides inside the exponent: rT = 0.03, factor 0.9704, PV = ₹194.09. Using the full-year e^{−0.06} over-discounts to 188.35 — on the exam the T = 1 slip produces answers wildly outside the band. Years in, years out."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q57"],
+      "q": "The price of a one-year European call option on a non-dividend-paying stock with a strike price of Rs **120** is Rs **15**. The stock price is Rs **115**, and the annual risk-free rate of return is **8%** (continuously compounded). What is the price of a one-year European put option on the same stock with a strike price of Rs 120?",
+      "opts": ["Rs 2.45", "Rs 6.24", "Rs 10.77", "Rs 16.37"],
+      "ans": 2,
+      "hints": ["P = C + Ke^{−rT} − S₀; discount 120 by e^{−0.08}"],
+      "expl": "PV(K) = 120e^{−0.08} = 110.77, so P = 15 + 110.77 − 115 = **10.77**. 16.37 is sign-slip bait — a full flip (15 + 115 − 110.77) actually lands on 19.23, so nothing clean produces it; the small options come from discounting mishaps. Audit: C − P = 4.23 = S₀ − PV(K) ✓."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q13"],
+      "q": "A European call option with a strike price of Rs **100** is trading at a price of Rs **5**. The stock price is Rs **95**, and the risk-free rate is **4%** (continuously compounded) for the 1-year time to expiration. According to the put-call parity theorem, what is the corresponding European put option price (in Rupees)?",
+      "opts": ["Rs 10.45", "Rs 6.08", "Rs 1.33", "Rs 0.67"],
+      "ans": 1,
+      "hints": ["PV(K) = 100e^{−0.04} = 96.08, then P = C + PV(K) − S₀"],
+      "expl": "P = 5 + 96.08 − 95 = **6.08**. Undiscounted parity gives 5 + 100 − 95 = 10 — the 10.45 direction; the tiny options net the wrong way round. Sense check: the put is Rs 5 in-the-money while the call is out, so the put must be the dearer of the two once interest is netted."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q13"],
+      "q": "A European put option with a strike price of Rs **90** is trading at a price of Rs **5**. The stock price is Rs **88**, and the risk-free rate is **4%** (continuously compounded) for the 1-year time to expiration. According to the put-call parity theorem, what is the corresponding European call option price (in Rupees)?",
+      "opts": ["Rs 10.45", "Rs 6.53", "Rs 1.33", "Rs 0.67"],
+      "ans": 1,
+      "hints": ["Reverse gear: C = P + S₀ − Ke^{−rT}, with PV(90) = 86.47"],
+      "expl": "C = 5 + 88 − 86.47 = **6.53**. Refusing to discount gives 5 + 88 − 90 = 3, the 1.33 direction; 10.45 adds where parity subtracts. The call is out-of-the-money yet dearer than the put — the interest saved on the strike (90 − 86.47 = 3.53) rides with the call."
+    },
+    {
+      "t": "taps",
+      "hint": "A one-year call on a non-dividend stock costs some amount today. **Tap every change that must make the call CHEAPER.**",
+      "items": [
+        { "txt": "🔼 raise the strike price", "ok": true },
+        { "txt": "⏳ shorten the life to six months", "ok": true },
+        { "txt": "🔽 lower the strike price", "ok": false },
+        { "txt": "⏳ extend the life to two years", "ok": false },
+        { "txt": "💰 keep everything identical", "ok": false }
+      ],
+      "expl": "A call's payoff max(S_T − K, 0) shrinks as K rises, so a higher strike can only cheapen it. On a non-dividend stock, more life means more time value AND a deeper discount on the strike — so shortening the clock cheapens the call too. The exam states both riders as true/false pairs with one word flipped between sittings."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q26"],
+      "q": "The price of a one-year European call option on a non-dividend-paying stock is Rs **15** (C₀), with a strike price of Rs **120** (X). The stock price is Rs **115** (S₀), and the annual risk-free rate is **8%** (continuously compounded, r). Select the correct statements. (Givens and the formula option restated from the paper's fragment images.)",
+      "opts": [
+        "A one-year call option with strike price of Rs 125 should have price less than Rs 15.",
+        "A six-month call option with strike price of Rs 120 should have price more than Rs 15.",
+        "The price of a one-year European put option on the same stock is approximately Rs 10.77.",
+        "The sum P₀ + S₀ is equal to C₀ + Xe^{−rT}."
+      ],
+      "ans": [0, 2, 3],
+      "hints": ["PV(X) = 120e^{−0.08} = 110.77 — run parity, then the two riders", "Shorter life on a non-dividend call: dearer or cheaper?"],
+      "expl": "Parity: P₀ = 15 + 110.77 − 115 = 10.77, and both sides sum to 125.77 — the P₀ + S₀ = C₀ + Xe^{−rT} line IS parity, correctly paired. A 125-strike call must be cheaper (payoffs shrink with the strike). The six-month claim is the lone false line: LESS time means LESS value on a non-dividend stock. Partial marking: exactly three picks."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q26"],
+      "q": "The price of a one-year European call option on a non-dividend-paying stock is Rs **15** (C₀), with a strike price of Rs **120** (X). The stock price is Rs **115** (S₀), and the annual risk-free rate is **8%** (continuously compounded, r). Select the correct statements. (Givens and the formula option restated from the paper's fragment images.)",
+      "opts": [
+        "A one-year call option with strike price of Rs 125 should have price more than Rs 15.",
+        "A six-month call option with strike price of Rs 120 should have price less than Rs 15.",
+        "The price of a one-year European put option on the same stock is approximately Rs 10.77.",
+        "The sum C₀ + S₀ is equal to P₀ + Xe^{−rT}."
+      ],
+      "ans": [1, 2],
+      "hints": ["Same market as the twin — but every sentence flipped a word; re-derive each", "Test the formula line numerically: 15 + 115 versus 10.77 + 110.77"],
+      "expl": "The six-month call is indeed CHEAPER (true) and parity still prices the put at 10.77 (true). But a higher-strike call cannot cost MORE — and the formula line now mis-pairs: C₀ + S₀ = 130 while P₀ + Xe^{−rT} = 121.55. Parity pairs the call with the DISCOUNTED STRIKE, never with the stock. Partial marking: exactly two picks.",
+      "why": {
+        "q": "Quick why-check — the C₀ + S₀ = P₀ + Xe^{−rT} line fails because:",
+        "opts": ["it pairs the call with the stock — parity pairs the call with the discounted strike", "the rounding of 10.77 was too coarse"],
+        "ans": 0,
+        "txt": "exactly — 130 ≠ 121.55. The pairing, not the rounding, is what flips this line's truth."
+      }
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q28"],
+      "q": "The price of a six-month European put option on a non-dividend-paying stock with a strike price of Rs **450** is Rs **30**. The stock price is Rs **430**, and the annual risk-free rate is **10%** (continuously compounded). What is the price of a six-month European call option on the same stock with a strike price of Rs 450? (Round off to the nearest integer)",
+      "ans": 32,
+      "range": [31, 33],
+      "hints": ["rT = 0.10 × 0.5 = 0.05 — six months, annual rate", "C = P + S₀ − Ke^{−rT}"],
+      "expl": "PV(K) = 450e^{−0.05} = 428.05, so c = 30 + 430 − 428.05 = 31.95 → **32**. Simple discounting (450/1.10^{0.5} = 429.06) lands on 31 — inside the band this time, but the stated convention is continuous; using e^{−0.10} instead of e^{−0.05} explodes to 52.8. Audit: c − p = 1.95 = S₀ − PV(K) ✓."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q28"],
+      "q": "The price of a six-month European put option on a non-dividend-paying stock with a strike price of Rs **450** is Rs **35**. The stock price is Rs **430**, and the annual risk-free rate is **10%** (continuously compounded). What is the price of a six-month European call option on the same stock with a strike price of Rs 450? (Round off to the nearest integer)",
+      "ans": 37,
+      "range": [36, 38],
+      "hints": ["Same machine as the twin — only the put premium moved"],
+      "expl": "c = 35 + 430 − 428.05 = 36.95 → **37** — the extra Rs 5 of put premium passes straight through parity. Refusing to discount gives 35 + 430 − 450 = 15, far outside the band; using T = 1 gives 57.87. The band forgives the last digit, never the method."
+    },
+    {
+      "t": "story",
+      "title": "Invent a probability",
+      "text": "A different pricing problem: a stock at S₀ faces exactly two futures — up to S_u or down to S_d (the tree below). What is a fair price for an option written on it?\n\nThe [[binomial tree]] answer refuses to forecast. It INVENTS the probability p that would make the stock itself a fair bet at the risk-free rate:\n\nS₀(1 + r) = p·S_u + (1 − p)·S_d\n\nSolve once: p = [S₀(1+r) − S_d] ÷ (S_u − S_d).\n\nThe (1 + r) MULTIPLIES S₀ — today's price grown forward to meet the future states. Dividing instead breeds a whole decoy family. And p is a [[risk-neutral probability]]: a gadget that makes [[no-arbitrage]] arithmetic work, never anyone's forecast of the market.",
+      "graph": {
+        "nodes": [
+          { "id": "50", "x": 0, "y": 3, "h": "today, S₀" },
+          { "id": "62", "x": 5, "y": 1, "h": "up state S_u" },
+          { "id": "46", "x": 5, "y": 5, "h": "down state S_d" }
+        ],
+        "edges": ["50>62", "50>46"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Find p on the fresh tree",
+      "intro": "The drawn tree: S₀ = ₹**50**, up to ₹**62** or down to ₹**46** in one period; the period risk-free rate is **4%**.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Grow today's price at the risk-free rate:",
+          "opts": ["50 \\times 1.04 = 52", "50 / 1.04 = 48.08 \\text{ — discount it}"],
+          "ans": 0,
+          "reveal": "The (1 + r) MULTIPLIES S₀: the stock must be expected (under p) to GROW to the risk-free destination, 52."
+        },
+        {
+          "prompt": "Solve for p:",
+          "opts": ["p = \\tfrac{52 - 46}{62 - 46} = \\tfrac{6}{16} = 37.5\\%", "p = \\tfrac{50 - 46}{62 - 46} = 25\\% \\text{ — skip the growth}"],
+          "ans": 0,
+          "reveal": "Distance from the down state to the GROWN price, over the full spread. Skipping the 1.04 is the no-interest slip — a standing decoy."
+        },
+        {
+          "prompt": "Verify it prices the stock:",
+          "opts": ["0.375(62) + 0.625(46) = 23.25 + 28.75 = 52 \\;\\checkmark", "\\text{p should match analysts' odds of a rise}"],
+          "ans": 0,
+          "reveal": "Under p the stock drifts at exactly the risk-free rate — that is p's only job. It is a pricing gadget, not a forecast."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student runs the fresh tree like this. **Tap the wrong line.**",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "S_0 / 1.04 = 48.08", "ok": true },
+        { "txt": "p = (48.08 - 46)/16 = 13\\%", "ok": false },
+        { "txt": "\\text{price the call using } p = 13\\%", "ok": false }
+      ],
+      "expl": "The first line divides where the recipe multiplies: S₀(1+r) = 52, not 48.08 — every later line follows honestly from that one flip. On the exam the divide-instead-of-multiply family produces the ~40% decoys sitting beside the true p. Grow forward, never discount, when finding p."
+    },
+    {
+      "t": "contrast",
+      "hint": "Analysts are bullish on the fresh tree's stock: they call the up-move 70% likely. **Tap the number that prices its options.**",
+      "a": { "txt": "p = 37.5% — the weight that makes the stock drift at the risk-free rate", "ok": true },
+      "b": { "txt": "70% — the market's actual view of the odds", "ok": false },
+      "expl": "Option pricing rides [[no-arbitrage]], not opinion: the replicating basket costs the same whatever anyone believes, and p is just its bookkeeping. Real-world odds never enter — feeding them in is a named trap on the priced questions ahead. Bullish or bearish, p stays 37.5%."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q3"],
+      "q": "A stock currently trading at Rs **80** can either rise to Rs **100** or fall to Rs **70** in three months. The three-month risk-free rate is **5%**. Using the risk-neutral approach, what is the risk-neutral probability that the stock price increases?",
+      "opts": ["53.0%", "78.6%", "60.0%", "46.7%"],
+      "ans": 3,
+      "hints": ["Grow first: 80 × 1.05 = 84, then (84 − 70)/(100 − 70)"],
+      "expl": "p = (84 − 70)/(100 − 70) = 14/30 = **46.7%**. 53.0% is the DOWN-move's probability 1 − p; 60.0% follows from no consistent step here (even the no-interest slip gives 33%). Below one-half is intuitively right: the up-jump (+25%) dwarfs the 5% risk-free drift."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q3"],
+      "q": "A stock currently trading at Rs **60** can either rise to Rs **75** or fall to Rs **50** in three months. The three-month risk-free rate is **5%**. Using the risk-neutral approach, what is the risk-neutral probability that the stock price increases?",
+      "opts": ["52.0%", "78.6%", "60.0%", "45.0%"],
+      "ans": 0,
+      "hints": ["60 × 1.05 = 63 first — the growth is the whole point"],
+      "expl": "p = (63 − 50)/(75 − 50) = 13/25 = **52.0%**. Forgetting the interest gives (60 − 50)/25 = 40% — or its complement 60% — neither of which is the key; 45.0% follows from no consistent route. Return-form check: (1.05 − 0.8333)/(1.25 − 0.8333) = 0.52 ✓."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q23"],
+      "q": "A stock currently trading at Rs **25** can either rise to Rs **30** or fall to Rs **20** in three months. The three-month risk-free rate is **4%**. Using the risk-neutral approach, what is the risk-neutral probability that the stock price increases?",
+      "opts": ["78.6%", "60.0%", "48.9%", "43.1%"],
+      "ans": 1,
+      "hints": ["25 × 1.04 = 26, then distance-over-spread"],
+      "expl": "p = (26 − 20)/(30 − 20) = 6/10 = **60.0%**. Verify the way the recipe demands: 0.6(30) + 0.4(20) = 26 = 25 × 1.04 ✓. Dividing S₀ by 1.04 instead of growing it gives (24.04 − 20)/10 = 40.4% — the decoy direction the smaller options live in."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q23"],
+      "q": "A stock currently trading at Rs **20** can either rise to Rs **25** or fall to Rs **16** in three months. The three-month risk-free rate is **2%**. Using the risk-neutral approach, what is the risk-neutral probability that the stock price increases?",
+      "opts": ["78.6%", "60.0%", "48.9%", "43.1%"],
+      "ans": 2,
+      "hints": ["20 × 1.02 = 20.40; spread is 25 − 16 = 9"],
+      "expl": "p = (20.40 − 16)/9 = 4.40/9 = **48.9%**. Arbitrage-free check: 16 < 20.40 < 25 ✓. Discounting instead of growing gives (19.61 − 16)/9 = 40.1%, the 43.1%-flavoured direction; 60.0% follows from no consistent step at these numbers."
+    },
+    {
+      "t": "story",
+      "title": "Price the claim, then discount",
+      "text": "With p in hand, any option on the tree prices in three moves.\n\nWrite the option's payoff in each end state — a [[call]] pays max(S_T − K, 0), and in the down state that is usually ZERO, never negative. Average the payoffs with weights p and 1 − p. Then DISCOUNT that expectation one period back at the risk-free rate:\n\nC₀ = [p·C_u + (1 − p)·C_d] ÷ (1 + r)\n\nThe graded slips are the bookends: smuggling a 'realistic' 50/50 in place of p at the start, and forgetting the final division at the end — the 2026 answer bands are drawn to exclude both. Those asks buy 100 contracts: multiply last, round last.\n\nSame [[no-arbitrage]] engine as parity — a basket of stock-plus-borrowing replicates the call, and the official solutions cross-check every answer that way."
+    },
+    {
+      "t": "worked",
+      "h": "Price a call on the fresh tree",
+      "intro": "Same tree (₹50 → ₹62 or ₹46, period rate 4%, p = 0.375). A one-period call has strike ₹**55**; you want **100** of them.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Payoffs at expiry:",
+          "opts": ["C_u = \\max(62-55,0) = 7,\\;\\; C_d = 0", "C_u = 7,\\;\\; C_d = 46 - 55 = -9"],
+          "ans": 0,
+          "reveal": "An option is a RIGHT: unexercised, it pays zero — never a negative number."
+        },
+        {
+          "prompt": "Expected payoff under p:",
+          "opts": ["0.375 \\times 7 + 0.625 \\times 0 = 2.625", "0.5 \\times 7 = 3.5 \\text{ — fifty-fifty feels fair}"],
+          "ans": 0,
+          "reveal": "The weights are p and 1 − p, the pricing gadget — the 50/50 reflex is a named trap on the real asks."
+        },
+        {
+          "prompt": "Discount one period back:",
+          "opts": ["C_0 = 2.625 / 1.04 = 2.52", "C_0 = 2.625 \\text{ — done}"],
+          "ans": 0,
+          "reveal": "The 2.625 lives at expiry; today's price needs the ÷(1+r). Skipping this final division is the other bookend trap."
+        },
+        {
+          "prompt": "The lot of 100:",
+          "opts": ["100 \\times 2.52 = 252", "100 \\times 2.625 = 262.5"],
+          "ans": 0,
+          "reveal": "Multiply the DISCOUNTED price. The undiscounted lot is exactly the wrong number the exam's bands are built to exclude."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Those 100 fresh calls. Compare:",
+      "a": "their cost today",
+      "b": "100 × the expected expiry payoff (262.5)",
+      "ans": "<",
+      "expl": "Today's cost, 252, must sit below the expected future payout — money later is worth less now, and the ÷1.04 is where that truth enters. The final discount is the last trap on the priced questions, and their answer bands are drawn to exclude the undiscounted number. Discount, then multiply by the lot."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q32"],
+      "q": "A stock is trading at Rs **40** today. In six months, the stock price can either increase to Rs **50** or decrease to Rs **35**. The six-month risk-free rate is **5%**. A six-month call option has an exercise price of Rs **45**. What would it cost (in Rs) to buy **100** such call options? (Round off to the nearest integer)",
+      "ans": 222,
+      "range": [220, 230],
+      "hints": ["Payoffs 5 and 0; p = (42 − 35)/(50 − 35)", "Discount by 1.05, THEN multiply by 100"],
+      "expl": "p = (40 × 1.05 − 35)/15 = 7/15; C₀ = (7/15 × 5)/1.05 = 2.222, so 100 calls cost **222**. Skipping the final discount gives 233 and the 50/50 reflex gives 238 — the 220–230 band excludes both. The 5% is already the six-month rate: use 1.05 whole, never 1.025."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q32"],
+      "q": "A stock is trading at Rs **80** today. In six months, the stock price can either increase to Rs **100** or decrease to Rs **70**. The six-month risk-free rate is **5%**. A six-month call option has an exercise price of Rs **90**. What would it cost (in Rs) to buy **100** such call options? (Round off to the nearest integer)",
+      "ans": 444,
+      "range": [440, 450],
+      "hints": ["Payoffs 10 and 0; p = (84 − 70)/(100 − 70)"],
+      "expl": "p = (80 × 1.05 − 70)/30 = 14/30; C₀ = (14/30 × 10)/1.05 = 4.444, so 100 calls cost **444**. Undiscounted: 467; fifty-fifty: 476 — both outside the 440–450 band. Replication agrees: Δ = 1/3 share, borrow 22.22, cost (1/3)(80) − 22.22 = 4.44 ✓."
+    }
+  ]
+}

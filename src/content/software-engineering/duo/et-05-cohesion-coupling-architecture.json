@@ -1,0 +1,391 @@
+{
+  "id": "se-et-cohesion-coupling-architecture",
+  "title": "Modules done right",
+  "sub": "cohesion · coupling · interfaces · architecture",
+  "marks": "44 marks · all 5 papers · May's biggest block",
+  "glyph": "🧩",
+  "appearances": 12,
+  "terms": ["cohesion", "coupling", "control coupling", "common coupling", "interface", "architecture", "pipe and filter", "peer-to-peer"],
+  "gloss": {
+    "module": ["MODULE — one named chunk of a program with its own responsibility", "A building block of an app — like PaymentGateway or MenuService."],
+    "cohesion": ["COHESION — how strongly one module's insides belong together", "Glue inside a module. One clear job = high cohesion = good."],
+    "coupling": ["COUPLING — how tangled one module is with other modules", "Chains between modules. Fewer, thinner links = low coupling = good."],
+    "data coupling": ["DATA COUPLING — modules pass simple values that are used as data", "The cleanest link: pass salary, the callee computes with it."],
+    "control coupling": ["CONTROL COUPLING — a passed flag decides which branch the callee runs", "The caller steers the callee: flag 0 = display, flag 1 = update."],
+    "common coupling": ["COMMON COUPLING — several modules share and write one global variable", "One shared global (tax_rate) that many modules read and write."],
+    "content coupling": ["CONTENT COUPLING — one module reaches inside another's code or data", "The worst: module A edits variables living inside module B."],
+    "coincidental cohesion": ["COINCIDENTAL COHESION — nothing relates the functions; grouped by accident", "The 'utils' dump: login, tax and email in one file for no reason."],
+    "procedural cohesion": ["PROCEDURAL COHESION — functions grouped only because they run in a fixed order", "Step 1 then step 2 then step 3 — order is the only glue."],
+    "communicational cohesion": ["COMMUNICATIONAL COHESION — functions grouped because they use the SAME data", "add/edit/delete all touching one product table."],
+    "sequential cohesion": ["SEQUENTIAL COHESION — each function's output feeds the next one's input", "A chain: clean() → validate() → save(), each consuming the last."],
+    "functional cohesion": ["FUNCTIONAL COHESION — every element serves exactly one well-defined task", "The ideal: the whole module fits one verb phrase, like calculateTax."],
+    "interface": ["INTERFACE — the published contract: what you may ask, what comes back", "A menu card: legal requests + response format, never the kitchen's recipe."],
+    "implementation": ["IMPLEMENTATION — the actual code behind an interface", "The kitchen's recipe — free to change while the menu stays the same."],
+    "architecture": ["ARCHITECTURE — the whole system's shape: how modules are arranged and talk", "The zoomed-out map of an app: pipeline, hub-and-spoke, or mesh."],
+    "pipe and filter": ["PIPE AND FILTER — data flows one way through transformation stages", "clean → normalize → analyze → chart, each stage feeding the next."],
+    "client-server": ["CLIENT-SERVER — many clients send requests to one central server", "Your browser asking one machine for every page."],
+    "peer-to-peer": ["PEER-TO-PEER (P2P) — equal nodes talk directly; no central server", "Every machine is both client and server — like torrenting."],
+    "MVC": ["MVC — Model-View-Controller: one app split into data, screen and input-handling", "A pattern inside one app: Model holds data, View draws it, Controller reacts."],
+    "framework": ["FRAMEWORK — ready-made structure and plumbing for building apps (like Flask)", "Routing, templates and layout pre-built; you add your app's logic."],
+    "data structure": ["DATA STRUCTURE — how data is organised and stored (the nouns)", "Arrays, trees, hash maps — the shapes data lives in."],
+    "algorithm": ["ALGORITHM — a step-by-step procedure, judged by efficiency (the verbs)", "The recipe of steps: sort this, search that, route the other."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The one-sentence ideal",
+      "text": "Nobody can hold a whole app in their head, so we cut it into [[module]]s — PaymentGateway, MenuService, OrderTracker.\n\nAny cut is graded on two dials. [[cohesion]]: do the things *inside* one module belong together — one clear job? [[coupling]]: how tangled is each module with the *others* — how many chains cross the gap?\n\nThe whole ideal fits in one sentence: **high cohesion, low coupling**. The exam's opening move is the reverse — it hands you a messy design and asks you to read both dials at once. This chapter trains the dials, then the ladder behind each one, and finally zooms out to whole-system shapes."
+    },
+    {
+      "t": "taps",
+      "hint": "A food-delivery app. **Tap every module that does exactly one job.**",
+      "items": [
+        { "txt": "🍕 `MenuService` — lists dishes and their prices", "ok": true },
+        { "txt": "🧰 `HelperStuff` — resizes images, sends OTPs, converts dates", "ok": false },
+        { "txt": "💳 `PaymentGateway` — charges the customer's card", "ok": true },
+        { "txt": "🎛️ `MiscModule` — login checks, tax maths, festival banners", "ok": false },
+        { "txt": "📦 `OrderTracker` — shows where an order is right now", "ok": true }
+      ],
+      "expl": "A healthy module fits one verb phrase — list the menu, charge the card. `HelperStuff` and `MiscModule` are grab-bags: nobody can say their job in one sentence, so any change might live anywhere. That inside-one-module glue is [[cohesion]] — grab-bags sit at the bottom of its ladder."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each smell. **Inside one module = cohesion, between modules = coupling.**",
+      "buckets": ["cohesion problem", "coupling problem"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "one module mixes login checks, tax maths and email sending", "k": 0 },
+        { "txt": "two modules both write the same global `tax_rate`", "k": 1 },
+        { "txt": "a caller passes a flag that picks which branch the other module runs", "k": 1 },
+        { "txt": "a `utils` module nobody can describe in one phrase", "k": 0 },
+        { "txt": "editing module A always forces edits inside module B", "k": 1 },
+        { "txt": "one module's functions serve four unrelated features", "k": 0 }
+      ],
+      "expl": "[[cohesion]] is judged looking *inside* one module; [[coupling]] is judged across the gap *between* modules. The exam loves twisting both dials in one stem — varied jobs inside plus heavy chatter between is the worst quadrant. Keep the dials separate and each half answers itself."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q9"],
+      "q": "You have designed software in which each module is responsible for performing **varied operations**, and a **significant amount of data** is exchanged between modules. Identify the types of cohesion and coupling in the designed software.",
+      "opts": [
+        "Low cohesion and low coupling",
+        "Low cohesion and high coupling",
+        "High cohesion and low coupling",
+        "High cohesion and high coupling"
+      ],
+      "ans": 1,
+      "expl": "Varied operations inside each module → **low cohesion**; heavy data exchanged between modules → **high coupling** — the worst quadrant. 'High cohesion and low coupling' is the reflex trap: that is the *ideal* this design violates, not what's described."
+    },
+    {
+      "t": "story",
+      "title": "Graded by what travels",
+      "text": "Coupling isn't pass/fail — it's a ladder, graded by *what travels* between two modules and *how the callee — the module being called — uses it*.\n\nA plain value the callee computes with → [[data coupling]], the cleanest. A flag the callee *branches* on → [[control coupling]] — the caller is steering the callee's insides. A global variable several modules read and write → [[common coupling]]. One module reaching directly inside another's code or data → [[content coupling]], the worst.\n\nThe exam's favourite bait: 'it's just a simple parameter, so it's data coupling.' Never ask what the value *is* — ask what the callee *does* with it."
+    },
+    {
+      "t": "order",
+      "hint": "**Best to worst** — arrange the coupling ladder.",
+      "items": [
+        "Data — a plain value is passed and simply computed with",
+        "Control — a passed flag picks the callee's branch",
+        "Common — several modules share one global variable",
+        "Content — one module reaches inside another's code"
+      ],
+      "expl": "Best to worst: data < control < common < content — graded by how invasive the connection is. The full textbook scale slips stamp and external in between, but the exam's options are always these four."
+    },
+    {
+      "t": "contrast",
+      "hint": "Both pass one small parameter. **Tap the control-coupling case.**",
+      "a": { "txt": "`computeTax(salary)` — the callee multiplies salary by the slab rate", "ok": false },
+      "b": { "txt": "`showMenu(isAdmin)` — the callee branches on isAdmin to pick which menu renders", "ok": true },
+      "expl": "Both are 'just a simple parameter' — that reading is the planted trap. `salary` gets *computed with* → [[data coupling]]. `isAdmin` gets *branched on* — the caller steers which screen the callee runs → [[control coupling]]."
+    },
+    {
+      "t": "classify",
+      "hint": "Type never decides. **Ask how the callee uses the value** — then sort.",
+      "buckets": ["data", "control", "common"],
+      "items": [
+        { "txt": "`sendReceipt(email)` — the callee mails the receipt to that address", "k": 0 },
+        { "txt": "`process(mode)` — mode **1** prints the report, mode **2** saves it", "k": 1 },
+        { "txt": "`inventory` and `billing` both read and write the global `CONFIG`", "k": 2 },
+        { "txt": "`calculateEMI(principal, rate)` — both values go into the formula", "k": 0 },
+        { "txt": "`render(theme)` — theme picks the dark branch or the light branch", "k": 1 },
+        { "txt": "every module updates one shared counter `total_orders`", "k": 2 }
+      ],
+      "expl": "A value the callee works with = data; a value whose only job is picking the callee's branch = control; a global nobody passes = common. Even a plain number becomes a control flag the moment it exists only to choose a path."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is [[content coupling]] — the worst kind. **Tap it.**",
+      "a": { "txt": "`inventory` and `billing` both read and write a global `tax_rate`", "ok": false },
+      "b": { "txt": "`billing` directly edits a variable that lives inside `inventory`'s code", "ok": true },
+      "expl": "The global `tax_rate` lives *outside* both modules — shared external data is [[common coupling]]. [[content coupling]] needs one module reaching *inside* the other's code or local data — that line is exactly what the exam tests."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q8"],
+      "q": "The `inventory` and `billing` modules of an online shopping application **both access and modify a shared global variable** `tax_rate`. `inventory` updates it whenever tax policy changes; `billing` uses the same shared value for its calculations. Identify the type of coupling between `inventory` and `billing`.",
+      "opts": ["Data coupling", "Control coupling", "Common coupling", "Content coupling"],
+      "ans": 2,
+      "expl": "`tax_rate` is a **global variable both modules read and write** — the definition of [[common coupling]]. Content coupling is the bait: a global is external to *both* modules, and nothing here reaches inside the other's code. No parameter is even passed, so data and control are out."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q50"],
+      "q": "In a web application, the `authentication` module passes a Boolean flag `isAdmin = True/False` to the `dashboard` module. Based on this flag, the dashboard displays different UI elements for admin and regular users. What type of coupling is this?",
+      "opts": ["Data Coupling", "Control Coupling", "Common Coupling", "Content Coupling"],
+      "ans": 1,
+      "expl": "The dashboard *branches* on `isAdmin` — admin UI vs regular UI — so the flag steers the callee: [[control coupling]]. 'A boolean is a simple parameter → data coupling' is the planted distractor; use, not type, decides.",
+      "why": {
+        "q": "Why control and not data coupling?",
+        "opts": ["the dashboard branches on isAdmin", "booleans always mean control coupling"],
+        "ans": 0,
+        "txt": "exactly — a boolean *computed with* would be data; a boolean *branched on* is control."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q25"],
+      "q": "A `User` module calls `processRequest(flag)` in the `Account` module. If flag = **0**, the Account module displays account details; if flag = **1**, it updates account information. What type of coupling is illustrated here?",
+      "opts": ["Data coupling", "Control coupling", "Common coupling", "Content coupling"],
+      "ans": 1,
+      "expl": "Same recipe as isAdmin, new flag: `flag` carries no data — **0** means display, **1** means update, so it only selects the callee's branch → [[control coupling]]. The remedy worth remembering: replace the flag with two named operations, `displayAccount()` and `updateAccount()`, which downgrades this to data coupling."
+    },
+    {
+      "t": "story",
+      "title": "Graded by what binds",
+      "text": "Cohesion has its own ladder, graded by *what binds* a module's functions together.\n\nNothing at all — a 'utils' dump → [[coincidental cohesion]], the bottom. Only the order they must run in → [[procedural cohesion]]. All touching the *same data* → [[communicational cohesion]]. Each output feeding the next input, a chain → [[sequential cohesion]]. Every element serving one single task → [[functional cohesion]], the ideal.\n\nAnd once every module holds one clear job, how do they talk without climbing the coupling ladder? Across the one healthy bridge: the [[interface]] — a published contract stating what you may ask and what shape comes back, never how it is done inside."
+    },
+    {
+      "t": "order",
+      "hint": "**Worst to best** — arrange the cohesion ladder.",
+      "items": [
+        "Coincidental — nothing relates the functions",
+        "Procedural — only the running order relates them",
+        "Communicational — they all use the same data",
+        "Sequential — each output feeds the next input",
+        "Functional — everything serves one single task"
+      ],
+      "expl": "Worst to best: coincidental < procedural < communicational < sequential < functional — graded by how strong the glue is. (Logical and temporal sit between coincidental and procedural; the exam's options skip them.)"
+    },
+    {
+      "t": "classify",
+      "hint": "Name the glue. **What binds these functions together?** Sort each module.",
+      "buckets": ["nothing binds", "order binds", "same data binds"],
+      "items": [
+        { "txt": "`resizeImage()`, `sendOTP()`, `formatDate()` — together in one `helpers` file", "k": 0 },
+        { "txt": "`checkLogin()`, then `verifyCart()`, then `computeTotal()` — always in that order", "k": 1 },
+        { "txt": "`addSong()`, `deleteSong()`, `rateSong()` — all edit the playlist table", "k": 2 },
+        { "txt": "`connect()`, then `query()`, then `disconnect()`", "k": 1 },
+        { "txt": "`createUser()`, `banUser()`, `exportUsers()` — all touch the users table", "k": 2 },
+        { "txt": "`parsePDF()`, `playRingtone()`, `checkWeather()` — one 'misc' module", "k": 0 }
+      ],
+      "expl": "No glue → [[coincidental cohesion]]; order-only glue → [[procedural cohesion]]; same-data glue → [[communicational cohesion]]. Watch the login→cart→total module: running 'as one process' *feels* like one task, but three separable concerns fused by order are procedural, never functional."
+    },
+    {
+      "t": "contrast",
+      "hint": "Exactly one shows [[sequential cohesion]]. **Tap the chain.**",
+      "a": { "txt": "`clean()` output feeds `validate()`, whose output feeds `save()`", "ok": true },
+      "b": { "txt": "`add_product()`, `edit_product()`, `delete_product()` — all touch one product table", "ok": false },
+      "expl": "[[sequential cohesion]] is a *chain*: each output is consumed by the next step. The product functions share one table but feed nothing to each other — `delete_product()` never consumes `edit_product()`'s output — so shared data without a chain is [[communicational cohesion]]."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q10"],
+      "q": "In a poorly designed legacy system, a module includes unrelated functions like `loginUser()`, `calculateTax()`, and `sendEmail()`. These functions do not share data or purpose. What type of cohesion does this module likely have?",
+      "opts": ["Functional cohesion", "Sequential cohesion", "Procedural cohesion", "Coincidental cohesion"],
+      "ans": 3,
+      "expl": "No shared data, no shared purpose — the glue is *nothing*, so this is [[coincidental cohesion]], the bottom rung. Procedural is the bait, but nothing says these three ever run in a fixed order, and sequential would need one's output feeding the next."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q51"],
+      "q": "A company maintains a `Product` module with the functions `add_product_to_catalogue()`, `edit_product_details()`, `delete_product()` and `update_inventory()`. All these functions **modify or reference the same data structure** storing product details. What type of cohesion does this indicate?",
+      "opts": ["Sequential Cohesion", "Functional Cohesion", "Communicational Cohesion", "Procedural Cohesion"],
+      "ans": 2,
+      "expl": "The deciding sentence: all four functions **use the same product-details data structure** → [[communicational cohesion]]. Sequential is the trap — it needs a chain, and `delete_product()` doesn't consume `edit_product_details()`'s output. Four different tasks also rules out functional."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q8"],
+      "q": "An `OrderProcessing` module first checks if a user is logged in, then verifies cart items, and finally calculates total cost — all as a single process. What is the most likely cohesion type?",
+      "opts": ["Functional cohesion", "Communicational cohesion", "Procedural cohesion", "Coincidental cohesion"],
+      "ans": [2],
+      "expl": "Login check, cart verification and total calculation are three separable concerns bound only by the order they run in → [[procedural cohesion]]. 'As a single process' baits functional, but a functionally cohesive module does *one* task, like `calculateTotal()`. This MSQ has exactly one correct row — partial marking punishes every extra tick, so never spray."
+    },
+    {
+      "t": "taps",
+      "hint": "An [[interface]] is a contract. **Tap everything that belongs in it.**",
+      "items": [
+        { "txt": "📋 which requests a caller is allowed to send", "ok": true },
+        { "txt": "📤 the exact format of the response", "ok": true },
+        { "txt": "🎯 what the operation is capable of doing", "ok": true },
+        { "txt": "🔁 the loop the function runs internally", "ok": false },
+        { "txt": "🗃️ the names of its private variables", "ok": false },
+        { "txt": "🛠️ which sorting algorithm it uses inside", "ok": false }
+      ],
+      "expl": "A contract states the *what*: capabilities, legal requests, response format. The loop, the sort and the private names are [[implementation]] — hidden precisely so they can change without breaking callers."
+    },
+    {
+      "t": "contrast",
+      "hint": "The interface holds steady. **Tap what may change freely** underneath it.",
+      "a": { "txt": "the response format promised to callers", "ok": false },
+      "b": { "txt": "the code implementing the function", "ok": true },
+      "expl": "The guarantee runs one way: while the [[interface]] holds, the [[implementation]] behind it may be rewritten any day. The exam plants the reversed sentence — 'the code must stay unchanged while the interface stays the same' — and it is false."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q28"],
+      "q": "In distributed development it is crucial for developers to create precise interface definitions. Which statement(s) regarding interface definitions is/are correct?",
+      "opts": [
+        "It describes the capabilities of a function.",
+        "It provides the implementation details of a function.",
+        "It tells which requests are allowed and how the output will be formatted.",
+        "The code implementing the interface should remain unchanged until the interface remains the same."
+      ],
+      "ans": [0, 2],
+      "expl": "An interface states capabilities plus the legal requests and response format — the two true rows. 'Provides implementation details' is the exact opposite of information hiding, and 'code must remain unchanged' reverses the real guarantee: implementation may change freely while the interface holds. Partial marking: a missed correct or an extra wrong both cost — tick exactly two."
+    },
+    {
+      "t": "story",
+      "title": "Zoom out: architecture",
+      "text": "Zoom out from single modules and the same decisions become [[architecture]] — the recognisable shape of the whole system.\n\nData flowing one way through transformation stages: [[pipe and filter]]. Everybody sending requests to one central machine: [[client-server]]. Equals talking directly with no centre: [[peer-to-peer]]. One app split into data, screen and input-handling: [[MVC]].\n\nBeneath any shape sit four design aspects — components (the module split), [[interface]]s (the contracts), [[data structure]]s (how data is laid out: the nouns) and [[algorithm]]s (the procedures: the verbs). And when it's time to build, a [[framework]] like Flask hands you a proven shape for free."
+    },
+    {
+      "t": "contrast",
+      "hint": "Data moves exactly as drawn. **Tap the matching architectural style.**",
+      "graph": {
+        "nodes": [
+          { "id": "raw", "x": 0, "y": 0 },
+          { "id": "clean", "x": 1, "y": 0 },
+          { "id": "norm", "x": 2, "y": 0 },
+          { "id": "stats", "x": 3, "y": 0 },
+          { "id": "viz", "x": 4, "y": 0 }
+        ],
+        "edges": ["raw>clean", "clean>norm", "norm>stats", "stats>viz"]
+      },
+      "a": { "txt": "pipe and filter", "ok": true },
+      "b": { "txt": "client-server", "ok": false },
+      "expl": "One-way, staged transformation with nothing flowing back — each node is a *filter*, each arrow a *pipe*: [[pipe and filter]]. [[client-server]] would be a hub answering requests, not a chain."
+    },
+    {
+      "t": "contrast",
+      "hint": "Four equal machines, no centre. **Tap the matching style.**",
+      "graph": {
+        "nodes": [
+          { "id": "P1", "x": 0, "y": 0 },
+          { "id": "P2", "x": 2, "y": 0 },
+          { "id": "P3", "x": 0, "y": 2 },
+          { "id": "P4", "x": 2, "y": 2 }
+        ],
+        "edges": ["P1-P2", "P1-P3", "P1-P4", "P2-P3", "P2-P4", "P3-P4"]
+      },
+      "a": { "txt": "client-server", "ok": false },
+      "b": { "txt": "peer-to-peer", "ok": true },
+      "expl": "No distinguished node = no central server; every machine is both client and server → [[peer-to-peer]]. A client-server sketch would be a star: one hub, everyone else talking only to it."
+    },
+    {
+      "t": "classify",
+      "hint": "**Follow the data** — one-way chain, central hub, or equal mesh. Sort.",
+      "buckets": ["pipe and filter", "client-server", "peer-to-peer"],
+      "items": [
+        { "txt": "sensor data: clean → normalise → analyse → chart, each stage feeding the next", "k": 0 },
+        { "txt": "a browser fetches every page from one central machine", "k": 1 },
+        { "txt": "file pieces travel directly between downloaders' laptops — no hub", "k": 2 },
+        { "txt": "logs flow one way through parse → filter → aggregate stages", "k": 0 },
+        { "txt": "a mobile app sends every request to `api.shop.com`", "k": 1 },
+        { "txt": "editors sync changes machine-to-machine with no coordinator", "k": 2 }
+      ],
+      "expl": "Staged one-way flow = [[pipe and filter]] — even when the last stage draws charts (the word 'visualization' baits [[MVC]], which splits *one app* into data/screen/input, not a whole system into stages). Central hub = client-server; equal mesh = peer-to-peer."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q18"],
+      "q": "In a data processing application, raw sensor data passes through a series of stages: first the data is **cleaned**, then **normalized**, after which **statistical analyses** are performed, and finally **visualizations** are generated. Each stage processes the output from the previous stage and passes it to the next. Which type of architecture is used in this application?",
+      "opts": ["Client-server", "Pipe and filter", "Model-view-controller", "Peer-to-peer"],
+      "ans": 1,
+      "expl": "'Each stage processes the output from the previous stage and passes it to the next' — that sentence *is* [[pipe and filter]]. The final visualization stage baits MVC, but MVC organises one interactive app; it doesn't chain transformations. No requests and no hub → not client-server."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q47"],
+      "q": "An organization is developing a collaborative document editing system where multiple users can edit the same document simultaneously. The system must operate **without relying on a central server** or any centralized control, ensuring **direct communication among users**. Which architectural style best fits this requirement?",
+      "opts": ["Client-Server", "Pipe and Filter", "Peer-to-Peer", "Model-View-Controller"],
+      "ans": 2,
+      "expl": "'No central server + direct communication among users' is the definition of [[peer-to-peer]] — every editor is both client and server. Client-server is explicitly forbidden by the stem, and pipe-and-filter chains data transformations; it doesn't host simultaneous collaborators."
+    },
+    {
+      "t": "classify",
+      "hint": "**Nouns or verbs?** How data sits vs the steps that act on it.",
+      "buckets": ["data structures", "algorithms"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "pick a hash map to hold the shopping cart", "k": 0 },
+        { "txt": "the steps that arrange products by price", "k": 1 },
+        { "txt": "store categories as a tree", "k": 0 },
+        { "txt": "binary search halving the list each round", "k": 1 },
+        { "txt": "array vs linked list for browsing history", "k": 0 },
+        { "txt": "the procedure that finds the cheapest route", "k": 1 }
+      ],
+      "expl": "[[data structure]]s are the nouns — how data sits: queues, trees, hash maps. [[algorithm]]s are the verbs — step-by-step procedures judged by efficiency. Sorting *operates on* a structure, but the sort itself is a verb."
+    },
+    {
+      "t": "contrast",
+      "hint": "One is a **data-structures** decision. Tap it.",
+      "a": { "txt": "store order history as a queue", "ok": true },
+      "b": { "txt": "compute the shortest delivery route step by step", "ok": false },
+      "expl": "'Store as a queue' decides how data is laid out — a [[data structure]] choice. 'Compute step by step' is a procedure — an [[algorithm]]. Nouns vs verbs settles every question in this family."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q38"],
+      "q": "A developer is implementing a **sorting function** for an e-commerce platform to arrange products by price **efficiently**. Which design aspect does this involve?",
+      "opts": ["Components", "Interfaces", "Data structures", "Algorithms"],
+      "ans": 3,
+      "expl": "A sorting function is a step-by-step *procedure*, and 'efficiently' points straight at time complexity → **Algorithms**. Data structures is the planted noun-bait: the sort runs *on* a structure, but the question asks about the function itself. Components would be partitioning the system; interfaces would be its signature."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap everything a framework like Flask hands you** on day one.",
+      "items": [
+        { "txt": "🛣️ URL routing, ready to use", "ok": true },
+        { "txt": "🧩 HTML templating", "ok": true },
+        { "txt": "📁 a conventional project layout", "ok": true },
+        { "txt": "🧠 your app's business logic, pre-written", "ok": false },
+        { "txt": "📦 zero third-party dependencies", "ok": false }
+      ],
+      "expl": "A [[framework]] ships the plumbing — routing, templating, a conventional layout — so code lands in predictable places. Your business logic is still yours to write, and Flask *adds* a dependency rather than removing any."
+    },
+    {
+      "t": "contrast",
+      "hint": "Goal: structured, maintainable, built fast. **Tap what delivers all three.**",
+      "a": { "txt": "an empty folder — hand-write routing, sessions and templates", "ok": false },
+      "b": { "txt": "Flask's ready routing, templates and project layout", "ok": true },
+      "expl": "The [[framework]] delivers all three goals: imposed structure, maintainable conventions, and speed because you write only app-specific logic. Hand-rolling routing and sessions means owning more code, not less risk."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q48"],
+      "q": "A software company wants to build a **structured and maintainable** web application **efficiently**. Which of the following would be the best option for them?",
+      "opts": [
+        "Using a basic text editor",
+        "Writing everything from scratch without any pre-built structure",
+        "Using a web application framework like Flask",
+        "Avoiding frameworks to reduce dependencies"
+      ],
+      "ans": 2,
+      "expl": "A [[framework]] like Flask gives structure (routes, templates and models in predictable places), maintainability (documented, patched conventions) and efficiency (you write only your own logic). 'Avoiding frameworks to reduce dependencies' trades all three for plumbing you now own yourself, and a text editor is a typing tool, not an architecture."
+    }
+  ]
+}

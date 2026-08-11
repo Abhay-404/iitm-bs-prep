@@ -1,0 +1,240 @@
+{
+  "id": "se-q2-solid-principles-and-design-patterns",
+  "title": "Fat interfaces and the pattern shelf",
+  "sub": "ISP · Builder · Adapter · Facade",
+  "marks": "≈9 marks/sitting · asked in all 5 papers",
+  "glyph": "🧩",
+  "appearances": 10,
+  "terms": ["SOLID", "ISP", "interface", "stub", "Builder", "Adapter", "Facade", "Factory"],
+  "gloss": {
+    "SOLID": ["SOLID — five object-oriented design rules: Single responsibility, Open–closed, Liskov substitution, Interface segregation, Dependency inversion", "A checklist of five habits that keep class designs easy to change."],
+    "interface": ["INTERFACE — a contract listing methods any implementing class promises to write", "A promise list: every class that signs it must write every method on it."],
+    "ISP": ["ISP — Interface Segregation Principle: no client should be forced to depend on methods it does not use", "Keep contracts small — nobody should have to write methods they will never use."],
+    "LSP": ["LSP — Liskov Substitution Principle: a subtype must work anywhere its supertype is expected", "Any child object should slot in wherever the parent type is promised, without surprises."],
+    "SRP": ["SRP — Single Responsibility Principle: a class should have only one reason to change", "One class, one job — it grades a class's OWN duties, not duties imposed on others."],
+    "OCP": ["OCP — Open–Closed Principle: open for extension, closed for modification", "Add new behaviour with new code, without editing tested old code."],
+    "DIP": ["DIP — Dependency Inversion Principle: high- and low-level modules both depend on abstractions", "Talk to promise lists (interfaces), not to concrete classes."],
+    "stub": ["STUB — an empty or dummy method body written only to satisfy the compiler", "A method that pretends to exist: empty, returns nothing useful, or throws 'not supported'."],
+    "role interface": ["ROLE INTERFACE — a small interface covering one job a class genuinely plays", "The cure for a fat contract: split it so each class signs only its real duties."],
+    "design pattern": ["DESIGN PATTERN — a named, reusable solution to a recurring design problem (Gang-of-Four catalogue)", "A ready-made fix with a name — say the name and everyone knows the shape of the fix."],
+    "Builder": ["BUILDER — creational pattern: construct a complex object step by step, one fluent setter per optional field", "Kills the pile of constructors: set only what you need, then call build()."],
+    "Adapter": ["ADAPTER — structural pattern: wrap a class so its interface matches what the client expects", "A travel-plug for code: converts one interface into another so two mismatched parts cooperate."],
+    "Facade": ["FACADE — structural pattern: one simple method fronting a multi-class, multi-step subsystem", "One friendly front door hiding many rooms — the steps still run inside, in order."],
+    "Factory": ["FACTORY — creational pattern: decides WHICH concrete subclass to instantiate and returns it", "You ask for 'a report'; the factory picks PdfReport or ExcelReport for you."],
+    "Strategy": ["STRATEGY — behavioural pattern: a family of interchangeable algorithms, swappable at runtime", "Different ways to do the same job, chosen on the fly — nothing fixed in sequence."],
+    "telescoping constructors": ["TELESCOPING CONSTRUCTORS — an ever-growing family of overloaded constructors, one per combination of optional fields", "The constructor pile-up that Builder exists to kill."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The contract that asks too much",
+      "text": "Object-oriented design has five famous rules — [[SOLID]]. This chapter's exam lives almost entirely on one letter: the I. The [[ISP]] says no client should be forced to depend on methods it does not use.\n\nAn [[interface]] is a contract: any class that signs it must write every method listed. When the contract grows fat, a class that only does half the job must still write the other half — as empty, do-nothing [[stub]]s. That stub is the symptom the papers print, sitting after sitting.\n\nThe fix never changes: split the fat contract into small [[role interface]]s. First, learn to spot the symptom — then meet the sibling rules the exam plants as bait."
+    },
+    {
+      "t": "taps",
+      "hint": "CloudKitchen cooks and delivers — no dining hall. **Tap every method it can only stub.**",
+      "graph": {
+        "nodes": [
+          { "id": "RestaurantService", "x": 2, "y": 0, "h": "interface · 5 methods" },
+          { "id": "FamilyRestaurant", "x": 0.5, "y": 2, "h": "dine-in + delivery" },
+          { "id": "CloudKitchen", "x": 3.5, "y": 2, "h": "delivery only" }
+        ],
+        "edges": ["FamilyRestaurant>RestaurantService", "CloudKitchen>RestaurantService"]
+      },
+      "items": [
+        { "txt": "🍳 cook_food()", "ok": false },
+        { "txt": "📦 pack_order()", "ok": false },
+        { "txt": "🛵 deliver_food()", "ok": false },
+        { "txt": "🪑 seat_customers()", "ok": true },
+        { "txt": "🎉 host_dine_in()", "ok": true }
+      ],
+      "expl": "seat_customers() and host_dine_in() mean nothing to a kitchen with no hall — CloudKitchen can only leave them empty or throw 'not supported'. Empty [[stub]]s forced by a contract are THE [[ISP]] symptom. The other three are real work it genuinely does."
+    },
+    {
+      "t": "contrast",
+      "hint": "The team wants to fix the design. **Tap the change that follows ISP.**",
+      "a": { "txt": "Split RestaurantService into DiningService and DeliveryService; each class signs only its roles", "ok": true },
+      "b": { "txt": "Keep one interface, but let CloudKitchen throw NotSupported from the dine-in methods", "ok": false },
+      "expl": "Throwing NotSupported is the disease wearing a costume — the [[stub]] still exists, waiting to be called. [[ISP]]'s only cure is segregation: small [[role interface]]s, each class implementing only what it truly does. Note the cost: MORE interfaces, not fewer."
+    },
+    {
+      "t": "contrast",
+      "hint": "CloudKitchen's empty seat_customers() also breaks [[LSP]] when a caller expects seating. **Tap the ROOT CAUSE the exam wants.**",
+      "a": { "txt": "The interface bundled dine-in duties into every restaurant class's contract", "ok": true },
+      "b": { "txt": "A CloudKitchen object misbehaves when substituted where RestaurantService is expected", "ok": false },
+      "expl": "Both statements are true — but the substitution failure is the downstream consequence; the fat interface is the root cause the stem names. The papers offer [[LSP]] against [[ISP]] in four of five sittings, and it is never the key. Root cause beats consequence, every time."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each design report. Same test: **is a class forced to stub methods it never uses?**",
+      "buckets": ["ISP violation", "not ISP"],
+      "items": [
+        { "txt": "PaymentTerminal implements refund() with an empty body because the interface demands it", "k": 0 },
+        { "txt": "SmartFan's play_music() just throws NotSupportedError", "k": 0 },
+        { "txt": "Invoice interface has 3 methods; every implementer uses all 3", "k": 1 },
+        { "txt": "NetBank's online-only app returns null from dispenseCash() only so the code compiles", "k": 0 },
+        { "txt": "Square overrides Rectangle's setWidth() and breaks callers that resize", "k": 1 },
+        { "txt": "A class exposes 12 methods, and every client genuinely calls all of them", "k": 1 }
+      ],
+      "expl": "The Square/Rectangle case is the trap — nothing forced Square to stub anything; a subtype breaking its parent's promise is [[LSP]], not ISP. Many methods is fine if all are used: the smell is never size, it is forced, useless methods."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q24"],
+      "q": "A software company processes both **physical books** and **e-books**. The interface `OrderService` declares `placeOrder()`, `notifySeller()`, `packItem()` and `shipItem()`. The e-book module must implement `packItem()` and `shipItem()` **even though they do nothing**. Which principle is violated?",
+      "opts": ["Open–Closed Principle", "Interface Segregation Principle", "Liskov Substitution Principle", "Dependency Inversion Principle"],
+      "ans": 1,
+      "expl": "'Do nothing' methods forced by a contract — the textbook [[ISP]] symptom; the fix splits OrderService into Orderable plus PhysicallyDeliverable. [[LSP]] is the planted rival: stubs would break substitution, but that is the consequence, not the root cause the stem names. [[OCP]] would need someone editing tested code to add a product type — nobody is. [[DIP]] fails because an abstraction already exists; it is just too fat."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q59"],
+      "q": "A smart-home system defines an interface `SmartDevice` with methods `turn_on()`, `turn_off()`, `connect_to_network()` and `play_music()`, implemented by `SmartLight`, `SmartThermostat` and `SmartSpeaker`. `SmartLight` and `SmartThermostat` must implement `play_music()` despite having **no functionality related to music**. Which SOLID principle is violated by this design?",
+      "opts": ["Open-close principle", "Liskov substitution principle", "Interface segregation principle", "Dependency inversion principle"],
+      "ans": 2,
+      "expl": "A lamp forced to carry play_music() = fat interface = [[ISP]]; the fix is Switchable + NetworkConnectable + MusicPlayable [[role interface]]s. Same [[LSP]] bait as always — the empty method is the symptom, the bloated contract is the crime."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q13"],
+      "q": "An online gift store designs an interface `DeliveryProcessing` — `packageOrder()`, `notifyCustomer()`, `bookDeliveryPartner()`, `deliver()` — which every delivery class must implement. For **digital gift items** (gift coupons, software games) most of these methods are **not at all relevant**, yet their delivery classes must still implement them. Identify the SOLID principle that is missing from the design process.",
+      "opts": ["Single responsibility principle", "Open-close principle", "Liskov substitution principle", "Interface segregation principle"],
+      "ans": 3,
+      "hints": ["Which of the four methods can a **gift coupon** actually use?", "Forced, irrelevant methods → the **I** of SOLID"],
+      "expl": "Digital delivery needs only notifyCustomer() and deliver(); the other two become [[stub]]s — [[ISP]], third scenario, same symptom. [[SRP]] would grade one class doing too many jobs; here the fault is a contract imposing jobs on others.",
+      "why": {
+        "q": "Why ISP and not Liskov?",
+        "opts": ["the stem names the cause — an over-broad interface forcing irrelevant methods", "the stem names a subtype behaving differently from its parent"],
+        "ans": 0,
+        "txt": "exactly — broken substitution would only be the downstream effect of that fat contract."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q106"],
+      "q": "An e-commerce seller portal's interface `DeliveryProcessing` declares `place_order()`, `notify_seller()`, `package_order()` and `deliver_to_address()`. The portal supports physical products (clothes, books) and digital products (eBooks, software licenses). `DigitalOrderProcessor` processes **only digital orders**, yet due to the design it is forced to implement all methods, including `package_order()` and `deliver_to_address()`, which are **not required for digital products**. Which SOLID principle is being violated?",
+      "opts": ["Single responsibility principle", "Interface segregation principle", "Open-closed principle", "Liskov substitution principle"],
+      "ans": 1,
+      "expl": "Fourth paper, same symptom: forced package_order() and deliver_to_address() stubs → [[ISP]]; fix: Orderable + PhysicallyShippable. This sitting's rival is [[SRP]] — tempting because the fat interface does mix concerns, but SRP judges a class's own duties, while the stem complains about duties imposed on implementers. That complaint is ISP's exact wording."
+    },
+    {
+      "t": "compare",
+      "q": "One fat interface is split into three role interfaces. The number of types (interfaces + classes) in the system:",
+      "a": "after the ISP split",
+      "b": "before the split",
+      "ans": ">",
+      "expl": "Segregation always INCREASES the type count — three small contracts replace one fat one. The exam plants 'reduces the number of classes' as a fake ISP advantage; it is factually backwards. ISP buys honest contracts and lower coupling, never fewer files."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q20"],
+      "q": "A developer is designing a marketplace with multiple delivery types: **physical shipment**, **email delivery** and **instant download**. Which of the following is a key advantage of applying the Interface Segregation Principle in this scenario?",
+      "opts": [
+        "Clients are forced to implement all delivery methods, ensuring consistency.",
+        "Each client implements only the methods relevant to its delivery type, avoiding meaningless implementations.",
+        "Interfaces are removed entirely, and all functionality is placed in one monolithic class.",
+        "It reduces the number of classes in the system."
+      ],
+      "ans": 1,
+      "expl": "Same principle, asked from the sunny side: each client signs only its real duties, so [[stub]]s never exist. 'Forced to implement all methods, ensuring consistency' is the violation wearing an advantage costume. And 'reduces the number of classes' is the backwards trap you just measured — splitting increases the type count."
+    },
+    {
+      "t": "story",
+      "title": "Four pains, four names",
+      "text": "Splitting that fat interface cured one recurring pain. Software design is full of pains that recur — so often that in 1994 the 'Gang of Four' gave the standard fixes names: [[design pattern]]s, reusable solutions to problems every team meets. The exam hands you a pain and four names; your job is to match.\n\nFour pains cover every paper. Too many constructors for optional fields → [[Builder]]. Two existing pieces of code whose interfaces don't fit → [[Adapter]]. A multi-class, multi-step subsystem that clients keep mis-orchestrating → hide it behind one method: [[Facade]]. Needing to choose which concrete subclass to create → [[Factory]] — which in this exam is always the bait and never the key.\n\nLearn the pain → name reflex; the stems repeat with the nouns renamed."
+    },
+    {
+      "t": "classify",
+      "hint": "Read the pain, name the fix. Test: **construction, mismatch, or orchestration?**",
+      "buckets": ["Builder", "Adapter", "Facade"],
+      "items": [
+        { "txt": "Profile has 2 mandatory and 9 optional fields; constructors keep multiplying", "k": 0 },
+        { "txt": "Your analytics code expects JSON but the vendor library emits only XML", "k": 1 },
+        { "txt": "Placing one order means calling 5 services in strict sequence; clients keep getting it wrong", "k": 2 },
+        { "txt": "A Trip object is assembled piece by piece — flights, hotel, insurance, any subset", "k": 0 },
+        { "txt": "A new speaker understands only Bluetooth commands; your hub speaks Zigbee", "k": 1 },
+        { "txt": "checkout() internally runs cart-check, payment, invoice and email in a fixed order", "k": 2 }
+      ],
+      "expl": "Optional-field explosion → [[Builder]]; two incompatible-but-existing interfaces → [[Adapter]]; many steps collapsed behind one call → [[Facade]]. Notice no item said 'choose which subclass to create' — that pain belongs to [[Factory]], never the key in this track."
+    },
+    {
+      "t": "contrast",
+      "hint": "Both are creational patterns. **Tap the problem that needs Factory, not Builder.**",
+      "a": { "txt": "At runtime the code must decide whether to create a PdfReport or an ExcelReport", "ok": true },
+      "b": { "txt": "A Report needs 8 optional sections and the constructor list is exploding", "ok": false },
+      "expl": "[[Factory]]'s one job: pick WHICH concrete subclass to instantiate and hand it back. [[Builder]] tames HOW one object with many optional parts is assembled — a factory method with 12 parameters would explode just the same. The papers bait Factory on every Builder stem."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q21"],
+      "q": "You are designing a `Book` class with mandatory fields (**ISBN, title, cost**) and optional fields (**author, published year, description**). Using multiple constructors to handle every combination of fields leads to telescoping constructors. Which design pattern would best solve this problem?",
+      "opts": ["Factory Pattern", "Builder Pattern", "Adapter Pattern", "Facade Pattern"],
+      "ans": 1,
+      "expl": "Mandatory fields go into the builder's constructor, each optional field gets one fluent setter, then build() — no more [[telescoping constructors]]. [[Factory]] is the bait: it picks which subclass to create and does nothing about parameter combinations."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q15"],
+      "q": "A job portal's class `Applicant` has a few **mandatory** fields (name, contact number, email) and a **large number of optional** fields (experience, passport number, PAN number), forcing the designer to write a large number of constructors — one initializing only the mandatory fields, plus constructors for different combinations of optional fields. Which design pattern is best suited for solving the problem of creating a large number of constructors?",
+      "opts": ["Factory design pattern", "Builder design pattern", "Adapter design pattern", "Facade design pattern"],
+      "ans": 1,
+      "expl": "Same recipe, new nouns — Applicant is Book with a job: `new Applicant.Builder(name, phone, email).experience(5).build()`. Adding an optional field adds one method, not a doubling of the constructor count."
+    },
+    {
+      "t": "chunks",
+      "hint": "A stem in one line. **Tap the word that clinches Adapter.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "The payroll system reads CSV only;", "ok": false },
+        { "txt": "the fingerprint scanner emits raw binary —", "ok": false },
+        { "txt": "two existing,", "ok": false },
+        { "txt": "incompatible", "ok": true },
+        { "txt": "interfaces", "ok": false },
+        { "txt": "must now cooperate.", "ok": false }
+      ],
+      "expl": "'Incompatible' is the [[Adapter]] trigger: both sides already exist and neither can change, so a wrapper translates one interface into the one the client expects. If nothing were incompatible — merely inconvenient — you would be reading a [[Facade]] stem instead."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q58"],
+      "q": "An e-commerce platform integrates with multiple payment gateways. Its `PaymentProcessor` can only handle **USD** amounts, but the payment gateways provide transaction amounts in **incompatible currencies** such as EUR and INR. Which design pattern can be used to solve the problem?",
+      "opts": ["Factory design pattern", "Builder design pattern", "Adapter design pattern", "Facade design pattern"],
+      "ans": 2,
+      "expl": "Wrap each gateway in an [[Adapter]] that converts its currency and presents the USD interface PaymentProcessor already expects — new gateway, new adapter, zero edits to existing code. [[Facade]] is the near-miss: it simplifies a clumsy subsystem, but this problem is a genuine mismatch, not clutter."
+    },
+    {
+      "t": "contrast",
+      "hint": "A hotel's `bookRoom()` creates objects internally AND runs four steps in order. **Tap its real purpose.**",
+      "a": { "txt": "Collapse a fixed multi-step subsystem behind one simple call", "ok": true },
+      "b": { "txt": "Select which concrete product subclass to build and return it to the caller", "ok": false },
+      "expl": "Yes, the method creates objects inside — that is the [[Factory]] bait. But nothing is selected or handed back; the point is running a fixed sequence the client no longer orchestrates, which is [[Facade]]. Purpose decides the pattern, not what happens incidentally inside."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q107"],
+      "q": "An e-learning startup publishes a course through four operations handled by separate services: **1)** verify the instructor's identity and permissions, **2)** check the content for plagiarism, **3)** convert uploaded videos into streaming formats, **4)** update the catalog and email subscribers. Initially the UI layer called each service directly — **tedious and error-prone**, requiring manual orchestration and exception handling. The team created a `CoursePublisher` class with a simple method `publishCourse(course)` that internally handles all the tasks **in the correct order**. Which design pattern does this solution illustrate?",
+      "opts": ["Builder design pattern", "Adapter Pattern", "Facade Pattern", "Strategy design pattern"],
+      "ans": 2,
+      "expl": "One simple front door over a four-service subsystem, hiding call order and error handling — [[Facade]]. [[Adapter]] loses because nothing here is incompatible, only inconvenient in aggregate. [[Strategy]] loses because nothing is swapped at runtime — the same four steps always run, in the same order."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q23"],
+      "q": "When a customer places an order, an e-commerce system runs: **1)** create an Order, **2)** notify the Seller, **3)** call Packaging, **4)** call Delivery. Originally, **every client had to call all these classes in the correct sequence**. To simplify this, a new class `OrderService` was created with a method `placeOrder(product, seller)` that internally creates all required objects and executes all steps in order. Which design pattern is being used?",
+      "opts": ["Adapter", "Facade", "Builder", "Factory"],
+      "ans": 1,
+      "expl": "Client knowledge collapses to one call while the subsystem runs in order behind it — [[Facade]], same recipe as CoursePublisher with the nouns renamed. [[Factory]] is the planted trap: OrderService does create objects internally, but its purpose is executing the sequence, not selecting and returning a product type."
+    }
+  ]
+}

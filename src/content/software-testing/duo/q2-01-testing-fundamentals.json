@@ -1,0 +1,405 @@
+{
+  "id": "st-q2-testing-fundamentals",
+  "title": "What are we testing against?",
+  "sub": "requirement types · test types · stubs · coupling",
+  "marks": "5 marks/Q · asked in all 5 papers",
+  "glyph": "📋",
+  "appearances": 8,
+  "terms": [
+    "functional requirement",
+    "non-functional requirement",
+    "user requirement",
+    "business requirement",
+    "usability testing",
+    "integration testing",
+    "stub",
+    "driver",
+    "parameter coupling"
+  ],
+  "gloss": {
+    "oracle": [
+      "ORACLE — the source of the EXPECTED answer a test compares against",
+      "A test needs to know what SHOULD happen — requirements are where that comes from."
+    ],
+    "functional requirement": [
+      "FUNCTIONAL REQUIREMENT — WHAT the system does: input → output behaviour",
+      "Given this input, the system shall produce that output — a feature you can directly test."
+    ],
+    "non-functional requirement": [
+      "NON-FUNCTIONAL REQUIREMENT (NFR) — how WELL it does it: a measurable quality target",
+      "Speed, security, uptime, ease of use — a number or quality bolted onto a feature, not the feature itself."
+    ],
+    "user requirement": [
+      "USER REQUIREMENT — what a USER must be able to do, in the user's own words",
+      "'As a customer I can track my order' — a capability promised to the person using the app."
+    ],
+    "business requirement": [
+      "BUSINESS REQUIREMENT — a capability or goal stated for the BUSINESS, not the end user",
+      "What the organisation or its staff (manager, owner) need from the system — sales reports, targets."
+    ],
+    "regulatory requirement": [
+      "REGULATORY REQUIREMENT — imposed by a law or external standard",
+      "GDPR, tax rules, safety standards — an outside authority demands it."
+    ],
+    "usability testing": [
+      "USABILITY TESTING — evaluates the human side: UI, layout, aesthetics, ease of use",
+      "Watch real users try the screens — is it clear, pleasant, learnable?"
+    ],
+    "performance testing": [
+      "PERFORMANCE TESTING — measures speed and throughput under expected load",
+      "Stopwatch testing: response time, requests per second, checked against a target."
+    ],
+    "stress testing": [
+      "STRESS TESTING — push the system BEYOND its limits to see how it breaks",
+      "10× the users, starved memory — does it fail gracefully?"
+    ],
+    "regression testing": [
+      "REGRESSION TESTING — re-run existing tests after a change",
+      "Did the new fix break something that used to work?"
+    ],
+    "integration testing": [
+      "INTEGRATION TESTING — testing units TOGETHER, focusing on their interfaces",
+      "Each unit passed alone; now check the joints between them."
+    ],
+    "stub": [
+      "STUB — a fake CALLED module: stands BELOW the unit under test, returns canned values",
+      "The real callee isn't built yet, so a dummy answers its calls: return 5;"
+    ],
+    "driver": [
+      "DRIVER — a fake CALLING module: stands ABOVE the unit under test and feeds it inputs",
+      "A throwaway main() written just to call the unit and check what comes back."
+    ],
+    "parameter coupling": [
+      "PARAMETER COUPLING — data crosses as arguments of a call",
+      "A calls B(name, id, date) — everything travels in the parameter list. Loosest, easiest to test."
+    ],
+    "shared data coupling": [
+      "SHARED DATA COUPLING — two units read/write the same global or shared variable",
+      "No call hands data over; both units touch one shared store."
+    ],
+    "external device coupling": [
+      "EXTERNAL DEVICE COUPLING — two units access the same external object, like a file",
+      "Both units open the same file, printer or sensor outside the program."
+    ],
+    "message-passing": [
+      "MESSAGE-PASSING INTERFACE — units exchange messages over buffers, channels or queues",
+      "Separate processes talk by sending messages, not by calling each other."
+    ]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "A food app's spec promises: users can track their order in real-time. Gut call — is that about WHAT the app does, or HOW FAST it does it?",
+      "opts": [
+        "WHAT it does — live tracking is the feature itself",
+        "HOW FAST — 'real-time' is a speed guarantee"
+      ],
+      "ans": 0,
+      "expl": "If you tapped speed, you're with most of the class — and the exam knows it. 'Real-time' here names the FEATURE (live tracking), not a measurable number; a speed guarantee would read 'updates every 2 seconds'. Sorting requirement sentences like this is worth 5 marks in four of the five papers."
+    },
+    {
+      "t": "story",
+      "title": "Every test needs an oracle",
+      "text": "A test is a comparison: the system did X — was X *right*? To judge, you need the expected answer — the [[oracle]]. Oracles come from **requirements**, so the exam's first move is handing you a requirement sentence and asking its KIND.\n\nThe kinds: [[functional requirement]] — *what* the system does, its input → output behaviour. [[non-functional requirement]] — *how well* it does it: speed, security, ease. [[user requirement]] — what a *user* must be able to do, in the user's words. [[business requirement]] — what the *business* or its staff need. [[regulatory requirement]] — a law or standard demands it.\n\nOne sentence can wear several labels — so the recipe is: **classify against the labels actually offered**. Watch how that plays out."
+    },
+    {
+      "t": "taps",
+      "hint": "A canteen app's spec, five lines. **Tap every line that describes input → output behaviour.**",
+      "items": [
+        { "txt": "🧾 when a student pays, the app prints a receipt", "ok": true },
+        { "txt": "⚡ the menu screen loads within 2 seconds", "ok": false },
+        { "txt": "🔍 typing a dish name returns the matching items", "ok": true },
+        { "txt": "🔒 passwords are stored encrypted", "ok": false },
+        { "txt": "😀 a new student can order without help on first use", "ok": false }
+      ],
+      "expl": "Pay → receipt and search → results are input → output pairs: [[functional requirement]]s. 'Within 2 seconds', encryption and ease-of-first-use say how WELL, not what — [[non-functional requirement]]s. The test: delete the quality word — is there still a feature left underneath?"
+    },
+    {
+      "t": "contrast",
+      "hint": "Same feature, two sentences. **Tap the non-functional one.**",
+      "a": { "txt": "🛵 the customer can see the rider's live location", "ok": false },
+      "b": { "txt": "🛵 the rider's location refreshes at least every 5 seconds", "ok": true },
+      "expl": "'At least every 5 seconds' is a measurable constraint bolted onto the feature — non-functional. 'Can see live location' IS the feature; even the word 'live' doesn't make it a quality target. That exact bait — 'real-time' read as performance — is planted in a 2025-Sep question waiting below."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q17"],
+      "q": "What type of software requirements specify the expected behaviours and relationships between the inputs and outputs of a system?",
+      "opts": [
+        "User requirements",
+        "Functional requirements",
+        "Non-functional requirements",
+        "Regulatory requirements"
+      ],
+      "ans": 1,
+      "hints": ["Which family is defined by **input → output** behaviour?"],
+      "expl": "'Inputs and outputs' is the literal definition of [[functional requirement]]s. User requirements are a level of wording (the customer's language), not the input/output category; non-functional is how WELL; regulatory is imposed by law. Definition questions like this are the free marks of the paper."
+    },
+    {
+      "t": "classify",
+      "hint": "Who is the sentence FOR? **Sort each line: system behaviour, user capability, or business need.**",
+      "buckets": ["functional", "user", "business"],
+      "items": [
+        { "txt": "⚙️ the system shall reject passwords under 8 characters", "k": 0 },
+        { "txt": "🍜 a customer can reorder last week's meal in one tap", "k": 1 },
+        { "txt": "📈 the owner can download a monthly GST sales summary", "k": 2 },
+        { "txt": "⚙️ the system shall email a receipt after each payment", "k": 0 },
+        { "txt": "🎯 cut delivery-support phone calls by 30% this year", "k": 2 }
+      ],
+      "expl": "'The system shall…' = [[functional requirement]]; a customer capability in plain words = [[user requirement]]; the owner's sales summary and the 30% goal serve the BUSINESS = [[business requirement]]s. The trap: 'owner can download a report' looks like a user capability — but the actor is a business role and the value is business insight. Watch the actor — though couldn't that report also be called functional? The next screen settles exactly that fight."
+    },
+    {
+      "t": "contrast",
+      "hint": "One sentence: 'the manager can generate overdue reports.' Two papers offer different labels. **Tap the paper where Business is the keyed answer.**",
+      "a": { "txt": "📄 Paper 1 options: Functional · Non-functional · Business · Regulatory", "ok": false },
+      "b": { "txt": "📄 Paper 2 options: Usability · Business · Non-functional · Regulatory", "ok": true },
+      "expl": "In a fine taxonomy the manager's report is a functional capability — so when 'Functional' is offered, it wins. Paper 2 removed it; among what's LEFT, the business-role capability keys Business. Same sentence, different key: **classify against the labels offered**. A 2025-May question does exactly this."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q5"],
+      "q": "A university is designing an online course management system for students and faculty. One requirement: instructors must be able to create and manage course content, including assignments and quizzes. What type of requirement does this represent?",
+      "opts": [
+        "Functional requirement",
+        "Non-functional requirement",
+        "Regulatory requirement",
+        "Business requirement"
+      ],
+      "ans": 0,
+      "hints": ["Is there a quality number, a law, or a goal — or just a **capability**?"],
+      "expl": "Actor + action + object — a capability the software must provide, directly testable: [[functional requirement]]. No quality number (not non-functional), no law (not regulatory), no organisational goal (not business). 'Functional' IS on this paper's list — so it beats Business here."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q31"],
+      "q": "An organization is developing a mobile application for a food delivery service. One specified feature: the user should be able to track their order in real-time on the app. What kind of requirement does this represent?",
+      "opts": [
+        "User requirement",
+        "Business requirement",
+        "Regulatory requirement",
+        "Non-functional requirement"
+      ],
+      "ans": 0,
+      "hints": ["Does 'real-time' name a **measurable constraint**, or the feature itself?"],
+      "expl": "An actor (the user) plus a capability, phrased in the user's words — [[user requirement]]. 'Real-time' is the planted bait: it names the feature (live tracking), not a measurable constraint — a real NFR would read 'updates at least every 5 seconds'. Note 'Functional' isn't offered; the capability label available is User."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q17"],
+      "q": "An organization is building an e-commerce website for a retailer selling consumer electronics; customers place orders by online payment. One requirement: the store manager should be able to download the monthly sales report from the system. Which type of requirement is this?",
+      "opts": [
+        "Usability requirement",
+        "Business requirement",
+        "Non-functional requirement",
+        "Regulatory requirement"
+      ],
+      "ans": 1,
+      "expl": "The actor is an internal business role and the payoff is business insight — of the labels offered, [[business requirement]]. In a finer taxonomy it's functional, but 'Functional' is NOT an option here — exactly the flip you drilled a few screens ago. Not usability (nothing about ease of use), not a quality number, not a law.",
+      "why": {
+        "q": "Why does Business win here, when a near-identical capability keyed Functional in 2026-Jan?",
+        "opts": [
+          "'Functional' isn't among this paper's options",
+          "downloading a report is a quality attribute"
+        ],
+        "ans": 0,
+        "txt": "exactly — classify against the labels actually offered."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Quality gets its own tests",
+      "text": "Requirements don't stop at features — they fix *quality* targets too. And every quality attribute has its OWN testing type; the exam asks you to pair them.\n\n[[usability testing]] judges the human side: user interface, layout, aesthetics, ease of use. [[performance testing]] takes measurements — response time, throughput — under the *expected* load. [[stress testing]] pushes far BEYOND the limits, to watch how the system breaks. [[regression testing]] isn't an attribute at all — it's a WHEN: re-run existing tests after a change, to catch what the change broke.\n\nThe recipe: find the attribute word in the question, then name its test."
+    },
+    {
+      "t": "classify",
+      "hint": "A tester's to-do list. **Sort each job by the test type it belongs to.**",
+      "buckets": ["usability", "performance", "stress"],
+      "items": [
+        { "txt": "⏱️ measure checkout time with 200 typical users logged in", "k": 1 },
+        { "txt": "👀 watch five shoppers try to find the search bar", "k": 0 },
+        { "txt": "💥 flood the site with 50,000 logins until it fails", "k": 2 },
+        { "txt": "🎨 check icon colours read consistently across screens", "k": 0 },
+        { "txt": "📊 log requests-per-second against the promised target", "k": 1 }
+      ],
+      "expl": "Human judgement on screens (search bar, icon colours) = [[usability testing]]; numbers under expected load = [[performance testing]]; deliberate overload to breaking point = [[stress testing]]. Performance measures, stress breaks — the load level is the divider."
+    },
+    {
+      "t": "taps",
+      "hint": "Five findings from last night's test run. **Tap every finding only a usability test could produce.**",
+      "items": [
+        { "txt": "🙈 the checkout button hides below the fold on small phones", "ok": true },
+        { "txt": "🐢 the server handles only 90 orders per minute", "ok": false },
+        { "txt": "🤔 error messages use jargon new users don't understand", "ok": true },
+        { "txt": "💥 the app crashes at 10,000 concurrent users", "ok": false },
+        { "txt": "↩️ the old coupon feature broke after yesterday's fix", "ok": false }
+      ],
+      "expl": "Hidden buttons and confusing messages are verdicts about the interface and the human — [[usability testing]]. The 90 orders/min is a performance number, the 10,000-user crash is stress territory, and the broken coupon is what [[regression testing]] exists to catch. A beautiful UI and an ugly one can post identical performance figures — different tests, different questions."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q27"],
+      "q": "Which of the following testing types evaluates the user interface, aesthetics, etc. of a software product?",
+      "opts": [
+        "Stress testing",
+        "Performance testing",
+        "Usability testing",
+        "Regression testing"
+      ],
+      "ans": 2,
+      "hints": ["Which test's verdict comes from a **human looking at screens**?"],
+      "expl": "'User interface' and 'aesthetics' are how a human perceives the product — [[usability testing]]. Stress overloads until breakage, performance produces latency numbers, and regression is about WHEN you re-test (after a change), not what attribute. Attribute word → test name, every time."
+    },
+    {
+      "t": "story",
+      "title": "From units to a system",
+      "graph": {
+        "nodes": [
+          { "id": "App", "x": 2, "y": 0 },
+          { "id": "Cart", "x": 1, "y": 1 },
+          { "id": "Pay", "x": 3, "y": 1 },
+          { "id": "Bank", "x": 3, "y": 2 }
+        ],
+        "edges": ["App>Cart", "App>Pay", "Pay>Bank"]
+      },
+      "text": "Every unit of this food app passes its own tests. Combine them and things still break — at the JOINTS. That is [[integration testing]]: testing units together, focused on their interfaces. An arrow means 'calls'.\n\nYou integrate incrementally, and direction matters. **Top-down**: start at App and work downward. But App calls Cart and Pay, which aren't integrated yet — so you fake each missing CALLEE with a [[stub]]: a dummy below that returns canned answers. **Bottom-up**: start at Bank. Nothing exists to call it yet — so you fake the missing CALLER with a [[driver]]: a throwaway above that feeds it inputs.\n\nStub what's below. Drive from above."
+    },
+    {
+      "t": "contrast",
+      "graph": {
+        "nodes": [
+          { "id": "App", "x": 2, "y": 0 },
+          { "id": "Cart", "x": 1, "y": 1 },
+          { "id": "Pay", "x": 3, "y": 1 },
+          { "id": "Bank", "x": 3, "y": 2 }
+        ],
+        "edges": ["App>Cart", "App>Pay", "Pay>Bank"],
+        "start": "Pay"
+      },
+      "hint": "Pay is built and under test. Its caller App and its callee Bank are NOT. **Tap the stub.**",
+      "a": { "txt": "🎛️ a throwaway main() that calls Pay with test amounts", "ok": false },
+      "b": { "txt": "🏦 a fake Bank that always replies 'payment OK'", "ok": true },
+      "expl": "The fake Bank sits BELOW Pay, answering its calls with canned values — that's a [[stub]]. The throwaway main() sits ABOVE, doing the calling — that's a [[driver]]. Position decides the name, never how fancy the fake is."
+    },
+    {
+      "t": "classify",
+      "hint": "Same test each time: **does the fake answer calls, or make them?**",
+      "buckets": ["stub", "driver"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "🌦️ hard-coded weather data replacing the API module your code calls", "k": 0 },
+        { "txt": "🧪 a five-line main() that exists only to invoke validate()", "k": 1 },
+        { "txt": "💱 return 5; standing in for the unbuilt currency-rate lookup", "k": 0 },
+        { "txt": "🔁 a script that pumps 50 test inputs into the leaf module", "k": 1 }
+      ],
+      "expl": "Fakes that ANSWER your unit's calls sit below — [[stub]]s. Fakes that MAKE the calls sit above — [[driver]]s. Answering below, calling from above: that one axis sorts every example the papers use."
+    },
+    {
+      "t": "contrast",
+      "graph": {
+        "nodes": [
+          { "id": "App", "x": 2, "y": 0 },
+          { "id": "Cart", "x": 1, "y": 1 },
+          { "id": "Pay", "x": 3, "y": 1 },
+          { "id": "Bank", "x": 3, "y": 2 }
+        ],
+        "edges": ["App>Cart", "App>Pay", "Pay>Bank"],
+        "start": "Bank"
+      },
+      "hint": "You integrate BOTTOM-UP, starting at Bank alone. **Tap the scaffolding that run needs.**",
+      "a": { "txt": "🎛️ a throwaway caller feeding Bank test requests", "ok": true },
+      "b": { "txt": "🏦 a canned module answering Bank's outgoing calls", "ok": false },
+      "expl": "Bank is a leaf — it calls nothing, so there's nothing to stub; but nothing above it exists yet, so bottom-up needs [[driver]]s. Top-down is the mirror: the top is real, its callees aren't, so it needs [[stub]]s only. Needing BOTH at once describes sandwich integration — attacking from both ends — not either pure order."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q20"],
+      "q": "In integration testing, the top-down approach requires the use of which of the following placeholder components?",
+      "opts": [
+        "Test drivers",
+        "Test stubs",
+        "Both test drivers and test stubs",
+        "It does not require placeholder components"
+      ],
+      "ans": 1,
+      "hints": ["Top-down: the top module is real — what's still **missing below** it?"],
+      "expl": "Top-down starts with the real top — nothing needs to call it, but its callees aren't built, so every missing callee becomes a [[stub]]. 'Test drivers' is the bottom-up answer — the mirror bait. 'Both' describes sandwich integration, not pure top-down. Stub what's below; drive from above."
+    },
+    {
+      "t": "story",
+      "title": "What the joint carries",
+      "text": "Integration tests exercise the JOINT between two units — so the exam asks: what kind of joint is it? Four kinds, defined by how data travels.\n\n[[parameter coupling]]: A calls B and hands data over as the call's arguments — the loosest joint, and the easiest to test. [[shared data coupling]]: both units read and write the same global variable; no call hands anything over. [[external device coupling]]: both units touch the same outside object — a file, a printer, a sensor. [[message-passing]]: separate processes exchange messages over buffers or channels.\n\nThe deciding words are always in the sentence: *passed as parameters*, *global*, *file*, *messages*. Find the word, name the coupling."
+    },
+    {
+      "t": "chunks",
+      "hint": "A student reads this stem. **Tap the phrase that decides the coupling kind.**",
+      "multi": false,
+      "chunks": [
+        { "txt": "The Cart module", "ok": false },
+        { "txt": "writes the day's total", "ok": false },
+        { "txt": "into a global variable", "ok": true },
+        { "txt": "that Invoice also reads", "ok": false }
+      ],
+      "expl": "'Global variable' is the whole verdict: both units touch one shared store and no call hands data across — [[shared data coupling]]. Every coupling question hides one deciding phrase like this. Find it before you read the options."
+    },
+    {
+      "t": "classify",
+      "hint": "Name the joint. **Find the travel word: argument, global, or message.**",
+      "buckets": ["parameter", "shared data", "message-passing"],
+      "items": [
+        { "txt": "📨 Kitchen posts each new order onto a queue that Rider listens to", "k": 2 },
+        { "txt": "📞 Menu calls price(dish, size) and reads the return value", "k": 0 },
+        { "txt": "🌐 Login and Profile both update the same session global", "k": 1 },
+        { "txt": "📦 Billing hands amount and tax as arguments to Receipt", "k": 0 },
+        { "txt": "📡 two services exchange status messages over a socket", "k": 2 }
+      ],
+      "expl": "Arguments in a call = [[parameter coupling]]; one shared global = [[shared data coupling]]; queues, sockets and buffers carry messages = [[message-passing]]. The fourth kind — [[external device coupling]], two units meeting at an outside object like a file — is next."
+    },
+    {
+      "t": "contrast",
+      "hint": "Files confuse everyone. **Tap the external device coupling.**",
+      "a": { "txt": "🗂️ Orders and Reports both write into the same sales.csv on disk", "ok": true },
+      "b": { "txt": "📞 Orders passes the filename 'sales.csv' as an argument to Reports", "ok": false },
+      "expl": "Meeting AT the file — both units accessing the same external object — is [[external device coupling]]. Passing the file's NAME in a call is still [[parameter coupling]]: the data crossed in the argument list, and the file itself was never the shared channel. The word 'file' alone doesn't decide — how the units touch it does."
+    },
+    {
+      "t": "match",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q28"],
+      "q": "Match each kind of coupling to the interface it describes.",
+      "left": [
+        "Parameter coupling",
+        "Shared data coupling",
+        "External device coupling",
+        "Message-passing interfaces"
+      ],
+      "right": [
+        "Parameters are passed in calls",
+        "Two units access the same data through global or shared variables",
+        "Two units access an external object like a file",
+        "Two units communicate by sending and/or receiving messages over buffers/channels"
+      ],
+      "expl": "Each description carries its literal travel word: parameters → parameter, global/shared variables → shared data, external object like a file → external device, messages over buffers → message-passing. On the paper this was a combo-option MCQ — lock the two literal echoes first ('parameters… passed in calls', 'messages… over buffers'); only one combo offered both."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q18"],
+      "q": "An online booking system has two modules, `Booking` and `Payment`. The `Booking` module passes the booking details (customer name, booking ID, date) as parameters to the `Payment` module to process the payment. Determine the type of coupling between the `Booking` and `Payment` modules.",
+      "opts": [
+        "Shared data coupling",
+        "Parameter coupling",
+        "External device coupling",
+        "Message-passing interfaces"
+      ],
+      "ans": 1,
+      "hints": ["Find the **travel word** in the stem — how do the details cross?"],
+      "expl": "'Passes … as parameters' — the data crosses as call arguments: textbook [[parameter coupling]], the loosest joint and the easiest to integration-test (just check Booking's argument values match what Payment expects). No global store, no device, no message bus. Find the travel word; ignore the story around it."
+    }
+  ]
+}

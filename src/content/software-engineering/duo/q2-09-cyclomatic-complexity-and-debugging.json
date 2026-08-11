@@ -1,0 +1,325 @@
+{
+  "id": "se-q2-cyclomatic-complexity-and-debugging",
+  "title": "Count the branches, name the bug",
+  "sub": "cyclomatic complexity · debugging strategies · fault vs failure",
+  "marks": "40 marks · asked in all 5 sittings",
+  "glyph": "🔀",
+  "appearances": 9,
+  "terms": [
+    "cyclomatic complexity",
+    "predicate",
+    "control-flow graph",
+    "forward debugging",
+    "backward debugging",
+    "input manipulation",
+    "black-box debugging",
+    "error",
+    "fault",
+    "failure"
+  ],
+  "gloss": {
+    "cyclomatic complexity": [
+      "CYCLOMATIC COMPLEXITY — V(G), McCabe's measure of a function's branching",
+      "A number for how tangled code is: independent paths through it = test cases needed for branch coverage."
+    ],
+    "predicate": [
+      "PREDICATE — a binary decision point in code",
+      "A line whose test can go two ways: an if, elif, while or for header."
+    ],
+    "control-flow graph": [
+      "CONTROL-FLOW GRAPH (CFG) — boxes for statements, arrows for possible next steps",
+      "Draw the code as a map with N nodes and E arrows; then V(G) = E − N + 2."
+    ],
+    "forward debugging": [
+      "FORWARD DEBUGGING — trace from the program's entry, with execution",
+      "Start at the beginning, watch values as the code runs, stop where the state first goes wrong."
+    ],
+    "backward debugging": [
+      "BACKWARD DEBUGGING — trace from the symptom, against execution",
+      "Start at the wrong output or crash and follow the bad value upstream to its origin."
+    ],
+    "input manipulation": [
+      "INPUT MANIPULATION — shrink and vary the input data",
+      "Cut the failing input down and change one thing at a time until the smallest failing case corners the bug."
+    ],
+    "black-box debugging": [
+      "BLACK-BOX DEBUGGING — reason from documentation and examples when source is sealed",
+      "The suspect is an opaque third-party component: all you have is its docs, examples, inputs and outputs."
+    ],
+    "error": [
+      "ERROR — the human mistake",
+      "The slip in the programmer's head: misreading a spec, misplacing a decimal."
+    ],
+    "fault": [
+      "FAULT — the defect (bug) in the code",
+      "The wrong line or design the error produced, sitting in the file — executed or not."
+    ],
+    "failure": [
+      "FAILURE — the observed wrong behaviour",
+      "What users see at run time when the faulty code executes: wrong output, crash."
+    ]
+  },
+  "scenarios": {
+    "FIVES": "Fresh code, not from any paper:\n`def count_fives(nums):`\n`    c = 0`\n`    for n in nums:`\n`        if n % 5 == 0:`\n`            c = c + 1`\n`    return c`",
+    "FACT": "The developer's factorial function:\n`def factorial(n):`\n`    if n < 0:`\n`        return None`\n`    elif n == 0 or n == 1:`\n`        return 1`\n`    else:`\n`        result = 1`\n`        for i in range(2, n + 1):`\n`            result *= i`\n`        return result`"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The tangled-function meter",
+      "text": "Two functions both work. One is a straight corridor; the other is a maze of ifs and loops. Which needs more testing? McCabe's [[cyclomatic complexity]] V(G) puts a number on the tangle. Count the binary decision points P (the [[predicate]]s): V(G) = P + 1. Or draw the code as a [[control-flow graph]] with N nodes and E arrows: the same number is V(G) = E − N + 2. And it equals the number of independent paths through the code — which is the number of test cases branch coverage needs. Three formulas, one number. Four papers have asked for it — and every mark hangs on knowing WHAT counts as a decision."
+    },
+    {
+      "t": "chunks",
+      "hint": "Fresh code — a PIN-checker's body. **Tap every line where execution can split two ways.**",
+      "render": "code",
+      "multi": true,
+      "chunks": [
+        { "txt": "for p in pins:", "ok": true },
+        { "txt": "    if p == key:", "ok": true },
+        { "txt": "        return True", "ok": false },
+        { "txt": "    else:", "ok": false },
+        { "txt": "        continue", "ok": false },
+        { "txt": "return False", "ok": false }
+      ],
+      "expl": "Only the `for` and the `if` count — each can leave by a true edge or a false edge. The `for` is the exam's favourite miss: the loop test 'one more item, or exit' is a [[predicate]]. `else:` and its `continue` ride the false edge of the `if` already counted — no new decision. P = 2 here, so V(G) = 2 + 1 = 3."
+    },
+    {
+      "t": "classify",
+      "hint": "Same test for each line: **can execution leave it by two different edges?**",
+      "buckets": ["counts as a decision", "doesn't count"],
+      "items": [
+        { "txt": "`while balance > 0:`", "k": 0 },
+        { "txt": "`else:`", "k": 1 },
+        { "txt": "`for order in cart:`", "k": 0 },
+        { "txt": "`total += price`", "k": 1 },
+        { "txt": "`elif n == 0 or n == 1:`", "k": 0 },
+        { "txt": "`return total`", "k": 1 }
+      ],
+      "expl": "Loop and if/elif headers split the flow — they count. `else:`, assignments and returns ride an edge already counted. And `elif n == 0 or n == 1` is **one** decision node with two out-edges — the `or` does not buy a second predicate. Miscounting these two is exactly the 3-vs-5 trap the papers print."
+    },
+    {
+      "t": "worked",
+      "h": "One function, two formulas",
+      "scenario": "FIVES",
+      "intro": "The setup box holds fresh code, and the drawing above is its [[control-flow graph]] — one box per line, one arrow per possible next step. Compute V(G) both ways.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0, "h": "c = 0" },
+          { "id": "2", "x": 1, "y": 1, "h": "for n" },
+          { "id": "3", "x": 1, "y": 2, "h": "n % 5 == 0" },
+          { "id": "4", "x": 2, "y": 3, "h": "c = c + 1" },
+          { "id": "5", "x": 3, "y": 1, "h": "return c" }
+        ],
+        "edges": ["1>2", "2>3", "2>5", "3>4", "3>2", "4>2"],
+        "start": "1",
+        "goal": "5"
+      },
+      "steps": [
+        {
+          "prompt": "Count the predicates — which lines split the flow?",
+          "opts": ["`for n in nums` and `if n % 5 == 0` — P = 2", "only `if n % 5 == 0` — P = 1"],
+          "ans": 0,
+          "reveal": "The loop test is a predicate: one more item, or exit. P = 2, so V(G) = P + 1 = 3."
+        },
+        {
+          "prompt": "Now the graph: count N (boxes) and E (arrows).",
+          "opts": ["N = 5, E = 6", "N = 6, E = 5"],
+          "ans": 0,
+          "reveal": "Five boxes; six arrows — trace them: 1→2, 2→3, 2→5, 3→4, 3→2, 4→2."
+        },
+        {
+          "prompt": "V(G) = E − N + 2 =",
+          "opts": ["6 − 5 + 2 = 3", "5 − 6 + 2 = 1"],
+          "ans": 0,
+          "reveal": "Same 3 as P + 1. Three independent paths — empty list, a multiple of 5, a non-multiple — so three test cases cover every branch."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q12"],
+      "q": "Consider the Python code `binsearch` shown in the figure. What is the cyclomatic complexity of this code?",
+      "opts": ["2", "3", "4", "5"],
+      "ans": 2,
+      "hints": ["**Loop headers are predicates** — count the while too", "Two ifs + one while → P = 3"],
+      "expl": "Three predicates: `while l <= h`, `if arr[m] == key`, `if arr[m] < key` — so V(G) = 3 + 1 = **4**. Graph check: E = 12, N = 10, and 12 − 10 + 2 = 4. **3** is the classic slip of forgetting the `while` is a predicate; **5** double-counts the `else` clauses. Four independent paths = four test cases for branch coverage.",
+      "why": {
+        "q": "Quick why-check — the `while` counts because:",
+        "opts": ["its test can pass or fail — two exit edges", "it contains other statements inside it"],
+        "ans": 0,
+        "txt": "exactly — any line with a true edge and a false edge is a predicate, and a loop header has both."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q61"],
+      "q": "The figure shows the Python function `classify_numbers`. What is the cyclomatic complexity of the function `classify_numbers`?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 1,
+      "hints": ["**The for is a predicate** — start counting from the loop", "One for + two ifs → P = 3"],
+      "expl": "Same recipe: `for num in numbers`, `if num > 0`, `if num < 0` — P = 3, V(G) = **4** (graph: E = 10, N = 8, 10 − 8 + 2 = 4). The two `else:` lines add nothing — false edges already counted. **3** forgets the `for`; **5** charges the elses as decisions."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q104"],
+      "q": "The figure shows the Python function `process_list`. What is the cyclomatic complexity of the function?",
+      "opts": ["2", "3", "4", "5"],
+      "ans": 2,
+      "hints": ["**Count every header that tests something** — the loop and both ifs", "The second `if` sits after the loop — it still counts"],
+      "expl": "`for num in nums`, `if num % 2 == 0`, `if total > 0` — P = 3, V(G) = **4** (E = 11, N = 9, 11 − 9 + 2 = 4). Third paper, same planted pair: **3** drops the loop, **5** charges the `else`. Four independent paths, four test cases for branch coverage."
+    },
+    {
+      "t": "contrast",
+      "hint": "In a [[control-flow graph]], `elif n == 0 or n == 1:` becomes — **tap the true picture.**",
+      "a": { "txt": "one test node with two out-edges (true / false)", "ok": true },
+      "b": { "txt": "two chained test nodes, one per comparison", "ok": false },
+      "expl": "One branching statement is one [[predicate]] node, however many `or`s sit inside — the whole condition evaluates to a single true/false with two out-edges. Charging the `or` separately adds a phantom decision and inflates V(G) by one — and the papers print exactly that inflated count as an option. Count branching statements, not comparisons."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q17"],
+      "scenario": "FACT",
+      "q": "A developer has written the Python function in the setup box above to compute the factorial of a number. What is the cyclomatic complexity of this function?",
+      "opts": ["2", "3", "4", "5"],
+      "ans": 2,
+      "hints": ["**The compound `or` is ONE decision** — one node, two out-edges", "if + elif + for → P = 3"],
+      "expl": "`if n < 0`, `elif n == 0 or n == 1` (ONE decision), `for i in range(2, n + 1)` — P = 3, V(G) = **4** (E = 11, N = 9). **5** is the `or` charged as a second decision; **3** drops the `for`. Fourth listing, fourth paper — the answer has been 4 every single time."
+    },
+    {
+      "t": "story",
+      "title": "When the code is wrong",
+      "text": "V(G) told you how many paths to test. A test just failed — now pick a hunt. [[forward debugging]]: start at the program's entry and follow execution until the state first goes wrong. [[backward debugging]]: start at the symptom — the wrong output — and trace the bad value upstream to its origin. [[input manipulation]]: shrink and vary the input until the smallest failing case corners the fault. And when the suspect is a third-party component whose source you cannot see, all you have is its documentation, examples and error codes — reasoning from those is [[black-box debugging]]. The exam picks by scenario, and the deciding test is always: **how much of the suspect code can you see?**"
+    },
+    {
+      "t": "contrast",
+      "hint": "Your own script prints a wrong total. One of these is [[backward debugging]]. **Tap it.**",
+      "a": { "txt": "start at line 1, print variables until one goes bad", "ok": false },
+      "b": { "txt": "start at the wrong total, trace where its value came from", "ok": true },
+      "expl": "Direction is the name: moving with execution is forwards, starting at the symptom and swimming upstream is backwards. Both need the source visible — you cannot trace lines you cannot read. Exam tell: the phrase 'from the beginning of the program' means forwards, every time."
+    },
+    {
+      "t": "classify",
+      "hint": "Six debugging moves. **Sort by where the hunt starts** — entry, symptom, or the data.",
+      "buckets": ["forwards", "backwards", "input manipulation"],
+      "items": [
+        { "txt": "breakpoint at `main()`, step line by line watching state", "k": 0 },
+        { "txt": "crash traceback in hand — read the failing line, ask what fed it", "k": 1 },
+        { "txt": "the 10,000-row file fails; bisect it down to the 3 rows that still fail", "k": 2 },
+        { "txt": "logs from the entry point onwards, until the first bad value", "k": 0 },
+        { "txt": "the wrong figure came from `total` — find every line that writes `total`", "k": 1 },
+        { "txt": "swap the real photo for a tiny 2×2 test image and rerun", "k": 2 }
+      ],
+      "expl": "Forwards rides execution from the entry; backwards swims upstream from the symptom; [[input manipulation]] never traces lines at all — it shrinks the data until the fault has nowhere to hide. All three assume you can see and rerun the code."
+    },
+    {
+      "t": "taps",
+      "hint": "A third-party library misbehaves — its source is sealed. **Tap everything you can still use.**",
+      "items": [
+        { "txt": "📖 the vendor's API documentation", "ok": true },
+        { "txt": "🧪 the published example snippets", "ok": true },
+        { "txt": "🚦 error codes it returns at the boundary", "ok": true },
+        { "txt": "🔍 stepping through the library's internals with a debugger", "ok": false },
+        { "txt": "📝 print statements inside the library's functions", "ok": false },
+        { "txt": "✏️ editing the library's source to add logging", "ok": false }
+      ],
+      "expl": "No source, no tracing — forwards and backwards are dead on arrival. What survives is the component's outside: documentation, examples, and what crosses the boundary. Reasoning from that published contract is [[black-box debugging]] — three papers key it as correct, so treat it as a first-class strategy."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q11"],
+      "q": "Consider an eCommerce portal that has integrated a set of APIs to recommend products to customers based on their carts. Which of the following debugging strategies involves the task of searching the documentation and code examples to understand the correct use of the APIs?",
+      "opts": ["Input manipulation", "Backwards", "Forwards", "Blackbox debugging"],
+      "ans": 3,
+      "hints": ["**Can you see the APIs' source?** No — so what is left?", "Docs + examples = the component's published contract"],
+      "expl": "The suspect is an integrated third-party API — you cannot open it, so you reason from its published contract: **Blackbox debugging**. Forwards and backwards need visible source to trace. Input manipulation means re-running with varied data — the stem describes reading, not experimenting."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q45"],
+      "q": "A software engineer is working on fixing an issue with a third-party payment processing service in an e-commerce platform. To identify the problem, the engineer starts by reviewing the API documentation, example codes, etc. Which of the following debugging strategies is being used by the engineer?",
+      "opts": ["Input manipulation", "Backwards strategy", "Forwards strategy", "Blackbox debugging"],
+      "ans": 3,
+      "hints": ["**Third-party service** — its internals are sealed"],
+      "expl": "Same recipe, new vendor: third-party payment service + reviewing docs and example code = **Blackbox debugging**. The service's internals are sealed, so the tracing strategies cannot even start; no input was varied, so it is not input manipulation either."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q103"],
+      "q": "A programmer is working with a third-party Python API for image processing. Their code compiles, but the output image is not what they expected. They cannot see or change the library's internal code. Which debugging technique should they use?",
+      "opts": [
+        "Step into each function using PDB",
+        "Forward debugging to trace internal logic",
+        "Black box debugging using documentation and examples",
+        "Dump and diff comparison between images"
+      ],
+      "ans": 2,
+      "hints": ["The stem hands you the constraint: **cannot see or change the internal code**"],
+      "expl": "'Cannot see or change the library's internal code' kills PDB stepping and forward tracing by construction. Dump-and-diff shows THAT pixels differ, never why — and you have no correct reference image. Check the documented contract — colour order, value range, dtype — against your call: **black-box debugging**, third paper running."
+    },
+    {
+      "t": "chunks",
+      "hint": "One phrase in this stem locks the answer. **Tap the deciding phrase.**",
+      "chunks": [
+        { "txt": "Which strategy involves", "ok": false },
+        { "txt": "tracing the flow of execution", "ok": false },
+        { "txt": "from the beginning of the program", "ok": true },
+        { "txt": "to find where output deviates?", "ok": false }
+      ],
+      "expl": "'From the beginning of the program' fixes the direction — that is [[forward debugging]], whatever else the options offer. A named starting point outranks every scenario cue. [[black-box debugging]] stays a real strategy — it just is not what this stem describes."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q16"],
+      "q": "Which debugging strategy involves tracing the flow of execution from the beginning of the program to identify where the output deviates from expectations?",
+      "opts": ["Forward debugging", "Backward debugging", "Input manipulation strategy", "Black-box debugging"],
+      "ans": 0,
+      "hints": ["**'From the beginning'** — which direction is that?"],
+      "expl": "'From the beginning of the program', moving with execution = **Forward debugging**; backward is its mirror, starting at the symptom. Black-box sits here as a distractor — this paper's own note even dismisses it, yet three other papers key it as correct. Rule: black-box wins only when the suspect's source is sealed; a named direction wins when the stem gives one."
+    },
+    {
+      "t": "story",
+      "title": "One bug, three names",
+      "text": "A programmer slips and writes 0.5 where 0.05 was meant. The slip in the human head is the [[error]]. The wrong line now sitting in the file is the [[fault]] — the defect, the bug. When that line runs and customers see interest ten times too big, the wrong observable behaviour is the [[failure]]. One chain: error → fault → failure — mistake, bad code, bad behaviour. The exam points at ONE link and asks its name; the trap is saying 'failure' when the question points at the line itself. A fault can even sit latent forever — if its branch never runs, no failure ever appears."
+    },
+    {
+      "t": "classify",
+      "hint": "Chain check: **head, file, or screen?** Sort each one.",
+      "buckets": ["error", "fault", "failure"],
+      "items": [
+        { "txt": "the developer misread the spec's interest rate", "k": 0 },
+        { "txt": "`rate = 0.5` sitting in the source file", "k": 1 },
+        { "txt": "customers' statements show interest 10× too big", "k": 2 },
+        { "txt": "a condition typed `>` where `>=` was intended", "k": 1 },
+        { "txt": "the app crashes when the password box is left empty", "k": 2 },
+        { "txt": "the programmer assumed dates are always DD/MM", "k": 0 }
+      ],
+      "expl": "Mistakes live in heads ([[error]]), defects live in files ([[fault]]), symptoms live at run time ([[failure]]). The mistyped condition is a fault even before anyone notices — it becomes a failure only when it executes on data that exposes it."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same bank bug, two views. One of these is the [[fault]] — **tap it.**",
+      "a": { "txt": "the line `interest = balance * 0.5` in the code", "ok": true },
+      "b": { "txt": "customers receiving ten times the correct interest", "ok": false },
+      "expl": "The line is the artefact sitting in the code — the [[fault]]. What customers experience when it runs is the [[failure]]. Exam tell: the word 'line' points at the code, so the answer is never 'failure'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q20"],
+      "q": "A banking application calculates interest. Due to a wrong formula in the code, the system produces an incorrect interest amount for customers. In the same banking application, the developer finds that the line `interest = balance * 0.5` was written instead of `interest = balance * 0.05`. This incorrect line is an example of:",
+      "opts": ["Failure", "Fault", "Error", "Test case"],
+      "ans": 1,
+      "hints": ["The question points at the **line**, not at what customers saw"],
+      "expl": "'This incorrect **line**' is the defect in the code — a **Fault**. The customers' wrong interest amount is the failure; the programmer's decimal slip is the error; a test case is just an input plus its expected output. Chain to remember: error (head) → fault (file) → failure (screen)."
+    }
+  ]
+}

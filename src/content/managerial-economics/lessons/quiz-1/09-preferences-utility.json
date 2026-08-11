@@ -1,0 +1,232 @@
+{
+  "id": "q1-l9-preferences-utility",
+  "title": "Preferences & utility",
+  "exam": "Quiz-1",
+  "week": 4,
+  "order": 9,
+  "marksPerSitting": 1.2,
+  "recurs": "2/5",
+  "concept": "preferences-utility",
+  "prereqs": ["q1-l8-budget-line"],
+  "glossary": [
+    {
+      "term": "completeness",
+      "gloss": "Given any two baskets you can always say which one you prefer, or that you like them equally. No shrugging allowed."
+    },
+    {
+      "term": "transitivity",
+      "gloss": "If you like A at least as much as B, and B at least as much as C, then you must like A at least as much as C. Your ranking never runs in a circle."
+    },
+    {
+      "term": "monotonicity",
+      "gloss": "More is better. Adding something to a basket, without taking anything out, never makes you worse off."
+    },
+    {
+      "term": "convex preferences",
+      "gloss": "Mix two baskets you rate equally and the mixture is never worse than either one. Balance is never punished."
+    },
+    {
+      "term": "indifference curve",
+      "gloss": "A line joining every basket that leaves you exactly equally happy — you would swap freely along it."
+    },
+    {
+      "term": "marginal utility",
+      "gloss": "The extra satisfaction you get from one more unit of a good, while the amount of the other good is held still."
+    },
+    {
+      "term": "diminishing marginal utility",
+      "gloss": "Each extra unit of the same good adds less than the unit before it. The tenth mango thrills you less than the first."
+    },
+    {
+      "term": "perfect complements",
+      "gloss": "Two goods that only work together in a fixed recipe, like left and right shoes. Extra of one alone is useless."
+    },
+    {
+      "term": "marginal rate of substitution",
+      "gloss": "How much of one good you are willing to give up to get one more unit of the other. It is the steepness of the indifference curve."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "big": "4",
+      "text": "A basket is just a list of how much of each good you hold — say 3 mangoes and 2 loaves. Preferences rank baskets. Four assumptions make that ranking safe to use."
+    },
+    {
+      "kind": "teach",
+      "text": "[completeness](g): shown any two baskets you can always say which you prefer, or that they tie. [transitivity](g): if mangoes beat bread and bread beats rice, mangoes must beat rice."
+    },
+    {
+      "kind": "check",
+      "prompt": "You say mangoes beat bread, bread beats rice, and rice beats mangoes. Which rule breaks?",
+      "options": [
+        "Transitivity — the ranking loops",
+        "Completeness — you refused to compare"
+      ],
+      "answer": 0,
+      "why": "You answered every comparison, so completeness is fine. But the ranking runs in a circle, so there is no best basket. That is the consistency rule failing."
+    },
+    {
+      "kind": "teach",
+      "text": "[monotonicity](g) is the easy one: more is better. Drop an extra mango into a basket and take nothing out, and the basket cannot get worse. No item here is a nuisance you would pay to avoid."
+    },
+    {
+      "kind": "formula",
+      "lead": "A utility function turns that ranking into a number, so you can do arithmetic instead of arguing. One paper hands you this one.",
+      "tex": "U(x, y) = y\\sqrt{x}",
+      "where": [
+        {
+          "sym": "U",
+          "say": "utility",
+          "means": "a score for a basket — a higher score just means you like it more"
+        },
+        {
+          "sym": "x",
+          "say": "good x",
+          "means": "how many units of the first good the basket holds"
+        },
+        {
+          "sym": "y",
+          "say": "good y",
+          "means": "how many units of the second good the basket holds"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "In $U(x,y) = y\\sqrt{x}$, does giving this consumer more $y$ ever make them worse off?",
+      "options": [
+        "No — a bigger $y$ always scores higher",
+        "Yes — past some point extra $y$ hurts"
+      ],
+      "answer": 0,
+      "why": "The score is $y$ multiplied by $\\sqrt{x}$. Raise $y$, the product rises. Raise $x$, it rises too. More is better for both goods, which is exactly [monotonicity](g)."
+    },
+    {
+      "kind": "formula",
+      "lead": "[marginal utility](g) is the extra score from one more unit of a good, with the other good held still. You get it by differentiating.",
+      "tex": "MU_x = \\frac{y}{2\\sqrt{x}} \\qquad MU_y = \\sqrt{x}",
+      "where": [
+        {
+          "sym": "MU_x",
+          "say": "marginal utility of x",
+          "means": "extra score from one more unit of x, with y held fixed"
+        },
+        {
+          "sym": "MU_y",
+          "say": "marginal utility of y",
+          "means": "extra score from one more unit of y, with x held fixed"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "As $x$ gets bigger, $MU_x = y/(2\\sqrt{x})$ gets:",
+      "options": ["smaller", "bigger", "it does not move"],
+      "answer": 0,
+      "why": "$x$ sits under a square root in the **denominator**, so a bigger $x$ shrinks the fraction. Each extra unit of $x$ adds less than the last — [diminishing marginal utility](g)."
+    },
+    {
+      "kind": "teach",
+      "text": "Now look at the other one. $MU_y = \\sqrt{x}$ contains no $y$ at all. Hand the consumer a tenth unit of $y$ and the extra score is the same as it was for the first. Constant, not diminishing."
+    },
+    {
+      "kind": "trap",
+      "text": "Two 2-mark items sit back to back: one asks for the **correct** statement, the next for the **incorrect** one. Circle that word before reading the options. And a compound \"both of these\" option dies the moment one half is false."
+    },
+    {
+      "kind": "check",
+      "prompt": "Marginal utility of $y$ is constant here. Is \"diminishing marginal utility of $y$\" a correct statement?",
+      "options": [
+        "No — constant is not diminishing",
+        "Yes — constant counts as diminishing"
+      ],
+      "answer": 0,
+      "why": "Diminishing means falling. Constant means never moving. The 2-mark item that asks for the incorrect alternative is built on exactly this swap, so it is the keyed answer there."
+    },
+    {
+      "kind": "teach",
+      "text": "Elmo's Coke machine takes exactly two quarters plus one dime. No other combination of coins makes anything come out. He cares about one thing: how many drinks he can get. Quarters and dimes are [perfect complements](g)."
+    },
+    {
+      "kind": "formula",
+      "lead": "Two quarters make one drink's worth of quarters, so halve the quarters first. Then take whichever coin runs out sooner.",
+      "tex": "U(q, d) = \\min\\left(\\frac{q}{2},\\, d\\right)",
+      "where": [
+        {
+          "sym": "U",
+          "say": "drinks",
+          "means": "the number of drinks — the only thing Elmo cares about"
+        },
+        {
+          "sym": "q",
+          "say": "quarters",
+          "means": "how many quarter coins are in Elmo's pocket"
+        },
+        {
+          "sym": "d",
+          "say": "dimes",
+          "means": "how many dime coins are in Elmo's pocket"
+        },
+        {
+          "sym": "min",
+          "say": "the smaller of the two",
+          "means": "take whichever number is smaller — the coin that runs out first decides"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "Elmo has spare quarters but only one dime left. What does an extra quarter buy him?",
+      "options": ["Another drink", "Nothing — the dimes decide"],
+      "answer": 1,
+      "why": "$\\min$ takes the coin that runs out first. Once dimes are the short side, quarters pile up unused — extra coins are not extra drinks."
+    },
+    {
+      "kind": "teach",
+      "text": "Write a basket as (quarters, dimes). Mixing two baskets means averaging them: halfway between $(4,2)$ and $(4,6)$ is $(4,4)$. [convex preferences](g) means every such mix is at least as good as the two you mixed."
+    },
+    {
+      "kind": "check",
+      "prompt": "$(4,2)$ and $(4,6)$ both give Elmo 2 drinks. Their mix $(4,4)$ gives 2. Convex?",
+      "options": [
+        "Yes — the mix is never worse",
+        "No — the corner in his curve blocks it"
+      ],
+      "answer": 0,
+      "why": "Convexity only asks that mixes be at least as good. Never worse is enough. So yes, Elmo has convex preferences — that is the keyed answer on this exact question."
+    },
+    {
+      "kind": "trap",
+      "text": "Your notes define convexity as the [marginal rate of substitution](g) diminishing along the curve. Elmo's [indifference curve](g) is L-shaped, with a corner where no slope exists — and he is still convex. Judge the mix, never the smoothness."
+    },
+    {
+      "kind": "check",
+      "prompt": "Ravi likes 6 mangoes as much as 6 loaves, but rates the 3-and-3 mix worse. Convex?",
+      "options": [
+        "No — the mix is worse than both",
+        "Yes — he ranked the two extremes equally"
+      ],
+      "answer": 0,
+      "why": "The average has to be at least as good, and Ravi's is worse. Same test, opposite verdict: Elmo passed because his mix tied, Ravi fails because his mix loses."
+    },
+    {
+      "kind": "recipe",
+      "title": "\"Does this person have convex preferences?\"",
+      "lines": [
+        "Find two baskets the person rates exactly equally.",
+        "Average them, coordinate by coordinate. That is the mix basket.",
+        "Score the mix. At least as good as the two? Convex.",
+        "Worse than both? Not convex. Kinks and corners never decide it."
+      ]
+    },
+    {
+      "kind": "teach",
+      "text": "The Week-4 consumer-theory notes behind this lesson — budget sets, the rationality assumptions, [indifference curve](g) properties — were contributed by **Sejal Anand**. Worth reading in full. Just use the mixing test above wherever they talk about a diminishing slope."
+    },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2025-jan-q216" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2025-jan-q217" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2025-may-q261" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2025-may-q262" }
+  ]
+}

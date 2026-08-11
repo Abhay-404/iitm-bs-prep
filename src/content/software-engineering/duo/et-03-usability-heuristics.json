@@ -1,0 +1,252 @@
+{
+  "id": "se-et-usability-heuristics",
+  "title": "Two report cards, one trap",
+  "sub": "usability goals · design heuristics · state vs device",
+  "marks": "39 marks · 2 Qs in all 5 papers",
+  "glyph": "🧭",
+  "appearances": 10,
+  "terms": ["usability goal", "design heuristic", "learnability", "memorability", "efficiency", "safety", "effectiveness", "flexibility", "freedom to explore", "consistency", "recognition over recall", "familiar language"],
+  "gloss": {
+    "usability goal": ["USABILITY GOAL — a yardstick for the USER's experience: learnability, memorability, efficiency, safety, effectiveness", "Grades how the human's session went, not how the screen was built."],
+    "design heuristic": ["DESIGN HEURISTIC — a rule of thumb for the INTERFACE's construction: consistency, recognition over recall, flexibility, freedom, familiar language, error prevention, visibility of status", "Grades what the designer built into the screen."],
+    "learnability": ["LEARNABILITY — how easily a FIRST-TIME user gets started and completes basic tasks", "The first climb: tutorials, wizards and tooltips on day one."],
+    "memorability": ["MEMORABILITY — how easily a RETURNING user resumes after a period away, without relearning", "Does the knowledge survive the gap between visits?"],
+    "efficiency": ["EFFICIENCY — once users know the system, how fast tasks go: fewer steps, less time, less effort", "Speed for someone who already knows the flow."],
+    "safety": ["SAFETY — protecting users from serious errors and slips, and helping them recover", "Undo, confirmations, and destructive buttons kept out of harm's way."],
+    "effectiveness": ["EFFECTIVENESS — whether users can complete their tasks fully and accurately at all", "Did the job get done, correct and complete? A broad outcome measure."],
+    "flexibility": ["FLEXIBILITY (and efficiency of use) — multiple routes to the same goal, plus customisation, so novices and experts both fit", "A slow discoverable path AND a fast expert path to one task."],
+    "freedom to explore": ["FREEDOM (user control and freedom) — wander, try things and back out without penalty or forced commitment", "No gate at the front door; commitment only when genuinely needed."],
+    "consistency": ["CONSISTENCY (and standards) — the same thing looks the same, is named the same and lives in the same place, everywhere", "Learn it once on one screen; it works on every screen."],
+    "recognition over recall": ["RECOGNITION OVER RECALL — make objects and options visible so users recognise them instead of retrieving commands from memory", "Icons and menus you can see beat commands you must remember."],
+    "familiar language": ["FAMILIAR LANGUAGE AND METAPHORS — speak the user's words and real-world imagery, never system jargon", "'Add Money', not 'Charging Wallet'; a trash can for delete."],
+    "error prevention": ["ERROR PREVENTION — design so mistakes cannot happen: constraints, validation, confirmation before destructive actions", "Stop the slip before it occurs — the heuristic cousin of the safety goal."],
+    "Fitts's law": ["FITTS'S LAW — the farther (or smaller) a target, the longer it takes to hit", "Pushing buttons apart costs pointer-travel time."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Two report cards",
+      "text": "Usability shows up in every End-Term paper — two questions, every sitting. Both hinge on one split you met in UX design. [[usability goal]]s grade the USER's experience: [[learnability]], [[memorability]], [[efficiency]], [[safety]], [[effectiveness]]. [[design heuristic]]s grade the INTERFACE's construction: [[consistency]], [[recognition over recall]], [[flexibility]], [[freedom to explore]], [[familiar language]].\n\nThe trap: the same idea wears two names. The goal safety has a heuristic cousin, [[error prevention]]; the goal efficiency hides inside the heuristic name \"flexibility and efficiency of use\". So read the question's last line FIRST — is it asking for a goal, or a heuristic? — then answer from that list only."
+    },
+    {
+      "t": "classify",
+      "hint": "Two lists, never mixed. **Which report card does each word sit on?**",
+      "buckets": ["usability goal", "design heuristic"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "memorability", "k": 0 },
+        { "txt": "consistency", "k": 1 },
+        { "txt": "safety", "k": 0 },
+        { "txt": "recognition over recall", "k": 1 },
+        { "txt": "effectiveness", "k": 0 },
+        { "txt": "familiar language and metaphors", "k": 1 }
+      ],
+      "expl": "Goals describe the user's experience; heuristics describe the interface's build. Safety is a GOAL even though [[error prevention]], its heuristic cousin, is what builds it — one paper describes a prevention device, then asks which GOAL it serves."
+    },
+    {
+      "t": "taps",
+      "hint": "A reviewer wrote six verdicts about an app. **Tap every verdict that judges the USER's experience**, not the interface's build.",
+      "items": [
+        { "txt": "🧗 a newcomer completed her first booking in two minutes", "ok": true },
+        { "txt": "📍 the search bar sits top-right on every screen", "ok": false },
+        { "txt": "🔁 after a month away, users still find the export button instantly", "ok": true },
+        { "txt": "🗣️ the app says \"Send money\", never \"Initiate disbursal\"", "ok": false },
+        { "txt": "⏱️ regulars finish checkout in three taps", "ok": true },
+        { "txt": "🧲 files move by dragging visible icons, not typed commands", "ok": false }
+      ],
+      "expl": "The three you tapped describe what happened TO A PERSON — [[usability goal]] territory. The other three describe what the DESIGNER BUILT — [[design heuristic]] territory. Every exam stem answers \"goal or heuristic?\" before it answers anything else."
+    },
+    {
+      "t": "story",
+      "title": "Read the user's state",
+      "text": "Goal questions all decode the same way: ignore the feature list, read the USER'S STATE.\n\nFirst-ever session, tutorials, day one → [[learnability]]. Back after weeks away, trying to remember where things live → [[memorability]]. Already fluent, wants fewer steps → [[efficiency]]. One slip could destroy work → [[safety]]. [[effectiveness]] is the broad did-the-task-get-done measure — a common wrong option, rarely the key.\n\nThe exam's favourite mirror: the SAME icons-and-layouts wording appears with a first-time user in one paper and a returning-after-a-gap user in another — opposite keys. The state decides, never the feature."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same icons, two users. **Tap the scenario where memorability is the goal at work.**",
+      "a": { "txt": "🆕 a recipe app overlays arrows and labels the first time someone opens it", "ok": false },
+      "b": { "txt": "🔁 after a semester away, a student reopens the app and the icons still make instant sense", "ok": true },
+      "expl": "Same icons — different user state. First contact is [[learnability]]; surviving a gap is [[memorability]]. Three papers hinge on exactly this split, and the feature described is never what decides it."
+    },
+    {
+      "t": "classify",
+      "hint": "Whose state is served? **Sort each design by the user state it targets.**",
+      "buckets": ["learnability", "memorability", "efficiency"],
+      "items": [
+        { "txt": "🧭 an onboarding wizard walks a brand-new user through the first booking", "k": 0 },
+        { "txt": "⌨️ a shortcut lets practised users log a task in 2 taps instead of 7", "k": 2 },
+        { "txt": "🗓️ back after three months, you still know exactly where \"download receipt\" lives", "k": 1 },
+        { "txt": "🎓 tooltips label every button during someone's first session", "k": 0 },
+        { "txt": "💳 saved card details make repeat checkout a single tap", "k": 2 },
+        { "txt": "🧩 the layout never changed, so a once-a-year user resumes without relearning", "k": 1 }
+      ],
+      "expl": "First time → [[learnability]]; after a gap → [[memorability]]; already fluent, fewer steps → [[efficiency]]. The saved-card item is the trap: it feels \"easy\" like learnability, but its beneficiary is a user who already knows the flow."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q13"],
+      "q": "A photo-editing software introduces a step-by-step guide when a new user opens the app for the first time, showing how to apply filters and save images. This feature supports:",
+      "opts": ["Memorability", "Safety", "Learnability", "Effectiveness"],
+      "ans": 2,
+      "expl": "\"New user\", \"first time\", \"step-by-step guide\" — the first climb, so [[learnability]]. Memorability is the planted mirror: it needs a RETURNING user, and nobody here has been away. Effectiveness is the broad did-it-get-done measure, not onboarding."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q15"],
+      "q": "A project management app uses intuitive icons, consistent layouts, and familiar menu structures so that returning users can quickly resume work after a gap. Which usability goal does this reflect?",
+      "opts": ["Effectiveness", "Efficiency", "Learnability", "Memorability"],
+      "ans": 3,
+      "expl": "\"Returning users… after a gap\" is [[memorability]]'s signature — the re-climb, not the first climb. Learnability is the trap: identical icons-and-layouts wording, but that goal serves a first-timer. This stem is the exam's deliberate mirror of the first-time-guide question you just solved."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q23"],
+      "q": "An event planning app lets users organize schedules, send invites, and track RSVPs. But it uses a very unique set of icons and labels that are hard to recall for users who don't use the app frequently. After not using the app for a while, they struggle to edit guest lists or view event details. What kind of usability goal is missing from the mobile app?",
+      "opts": ["Efficiency", "Memorability", "Safety", "Learnability"],
+      "ans": 1,
+      "expl": "\"Hard to recall… after not using it for a while\" — retention between sessions failed, so the missing goal is [[memorability]]. Learnability is the planted twin, but these users already learned the app once. A private icon vocabulary attacks recall — exactly what memorability guards.",
+      "why": {
+        "q": "Why-check — memorability and not learnability, because:",
+        "opts": ["these users learned it once; the knowledge didn't survive the gap", "the icons are so unique that first-timers can't learn them"],
+        "ans": 0,
+        "txt": "exactly — they've used it before, so the failure is retention, not the first climb."
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "Two checkout redesigns. **Tap the change whose goal is safety.**",
+      "a": { "txt": "🖱️ orders now complete in one click, with no confirmation screen", "ok": false },
+      "b": { "txt": "↔️ \"Place order\" moved to the far side of the screen from \"Clear cart\"", "ok": true },
+      "expl": "One-click buys speed and PAYS [[safety]] — an accidental order meets no gate. The separated buttons buy safety and PAY [[efficiency]]: more pointer travel, by [[Fitts's law]]. The exam sets these as converses, each planting the other's goal as a wrong option."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every design whose purpose is safety** — protecting work from a slip.",
+      "items": [
+        { "txt": "🗑️ \"Delete project?\" asks for a typed confirmation", "ok": true },
+        { "txt": "↩️ every action can be undone for 30 seconds", "ok": true },
+        { "txt": "⚡ a saved-address button skips three checkout steps", "ok": false },
+        { "txt": "💾 the editor autosaves every minute", "ok": true },
+        { "txt": "⌨️ power users get keyboard shortcuts for every menu", "ok": false }
+      ],
+      "expl": "Confirmation, undo, autosave — each guards against a slip or its consequences: [[safety]]. The other two remove steps for a fluent user: [[efficiency]]. Always ask what the mechanism changes — error exposure, or step count."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q54"],
+      "q": "A retail website optimizes its checkout process by reducing the number of steps from product selection to payment confirmation. Users can now complete a purchase with a single click if they have saved their payment details. What usability factor is being improved?",
+      "opts": ["Safety", "Learnability", "Efficiency", "Memorability"],
+      "ans": 2,
+      "expl": "Fewer steps and less time for users who already know the task — [[efficiency]] by definition. Safety is the planted converse: one click with no confirmation actually REDUCES safety. Saved payment details mark a practised user, which rules out learnability."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q16"],
+      "q": "A word processor places the \"Save\" and \"Close\" buttons far apart to reduce accidental file closure. Which usability goal does this design decision address?",
+      "opts": ["Learnability", "Memorability", "Safety", "Efficiency"],
+      "ans": 2,
+      "expl": "Distance between a benign button and a destructive one defends against a slip — [[safety]]. Efficiency is the planted converse: separation INCREASES pointer travel ([[Fitts's law]]), a cost paid deliberately to buy safety. This stem and the one-click checkout are mirror images."
+    },
+    {
+      "t": "story",
+      "title": "Now grade the machine",
+      "text": "Flip the report card. Heuristic questions ignore who the user is and ask what DEVICE the designer built into the interface.\n\nSeveral routes to one task, plus expert presets → [[flexibility]]. No forced sign-up, wander freely, commit late → [[freedom to explore]]. Same button, same label, same place on every screen → [[consistency]]. Visible things to tap and drag instead of commands to remember → [[recognition over recall]]. The user's own words instead of system jargon → [[familiar language]].\n\nOne test settles every stem: what exactly does the mechanism change — routes, gates, sameness, memory load, or wording?"
+    },
+    {
+      "t": "contrast",
+      "hint": "Both feel liberating. **Tap the interface built for freedom to explore.**",
+      "a": { "txt": "🎵 a playlist can be built by search, by voice, or by scanning a QR code", "ok": false },
+      "b": { "txt": "🏬 the whole store can be browsed and compared; sign-up is asked only at purchase", "ok": true },
+      "expl": "Three routes to ONE task = [[flexibility]]. No gate before wandering, commitment deferred = [[freedom to explore]]. The split: flexibility multiplies HOW you can act; freedom removes what you must promise BEFORE acting."
+    },
+    {
+      "t": "classify",
+      "hint": "The exam plants each as the other's wrong option. **Routes multiplied, or gates removed?**",
+      "buckets": ["flexibility", "freedom to explore"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "🎨 a design app: menus for novices, hotkeys and saved presets for experts", "k": 0 },
+        { "txt": "🧳 a travel site lets anyone assemble a full itinerary; an account is asked only at booking", "k": 1 },
+        { "txt": "📝 a note can be added by typing, dictating, or photographing a page", "k": 0 },
+        { "txt": "🎮 every setting can be tried and reverted; no choice is ever locked in", "k": 1 }
+      ],
+      "expl": "Novice path plus expert accelerators, or several routes to one task → [[flexibility]]. Wandering without sign-up gates and backing out without penalty → [[freedom to explore]]. Both feel generous — ask whether the design multiplies HOW you act or removes what you must COMMIT to first."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q22"],
+      "q": "A project management tool provides multiple ways to interact with the system: users can add tasks via a detailed form, use drag-and-drop on a visual board, or use keyboard shortcuts for quick task entry. Advanced users can also customize their workspace layout and save presets for different project types. Which UI evaluation heuristic is demonstrated in this scenario?",
+      "opts": ["Freedom", "Flexibility", "Prevent error", "Provide help"],
+      "ans": 1,
+      "expl": "Multiple routes to the same goal PLUS expert customisation — the two fingerprints of [[flexibility]]. Freedom is the planted neighbour, but freedom is about ungated exploring and backing out, and nothing here is a gate or an exit. Extra input paths prevent no errors, and no help content is described."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q12"],
+      "q": "An e-commerce website allows users to browse product categories, view product details, and compare items without requiring login. Only at the checkout stage are users asked to sign in or create an account. Which design heuristic is being followed?",
+      "opts": ["Recognition over recall", "Error prevention", "Freedom", "Flexibility"],
+      "ans": 2,
+      "expl": "Wander, view, compare — commitment demanded only when genuinely needed: [[freedom to explore]]. Flexibility is the planted twin, but no alternative routes are offered; one exploratory path is simply left ungated. Nothing here reduces memory load or guards against a mistake."
+    },
+    {
+      "t": "classify",
+      "hint": "Three look-alike heuristics. **What does each device change — sameness, wording, or memory load?**",
+      "buckets": ["consistency", "familiar language", "recognition over recall"],
+      "items": [
+        { "txt": "🔍 the search bar sits top-right with the same icon on every screen", "k": 0 },
+        { "txt": "🗑️ delete is shown as a trash can, exactly like the bin under your desk", "k": 1 },
+        { "txt": "📂 attach a file by picking from a visible list, not typing its path", "k": 2 },
+        { "txt": "💬 the app says \"Send money\", not \"Initiate P2P disbursal\"", "k": 1 },
+        { "txt": "🟢 confirmation buttons are green and bottom-right in every dialog", "k": 0 },
+        { "txt": "📋 a form offers a dropdown of valid options instead of a blank box for a memorised code", "k": 2 }
+      ],
+      "expl": "Repeated, unchanged treatment → [[consistency]]. Real-world words and imagery → [[familiar language]]. Options on display instead of in memory → [[recognition over recall]]. The trash can is the trap: it feels like an icon standard, but its power is real-world imagery — metaphor, not sameness."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q14"],
+      "q": "A banking app places the \"Transfer Money\" button in the same position across the dashboard, accounts, and payments screens, using the same label and icon each time. Which heuristic is best demonstrated in this design?",
+      "opts": ["Flexibility and efficiency of use", "Familiar metaphors", "Consistency", "Visibility of system status"],
+      "ans": 2,
+      "expl": "Same place, same label, same icon, every screen — repeated unchanged treatment is [[consistency]] by definition. Familiar metaphors is the planted cousin: nothing says the icon resembles a real-world object, only that it never changes. One uniform way is the opposite of flexibility's many ways."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q17"],
+      "q": "A file manager allows users to move files by dragging icons instead of typing commands. This primarily supports which design heuristic?",
+      "opts": ["Freedom to explore", "Consistency", "Recognition over recall", "Showing system status"],
+      "ans": 2,
+      "expl": "Visible icons replace a command vocabulary you would have to retrieve from memory — [[recognition over recall]]. Memory aid: command line = recall; things you can see and point at = recognition. Nothing compares two screens (consistency) or reports progress (status)."
+    },
+    {
+      "t": "chunks",
+      "hint": "This portal breaks one heuristic. **Tap the phrase that is the violation itself.**",
+      "multi": false,
+      "chunks": [
+        { "txt": "The hostel app calls", "ok": false },
+        { "txt": "logging a complaint", "ok": false },
+        { "txt": "\"Raising a Ticket Instance\";", "ok": true },
+        { "txt": "students don't understand the label.", "ok": false }
+      ],
+      "expl": "\"Raising a Ticket Instance\" is engineer-speak — the interface talks the system's language, violating [[familiar language]]. The students' confusion is the SYMPTOM; the jargon label is the mechanism. When a stem says users find a term confusing, grade the wording."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 3 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q41"],
+      "q": "A mobile payment app refers to adding money as \"Charging Wallet\" instead of \"Add Money\". Users find this term confusing. Which heuristic is being violated?",
+      "opts": ["Freedom to Explore", "Use Familiar Languages and Metaphors", "Prevent Errors", "Show Status"],
+      "ans": 1,
+      "expl": "\"Charging\" is battery-and-telecom vocabulary — the system's language, not the user's — so [[familiar language]] is violated. Prevent Errors is the runner-up trap: a bad word MIGHT eventually cause a mistake, but the breach itself is the wording. Nothing traps the user (freedom) or hides state (status)."
+    }
+  ]
+}

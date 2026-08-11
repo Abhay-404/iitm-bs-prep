@@ -1,0 +1,285 @@
+{
+  "id": "q1-l8-budget-line",
+  "title": "Budget line",
+  "exam": "Quiz-1",
+  "week": 4,
+  "order": 8,
+  "marksPerSitting": 3,
+  "recurs": "3/5",
+  "concept": "budget-line",
+  "prereqs": [
+    "q1-l7-cost-minimisation"
+  ],
+  "glossary": [
+    {
+      "term": "budget line",
+      "gloss": "Every pair of quantities you can buy if you spend your whole income, and not a rupee more."
+    },
+    {
+      "term": "intercept",
+      "gloss": "Where the line touches an axis — how much of that one good you get if you spend everything on it."
+    },
+    {
+      "term": "slope",
+      "gloss": "How much of the vertical good you must give up to buy one more unit of the horizontal good."
+    },
+    {
+      "term": "price ratio",
+      "gloss": "One good's price divided by the other's. It is what the market charges you to swap one for the other."
+    },
+    {
+      "term": "parallel shift",
+      "gloss": "The whole line slides in or out without tilting. Both ends move by the same factor."
+    },
+    {
+      "term": "pivot",
+      "gloss": "One end of the line stays nailed down and the other swings. The line tilts."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "big": "5",
+      "visual": "budget-line",
+      "text": "Five blanks in a row, all off one line: the [budget line](g). It has two ends and a steepness. Every question in the block asks for one of those three facts, or for one of them after a number changes."
+    },
+    {
+      "kind": "formula",
+      "lead": "Here is that line, letter by letter.",
+      "tex": "P_x \\cdot x + P_y \\cdot y = I",
+      "where": [
+        {
+          "sym": "I",
+          "say": "income",
+          "means": "the money you have to spend — all of it, nothing borrowed"
+        },
+        {
+          "sym": "P_x",
+          "say": "price of the X good",
+          "means": "what one unit of the good on the horizontal axis costs"
+        },
+        {
+          "sym": "x",
+          "say": "units of the X good",
+          "means": "how many of the horizontal-axis good you buy"
+        },
+        {
+          "sym": "P_y",
+          "say": "price of the Y good",
+          "means": "what one unit of the good on the vertical axis costs"
+        },
+        {
+          "sym": "y",
+          "say": "units of the Y good",
+          "means": "how many of the vertical-axis good you buy"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "In $P_x \\cdot x + P_y \\cdot y = I$, what is $I$?",
+      "options": [
+        "The money you have to spend",
+        "The price of the first good",
+        "The number of units you buy"
+      ],
+      "answer": 0,
+      "why": "$I$ is **income** — the whole budget. The equation says: money spent on the X good plus money spent on the Y good uses it up exactly."
+    },
+    {
+      "kind": "formula",
+      "lead": "Spend the whole budget on one good and you land on that good's axis. That end point is an [intercept](g).",
+      "tex": "\\text{X-intercept} = \\frac{I}{P_x} \\qquad \\text{Y-intercept} = \\frac{I}{P_y}",
+      "where": [
+        {
+          "sym": "I",
+          "say": "income",
+          "means": "the whole budget, divided by a price to give an end point"
+        },
+        {
+          "sym": "P_x",
+          "say": "price of the X good",
+          "means": "the horizontal good's own price — it fixes the horizontal end"
+        },
+        {
+          "sym": "P_y",
+          "say": "price of the Y good",
+          "means": "the vertical good's own price — it fixes the vertical end"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "Income $1000$, fish on the X axis priced $40$. The X-intercept is:",
+      "options": [
+        "$25$",
+        "$100$"
+      ],
+      "answer": 0,
+      "why": "An intercept is income divided by that good's **own** price: $1000/40 = 25$. The other number, $100$, is coconut's intercept at price $10$."
+    },
+    {
+      "kind": "formula",
+      "lead": "The steepness, and why it always carries a minus sign.",
+      "tex": "\\text{slope} = -\\frac{P_x}{P_y}",
+      "where": [
+        {
+          "sym": "P_x",
+          "say": "price of the X good",
+          "means": "the horizontal good's price — it goes on top, always"
+        },
+        {
+          "sym": "P_y",
+          "say": "price of the Y good",
+          "means": "the vertical good's price — it goes underneath"
+        },
+        {
+          "sym": "-",
+          "say": "the minus sign",
+          "means": "buying more of one good means giving up some of the other"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "Coconut sits on the vertical axis, fish on the horizontal. Whose price goes on top?",
+      "options": [
+        "Fish — the **horizontal** good",
+        "Coconut — the **vertical** good"
+      ],
+      "answer": 0,
+      "why": "Horizontal price on top, always. Flip it and you get the upside-down ratio, which is sitting in the real options waiting for you."
+    },
+    {
+      "kind": "trap",
+      "text": "The stem names the goods in one order and puts them on the axes in the **other** order, deliberately. One paper's wrong option reads *100 on X-axis and 25 on Y-axis* — the right two numbers, swapped."
+    },
+    {
+      "kind": "check",
+      "prompt": "\"Coconut and fish, with coconut on the vertical axis.\" Which good is $y$?",
+      "options": [
+        "**Coconut** — the stem put it on the vertical axis",
+        "**Fish** — coconut was named first, so coconut is $x$"
+      ],
+      "answer": 0,
+      "why": "Read the axis sentence before anything else. Whatever the stem puts on the vertical axis is the Y good; the other one is the X good, whatever order they were named."
+    },
+    {
+      "kind": "teach",
+      "visual": "budget-line-parallel",
+      "text": "Halve the income, leave both prices alone. Each end is income over a price, so **both** ends halve. Nothing in the slope changed, so the line does not tilt — it slides inwards, still parallel to where it was."
+    },
+    {
+      "kind": "check",
+      "prompt": "Income halved, prices unchanged. Which sentence is right?",
+      "options": [
+        "Slope stays the same, both intercepts are halved",
+        "Slope halves, both intercepts are halved"
+      ],
+      "answer": 0,
+      "why": "$I$ appears in both intercepts but nowhere in the slope. The paper also plants *both intercepts are doubled* — the right sentence with the direction flipped."
+    },
+    {
+      "kind": "teach",
+      "visual": "budget-line-pivot",
+      "text": "Now halve **one** price instead. Only that good's own end moves, and it doubles. The other end is nailed down, because the other good's price and the income both stayed put. The line tilts: a [pivot](g)."
+    },
+    {
+      "kind": "check",
+      "prompt": "Coconut's price is halved. What happens to fish's intercept?",
+      "options": [
+        "It doubles as well",
+        "It does not move"
+      ],
+      "answer": 1,
+      "why": "Fish's end is income over **fish's** price, with no coconut in it. The bait option updates the changed good correctly and then carries a stale number for the other."
+    },
+    {
+      "kind": "compare",
+      "title": "Same \"coconut halved\", opposite tilt",
+      "left": "**2026-May**, coconut on Y at $10$, fish on X at $40$: slope $-40/10 = -4$. Halve coconut's price and it becomes $-40/5 = -8$, **steeper**.",
+      "right": "**2026-Jan**, fish on Y at $10$, coconut on X at $20$: slope $-20/10 = -2$. Halve coconut's price and it becomes $-10/10 = -1$, **flatter**.",
+      "verdict": "Same good, same word \"halved\", opposite answer — only the axis instruction differs. Run the recipe again; never reuse the last paper's number."
+    },
+    {
+      "kind": "check",
+      "prompt": "The halved price sits in the **denominator**. The slope's size then:",
+      "options": [
+        "halves too",
+        "doubles"
+      ],
+      "answer": 1,
+      "why": "Halving a denominator doubles the fraction: $-40/10$ becomes $-40/5 = -8$. The option $-2$ is pure halving reflex, and it is always on the paper."
+    },
+    {
+      "kind": "recipe",
+      "title": "Four moves, in this order",
+      "lines": [
+        "Read the axis sentence first. The vertical good is the Y good.",
+        "Each intercept is $I/P_x$ or $I/P_y$ — income over that good's own price.",
+        "Slope is $-P_x/P_y$: horizontal price on top, sign always negative.",
+        "Income moves both ends and no tilt. One price moves one end and tilts."
+      ]
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q15"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q14"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q16"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q17"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q18"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q15"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q14"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q16"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q17"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q18"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q177"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q179"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q176"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q178"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q180"
+    }
+  ]
+}

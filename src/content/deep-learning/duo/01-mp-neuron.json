@@ -1,0 +1,333 @@
+{
+  "id": "dl-q1-mp-neuron",
+  "title": "The neuron with veto power",
+  "sub": "sum ≥ θ · OR/AND via θ · inhibitor veto · binomial tails · the cage",
+  "marks": "18 marks summed · asked in 4 of 5 papers",
+  "glyph": "🧠",
+  "appearances": 7,
+  "terms": ["MP neuron", "threshold", "excitatory", "inhibitory", "OR", "AND", "NOR", "linearly separable", "C(n,k)"],
+  "gloss": {
+    "MP neuron": ["MP NEURON — McCulloch–Pitts neuron (1943)", "The simplest fake brain cell: add up the yes/no inputs, output 1 if the sum reaches a bar θ, else 0."],
+    "threshold": ["THRESHOLD θ — the firing bar", "The neuron outputs 1 only when the input sum is at least θ. The one tunable number."],
+    "excitatory": ["EXCITATORY INPUT — a vote FOR firing", "An ordinary input: its 1 gets added into the sum, pushing the neuron toward firing."],
+    "inhibitory": ["INHIBITORY INPUT — a veto line", "If this input carries a 1, the output is 0 no matter what the sum says."],
+    "Boolean function": ["BOOLEAN FUNCTION — 0/1 in, 0/1 out", "A rule turning a pattern of yes/no inputs into one yes/no answer. Logic gates are Boolean functions."],
+    "OR": ["OR — fires if ANY input is 1", "Output is 0 only when every input is 0. An MP neuron with θ = 1."],
+    "AND": ["AND — fires only if ALL inputs are 1", "A single 0 anywhere kills it. An MP neuron with θ = n (all n inputs)."],
+    "NOR": ["NOR — NOT-OR: 1 only when all inputs are 0", "Any single 1 anywhere must force the output to 0."],
+    "XOR": ["XOR — exclusive OR: 1 when the inputs differ", "For 2 inputs: (0,1) and (1,0) give 1; (0,0) and (1,1) give 0. No straight line separates its 1s from its 0s."],
+    "linearly separable": ["LINEARLY SEPARABLE — one straight line splits the 1s from the 0s", "Plot the input patterns as corner points; if a single straight line (plane) puts all 1-outputs on one side, the function is linearly separable."],
+    "C(n,k)": ["C(n,k) — 'n choose k'", "How many n-bit patterns have exactly k ones. Row n of Pascal's triangle; row 5 is 1, 5, 10, 10, 5, 1."]
+  },
+  "scenarios": {
+    "H5": "$h:\\{0,1\\}^5 \\to \\{0,1\\}$ — an MP neuron with **5** binary inputs, **all excitatory** (no inhibitors). Output $h(x_1,\\dots,x_5) = 1$ if $x_1 + \\cdots + x_5 \\ge \\theta$, else $0$. θ is a positive integer; there are $2^5 = 32$ input tuples."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Can a machine decide?",
+      "text": "Your brain decides with cells called neurons. Each one listens to signals and does something brutally simple: it either **fires** or stays quiet — no half-answers.\n\nIn 1943, McCulloch and Pitts asked: what is the SIMPLEST fake neuron that can still make a decision? Their answer, the [[MP neuron]]: take yes/no inputs (each is 0 or 1), **add them up**, and fire — output 1 — if the sum reaches a bar called the [[threshold]] θ. Below the bar, output 0.\n\nOne number to tune. That's the whole brain cell — and this chapter is about how far one number can take you."
+    },
+    {
+      "t": "taps",
+      "hint": "4 friends vote 🎬 yes(✓) / no(✗). The plan is ON if **at least 2 say yes**. Tap every pattern where it's ON.",
+      "items": [
+        { "txt": "✓ ✗ ✗ ✗", "ok": false },
+        { "txt": "✓ ✓ ✗ ✗", "ok": true },
+        { "txt": "✗ ✗ ✗ ✗", "ok": false },
+        { "txt": "✓ ✓ ✓ ✗", "ok": true },
+        { "txt": "✗ ✓ ✗ ✓", "ok": true }
+      ],
+      "expl": "Count the ✓s, compare with the bar: 2. **At least 2 includes exactly 2** — so ✓✓✗✗ is ON. You just ran an [[MP neuron]]: inputs 0/1, a sum, a [[threshold]] θ = 2."
+    },
+    {
+      "t": "build",
+      "hint": "The movie rule, as maths. **Build the firing condition** for a 3-input neuron.",
+      "pre": "y = 1 \\text{ exactly when }",
+      "slots": 3,
+      "sep": " ",
+      "bank": ["x_1 + x_2 + x_3", "\\ge", "\\theta", ">", "x_1 x_2 x_3", "2\\theta"],
+      "ans": ["x_1 + x_2 + x_3", "\\ge", "\\theta"],
+      "render": "math",
+      "expl": "y = 1 when $x_1 + x_2 + x_3 \\ge \\theta$ — 'at least' means ≥, not >. A sum landing exactly on θ fires; papers love parking a pattern right on the bar."
+    },
+    {
+      "t": "classify",
+      "hint": "A 5-input neuron, θ = 3. **Sort each pattern: fire or silent.**",
+      "buckets": ["fires → 1", "silent → 0"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "(1, 1, 1, 0, 0)", "k": 0 },
+        { "txt": "(1, 0, 1, 0, 0)", "k": 1 },
+        { "txt": "(1, 1, 1, 1, 1)", "k": 0 },
+        { "txt": "(0, 0, 0, 0, 0)", "k": 1 },
+        { "txt": "(1, 0, 1, 1, 0)", "k": 0 },
+        { "txt": "(0, 1, 0, 0, 1)", "k": 1 }
+      ],
+      "expl": "Count the 1s, compare with 3 — that is the entire computation. A sum of exactly 3 fires: ≥ includes equality. And notice the neuron only sees the COUNT — (1,1,1,0,0) and (1,0,1,1,0) look identical to it; **which positions hold the 1s never matters**."
+    },
+    {
+      "t": "story",
+      "title": "One knob, three gates",
+      "text": "Logic gates are [[Boolean function]]s — yes/no in, yes/no out — and they run every computer. Can one MP neuron be a gate? Just slide the knob.\n\nDrop the bar to θ = 1: any single 1 clears it — the neuron is an [[OR]] gate. Raise it to θ = n (all n inputs): only all-1s clears it — an [[AND]] gate.\n\nMcCulloch and Pitts added one more trick: an input can be marked [[inhibitory]]. If that line carries a 1, the output is 0 — **no matter what the sum says**. A veto, not a vote. Every ordinary input is called [[excitatory]]: a plain vote in the sum."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is the [[AND]] gate. **Tap it.**",
+      "a": { "txt": "3 inputs, all excitatory, θ = 1", "ok": false },
+      "b": { "txt": "3 inputs, all excitatory, θ = 3", "ok": true },
+      "expl": "AND needs all three 1s, and only a sum of 3 clears θ = 3. θ = 1 is [[OR]]: any single 1 already fires it. Same neuron, one knob, opposite gates."
+    },
+    {
+      "t": "classify",
+      "hint": "Name the gate from its knob. **Sort each neuron: OR, AND, or neither.**",
+      "buckets": ["OR", "AND", "neither"],
+      "items": [
+        { "txt": "4 inputs, θ = 1", "k": 0 },
+        { "txt": "3 inputs, θ = 3", "k": 1 },
+        { "txt": "5 inputs, θ = 3", "k": 2 },
+        { "txt": "5 inputs, θ = 5", "k": 1 },
+        { "txt": "2 inputs, θ = 1", "k": 0 },
+        { "txt": "6 inputs, θ = 4", "k": 2 }
+      ],
+      "expl": "OR is exactly θ = 1; AND is exactly θ = n. **5 inputs, θ = 3** is neither — it fires when MOST inputs are 1, the majority vote. Between the two extremes lives a whole family of functions, one per θ."
+    },
+    {
+      "t": "taps",
+      "hint": "x₃ is [[inhibitory]] (−), x₁ and x₂ [[excitatory]] (+), θ = 2. **Tap every pattern (x₁, x₂, x₃) that fires.**",
+      "graph": {
+        "nodes": [
+          { "id": "x₁", "x": 0, "y": 0, "h": "+" },
+          { "id": "x₂", "x": 0, "y": 1, "h": "+" },
+          { "id": "x₃", "x": 0, "y": 2, "h": "−" },
+          { "id": "Σ", "x": 2, "y": 1, "h": "θ=2" },
+          { "id": "y", "x": 4, "y": 1 }
+        ],
+        "edges": ["x₁>Σ", "x₂>Σ", "x₃>Σ", "Σ>y"]
+      },
+      "items": [
+        { "txt": "(1, 1, 0)", "ok": true },
+        { "txt": "(1, 1, 1)", "ok": false },
+        { "txt": "(1, 0, 0)", "ok": false },
+        { "txt": "(0, 1, 1)", "ok": false }
+      ],
+      "expl": "(1,1,1) is the trap: the excitatory sum 2 ≥ 2 looks like a fire, but x₃ = 1 vetoes — output 0. Check the veto FIRST, then the sum. Only (1,1,0) survives both tests."
+    },
+    {
+      "t": "taps",
+      "hint": "One more line: x₁, x₂, x₃ [[excitatory]], x₄ [[inhibitory]], θ = 2. **Tap every firing pattern (x₁, x₂, x₃, x₄).**",
+      "graph": {
+        "nodes": [
+          { "id": "x₁", "x": 0, "y": 0, "h": "+" },
+          { "id": "x₂", "x": 0, "y": 1, "h": "+" },
+          { "id": "x₃", "x": 0, "y": 2, "h": "+" },
+          { "id": "x₄", "x": 0, "y": 3, "h": "−" },
+          { "id": "Σ", "x": 2, "y": 1, "h": "θ=2" },
+          { "id": "y", "x": 4, "y": 1 }
+        ],
+        "edges": ["x₁>Σ", "x₂>Σ", "x₃>Σ", "x₄>Σ", "Σ>y"]
+      },
+      "items": [
+        { "txt": "(1, 1, 0, 0)", "ok": true },
+        { "txt": "(1, 0, 0, 0)", "ok": false },
+        { "txt": "(1, 1, 1, 1)", "ok": false },
+        { "txt": "(1, 0, 1, 0)", "ok": true },
+        { "txt": "(0, 1, 1, 1)", "ok": false }
+      ],
+      "expl": "(1,1,1,1) is the tell: if the inhibitor were a −1 weight, the sum would be 3 − 1 = 2 ≥ 2 — fire. It is not a weight: an [[inhibitory]] 1 is a VETO, output 0 outright, however large the sum. Survivors: (1,1,0,0) and (1,0,1,0) — two votes in, veto line quiet."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q9"],
+      "q": "An MP neuron has **3** inputs: $x_1, x_2$ [[excitatory]], $x_3$ [[inhibitory]]. Threshold **θ = 2**. It fires (outputs 1) iff the inhibitory input is inactive AND the sum of excitatory inputs is at least θ. Which statements are correct?",
+      "opts": [
+        "For input $(x_1, x_2, x_3) = (1,1,0)$, the neuron outputs 1.",
+        "For input $(1,1,1)$, the neuron outputs 1.",
+        "For input $(1,0,0)$, the neuron outputs 0.",
+        "Increasing the threshold from 2 to 3 would not change the output of the neuron for any input combination."
+      ],
+      "ans": [0, 2],
+      "expl": "(1,1,0): no veto, sum 2 ≥ 2 → fires. (1,1,1): sum still 2, but the veto is active → 0; and (1,0,0): sum 1 < 2 → 0, exactly what that statement claims. θ = 3 is unreachable — two excitatory inputs max out at 2 — so (1,1,0) flips from 1 to 0 and the last option dies. **Partial marking**: a missed correct or an extra wrong both cost."
+    },
+    {
+      "t": "contrast",
+      "hint": "[[NOR]] wants 1 only for (0, 0, 0). Draft: x₁, x₂ [[inhibitory]], x₃ [[excitatory]], θ = 0. **Tap the pattern the draft gets wrong.**",
+      "a": { "txt": "(0, 1, 0)", "ok": false },
+      "b": { "txt": "(0, 0, 1)", "ok": true },
+      "expl": "(0,1,0) lands on the x₂ veto → 0, exactly what NOR demands. But (0,0,1): no veto line is hot and the excitatory sum is 1 ≥ 0 — the draft FIRES where NOR must stay silent. A lone 1 can only kill the output if its line is a veto; a vote never can. So interrogate each line: must a single 1 here force 0?"
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q51"],
+      "q": "We want to implement the **3-input [[NOR]]** function with an MP neuron: $y = 1$ only when $x_1 = x_2 = x_3 = 0$; a 1 on any line must force $y = 0$. How many inhibitory inputs are required?",
+      "ans": 3,
+      "expl": "Each of the 3 lines must, on its own, be able to kill the output — that is the definition of a veto — so all **3** inputs are inhibitory. Then θ = 0 fires the all-zeros case: no veto, empty sum 0 ≥ 0. With only 1 or 2 inhibitors, some excitatory line's lone 1 gives sum 1 ≥ 0 and fires — breaking NOR."
+    },
+    {
+      "t": "story",
+      "title": "The exam counts the fires",
+      "text": "A 5-input neuron sees $2^5 = 32$ possible input patterns. The papers' favourite question: for a given θ, how MANY of the 32 make it fire?\n\nNo truth table needed. The neuron only sees the count of 1s — so group the patterns by that count. The number of n-bit patterns with exactly k ones is written [[C(n,k)]], 'n choose k'. For n = 5 the counts are 1, 5, 10, 10, 5, 1 — row five of Pascal's triangle, summing to 32.\n\nFiring means the count is θ **or more** — so the firing total is a tail: add up C(5,k) from k = θ all the way to 5."
+    },
+    {
+      "t": "tablefill",
+      "hint": "**Fill row 5**: how many 5-bit patterns carry exactly k ones. The row is symmetric.",
+      "cols": ["k = number of 1s", "C(5,k) patterns"],
+      "rows": [
+        ["0", "1"],
+        ["1", "5"],
+        ["2", "10"],
+        ["3", { "ans": 10 }],
+        ["4", { "ans": 5 }],
+        ["5", { "ans": 1 }]
+      ],
+      "bank": ["10", "5", "1", "20"],
+      "expl": "Choosing which k inputs are 1 is the same as choosing which 5 − k are 0, so the row mirrors itself: 1, 5, 10, 10, 5, 1. Check: it sums to 32 = 2⁵ — every pattern counted exactly once."
+    },
+    {
+      "t": "worked",
+      "h": "The tail recipe",
+      "intro": "Fresh neuron: **4 inputs**, all excitatory, θ = 3. Row 4 of Pascal's triangle: 1, 4, 6, 4, 1 — 16 patterns in all.",
+      "steps": [
+        {
+          "prompt": "Firing needs sum ≥ 3. Which counts of 1s qualify?",
+          "opts": ["k = 3 and k = 4", "k = 3 only"],
+          "ans": 0,
+          "reveal": "θ 'or more' — take the whole tail, top included."
+        },
+        {
+          "prompt": "So the number of firing patterns is —",
+          "opts": ["4 + 1 = 5", "6 + 4 + 1 = 11"],
+          "ans": 0,
+          "reveal": "C(4,3) + C(4,4) = 4 + 1 = 5. Start the tail AT θ, not below it."
+        },
+        {
+          "prompt": "A paper says instead: 'h = 0 for 11 of the 16 patterns'. Firing count?",
+          "opts": ["16 − 11 = 5", "11"],
+          "ans": 0,
+          "reveal": "Papers quote the ZEROS to trip you — always convert first: fires = total − zeros."
+        },
+        {
+          "prompt": "Once more: same neuron, but θ = 2 and 'h = 0 for 5 patterns'. Fires?",
+          "opts": ["16 − 5 = 11", "5"],
+          "ans": 0,
+          "reveal": "Convert first: 16 − 5 = 11, and the tail agrees: 6 + 4 + 1 = 11. Zeros and fires always sum to 16."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "scenario": "H5",
+      "hint": "**Fill each fire-count**: add the tail of 1, 5, 10, 10, 5, 1 from k = θ.",
+      "cols": ["θ", "tuples with h = 1 (sum ≥ θ)"],
+      "rows": [
+        ["1", "5+10+10+5+1 = 31"],
+        ["2", { "ans": 26 }],
+        ["3", { "ans": 16 }],
+        ["4", { "ans": 6 }],
+        ["5", "1"]
+      ],
+      "bank": ["26", "16", "6", "21"],
+      "expl": "Each row drops the next C(5,k) off the front: 31, 26, 16, 6, 1. Only THESE fire-counts are reachable — no θ gives, say, exactly 20 fires. This little table answers two past questions by itself."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q44"],
+      "scenario": "H5",
+      "q": "$h(x_1,\\dots,x_5) = 0$ for **26** out of the **32** input tuples, and $h = 1$ for the rest. Enter the value of θ.",
+      "ans": 4,
+      "expl": "26 counts the ZEROS — convert first: fires = 32 − 26 = 6, and 6 is the tail at θ = 4 (5 + 1). Answering θ = 2 because '26' sits in your table is the planted trap: that row is 26 FIRES, not 26 zeros."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q45"],
+      "scenario": "H5",
+      "q": "Is there a value of θ for which $h = 1$ for exactly **16** tuples and $h = 0$ for the rest? If such a θ exists, enter it; if no such θ exists, enter **−1**.",
+      "ans": 3,
+      "expl": "16 = 10 + 5 + 1, the tail from k = 3 — so θ = 3, a perfect half-split (the 5-bit majority vote). −1 is reserved for counts no tail can hit — the reachable set is 31, 26, 16, 6, 1 (and 0 once θ > 5): had it asked for exactly 20 fires, −1 would be right. Check the reachable set before reaching for −1."
+    },
+    {
+      "t": "story",
+      "title": "One knob is a cage",
+      "text": "Picture the 2-input patterns as the four corners of a square. The rule $x_1 + x_2 \\ge \\theta$ draws a straight line across it: fire-side, silent-side. Any [[Boolean function]] whose 1s and 0s one straight line can split is called [[linearly separable]] — and everything an MP neuron computes is such a split, by construction.\n\nBut look at the line: every input is added with equal weight, welded at 1. Only θ moves, sliding the line parallel to itself — the tilt never changes.\n\nSo one MP neuron reaches SOME linearly separable functions — never ALL. And a function no line can split, like [[XOR]] (1 when the inputs differ), is hopeless for any single neuron. That cage is why the next lesson hands each input a weight."
+    },
+    {
+      "t": "chunks",
+      "hint": "The MP boundary. **Tap the only piece you are allowed to change.**",
+      "pre": "\\text{fire when}",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "x_1 + x_2 + x_3", "ok": false },
+        { "txt": "\\ge", "ok": false },
+        { "txt": "\\theta", "ok": true }
+      ],
+      "expl": "The coefficients are welded at 1 — you cannot make $x_1$ count double or $x_2$ count zero — and ≥ is fixed. Only the [[threshold]] θ slides, moving the line parallel to itself. One knob: that is the cage."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q43"],
+      "scenario": "H5",
+      "q": "If **θ = 1**, which of the following are true?",
+      "opts": [
+        "h is the OR function",
+        "h is a linearly separable Boolean function",
+        "h is the AND function",
+        "h is neither OR nor AND",
+        "h is not a linearly separable Boolean function"
+      ],
+      "ans": [0, 1],
+      "expl": "θ = 1 means any single 1 fires — the 5-input [[OR]]. And whatever an MP neuron computes is [[linearly separable]] by construction: its own rule $x_1 + \\cdots + x_5 \\ge 1$ IS the separating plane. AND would need θ = 5. **Partial marking**: take both, add nothing extra."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q2"],
+      "q": "Which among the following is true for a McCulloch-Pitts (MP) neuron?",
+      "opts": [
+        "It can implement Boolean functions with a non-linear decision boundary.",
+        "It can implement linearly separable Boolean functions with a linear decision boundary.",
+        "It can be used to approximate a real-valued function.",
+        "It can accurately represent the XOR function by adjusting its weights and thresholds."
+      ],
+      "ans": 1,
+      "expl": "The boundary $\\sum x_i = \\theta$ is a straight line — it cannot bend, and with inputs and output stuck in {0,1} it cannot produce real values. [[XOR]]'s 1s sit on opposite corners of the square — no single line, so no MP neuron (and the classic MP neuron has no weights to adjust anyway). 'Linearly separable functions with a linear boundary' is the true sentence — but hold it loosely: the next screens sharpen it."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every function a single MP neuron can implement** — any θ, any choice of inhibitors allowed.",
+      "items": [
+        { "txt": "2-input OR", "ok": true },
+        { "txt": "3-input AND", "ok": true },
+        { "txt": "3-input NOR", "ok": true },
+        { "txt": "2-input XOR", "ok": false },
+        { "txt": "f(x₁, x₂) = x₁ — output copies the first input, ignores the second", "ok": false }
+      ],
+      "expl": "[[XOR]] fails because NO line separates it. But copy-x₁ IS [[linearly separable]] (the line x₁ = ½ works) and STILL fails: the neuron must count both inputs equally, so θ = 1 fires wrongly on (0,1), θ = 2 stays silent on (1,0), and making x₂ inhibitory vetoes (1,1). **Linearly separable ≠ MP-representable** — one neuron reaches some separable functions, not all."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q3"],
+      "q": "Consider the following two statements and select the correct option.\n\nStatement I: A single MP neuron can be used to represent all linearly separable Boolean functions.\n\nStatement II: Every linearly separable boolean function can be represented using at least one MP neuron.",
+      "opts": [
+        "Only Statement I is true",
+        "Only Statement II is true",
+        "Both the statements are true.",
+        "None of the statements are true."
+      ],
+      "ans": 1,
+      "expl": "Statement I already fell to copy-x₁: linearly separable, yet no single MP neuron reaches it — the tilt is welded. Statement II says 'at least one' neuron, i.e. a small NETWORK is allowed, and networks of MP gates (AND/OR/NOR) build every Boolean function. If you memorised the earlier true sentence, 'Both' is the trap — that sentence claimed a linear boundary for SOME functions; Statement I claims ALL.",
+      "why": {
+        "q": "Quick why-check — one MP neuron misses some linearly separable functions because:",
+        "opts": ["only θ moves — the line's tilt is fixed, every input counts equally", "some linearly separable functions need a curved boundary"],
+        "ans": 0,
+        "txt": "Exactly — separability allows any tilt; the MP neuron owns just one."
+      }
+    }
+  ]
+}

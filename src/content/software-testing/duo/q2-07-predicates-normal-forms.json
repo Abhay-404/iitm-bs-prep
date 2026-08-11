@@ -1,0 +1,327 @@
+{
+  "id": "st-q2-predicates-normal-forms",
+  "title": "The shape of a predicate",
+  "sub": "clause census · DNF vs CNF · satisfiability · predicate coverage",
+  "marks": "5–6 marks/Q · asked in all 5 papers",
+  "glyph": "∨",
+  "appearances": 6,
+  "terms": [
+    "predicate",
+    "clause",
+    "literal",
+    "DNF",
+    "CNF",
+    "valuation",
+    "satisfiable",
+    "tautology",
+    "predicate coverage",
+    "combinatorial coverage"
+  ],
+  "gloss": {
+    "predicate": [
+      "PREDICATE — a boolean expression that evaluates to true or false",
+      "The condition inside an if or while — however tangled, it lands on exactly T or F."
+    ],
+    "clause": [
+      "CLAUSE — an atomic boolean inside a predicate: no ∧, ∨ or ¬ of its own",
+      "The indivisible letters: in (a ∧ b) ∨ c the clauses are a, b, c."
+    ],
+    "literal": [
+      "LITERAL — a clause or its negation",
+      "a or ¬a, nothing fancier — no brackets, no ∧, no ∨."
+    ],
+    "DNF": [
+      "DNF (Disjunctive Normal Form) — an OR of AND-terms: (…∧…) ∨ (…∧…)",
+      "'Sum of products' — ∨ is the outer glue, ∧ lives inside the brackets."
+    ],
+    "CNF": [
+      "CNF (Conjunctive Normal Form) — an AND of OR-clauses: (…∨…) ∧ (…∨…)",
+      "'Product of sums' — ∧ is the outer glue, ∨ lives inside the brackets."
+    ],
+    "valuation": [
+      "VALUATION — one full T/F assignment to every distinct clause",
+      "One row of the truth table; k distinct clauses give $2^k$ rows."
+    ],
+    "satisfiable": [
+      "SATISFIABLE — at least one valuation makes the predicate true",
+      "Some row of the truth table shows T — one witness row is enough."
+    ],
+    "tautology": [
+      "TAUTOLOGY — every valuation makes the predicate true",
+      "The whole truth-table column is T — it can never go false."
+    ],
+    "predicate coverage": [
+      "PREDICATE COVERAGE (PC) — the whole predicate evaluates true once and false once",
+      "Two test requirements, so 2 tests — no matter how many clauses sit inside."
+    ],
+    "combinatorial coverage": [
+      "COMBINATORIAL COVERAGE (CoC) — every T/F combination of the n clauses is tested",
+      "All $2^n$ truth-table rows must be exercised — the expensive extreme."
+    ]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "A branch condition has 20 clauses inside it. To prove it can swing BOTH ways — true on some run, false on another — how many test runs do you need?",
+      "opts": [
+        "Around a million — every combination of 20 clauses",
+        "Just 2 — one run landing true, one landing false"
+      ],
+      "ans": 1,
+      "expl": "Just 2 — and if your gut said 'a million', the exam counts on that: $2^{20}$-style answers are the planted trap every sitting. This chapter builds the vocabulary — clauses, forms, valuations — that makes the 2 obvious by the last slide."
+    },
+    {
+      "t": "story",
+      "title": "Atoms and their glue",
+      "text": "Every if and while hangs on a [[predicate]] — one boolean expression, however tangled. To test logic you first name its parts: the [[clause]]s are the atoms (a, b, c…), and a [[literal]] is an atom or its negation (¬a).\n\nBig predicates come in two factory shapes. [[DNF]]: an OR of AND-terms, like (a ∧ b) ∨ (c ∧ ¬d). [[CNF]]: an AND of OR-clauses, like (a ∨ b) ∧ (c ∨ ¬d). Same letters — mirror-image glue.\n\nThe classification trick the exam pays for: read the **top-level operator** — the glue joining the bracketed groups — then check every group is pure. That one read settles CNF vs DNF vs neither."
+    },
+    {
+      "t": "chunks",
+      "hint": "Three pieces of one predicate. **Tap the top-level operator** — the glue holding the bracketed groups together.",
+      "pre": "p =",
+      "chunks": [
+        { "txt": "(a ∧ b)", "ok": false },
+        { "txt": "∨", "ok": true },
+        { "txt": "(c ∧ ¬d)", "ok": false }
+      ],
+      "expl": "The outer glue is ∨ and both groups are pure AND-terms of literals — an OR of ANDs, so [[DNF]]. The inner ∧'s never decide the shape; the outermost operator does."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort by shape. Same read every time: **top-level operator, then are the groups pure?**",
+      "buckets": ["DNF", "CNF", "neither"],
+      "items": [
+        { "txt": "(a ∧ ¬b) ∨ (c ∧ d)", "k": 0 },
+        { "txt": "(a ∨ b) ∧ (¬c ∨ d)", "k": 1 },
+        { "txt": "a ∨ b ∨ (c ∧ d)", "k": 0 },
+        { "txt": "(a ∨ b) ∧ (c ∨ (d ∧ e))", "k": 2 },
+        { "txt": "(a ∨ b) ∨ (c ∧ d)", "k": 2 }
+      ],
+      "expl": "Bare letters are legal one-literal terms, so a ∨ b ∨ (c ∧ d) is [[DNF]]. The trap: (a ∨ b) ∨ (c ∧ d) has ∨ on top but its first group is an OR, not a pure AND-term — read strictly, as this exam does, it is neither. Likewise (c ∨ (d ∧ e)) hides an ∧ inside a would-be OR-clause — neither."
+    },
+    {
+      "t": "contrast",
+      "hint": "Mirror twins — only the glue differs. **Tap the CNF one.**",
+      "a": { "txt": "(a ∨ ¬b) ∧ (c ∨ d)", "ok": true },
+      "b": { "txt": "(a ∧ ¬b) ∨ (c ∧ d)", "ok": false },
+      "expl": "[[CNF]] = AND of OR-clauses: ∧ outside, ∨ inside — the first card. Swap every operator and you get its [[DNF]] mirror: sum of products vs product of sums."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q20"],
+      "q": "Classify the following logical expressions as [[CNF]], [[DNF]], or none:\n1. (a₁ ∧ a₂) ∨ (b₁ ∧ b₂ ∧ b₃)\n2. (a₁ ∨ a₂) ∨ (b₁ ∧ b₂ ∧ b₃)\n3. (a₁ ∨ a₂) ∧ (b₁ ∨ b₂) ∧ (b₁ ∨ b₂)\n4. a₁ ∨ a₂ ∨ (b₁ ∧ b₂)",
+      "opts": [
+        "CNF: 3, DNF: 1, 4, None: 2",
+        "CNF: 1, 4, DNF: 3, None: 2",
+        "CNF: 2, 3, DNF: 1, 4",
+        "CNF: 1, DNF: 3, None: 2, 4"
+      ],
+      "ans": 0,
+      "hints": ["Read only each expression's **top-level operator** first"],
+      "expl": "1 and 4 are ∨ on top over pure ∧-terms (bare literals allowed) — [[DNF]]; 3 is ∧ on top over pure ∨-clauses — [[CNF]]. Expression 2 has ∨ on top but its first group (a₁ ∨ a₂) is a disjunction, not an AND-term — on the strict syntactic reading this paper keys, it is none. An inner ∧ can never sit inside CNF's OR-clauses, so any option calling 1, 2 or 4 CNF is out."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Count the glue. **Fill the missing operator counts.**",
+      "cols": ["predicate", "∧ count", "∨ count"],
+      "rows": [
+        ["(a ∧ b) ∨ (c ∧ d)", "2", "1"],
+        ["(a ∧ b) ∨ (¬c ∧ d) ∨ (e ∧ ¬f)", { "ans": 3 }, { "ans": 2 }],
+        ["(a ∨ b) ∧ (c ∨ d) ∧ (e ∨ f)", { "ans": 2 }, "3"]
+      ],
+      "expl": "Chaining k groups always takes k−1 glue operators: three AND-terms hang on two ∨'s. The exam's favourite false claim — 'the predicate has one disjunction' — miscounts exactly this. Count operators on the page, not gut feel."
+    },
+    {
+      "t": "compare",
+      "q": "For p = (m ∧ n) ∨ (¬m ∧ n) ∨ (r ∧ ¬s):",
+      "a": "number of conjunctions (∧)",
+      "b": "number of disjunctions (∨)",
+      "ans": ">",
+      "expl": "Three AND-terms carry one ∧ each — 3 conjunctions; gluing three terms needs only 2 ∨'s. Three groups, two glues — in a 3-term DNF the counts are never equal."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q24"],
+      "q": "Consider the predicate p = (a ∧ b) ∨ (¬a ∧ b) ∨ (p ∧ ¬q). Which of the following options are true? (select all)",
+      "opts": [
+        "The predicate is in CNF",
+        "The predicate has three conjunctions.",
+        "The predicate is in DNF",
+        "The predicate has one disjunction."
+      ],
+      "ans": [1, 2],
+      "expl": "∨ on top over three pure AND-terms — [[DNF]] with three conjunctions: (a∧b), (¬a∧b), (p∧¬q). Three terms hang on **two** ∨ operators, so 'one disjunction' is the planted miscount, and CNF would need ∧ on top. Partial marking: a missed correct or an extra wrong both cost — select exactly the two true statements."
+    },
+    {
+      "t": "story",
+      "title": "Counting the rows",
+      "text": "Testing logic means walking the truth table — so how many rows does a predicate have? Each distinct [[clause]] is an independent T/F switch: one clause gives 2 rows, two give 4, k give $2^k$ [[valuation]]s.\n\nThe whole game is the census: count **distinct clauses**, never bracketed terms. (a ∧ b ∧ c) ∨ (¬a ∧ ¬b) has two terms but three clauses — $2^3 = 8$ rows, not $2^2$.\n\nOne more exam habit: it happily reuses the predicate's own name as a clause inside it, as in p = … ∨ (p ∧ ¬q). If a letter sits where an atom sits, it joins the census."
+    },
+    {
+      "t": "taps",
+      "hint": "p = (u ∧ v) ∨ (¬u ∧ w) ∨ (u ∧ ¬w). **Tap every distinct clause** — each atom that earns its own table column.",
+      "items": [
+        { "txt": "u", "ok": true },
+        { "txt": "v", "ok": true },
+        { "txt": "w", "ok": true },
+        { "txt": "¬u", "ok": false },
+        { "txt": "¬w", "ok": false }
+      ],
+      "expl": "The census is u, v, w — three atoms, so $2^3 = 8$ [[valuation]]s. ¬u and ¬w are [[literal]]s of atoms already counted; a negation never adds a column. Five literal slots in the writing, three clauses in the census."
+    },
+    {
+      "t": "worked",
+      "h": "The clause census",
+      "intro": "Fresh one: p = (g ∧ h) ∨ (¬g ∧ k) ∨ (p ∧ ¬h) — and yes, the letter p appears inside p.",
+      "steps": [
+        {
+          "prompt": "the census of distinct clauses is —",
+          "opts": [
+            "g, h, k, p — four",
+            "g, h, k — three; skip p, it's the predicate's name"
+          ],
+          "ans": 0,
+          "reveal": "If a letter sits where an atom sits, it IS a clause — the reused name p joins the census. Four."
+        },
+        {
+          "prompt": "so the number of valuations is —",
+          "opts": ["$2^4 = 16$", "$2^3 = 8$"],
+          "ans": 0,
+          "reveal": "Rows = 2 to the number of DISTINCT clauses: $2^4 = 16$."
+        },
+        {
+          "prompt": "and the shape of p is —",
+          "opts": [
+            "DNF — ∨ on top, every group a pure AND-term",
+            "CNF — there's an ∧ inside every bracket"
+          ],
+          "ans": 0,
+          "reveal": "Top-level glue ∨, each group a pure conjunction of literals — DNF. Inner ∧'s never make CNF."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "For p = (m ∧ n ∧ r) ∨ (¬m ∧ ¬n):",
+      "a": "distinct clauses",
+      "b": "AND-terms",
+      "ans": ">",
+      "expl": "Terms are the bracketed groups — 2; clauses are the atoms m, n, r — 3. Valuations follow clauses: $2^3 = 8$ rows, never $2^2$. Counting terms instead of clauses is the exam's favourite exponent swap."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q10"],
+      "q": "Consider the predicate p = (x ∧ y ∧ z) ∨ (¬a ∧ ¬b) ∨ (¬p ∧ q). Which of the following options are true? (select all)",
+      "opts": [
+        "The predicate is in DNF.",
+        "The predicate is in CNF.",
+        "There are $2^3$ possible valuations for this predicate.",
+        "There are $2^7$ possible valuations for this predicate."
+      ],
+      "ans": [0, 3],
+      "hints": ["The census counts **distinct atoms** — including any reused name"],
+      "expl": "∨ on top over three pure AND-terms — [[DNF]], not CNF. The census: x, y, z, a, b, p, q — **7** distinct clauses (the reused name p counts), so $2^7 = 128$ valuations. $2^3$ counts the three terms, not the clauses — the exponent swap you just drilled. Partial marking: select exactly the two true ones."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q36"],
+      "q": "Consider p = (x ∨ y) ∧ (¬a ∨ ¬b) ∧ (¬p ∨ q). Each option below makes TWO claims — a form and a count. Select every option containing at least one true claim.",
+      "opts": [
+        "The predicate is in CNF. There are $2^3$ possible valuations for this predicate.",
+        "The predicate is in DNF. There are $2^6$ possible valuations for this predicate.",
+        "The predicate is in DNF. There are $2^3$ possible valuations for this predicate."
+      ],
+      "ans": [0, 1],
+      "expl": "The full truth: ∧ on top over pure ∨-clauses — [[CNF]] — and the census x, y, a, b, p, q gives $2^6 = 64$ valuations; so the CNF-with-$2^3$ option's form-half is true, the DNF-with-$2^6$ option's count-half is true, and DNF-with-$2^3$ gets both halves wrong ($2^3$ counts the three bracketed groups, not the clauses). Exam-intel: the paper printed the two half-true options and its key marked both correct; its other two options are blank in the source, so the both-halves-wrong option here is a stand-in, not the paper's. Partial marking: select the two half-true options, nothing else."
+    },
+    {
+      "t": "story",
+      "title": "Some rows, all rows",
+      "text": "You can now size the truth table. Two questions about its final column decide everything downstream.\n\nIs SOME row true? Then the predicate is [[satisfiable]] — one witness row is enough. Is EVERY row true? Then it is a [[tautology]] — it can never go false.\n\nTesters care because branches must swing: a predicate no valuation makes true guards dead code, and a tautology guards a branch that can never take its false exit. So the working method is a witness hunt — one T row proves satisfiable, one F row disproves tautology — with the full table as the fallback proof."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Truth table for p = b ∨ (a ∧ ¬b). **Fill the missing cells.**",
+      "cols": ["a", "b", "a ∧ ¬b", "p"],
+      "rows": [
+        ["T", "T", "F", "T"],
+        ["T", "F", { "ans": "T" }, { "ans": "T" }],
+        ["F", "T", "F", "T"],
+        ["F", "F", "F", { "ans": "F" }]
+      ],
+      "bank": ["T", "T", "F", "F"],
+      "expl": "Column p reads T, T, T, F — some rows true, one false. So p is [[satisfiable]] (the very first row is a witness) but not a [[tautology]] (the a=F, b=F row kills it). One F row is all it takes to sink a tautology claim."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each predicate. Two checks every time: **some row true? every row true?**",
+      "buckets": ["tautology", "satisfiable, not tautology", "unsatisfiable"],
+      "items": [
+        { "txt": "a ∨ ¬a", "k": 0 },
+        { "txt": "a ∧ ¬a", "k": 2 },
+        { "txt": "a ∨ b", "k": 1 },
+        { "txt": "¬a ∧ b", "k": 1 },
+        { "txt": "(a ∧ ¬a) ∨ c", "k": 1 },
+        { "txt": "a ∨ ¬a ∨ b", "k": 0 }
+      ],
+      "expl": "The trap: (a ∧ ¬a) ∨ c carries a contradiction, yet c = T makes the whole thing true — [[satisfiable]], not unsatisfiable. A dead sub-term doesn't kill a predicate; only an all-F column does. And a ∨ ¬a stays a [[tautology]] however much you OR onto it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q23"],
+      "q": "Consider the predicate p = c ∨ (a ∧ ¬b). Choose the correct option from the following.",
+      "opts": [
+        "p is neither satisfiable nor a tautology.",
+        "p is a tautology but not satisfiable.",
+        "p is satisfiable but not a tautology.",
+        "p is satisfiable as well as a tautology."
+      ],
+      "ans": 2,
+      "hints": ["Hunt two rows: one making p **true**, one making it false"],
+      "expl": "Witness: c = T alone forces p = T — [[satisfiable]]. Falsifier: a=F, b=F, c=F gives F ∨ (F ∧ T) = F — not a [[tautology]]. Note that 'a tautology but not satisfiable' is impossible on its face: all-rows-true implies some-row-true."
+    },
+    {
+      "t": "story",
+      "title": "The two-test criterion",
+      "text": "All that vocabulary buys the cheapest logic criterion. [[predicate coverage]] asks only two things of the WHOLE predicate: evaluate true at least once, and false at least once. Two requirements — two tests — whether the predicate holds 2 clauses or 40. (You already know when that's feasible: the predicate must be [[satisfiable]] and not a [[tautology]].)\n\nThe exam's standing trap is $2^n$. That number belongs to [[combinatorial coverage]] — every row of the truth table, the expensive extreme. Stronger criteria live in between (active-clause criteria cost about n+1 tests), but predicate coverage's answer never moves: **2**."
+    },
+    {
+      "t": "contrast",
+      "hint": "A predicate has 12 clauses. **Tap predicate coverage's test requirement.**",
+      "a": { "txt": "the whole predicate lands T on some test, F on another", "ok": true },
+      "b": { "txt": "every T/F combination of the 12 clauses gets a test", "ok": false },
+      "expl": "[[predicate coverage]] watches only the final column's value — true once, false once: 2 tests. The other card is [[combinatorial coverage]]: $2^{12} = 4096$ tests. Same predicate, three orders of magnitude apart."
+    },
+    {
+      "t": "compare",
+      "q": "Tests required for predicate coverage:",
+      "a": "on a predicate with 3 clauses",
+      "b": "on a predicate with 30 clauses",
+      "ans": "=",
+      "expl": "Both cost exactly 2 — one run landing true, one landing false. n never enters PC's count; $2^n$ is [[combinatorial coverage]]'s bill, and $2^{30}$ is over a billion."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q29"],
+      "q": "How many test cases are required to achieve [[predicate coverage]] over a predicate with n clauses?",
+      "opts": ["$n$", "$2$", "$2^n$", "$n^2$"],
+      "ans": 1,
+      "expl": "A predicate has exactly two possible outcomes, so PC needs one test landing true and one landing false — **2**, independent of n. $2^n$ is [[combinatorial coverage]]'s number, planted here every sitting; active-clause criteria cost about n+1, and $n^2$ counts nothing at all.",
+      "why": {
+        "q": "Quick why-check — it's 2 because:",
+        "opts": [
+          "the WHOLE predicate has only two possible values",
+          "each clause must go true once and false once"
+        ],
+        "ans": 0,
+        "txt": "exactly — PC ranges over the predicate's final value, never the clauses inside."
+      }
+    }
+  ]
+}

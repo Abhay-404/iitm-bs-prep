@@ -1,0 +1,364 @@
+{
+  "id": "se-q2-agile-ceremonies-and-planning-artefacts",
+  "title": "Sprints, points, and two drawings",
+  "sub": "manifesto · scrum roles · ceremonies · velocity · WBS · activity network",
+  "marks": "33 marks · asked in all 5 sittings",
+  "glyph": "🏃",
+  "appearances": 8,
+  "terms": ["Agile Manifesto", "Scrum", "sprint", "Product Owner", "sprint retrospective", "velocity", "WBS", "activity network"],
+  "gloss": {
+    "Agile Manifesto": ["AGILE MANIFESTO — the 2001 statement of four values for building software", "Four short 'X over Y' sentences: value the left side more, without discarding the right."],
+    "Scrum": ["SCRUM — the most popular agile framework", "A rulebook of three roles and a few fixed meetings that turns agile values into a weekly routine."],
+    "sprint": ["SPRINT — one fixed, short work window (1–4 weeks)", "The team picks work, builds it, and shows it — then the next sprint starts."],
+    "Product Owner": ["PRODUCT OWNER (PO) — accountable for maximising the product's value", "Decides WHAT is worth building next; owns and orders the backlog."],
+    "Scrum Master": ["SCRUM MASTER (SM) — owns the process, not the product", "Coaches the team on Scrum and clears blockers; never sets priorities."],
+    "Developers": ["DEVELOPERS — the people who build the increment", "They alone judge how much work fits in a sprint, and how to do it."],
+    "backlog": ["PRODUCT BACKLOG — the ordered to-do list of everything wanted", "One list, sorted by value; the Product Owner keeps it in order."],
+    "increment": ["INCREMENT — the working product slice a sprint produces", "Something usable and demonstrable, not a report about progress."],
+    "time-boxed": ["TIME-BOXED — has a fixed maximum duration", "The meeting ends when the clock says so, finished or not."],
+    "sprint planning": ["SPRINT PLANNING — the meeting that opens a sprint", "Decides WHAT fits into this sprint and HOW it will be done."],
+    "sprint review": ["SPRINT REVIEW — the end-of-sprint demo of the product", "Stakeholders see the working increment and give feedback on WHAT was built."],
+    "sprint retrospective": ["SPRINT RETROSPECTIVE — the team inspects itself", "How did we work — dynamics, process, tools — and what will we improve next sprint?"],
+    "user story": ["USER STORY — a requirement in one sentence", "'As a <who>, I want <what>, so that <why>.'"],
+    "story point": ["STORY POINT — a relative size estimate for a user story", "Not hours: a 4-point story is roughly twice the work of a 2-point one."],
+    "velocity": ["VELOCITY — story points actually COMPLETED in one sprint", "A measured, backward-looking number, used to forecast future sprints."],
+    "capacity": ["CAPACITY — how much the team PLANS to be available next sprint", "Forward-looking hours after leave and holidays; an input to planning."],
+    "throughput": ["THROUGHPUT — work ITEMS finished per period, sizes ignored", "Counts items, not points; a flow metric, not tied to sprints."],
+    "WBS": ["WBS — Work Breakdown Structure, a tree of the project's work", "Root = the project, leaves = tasks small enough to hand to one developer. No order, no dates."],
+    "work package": ["WORK PACKAGE — a leaf of the WBS", "A chunk of work small enough to estimate, assign and track."],
+    "activity network": ["ACTIVITY NETWORK — tasks with durations joined by precedence arrows", "An arrow A → B means A must FINISH before B can start."],
+    "critical path": ["CRITICAL PATH — the longest path through the activity network", "Its total duration is the shortest possible time for the whole project."],
+    "Gantt chart": ["GANTT CHART — tasks laid out on a calendar", "Bars on dates; the schedule view, third member of the planning trio."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Four sentences, one ski lodge",
+      "text": "2001. Seventeen frustrated developers meet at a ski lodge and write the [[Agile Manifesto]] — four values that flipped how software is run:\n\n**Individuals and interactions** over processes and tools. **Working software** over comprehensive documentation. **Customer collaboration** over contract negotiation. **Responding to change** over following a plan.\n\nEach sentence has a winner: the agile side always comes FIRST. The exam's favourite trick is printing a value backwards — same familiar words, opposite meaning — and betting you tick it anyway. This chapter follows the four sentences into practice: the [[Scrum]] rulebook that runs a team week to week, the number a team steers by, and the two classical drawings every project still keeps."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is really in the [[Agile Manifesto]]. **Tap the real one.**",
+      "a": { "txt": "Processes and tools over individuals and interactions", "ok": false },
+      "b": { "txt": "Individuals and interactions over processes and tools", "ok": true },
+      "expl": "Same eight words, opposite religions. The Manifesto puts the human side FIRST: individuals and interactions win over processes and tools. Read the word order before the content — real papers print reversed values as options."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each statement. One test: **does the agile side come first?**",
+      "buckets": ["Manifesto value", "printed backwards"],
+      "items": [
+        { "txt": "Customer collaboration over contract negotiation", "k": 0 },
+        { "txt": "Following a plan over responding to change", "k": 1 },
+        { "txt": "Working software over comprehensive documentation", "k": 0 },
+        { "txt": "Contract negotiation over customer collaboration", "k": 1 },
+        { "txt": "Responding to change over following a plan", "k": 0 },
+        { "txt": "Comprehensive documentation over working software", "k": 1 }
+      ],
+      "expl": "'Following a plan over responding to change' and 'processes and tools over individuals and interactions' are the exact reversals a 2025 paper printed as options. Familiar words are not enough — check which side is being valued. A backwards value is false before you even read the scenario."
+    },
+    {
+      "t": "classify",
+      "hint": "A real team, five moments. **Which value is each moment living?**",
+      "buckets": ["customer collaboration", "responding to change", "working software"],
+      "items": [
+        { "txt": "🗣️ mid-build, the client mentions a need nobody wrote down — the team absorbs it", "k": 0 },
+        { "txt": "📊 progress is reported as features running in production, not pages of status reports", "k": 2 },
+        { "txt": "🔀 a competitor launches early, so the team re-plans the whole release", "k": 1 },
+        { "txt": "🤝 instead of quoting a change-order fee, the team re-scopes with the customer", "k": 0 },
+        { "txt": "🖥️ the fortnightly demo replaces the 40-page progress document", "k": 2 }
+      ],
+      "expl": "The discriminator is WHERE the pressure comes from. From the customer's mouth → collaboration over contract negotiation; from the world shifting → responding to change; 'how do we know we are progressing' → working software. Watch for a customer need surfacing mid-implementation — that framing is collaboration, and it is exactly how the exam words it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q97"],
+      "q": "Your Agile team receives the [[user story]]: `As a seller, I want to view product reviews so that I can improve my inventory.` During implementation, the team realizes the user also wants **email alerts for 1-star reviews**, and incorporates it. Which Agile principle best explains the incorporation of this new requirement?",
+      "opts": [
+        "Working software is the primary measure of progress",
+        "Customer collaboration over contract negotiation",
+        "Processes and tools over individuals and interactions",
+        "Following a plan over responding to change"
+      ],
+      "ans": 1,
+      "expl": "Two options are Manifesto values printed backwards — dead before the scenario is read. Of the two real statements, a customer need surfacing mid-implementation and being absorbed is **customer collaboration over contract negotiation**. 'Working software' is about how progress is measured, not about whose input drives scope."
+    },
+    {
+      "t": "story",
+      "title": "Scrum: the values get a rulebook",
+      "text": "How does a team live those values every week? [[Scrum]] — the agile framework this course uses. Work happens in [[sprint]]s: fixed, short windows, each ending in something usable. Exactly three accountabilities: the [[Product Owner]] maximises value and keeps the [[backlog]] ordered; the [[Scrum Master]] owns the process and clears blockers; the [[Developers]] build the [[increment]] — and only they judge how much work fits.\n\nAround the sprint sit fixed, [[time-boxed]] meetings. [[sprint planning]] opens it: what will we do, and how. A daily scrum keeps it honest. And it ends twice: the [[sprint review]] inspects the product; the [[sprint retrospective]] inspects the team itself. Who owns what, and which meeting inspects what — that is 12 of this chapter's 33 marks."
+    },
+    {
+      "t": "classify",
+      "hint": "Six duties, three owners. **Value, process, or building** — whose job is each?",
+      "buckets": ["Product Owner", "Scrum Master", "Developers"],
+      "items": [
+        { "txt": "📊 keeps the backlog ordered by business value", "k": 0 },
+        { "txt": "🚧 clears whatever is blocking the team", "k": 1 },
+        { "txt": "🔢 judges how much work fits into the sprint", "k": 2 },
+        { "txt": "🏗️ turns the selected stories into a working increment", "k": 2 },
+        { "txt": "🧭 coaches everyone on how Scrum is meant to run", "k": 1 },
+        { "txt": "💰 answers for whether the product delivers maximum value", "k": 0 }
+      ],
+      "expl": "Value and priority → [[Product Owner]]; process and impediments → [[Scrum Master]]; building, and how MUCH can be built → [[Developers]]. Notice who is missing: Scrum has no project manager — that job is deliberately split three ways."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these decisions belongs to the [[Product Owner]]. **Tap it.**",
+      "a": { "txt": "which backlog item is worth building first", "ok": true },
+      "b": { "txt": "how the daily scrum should be run", "ok": false },
+      "expl": "WHAT gets built next is a value call — the Product Owner's. HOW the team works is process — the Scrum Master's. The exam's standing decoy is offering the Scrum Master against a value-and-priority description."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q12"],
+      "q": "A person ensures that the development team delivers **maximum value** to the client and **prioritizes work** considering business needs and technical constraints. Which [[Scrum]] role is being described?",
+      "opts": ["Scrum Master", "Product Owner", "Project Manager", "Development Lead"],
+      "ans": 1,
+      "expl": "'Maximum value' plus 'prioritizes work' is the [[Product Owner]] definition almost verbatim. The Scrum Master owns process and never sets backlog order — that is the planted decoy. Project Manager and Development Lead are not Scrum roles at all: Scrum has exactly three accountabilities."
+    },
+    {
+      "t": "order",
+      "hint": "**Put one sprint's meetings in order**, from opening to closing.",
+      "items": [
+        "Sprint planning — choose what fits, and how",
+        "Daily scrum — 15 minutes, sync the day",
+        "Sprint review — demo the increment to stakeholders",
+        "Sprint retrospective — inspect how the team worked"
+      ],
+      "expl": "Planning opens, the daily scrum runs throughout, and the sprint ends twice: review first (the product), retrospective last (the process). Review and retrospective both sit at the end — the exam trades on that closeness."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these belongs in a [[sprint retrospective]]. **Tap it.**",
+      "a": { "txt": "🖥️ walking stakeholders through the new checkout feature", "ok": false },
+      "b": { "txt": "🧩 asking why code reviews kept stalling for three days", "ok": true },
+      "expl": "The demo inspects the PRODUCT — that is the [[sprint review]]. Stalling code reviews is about how the team works — dynamics, process, tools — the retrospective's agenda. Same end-of-sprint slot, different object under inspection."
+    },
+    {
+      "t": "chunks",
+      "hint": "A student marked this statement TRUE. **Tap the word that makes it false.**",
+      "render": "text",
+      "chunks": [
+        { "txt": "Only", "ok": true },
+        { "txt": "the product owner", "ok": false },
+        { "txt": "decides which user stories", "ok": false },
+        { "txt": "go into the sprint", "ok": false }
+      ],
+      "expl": "The PO orders the backlog, but the [[Developers]] decide how much they can take — selection is a negotiation. 'Only' overclaims, and that is this exam's signature: absolute words — only, always, ensures, solely — mark the false option in every MSQ that plants them."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q50"],
+      "q": "What is the main objective of a [[sprint retrospective]] in agile project management?",
+      "opts": [
+        "To decide which work is to be done in the current sprint and how the chosen work will be done",
+        "To prioritize the work for the development team",
+        "Team demonstrates what they have completed in the given sprint",
+        "To evaluate the last sprint — team dynamics, processes, tools etc."
+      ],
+      "ans": 3,
+      "why": {
+        "q": "Quick why-check — it is the retrospective because it inspects:",
+        "opts": ["how the team worked — process and tools", "what the team built — the product"],
+        "ans": 0,
+        "txt": "exactly — the product is the review's job; the team itself is the retrospective's."
+      },
+      "expl": "Four options, one ceremony each: planning (what and how), backlog ordering (the PO's job), review (the demo), retrospective. The retrospective looks BACK at the team itself — dynamics, processes, tools. The demo option is the [[sprint review]], the classic confusion."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q22"],
+      "q": "In a [[sprint planning]] meeting, which of the following are true? (select all)",
+      "opts": [
+        "The team decides what work can be completed in the sprint",
+        "Only the product owner decides which user stories are included",
+        "The team discusses how the selected work will be implemented",
+        "Sprint planning is time-boxed"
+      ],
+      "ans": [0, 2, 3],
+      "expl": "Planning answers WHAT fits (the Developers' call) and HOW it will be done, inside a fixed [[time-boxed]] limit. 'Only the product owner decides' dies on the word **only** — the PO orders, the team selects. Partial marking: a missed true or an extra false both cost, so test every option alone."
+    },
+    {
+      "t": "story",
+      "title": "A number you can't argue with",
+      "text": "'Will it be done by March?' Traditional projects answer with a plan; agile answers with a measurement. Each [[user story]] gets [[story point]]s — a relative size, not hours. When the sprint ends, add up the points of the stories actually **finished**: that sum is the team's [[velocity]]. Two stories totalling 9 points → velocity 9. Not 2 (that counts stories), not 4.5 (that is points per story).\n\nVelocity is backward-looking and measured. Its cousins get planted as traps: [[capacity]] is the forward-looking plan of next sprint's availability; [[throughput]] counts finished items and ignores size. Divide the remaining backlog by velocity and you have a forecast — the empirical answer to 'when'."
+    },
+    {
+      "t": "worked",
+      "h": "The velocity meter",
+      "intro": "A sprint ends. Login **3 pts** — Done. Search **5 pts** — Done. Payments **8 pts** — half-finished.",
+      "steps": [
+        {
+          "prompt": "Payments (8 pts, half-finished) contributes —",
+          "opts": ["0 points", "4 points"],
+          "ans": 0,
+          "reveal": "Only Done stories count. Velocity gives no partial credit."
+        },
+        {
+          "prompt": "This sprint's velocity =",
+          "opts": ["3 + 5 = 8", "2 (stories finished)"],
+          "ans": 0,
+          "reveal": "Velocity sums the points of finished stories — it never counts stories."
+        },
+        {
+          "prompt": "24 backlog points remain. Sprints still needed ≈",
+          "opts": ["24 ÷ 8 = 3", "24 − 8 = 16"],
+          "ans": 0,
+          "reveal": "Forecast = remaining points ÷ velocity. That division is velocity's whole purpose."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "A sprint ends. Team A finished **4 stories totalling 6 points**; Team B finished **2 stories totalling 7 points**.",
+      "a": "velocity of Team A",
+      "b": "velocity of Team B",
+      "ans": "<",
+      "expl": "Velocity counts points, never stories: A = 6, B = 7, so A < B. The story counts (4 vs 2) are the planted distraction. Footnote the papers echo: points are not a cross-team currency, so ranking teams by velocity is itself an anti-pattern."
+    },
+    {
+      "t": "classify",
+      "hint": "Three look-alike metrics. **Measured points, planned hours, or counted items?**",
+      "buckets": ["velocity", "capacity", "throughput"],
+      "items": [
+        { "txt": "📉 story points actually completed in the sprint just ended", "k": 0 },
+        { "txt": "🗓️ hours the team expects to be available next sprint", "k": 1 },
+        { "txt": "📦 number of work items finished per week, sizes ignored", "k": 2 },
+        { "txt": "🔮 averaged over three sprints to forecast a release date", "k": 0 },
+        { "txt": "🏖️ shrinks when two developers book leave", "k": 1 }
+      ],
+      "expl": "Measured, completed points per sprint = [[velocity]]. Planned future availability = [[capacity]] — an input to planning, not a result. Counting items while ignoring size = [[throughput]]. The exam offers all three against one description."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q101"],
+      "q": "A [[Scrum]] team has assigned point values to each user story. In their first sprint, they completed **2 stories totaling 5 points**. What is the estimated [[velocity]] of the team?",
+      "opts": ["2", "5", "2.5", "10"],
+      "ans": 1,
+      "expl": "Velocity = sum of points of Done stories = **5**. 2 is the story count, 2.5 is 5 ÷ 2 — points per story — and 10 multiplies points by stories, which nothing does. Same recipe as the meter: sum, don't count, don't average."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q13"],
+      "q": "A team completes **4 story points** in one sprint. This value is used to predict future progress. What is this value called?",
+      "opts": ["Throughput", "Capacity", "Velocity", "Burn rate"],
+      "ans": 2,
+      "expl": "Measured, completed points per sprint, used for forecasting — the definition of [[velocity]]. [[capacity]] is the forward-looking availability plan and [[throughput]] counts items per period — both planted here. Burn rate is how fast budget is being consumed."
+    },
+    {
+      "t": "story",
+      "title": "Two drawings that refuse to overlap",
+      "text": "Before any sprint, a project needs answers to two different questions — and the course keeps one classical drawing for each.\n\n*What work exists?* The [[WBS]]: a tree of containment. Root = the whole project, branches = subsystems, leaves = [[work package]]s small enough to hand to one developer. It deliberately shows **no order and no time** — a WBS with arrows would be lying about its job.\n\n*In what order, and how long?* The [[activity network]]: exactly what the WBS omits. Boxes carry durations; an arrow A → B means A must FINISH before B starts. (The [[Gantt chart]] then paints the schedule onto a calendar.) The exam tests whether you know which drawing owns which fact."
+    },
+    {
+      "t": "taps",
+      "hint": "A [[WBS]] for a canteen app. **Tap every node one developer could be assigned.**",
+      "graph": {
+        "nodes": [
+          { "id": "CanteenApp", "x": 3, "y": 0 },
+          { "id": "Ordering", "x": 1.5, "y": 1 },
+          { "id": "Payments", "x": 4.5, "y": 1 },
+          { "id": "Menu", "x": 0.5, "y": 2 },
+          { "id": "Cart", "x": 2.5, "y": 2 },
+          { "id": "UPI", "x": 4.5, "y": 2 }
+        ],
+        "edges": ["CanteenApp-Ordering", "CanteenApp-Payments", "Ordering-Menu", "Ordering-Cart", "Payments-UPI"]
+      },
+      "items": [
+        { "txt": "CanteenApp", "ok": false },
+        { "txt": "Ordering", "ok": false },
+        { "txt": "Menu", "ok": true },
+        { "txt": "Cart", "ok": true },
+        { "txt": "UPI", "ok": true }
+      ],
+      "expl": "Only the LEAVES — Menu, Cart, UPI — are [[work package]]s: small enough to estimate, assign and track. CanteenApp is the root (the whole project) and Ordering is a container, not a task. Decomposition stops exactly where assignment becomes possible."
+    },
+    {
+      "t": "classify",
+      "hint": "Six facts, two drawings. **Containment or precedence** — which drawing owns each?",
+      "buckets": ["WBS", "activity network"],
+      "items": [
+        { "txt": "🌳 root is the whole project, leaves are work packages", "k": 0 },
+        { "txt": "➡️ an arrow means 'must finish before'", "k": 1 },
+        { "txt": "⏱️ every task box carries its duration", "k": 1 },
+        { "txt": "🙋 shows the level at which work is handed to one developer", "k": 0 },
+        { "txt": "🛤️ its longest path gives the minimum project time", "k": 1 },
+        { "txt": "🚫 deliberately contains no ordering and no dates", "k": 0 }
+      ],
+      "expl": "The [[WBS]] answers 'what work exists' — containment only. The [[activity network]] answers 'in what order and how long' — precedence plus duration, and its longest path is the [[critical path]]. Claiming the WBS shows dependencies is the exam's standing false option."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q23"],
+      "q": "A [[WBS]] for a project has root node **'Amazon Seller Portal'** and leaf nodes such as **'Component Diagram'**, **'Database Schema'** and **'User Interface'**. Which of the following statements are correct about WBS? (select all)",
+      "opts": [
+        "WBS breaks down project activities into smaller tasks",
+        "Each leaf node represents a task that can be assigned to a developer",
+        "Dependencies between tasks are explicitly represented in the WBS",
+        "WBS is structured like a tree with the project as the root"
+      ],
+      "ans": [0, 1, 3],
+      "expl": "Tree, decomposition, assignable leaves — three true statements straight from the definition. Dependencies are the one false claim: sequence lives in the [[activity network]] (and on the calendar, in the [[Gantt chart]]), never in the WBS. Partial marking — ticking the dependency option costs as much as missing a true one."
+    },
+    {
+      "t": "taps",
+      "hint": "A new canteen branch — durations under each task. Plan just finished. **Tap every task that can start right now.**",
+      "graph": {
+        "nodes": [
+          { "id": "Plan", "x": 0, "y": 1, "h": 5 },
+          { "id": "Menu", "x": 2, "y": 0, "h": 10 },
+          { "id": "Kitchen", "x": 2, "y": 2, "h": 15 },
+          { "id": "Hire", "x": 4, "y": 2, "h": 10 },
+          { "id": "Launch", "x": 5.5, "y": 1, "h": 5 }
+        ],
+        "edges": ["Plan>Menu", "Plan>Kitchen", "Kitchen>Hire", "Menu>Launch", "Hire>Launch"]
+      },
+      "items": [
+        { "txt": "Menu — design the menu", "ok": true },
+        { "txt": "Kitchen — fit out the kitchen", "ok": true },
+        { "txt": "Hire — hire the cooks", "ok": false },
+        { "txt": "Launch — opening day", "ok": false }
+      ],
+      "expl": "An arrow means 'must finish before', so Menu and Kitchen — each fed only by Plan — start together: a fork is parallel work. Hire waits on Kitchen. Launch is a merge node: several arrows in means it waits for ALL of them."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same network. One pair can run **at the same time**. Tap it.",
+      "graph": {
+        "nodes": [
+          { "id": "Plan", "x": 0, "y": 1, "h": 5 },
+          { "id": "Menu", "x": 2, "y": 0, "h": 10 },
+          { "id": "Kitchen", "x": 2, "y": 2, "h": 15 },
+          { "id": "Hire", "x": 4, "y": 2, "h": 10 },
+          { "id": "Launch", "x": 5.5, "y": 1, "h": 5 }
+        ],
+        "edges": ["Plan>Menu", "Plan>Kitchen", "Kitchen>Hire", "Menu>Launch", "Hire>Launch"]
+      },
+      "a": { "txt": "Kitchen and Hire", "ok": false },
+      "b": { "txt": "Menu and Hire", "ok": true },
+      "expl": "Kitchen → Hire is a direct arrow: strictly one after the other. Menu and Hire have no arrow path between them in either direction, so they can overlap. 'Simultaneous' never means 'both near the start' — it means no dependency path connects them."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q18"],
+      "q": "Consider the activity network diagram for developing a **food delivery mobile app** as given in the figure. Select the correct observations for the given activity network.",
+      "opts": [
+        "Implementation of Text Management starts after the implementations of both User Interface and Database Schema are completed.",
+        "Implementation of Text Rendering starts after the implementation of both Load/Save document and Edit document.",
+        "The tasks Text Feature Management, Font Management and Color Management can be implemented simultaneously.",
+        "The tasks Font Management and Text Rendering can be implemented simultaneously."
+      ],
+      "ans": [0, 2],
+      "expl": "Text Management is a merge node — arrows in from both User Interface and Database Schema, so it waits for both. The three 20-unit tasks fork out of Text Management with no arrows between them: simultaneous. The two false options reverse an arrow (Text Rendering PRECEDES Load/Save and Edit) and pair the serial Font Management → Text Rendering. Partial marking — check every arrow's direction before ticking."
+    }
+  ]
+}

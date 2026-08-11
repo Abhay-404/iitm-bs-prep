@@ -1,0 +1,382 @@
+{
+  "id": "cf-et-hedging-delta",
+  "title": "Making it riskless",
+  "sub": "Δ from the tree · risk-neutral price · N(d1) · hedge counts",
+  "marks": "47 marks · asked in all 5 papers",
+  "glyph": "🧊",
+  "appearances": 14,
+  "terms": ["hedge ratio", "delta", "risk-neutral probability", "riskless hedge", "N(d1)", "lognormal"],
+  "gloss": {
+    "hedge ratio": ["HEDGE RATIO (Δ) — in a one-step tree: (C_u − C_d) ÷ (S_u − S_d), the option's slope against the stock", "How many share-equivalents one option behaves like. Every hedge count in this chapter flows from it."],
+    "delta": ["DELTA (Δ) — the option's price change per ₹1 move in the stock (L9's sensitivity, now a hedging tool)", "In Black-Scholes: Δ_call = N(d1), between 0 and 1; Δ_put = N(d1) − 1, between −1 and 0."],
+    "risk-neutral probability": ["RISK-NEUTRAL PROBABILITY p — the up-chance that makes the STOCK earn exactly the risk-free rate: p = [S₀(1+r) − S_d]/(S_u − S_d)", "A calibration, not a forecast — the real-world odds never enter the tree."],
+    "riskless hedge": ["RISKLESS HEDGE — long 1 share, short 1/Δ calls: both future states collapse to one value", "The exam's own check is state-by-state: up-value must equal down-value, or it isn't a hedge."],
+    "N(d1)": ["N(d1) — the standard-normal probability at d1; the Black-Scholes CALL delta", "N(d2) also appears in the price formula — but never in delta. It is the standing decoy."],
+    "lognormal": ["LOGNORMAL — the price's LOG is normal, so the price itself is floored at zero and right-skewed", "Black-Scholes' worldview: log-returns normal, prices lognormal, never negative."],
+    "written call": ["WRITTEN (SOLD) CALL — you collected the premium and owe the payoff", "Short the option: you lose when the stock rises — which is why writers hedge with shares."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a bookie has taken **₹1 lakh** of bets on team A winning. What's the cleanest way for him to sleep at night?",
+      "opts": ["Take matching bets on team B — offset the exposure", "Hope very hard that A loses"],
+      "ans": 0,
+      "expl": "Offsetting exposure so that EVERY outcome pays the same is hedging — and this chapter builds the exact counts: how many options freeze a share, how many shares freeze a written option book. Worth 47 marks across all five papers, and every count comes from one slope."
+    },
+    {
+      "t": "story",
+      "title": "The slope that freezes risk",
+      "graph": {
+        "nodes": [
+          { "id": "S", "x": 0, "y": 1.5, "h": "₹30 today" },
+          { "id": "U", "x": 2.5, "y": 0.4, "h": "₹38 · call pays 2" },
+          { "id": "D", "x": 2.5, "y": 2.6, "h": "₹22 · call pays 0" }
+        ],
+        "edges": ["S>U", "S>D"]
+      },
+      "text": "An option's payoff swings with the stock — but in a one-step tree the swing is exactly proportional. Drawn above: the call gains (C_u − C_d) while the stock gains (S_u − S_d). Their ratio is the [[hedge ratio]] Δ — the option's slope, how many share-equivalents one call behaves like.\n\nFlip it and you get the freeze: write 1/Δ calls against one share and both futures collapse to the SAME value — a [[riskless hedge]], verified state by state. Need to freeze fifty shares? Counts scale linearly: shares ÷ Δ.\n\nOne decoy rides every version: the option's quoted market PRICE. Δ is built from the two payoffs and the two stock prices alone — the premium never enters."
+    },
+    {
+      "t": "worked",
+      "h": "Freeze one share",
+      "graph": {
+        "nodes": [
+          { "id": "S", "x": 0, "y": 1.5, "h": "₹30" },
+          { "id": "U", "x": 2.5, "y": 0.4, "h": "₹38" },
+          { "id": "D", "x": 2.5, "y": 2.6, "h": "₹22" }
+        ],
+        "edges": ["S>U", "S>D"]
+      },
+      "intro": "Fresh tree, drawn above: stock ₹30 today, ₹38 or ₹22 next period. A call carries strike **K = ₹36**.",
+      "steps": [
+        {
+          "prompt": "Payoffs: up state max(38 − 36, 0) = 2; down state =",
+          "opts": ["0 — max(22 − 36, 0)", "−14 — the option owes the gap"],
+          "ans": 0,
+          "reveal": "An option can't pay negative: max(S − K, 0). The down state is worthless, never a liability."
+        },
+        {
+          "prompt": "The slope: Δ = (2 − 0)/(38 − 22) =",
+          "opts": ["2/16 = 0.125", "2/38 ≈ 0.05 — payoff over the up price"],
+          "ans": 0,
+          "reveal": "Option range over STOCK range — the two moves, never the price levels alone."
+        },
+        {
+          "prompt": "Freeze test — 1 share, 8 written calls: up 38 − 8×2 = 22; down 22 − 0 =",
+          "opts": ["22 — identical, genuinely riskless", "still different — options add risk"],
+          "ans": 0,
+          "reveal": "1/Δ = 8 calls collapse both futures to ₹22. That state-by-state equality IS the exam's own verification."
+        },
+        {
+          "prompt": "Scale it: a desk holding 400 shares writes 400 ÷ 0.125 =",
+          "opts": ["3,200 calls", "50 calls — that's 400 × 0.125"],
+          "ans": 0,
+          "reveal": "Hedging SHARES with calls divides by Δ. (Multiplying by Δ answers the mirrored question — hedging written calls with shares — coming in the Black-Scholes act.)"
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Second fresh tree: stock ₹80 → ₹90 or ₹70; call strike K = ₹75. **Fill the three reads.**",
+      "cols": ["read", "value"],
+      "rows": [
+        ["up-state call payoff", { "ans": 15 }],
+        ["Δ = option range ÷ stock range", { "ans": 0.75 }],
+        ["calls written to freeze 12 shares", { "ans": 16 }]
+      ],
+      "expl": "Payoffs 15 and 0 over a 20-wide tree: Δ = 15/20 = 0.75, so each share needs 1/0.75 calls and twelve need 12 ÷ 0.75 = **16**. Note what was never used: the option's market price. Payoffs and stock prices fix every count."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q70"],
+      "q": "The current price of a non-dividend-paying stock is **Rs 60**. Over the next three months it is expected to rise to **Rs 70** or fall to **Rs 50**. Assume the risk-free rate is zero. A three-month call option with a strike price of **Rs 65** is trading at **Rs 5**. Select the correct statements. (select all)",
+      "opts": [
+        "The hedge ratio for the given call option is 0.25.",
+        "If share price changes by Rs 1, the call option price changes by Rs 0.5.",
+        "The purchase of one share can be hedged with 4 call options.",
+        "The purchase of one share can be hedged with 2 call options."
+      ],
+      "ans": [0, 2],
+      "hints": ["Payoffs first: max(70 − 65, 0) and max(50 − 65, 0); then range over range"],
+      "expl": "Payoffs 5 and 0 over a 20-wide tree: Δ = 5/20 = **0.25**, so one share is frozen by 1/0.25 = **4** written calls — check: 70 − 4×5 = 50 = 50 − 0 ✓. The Rs 0.5 move and the 2-call count are one shared error (pretending Δ = 0.5), and the quoted Rs 5 premium never entered anything. **Partial marking**: exactly two ticks."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q29"],
+      "q": "The current price of a non-dividend-paying stock is **Rs 60**. Over the next six months it is expected to rise to **Rs 75** or fall to **Rs 55**. Assume the risk-free rate is zero. A six-month call option with a strike price of **Rs 70** is trading at **Rs 4**. How many options are required to hedge the purchase of **50** stocks? (Round off to the nearest integer)",
+      "ans": 200,
+      "range": [195, 205],
+      "hints": ["Δ from payoffs 5 and 0 over the 20-wide tree; then shares ÷ Δ"],
+      "expl": "Δ = (5 − 0)/(75 − 55) = 0.25 → each share needs 4 written calls → 50 ÷ 0.25 = **200**. Verify: 50×75 − 200×5 = 2,750 = 50×55 ✓ both states equal. The Rs 4 quoted price is a decoy — Δ is payoffs and stock prices only."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q29"],
+      "q": "The current price of a non-dividend-paying stock is **Rs 60**. Over the next six months it is expected to rise to **Rs 75** or fall to **Rs 50**. Assume the risk-free rate is zero. A six-month call option with a strike price of **Rs 70** is trading at **Rs 3**. How many options are required to hedge the purchase of **50** stocks? (Round off to the nearest integer)",
+      "ans": 250,
+      "range": [245, 255],
+      "expl": "The down state moved to 50, widening the tree to 25: Δ = 5/25 = 0.2 → 50 ÷ 0.2 = **250** calls — a LOWER Δ needs MORE calls. Check: 3,750 − 250×5 = 2,500 = 50×50 ✓. One number changed and the count jumped by 50: recompute, never reuse — and the Rs 3 price is again a decoy."
+    },
+    {
+      "t": "story",
+      "title": "The tree prices itself",
+      "graph": {
+        "nodes": [
+          { "id": "S", "x": 0, "y": 1.5, "h": "₹50 · r = 4%" },
+          { "id": "U", "x": 2.5, "y": 0.4, "h": "₹65 · call pays 10" },
+          { "id": "D", "x": 2.5, "y": 2.6, "h": "₹40 · call pays 0" }
+        ],
+        "edges": ["S>U", "S>D"]
+      },
+      "text": "The same tree also PRICES the option — with a probability nobody believes. Choose p so that the STOCK, on average, earns exactly the risk-free rate: p = [S₀(1+r) − S_d]/(S_u − S_d). That [[risk-neutral probability]] is a calibration, not a forecast — the real odds of the up move are never given and never needed.\n\nThen the option's price is its p-weighted payoff, discounted one period: C = [p·C_u + (1−p)·C_d]/(1+r).\n\nWhy trust it? Because the [[riskless hedge]] must itself earn the risk-free rate — and replication (Δ shares plus borrowing) reproduces the same number to the paisa. The exam has planted 1 − p as the up-probability and let that one error cascade straight into the price."
+    },
+    {
+      "t": "worked",
+      "h": "Price the drawn call",
+      "graph": {
+        "nodes": [
+          { "id": "S", "x": 0, "y": 1.5, "h": "₹50 · r = 4%" },
+          { "id": "U", "x": 2.5, "y": 0.4, "h": "₹65 · pays 10" },
+          { "id": "D", "x": 2.5, "y": 2.6, "h": "₹40 · pays 0" }
+        ],
+        "edges": ["S>U", "S>D"]
+      },
+      "intro": "The tree above: ₹50 today, ₹65 or ₹40 in one period, r = **4%**, strike **K = ₹55**.",
+      "steps": [
+        {
+          "prompt": "Calibrate: p × 65 + (1 − p) × 40 must equal 50 × 1.04 = 52, so p =",
+          "opts": ["(52 − 40)/(65 − 40) = 12/25 = 0.48", "0.5 — two states, equally likely"],
+          "ans": 0,
+          "reveal": "p is CALIBRATED so the stock earns r — never observed, never 50-50 by default."
+        },
+        {
+          "prompt": "Payoffs 10 (up) and 0 (down): C = (0.48 × 10 + 0.52 × 0) ÷",
+          "opts": ["1.04 — discount one period", "nothing — an expectation needs no discounting"],
+          "ans": 0,
+          "reveal": "Price = DISCOUNTED risk-neutral expectation: 4.8/1.04 ≈ ₹4.62."
+        },
+        {
+          "prompt": "Sanity: 0.48 × 65 + 0.52 × 40 =",
+          "opts": ["52 — the stock itself earns exactly 4% under p", "above 52 — stocks must beat the risk-free rate"],
+          "ans": 0,
+          "reveal": "Under p, EVERY asset — stock and option alike — earns the risk-free rate. That consistency is the whole trick."
+        }
+      ]
+    },
+    {
+      "t": "order",
+      "hint": "**Put the risk-neutral pricing recipe in order.**",
+      "items": [
+        "Read the two terminal stock prices off the tree",
+        "Calibrate p so the stock earns exactly the risk-free rate",
+        "Weight the option's terminal payoffs by p and 1 − p",
+        "Discount that expectation one period at r"
+      ],
+      "render": "text",
+      "expl": "Each step feeds the next: the terminal prices calibrate p, p weights the payoffs, and the expectation still needs its one period of discounting — skipping that last division is a whole mark lost. Real-world probabilities appear nowhere in the chain."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q71"],
+      "q": "A stock is trading at **Rs 100** today. In 6 months the price can either increase to **Rs 120** or decrease to **Rs 90**. The six-month risk-free rate is **2%**. A six-month call option has an exercise price of **Rs 110**. Select the correct statements. (select all)",
+      "opts": [
+        "The risk-neutral probability that stock price increases is 40%.",
+        "The risk-neutral probability that stock price increases is 60%.",
+        "According to risk-neutral approach, the price of call option is Rs 3.92.",
+        "According to risk neutral approach, the price of call option is Rs 5.88."
+      ],
+      "ans": [0, 2],
+      "hints": ["p = (100 × 1.02 − 90)/(120 − 90); then discounted p-expectation"],
+      "expl": "p = (102 − 90)/30 = **40%**, and C = (0.4 × 10)/1.02 = **Rs 3.92**. The 60% is 1 − p — the DOWN-state probability — and 5.88 inherits it (0.6 × 10/1.02): one flip, two wrong options. Replication agrees to the paisa (Δ = 1/3 share plus borrowing → 3.92). **Partial marking**: two ticks, and they chain."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q29"],
+      "q": "A stock is trading at **Rs 50** today. In 6 months the price can either increase to **Rs 60** or decrease to **Rs 45**. The six-month risk-free rate is **2%**. A six-month call option has an exercise price of **Rs 55**. Select the correct statements. (select all)",
+      "opts": [
+        "The risk-neutral probability that stock price increases is 40%.",
+        "The hedge ratio for the given call option is 1/3.",
+        "The purchase of one share can be hedged with 3 call options.",
+        "According to risk-neutral approach, the price of call option is Rs 7.84."
+      ],
+      "ans": [0, 1, 2],
+      "hints": ["Payoffs 5/0; run p, Δ and the count separately — then price it yourself"],
+      "expl": "p = (51 − 45)/15 = **40%**; Δ = 5/15 = **1/3**; so 3 written calls freeze a share (60 − 3×5 = 45 = 45 ✓). The price limb is the one lie: C = (0.4 × 5)/1.02 = **Rs 1.96**, and the printed 7.84 is roughly four times it. **Partial marking**: three ticks — verify every limb independently."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q29"],
+      "q": "A stock is trading at **Rs 100** today. In 6 months the price can either increase to **Rs 120** or decrease to **Rs 90**. The six-month risk-free rate is **2%**. A six-month call option has an exercise price of **Rs 110**. Select the correct statements. (select all)",
+      "opts": [
+        "The risk-neutral probability that stock price increases is 40%.",
+        "The hedge ratio for the given call option is 2/3.",
+        "The purchase of one share can be hedged with 3 call options.",
+        "According to risk-neutral approach, the price of call option is Rs 3.92."
+      ],
+      "ans": [0, 2, 3],
+      "expl": "The same 100/120/90 board as the 2025-Jan MSQ, so p = 40% and C = 3.92 still hold — but the lie MOVED: Δ = 10/30 = **1/3**, not 2/3, while '3 calls hedge a share' stays true because it rests on the true Δ. Check: 120 − 3×10 = 90 = 90 ✓. **Partial marking**: three ticks; recompute every limb — the false one migrates between sittings."
+    },
+    {
+      "t": "story",
+      "title": "The slope gets a name",
+      "graph": {
+        "nodes": [
+          { "id": "S0", "x": 0, "y": 2.4, "h": "stock +₹1 →" },
+          { "id": "C", "x": 3, "y": 1.2, "h": "call +0.55" },
+          { "id": "P", "x": 3, "y": 3.4, "h": "put −0.45" }
+        ],
+        "edges": ["S0>C", "S0>P"]
+      },
+      "text": "Off the tree and into Black-Scholes, the slope survives with a name: [[delta]]. For a call, Δ = [[N(d1)]] — strictly between 0 and 1, so a call never moves more than the stock itself. For the matching put, differentiate put-call parity: Δ_put = N(d1) − 1, strictly between −1 and 0. Calls rise with the stock, puts fall — drawn above.\n\nTwo standing decoys. N(d2) appears in the PRICE formula but never in delta. And 1 − Δ masquerades as a hedge count: hedging a book of [[written call]]s takes Δ × (number of calls) shares — L9's sensitivity, now running a hedging desk.\n\nThe bounds are free ammunition: any option claiming to move MORE than the stock is lying."
+    },
+    {
+      "t": "contrast",
+      "hint": "One card has the delta signs right. **Tap it.**",
+      "a": { "txt": "📈 call Δ ∈ (0, 1) — rises with the stock; put Δ ∈ (−1, 0) — falls", "ok": true },
+      "b": { "txt": "📉 call Δ negative, put Δ positive — options move against their underlying", "ok": false },
+      "expl": "A call is a claim ON the stock's upside, so its value rises with the stock: Δ_call = N(d1), always positive and below 1. A put is the right to SELL, worth less as the stock climbs: Δ_put = N(d1) − 1, always negative. Parity pins the pair one unit apart — flip the signs and every hedge you build doubles your risk instead."
+    },
+    {
+      "t": "worked",
+      "h": "Run a hedging desk",
+      "intro": "Fresh board: a call with **N(d1) = 0.55** on a stock at ₹200. You have WRITTEN **20** of these calls.",
+      "steps": [
+        {
+          "prompt": "Stock rises ₹1: each call you wrote moves against you by",
+          "opts": ["₹0.55 — delta is the per-rupee move", "₹1 — options track the stock one-for-one"],
+          "ans": 0,
+          "reveal": "Δ_call = N(d1) = 0.55: the call gains 0.55 per rupee of stock — a loss to its writer."
+        },
+        {
+          "prompt": "The matching put's delta = 0.55 − 1 =",
+          "opts": ["−0.45", "+0.45 — puts mirror calls with a plus"],
+          "ans": 0,
+          "reveal": "Differentiate parity: Δ_call − Δ_put = 1. Puts live strictly in (−1, 0)."
+        },
+        {
+          "prompt": "Shares to freeze the 20 written calls: 0.55 × 20 =",
+          "opts": ["11", "9 — use 1 − Δ = 0.45"],
+          "ans": 0,
+          "reveal": "Shares = Δ × calls when hedging written CALLS with shares; 1 − Δ is the planted wrong count. (Hedging SHARES with calls flips to ÷Δ — the tree act's direction.)"
+        }
+      ]
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q48"],
+      "q": "A call option has a negative delta while a put option has a positive delta.",
+      "ans": false,
+      "expl": "Exactly backwards: Δ_call = [[N(d1)]] sits in (0, 1) — calls RISE with the stock — and Δ_put = N(d1) − 1 sits in (−1, 0): **FALSE**. Parity differentiated pins the pair one unit apart, e.g. +0.6 and −0.4. (Only WRITING the options flips the signs, and the statement is about the options themselves.)"
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q58"],
+      "q": "In the Black-Scholes pricing formula for a put option, **N(d1) = 0.4** and **N(d2) = 0.7**. If the stock price increases by **Rs 1**, what will be the change in the price of the put option?",
+      "opts": [
+        "The put option price increases by Rs 1.",
+        "The put option price increases by Rs 0.6.",
+        "The put option price decreases by Rs 0.6.",
+        "The put option price decreases by Rs 0.4."
+      ],
+      "ans": 2,
+      "hints": ["Δ_put = N(d1) − 1 — the N(d2) never enters delta"],
+      "expl": "Δ_put = 0.4 − 1 = −0.6, so a ₹1 rise moves the put by **−₹0.60**. The N(d2) = 0.7 is pure decoy — delta never uses it (and N(d2) > N(d1) is model-impossible anyway, since d1 > d2 always). 'Decreases by 0.4' recycles N(d1) raw — that 0.4 is the CALL's delta; '+₹1' breaks the (−1, 0) bounds."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q7"],
+      "q": "In the Black-Scholes pricing formula for a call option, the Delta (Hedge Ratio) is given by N(d₁). If the Delta for a call option is **0.3** and the current stock price is **Rs 100**, how many whole shares of the stock are needed to perfectly hedge **10 written call options** against a small change in the stock price?",
+      "opts": ["3 shares", "7 shares", "10 shares", "Insufficient information"],
+      "ans": 0,
+      "hints": ["Shares = Δ × number of written calls"],
+      "expl": "Shares = Δ × calls = 0.3 × 10 = **3**: on a ₹1 rise the short calls lose 10 × 0.3 = ₹3 and 3 shares gain exactly ₹3 — delta-neutral. The 7 uses 1 − Δ, the put-magnitude slip; the Rs 100 price is a red herring (it prices the hedge, never sizes it), so 'insufficient information' dies. And 0.3 × 10 is exactly 3 — no rounding tension in 'whole shares'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q7"],
+      "q": "In the Black-Scholes pricing formula for a call option, the Delta (Hedge Ratio) is given by N(d₁). If the Delta for a call option is **0.7** and the current stock price is **Rs 100**, how many whole shares of the stock are needed to perfectly hedge **10 written call options** against a small change in the stock price?",
+      "opts": ["3 shares", "7 shares", "10 shares", "Insufficient Information"],
+      "ans": 1,
+      "expl": "Δ × calls = 0.7 × 10 = **7** — same recipe, and the 3 that was correct one sitting ago is now precisely the 1 − Δ slip. 10 shares would need Δ = 1 (a deep in-the-money call); the price level still only sets the hedge's rupee cost (7 × 100 = 700), never its share count."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q25"],
+      "q": "A call option on a non-dividend-paying stock has a hedge ratio of **0.4**. Select the correct statements. (select all)",
+      "opts": [
+        "If the stock price increases by Rs 1, the call option price increases by approximately Rs 0.4.",
+        "If an investor sells 10 call options, she must buy 6 shares of the underlying stock to form a delta-hedged position.",
+        "A put option with same strike price and expiry time has Delta of -0.6.",
+        "The put option price decreases if the stock price increases, as Delta is negative."
+      ],
+      "ans": [0, 2, 3],
+      "hints": ["Call move = Δ; put Δ = Δ − 1; hedge shares = Δ × calls"],
+      "expl": "Δ = 0.4 moves the call ≈ +0.4 per rupee ✓; the matching put's Δ = 0.4 − 1 = **−0.6** ✓, so the put FALLS as the stock rises ✓. The lie: 10 written calls need 0.4 × 10 = **4 shares**, not 6 — the 6 is the 1 − Δ count again. **Partial marking**: three ticks, one story."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q25"],
+      "q": "A call option on a non-dividend-paying stock has a hedge ratio of **0.6**. Select the correct statements. (select all)",
+      "opts": [
+        "If the stock price increases by Rs 1, the call option price increases by approximately Rs 0.6.",
+        "If an investor sells 10 call options, she must buy 6 shares of the underlying stock to form a delta-hedged position.",
+        "A put option with same strike price and expiry time has Delta of -0.4.",
+        "The put option price increases if the stock price increases, as Delta is positive."
+      ],
+      "ans": [0, 1, 2],
+      "expl": "Δ = 0.6: the call moves +0.6 ✓; 10 written calls need 0.6 × 10 = **6 shares** ✓ — the very count that was the lie at Δ = 0.4; the put's Δ = 0.6 − 1 = **−0.4** ✓. The false limb now is the sign story: a put's delta is NEGATIVE and the put falls as the stock rises. **Partial marking**: three ticks; the lie migrates, so recompute every limb."
+    },
+    {
+      "t": "story",
+      "title": "The worldview under it all",
+      "text": "Why N(·) everywhere? Black-Scholes assumes the stock's LOG-price is driven by normal shocks — so the price itself is [[lognormal]]: floored at zero, unlimited above, right-skewed. A NORMALLY distributed price would allow negative prices — impossible for a limited-liability share.\n\nThat one modelling choice is the exam's closing word on this chapter, asked as a mirrored True/False pair: 'lognormally distributed' states the model; 'normally distributed' is the trap wearing its clothes. The normal distribution lives in the LOG of the price — and in the [[N(d1)]], N(d2) probabilities — never in the price itself.\n\nRe-derive from the words: one adjective flips the key."
+    },
+    {
+      "t": "contrast",
+      "hint": "Black-Scholes' distributional assumption. **Tap the version the model actually uses.**",
+      "a": { "txt": "🪵 the LOG of the price is normal — so the price is lognormal, floored at zero", "ok": true },
+      "b": { "txt": "📊 the price itself is normal — negative prices possible, but rare", "ok": false },
+      "expl": "A share can lose at most everything and gain without bound — that asymmetry IS the [[lognormal]] shape, and a normal price would put real probability on impossible negative values. Log-returns normal, price lognormal: two statements, one model. The papers grade exactly this one adjective."
+    },
+    {
+      "t": "taps",
+      "hint": "Five claims about a Black-Scholes stock price. **Tap every claim the model actually implies.**",
+      "items": [
+        { "txt": "🚫 the price can never go negative", "ok": true },
+        { "txt": "🪵 the LOG of the price is normally distributed", "ok": true },
+        { "txt": "⚖️ the price is symmetric around its mean", "ok": false },
+        { "txt": "🚀 unlimited upside, downside capped at −100%", "ok": true },
+        { "txt": "📊 the price itself is normally distributed", "ok": false }
+      ],
+      "expl": "Lognormal means the log is normal — the PRICE inherits a floor at zero, a right skew, and an open ceiling, so symmetry and price-normality both fail. The two false cards are the exam's mirrored True/False pair in miniature. Adjectives are the whole question."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q12"],
+      "q": "In the Black-Scholes pricing formula, the stock prices are considered to be log-normally distributed.",
+      "ans": true,
+      "expl": "**True** — the model drives the LOG of the price with normal shocks, making the price itself lognormal: floored at zero, right-skewed, unbounded above. That is exactly why a limited-liability share fits the assumption. The normal appears only in the log and in the N(d1)/N(d2) probabilities."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q12"],
+      "q": "In the Black-Scholes pricing formula, the stock prices are considered to be normally distributed.",
+      "ans": false,
+      "expl": "**False** — a normally distributed price would assign real probability to NEGATIVE prices, impossible for a limited-liability share. It is the log-price that is normal; the price is lognormal. One adjective separates this from its true sibling — the 2026 mirror design, one last time."
+    }
+  ]
+}

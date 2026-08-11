@@ -1,0 +1,372 @@
+{
+  "id": "cf-et-capm-sml-apt",
+  "title": "One line prices everything",
+  "sub": "CAPM · SML vs CML slope · β backwards · CAPM price · APT",
+  "marks": "37 marks bank-wide · in all 5 papers",
+  "glyph": "📈",
+  "appearances": 13,
+  "terms": ["CAPM", "beta", "systematic risk", "SML", "market risk premium", "APT"],
+  "gloss": {
+    "CAPM": ["CAPM — Capital Asset Pricing Model: E(r) = r_f + β × (E(r_M) − r_f)", "One line prices every asset: the risk-free base plus beta times the market's premium."],
+    "beta": ["BETA (β) — an asset's exposure to MARKET-wide risk", "β = 1 rides the market exactly; β = 1.5 amplifies it by half; β = 0 earns the risk-free rate."],
+    "systematic risk": ["SYSTEMATIC RISK — market-wide shocks no diversification can remove", "Rate hikes, recessions: they hit every stock at once. The only risk CAPM pays for."],
+    "firm-specific risk": ["FIRM-SPECIFIC RISK — shocks unique to one company", "A factory fire, a failed launch. Diversification washes it out for free, so the market pays nothing for bearing it."],
+    "market risk premium": ["MARKET RISK PREMIUM — E(r_M) − r_f, the market's pay above the risk-free rate", "The price of one unit of beta — and the SLOPE of the SML."],
+    "SML": ["SML — Security Market Line: expected return plotted against BETA", "Intercept r_f, slope = the market risk premium. Every fairly priced asset (or project) sits on it."],
+    "CML": ["CML — Capital Market Line: expected return plotted against STANDARD DEVIATION σ", "Slope = the Sharpe ratio (premium ÷ σ_M); applies to efficient portfolios only — the SML's look-alike."],
+    "required return": ["REQUIRED RETURN — what CAPM says an asset MUST earn for its beta", "It doubles as the discount rate: price today = next year's payoff ÷ (1 + required)."],
+    "APT": ["APT — Arbitrage Pricing Theory: E(r) = r_f + Σ bₖ × RPₖ", "CAPM's logic for ANY list of risk factors: each loading times its own factor premium, summed, plus r_f exactly once."]
+  },
+  "scenarios": {
+    "LINE": "Fresh board: risk-free rate **7%**, expected market return **16%** — so the [[market risk premium]] is **16 − 7 = 9%**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: stock A swings wildly on its own dramas (fires, lawsuits, product flops); stock B calmly rides the whole economy up and down. Which one does the market pay a higher AVERAGE return for holding?",
+      "opts": ["stock A — more risk must mean more reward", "stock B — only risk you CAN'T diversify away gets paid"],
+      "ans": 1,
+      "expl": "Stock B. Hold fifty stocks and A's private dramas cancel out — diversification erases firm-specific wildness for free, so the market refuses to pay for it; only exposure to the economy-wide wave earns a premium. That one idea is this chapter's 37 marks: a single straight line pricing every asset by its un-dodgeable risk."
+    },
+    {
+      "t": "story",
+      "title": "Only the un-dodgeable risk pays",
+      "text": "Hold fifty stocks and the factory fires, scandals and failed launches wash out — [[firm-specific risk]] diversifies away for free. What cannot be dodged is the market itself: recessions and rate shocks hit everything at once — [[systematic risk]]. Markets pay a premium only for risk you CANNOT diversify away.\n\n[[beta]] measures that exposure: how hard an asset rides the market wave. The [[CAPM]] turns it into a price: E(r) = r_f + β × (E(r_M) − r_f) — the risk-free base plus beta times the [[market risk premium]].\n\nDrawn against beta, that is the [[SML]] below: intercept r_f, slope the premium, the market itself sitting at β = 1. Every question in this chapter lives on this one line.",
+      "graph": {
+        "nodes": [
+          { "id": "rf", "x": 0, "y": 3, "h": "β = 0 · earns r_f" },
+          { "id": "M", "x": 3, "y": 1.5, "h": "β = 1 · the market" },
+          { "id": "X", "x": 5, "y": 0.5, "h": "β > 1 · steeper reward" }
+        ],
+        "edges": ["rf-M", "M-X"]
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every shock that is systematic** — no amount of diversification escapes it.",
+      "items": [
+        { "txt": "🏦 the central bank hikes interest rates", "ok": true },
+        { "txt": "🔥 a fire guts one company's main plant", "ok": false },
+        { "txt": "📉 an economy-wide recession sets in", "ok": true },
+        { "txt": "⚖️ the CEO resigns in a scandal", "ok": false },
+        { "txt": "🛢️ a global oil-price shock", "ok": true }
+      ],
+      "expl": "Rate hikes, recessions and oil shocks hit every firm at once — [[systematic risk]], the kind [[beta]] measures and markets pay for. The fire and the scandal are one-company events: fifty-stock diversification averages them to nothing, so they carry no premium. That split IS the first exam statement."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two stocks have the SAME beta; one has triple the firm-specific volatility. **Tap their CAPM expected returns.**",
+      "a": { "txt": "identical — only beta is paid", "ok": true },
+      "b": { "txt": "the volatile one pays more — extra risk, extra reward", "ok": false },
+      "expl": "Equal betas ⇒ equal expected returns, however wild one stock's private swings: [[firm-specific risk]] never enters E(r) = r_f + β × premium because a diversified holder bears none of it. Risk that can be eliminated for free earns nothing — the whole moral of the [[CAPM]]."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q42"],
+      "q": "According to the capital asset pricing model, risk premia will be proportional to exposure to systematic risk and independent of firm-specific risk.",
+      "ans": true,
+      "expl": "**True** — this IS the [[CAPM]]: premium = β × market premium, where β measures [[systematic risk]] exposure, and [[firm-specific risk]] never appears because diversification removes it free of charge. Two firms with equal betas must offer equal expected returns, however wild one's private swings. Un-priced risk earns nothing."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q43"],
+      "q": "The security market line graphs a relationship between the expected rate of return of a project and its beta.",
+      "ans": true,
+      "expl": "**True** — the [[SML]] is exactly expected return plotted against [[beta]]: intercept r_f, slope the [[market risk premium]], and it prices projects as readily as stocks. The look-alike to keep separate is the [[CML]], which plots return against σ and serves efficient portfolios only — that distinction is graded next."
+    },
+    {
+      "t": "story",
+      "title": "Two lines, one impostor",
+      "text": "The exam's favourite ambush in this chapter is a single word: SLOPE. The [[SML]]'s slope is the [[market risk premium]] — E(r_M) − r_f, the pay per unit of beta. Nothing else; no σ anywhere in it.\n\nBut there is a look-alike. The [[CML]] plots return against STANDARD DEVIATION, holds only efficient portfolios, and its slope is the Sharpe ratio: premium ÷ σ_M. Same intercept, different axis, different slope.\n\nSo when a stem hands you σ_M unprompted, it isn't generosity — it is bait to make you divide. The premium-over-σ number is always computable and always the WRONG line's slope. Name the line first; only then compute."
+    },
+    {
+      "t": "worked",
+      "h": "Name that slope",
+      "intro": "Fresh board: r_f = 5%, E(r_M) = 12%, and the stem also offers σ_M = 20%.",
+      "steps": [
+        {
+          "prompt": "The SML's slope = E(r_M) − r_f = —",
+          "opts": ["12 − 5 = 7% (0.07)", "(12 − 5)/20 = 0.35"],
+          "ans": 0,
+          "reveal": "The SML lives on the beta axis: its slope is the market premium, full stop. No σ appears anywhere in it."
+        },
+        {
+          "prompt": "So where does σ_M = 20% belong? The CML's slope = premium ÷ σ_M = —",
+          "opts": ["7/20 = 0.35 — the Sharpe ratio", "20/7 ≈ 2.86"],
+          "ans": 0,
+          "reveal": "The CML plots return against σ, efficient portfolios only. Its slope is the Sharpe ratio — the impostor number."
+        },
+        {
+          "prompt": "An exam sentence now claims 'the slope of the SML is 0.35'. Verdict —",
+          "opts": ["False — 0.35 is the CML's slope; the SML's is 7%", "True — the arithmetic checks out"],
+          "ans": 0,
+          "reveal": "The stem plants σ_M precisely so the wrong division comes out clean. Name WHICH line before dividing anything."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Two lines, six facts. **Sort each fact onto its line.**",
+      "buckets": ["SML", "CML"],
+      "mode": "tap",
+      "items": [
+        { "txt": "horizontal axis: beta", "k": 0 },
+        { "txt": "horizontal axis: standard deviation", "k": 1 },
+        { "txt": "slope = the market risk premium", "k": 0 },
+        { "txt": "slope = the Sharpe ratio", "k": 1 },
+        { "txt": "holds for every asset and project", "k": 0 },
+        { "txt": "holds for efficient portfolios only", "k": 1 }
+      ],
+      "expl": "One intercept (r_f) in common, everything else split: the [[SML]] prices ANY asset by [[beta]] with the premium as its slope; the [[CML]] ranks efficient portfolios by total σ with the Sharpe ratio as its slope. The exam's slope questions live entirely on this sort."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q11"],
+      "q": "The risk-free rate is 3%. The expected market rate of return is 9%, and the standard deviation of the market return is 12%. Then, the slope of the Security Market Line (SML) is 0.5.",
+      "ans": false,
+      "hints": ["Which line's slope uses σ_M?"],
+      "expl": "**False** — the [[SML]]'s slope is the [[market risk premium]]: 9 − 3 = 6% (0.06). The planted σ_M = 12% builds the impostor: (9 − 3)/12 = 0.5 is the [[CML]]'s slope — the Sharpe ratio, a different line on a different axis. σ never enters the SML."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q11"],
+      "q": "The risk-free rate is 2%. The expected market rate of return is 8%, and the standard deviation of the market return is 12%. Then, the slope of the Security Market Line (SML) is 0.5.",
+      "ans": false,
+      "hints": ["Re-derive — don't recall a verdict. Slope of which line?"],
+      "expl": "**False** with new digits: the SML slope is 8 − 2 = 6% (0.06), while (8 − 2)/12 = 0.5 is the [[CML]]'s Sharpe ratio. Both 2026 papers plant the identical 0.5 bait with different rates — the σ_M in the stem is never generosity. Same verdict, but only because the same re-derivation says so."
+    },
+    {
+      "t": "story",
+      "title": "One line, three directions",
+      "text": "The SML is one equation with four slots — r_f, β, the premium, E(r) — and the exam rotates which slot is blank.\n\nForward: given β, read off the [[required return]]: base plus β × premium — beta multiplies the PREMIUM, never the raw market return.\n\nBackward: given the return, β = excess over excess — subtract r_f from BOTH sides before dividing; raw-over-raw smuggles the base into the ratio.\n\nAnd into prices: the required return doubles as the discount rate. A one-year payoff is worth payoff ÷ (1 + required) today; buy at that price and you earn exactly what the beta demands — the CAPM price is the zero-surprise price. Riskier beta, heavier discount, LOWER price tag."
+    },
+    {
+      "t": "worked",
+      "h": "The line, forwards and backwards",
+      "scenario": "LINE",
+      "intro": "One board, both directions. Predict each number.",
+      "steps": [
+        {
+          "prompt": "Forward, β = 1.4: E(r) = 7 + 1.4 × (16 − 7) = —",
+          "opts": ["7 + 12.6 = 19.6%", "7 + 1.4 × 16 = 29.4%"],
+          "ans": 0,
+          "reveal": "Beta multiplies the PREMIUM (9%), never the raw market return — the 29.4% route pays the risk-free base twice."
+        },
+        {
+          "prompt": "A β = 0 asset on this board earns —",
+          "opts": ["7% — the intercept", "0%"],
+          "ans": 0,
+          "reveal": "Zero market exposure earns the risk-free rate: the SML's intercept. Every asset gets the base; beta only prices the extra."
+        },
+        {
+          "prompt": "Backward: a stock offers 19.6%. Its β = —",
+          "opts": ["(19.6 − 7)/(16 − 7) = 12.6/9 = 1.4", "19.6/16 ≈ 1.23"],
+          "ans": 0,
+          "reveal": "Excess over excess. Raw-over-raw (1.23) smuggles the risk-free rate into both sides of the ratio."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Same board (r_f = 7%, E(r_M) = 16%). Compare:",
+      "a": "the CAPM return of a β = 2 asset",
+      "b": "double the market's return",
+      "ans": "<",
+      "expl": "Doubling beta doubles the PREMIUM, not the whole return: 7 + 2 × 9 = 25%, well under 2 × 16 = 32%. The risk-free 7% is earned once at any beta — which is exactly why beta must never multiply the raw market return."
+    },
+    {
+      "t": "build",
+      "hint": "The backward move, once and for all. **Build the beta ratio.**",
+      "pre": "β =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["E(r) − r_f", "E(r_M) − r_f", "E(r)", "E(r_M)"],
+      "ans": ["E(r) − r_f", "E(r_M) − r_f"],
+      "render": "text",
+      "expl": "The stock's premium over the market's premium — excess over excess. Raw-over-raw (E(r) ÷ E(r_M)) is the planted slip: it smuggles r_f into both the top and the bottom, and the ratio stops being beta."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q60"],
+      "q": "Suppose the risk-free rate of return is 2% and the expected market return is 10%. If the beta of an asset X is 1.5, then according to CAPM, what is the expected rate of return on asset X?",
+      "opts": ["8%", "10%", "14%", "18%"],
+      "ans": 2,
+      "hints": ["Premium first: 10 − 2. Then base + β × premium."],
+      "expl": "E = 2 + 1.5 × (10 − 2) = 2 + 12 = **14%**. **8%** is the bare premium with no base and no beta; **10%** is the market itself — right only at β = 1; the raw-return slip 2 + 1.5 × 10 = 17% overshoots toward **18%** — beta multiplies the premium, never the whole market return."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q14"],
+      "q": "The expected return on the market portfolio is 8% and the risk-free rate is 4%. A security has an expected rate of return of 10%. According to CAPM, what is the beta of this security?",
+      "opts": ["0.75", "1.00", "1.50", "2.00"],
+      "ans": 2,
+      "hints": ["Excess over excess: (10 − 4) against (8 − 4)."],
+      "expl": "β = (10 − 4)/(8 − 4) = 6/4 = **1.50** — the security's premium is 1.5 times the market's, so its systematic risk must be too (check: 4 + 1.5 × 4 = 10 ✓). Raw-over-raw 10/8 = 1.25 isn't even offered — the exam expects the excess ratio. **1.00** would earn exactly the market's 8%; **2.00** would demand 12%."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q14"],
+      "q": "The expected return on the market portfolio is 10% and the risk-free rate is 5%. A security has an expected rate of return of 12.5%. According to CAPM, what is the beta of this security?",
+      "opts": ["0.75", "1.00", "1.50", "2.00"],
+      "ans": 2,
+      "hints": ["Subtract r_f from BOTH returns before dividing."],
+      "expl": "Same recipe, new digits: β = (12.5 − 5)/(10 − 5) = 7.5/5 = **1.50** (check: 5 + 1.5 × 5 = 12.5 ✓). The raw ratio 12.5/10 = 1.25 again fails — excess over excess, always. Above-market return ⇒ β > 1, which alone rules out **0.75** and **1.00**."
+    },
+    {
+      "t": "worked",
+      "h": "From line to price tag",
+      "scenario": "LINE",
+      "intro": "A project on this board pays **₹6,960** in one year, with **β = 1**. Price it.",
+      "steps": [
+        {
+          "prompt": "CAPM's required return for β = 1 is —",
+          "opts": ["16% — beta 1 earns the market return", "7% — the base"],
+          "ans": 0,
+          "reveal": "β = 1 sits exactly at the market point of the SML: 7 + 1 × 9 = 16%."
+        },
+        {
+          "prompt": "So its price today = 6,960 ÷ 1.16 = —",
+          "opts": ["₹6,000", "6,960 × 1.16 ≈ ₹8,074"],
+          "ans": 0,
+          "reveal": "Price = payoff discounted at the REQUIRED return: buy at 6,000, earn exactly 16%. Multiplying goes the wrong way in time."
+        },
+        {
+          "prompt": "If β were 1.4 instead (required 19.6%), the price would land —",
+          "opts": ["below ₹6,000 — riskier payoffs are worth less today", "above ₹6,000 — more risk should cost more"],
+          "ans": 0,
+          "reveal": "Higher beta ⇒ higher required return ⇒ heavier discount. Risk shows up as a LOWER price tag, never a higher one."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "That same ₹6,960 one-year payoff. Compare its price when —",
+      "a": "discounted at the risk-free 7% (as if β = 0)",
+      "b": "discounted at the required 16% (β = 1)",
+      "ans": ">",
+      "expl": "6,960/1.07 ≈ ₹6,505 versus ₹6,000 — discounting a risky payoff at the risk-free rate OVERPRICES it by the whole risk penalty. That r_f-discounted number is the classic slip on the exam's price questions; the discount rate must be the beta's required return."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q36"],
+      "q": "A project is expected to have a payoff of ₹4,000 in one year. The beta for the project is 1.5. If the risk-free rate is 4% and the expected market return is 8%, what should be the price (in ₹) for the project according to CAPM? (Round off to the nearest integer)",
+      "ans": 3636,
+      "range": [3630, 3640],
+      "unit": "₹",
+      "hints": ["Required return first: 4 + 1.5 × (8 − 4).", "Then price = 4,000 ÷ (1 + required)."],
+      "expl": "Required = 4 + 1.5 × 4 = 10%, so price = 4,000/1.10 = **₹3,636** — buying there earns exactly the 10% the beta demands. The classic slips all miss the accepted 3630–3640 band: discounting at r_f gives 3,846, at the market's 8% gives 3,704, and the raw-return route (4 + 1.5 × 8 = 16%) gives 3,448. Beta multiplies the premium; the required return does the discounting."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q36"],
+      "q": "A project is expected to have a payoff of ₹5,000 in one year. The beta for the project is 1.5. If the risk-free rate is 4% and the expected market return is 10%, what should be the price (in ₹) for the project according to CAPM? (Round off to the nearest integer)",
+      "ans": 4425,
+      "range": [4420, 4430],
+      "unit": "₹",
+      "hints": ["Premium is 10 − 4 = 6 this time — required = 4 + 1.5 × 6."],
+      "expl": "Required = 4 + 1.5 × 6 = 13%, so price = 5,000/1.13 = **₹4,425** (check: 4,425 × 1.13 ≈ 5,000). Same recipe as the AN paper, new digits — and the same slips miss the 4420–4430 band: r_f-discounting gives 4,808, the market's 10% gives 4,545, and the raw-return route (4 + 1.5 × 10 = 19%) gives 4,202. β = 1.5 > 1 must price BELOW the market-risk value."
+    },
+    {
+      "t": "story",
+      "title": "Any risk with a price tag",
+      "text": "CAPM prices one risk: the market. [[APT]] runs the identical logic for ANY list of risks — a weather index, a commodity index, freight, oil. Each factor gets a loading (the asset's beta on that factor) and a factor premium (the market's pay for one unit of it).\n\nThe recipe never changes: E(r) = r_f + Σ loading × its own premium. Add the risk-free base exactly once; keep each loading glued to its own factor; and read the stem's nouns with care — a stated 'risk premium' is used as given, while a stated 'expected return' must first shed r_f.\n\nWith one broad-index factor, APT looks exactly like the [[SML]]. That is the point: same line, generalised."
+    },
+    {
+      "t": "worked",
+      "h": "Two factors, one sum",
+      "intro": "Fresh asset: r_f = 3%; monsoon-index loading **0.9**, factor premium **5%**; freight-index loading **1.4**, premium **7%**.",
+      "steps": [
+        {
+          "prompt": "Monsoon's contribution: 0.9 × 5% = —",
+          "opts": ["4.5%", "5.9%"],
+          "ans": 0,
+          "reveal": "Loading × its own premium. Adding them (0.9 + 5) is the additive slip — the loading scales, it never adds."
+        },
+        {
+          "prompt": "Freight adds 1.4 × 7% = 9.8%. Total E(r) = —",
+          "opts": ["3 + 4.5 + 9.8 = 17.3%", "4.5 + 9.8 = 14.3%"],
+          "ans": 0,
+          "reveal": "The risk-free base is added exactly once, up front. 14.3% is the forgot-the-base slip — this family's favourite."
+        },
+        {
+          "prompt": "The 5% and 7% were stated AS premia. Before using them, you —",
+          "opts": ["use them as given — never subtract r_f again", "subtract 3% from each first"],
+          "ans": 0,
+          "reveal": "A premium is already the excess over r_f. Subtract again and every factor gets undercounted."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "The stem hands you a number. **Use it as given, or subtract r_f first?**",
+      "buckets": ["already a premium — use as given", "a raw return — subtract r_f first"],
+      "mode": "tap",
+      "items": [
+        { "txt": "\"risk premium on the index fund is 4%\"", "k": 0 },
+        { "txt": "\"the expected return on the market portfolio is 8%\"", "k": 1 },
+        { "txt": "\"market risk premium is 6%\"", "k": 0 },
+        { "txt": "\"the expected market rate of return is 9%\"", "k": 1 },
+        { "txt": "\"risk premium on the commodity index is 6%\"", "k": 0 }
+      ],
+      "expl": "The word 'premium' means the r_f subtraction is already done — multiply by the loading and move on; 'expected return' means you subtract r_f once first. Misread one way and you subtract twice; the other way and beta multiplies a raw return. This single reading decides every question in the family."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q21"],
+      "q": "Consider a stock whose return over the next year is sensitive to one factor — the return on an index fund (r_m). The sensitivity of the stock return to the index fund is 1.3. If the risk-free interest rate is 4% and the risk premium on the index fund is 4%, what is the expected return on the stock over the next year, according to the Arbitrage Pricing Theory?",
+      "opts": ["5.2%", "2.6%", "9.2%", "1.2%"],
+      "ans": 2,
+      "hints": ["The 4% premium is already a premium — loading × premium, plus the base."],
+      "expl": "E = 4 + 1.3 × 4 = 4 + 5.2 = **9.2%** — the 4% is stated as a premium, so it multiplies as given. **5.2%** is loading × premium with the risk-free base forgotten — this family's classic slip. Sanity: a loading above 1 must beat the index's own 8% (= 4 + 4), and 9.2% does."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q21"],
+      "q": "Consider a stock whose return over the next year is sensitive to one factor — the return on an index fund (r_m). The sensitivity of the stock return to the index fund is 1.2. If the risk-free interest rate is 5% and the risk premium on the index fund is 3%, what is the expected return on the stock over the next year, according to the Arbitrage Pricing Theory?",
+      "opts": ["5.0%", "2.6%", "8.6%", "3.6%"],
+      "ans": 2,
+      "hints": ["Base + loading × premium — nothing gets subtracted."],
+      "expl": "E = 5 + 1.2 × 3 = 5 + 3.6 = **8.6%**. **3.6%** forgets the base; **5.0%** is the base alone — a β = 0 answer for a stock with positive factor risk. One-factor APT with an index factor is the SML wearing a different name: same machine, new digits."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q26"],
+      "q": "Consider an asset whose return over the next year is sensitive to two factors — the return on a weather index (r_w) and the return on a commodity index (r_c). The sensitivity of the asset return to the weather index is 1.2 and to the commodity index is 1.6. If the risk-free interest rate is 4%, the risk premium on the weather index is 4%, and the risk premium on the commodity index is 6%, what is the expected return on the asset over the next year, according to the Arbitrage Pricing Theory?",
+      "opts": ["7.2%", "9.5%", "12.4%", "18.4%"],
+      "ans": 3,
+      "hints": ["Each loading × its own premium, both added, base added once."],
+      "expl": "E = 4 + 1.2 × 4 + 1.6 × 6 = 4 + 4.8 + 9.6 = **18.4%** — each loading times ITS OWN premium, summed, with r_f added exactly once. **7.2%** is a fragment (1.2 × 6 — one loading on the wrong premium). Both premia are stated as premia, so nothing sheds r_f again."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q26"],
+      "q": "Consider an asset whose return over the next year is sensitive to two factors — the return on a weather index (r_w) and the return on a commodity index (r_c). The sensitivity of the asset return to the weather index is 1.1 and to the commodity index is 1.8. If the risk-free interest rate is 4%, the risk premium on the weather index is 3%, and the risk premium on the commodity index is 6%, what is the expected return on the asset over the next year, according to the Arbitrage Pricing Theory?",
+      "opts": ["7.2%", "9.5%", "12.4%", "18.1%"],
+      "ans": 3,
+      "hints": ["Keep each beta glued to its own factor: 1.1 with 3%, 1.8 with 6%."],
+      "expl": "E = 4 + 1.1 × 3 + 1.8 × 6 = 4 + 3.3 + 10.8 = **18.1%**. Swapping the loadings gives 4 + 1.8 × 3 + 1.1 × 6 = 16.0% — a real slip this option list happens not to carry; **7.2%** is the fragment 1.8 × 4. Same recipe as the AN paper, new digits — the plug-in check takes ten seconds.",
+      "why": {
+        "q": "Why must each beta stay glued to its own factor?",
+        "opts": [
+          "swapped loadings price a DIFFERENT asset — here they'd give 16.0%, not 18.1%",
+          "the bigger beta always belongs with the bigger premium"
+        ],
+        "ans": 0,
+        "txt": "Exactly — the loadings are measured against specific factors; re-pairing them changes the asset. Multiply each pair out and the sum self-checks."
+      }
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "id": "dl-q2-conv-layer",
+  "title": "One filter, a thousand positions",
+  "sub": "output shapes · param counting · pooling · the stack",
+  "marks": "up to 11 marks/sitting · all 5 papers",
+  "glyph": "⊞",
+  "appearances": 16,
+  "terms": ["filter", "stride", "padding", "feature map", "weight sharing", "max-pooling", "depth", "feature map volume"],
+  "gloss": {
+    "filter": ["FILTER (kernel) — a small block of weights, k×k in space but ALWAYS full input depth", "A tiny stamp of numbers slid across the image; a 2×2 filter on RGB is really 2×2×3."],
+    "stride": ["STRIDE (S) — how many pixels the filter jumps between placements", "Stride 1 = shuffle along; stride 2 = skip every other spot. Changes output size only."],
+    "padding": ["PADDING (P) — zeros glued around the border of the input", "Lets the filter sit on edge pixels. Changes output size, never the weights."],
+    "feature map": ["FEATURE MAP — the 2-D grid of outputs ONE filter produces", "Each filter paints one map; stack the maps and you get the output depth."],
+    "weight sharing": ["WEIGHT SHARING — the SAME filter weights are reused at every position", "Slide it 10 times or 10,000 times — still the same handful of numbers to learn."],
+    "max-pooling": ["MAX-POOLING — keep the biggest value in each window; a fixed rule, nothing learnable", "Shrinks W and H, keeps depth, has 0 parameters."],
+    "depth": ["DEPTH (channels, C) — the third dimension of a tensor: R-G-B = 3, or one per filter", "A 60×60×32 tensor is 32 stacked 60×60 sheets."],
+    "feature map volume": ["FEATURE-MAP VOLUME — W × H × D, the total count of values in a tensor", "Just multiply the three sides."],
+    "parameters": ["PARAMETERS — the learnable numbers (weights) that gradient descent tunes", "What training changes. Window sizes and activations are NOT parameters."],
+    "FC layer": ["FULLY-CONNECTED (FC) LAYER — every input wired to every neuron", "From Quiz-1: n inputs × m neurons = n·m weights. Count the wires."],
+    "flatten": ["FLATTEN — unroll a W×H×D block into one long column of numbers", "A 10×10×3 image becomes a 300-number list."]
+  },
+  "scenarios": {
+    "TENX": "A **10×10** image with **3** channels (R-G-B) is processed by ONE of: • FC layer with **2** neurons (input flattened first) • CONV layer with **three 2×2 filters**, stride **2**, no padding.",
+    "CONV64": "The input volume to a conv layer has shape **64 × 64 × 8**, where 8 is the depth (channels). The layer has **16** kernels of spatial extent **5 × 5**, stride **1**, padding **2**. Ignore biases.",
+    "STACK": "Sep-2024 stack — a **128×128×3** RGB image flows through: ConvLayer1 (**9×9**, **32** filters) → PoolLayer1 (**2×2**, stride 2) → ConvLayer2 (**5×5**, **64** filters) → PoolLayer2 (**2×2**, stride 2) → FC (**3** neurons). Conv stride **1**, no padding, **no biases** in any layer. Feature-map volume = W × H × D."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The 600-weight bill",
+      "text": "A **10×10** photo with 3 colour sheets — R, G, B. Now [[flatten]] it: you hold 300 numbers. Wire those into an [[FC layer]] with just 2 neurons — Quiz-1 counting — and the bill is already **600 weights**; a real photo would cost millions.\n\nBut an eye, an edge, a whisker — image patterns are LOCAL. So CNNs swap the wire-everything layer for a [[filter]]: a tiny window of weights, small in width and height but always spanning the full [[depth]], slid across the whole image.\n\nThis chapter is one skill — tracking shapes and counting weights as images flow through such layers. All five papers pay for it."
+    },
+    {
+      "t": "worked",
+      "h": "Count it the Quiz-1 way",
+      "intro": "An **8×8** RGB toy image (8×8×3) meets an [[FC layer]] with **4** neurons. Count the bill:",
+      "steps": [
+        {
+          "prompt": "First, [[flatten]] — how many input numbers?",
+          "opts": ["8 × 8 × 3 = 192", "8 × 8 = 64"],
+          "ans": 0,
+          "reveal": "All three colour sheets flatten in — 192 numbers."
+        },
+        {
+          "prompt": "FC weights: every input wired to every neuron —",
+          "opts": ["192 × 4 = 768", "192 + 4 = 196"],
+          "ans": 0,
+          "reveal": "Multiply, never add — 768 weights for four neurons, and the bill grows with image size."
+        },
+        {
+          "prompt": "Instead: ONE 3×3 [[filter]] slid over the same image. Its weight count:",
+          "opts": ["3 × 3 × 3 = 27 — full depth", "3 × 3 = 9"],
+          "ans": 0,
+          "reveal": "A filter is small in W and H but ALWAYS spans the full depth. 27 numbers, whatever the image size."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "A 4×4 [[filter]] sits on a 32-channel feature map. **Tap its true weight count.**",
+      "a": { "txt": "4 × 4 = 16", "ok": false },
+      "b": { "txt": "4 × 4 × 32 = 512", "ok": true },
+      "expl": "Full depth, always: 4 × 4 × 32 = 512. Treating the filter as flat (16) shrinks the count 32-fold — the single most common param-count slip on real papers."
+    },
+    {
+      "t": "taps",
+      "hint": "Stem: 'three 2×2 filters, RGB input, stride 2, no padding.' **Tap everything that enters the parameter count.**",
+      "items": [
+        { "txt": "📐 filter size 2×2", "ok": true },
+        { "txt": "🌈 input depth 3 (R-G-B)", "ok": true },
+        { "txt": "🔢 filter count 3", "ok": true },
+        { "txt": "👣 stride 2", "ok": false },
+        { "txt": "🧱 the padding setting", "ok": false },
+        { "txt": "➕ one bias per filter", "ok": false }
+      ],
+      "expl": "Params = 2·2·3·3 = 36 — kernel, depth, filter count, nothing else. Stride and padding only move the output size. And biases were never granted by this stem — count only what the stem names, because reading that convention is itself worth a mark on the real paper."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q82"],
+      "scenario": "TENX",
+      "q": "Which architecture has fewer [[parameters]] (CONV or FC)?",
+      "opts": ["CONV Layer", "FC"],
+      "ans": 0,
+      "expl": "FC: 300 × 2 = 600 weights; CONV: three 2×2×3 filters = 36. Locality plus [[weight sharing]] make CONV ~17× cheaper — and its count would not grow at all on a 1000×1000 image."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Sep"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q83"],
+      "scenario": "TENX",
+      "q": "What is the difference in the number of trainable [[parameters]] between these two architectures?",
+      "ans": 564,
+      "hints": ["**Weights only** — the stem never mentions biases", "FC = 600, CONV = 36"],
+      "expl": "Weights only — this stem never grants biases: 600 − 36 = **564**. With biases you get 602 − 39 = 563 and lose the mark. Reading the bias convention IS the skill."
+    },
+    {
+      "t": "story",
+      "title": "Two formulas, never one",
+      "text": "Every conv question runs one of two machines — and only one.\n\nMachine 1, output size: $(W-F+2P)/S+1$. Where can the filter sit as it slides? [[stride]] and [[padding]] live here, and ONLY here.\n\nMachine 2, parameter count: $k \\times k \\times C_{in} \\times C_{out}$. How many numbers must be learned? [[weight sharing]] means the SAME filter is reused at every position — so stride, padding and image size appear NOWHERE in it.\n\nJan-2026 pays 3 marks for a question whose entire answer is knowing which machine to ignore. Keep them in separate pockets."
+    },
+    {
+      "t": "worked",
+      "h": "The two machines, side by side",
+      "intro": "A **30×30×8** tensor meets **16** filters of size **3×3**. Run both machines:",
+      "steps": [
+        {
+          "prompt": "Stride 1, no padding — output width?",
+          "opts": ["(30 − 3)/1 + 1 = 28", "30 − 3 = 27"],
+          "ans": 0,
+          "reveal": "Slide, count the fits, add 1 for the starting spot: 28."
+        },
+        {
+          "prompt": "Now add padding P = 1. Output width becomes —",
+          "opts": ["(30 − 3 + 2)/1 + 1 = 30", "still 28"],
+          "ans": 0,
+          "reveal": "+2P inside the bracket: padding grows the canvas, size comes back to 30."
+        },
+        {
+          "prompt": "Output depth?",
+          "opts": ["16 — one map per filter", "8 — same as the input"],
+          "ans": 0,
+          "reveal": "Each filter paints ONE feature map; stack 16 of them. The input depth 8 was eaten inside each filter."
+        },
+        {
+          "prompt": "Params: 3 × 3 × 8 × 16 = 1152. Change stride to 2 — params now?",
+          "opts": ["1152 — unchanged", "576 — half the positions"],
+          "ans": 0,
+          "reveal": "Weight sharing: fewer stops, same filter. Stride never touches the count."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "**Sort each ingredient into the formula that owns it.**",
+      "buckets": ["output size (W−F+2P)/S+1", "params k·k·C_in·C_out", "both"],
+      "items": [
+        { "txt": "👣 stride S", "k": 0 },
+        { "txt": "🧱 padding P", "k": 0 },
+        { "txt": "🖼️ image width W", "k": 0 },
+        { "txt": "🌈 input depth C_in", "k": 1 },
+        { "txt": "🔢 number of filters C_out", "k": 1 },
+        { "txt": "📐 kernel size k", "k": 2 }
+      ],
+      "expl": "Stride, padding, image size — shape machine only; depth and filter count — weight machine only. Kernel size is the lone double agent. Jan-2026 pays 3 marks for knowing padding changes nothing."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q237"],
+      "scenario": "CONV64",
+      "q": "Which of these is the shape of the output volume after the convolution operation?",
+      "opts": ["64 × 64 × 16", "62 × 62 × 16", "64 × 64 × 8", "32 × 32 × 8", "32 × 32 × 16"],
+      "ans": 0,
+      "expl": "(64 − 5 + 4)/1 + 1 = 64, and depth = filter count = 16. With stride 1, P = (F−1)/2 = 2 is 'same' padding — size preserved. 64 × 64 × **8** is the trap: input depth never survives to the output."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q238"],
+      "scenario": "CONV64",
+      "q": "Find the total number of [[parameters]] associated with the convolutional layer.",
+      "ans": 3200,
+      "hints": ["The **other machine** — stride and padding stay outside"],
+      "expl": "Weight machine: 5 × 5 × 8 × 16 = **3200**. 400 forgot the input depth 8; 3216 added forbidden biases; multiplying by the 64×64 positions counts FLOPs, not weights."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q239"],
+      "scenario": "CONV64",
+      "q": "If the input volume were **128 × 128 × 8** instead, would the number of parameters of the conv layer change?",
+      "opts": ["Yes, it will double.", "Yes, it will halve.", "Yes, it will quadrapule.", "No, it will remain the same."],
+      "ans": 3,
+      "expl": "W and H appear nowhere in k·k·C_in·C_out — still 5 × 5 × 8 × 16 = 3200. 'Quadruple' is the FLOPs story: 4× the output positions, same shared weights."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q84"],
+      "scenario": "TENX",
+      "q": "Which of the following statements is/are true about a CONV layer? (select all)",
+      "opts": [
+        "The total number of parameters depends on the depth of the input.",
+        "The total number of parameters depends on the padding.",
+        "The total number of parameters depends on the number of filters (kernel).",
+        "The total number of parameters depends on the stride."
+      ],
+      "ans": [0, 2],
+      "expl": "Params = k·k·C_in·C_out — input depth and filter count are inside; stride and padding never are. **Partial marking**: an extra wrong tick costs — never spray."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q77"],
+      "q": "Which of the following statements are true about a Convolutional (CONV) layer? (select all)",
+      "opts": [
+        "The number of parameters depends on the depth of the input.",
+        "The number of filters determines the number of output channels.",
+        "The total number of parameters depends on the stride.",
+        "The total number of parameters depends on the padding."
+      ],
+      "ans": [0, 1],
+      "expl": "Same pair as before, plus a shape fact: each filter paints one [[feature map]], so filter count = output channels. Stride and padding still touch only the output size. **Partial marking** — tick exactly two."
+    },
+    {
+      "t": "compare",
+      "q": "Two conv layers on the same **64-channel** input, both **3×3** with **128** filters — layer A uses stride 1, layer B uses stride 2. Parameter counts:",
+      "a": "layer A params",
+      "b": "layer B params",
+      "ans": "=",
+      "expl": "Both are 3 · 3 · 64 · 128 = 73,728. Layer B just visits fewer positions with the SAME filter — [[weight sharing]] again. Jan-2026 asks exactly this with padding instead of stride."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q7"],
+      "q": "A **224×224×3** image feeds two separate, parallel conv layers $C_1$ and $C_2$, both with **64** filters, kernel **5×5**, stride **1**, no bias. $C_1$ uses padding **0**; $C_2$ uses padding **2**. Calculate the difference in total learnable [[parameters]] between $C_1$ and $C_2$.",
+      "ans": 0,
+      "hints": ["Which machine sees **padding**?", "params = k·k·C_in·C_out for both layers"],
+      "expl": "Both layers count 5 × 5 × 3 × 64 = 4800, so the difference is **0**. Output sizes differ (220 vs 224) — that's the shape machine, worth zero weights here. Padding is not learnable.",
+      "why": {
+        "q": "Quick why-check — the difference is 0 because:",
+        "opts": ["padding never enters the weight count", "both outputs have the same size"],
+        "ans": 0,
+        "txt": "right — padding pads the input; the filter is untouched, 5·5·3·64 = 4800 each."
+      }
+    },
+    {
+      "t": "story",
+      "title": "The layer with nothing to learn",
+      "text": "Between conv layers, papers slide in a [[max-pooling]] layer: a 2×2 window that keeps the biggest value in each patch and discards the rest.\n\nHere is what students refuse to believe: taking a max is a FIXED rule. No weights, no biases, nothing for gradient descent to tune — **0 parameters**, whatever F, S and P the stem waves at you. And the window works on each channel separately, so [[depth]] passes through untouched: W and H halve, D survives, and the [[feature map volume]] — W × H × D, the total count of values — drops to a quarter.\n\nTwo sittings pay a full mark for typing a single 0. Let's earn both."
+    },
+    {
+      "t": "worked",
+      "h": "The pool machine",
+      "intro": "A **44×44×16** tensor hits a **2×2** [[max-pooling]] layer, stride **2**, no padding. Trace it:",
+      "steps": [
+        {
+          "prompt": "Output width — same shape formula:",
+          "opts": ["(44 − 2)/2 + 1 = 22", "44 − 2 = 42"],
+          "ans": 0,
+          "reveal": "Pooling reuses the output-size formula; a 2×2 stride-2 window simply halves: 22."
+        },
+        {
+          "prompt": "Output depth?",
+          "opts": ["16 — pooled channel by channel", "8 — pooling halves everything"],
+          "ans": 0,
+          "reveal": "The window slides WITHIN each sheet — all 16 sheets survive."
+        },
+        {
+          "prompt": "Learnable parameters in this pool layer?",
+          "opts": ["0 — max is a fixed rule", "4 — the 2×2 window weights"],
+          "ans": 0,
+          "reveal": "The window size is a design choice, not weights. Nothing to train."
+        },
+        {
+          "prompt": "Volume in: 44·44·16 = 30,976. Volume out?",
+          "opts": ["22·22·16 = 7,744 — exactly ÷4", "15,488 — ÷2"],
+          "ans": 0,
+          "reveal": "3 of every 4 spatial values are discarded: volume ÷4, depth intact."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "A 50×50×32 tensor exits a 2×2 stride-2 max-pool. **Tap the true output.**",
+      "a": { "txt": "25 × 25 × 32 (volume 20,000)", "ok": true },
+      "b": { "txt": "25 × 25 × 16 (volume 10,000)", "ok": false },
+      "expl": "Pooling works channel by channel — depth 32 survives: 25 × 25 × 32, volume 80,000 ÷ 4 = 20,000. Halving the depth to 16 is the exam's favourite planted answer."
+    },
+    {
+      "t": "classify",
+      "hint": "**Sort: does this layer have anything to learn?**",
+      "buckets": ["has learnable parameters", "zero parameters"],
+      "items": [
+        { "txt": "conv layer, 5×5, 64 filters", "k": 0 },
+        { "txt": "max-pool 2×2, stride 2", "k": 1 },
+        { "txt": "FC layer, 10 neurons", "k": 0 },
+        { "txt": "ReLU activation", "k": 1 },
+        { "txt": "average-pool 3×3", "k": 1 },
+        { "txt": "flatten / reshape", "k": 1 }
+      ],
+      "expl": "Conv and FC layers carry weights; pooling, ReLU and flatten apply fixed rules — nothing for gradient descent to tune. Two sittings pay a full mark for typing a single 0."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q89"],
+      "q": "Layer (3.1) of the network is a Maxpooling layer with **F = 3, S = 1, P = 1**. What is the total number of [[parameters]] in this layer?",
+      "ans": 0,
+      "expl": "Max is a fixed rule — nothing to learn, so **0**, whatever F, S and P say. Those numbers are bait for the shape formula; here they are worth nothing."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Sep"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q91"],
+      "q": "ConvLayer2 outputs a **56×56×64** volume. PoolLayer2 is **2×2** [[max-pooling]] with stride **2**, no padding. What is the [[feature map volume]] after applying PoolLayer2?",
+      "ans": 50176,
+      "expl": "A 2×2 stride-2 pool halves each side and keeps depth: 28 × 28 × 64 = **50,176**. Dropping the depth gives the planted 784 (28 × 28)."
+    },
+    {
+      "t": "story",
+      "title": "Walk the stack",
+      "text": "Sep-2024 spent **seven straight questions** on one architecture: image → conv → pool → conv → pool → FC, asking for the shape or the count at every stage. Every classic slip is a planted key: skip the pool (861,184), halve the depth (57,600), sneak in biases (7,808).\n\nThe recipe never changes — walk the stack one row at a time, with the right machine at each layer. Read the pipeline, fill the table once slowly, then we run the whole Sep-2024 stack against the clock."
+    },
+    {
+      "t": "tablefill",
+      "hint": "The Sep-2024 stack, drawn above. **Fill the three missing cells.** Convs: stride 1, no padding.",
+      "graph": {
+        "nodes": [
+          { "id": "IMG", "x": 0, "y": 0, "h": "128×128×3" },
+          { "id": "C1", "x": 1, "y": 0, "h": "9×9 ×32" },
+          { "id": "P1", "x": 2, "y": 0, "h": "2×2 s2" },
+          { "id": "C2", "x": 3, "y": 0, "h": "5×5 ×64" },
+          { "id": "P2", "x": 4, "y": 0, "h": "2×2 s2" },
+          { "id": "FC", "x": 5, "y": 0, "h": "3 neurons" }
+        ],
+        "edges": ["IMG>C1", "C1>P1", "P1>C2", "C2>P2", "P2>FC"]
+      },
+      "cols": ["layer", "W = H", "depth"],
+      "rows": [
+        ["input", "128", "3"],
+        ["ConvLayer1 9×9, 32f", "120", { "ans": 32 }],
+        ["PoolLayer1 2×2 s2", { "ans": 60 }, "32"],
+        ["ConvLayer2 5×5, 64f", { "ans": 56 }, "64"],
+        ["PoolLayer2 2×2 s2", "28", "64"]
+      ],
+      "bank": ["32", "60", "56", "119", "16", "64"],
+      "expl": "Conv with stride 1: (W − F) + 1, so 128→120 and 60→56; pooling halves W and keeps depth; a conv's output depth = its own filter count. 119 forgets the +1; 16 halves depth in the pool — both are planted keys."
+    },
+    {
+      "t": "worked",
+      "h": "One full lap, fresh numbers",
+      "intro": "Image **64×64×3** → Conv (**5×5**, **8** filters, stride 1, no padding) → Pool (**2×2**, stride 2). No biases anywhere.",
+      "steps": [
+        {
+          "prompt": "Conv output shape?",
+          "opts": ["60 × 60 × 8", "60 × 60 × 3"],
+          "ans": 0,
+          "reveal": "(64 − 5) + 1 = 60; depth = filter count = 8."
+        },
+        {
+          "prompt": "Conv params?",
+          "opts": ["5·5·3·8 = 600", "5·5·8 = 200"],
+          "ans": 0,
+          "reveal": "Weight machine: kernel × input depth × filters = 600. Never skip C_in."
+        },
+        {
+          "prompt": "After the pool — shape and volume?",
+          "opts": ["30×30×8 → volume 7,200", "30×30×4 → volume 3,600"],
+          "ans": 0,
+          "reveal": "Halve W and H, keep depth: 30·30·8 = 7,200. Pool params: 0, as always."
+        }
+      ]
+    },
+    { "t": "speedintro" },
+    {
+      "t": "numeric",
+      "badges": ["2024-Sep"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q85"],
+      "scenario": "STACK",
+      "q": "What is the [[feature map volume]] after applying ConvLayer1 on the given input image?",
+      "ans": 460800,
+      "speed": true,
+      "expl": "(128 − 9)/1 + 1 = 120, depth = 32 filters: 120 × 120 × 32 = **460,800**. 524,288 assumed 'same' padding; multiplying by 3 double-counts the RGB already eaten inside each filter."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Sep"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q86"],
+      "scenario": "STACK",
+      "q": "What is the total number of [[parameters]] in ConvLayer1?",
+      "ans": 7776,
+      "speed": true,
+      "expl": "Weight machine: 9 × 9 × 3 × 32 = **7776** — no biases, the stem forbids them. 2592 forgot depth 3; 7808 added biases; the 128×128 image size never enters."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Sep"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q87"],
+      "scenario": "STACK",
+      "q": "What is the [[feature map volume]] after applying PoolLayer1 to the output of ConvLayer1?",
+      "ans": 115200,
+      "speed": true,
+      "expl": "120/2 = 60, depth survives: 60 × 60 × 32 = **115,200** — exactly 460,800 ÷ 4. Halving the depth too (60×60×16 = 57,600) is the planted slip."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Sep"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q88"],
+      "scenario": "STACK",
+      "q": "What is the number of [[parameters]] in PoolLayer1?",
+      "ans": 0,
+      "speed": true,
+      "expl": "A fixed max rule — **0**. The 2×2 window is a design choice, not four weights; 115,200 counts activations, not parameters."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Sep"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q89"],
+      "scenario": "STACK",
+      "q": "What is the [[feature map volume]] after applying ConvLayer2 on the output of PoolLayer1?",
+      "ans": 200704,
+      "speed": true,
+      "expl": "Pool FIRST, then conv: (60 − 5) + 1 = 56, depth = 64 filters: 56 × 56 × 64 = **200,704**. Feeding it the unpooled 120×120 tensor gives the planted 861,184."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Sep"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q90"],
+      "scenario": "STACK",
+      "q": "What is the number of [[parameters]] in ConvLayer2?",
+      "ans": 51200,
+      "speed": true,
+      "expl": "D_in = 32 — what arrives from PoolLayer1, never the image's 3: 5 × 5 × 32 × 64 = **51,200**. 4800 reused the RGB depth; 51,264 added forbidden biases."
+    }
+  ]
+}

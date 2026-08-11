@@ -1,0 +1,279 @@
+{
+  "id": "st-et-web-atg-component-expressions",
+  "title": "Clicks, redirects, and bracket traps",
+  "sub": "ATG transition types · the asked-about hop · component expressions",
+  "marks": "50 marks over 5 papers · 10 marks in every sitting",
+  "glyph": "🕸️",
+  "appearances": 10,
+  "terms": ["ATG", "simple link", "form link", "redirect", "operational", "servlet", "atomic section", "component expression"],
+  "gloss": {
+    "ATG": ["ATG — APPLICATION TRANSITION GRAPH: pages are nodes, hops between pages are typed edges", "A map of a web app: every page is a dot, every way of moving between pages is an arrow."],
+    "simple link": ["SIMPLE LINK TRANSITION — the user clicks a plain hyperlink; no data is carried", "A bare click on an underlined link inside the page."],
+    "form link": ["FORM LINK TRANSITION — the user SUBMITS a form; the request carries the form's data", "Fill the boxes, press Submit — the typed data travels with the hop."],
+    "redirect": ["REDIRECT TRANSITION — the SERVER sends the browser onward (HTTP 302 / sendRedirect), with no user action", "The site itself says 'now go here' and the browser obeys."],
+    "operational": ["OPERATIONAL TRANSITION — caused by the browser or environment, outside the app's own links: Back, Refresh, typed URL, bookmark, timeout", "Moves the app never drew: browser buttons, the address bar, timeouts."],
+    "servlet": ["SERVLET — Java code that runs on the server and prints the web page", "The program behind the page: it reads the request, computes, and writes HTML back."],
+    "atomic section": ["ATOMIC SECTION — a maximal chunk of servlet code with no branching inside, labelled P₁, P₂, …", "One uninterrupted block: if it starts, all of it runs."],
+    "component expression": ["COMPONENT EXPRESSION — a regular expression over atomic sections: · sequence, | choice, * zero-or-more", "The servlet's skeleton written like a regex: this·then-that, either|or, loop*."]
+  },
+  "scenarios": {
+    "CANTEEN": "Fresh teaching servlet — a hostel canteen bill, sections S₁–S₇:\n`S1: print header; orders = getOrders(hostelId); total = 0`\n`if (orders == null) {`\n`S2:   print \"Invalid Hostel ID\"`\n`} else {`\n`  for (item : orders) {`\n`S3:    total += item`\n`  }`\n`S4:  bill = total + 20`\n`  if (bill > 500)`\n`S5:   print \"Free delivery\"`\n`  else`\n`S6:   print \"Add more items\"`\n`}`\n`S7: print footer`"
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you're on a shopping site and press the browser's **Back** button. Did the website's own code cause that page change?",
+      "opts": ["Yes — every hop goes through the site", "No — the browser did it on its own"],
+      "ans": 1,
+      "expl": "The Back button lives in the browser, not in the page — the site never drew that edge. Web testing has a name for these outside moves, and this exam asks about them in every single sitting. The whole first half of this lesson is one question: who caused the move?"
+    },
+    {
+      "t": "story",
+      "title": "Four ways a page changes",
+      "text": "Model a web app as a graph: every page is a node, every hop between pages is an edge — the [[ATG]]. Hops differ by WHO causes them, so ATG edges come in four types.\n\nUser clicks a plain hyperlink → [[simple link]]. User fills and SUBMITS a form → [[form link]] (the data travels along). The SERVER pushes the browser onward with no user action → [[redirect]]. The browser or environment acts — Back, Refresh, a typed URL, a bookmark, a timeout → [[operational]].\n\nOne question decides every exam item: who caused the move? Every paper spends 5 marks on exactly this."
+    },
+    {
+      "t": "taps",
+      "hint": "A student uses a train-booking site. **Tap every hop caused from INSIDE the page** — the app's own links and forms.",
+      "items": [
+        { "txt": "🔗 clicks the 'Festival offers' link on the homepage", "ok": true },
+        { "txt": "📝 fills origin, destination, date and presses Search", "ok": true },
+        { "txt": "⌨️ types tickets.example.com straight into the address bar", "ok": false },
+        { "txt": "🔄 presses the browser's Reload on the results page", "ok": false },
+        { "txt": "⏱️ sits idle till the session expires and lands on Login", "ok": false }
+      ],
+      "expl": "Only the link click and the Search submit belong to the app's own structure — a [[simple link]] and a [[form link]]. The typed URL, Reload and timeout are [[operational]]: the browser or environment moved, not the page. Those undrawn edges are exactly where web bugs hide."
+    },
+    {
+      "t": "classify",
+      "hint": "None of these is a click inside the page. Sort each hop: **who moved — the server, or the browser/environment?**",
+      "buckets": ["redirect — the server acted", "operational — browser/environment acted"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🖥️ the server replies 302: 'fetch /receipt instead'", "k": 0 },
+        { "txt": "🔄 she presses Refresh while the cart is loading", "k": 1 },
+        { "txt": "🏦 after OTP success, the bank's site sends her back to the shop", "k": 0 },
+        { "txt": "🔖 he reopens the site from a saved bookmark", "k": 1 },
+        { "txt": "➡️ the old /menu page auto-forwards to /new-menu, no click", "k": 0 },
+        { "txt": "⏱️ the session times out and the next click lands on Login", "k": 1 }
+      ],
+      "expl": "Server-initiated hops — the 302, the bank's send-back, the auto-forward — are [[redirect]]s: the software ordered them. Bookmark, Refresh and timeout come from outside the app: [[operational]]. The bank item is the sneaky one — a form started that journey, yet the return hop itself was the server's doing."
+    },
+    {
+      "t": "contrast",
+      "hint": "Both are user clicks inside the page. **Tap the hop that carries the user's data.**",
+      "a": { "txt": "🔗 taps 'View seat map' — an underlined link", "ok": false },
+      "b": { "txt": "📝 enters card number and PIN, presses Pay", "ok": true },
+      "expl": "Pressing Pay submits a form — the card fields travel with the request: a [[form link]]. The seat-map click sends nothing beyond the URL: a [[simple link]]. The exam separates these two by the presence of submitted data, never by how important the page looks."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q63"],
+      "q": "A user clicks on a hyperlink in a web page, and the browser navigates to a different page. Which type of transition would take place in the Application Transition Graph ([[ATG]]) in this scenario?",
+      "opts": ["Operational Transition", "Form Link Transition", "Redirect Transition", "Simple Link Transition"],
+      "ans": 3,
+      "expl": "A click on a plain hyperlink, no data submitted — the definition of a [[simple link]] transition. Form link needs a submitted form; redirect needs the server to push; operational needs the browser chrome (Back, Refresh, typed URL). Who caused the move? The user, through the page's own link."
+    },
+    {
+      "t": "story",
+      "title": "The hop they actually ask about",
+      "text": "Real journeys chain several hops: fill a form, submit it, the server processes, then sends you onward; later you press Back. The exam tells the WHOLE story — then asks about ONE hop.\n\nThe trap in every variant: a form was involved somewhere, so 'form link' glows. But classify the asked-about hop, not the first action. She filled the form and pressed Refresh instead of Submit? No submission happened — the browser moved: [[operational]]. The payment succeeded and the gateway sends her back? The server moved: [[redirect]] — even though a form began the flow (Post, then Redirect, then Get).\n\nRead the last sentence of the stem: which hop is being asked about, and who caused THAT one?"
+    },
+    {
+      "t": "chunks",
+      "hint": "**Tap the phrase that decides this hop's type.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "She fills the hotel-booking form,", "ok": false },
+        { "txt": "but instead of pressing Submit,", "ok": false },
+        { "txt": "she clicks the browser's Reload button.", "ok": true }
+      ],
+      "expl": "The mover is the Reload button — browser chrome, so [[operational]]. The filled form is bait: with no submission there is no [[form link]], however much typing happened. The deciding phrase is always the one naming who finally acted."
+    },
+    {
+      "t": "classify",
+      "hint": "One hop each. Sort by **who caused THAT hop** — not who started the journey.",
+      "buckets": ["form link", "redirect", "operational"],
+      "mode": "tap",
+      "items": [
+        { "txt": "💳 she presses Place Order on the checkout form", "k": 0 },
+        { "txt": "↩️ after the wallet debits, the wallet's server sends her back to the food app", "k": 1 },
+        { "txt": "⬅️ she hits Back to change the delivery address", "k": 2 },
+        { "txt": "🔁 halfway through the form she presses Refresh", "k": 2 },
+        { "txt": "📨 she submits the OTP box on the bank page", "k": 0 },
+        { "txt": "🚚 the site auto-forwards /track to /track-live with no click", "k": 1 }
+      ],
+      "expl": "Two submissions (Place Order, OTP) are [[form link]]s; two server pushes (the wallet return, the auto-forward) are [[redirect]]s; Back and Refresh are [[operational]]. Notice the wallet return: the journey began with a form, yet THAT hop was server-caused. That exact bait appears in every sitting."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-fn-q53"],
+      "q": "A user fills a form in a web application, but instead of submitting the form, she clicks on the refresh button in the browser. Which type of transition would take place in the Application Transition Graph ([[ATG]]) in this scenario?",
+      "opts": ["Operational Transition", "Form Link Transition", "Redirect Transition", "Simple Link Transition"],
+      "ans": 0,
+      "expl": "Refresh is browser chrome — [[operational]]. Form link is the planted trap: she filled the form but never submitted, so no data ever travelled. Redirect would need the server to push; simple link needs a clicked hyperlink inside the page."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q7"],
+      "q": "A user makes an online purchase by paying through a payment gateway. After the payment is successful, the user is sent back to the e-commerce website with an order confirmation. Which type of transition would take place in the Application Transition Graph ([[ATG]]) in this scenario?",
+      "opts": ["Form Link Transition", "Redirect Transition", "Operational Transition", "Simple Link Transition"],
+      "ans": 1,
+      "expl": "'Is sent back' — the gateway's server pushes the browser home: a [[redirect]]. Form link is the bait: a form WAS submitted earlier, but the asked-about hop is the return leg, which the user never clicked. This Post/Redirect/Get return is also why Back or Refresh here can double-post an order.",
+      "why": {
+        "q": "Why-check — it's a redirect because:",
+        "opts": ["the server caused this hop, with no user action", "a form was submitted at the start of the journey"],
+        "ans": 0,
+        "txt": "exactly — classify the asked-about hop by who caused it."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q8"],
+      "q": "A user submits a booking form on a flight reservation site. After the server processes the payment successfully, the browser is automatically instructed to load the confirmation page without any user action. Which type of transition would take place in the Application Transition Graph ([[ATG]]) in this scenario?",
+      "opts": ["Operational Transition", "Form Link Transition", "Redirect Transition", "Simple Link Transition"],
+      "ans": 2,
+      "expl": "'Automatically instructed… without any user action' — the server orders the hop: [[redirect]]. The earlier form submit is a separate, earlier edge; the stem asks about the hop AFTER processing. Same recipe as the payment-gateway return, new story."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q8"],
+      "q": "A user is on the Search Results page of a travel website. They decide they want to start over, so they click the browser's Back button to return to the Search Input page. Which type of transition would take place in the Application Transition Graph ([[ATG]]) in this scenario?",
+      "opts": ["Operational Transition", "Form Link Transition", "Redirect Transition", "Simple Link Transition"],
+      "ans": 0,
+      "expl": "Back is browser chrome, an edge the application never drew: [[operational]]. Nothing is submitted (kills form link), no server push (kills redirect), no in-page hyperlink (kills simple link). These undrawn edges are classic back-button-bug territory — stale state, double submits."
+    },
+    {
+      "t": "story",
+      "title": "A servlet as a regular expression",
+      "text": "Web Testing II's other 5-marker models the code INSIDE a page. A [[servlet]] is chopped into [[atomic section]]s — straight-line blocks P₁, P₂, … with no branch inside. Then the whole servlet is written as one [[component expression]], a regex over sections: · means sequence (this, then that), | means choice (exactly one side runs), * means loop (zero or more repeats).\n\nEvery paper uses the same servlet skeleton: a prologue, a null-check choice, a for-loop that accumulates a total, an average computed once, a threshold choice between two messages, an epilogue.\n\nBuild it bottom-up from the innermost pieces, and three placement facts will kill every wrong option."
+    },
+    {
+      "t": "chunks",
+      "scenario": "CANTEEN",
+      "hint": "Fresh servlet, sections S₁–S₇. **Tap the only section that can run MORE than once.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "S2", "ok": false },
+        { "txt": "S3", "ok": true },
+        { "txt": "S4", "ok": false }
+      ],
+      "expl": "S3 is the for-loop body: an empty order list runs it 0 times, a long one many times — so S3, and only S3, earns the star: S3*. S4 (the bill line) runs exactly once on the else-path, and S2 runs at most once but never repeats. The star marks repetition, not 'maybe'."
+    },
+    {
+      "t": "build",
+      "scenario": "CANTEEN",
+      "hint": "Assemble the whole else-branch of the canteen servlet, **in code order**.",
+      "pre": "else-branch =",
+      "slots": 3,
+      "sep": " · ",
+      "bank": ["S3*", "S4", "(S5|S6)", "S3", "S4*", "(S4·S5|S6)"],
+      "ans": ["S3*", "S4", "(S5|S6)"],
+      "render": "text",
+      "expl": "S3* · S4 · (S5|S6): the loop first, then the bill ONCE — outside the choice, because both 'Free delivery' and 'Add more items' need the bill computed — then exactly one message. (S4·S5|S6) is the exam's bracket trap: it would skip the bill on the S6 path. S4* is the star misplaced on a run-once line."
+    },
+    {
+      "t": "worked",
+      "h": "Bottom-up, four moves",
+      "scenario": "CANTEEN",
+      "intro": "Same canteen servlet, S₁–S₇. Compose the full [[component expression]] from the inside out.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "the inner if/else on the bill →",
+          "opts": ["(S5 | S6)", "S5 · S6"],
+          "ans": 0,
+          "reveal": "A choice: exactly one message prints, never both — so |, not ·."
+        },
+        {
+          "prompt": "the for-loop over orders →",
+          "opts": ["S3*", "S4*"],
+          "ans": 0,
+          "reveal": "Star the LOOP BODY. S4 runs exactly once after the loop — starring it is a planted wrong option in every paper."
+        },
+        {
+          "prompt": "the whole else-branch →",
+          "opts": ["S3* · S4 · (S5 | S6)", "S3* · (S4 · S5 | S6)"],
+          "ans": 0,
+          "reveal": "S4 stays OUTSIDE the choice — both branches need the bill first. The mis-bracketed version skips S4 whenever S6 runs."
+        },
+        {
+          "prompt": "the full servlet →",
+          "opts": ["S1 · (S2 | (S3* · S4 · (S5 | S6))) · S7", "S1 · ((S2* · S3 · (S4 | S5)) | S6) · S7"],
+          "ans": 0,
+          "reveal": "Outer choice: S2 OR the whole else-branch, bracketed by S1 and S7. The rival stars S2 and hoists S6 out of the else-branch — the third classic distractor."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q70"],
+      "q": "The figure's Java [[servlet]] marks [[atomic section]]s P₁ … P₇: prologue P₁; `if (product_costs == null)` prints P₂ 'Invalid Product ID'; else a for-loop whose body P₃ accumulates `total_cost`; P₄ computes `avg_cost`; `if (avg_cost >= 30000.0)` prints P₅ 'Premium Product' else P₆ 'Standard Product'; epilogue P₇. Identify the [[component expression]] that corresponds to the code.",
+      "opts": [
+        "P₁ · (P₂ | (P₃* · (P₄ · P₅) | P₆)) · P₇",
+        "P₁ · ((P₂* · P₃ · (P₄ | P₅)) | P₆) · P₇",
+        "P₁ · (P₂ | (P₃ · P₄* · (P₅ | P₆))) · P₇",
+        "P₁ · (P₂ | (P₃* · P₄ · (P₅ | P₆))) · P₇"
+      ],
+      "ans": 3,
+      "expl": "Star on the loop body P₃, the average P₄ once and outside the inner choice, (P₅ | P₆) last, all inside the outer null-check choice with P₁/P₇ around everything. The (P₄ · P₅ | P₆) version skips the average on the Standard path; the P₂*-starred version also hoists P₆ out of the else-branch; the P₄* version stars a run-once line."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same sections, two expressions. **Tap the one that skips the average on the 'else message' path.**",
+      "a": { "txt": "P₁ · (P₂ | (P₃* · P₄ · (P₅ | P₆))) · P₇", "ok": false },
+      "b": { "txt": "P₁ · (P₂ | (P₃* · (P₄ · P₅ | P₆))) · P₇", "ok": true },
+      "expl": "In (P₄ · P₅ | P₆) the choice is between 'P₄ then P₅' and 'P₆ alone' — take P₆ and P₄ never ran. But the code computes the average BEFORE testing it, on both branches. Bracket position is the whole question; check where P₄ sits before anything else."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-fn-q60"],
+      "q": "Same servlet family, FN sitting — the figure marks P₁ … P₇: null-check on `product_costs` printing P₂; for-loop body P₃; P₄ computes the average; `if (avg_cost >= 30000.0)` chooses P₅ 'Premium' / P₆ 'Standard'; P₁ and P₇ bracket everything. Identify the [[component expression]] that corresponds to the code.",
+      "opts": [
+        "P₁ · (P₂ | (P₃* · (P₄ · P₅) | P₆)) · P₇",
+        "P₁ · ((P₂* · P₃ · (P₄ | P₅)) | P₆) · P₇",
+        "P₁ · (P₂ | (P₃ · P₄* · (P₅ | P₆))) · P₇",
+        "P₁ · (P₂ | (P₃* · P₄ · (P₅ | P₆))) · P₇"
+      ],
+      "ans": 3,
+      "expl": "Same skeleton, same shape: P₁ · (P₂ | (P₃* · P₄ · (P₅ | P₆))) · P₇. Run the three checks in order: star only on P₃, P₄ outside (P₅ | P₆), P₆ inside the else-branch. Every distractor breaks exactly one of them."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q13"],
+      "q": "The figure's [[servlet]] reads meter data, sections P₁ … P₇: `if (meter_readings == null)` prints P₂ 'Invalid Facility Code'; else for-loop body P₃ accumulates `total_consumption`; P₄ computes the average; `if (avg_consumption <= 24000.0)` prints P₅ 'within normal range' else P₆ 'exceeds the limit'; prologue P₁, epilogue P₇. Identify the [[component expression]] that corresponds to the code.",
+      "opts": [
+        "P₁ · ((P₂* · P₃ · (P₄ | P₅)) | P₆) · P₇",
+        "P₁ · (P₂ | (P₃* · P₄ · (P₅ | P₆))) · P₇",
+        "P₁ · (P₂ | (P₃ · P₄* · (P₅ | P₆))) · P₇",
+        "P₁ · (P₂ | (P₃* · (P₄ · P₅ | P₆))) · P₇"
+      ],
+      "ans": 1,
+      "expl": "Meter readings instead of product costs — the skeleton is untouched: P₁ · (P₂ | (P₃* · P₄ · (P₅ | P₆))) · P₇. The P₄* option stars the run-once average; the P₂* option stars an if-branch and exiles P₆; the (P₄ · P₅ | P₆) option skips the average on the 'exceeds' path. Same recipe, new nouns."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 5 marks", "2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q15", "software-testing-end-term-2026-jan-fn-q15"],
+      "q": "The figure's AQI [[servlet]] marks P₁ … P₇: `if (daily_aqi == null)` prints P₂ 'Invalid City ID'; else for-loop body P₃ accumulates `total_aqi`; P₄ computes `avg_aqi`; `if (avg_aqi > 150.0)` prints P₅ 'High average AQI' else P₆ 'Normal AQI'; prologue P₁, epilogue P₇. Identify the [[component expression]] that corresponds to the code.",
+      "opts": [
+        "P₁ · (P₂ | (P₃* · P₄ · (P₅ | P₆))) · P₇",
+        "P₁ · (P₂ | (P₃ · P₄* · (P₅ | P₆))) · P₇",
+        "P₁ · ((P₂* · P₃ · (P₄ | P₅)) | P₆) · P₇",
+        "P₁ · (P₂ | (P₃* · (P₄ · P₅ | P₆))) · P₇"
+      ],
+      "ans": 0,
+      "expl": "Word-for-word repeat across both 2026-Jan sittings — the AQI nouns change nothing: P₁ · (P₂ | (P₃* · P₄ · (P₅ | P₆))) · P₇. Three checks: star on P₃ only, P₄ outside the inner choice, P₆ inside the else-branch. Five papers, one skeleton — own the checks, not the letters."
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "id": "st-q2-equivalence-and-boundaries",
+  "title": "Cut the domain, hammer the edges",
+  "sub": "partitions · equivalence classes · BVA · maximal BVA",
+  "marks": "≈12 marks/sitting · asked in all 5 papers",
+  "glyph": "✂️",
+  "appearances": 11,
+  "terms": ["partition", "complete", "disjoint", "equivalence class", "invalid class", "BVA", "nominal", "maximal BVA"],
+  "gloss": {
+    "partition": ["PARTITION — the input domain cut into blocks", "Every input lands in exactly one block: nothing dropped, nothing counted twice."],
+    "complete": ["COMPLETE — the blocks cover the whole domain", "Every possible input falls into at least one block; no value is left homeless."],
+    "disjoint": ["DISJOINT — the blocks do not overlap", "No input sits in two blocks at once."],
+    "equivalence class": ["EQUIVALENCE CLASS — a block of inputs the program treats identically", "Test one value from the block and you have, in effect, tested them all."],
+    "invalid class": ["INVALID CLASS — inputs the spec gives no rule for", "Values the program must reject; rejection is a behaviour, so they form classes too."],
+    "spec": ["SPEC — SPECIFICATION: the written rules the program must follow", "The bullet list saying what output each input should get."],
+    "BVA": ["BVA — BOUNDARY VALUE ANALYSIS", "Test on and around each class edge, because that is where off-by-one bugs hide."],
+    "boundary": ["BOUNDARY — the edge value of a class", "The min and max of a range; the last value before the behaviour changes."],
+    "nominal": ["NOMINAL VALUE — a typical mid-range input", "A value from deep inside the valid class, far from any edge."],
+    "maximal BVA": ["MAXIMAL BVA — {min−1, min, min+1, max−1, max, max+1}", "Each boundary tested on it, just inside it and just outside it — six values, no nominal."]
+  },
+  "scenarios": {
+    "SIGNUM": "`signum(x)` takes an integer x and outputs **1** if `x >= 0`, **−1** if `x < 0`. Match each partition (1–3) to the property (A–C) that defines it:\n`1. x ≤ 0 and x ≥ 0`\n`2. x < 0 and x > 0`\n`3. x < 0 and x ≥ 0`\n`A. Complete and disjoint`\n`B. Complete but not disjoint`\n`C. Disjoint but not complete`",
+    "SQUARE": "`square(x)` takes an integer x and outputs the square of x. Match each partition (1–3) to the property (A–C) that defines it:\n`1. x < 0 and x > 0`\n`2. x ≤ 0 and x ≥ 0`\n`3. x < 0 and x ≥ 0`\n`A. Complete but not disjoint`\n`B. Disjoint but not complete`\n`C. Complete and disjoint`",
+    "SHIP": "A system calculates shipping charges by package weight:\n`1 to 5 kg → Rs 10`\n`6 to 20 kg → Rs 20`\n`21 to 50 kg → Rs 50`\n`above 50 kg → Rs 100`",
+    "EXP": "A system categorizes job applicants by cumulative work experience, expressed in whole years:\n`0 to 1 year → Entry-Level`\n`2 to 3 years → Junior`\n`4 to 5 years → Mid-Level`\n`6 years or more → Senior`",
+    "SHIP2": "Fixed shipping cost for online orders by package weight (kg), recorded rounded to one decimal place:\n`0.5 to 1.4 kg → Rs 5.00`\n`1.5 to 4.9 kg → Rs 10.00`\n`5.0 to 9.9 kg → Rs 20.00`\n`10.0 kg or above → Rs 50.00`",
+    "CGPA": "Tuition-fee waiver for a postgraduate program by CGPA, rounded to one decimal place:\n`4.0 to 7.9 → 0% waived`\n`8.0 to 8.4 → 25% waived`\n`8.5 to 8.9 → 50% waived`\n`9.0 to 9.4 → 75% waived`\n`9.5 to 10.0 → 100% waived`"
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call before anything: a program accepts ages **18 to 60**. One `if` inside it is buggy. Where does the bug most likely trip?",
+      "opts": ["right at 18 or 60 — the edges", "around 40 — the middle"],
+      "ans": 0,
+      "expl": "Edges. Programmers type `<` where `<=` belonged, and that slip only fires AT a boundary. This chapter cuts the input domain into classes, then hammers every edge of every class."
+    },
+    {
+      "t": "story",
+      "title": "Two rules for a clean cut",
+      "text": "You cannot test every input — so testers cut the input domain into blocks and test one value per block. But a careless cut is worse than none.\n\nA legal [[partition]] obeys two rules. [[complete]]: every input lands in SOME block — nothing left homeless. [[disjoint]]: no input lands in TWO blocks — nothing counted twice.\n\nThe exam checks both rules with one weapon: the value 0. Given a pair of blocks like `x ≤ 0` and `x ≥ 0`, ask — where does 0 go? Both blocks? The cut overlaps. Neither block? The cut has a hole. This act is about catching 0 in the act."
+    },
+    {
+      "t": "taps",
+      "hint": "Two blocks: `x ≤ 0` and `x ≥ 0`. **Tap every value that lands in BOTH blocks.**",
+      "items": [
+        { "txt": "−3", "ok": false },
+        { "txt": "0", "ok": true },
+        { "txt": "1", "ok": false },
+        { "txt": "42", "ok": false }
+      ],
+      "expl": "Only 0 satisfies both `x ≤ 0` and `x ≥ 0` — the blocks overlap there, so this pair is not [[disjoint]]. One shared value is enough to break the rule. The exam's probe is 0, every single time."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these pairs leaves **0 with no home**. Tap it.",
+      "a": { "txt": "`x < 0` and `x > 0`", "ok": true },
+      "b": { "txt": "`x < 0` and `x ≥ 0`", "ok": false },
+      "expl": "0 is neither negative nor positive, so `x < 0` / `x > 0` drops it — not [[complete]]. The pair `x < 0` / `x ≥ 0` catches 0 exactly once: [[complete]] AND [[disjoint]], a true [[partition]]."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each pair of blocks. Same probe every time: **how many blocks does 0 land in?**",
+      "buckets": ["complete AND disjoint", "complete, NOT disjoint", "disjoint, NOT complete"],
+      "items": [
+        { "txt": "`x ≤ 0` and `x ≥ 0`", "k": 1 },
+        { "txt": "`x < 0` and `x > 0`", "k": 2 },
+        { "txt": "`x < 0` and `x ≥ 0`", "k": 0 },
+        { "txt": "`x ≤ 0` and `x > 0`", "k": 0 }
+      ],
+      "expl": "Count 0's homes: two homes → overlap (not disjoint), zero homes → hole (not complete), exactly one home → a true partition. Both mixed pairs pass — one strict sign meshed with one non-strict sign gives 0 exactly one home."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q16"],
+      "scenario": "SIGNUM",
+      "q": "Which matching is correct, from the perspective of characteristics that define partitions?",
+      "opts": ["1-C, 2-B, 3-A", "1-C, 2-A, 3-B", "1-B, 2-A, 3-C", "1-B, 2-C, 3-A"],
+      "ans": 3,
+      "hints": ["Probe each pair with 0", "Two homes → not disjoint; zero homes → not complete"],
+      "expl": "Probe with 0: pair 1 gives it two homes → B, pair 2 gives it none → C, pair 3 gives it exactly one → A. That is 1-B, 2-C, 3-A. Signum's own spec (−1 below 0, 1 from 0 up) is exactly partition 3 — the true partition."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q18"],
+      "scenario": "SQUARE",
+      "q": "Which matching is correct, from the perspective of characteristics that define partitions?",
+      "opts": ["1-A, 2-C, 3-B", "1-A, 2-B, 3-C", "1-B, 2-A, 3-C", "1-B, 2-C, 3-A"],
+      "ans": 2,
+      "hints": ["The property letters are shuffled — read them fresh", "Pair 1 loses 0; pair 2 double-counts it"],
+      "expl": "Same table as signum, letters reshuffled — read the properties fresh every sitting. Pair 1 drops 0 → disjoint but not complete (B), pair 2 double-counts 0 → complete but not disjoint (A), pair 3 → complete and disjoint (C). So 1-B, 2-A, 3-C."
+    },
+    {
+      "t": "story",
+      "title": "Count what the spec forgot",
+      "text": "Why cut at all? Because inside one block the program treats every value identically — test one, you have tested them all. Each block is an [[equivalence class]]: one class per distinct behaviour in the [[spec]].\n\nBut the spec's bullet list never covers the whole domain. An age below the cheapest ticket band, a negative account balance, a rating above the scale's top — the spec is silent, and silence is also a behaviour: reject. Those forgotten regions form [[invalid class]]es, and they count too.\n\nEvery counting question in this exam is the same sum: classes = bands the spec states + regions it forgot. The whole game is spotting the forgotten ones."
+    },
+    {
+      "t": "taps",
+      "hint": "Cinema tickets: ages 3–12 child, 13–59 adult, 60 or older senior. **Tap every age the spec forgot.**",
+      "items": [
+        { "txt": "age 1", "ok": true },
+        { "txt": "age −5", "ok": true },
+        { "txt": "age 12", "ok": false },
+        { "txt": "age 60", "ok": false },
+        { "txt": "age 130", "ok": false }
+      ],
+      "expl": "Every age below 3 — including negatives — got no rule; together they form ONE [[invalid class]]. Age 130 IS covered: '60 or older' is open-ended, so nothing above it is forgotten. Count here: 3 stated bands + 1 forgotten region = 4 classes."
+    },
+    {
+      "t": "worked",
+      "h": "The counting recipe",
+      "intro": "A parking garage charges by whole hours: **1–2 hrs ₹20**, **3–5 hrs ₹50**, **6 hrs or more ₹100**.",
+      "steps": [
+        {
+          "prompt": "valid classes — one per distinct charge —",
+          "opts": ["3", "6"],
+          "ans": 0,
+          "reveal": "One class per behaviour: {1–2}, {3–5}, {6+}. 'Whole hours' guarantees no gap hides between 2 and 3."
+        },
+        {
+          "prompt": "hours = 0 or negative: the spec is silent, so those values form —",
+          "opts": ["one invalid class", "nothing — skip them"],
+          "ans": 0,
+          "reveal": "Unspecified inputs must still be handled — rejection is a behaviour. All are rejected the same way: ONE class."
+        },
+        {
+          "prompt": "'6 hrs or more' is open-ended, so above it there is —",
+          "opts": ["no invalid class", "one more invalid class"],
+          "ans": 0,
+          "reveal": "No cap → no forgotten region on top. Total: 3 valid + 1 invalid = 4 classes."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q21"],
+      "scenario": "SHIP",
+      "q": "How many equivalence class partitions can be identified in the given scenario?",
+      "opts": ["4", "5", "6", "7"],
+      "ans": 1,
+      "hints": ["bands the spec states + regions it forgot", "What about a weight of 0 kg?"],
+      "expl": "4 charge bands + 1 forgotten region (weight below 1 kg, i.e. zero or negative) = **5**. **4** is the classic slip — counting only the bullets. **6** would need a forgotten region on top too, but 'above 50 kg' is open-ended."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q32"],
+      "scenario": "EXP",
+      "q": "How many equivalence class partitions can be identified in this scenario?",
+      "opts": ["3", "5", "4", "6"],
+      "ans": 1,
+      "hints": ["The bands start at 0 — what did the spec still forget?"],
+      "expl": "4 categories + 1 invalid class (negative years) = **5**. 'Whole years' exists to kill gap-classes like 1.5 between the bands. The bands start at 0, so the only forgotten region is the negatives — same recipe as shipping."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q6"],
+      "scenario": "SHIP2",
+      "q": "How many equivalence class partitions can be identified for this input domain?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 2,
+      "hints": ["Recorded weights start at 0.0 — which weights got no rule?"],
+      "expl": "4 priced bands + the forgotten low end **0.0–0.4 kg** = **5**. 'One decimal place' means 1.4 → 1.5 leaves no gap between bands. **6** would need a negative class too — but recorded weights start at 0.0, so the one invalid class here is 0.0–0.4 itself, not negatives."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these specs hides **TWO forgotten regions**. Tap it.",
+      "a": { "txt": "🚚 delivery time: 1–2 days express, 3–7 days standard, 8 days or more slow", "ok": false },
+      "b": { "txt": "📊 marks out of 100: 40–59 pass, 60–79 first class, 80–100 distinction", "ok": true },
+      "expl": "Marks are capped at **100**, so BOTH ends are forgotten: below 40, and above 100 — an input the program must still reject. Two invalid classes. The delivery spec is open-ended on top, so it forgets only 'below 1 day'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q22"],
+      "scenario": "CGPA",
+      "q": "How many equivalence class partitions can be identified in this scenario?",
+      "opts": ["5", "6", "7", "8"],
+      "ans": 2,
+      "hints": ["Is CGPA capped on top?", "Count forgotten regions at BOTH ends"],
+      "expl": "5 waiver bands + 2 forgotten regions = **7**: CGPA 0.0–3.9 has no rule, and CGPA above 10.0 is off the scale — the program must reject it. **5** counts only the bullets, **6** remembers only one end. A band capped at the scale's top forgets both sides."
+    },
+    {
+      "t": "story",
+      "title": "Hammer the edges",
+      "text": "Which value do you pick from each class? Your opening gut call was right: bugs cluster at class edges, because `<` typed where `<=` belonged misfires only AT the [[boundary]].\n\n[[BVA]] — boundary value analysis — therefore tests each boundary and its neighbourhood, plus one [[nominal]] value from the middle.\n\nOne convention decides every BVA mark in this exam: a boundary counts as tested only when values sit on BOTH of its sides — one valid, one beyond the end. A set that never steps outside the range can never catch a boundary that drifted outward."
+    },
+    {
+      "t": "worked",
+      "h": "Build the exam's BVA set",
+      "intro": "A PIN must satisfy **4 ≤ digits ≤ 8**. Build this exam's 5-value BVA set.",
+      "steps": [
+        {
+          "prompt": "probe the lower boundary from both sides —",
+          "opts": ["3 and 4", "4 and 5"],
+          "ans": 0,
+          "reveal": "4 sits ON the boundary; 3 is the invalid side. 5 is inside — it behaves exactly like the middle."
+        },
+        {
+          "prompt": "probe the upper boundary from both sides —",
+          "opts": ["8 and 9", "7 and 8"],
+          "ans": 0,
+          "reveal": "8 on, 9 beyond. 7 adds nothing a nominal doesn't already give."
+        },
+        {
+          "prompt": "add a nominal, say 6 — the set is",
+          "opts": ["{3, 4, 6, 8, 9}", "{4, 5, 6, 7, 8}"],
+          "ans": 0,
+          "reveal": "{4, 5, 6, 7, 8} is the textbook interior set — it never leaves the valid range, so an outward-drifted boundary sails through. This exam plants it as a wrong option."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "Range 20 ≤ marks ≤ 80. A tester proposes {20, 50, 80}. **Tap every value the set still needs.**",
+      "items": [
+        { "txt": "19", "ok": true },
+        { "txt": "21", "ok": false },
+        { "txt": "79", "ok": false },
+        { "txt": "81", "ok": true }
+      ],
+      "expl": "The on-points and a nominal are already there; missing is each boundary's INVALID side — 19 and 81. 21 and 79 sit inside, where they behave exactly like 50. Side coverage buys fault-detection; extra insiders buy nothing."
+    },
+    {
+      "t": "contrast",
+      "hint": "Range 200 ≤ units ≤ 500. **Tap the value that works as the below-min probe.**",
+      "a": { "txt": "197", "ok": true },
+      "b": { "txt": "201", "ok": false },
+      "expl": "Any value on the invalid side probes the boundary — it need not hug the edge, so 197 works. 201 hugs the edge but sits INSIDE the range: it tests nothing the [[nominal]] doesn't. The papers' keyed sets pick off-points the same way — beyond the end, even several steps out."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q19"],
+      "q": "Partition for a student's score on an aptitude test: **0 ≤ score ≤ 120**. Which of the following test inputs would satisfy BVA for the given partition?",
+      "opts": ["{0, 30, 40, 120}", "{0, 30, 40, 120, 125}", "{30, 40}", "{−3, 0, 30, 40, 120, 125}"],
+      "ans": 3,
+      "hints": ["Both boundaries, from BOTH sides", "Which set has an invalid value beyond EACH end?"],
+      "expl": "Only {−3, 0, 30, 40, 120, 125} probes both boundaries from both sides: −3/0 at the bottom, 120/125 at the top, nominals between. {0, 30, 40, 120} never leaves the range, {0, 30, 40, 120, 125} tests the low end from one side only, {30, 40} touches no boundary at all."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q34"],
+      "q": "Range for a product's warranty period: **1 ≤ months ≤ 24**. Which of the following test inputs would satisfy BVA for the given partition?",
+      "opts": ["{12, 24, 36}", "{−3, 3, 6, 24}", "{−3, 1, 3, 24, 26}", "{0, 12, 13, 14, 21}"],
+      "ans": 2,
+      "hints": ["Are BOTH on-points (1 and 24) present?", "Is there an invalid value beyond each end?"],
+      "expl": "{−3, 1, 3, 24, 26} holds both on-points (1 and 24), an invalid value beyond each end (−3, 26) and a nominal (3). Every other set leaves a boundary unvisited — no 1, or nothing beyond 24. Same recipe, new range; the off-points still needn't hug the edge."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 6 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q30"],
+      "q": "A program takes a number of integers as input. The minimum and maximum numbers of integers to be input are **5** and **10** respectively. Identify the correct set of BVA test cases.",
+      "opts": [
+        "Two test cases: (1) 5 integers and (2) 10 integers as input",
+        "Three test cases: (1) 5 integers, (2) 10 integers, and (3) 7 integers as input",
+        "Five test cases: (1) 5 integers, (2) 10 integers, (3) 7 integers, (4) 6 integers, and (5) 9 integers as input",
+        "Five test cases: (1) 5 integers, (2) 10 integers, (3) 7 integers, (4) 4 integers, and (5) 11 integers as input"
+      ],
+      "ans": 3,
+      "hints": ["Which five-value set presents an invalid input?"],
+      "expl": "{4, 5, 7, 10, 11} crosses each boundary: 4/5 at the bottom, 10/11 at the top, 7 the nominal. {5, 6, 7, 9, 10} is the textbook interior set — the same shape as the PIN's {4, 5, 6, 7, 8} — and it never presents an invalid input, so this paper keys it WRONG. This exam's convention: both boundaries, both sides.",
+      "why": {
+        "q": "Quick why-check — {5, 6, 7, 9, 10} fails this paper because:",
+        "opts": ["it never presents an invalid input", "it is missing a nominal value"],
+        "ans": 0,
+        "txt": "exactly — a set that stays inside the range can never catch a boundary that drifted outward."
+      }
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q25"],
+      "q": "Partition for the passing score of an examination: **45 ≤ score ≤ 100**. Identify the correct sets of test cases for BVA for the given partition. (select all)",
+      "opts": ["{44, 45, 50, 100, 101}", "{44, 45, 46, 50, 100}", "{45, 60, 70, 80, 100}", "{44, 45, 46, 50, 99, 100, 101}"],
+      "ans": [0, 3],
+      "hints": ["TWO sets qualify — both cross both boundaries"],
+      "expl": "Both keyed sets cross both boundaries: the 5-value set (one off-point per end) and the full 7-value robust set. {44, 45, 46, 50, 100} leaves the top edge one-sided, {45, 60, 70, 80, 100} never steps outside at all. **Partial marking**: a missed correct or an extra wrong both cost — pick exactly the side-covering sets."
+    },
+    {
+      "t": "story",
+      "title": "The full-dress version",
+      "text": "One last name to own. Test each boundary ON it, just INSIDE it and just OUTSIDE it — min−1, min, min+1 at the bottom, max−1, max, max+1 at the top — and you have [[maximal BVA]]: six values for one range.\n\nNotice what is missing: the [[nominal]]. Maximal BVA spends every test at an edge; the comfortable middle gets nothing.\n\nThe exam hands you a range and four sets, each dropping a different piece. Your job is to recognise the one wearing all six."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Range 3 ≤ x ≤ 9. **Fill the maximal BVA set.**",
+      "cols": ["role", "value"],
+      "rows": [
+        ["min−1", { "ans": 2 }],
+        ["min", "3"],
+        ["min+1", { "ans": 4 }],
+        ["max−1", "8"],
+        ["max", "9"],
+        ["max+1", { "ans": 10 }]
+      ],
+      "bank": ["2", "4", "10", "6", "11"],
+      "expl": "min−1 = 2, min+1 = 4, max+1 = 10 — each boundary is now covered on it, just inside and just outside. The chips 6 and 11 stay unused: 6 is a nominal (maximal BVA has none) and 11 is two steps out. Six values, always."
+    },
+    {
+      "t": "taps",
+      "hint": "Range 5 ≤ x ≤ 12. **Tap every member of the maximal BVA set.**",
+      "items": [
+        { "txt": "4", "ok": true },
+        { "txt": "6", "ok": true },
+        { "txt": "8", "ok": false },
+        { "txt": "11", "ok": true },
+        { "txt": "13", "ok": true }
+      ],
+      "expl": "4, 6, 11 and 13 are min−1, min+1, max−1 and max+1 — with the on-points 5 and 12 they complete the six. 8 is the trap: a [[nominal]] mid-value, and maximal BVA has none. Edges only."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q8"],
+      "q": "Range for a thermostat's allowable temperature setting (°C): **−10 ≤ temp ≤ 40**. Which of the following test input sets would satisfy maximal BVA for the given partition?",
+      "opts": ["{−11, −10, 40, 41}", "{−11, −10, −9, 39, 40, 41}", "{−10, 40}", "{−10, −9, 39, 40}"],
+      "ans": 1,
+      "hints": ["Six values: on, just inside and just outside EACH boundary"],
+      "expl": "min = −10, max = 40 → {−11, −10, −9, 39, 40, 41}: on, just inside and just outside at each end. {−11, −10, 40, 41} skips the just-inside points, {−10, 40} is boundaries only, {−10, −9, 39, 40} never steps outside. Count six — and no nominal."
+    }
+  ]
+}

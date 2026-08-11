@@ -1,0 +1,281 @@
+{
+  "id": "cf-q2-lending-default-leverage",
+  "title": "Loans that might not come back",
+  "sub": "promised vs premium · solvency · leverage = assets/capital",
+  "marks": "31 marks bank-wide · asked in all 4 sittings",
+  "glyph": "🤝",
+  "appearances": 10,
+  "terms": ["risk neutral", "promised rate", "default premium", "solvent", "insolvent", "leverage ratio"],
+  "gloss": {
+    "risk neutral": ["RISK NEUTRAL — cares only about the average (expected) outcome", "Ranks gambles by expected value alone, no fear of spread. Such a lender charges for default, never extra for risk."],
+    "promised rate": ["PROMISED RATE — the rate written into the loan contract", "Collected only in the good state. With zero recovery: 1 + promised = (1 + r_f) ÷ p(repay)."],
+    "default premium": ["DEFAULT PREMIUM — promised rate MINUS the risk-free rate", "The extra contractual interest that exists purely so the paying borrowers cover the vanishing ones."],
+    "expected return": ["EXPECTED RETURN — the probability-weighted average outcome", "For a risk-neutral lender it equals the risk-free rate; the promised rate sits far above it."],
+    "solvent": ["SOLVENT — assets exceed liabilities", "Equivalently: capital (net worth) is positive. Selling everything would cover every debt."],
+    "insolvent": ["INSOLVENT — liabilities exceed assets", "Capital is negative: even selling everything leaves creditors short."],
+    "capital": ["CAPITAL (net worth / equity) — assets minus liabilities", "The owner's slice: Assets = Liabilities + Capital, always."],
+    "leverage ratio": ["LEVERAGE RATIO — total assets ÷ capital", "How many rupees of assets ride on each rupee of own capital. Not D/E, not the capital ratio — assets over capital."]
+  },
+  "scenarios": {},
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a friend wants a 1-year loan, and you reckon there's a **1-in-5** chance he never pays a rupee. A bank FD pays you **10%**. What should you charge him?",
+      "opts": [
+        "A bit above 10% — say 12–15%; friends aren't bonds",
+        "Far more — the survivors must pay for the borrowers who vanish"
+      ],
+      "ans": 1,
+      "expl": "At a 1-in-5 vanish rate, the 4 who pay must carry the bond return for all 5 — the fair contract rate lands FAR above a gut 12–15%, and charging 12% would lose you money on average. Computing that rate exactly is this lesson's first act; all four sittings grade it."
+    },
+    {
+      "t": "story",
+      "title": "The price of maybe",
+      "text": "Quiz-1 priced certain cash. This chapter's lender faces a friend who might simply vanish. A [[risk neutral]] lender doesn't fear risk — but he won't accept a worse AVERAGE than his outside option, a government bond paying r_f.\n\nThat one sentence prices every risky loan: p × (1 + promised) = 1 + r_f, so 1 + promised = (1 + r_f) ÷ p. The [[promised rate]] is what the contract says — collected only when the borrower pays; the lender's [[expected return]] stays exactly r_f. The gap between them, promised − r_f, is the [[default premium]].\n\nFour sittings run this machine — and one of them flips WHICH of the two numbers it wants. Read the ask."
+    },
+    {
+      "t": "worked",
+      "h": "Pricing a flaky friend",
+      "intro": "You have ₹**3,000**; a bank FD pays **6%**. Your friend Bunty repays with probability **0.5** — or vanishes with the rest.",
+      "graph": {
+        "nodes": [
+          { "id": "L", "x": 0, "y": 2, "h": "lend ₹3,000" },
+          { "id": "OK", "x": 3, "y": 1, "h": "p = 0.5 → promised amount" },
+          { "id": "X", "x": 3, "y": 3, "h": "p = 0.5 → ₹0" }
+        ],
+        "edges": ["L>OK", "L>X"]
+      },
+      "steps": [
+        {
+          "prompt": "You are [[risk neutral]]: the loan's EXPECTED payoff must match the FD, so 0.5 × (promised amount) = —",
+          "opts": ["3,000 × 1.06 = 3,180", "3,000 — just the principal back"],
+          "ans": 0,
+          "reveal": "The average must equal the safe path's ₹3,180 — anything less and the FD wins outright."
+        },
+        {
+          "prompt": "Promised amount = 3,180 ÷ 0.5 = 6,360, so 1 + r = 1.06 ÷ 0.5 = 2.12. The [[promised rate]] is —",
+          "opts": ["112%", "12% — the 6% doubled"],
+          "ans": 0,
+          "reveal": "Divide the whole gross return by the survival probability: the vanishing half is paid for by the paying half."
+        },
+        {
+          "prompt": "And the [[default premium]] = —",
+          "opts": ["112% − 6% = 106%", "112% — the same thing"],
+          "ans": 0,
+          "reveal": "Premium = promised MINUS the risk-free rate. Two different numbers — and the exam asks for each, in different sittings."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same ₹3,000 loan, FD at 6%. **Fill the promised rate** for each survival probability.",
+      "cols": ["p(repay)", "promised rate (%)"],
+      "rows": [
+        ["1.00 — certain repayment", { "ans": 6 }],
+        ["0.50", "112"],
+        ["0.25", { "ans": 324 }]
+      ],
+      "bank": ["6", "324", "318", "106"],
+      "expl": "Certainty first: 1.06/1 − 1 = 6% — no default, no premium, just the FD rate. At p = 0.25: 1.06/0.25 = 4.24 → 324%. The 318 and 106 chips are the PREMIUMS (promised − 6) — the other number the exam asks for; keep the pair straight."
+    },
+    {
+      "t": "classify",
+      "hint": "Premium or promised? **Sort what each ask wants reported.**",
+      "buckets": ["the promised rate", "promised − r_f (the premium)"],
+      "mode": "tap",
+      "items": [
+        { "txt": "What is the default premium that the lender should ask?", "k": 1 },
+        { "txt": "What is the promised interest rate that the lender should charge?", "k": 0 },
+        { "txt": "What premium, in addition to the time premium, should be asked?", "k": 1 },
+        { "txt": "What rate must be written into the loan contract?", "k": 0 }
+      ],
+      "expl": "The machine never changes — compute 1 + promised = (1 + r_f)/p first, every time. Then read the ask: the word 'premium' means subtract r_f; 'promised', 'charge' or 'contract' means report the whole rate. Three sittings want the premium; 2026-Jan flips to the promised rate and plants the premium as bait."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q226"],
+      "q": "A 1-year government bond offers a **10%** rate of return. Ankit has Rs **10,000**, which he can invest in the bond or lend to his friend Suresh. He believes Suresh will pay back the promised amount with an **80%** probability and nothing with a **20%** probability. What is the default premium that Ankit should ask from Suresh?",
+      "opts": ["37.50%", "27.50%", "17.50%", "10.00%"],
+      "ans": 1,
+      "expl": "Expected must match the bond: 0.80(1 + r) = 1.10 → 1 + r = 1.375 → promised 37.5%; the ask is the premium: 37.5 − 10 = **27.5%**. 37.50% is the whole promised rate — the other half of the pair; 10% prices the default at zero. 17.50% sits temptingly between them — recompute, never eliminate by feel."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q250"],
+      "q": "A 1-year government bond offers an **8%** rate of return. Sumit has Rs **20,000**, which he can invest in the bond or lend to Ramesh, who will pay back the promised amount with a **75%** probability and nothing with a **25%** probability. Sumit is **risk neutral**. What is the default premium that Sumit should ask from Ramesh?",
+      "opts": ["37%", "36%", "17%", "10%"],
+      "ans": 1,
+      "expl": "0.75(1 + r) = 1.08 → 1 + r = 1.44 → promised 44%, premium = 44 − 8 = **36%** (rupee check: 0.75 × 28,800 = 21,600 = 20,000 × 1.08). Divide by the survival probability — never multiply by (1 + default). 37% and 17% are decoys hugging the real answer from both sides — recompute rather than pattern-match."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q225"],
+      "q": "A 1-year government bond offers a **5%** rate of return. A **risk-neutral** lender lends ₹**50,000** to a friend, who will pay back the promised amount with an **80%** probability and nothing with a **20%** probability. What is the default premium (in addition to the time premium) that the lender should ask?",
+      "opts": ["31.25%", "26.25%", "6.25%", "5.00%"],
+      "ans": 1,
+      "expl": "0.80(1 + r) = 1.05 → promised 31.25%; 'in addition to the time premium' strips the 5%: **26.25%**. 31.25% is the whole promised rate; **6.25%** = 0.05/0.80 — grossing up only the interest while forgetting the ₹50,000 principal is also at risk; 5% prices default at nothing."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q7"],
+      "q": "A **risk-neutral** lender requires an expected return of **10%**. A borrower has a **20%** probability of total default (**0 recovery**). What is the **promised interest rate** that the lender should charge?",
+      "opts": ["10%", "20%", "27.5%", "37.5%"],
+      "ans": 3,
+      "expl": "Same machine, flipped ask: 0.80(1 + r) = 1.10 → 1 + r = 1.375 → **37.5%**, the contract rate itself. 27.5% is the default PREMIUM (37.5 − 10) — the answer to the OTHER sittings' wording, planted here; 20% just quotes the default probability; 10% promised would deliver an expected LOSS (0.8 × 1.10 = 0.88). Compute promised first, then read the ask.",
+      "why": {
+        "q": "Why-check — 37.5% and not 27.5% because:",
+        "opts": ["the stem asks for the CONTRACT (promised) rate, not the extra over 10%", "the promised rate is always the biggest option"],
+        "ans": 0,
+        "txt": "exactly — one computation, two reportable numbers; the ask's wording picks between them."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Can they pay at all?",
+      "text": "Before pricing a borrower's default, ask a cruder question: could he pay even if he sold EVERYTHING?\n\nEvery balance sheet obeys one identity: Assets = Liabilities + [[capital]]. [[solvent]] means assets exceed liabilities — capital is positive, full repayment is possible. [[insolvent]] means liabilities exceed assets — capital has gone negative, and someone must take a loss.\n\nThe exam's favourite bait compares liabilities to CAPITAL instead. 'Liabilities exceed capital' sounds dire, but it is true of almost every healthy bank — it measures leverage, not survival. Two sittings hang the same four options on this; only the asked word flips between solvent and insolvent."
+    },
+    {
+      "t": "classify",
+      "hint": "**Sort each borrower: solvent or insolvent?** One test — assets against liabilities.",
+      "buckets": ["solvent", "insolvent"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "owns 1,100 · owes 880", "k": 0 },
+        { "txt": "owns 900 · owes 1,050", "k": 1 },
+        { "txt": "owns 660 · owes 60", "k": 0 },
+        { "txt": "owns 720 · owes 900", "k": 1 }
+      ],
+      "expl": "Only assets-versus-liabilities decides: 1,100 > 880 and 660 > 60 are solvent (capital +220 and +600); 900 < 1,050 and 720 < 900 are insolvent (capital −150 and −180). Notice the first borrower owes FOUR times his capital and is still fine — liabilities-versus-capital never enters the test."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these borrowers is [[insolvent]]. **Tap it.**",
+      "a": { "txt": "liabilities 880, capital 220 — owes four times his capital", "ok": false },
+      "b": { "txt": "assets 900, liabilities 1,050", "ok": true },
+      "expl": "Insolvency compares liabilities to ASSETS: 1,050 > 900 → capital is −150 and creditors cannot be made whole. The first borrower's assets are 880 + 220 = 1,100 > 880 — heavily leveraged, perfectly [[solvent]]. 'Liabilities exceed capital' is the planted non-definition on both sittings' option lists."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q234"],
+      "q": "A borrower is called solvent if",
+      "opts": [
+        "His capital exceeds his assets.",
+        "His liabilities exceed his assets.",
+        "His assets exceed his liabilities.",
+        "His liabilities exceed his capital."
+      ],
+      "ans": 2,
+      "expl": "Solvent = he could pay everyone: **assets exceed liabilities**, i.e. capital > 0. 'Liabilities exceed assets' is insolvency, the exact opposite; 'capital exceeds assets' would need negative liabilities — impossible under Assets = Liabilities + Capital. 'Liabilities exceed capital' is the sort you just did: true of a healthy borrower owing 880 against capital 220, defining nothing."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q247"],
+      "q": "A borrower is called insolvent if",
+      "opts": [
+        "His capital exceeds his assets.",
+        "His liabilities exceed his assets.",
+        "His assets exceed his liabilities.",
+        "His liabilities exceed his capital."
+      ],
+      "ans": 1,
+      "expl": "Insolvent = **liabilities exceed assets** — capital has gone negative; selling everything still leaves creditors short. Same four options as 2024-Sep with the asked word flipped — read WHICH state the stem names before reaching for the remembered line. 'Liabilities exceed capital' stays the planted red herring either way."
+    },
+    {
+      "t": "story",
+      "title": "The stretch meter",
+      "text": "Solvency is a yes/no; lenders want a dial. HOW stretched is a balance sheet?\n\nThe [[leverage ratio]] = total assets ÷ [[capital]]. Leverage 8 means every rupee of own capital carries ₹8 of assets — the other ₹7 is borrowed. The cushion is the reciprocal: a 1/8 fall in asset values (12.5%) wipes the capital entirely. Thin capital, big amplifier.\n\nThe exam circles one trap: leverage is NOT debt-to-equity, NOT the capital ratio, NOT assets over liabilities — each of those appears as a planted option wearing leverage's name. And 2026-Jan runs the formula backwards: from leverage and assets, recover equity, then let the identity hand you liabilities."
+    },
+    {
+      "t": "worked",
+      "h": "Reading the stretch",
+      "intro": "Bharat Bank: assets **1,440**, liabilities **1,320**, capital **120**. How stretched — and what about its sister?",
+      "steps": [
+        {
+          "prompt": "Identity check first:",
+          "opts": ["1,320 + 120 = 1,440 ✓ — the sheet balances", "1,440 + 120 = 1,560 — add assets and capital"],
+          "ans": 0,
+          "reveal": "Assets = Liabilities + Capital, always — one second of checking catches misread stems."
+        },
+        {
+          "prompt": "[[leverage ratio]] = —",
+          "opts": ["1,440 ÷ 120 = 12 — assets over CAPITAL", "1,320 ÷ 120 = 11 — debt over equity"],
+          "ans": 0,
+          "reveal": "This exam's leverage is the equity multiplier, assets ÷ capital. D/E (11 here) is always exactly one less."
+        },
+        {
+          "prompt": "The cushion:",
+          "opts": ["a 1/12 ≈ 8.3% fall in assets wipes the capital", "a 12% fall is needed — same as the ratio"],
+          "ans": 0,
+          "reveal": "Cushion = 1 ÷ leverage = the capital ratio. Big leverage, thin cushion — that's the whole point of the dial."
+        },
+        {
+          "prompt": "Sister bank: assets **840**, leverage **7**. Its LIABILITIES = —",
+          "opts": ["840 − 840 ÷ 7 = 840 − 120 = 720", "840 ÷ 7 = 120 — done"],
+          "ans": 0,
+          "reveal": "Backwards is two moves: equity = assets ÷ leverage (120), then the identity gives liabilities (720). Stopping at 120 answers the wrong blank."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Two banks, same assets of **1,440**: Bank P holds capital **120**, Bank Q holds capital **240**. Compare —",
+      "a": "P's [[leverage ratio]]",
+      "b": "Q's [[leverage ratio]]",
+      "ans": ">",
+      "expl": "12 versus 6 — double the capital, half the leverage. The cushion tells the same story upside down: P dies on a one-twelfth (≈8.3%) asset fall, Q survives anything up to one-sixth. Leverage moves with thinness of capital, never with size of assets alone."
+    },
+    {
+      "t": "build",
+      "hint": "The backwards recipe's first move. **Complete it.**",
+      "pre": "Equity =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["Assets", "Leverage ratio", "Liabilities", "Capital ratio"],
+      "ans": ["Assets", "Leverage ratio"],
+      "render": "text",
+      "expl": "Equity = assets ÷ leverage, then Liabilities = Assets − Equity finishes the job. Dividing by the capital ratio would blow the number UP (it's leverage's reciprocal); starting from liabilities is circular — they're the unknown. And the step-1 equity itself is a planted option on the 2026 paper: don't stop early."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q227"],
+      "q": "Axis Bank has assets of **1000** units, liabilities of **750** units and capital of **250** units. What is the leverage ratio for Axis Bank?",
+      "opts": ["4", "3", "0.33", "0.25"],
+      "ans": 0,
+      "expl": "Leverage = total assets ÷ capital = 1000/250 = **4** (identity check: 750 + 250 = 1000 ✓). 3 is debt-to-equity (750/250) — always one less; 0.25 is the capital ratio (250/1000), leverage's reciprocal; 0.33 is 250/750. Amplification reading: a 25% asset fall wipes the whole capital."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q251"],
+      "q": "Axis Bank has assets of **1500** units, liabilities of **750** units and capital of **750** units. What is the leverage ratio for Axis Bank?",
+      "opts": ["4", "3", "2", "0.5"],
+      "ans": 2,
+      "expl": "Same words as 2024-Sep, new sheet: 1500/750 = **2**. 0.5 is the inverted capital ratio (750/1500); 3 comes from (assets + liabilities)/capital = 2250/750 — double-counting a side; 4 reconciles with no pair of the given figures. Leverage 2 means a 50% asset fall before insolvency — a thick cushion."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q223"],
+      "q": "Global Bank has total assets of **2,500** units, liabilities of **1,500** units, and capital of **1,000** units. What is the leverage ratio for Global Bank?",
+      "opts": ["0.4", "0.6", "1.67", "2.5"],
+      "ans": 3,
+      "expl": "2,500/1,000 = **2.5** — assets over CAPITAL, always. Every distractor is a real ratio wearing the wrong name: 0.4 is capital/assets (the capital ratio), 0.6 is liabilities/assets, 1.67 is assets/liabilities. D/E (1,500/1,000 = 1.5) isn't even offered — the exam's 'leverage' is the equity multiplier, full stop."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q19"],
+      "q": "MNO Bank has total assets of Rs **500 billion** and a leverage ratio of **5**. What is the value of the total liabilities of MNO Bank?",
+      "opts": ["Rs 100 billion", "Rs 300 billion", "Rs 400 billion", "Rs 500 billion"],
+      "ans": 2,
+      "expl": "Backwards, two moves: equity = 500 ÷ 5 = 100, then the identity gives liabilities = 500 − 100 = **Rs 400 billion**. Rs 100 billion is the step-1 equity, planted as an option — the sister-bank trap from the drill; Rs 500 billion would mean zero equity, i.e. infinite leverage. Cross-check: D/E = 400/100 = 4, one less than the asset leverage of 5 ✓."
+    }
+  ]
+}

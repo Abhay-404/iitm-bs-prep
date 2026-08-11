@@ -1,0 +1,614 @@
+{
+  "id": "dl-q1-feedforward",
+  "title": "Forward: matrices in, probabilities out",
+  "sub": "forward pass · softmax · cross-entropy · param count",
+  "marks": "~6 marks/sitting · asked in all 5 papers",
+  "glyph": "⏩",
+  "appearances": 14,
+  "terms": ["pre-activation", "activation", "sigmoid", "softmax", "cross-entropy", "linear output", "parameter"],
+  "gloss": {
+    "pre-activation": ["PRE-ACTIVATION (a) — the weighted sum wired into a neuron: a = w·x + b", "Multiply each incoming number by its wire's weight and add them up (plus the bias). The sum BEFORE any squashing."],
+    "activation": ["ACTIVATION (h) — the neuron's actual output: h = σ(a)", "What the neuron says after squashing its sum. THIS is what travels along the wires to the next layer."],
+    "sigmoid": ["SIGMOID — σ(z) = 1/(1+e⁻ᶻ), squashes any number into (0,1)", "A soft switch: big positive → near 1, big negative → near 0, exactly 0 → exactly 0.5."],
+    "softmax": ["SOFTMAX — pⱼ = e^(aⱼ) / Σₖ e^(aₖ): scores become probabilities", "Take e to the power of every score, then give each class its share of the total. The shares always add to 1."],
+    "cross-entropy": ["CROSS-ENTROPY LOSS — L = −ln(ŷ of the TRUE class), natural log", "A bill on the probability the network gave the right answer. Only the true class's number is read."],
+    "linear output": ["LINEAR OUTPUT — the head reports the weighted sum raw, no squashing", "For regression: prices, temperatures — anything that must be free to leave 0-to-1."],
+    "parameter": ["PARAMETER — any number training can change: every weight and every bias", "Weights live on the wires; each neuron adds one bias. Activation functions add nothing."],
+    "bias": ["BIAS (b) — the constant added to a neuron's weighted sum", "A head start the neuron gets before any input arrives; one per neuron, never on inputs."],
+    "weight": ["WEIGHT (w) — the multiplier sitting on one wire between two neurons", "How loudly one input speaks to one neuron."],
+    "one-hot": ["ONE-HOT — a label vector with a single 1 at the true class, 0 elsewhere", "y = (0,1,0) means: the truth is class 2, and nothing else."],
+    "logit": ["LOGIT — an output neuron's pre-activation score, before softmax", "The raw score a class earns; softmax turns the scores into shares."],
+    "MSE": ["MSE — MEAN SQUARED ERROR, the average of (ŷ − y)²", "The regression loss: how far the prediction sits from the truth, squared."]
+  },
+  "scenarios": {
+    "NET113": "The 1–1–3 net in the figure: one input → **1** [[sigmoid]] hidden neuron → **3** [[softmax]] output neurons. **No biases** anywhere; keep **two decimals** in every calculation. Given: W₁ = **1**, x = **2**, true [[one-hot]] label y = **(0, 1, 0)**.",
+    "JAN25": "The 2025-Jan chain. Network: **x ∈ R³** → hidden layer 1 with **3** sigmoid neurons (W₁) → hidden layer 2 with **2** sigmoid neurons (W₂) → output layer with **3** [[softmax]] neurons (W₃). **No biases** anywhere. Givens: W₁ rows **(0,1,1) / (1,0,1) / (1,1,0)**, W₂ rows **(0,0,1) / (1,1,0)**, W₃ rows **(0,1) / (1,1) / (1,0)**, input x = **(0, 1, 2)**, true [[one-hot]] label y = **(1, 0, 0)**. Keep **two decimals** in all calculations.",
+    "BIG5": "A **5-class** classifier: input **x ∈ R²⁰** → hidden layer of **10** sigmoid neurons → hidden layer of **10** sigmoid neurons → **5** [[softmax]] outputs. [[cross-entropy]] loss with natural log. **Ignore biases** for all neurons."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call before anything: a network must predict a Chennai flat's price — about ₹45,00,000. Its final neuron squashes every sum into 0-to-1. Can it ever say the price?",
+      "opts": ["Yes — training stretches the range", "No — a 0-to-1 squasher can never say it"],
+      "ans": 1,
+      "expl": "No amount of training pushes a squashed output past 1 — the output head's SHAPE decides what the network can even say. Price-like answers need a raw-sum head; class answers need probability heads. This lesson builds the whole pipeline: multiply-add, squash, share out, then the bill for being wrong."
+    },
+    {
+      "t": "story",
+      "title": "One neuron becomes a machine",
+      "text": "One [[sigmoid]] neuron takes inputs and says one number between 0 and 1. Real exam questions are bigger: three features in, three classes out — or a house's price.\n\nSo neurons get organized into layers. Every neuron in a layer reads ALL the outputs of the layer before: multiply each by a [[weight]], add them up (plus a [[bias]] when the stem gives one) — that sum is the [[pre-activation]] a. Squash it to get the [[activation]] h that travels on.\n\nA whole layer at once is just a = Wx + b, then h = σ(a) — and a deep network is those two moves repeated left to right. The last layer's squash is chosen by the task: probabilities for classes, the raw sum for a price. Every paper reruns this pipeline with new numbers.",
+      "graph": {
+        "nodes": [
+          { "id": "x1", "x": 0, "y": 0 },
+          { "id": "x2", "x": 0, "y": 2 },
+          { "id": "h1", "x": 2, "y": 0 },
+          { "id": "h2", "x": 2, "y": 2 },
+          { "id": "y", "x": 4, "y": 1, "h": "ŷ" }
+        ],
+        "edges": ["x1>h1", "x1>h2", "x2>h1", "x2>h2", "h1>y", "h2>y"]
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "Samosas ₹12 a plate, chai ₹10 a cup on the wires. **Tap the bill the neuron outputs.**",
+      "graph": {
+        "nodes": [
+          { "id": "x1", "x": 0, "y": 0, "h": "🥟 2 plates · ₹12" },
+          { "id": "x2", "x": 0, "y": 2, "h": "☕ 3 cups · ₹10" },
+          { "id": "n", "x": 3, "y": 1, "h": "bill = ?" }
+        ],
+        "edges": ["x1>n", "x2>n"]
+      },
+      "items": [
+        { "txt": "₹54", "ok": true },
+        { "txt": "₹22", "ok": false },
+        { "txt": "₹27", "ok": false },
+        { "txt": "₹5", "ok": false }
+      ],
+      "expl": "12×2 + 10×3 = **₹54** — multiply each input by its wire's [[weight]], then add: that sum is the [[pre-activation]]. ₹22 forgot the counts, ₹5 forgot the prices, ₹27 added where it should multiply. Every neuron in every paper starts with exactly this move."
+    },
+    {
+      "t": "worked",
+      "h": "The squash — and the rounding law",
+      "intro": "A [[sigmoid]] neuron never reports its raw sum — it squashes it through $\\sigma(z)=\\frac{1}{1+e^{-z}}$ first. Run the machine on clean numbers:",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "σ(0) = 1/(1+e⁰) = —",
+          "opts": ["0.5", "0"],
+          "ans": 0,
+          "reveal": "e⁰ = 1, so 1/(1+1) = 0.5. A neuron fed zero sits exactly in the middle — never at 0."
+        },
+        {
+          "prompt": "Now σ(1.5). First e^(−1.5) = 0.2231… — the papers print 'consider up to two digits after the decimal for all the calculations', so write —",
+          "opts": ["0.22", "0.2231"],
+          "ans": 0,
+          "reveal": "Round EVERY intermediate to two decimals — that printed line is part of the marking, not a suggestion. The keys are bands built around the rounded chain."
+        },
+        {
+          "prompt": "So σ(1.5) = 1/(1 + 0.22) = 1/1.22 = —",
+          "opts": ["0.82", "1.22"],
+          "ans": 0,
+          "reveal": "Every sigmoid output lands strictly inside (0,1) — if yours doesn't, you skipped the squash."
+        },
+        {
+          "prompt": "Negative side: σ(−1.5) = 1/(1 + e^(1.5)) = 1/(1 + 4.48) = —",
+          "opts": ["0.18", "0.82"],
+          "ans": 0,
+          "reveal": "1/5.48 = 0.18. Neat check: σ(z) + σ(−z) = 1, and 0.82 + 0.18 = 1."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "In this 1–1–3 net, a₁ = 1.5 and h₁ = σ(1.5) = 0.82. **Tap the number the three output wires carry.**",
+      "graph": {
+        "nodes": [
+          { "id": "x", "x": 0, "y": 1, "h": "x" },
+          { "id": "n", "x": 2, "y": 1, "h": "a₁, h₁" },
+          { "id": "o1", "x": 4, "y": 0 },
+          { "id": "o2", "x": 4, "y": 1 },
+          { "id": "o3", "x": 4, "y": 2 }
+        ],
+        "edges": ["x>n", "n>o1", "n>o2", "n>o3"]
+      },
+      "a": { "txt": "a₁ = 1.5", "ok": false },
+      "b": { "txt": "h₁ = 0.82", "ok": true },
+      "expl": "Only the [[activation]] h travels; the [[pre-activation]] a stays inside the neuron. Answering an 'output of the layer' question with the sum a is the exam's cheapest trap — 2025-Sep asks exactly that, hoping you report the raw sum."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q53"],
+      "scenario": "NET113",
+      "q": "What is the value of the output of the hidden layer? (Answer correct upto two digits after the decimal)",
+      "ans": 0.88,
+      "range": [0.84, 0.92],
+      "expl": "a₁ = W₁x = 1 × 2 = 2, then h₁ = σ(2) = 1/(1 + 0.14) = **0.88**. Reporting the pre-activation 2 answers the wrong letter — the stem itself separates aₖ from hₖ. A sigmoid output outside (0,1) is impossible, so 2 could never be right."
+    },
+    {
+      "t": "worked",
+      "h": "A whole layer in one go",
+      "intro": "Fresh net, from no paper: W rows **(1, 2)** and **(0, 3)**, biases b = (1, 0), input x = (2, 1). Each ROW of W belongs to one neuron:",
+      "render": "math",
+      "graph": {
+        "nodes": [
+          { "id": "x1", "x": 0, "y": 0, "h": "x₁ = 2" },
+          { "id": "x2", "x": 0, "y": 2, "h": "x₂ = 1" },
+          { "id": "n1", "x": 3, "y": 0, "h": "row (1,2), b=1" },
+          { "id": "n2", "x": 3, "y": 2, "h": "row (0,3), b=0" }
+        ],
+        "edges": ["x1>n1", "x1>n2", "x2>n1", "x2>n2"]
+      },
+      "steps": [
+        {
+          "prompt": "Neuron 1: row 1 of W times x, plus its bias: 1(2) + 2(1) + 1 = —",
+          "opts": ["5", "4"],
+          "ans": 0,
+          "reveal": "4 is the sum with the bias dropped — the most planted slip in this family. Row · input + bias, always."
+        },
+        {
+          "prompt": "h₁ = σ(5): e^(−5) = 0.0067 → 0.01, so 1/1.01 = —",
+          "opts": ["0.99", "1.01"],
+          "ans": 0,
+          "reveal": "Two-decimal rounding first, then divide. Big positive sums saturate near 1."
+        },
+        {
+          "prompt": "Neuron 2: 0(2) + 3(1) + 0 = 3, and h₂ = σ(3) = 1/1.05 = —",
+          "opts": ["0.95", "3"],
+          "ans": 0,
+          "reveal": "That is the whole layer: a = Wx + b = (5, 3), h = σ(a) = (0.99, 0.95). The next layer receives h, and the same two moves repeat."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "W rows (2,0,1) and (1,1,0); x = (1,0,2); no biases. **Fill each neuron's sum** a = row·x.",
+      "graph": {
+        "nodes": [
+          { "id": "x1", "x": 0, "y": 0, "h": "1" },
+          { "id": "x2", "x": 0, "y": 1, "h": "0" },
+          { "id": "x3", "x": 0, "y": 2, "h": "2" },
+          { "id": "n1", "x": 3, "y": 0, "h": "row (2,0,1)" },
+          { "id": "n2", "x": 3, "y": 2, "h": "row (1,1,0)" }
+        ],
+        "edges": ["x1>n1", "x1>n2", "x2>n1", "x2>n2", "x3>n1", "x3>n2"]
+      },
+      "cols": ["neuron", "a = row · x"],
+      "rows": [
+        ["n₁", { "ans": 4 }],
+        ["n₂", { "ans": 1 }]
+      ],
+      "expl": "a₁ = 2(1) + 0(0) + 1(2) = 4 and a₂ = 1(1) + 1(0) + 0(2) = 1. One row per neuron, marched across the input — that mechanical habit is worth 4+ marks per sitting."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q262"],
+      "scenario": "JAN25",
+      "q": "What is the value of the output of the first sigmoid neuron in the first hidden layer (i.e. h₁₁)? (Answer correct upto two digits after the decimal)",
+      "eq": "a₁ = W₁x with W₁ rows (0,1,1) / (1,0,1) / (1,1,0) and x = (0, 1, 2)",
+      "graph": {
+        "nodes": [
+          { "id": "x1", "x": 0, "y": 0, "h": "0" },
+          { "id": "x2", "x": 0, "y": 1, "h": "1" },
+          { "id": "x3", "x": 0, "y": 2, "h": "2" },
+          { "id": "h11", "x": 3, "y": 0, "h": "h₁₁ = ?" },
+          { "id": "h12", "x": 3, "y": 1 },
+          { "id": "h13", "x": 3, "y": 2 }
+        ],
+        "edges": ["x1>h11", "x1>h12", "x1>h13", "x2>h11", "x2>h12", "x2>h13", "x3>h11", "x3>h12", "x3>h13"]
+      },
+      "ans": 0.95,
+      "range": [0.91, 0.99],
+      "expl": "Row 1 of W₁ times x: 0(0) + 1(1) + 1(2) = 3, then h₁₁ = σ(3) = 1/1.05 = **0.95**. Reporting the pre-activation 3, or inventing a bias (σ(4) = 0.98), are the near-misses. Same row-times-input move as the drill, new digits."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q263"],
+      "scenario": "JAN25",
+      "q": "What is the value of the output of the first sigmoid neuron in the second hidden layer (i.e. h₂₁)? (Answer correct upto two digits after the decimal)",
+      "eq": "Layer 1 gave h₁ = (0.95, 0.88, 0.73). W₂ rows: (0,0,1) / (1,1,0); a₂ = W₂h₁",
+      "graph": {
+        "nodes": [
+          { "id": "h11", "x": 0, "y": 0, "h": "0.95" },
+          { "id": "h12", "x": 0, "y": 1, "h": "0.88" },
+          { "id": "h13", "x": 0, "y": 2, "h": "0.73" },
+          { "id": "h21", "x": 3, "y": 0, "h": "h₂₁ = ?" },
+          { "id": "h22", "x": 3, "y": 2 }
+        ],
+        "edges": ["h11>h21", "h11>h22", "h12>h21", "h12>h22", "h13>h21", "h13>h22"]
+      },
+      "ans": 0.67,
+      "range": [0.63, 0.71],
+      "expl": "Row (0,0,1) simply copies the third activation: a₂₁ = 0.73, so h₂₁ = σ(0.73) = **0.67**. Feeding the pre-activations (3, 2, 1) forward instead gives a₂₁ = 1 → 0.73 — the exact near-miss this question is built to catch. Activations travel; sums stay home."
+    },
+    {
+      "t": "chunks",
+      "hint": "Given w = 2, x = 1, b = −1, a student computed the neuron's output. **Tap the wrong step.**",
+      "render": "math",
+      "chunks": [
+        { "txt": "a = w·x = 2(1) = 2", "ok": true },
+        { "txt": "h = σ(a) = σ(2) = 0.88", "ok": false },
+        { "txt": "report h = 0.88", "ok": false }
+      ],
+      "expl": "The bias vanished: a = w·x + b = 2 − 1 = 1, so h = σ(1) = 0.73, not 0.88. Steps 2 and 3 are faithful to the wrong a. A dropped b is the planted wrong answer across sittings — whenever the stem hands you biases, they go into every sum."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q12"],
+      "q": "Binary classification: one input, a hidden layer of two [[sigmoid]] neurons, and a sigmoid output. Given **w₁ = 1, b₁₁ = 0, w₂ = −1, b₁₂ = 0, v₁ = 1, v₂ = 1, b₂₁ = 1, x = 1**. Compute the predicted output ŷ. (Answer correct to two decimal places)",
+      "eq": "h₁ = σ(w₁x + b₁₁), h₂ = σ(w₂x + b₁₂), ŷ = σ(v₁h₁ + v₂h₂ + b₂₁)",
+      "ans": 0.88,
+      "range": [0.86, 0.9],
+      "expl": "h₁ = σ(1) = 0.73 and h₂ = σ(−1) = 0.27 — they sum to 1 exactly; then a = 0.73 + 0.27 + 1 = 2 and ŷ = σ(2) = **0.88**. Dropping the output bias b₂₁ = 1 gives σ(1) = 0.73 — the same slip you just tapped. Skipping the final squash reports 2, which is not even a probability."
+    },
+    {
+      "t": "worked",
+      "h": "Clean sigmoid values",
+      "intro": "Same forward pass — but some stems hand you x = −ln 3 instead of a decimal, and that is a gift, not a threat. Watch with −ln 2:",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "e^(ln 2) = —",
+          "opts": ["2", "0.69"],
+          "ans": 0,
+          "reveal": "e and ln undo each other — e^(ln 2) is exactly 2, no calculator."
+        },
+        {
+          "prompt": "So σ(−ln 2) = 1/(1 + e^(ln 2)) = 1/(1 + 2) = —",
+          "opts": ["1/3", "2/3"],
+          "ans": 0,
+          "reveal": "Sign care: σ(−z) = 1/(1 + e^(+z)). The minus in the input flips the exponent positive, giving 1/(1+2) = 1/3 — not 1/(1 + 1/2) = 2/3, the sign slip."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "A net must output a flat's price: 4500000. **Tap the output head that can say it.**",
+      "a": { "txt": "output neuron applies σ to its sum", "ok": false },
+      "b": { "txt": "output neuron reports its raw weighted sum", "ok": true },
+      "expl": "A [[linear output]] reports the sum untouched, so any real number is reachable; a squasher is jailed in (0,1). Regression stems say 'the output layer is linear' — that line means: do NOT apply σ at the last step."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q46"],
+      "q": "Regression net: one input x, one hidden layer with two [[sigmoid]] neurons, [[linear output]], no biases. Given **w₁ = 1, w₂ = 1** (into the hidden pair), **w₃ = 8, w₄ = −4** (into the output), and **x = −ln 3**. Enter the value of ŷ.",
+      "eq": "ŷ = w₃·σ(w₁x) + w₄·σ(w₂x)",
+      "ans": 1,
+      "expl": "σ(−ln 3) = 1/(1 + e^(ln 3)) = 1/4 for BOTH hidden neurons, so ŷ = 8(0.25) − 4(0.25) = 2 − 1 = **1**. The output is linear — squashing it once more (σ(1) = 0.73) is the planted slip. Sign care: e^(−(−ln 3)) = 3, not 1/3."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q13"],
+      "q": "House-price regression with two features: overall quality x₁ and living area x₂ (sq. ft). Hidden layer: **3** sigmoid neurons (W₁, b₁); output: a single [[linear output]] neuron (W₂, b₂). Initialise **every W₁ entry = 0**, **every W₂ entry = 100**, **all biases = 0**. What price does this initial network give for a house with quality **8** and living area **3000**?",
+      "graph": {
+        "nodes": [
+          { "id": "x1", "x": 0, "y": 0, "h": "quality 8" },
+          { "id": "x2", "x": 0, "y": 2, "h": "area 3000" },
+          { "id": "n1", "x": 2, "y": 0 },
+          { "id": "n2", "x": 2, "y": 1 },
+          { "id": "n3", "x": 2, "y": 2 },
+          { "id": "y", "x": 4, "y": 1, "h": "ŷ" }
+        ],
+        "edges": ["x1>n1", "x1>n2", "x1>n3", "x2>n1", "x2>n2", "x2>n3", "n1>y", "n2>y", "n3>y"]
+      },
+      "ans": 150,
+      "expl": "W₁ = 0 wipes the inputs: every hidden sum is 0, and σ(0) = **0.5** — never 0. The linear head then reports 100(0.5) + 100(0.5) + 100(0.5) + 0 = **150**, the same for every house. Answering 0 forgets σ(0) = 0.5; answering 50 forgets there are three hidden neurons."
+    },
+    {
+      "t": "story",
+      "title": "Scores into beliefs",
+      "text": "The pipeline ends with scores — one [[logit]] per class, any size, any sign. But a 3-class answer should behave like a belief: every class gets a positive share, and the shares add to 1. Raw scores do neither.\n\n[[softmax]] fixes them in two moves: raise e to every score, then hand each class its slice of the total. Big score → big share. Equal scores → perfectly equal shares, 1/K each — the papers test that degenerate case by name.\n\nAnd because the recipe is only exponentials and one division, it runs backwards too: given the share you want, solve for the score. Both directions are asked."
+    },
+    {
+      "t": "worked",
+      "h": "The share-out",
+      "intro": "Fresh scores from a 3-class net: a = (2, 1, 1). Run [[softmax]]:",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "e² = 7.39, e¹ = 2.72 (twice). The denominator = 7.39 + 2.72 + 2.72 = —",
+          "opts": ["12.83", "4"],
+          "ans": 0,
+          "reveal": "The denominator is the sum of EXPONENTIALS. 4 is the raw-score sum 2+1+1 — softmax never uses it."
+        },
+        {
+          "prompt": "Class 1's share: 7.39/12.83 = —",
+          "opts": ["0.58", "0.50"],
+          "ans": 0,
+          "reveal": "0.50 is the raw-score division 2/4 — normalising scores instead of exponentials is the planted slip in every softmax question."
+        },
+        {
+          "prompt": "The full vector (0.58, 0.21, 0.21) sums to —",
+          "opts": ["1.00", "0.97"],
+          "ans": 0,
+          "reveal": "Softmax outputs always total exactly 1 — the free sanity check the papers reward."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "A 3-class head outputs logits (4, 4, 4). After [[softmax]], class 1's probability vs 1/3:",
+      "a": "class 1's probability",
+      "b": "1/3",
+      "ans": "=",
+      "expl": "e⁴/(3e⁴) = 1/3 exactly — the e⁴ cancels top and bottom. Equal logits always mean perfectly uniform beliefs, whatever the common value is; the papers rerun this degenerate case under different disguises."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q264"],
+      "scenario": "JAN25",
+      "q": "What is the value of the output of the first neuron in the third (output) layer with the softmax activation (i.e. h₃₁)? (Answer correct upto two digits after the decimal)",
+      "eq": "Layer 2 gave h₂ = (0.67, 0.86). W₃ rows: (0,1) / (1,1) / (1,0); a₃ = W₃h₂, then softmax",
+      "graph": {
+        "nodes": [
+          { "id": "h21", "x": 0, "y": 0, "h": "0.67" },
+          { "id": "h22", "x": 0, "y": 2, "h": "0.86" },
+          { "id": "o1", "x": 3, "y": 0, "h": "h₃₁ = ?" },
+          { "id": "o2", "x": 3, "y": 1 },
+          { "id": "o3", "x": 3, "y": 2 }
+        ],
+        "edges": ["h21>o1", "h21>o2", "h21>o3", "h22>o1", "h22>o2", "h22>o3"]
+      },
+      "ans": 0.26,
+      "range": [0.22, 0.3],
+      "expl": "a₃ = W₃h₂ = (0.86, 1.53, 0.67); exponentials 2.36, 4.62, 1.95 sum to 8.93; h₃₁ = 2.36/8.93 = **0.26**. Check: 0.26 + 0.52 + 0.22 = 1.00. Normalising the raw scores (0.86/3.06 = 0.28) skips the exponentials — the planted slip; applying sigmoid instead gives 0.70."
+    },
+    {
+      "t": "worked",
+      "h": "Softmax in reverse",
+      "intro": "Fresh 4-class head: logits (a₁, 0, 0, 0). Which a₁ makes class 1's probability exactly 1/2?",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "The three zero-logits contribute e⁰ + e⁰ + e⁰ = —",
+          "opts": ["3", "0"],
+          "ans": 0,
+          "reveal": "e⁰ = 1, never 0 — a zero logit still casts a full vote."
+        },
+        {
+          "prompt": "e^(a₁)/(e^(a₁) + 3) = 1/2 forces e^(a₁) = —",
+          "opts": ["3", "1.5"],
+          "ans": 0,
+          "reveal": "Cross-multiply: 2e^(a₁) = e^(a₁) + 3. For a 50% share, the winner's exponential must equal the SUM of all the others — not just beat each one."
+        },
+        {
+          "prompt": "a₁ = ln 3 = —",
+          "opts": ["1.10", "0.48"],
+          "ans": 0,
+          "reveal": "Undo e with the NATURAL log; 0.48 is log₁₀3, the base trap."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "3 classes, logits (a₁, 0, 0), target p₁ = 3/4. **Tap what e^(a₁) must equal.**",
+      "pre": "p₁ = e^(a₁) / (e^(a₁) + 2) = 3/4",
+      "render": "math",
+      "chunks": [
+        { "txt": "6", "ok": true },
+        { "txt": "3", "ok": false },
+        { "txt": "2", "ok": false },
+        { "txt": "3/4", "ok": false }
+      ],
+      "expl": "Cross-multiply: 4e^(a₁) = 3e^(a₁) + 6, so e^(a₁) = 6 and a₁ = ln 6 = 1.79. Shortcut worth memorising: e^(a₁) = p/(1−p) × (sum of the others' exponentials) = 3 × 2 = 6."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q14"],
+      "q": "Consider a 3-class [[softmax]] output with pre-activations a_L = **(a₁, 0, 0)**. Find the value of a₁ for which the predicted probability of class 1 is exactly **0.5**. (Answer correct to two decimal places)",
+      "ans": 0.69,
+      "range": [0.67, 0.71],
+      "expl": "e^(a₁)/(e^(a₁) + 2) = 1/2 → e^(a₁) = 2 → a₁ = ln 2 = **0.69**. a₁ = 0 gives the uniform 1/3, not 0.5 — the winner's exponential must EQUAL the other two's sum. Same reverse recipe as the drill, new digits."
+    },
+    {
+      "t": "story",
+      "title": "The bill for a belief",
+      "text": "The network now hands out probabilities. Training needs one number saying how BAD they were.\n\n[[cross-entropy]] is that bill, and it is brutally simple: look up the probability the network gave the TRUE class — the 1 in the [[one-hot]] label — and charge L = −ln of it. Nothing else is read.\n\nGive the truth 0.9 and the bill is small: −ln(0.9) = 0.11. Give it 0.1 and the bill explodes: 2.30. Confidently wrong costs a fortune. The other classes' probabilities never enter — summing the log over all of them is the planted wrong answer. One lookup, one natural log, one minus sign."
+    },
+    {
+      "t": "chunks",
+      "hint": "The loss reads exactly one number. **Tap the probability cross-entropy bills.**",
+      "pre": "ŷ = (0.2, 0.7, 0.1), one-hot truth y = (0, 0, 1). L = −ln( ? )",
+      "render": "math",
+      "chunks": [
+        { "txt": "0.2", "ok": false },
+        { "txt": "0.7", "ok": false },
+        { "txt": "0.1", "ok": true }
+      ],
+      "expl": "y's 1 sits at class 3, so L = −ln(0.1) = 2.30 — a huge bill for a confident miss. Tapping 0.7, the biggest probability, is the exam's favourite wrong turn: the loss reads the TRUE class, not the loudest one."
+    },
+    {
+      "t": "worked",
+      "h": "Billing a fresh belief",
+      "intro": "Fresh numbers: ŷ = (0.5, 0.4, 0.1), truth y = (1, 0, 0).",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Cross-entropy reads —",
+          "opts": ["0.5 only", "all three probabilities"],
+          "ans": 0,
+          "reveal": "The one-hot y zeroes every term but the true class's. Summing −ln over all three gives 3.91 — the classic wrong answer."
+        },
+        {
+          "prompt": "L = −ln(0.5) = —",
+          "opts": ["0.69", "−0.69"],
+          "ans": 0,
+          "reveal": "ln of a number below 1 is negative; the minus sign flips the bill positive. This loss is never negative."
+        },
+        {
+          "prompt": "If the truth were class 3 instead (probability 0.1): L = −ln(0.1) = —",
+          "opts": ["2.30", "1.00"],
+          "ans": 0,
+          "reveal": "Confidently wrong explodes the bill. 1.00 is the log₁₀ trap — the papers say natural log."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q54"],
+      "scenario": "NET113",
+      "q": "What is the value of the [[cross-entropy]] loss? (use natural log; answer correct upto two digits after the decimal)",
+      "eq": "W₂ = (−1, 1, 2)ᵀ acts on the hidden output; from the earlier part, h₁ = 0.88",
+      "ans": 1.28,
+      "range": [1.22, 1.32],
+      "expl": "a₂ = W₂h₁ = (−0.88, 0.88, 1.76); exponentials 0.41, 2.41, 5.81 sum to 8.63; the truth y = (0,1,0) picks class 2: ŷ₂ = 2.41/8.63 = 0.28. L = −ln(0.28) = **1.27–1.28** depending on where you round — both inside the key's band. Taking −ln of the biggest probability 0.67 grades the wrong class."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q265"],
+      "scenario": "JAN25",
+      "q": "What is the value of the cross entropy loss? (use natural log; per the paper's note, consider up to two digits after the decimal for ALL the calculations)",
+      "eq": "From the previous part: ŷ = (0.26, 0.52, 0.22); true label y = (1, 0, 0)",
+      "ans": 1.35,
+      "expl": "The truth is class 1, so L = −ln(0.26) = **1.35**. The fork: carrying full precision through the whole chain gives −ln(0.2636) = 1.33, but the key is exactly 1.35 — the paper's two-decimal line is part of the marking, so bill the rounded 0.26. Summing −ln over all three classes (3.51) and using log₁₀ (0.59) are the planted wrong turns; only the true class's probability is ever read."
+    },
+    {
+      "t": "worked",
+      "h": "When every weight is the same",
+      "intro": "Fresh degenerate net: a 4-class classifier, any depth, with EVERY weight set to one unknown value w.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "All 4 output logits are then —",
+          "opts": ["identical", "zero"],
+          "ans": 0,
+          "reveal": "Every neuron in a layer sees the same inputs through the same weights, so a layer's outputs all match — and the sameness rides the pipeline to the logits, whatever w is."
+        },
+        {
+          "prompt": "Softmax of 4 equal logits gives each class —",
+          "opts": ["1/4", "cannot say without w"],
+          "ans": 0,
+          "reveal": "Equal scores → uniform shares; the e^z cancels. The unknown w never mattered."
+        },
+        {
+          "prompt": "The true class holds 0.25, so L = −ln(0.25) = —",
+          "opts": ["1.39", "−1 (insufficient information)"],
+          "ans": 0,
+          "reveal": "ln 4 = 1.39, fully computable with w unknown — entering −1 would throw the marks away."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q49"],
+      "scenario": "BIG5",
+      "q": "If **all the weights** in the network have the **same value**, find the [[cross-entropy]] loss for an arbitrary data-point. If it can be computed, enter the value correct to two places after the decimal; if the information is **not sufficient**, enter **−1**.",
+      "ans": 1.61,
+      "range": [1.59, 1.63],
+      "expl": "Same weights everywhere → every logit equal → softmax = 1/5 per class, regardless of w and of x. L = −ln(0.2) = ln 5 = **1.61** — computable, so −1 throws the marks away. 0.20 (the probability itself) and log₁₀5 = 0.70 are the planted near-misses."
+    },
+    {
+      "t": "story",
+      "title": "The mark-earning bookkeeping",
+      "text": "Two question families need no forward pass at all — just careful bookkeeping.\n\nFirst: 'how many parameters?' Every layer contributes (inputs × neurons) weights, plus one [[bias]] per neuron — IF biases are in the count. The papers flip that convention between sittings: one says 'ignore biases', the next says 'parameters' and means biases too. Step one is always reading the stem, never computing.\n\nSecond: the output head is a design choice. Classification: K [[softmax]] neurons billed by [[cross-entropy]]. Regression — a price, any real number — needs ONE neuron with a [[linear output]], billed by [[MSE]], the squared distance to the truth. Swap the task, swap the whole head."
+    },
+    {
+      "t": "taps",
+      "hint": "A [[parameter]] is any number training can change. **Tap everything that counts as a parameter.**",
+      "items": [
+        { "txt": "a weight on a wire between two neurons", "ok": true },
+        { "txt": "the bias added inside a neuron", "ok": true },
+        { "txt": "the sigmoid squashing function", "ok": false },
+        { "txt": "the input values x", "ok": false },
+        { "txt": "the softmax at the output layer", "ok": false }
+      ],
+      "expl": "Trainable numbers only: one [[weight]] per wire, one [[bias]] per neuron. Activations (sigmoid, softmax) and the data x carry no knobs — they add zero to any count. Everything else in this act is arithmetic on exactly those two piles."
+    },
+    {
+      "t": "classify",
+      "hint": "Five exam stems. Sort each by its counting convention — **does the stem put biases in the count?**",
+      "buckets": ["weights only", "weights + biases"],
+      "items": [
+        { "txt": "Find the number of weights in the network. Ignore biases for all neurons.", "k": 0 },
+        { "txt": "Enter the number of parameters in the network.", "k": 1 },
+        { "txt": "The network has biases on every neuron. How many trainable parameters?", "k": 1 },
+        { "txt": "Count the connections (weights) between all layers.", "k": 0 },
+        { "txt": "Ignore the biases. Enter the number of parameters.", "k": 0 }
+      ],
+      "expl": "'Parameters' includes biases by default — unless a line like 'ignore biases' kills them, which the last stem does. 2025-May says 'weights, ignore biases' (350); 2026-Jan says 'parameters' (91). Same recipe, opposite convention — the read decides the mark."
+    },
+    {
+      "t": "worked",
+      "h": "Counting a fresh net",
+      "intro": "Fresh net: 4 inputs → 3 sigmoid neurons → 2 outputs, biases on every neuron. Stem asks: number of parameters.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Step one, before any arithmetic — are biases in this count?",
+          "opts": ["in — 'parameters' means weights AND biases", "out — parameters = weights"],
+          "ans": 0,
+          "reveal": "Nothing in the stem kills them, so biases count. Settle this BEFORE computing, every single time."
+        },
+        {
+          "prompt": "Weights: 4×3 + 3×2 = —",
+          "opts": ["18", "24"],
+          "ans": 0,
+          "reveal": "Each layer gives inputs × neurons; blocks chain by ADDING. 4×3×2 = 24 multiplies the layers together — the planted error."
+        },
+        {
+          "prompt": "Biases: one per neuron, none on inputs: 3 + 2 = —",
+          "opts": ["5", "9"],
+          "ans": 0,
+          "reveal": "Inputs are data, not neurons — no bias there. Total: 18 + 5 = 23."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q48"],
+      "scenario": "BIG5",
+      "q": "Find the number of **weights** in the network.",
+      "ans": 350,
+      "expl": "Stem says WEIGHTS and 'ignore biases': 20×10 + 10×10 + 10×5 = 200 + 100 + 50 = **350**. Adding biases (+25) gives 375 — the wrong convention here. Multiplying 20×10×5 = 1000 chains the layers the wrong way."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q5"],
+      "q": "A regression network has input **x ∈ R¹⁰**, **2 hidden layers with 5 sigmoid neurons each**, and an output layer with **1 sigmoid neuron**. Enter the number of **parameters** in the network.",
+      "ans": 91,
+      "expl": "'Parameters', and nothing kills the biases — count both piles: (10×5 + 5) + (5×5 + 5) + (5×1 + 1) = 55 + 30 + 6 = **91**. Weights-only gives 80 — the convention trap pointing the opposite way from 2025-May's 350. The input layer contributes no biases of its own."
+    },
+    {
+      "t": "classify",
+      "hint": "Same body, different head. **Sort each piece by the task it serves.**",
+      "buckets": ["classification head", "regression head"],
+      "items": [
+        { "txt": "output layer: K neurons with softmax", "k": 0 },
+        { "txt": "output layer: one neuron reporting its raw sum", "k": 1 },
+        { "txt": "loss: cross-entropy, −ln(ŷ of the true class)", "k": 0 },
+        { "txt": "loss: mean squared error (ŷ − y)²", "k": 1 },
+        { "txt": "outputs must be positive and sum to 1", "k": 0 },
+        { "txt": "target: a price in rupees, any size", "k": 1 }
+      ],
+      "expl": "Classification: softmax over K classes graded by [[cross-entropy]]. Regression: one [[linear output]] neuron graded by [[MSE]] — a price can't live inside a probability. Converting a net between tasks means swapping ALL three pieces of the head, not one."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q50"],
+      "q": "You are adapting a network built for **10-class image classification** to a regression task: predicting the **price of a car**. Which modifications are essential or standard practice? (select all)",
+      "opts": [
+        "Change the activation function of the final output layer to a linear function.",
+        "Set the number of neurons in the output layer to one.",
+        "Change the loss function from Categorical Cross-Entropy to Mean Squared Error (MSE).",
+        "Use accuracy as the primary metric to evaluate the model's performance.",
+        "Keep the softmax activation function in the output layer to scale the predicted price."
+      ],
+      "ans": [0, 1, 2],
+      "expl": "The whole head swaps: one neuron, [[linear output]], [[MSE]] — exactly the three you sorted. Accuracy reads ≈0% on continuous targets, and softmax over ONE neuron outputs e^a/e^a = 1 forever, so the last two are poison. Partial marking: a missed correct or an extra wrong both cost — pick exactly three."
+    }
+  ]
+}

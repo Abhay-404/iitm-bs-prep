@@ -1,0 +1,290 @@
+{
+  "id": "st-q2-combination-coverage",
+  "title": "Mixing inputs without exploding",
+  "sub": "decision tables · ECC · BCC · additional vs total",
+  "marks": "5–6 marks/Q · asked in all 5 papers",
+  "glyph": "🔀",
+  "appearances": 6,
+  "terms": [
+    "input space partitioning",
+    "characteristic",
+    "block",
+    "decision table",
+    "ECC",
+    "BCC",
+    "base choice",
+    "ACoC"
+  ],
+  "gloss": {
+    "input space partitioning": [
+      "INPUT SPACE PARTITIONING (ISP) — describe each input as a characteristic split into blocks",
+      "Instead of infinite inputs, a short menu: pick one block per characteristic and that's one test."
+    ],
+    "characteristic": [
+      "CHARACTERISTIC — one property of the input that gets partitioned, e.g. 'grade band'",
+      "One dropdown of the form — each input (or property of it) you will split into blocks."
+    ],
+    "block": [
+      "BLOCK — one of the disjoint classes a characteristic is split into",
+      "One option in the dropdown: grade ≥9 is one block, grade <8 is another."
+    ],
+    "equivalence class": [
+      "EQUIVALENCE CLASS — a set of inputs the program should treat identically",
+      "Every value in the class behaves the same, so testing one stands for all — Quiz-1's partitioning idea."
+    ],
+    "decision table": [
+      "DECISION TABLE — rows = conditions, each column = one COMBINATION of classes → one test",
+      "The combiner: it pairs up classes from several inputs, and each column reads off as a test case."
+    ],
+    "black-box": [
+      "BLACK-BOX TESTING — designing tests from the specification, never from the code",
+      "You know what it should do, not how it's written — tests come from the spec."
+    ],
+    "ECC": [
+      "EACH CHOICE COVERAGE (ECC) — every block of every characteristic appears in at least one test",
+      "The cheapest deal: everything shows up somewhere; minimum tests = the LARGEST block count."
+    ],
+    "BCC": [
+      "BASE CHOICE COVERAGE (BCC) — one base test, then vary ONE characteristic at a time through its non-base blocks",
+      "Total = 1 + Σ(blocks − 1). The exam's favourite counting question."
+    ],
+    "base choice": [
+      "BASE CHOICE — the chosen 'typical' block for every characteristic; together they form the base test",
+      "Your default order — every other BCC test changes exactly one thing from it."
+    ],
+    "ACoC": [
+      "ALL COMBINATIONS COVERAGE (ACoC) — every combination of blocks: Π Bᵢ (multiply the counts)",
+      "The full cross-product — thorough, explosive, and the standing wrong option (3 × 2 × 3 = 18)."
+    ]
+  },
+  "scenarios": {
+    "CHAI": "A chai stall's order form has three characteristics: **size** [S, M, L] · **milk** [dairy, oat] · **syrup** [none, low, med, high, extra]."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call before we start: a scholarship form has 3 grade bands, 2 attendance bands and 3 gender options. How many DIFFERENT complete forms can a student submit?",
+      "opts": [
+        "8 — add the options up",
+        "18 — multiply them"
+      ],
+      "ans": 1,
+      "expl": "Every grade band pairs with every attendance band with every gender: 3 × 2 × 3 = **18**. Testing all 18 is called All Combinations — and it explodes fast. This lesson is about the cheaper deals testers cut instead, worth 5–6 marks in every paper."
+    },
+    {
+      "t": "story",
+      "title": "One knob at a time isn't enough",
+      "text": "You've tested every grade band alone, every attendance band alone. Ship it? A bug can hide where inputs *meet* — the wrong scholarship goes out only when grade is low AND attendance is low. One-input-at-a-time tests never put those two together.\n\nTesters name the pieces with [[input space partitioning]]: each input is a [[characteristic]], split into [[block]]s — its [[equivalence class]]es — and a test picks **one block from every characteristic**. To catch interaction bugs you must control *combinations* of blocks, and [[decision table]]s are the [[black-box]] technique built for exactly that: each column pairs one class per input and becomes one test.\n\nClasses are the ingredients; the table is the combiner. First job: know which technique does which job."
+    },
+    {
+      "t": "contrast",
+      "hint": "A scholarship bug pays the wrong amount only when **grade is low AND attendance is low**. Tap the plan that can catch it.",
+      "a": { "txt": "T1: grade low, attendance high · T2: grade high, attendance low", "ok": false },
+      "b": { "txt": "T1: grade high, attendance high · T2: grade low, attendance low", "ok": true },
+      "expl": "Plan A uses each low value once — but never *together*, so the bug never fires. Combination bugs need tests that control combinations, which is what [[decision table]]s systematise. Covering each class somewhere ≠ covering classes together."
+    },
+    {
+      "t": "classify",
+      "hint": "Four testers describe their moves. Sort each move to its technique — **what does the move act on?**",
+      "buckets": ["equivalence classes", "boundaries", "decision table"],
+      "items": [
+        { "txt": "split marks into <40, 40–75, >75 and pick one value from each", "k": 0 },
+        { "txt": "probe 39, 40 and 41 around the pass mark", "k": 1 },
+        { "txt": "one column per (marks-class, attendance-class) pair, action row below", "k": 2 },
+        { "txt": "test the value just beyond the maximum allowed", "k": 1 },
+        { "txt": "cross category with payment-mode, prune the impossible pairings", "k": 2 },
+        { "txt": "treat all ages 18–60 as one case", "k": 0 }
+      ],
+      "expl": "Classes split ONE input; boundary probes walk the edges of ONE range; only the [[decision table]] acts on **combinations across inputs**. That one-liner is a 5-mark question."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q25"],
+      "q": "Which of the following types of [[black-box]] testing is most suitable for handling **multiple inputs** by considering different **combinations** of [[equivalence class]]es?",
+      "opts": [
+        "Equivalence class partitioning",
+        "Boundary value analysis",
+        "Decision tables",
+        "Random testing"
+      ],
+      "ans": 2,
+      "expl": "Decision tables are built from combinations: rows = conditions, each column = one combination of classes = one test. Equivalence class partitioning is the planted near-miss — it makes classes for a SINGLE input and says nothing about combining them. BVA probes one variable's edges; random testing has no structure at all.",
+      "why": {
+        "q": "Quick why-check — decision tables win because:",
+        "opts": [
+          "their columns pair up classes from SEVERAL inputs at once",
+          "they test the boundary of every class"
+        ],
+        "ans": 0,
+        "txt": "exactly — partitioning makes the classes, the table combines them."
+      }
+    },
+    {
+      "t": "story",
+      "title": "The cheapest deal: ECC",
+      "text": "Laying out ALL combinations explodes: a form with 3 × 2 × 5 blocks needs 30 columns. Real projects buy cheaper coverage deals.\n\nThe cheapest is [[ECC]] — Each Choice Coverage: **every block of every characteristic appears in at least one test**. Nothing about pairs, nothing about combinations. (Papers call a characteristic with its block list a *partition*.)\n\nThe saving comes from parallelism: one test isn't one block — it spends one block from *every* characteristic at once. Short characteristics ride along inside the longest one's tests, so the minimum is the **largest block count** — max(Bᵢ), never the sum. Watch it work."
+    },
+    {
+      "t": "tablefill",
+      "scenario": "CHAI",
+      "hint": "Build the ECC test set. **Fill the two gaps so every block appears at least once.**",
+      "cols": ["test", "size", "milk", "syrup"],
+      "rows": [
+        ["T1", "S", "dairy", "none"],
+        ["T2", "M", "oat", "low"],
+        ["T3", { "ans": "L" }, "dairy", "med"],
+        ["T4", "S", "oat", { "ans": "high" }],
+        ["T5", "M", "dairy", "extra"]
+      ],
+      "bank": ["L", "M", "high", "low"],
+      "expl": "Five tests cover all 3 + 2 + 5 = 10 blocks, because each row spends one block from EVERY column in parallel — S, M, dairy and oat simply repeat. That is [[ECC]]: everything appears somewhere, no pairing promised. The bottleneck is the longest column — syrup's 5."
+    },
+    {
+      "t": "compare",
+      "q": "Three partitions have blocks [g, h], [1, 2, 3, 4, 5, 6] and [p, q].",
+      "a": "minimum tests for [[ECC]]",
+      "b": "6",
+      "ans": "=",
+      "expl": "max(2, 6, 2) = 6 — the 6-block partition is the bottleneck, and the others repeat inside its 6 tests. The sum 10 (and partial sums like 8) are the exam's planted options. Parallel consumption, never addition."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q29"],
+      "q": "Four partitions have blocks $[A_1, A_2, A_3]$, $[B_1, B_2, B_3]$, $[w, x, y, z]$ and $[Y, N]$. What is the **minimum** number of tests required to satisfy Each Choice Coverage ([[ECC]])?",
+      "opts": ["8", "4", "5", "7"],
+      "ans": 1,
+      "hints": [
+        "one test spends one block from EVERY partition at once",
+        "the longest partition is the bottleneck"
+      ],
+      "expl": "max(3, 3, 4, 2) = **4** — line the blocks up in columns and repeat blocks in the shorter partitions. **7** is the planted sum-trap (3 + 4); blocks from different partitions ride in the same test, so counts never add. The full cross-product would be 3·3·4·2 = 72 — a different criterion entirely."
+    },
+    {
+      "t": "story",
+      "title": "The workhorse: BCC",
+      "text": "[[ECC]] is cheap but careless — you never choose *which* combinations appear. The other extreme, [[ACoC]] — All Combinations, the full cross-product Π Bᵢ — is thorough but explodes (30, 72, 18…).\n\nThe exam's workhorse sits between: [[BCC]] — Base Choice Coverage. Pick a [[base choice]] — the most typical block of each characteristic. That is test one. Then vary **one characteristic at a time** through its non-base blocks, holding the rest at base. A characteristic with Bᵢ blocks contributes Bᵢ − 1 extra tests.\n\nTotal: **1 + Σ(Bᵢ − 1)**. Linear, not multiplicative — and it has appeared in every one of the five papers."
+    },
+    {
+      "t": "worked",
+      "h": "BCC by hand",
+      "scenario": "CHAI",
+      "intro": "Base choice: **(M, oat, low)**. Count the BCC tests.",
+      "steps": [
+        {
+          "prompt": "the base choice itself gives —",
+          "opts": ["1 test: (M, oat, low)", "0 tests — it's just a setting"],
+          "ans": 0,
+          "reveal": "The base choice IS the first test."
+        },
+        {
+          "prompt": "vary size, keeping (oat, low). Extra tests —",
+          "opts": ["2: S and L", "3: S, M and L"],
+          "ans": 0,
+          "reveal": "Only NON-base blocks — re-running M would repeat the base test. Blocks − 1."
+        },
+        {
+          "prompt": "vary milk the same way, then syrup —",
+          "opts": ["1 extra, then 4 extra", "2 extra, then 5 extra"],
+          "ans": 0,
+          "reveal": "(2 − 1) + (5 − 1): every characteristic contributes blocks − 1."
+        },
+        {
+          "prompt": "so the BCC total is —",
+          "opts": ["1 + 2 + 1 + 4 = 8", "3 × 2 × 5 = 30"],
+          "ans": 0,
+          "reveal": "1 + Σ(Bᵢ − 1) = 8. The 30 is [[ACoC]] — the full cross-product, a far costlier criterion."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "**Build the BCC total-count formula.**",
+      "pre": "BCC total = 1 +",
+      "slots": 1,
+      "bank": ["Σ(Bᵢ − 1)", "Σ Bᵢ", "max(Bᵢ)", "Π Bᵢ", "Σ(Bᵢ + 1)"],
+      "ans": ["Σ(Bᵢ − 1)"],
+      "expl": "One base test, plus blocks − 1 variations per characteristic. Σ Bᵢ forgets the base block is already used; max(Bᵢ) is [[ECC]]'s number; Π Bᵢ is [[ACoC]]'s cross-product."
+    },
+    {
+      "t": "chunks",
+      "hint": "Papers give the base as raw values. **Tap the block that grade = 9.6 belongs to.**",
+      "pre": "grade = 9.6 ∈",
+      "chunks": [
+        { "txt": "≥ 9", "ok": true },
+        { "txt": "≥ 8 and < 9", "ok": false },
+        { "txt": "< 8", "ok": false }
+      ],
+      "expl": "9.6 clears 9, so the base sits in block ≥9 — the other 2 grade blocks become the 'vary grade' tests. Your first move on a BCC table is always mapping each raw base value (9.6, 85%, Male) to its block."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 6 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q31"],
+      "q": "ISP for a scholarship program. Characteristics: **grade** — blocks ≥9, [8,9), <8 · **attendance** — ≥90%, <90 · **gender** — Male, Female, Others. Base choice: grade = **9.6**, attendance = **85%**, gender = **Male**. What is the minimum number of tests (**including the base choice**) required to satisfy [[BCC]]?",
+      "opts": ["3", "6", "12", "18"],
+      "ans": 1,
+      "hints": [
+        "map each base value to its block first",
+        "1 + Σ(blocks − 1), one characteristic at a time"
+      ],
+      "expl": "Blocks are 3, 2, 3 → total = 1 + (2 + 1 + 2) = **6**. **18** is 3 × 2 × 3, the [[ACoC]] cross-product trap; **3** is [[ECC]]'s max(3, 2, 3) — a different criterion. Note attendance = 85% landed in block <90: values map to blocks before any counting."
+    },
+    {
+      "t": "story",
+      "title": "Read the ask",
+      "text": "You can count BCC tests now — so the papers stopped testing the formula and started testing your *reading*. Some stems ask the **total** number of tests: 1 + Σ(Bᵢ − 1). Others ask the **additional** tests beyond the base: Σ(Bᵢ − 1), no 1.\n\nWhichever the stem wants, the *other* number is polished and waiting in the options.\n\nSame recipe every time: find the block counts, sum the (Bᵢ − 1), then read the ask — keep the 1 or drop it. Two quick reps, then a speed round on the real papers."
+    },
+    {
+      "t": "contrast",
+      "hint": "Partitions with [4, 4, 3] blocks, base picked. The stem asks for **ADDITIONAL tests — tap the right count.**",
+      "a": { "txt": "1 + 3 + 3 + 2 = 9", "ok": false },
+      "b": { "txt": "3 + 3 + 2 = 8", "ok": true },
+      "expl": "Additional means beyond the base test, so the 1 is excluded: Σ(Bᵢ − 1) = 8. The 9 is the TOTAL — and it will always sit in the options when 'additional' is asked, and vice-versa."
+    },
+    {
+      "t": "chunks",
+      "hint": "A real stem, piece by piece. **Tap the word that decides whether the 1 stays.**",
+      "chunks": [
+        { "txt": "How many", "ok": false },
+        { "txt": "additional", "ok": true },
+        { "txt": "tests", "ok": false },
+        { "txt": "will be required", "ok": false },
+        { "txt": "to satisfy BCC?", "ok": false }
+      ],
+      "expl": "'Additional' drops the base test: answer Σ(Bᵢ − 1). 'Total' or 'including the base choice' keeps the 1. Read the ask before touching the arithmetic — the mirror number is always planted."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "speed": true,
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q19"],
+      "q": "Three partitions have blocks $[A, B, C]$, $[1, 2, 3]$ and $[x, y]$. The base choice is $(C, 2, y)$. How many **additional** tests will be required to satisfy Base Choice Coverage ([[BCC]])?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 2,
+      "expl": "Additional = Σ(Bᵢ − 1) = 2 + 2 + 1 = **5**. **6** is the total with the base test included — the planted flip. **3** is just the number of partitions, the other classic slip."
+    },
+    {
+      "t": "mcq",
+      "speed": true,
+      "badges": ["2025-May · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q21"],
+      "q": "Four partitions have blocks $[A, B, C, D]$, $[1, 2, 3]$, $[p, q]$ and $[x, y]$. The base choice is $(C, 2, q, y)$. How many **additional** tests will be required to satisfy Base Choice Coverage ([[BCC]])?",
+      "opts": ["8", "9", "10", "7"],
+      "ans": 3,
+      "expl": "Σ(Bᵢ − 1) = 3 + 2 + 1 + 1 = **7**. **8** is the total (base included) — same flip, one more partition. Same recipe as 2025-Jan, new digits."
+    },
+    {
+      "t": "mcq",
+      "speed": true,
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q3"],
+      "q": "Four partitions have blocks $[A_1, A_2, A_3, A_4]$, $[B_1, B_2]$, $[u, v, w, x, y]$ and $[Z_1, Z_2, Z_3]$. The base choice is $(A_2, B_1, w, Z_1)$. What is the **total** number of tests required to satisfy Base Choice Coverage ([[BCC]])?",
+      "opts": ["10", "11", "12", "14"],
+      "ans": 1,
+      "expl": "Total = 1 + (3 + 1 + 4 + 2) = **11**. The ask flipped back to TOTAL — **10** is the additional-only count, the mirror trap. **14** is Σ Bᵢ = 4 + 2 + 5 + 3, counting every block as its own test — not BCC arithmetic."
+    }
+  ]
+}

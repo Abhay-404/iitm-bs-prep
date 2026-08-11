@@ -1,0 +1,197 @@
+{
+  "id": "st-q1-levels-and-types",
+  "title": "Who tests it — and can they see inside?",
+  "sub": "testing levels · black box vs white box · scenario→type",
+  "marks": "≈6 marks/sitting · asked in all 5 papers",
+  "glyph": "📦",
+  "appearances": 6,
+  "terms": ["unit testing", "integration testing", "system testing", "acceptance testing", "white box", "black box"],
+  "gloss": {
+    "unit testing": ["UNIT TESTING — testing one function/class in isolation, by its developer", "The coder checks a single piece of code the day it's written — smallest scope, needs the source."],
+    "integration testing": ["INTEGRATION TESTING — testing the interfaces between already-tested modules", "Each piece works alone; now wire them together and check the handoffs. In this course it counts as WHITE box."],
+    "system testing": ["SYSTEM TESTING — the fully assembled system tested against the requirements spec", "The supplier's own independent test team runs the whole app before delivery."],
+    "acceptance testing": ["ACCEPTANCE TESTING — done by/for the end customer against the committed requirements", "The customer tries the delivered product and decides: accept and pay, or reject."],
+    "black box": ["BLACK BOX (functional) TESTING — tests designed from the specification only", "You never open the code — feed inputs, check behaviour against what was promised."],
+    "white box": ["WHITE BOX (structural) TESTING — tests designed from the source and internal structure", "You look inside — branches, calls and module wiring decide what to test."],
+    "stress testing": ["STRESS TESTING — driving the system beyond its expected load limits", "Push past the breaking point — 10× the users, exhausted memory — and watch how it fails."],
+    "beta testing": ["BETA TESTING — a near-final release given to real external users", "Ordinary users try it in their own homes and report failures; they never see the code."],
+    "performance testing": ["PERFORMANCE TESTING — measuring speed and resource use under expected load", "How fast does it respond with normal traffic? Timing and throughput, not correctness."],
+    "usability testing": ["USABILITY TESTING — how easily a real user can access and operate the UI", "Can a human find the button, read the screen, finish the task comfortably?"],
+    "regression testing": ["REGRESSION TESTING — re-running existing tests after a change", "Did the fix break something that used to work? Old tests, run again."],
+    "functional testing": ["FUNCTIONAL TESTING — checking outputs/behaviour against the specification", "Given these inputs, does the system compute the right result?"],
+    "interface fault": ["INTERFACE FAULT — a defect in the handoff between modules", "Each module is right on its own; the data passed between them goes wrong."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Four checkpoints, four owners",
+      "text": "A Chennai startup is building your hostel's tiffin-delivery app. Testing doesn't wait for the finished product — every phase of the build gets its own checkpoint, and each checkpoint has its own owner.\n\n[[unit testing]] — the developer checks one function, the day it's written. [[integration testing]] — the team wires finished modules together and checks the handoffs. [[system testing]] — the supplier's independent test team runs the whole app against the requirements. [[acceptance testing]] — the customer runs the delivered app and decides whether to accept and pay.\n\nSame product, four checkpoints, four different owners. The exam's favourite trick is asking WHO stands at each checkpoint — so own the order first, then the owners."
+    },
+    {
+      "t": "order",
+      "hint": "**Put the four checkpoints in build order** — earliest first.",
+      "items": [
+        "Unit testing — one function, just written",
+        "Integration testing — modules wired, handoffs checked",
+        "System testing — the whole app against the requirements",
+        "Acceptance testing — the customer decides to accept and pay"
+      ],
+      "render": "text",
+      "expl": "Each level pairs with a development phase — code, subsystem design, architecture, requirements (the V-model). Scope grows at every step: one function → module handoffs → whole system → delivered product. The papers rarely ask the order itself; they ask WHO stands at each level — that's next."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each activity. One test every time: **whose side of the delivery is it?**",
+      "buckets": ["supplier's side", "customer's side"],
+      "items": [
+        { "txt": "⚙️ a developer checks one function's if-branches the day it's written", "k": 0 },
+        { "txt": "🔗 the build team wires login and cart together and checks the data handoff", "k": 0 },
+        { "txt": "🏢 an independent test team runs the fully assembled app against the requirements spec", "k": 0 },
+        { "txt": "🧾 the client runs the delivered app in their own office before releasing payment", "k": 1 }
+      ],
+      "expl": "Only [[acceptance testing]] crosses the delivery line — done by the end customer, against the committed requirements, to decide accept-or-reject. The trap is the third card: \"whole app vs requirements\" smells like the customer's job, but [[system testing]] is the supplier's own independent team. Who performs it is the exam's discriminator."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is [[acceptance testing]]. **Tap it.**",
+      "a": { "txt": "🏢 the supplier's own test team certifies the full app against the requirements spec", "ok": false },
+      "b": { "txt": "🧾 the end customer runs the delivered app to decide whether to accept and pay", "ok": true },
+      "expl": "Both test the whole product against requirements — the split is the PERSON. Supplier's team → [[system testing]]; the end customer's accept-and-pay decision → [[acceptance testing]]. 2026-Jan hangs 5 marks on exactly this split."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q9"],
+      "q": "Which type of testing is done by the **end customer** to ensure that the delivered product meets the **committed requirements**?",
+      "opts": ["Unit Testing", "Integration Testing", "Acceptance Testing", "System Testing"],
+      "ans": 2,
+      "expl": "\"By the end customer\" pins it: [[acceptance testing]] is the customer's accept-and-pay gate on the committed requirements. [[system testing]] is the near-miss — same whole-app-vs-requirements scope, but run by the supplier's own test team, never the customer.",
+      "why": {
+        "q": "Quick why-check — it's acceptance, not system, because:",
+        "opts": ["the end customer performs it", "it tests the complete product"],
+        "ans": 0,
+        "txt": "both levels test the complete product — only the performer separates them."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Can the tester see inside?",
+      "text": "Two ways to test a mixer-grinder: read the manual and feed it dal — or open the casing and probe the wiring. Software testing has the same split. [[black box]]: tests come from the specification alone; the tester never opens the code. [[white box]]: tests come from the internals — source, branches, module structure.\n\nThis course's rule, and three papers agree: the colour follows the level. [[unit testing]] and [[integration testing]] look inside — white box. [[stress testing]], [[beta testing]], [[performance testing]] and [[acceptance testing]] work purely from the spec — black box.\n\nThe papers ask this ONE taxonomy from both directions — \"which are white?\" one sitting, \"which are black?\" the next — so read the ask before you tick."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these testers is working **white box**. Tap them.",
+      "a": { "txt": "📋 designs tests purely from the requirements document — never opens the repo", "ok": false },
+      "b": { "txt": "🌿 picks inputs to force every if-branch of the source code to execute", "ok": true },
+      "expl": "Branches live in the code, so B cannot even start without reading the source — [[white box]]. A never looks inside — [[black box]]. Every version of this question reduces to one test: must the tester see the internals?"
+    },
+    {
+      "t": "classify",
+      "hint": "Six testing types. Sort by one question: **must the tester see the internals?**",
+      "buckets": ["white box", "black box"],
+      "items": [
+        { "txt": "unit testing", "k": 0 },
+        { "txt": "stress testing", "k": 1 },
+        { "txt": "integration testing", "k": 0 },
+        { "txt": "beta testing", "k": 1 },
+        { "txt": "performance testing", "k": 1 },
+        { "txt": "acceptance testing", "k": 1 }
+      ],
+      "expl": "Unit needs the code; integration needs the module and call structure to test the wiring — both white. [[integration testing]] is the planted trap: it feels black because the modules are \"finished\", but three papers (2025-Jan, 2025-Sep, 2026-May) all mark it white. Stress, beta, performance, acceptance run from the spec — black. One card is missing: [[system testing]] sits near the line — mostly spec-driven, but when a paper bundles it as \"integration and system\", the bundle MAY need internals, so it rides white."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q31"],
+      "q": "Which of the following types of testing **may require knowledge of the internal structure and the source code** under test? (select all)",
+      "opts": ["Unit testing", "Performance testing", "Acceptance testing", "Integration and system testing"],
+      "ans": [0, 3],
+      "expl": "Unit is the canonical white-box level; integration (and system) testing needs the module and call structure to exercise the interfaces. [[performance testing]] is the planted trap — \"tuning needs profiling\" — but designing the tests needs only the timing requirements: black box. Partial marking: a missed correct or an extra wrong both cost."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q203"],
+      "q": "Which of the following testing methods are **white box**, i.e. require knowledge about the internals of the program? (select all)",
+      "opts": ["Unit Testing", "Stress Testing", "Integration Testing", "Beta Testing"],
+      "ans": [0, 2],
+      "expl": "Same taxonomy as 2025-Jan, new distractors: [[stress testing]] drives load at the system boundary and [[beta testing]] hands the build to real users — neither ever opens the code. Unit and integration stay white. Partial marking — tick exactly these two."
+    },
+    {
+      "t": "taps",
+      "hint": "2026-May flips the ask. **Tap every type you'd tick when the stem says BLACK box.**",
+      "items": [
+        { "txt": "acceptance testing", "ok": true },
+        { "txt": "unit testing", "ok": false },
+        { "txt": "performance testing", "ok": true },
+        { "txt": "integration testing", "ok": false }
+      ],
+      "expl": "Ask flipped, ticks flip: black box = spec-only, so acceptance and performance go in; unit and integration stay out. Ticking the white pair out of habit is how a fully-known taxonomy still loses 5 marks."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q13"],
+      "q": "Which of the following testing methods are **black box**, i.e. those that do **not** require knowledge about the internals of the program? (select all)",
+      "opts": ["Integration Testing", "Unit Testing", "Beta Testing", "Stress Testing"],
+      "ans": [2, 3],
+      "expl": "Beta hands the build to real end users; stress pushes load past the stated limits — both are designed from the spec, never the source. Ticking unit or integration here means you answered the 2025-Sep direction, not this one. Partial marking punishes that spray."
+    },
+    {
+      "t": "story",
+      "title": "The deciding phrase",
+      "text": "The last exam move: a short story — an app, some users, a failure — and you name the testing type. The scenery lies. \"Smartphones, tablets, desktops\" sounds like a device problem; \"crashes on a big night\" sounds dramatic. Ignore scenery; hunt the ONE deciding phrase.\n\nModules correct alone, but the handoff between them fails → an [[interface fault]] → [[integration testing]]. \"Users can easily access and use the UI\" → [[usability testing]]. Load pushed far past normal → [[stress testing]].\n\nOne phrase pins the answer. Everything else in the stem is decoration."
+    },
+    {
+      "t": "chunks",
+      "hint": "Fresh scenario. **Tap the phrase that pins the testing type.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "On IPL-final night,", "ok": false },
+        { "txt": "the food app works fine for one user,", "ok": false },
+        { "txt": "but 50,000 simultaneous orders", "ok": true },
+        { "txt": "make it crash.", "ok": false }
+      ],
+      "expl": "Load pushed far past normal is the pin — [[stress testing]]. \"Make it crash\" is only the symptom, and \"works fine for one user\" merely rules out unit-level bugs; the deciding phrase is the **50,000** stampede."
+    },
+    {
+      "t": "classify",
+      "hint": "Name the type. **Hunt the deciding phrase**, ignore the scenery.",
+      "buckets": ["integration", "usability", "stress"],
+      "items": [
+        { "txt": "🔐 OTP and wallet modules each pass alone; the txn id gets mangled in the OTP→wallet handoff", "k": 0 },
+        { "txt": "👵 users can't find the 'book ticket' button on the redesigned screen", "k": 1 },
+        { "txt": "🚂 tatkal opens at 10:00 and 200,000 users hit refresh at once; the site dies", "k": 2 },
+        { "txt": "📱 the 'Pay' button renders off-screen on small phones, so users can't tap it", "k": 1 },
+        { "txt": "🛒 payment succeeds but the confirmation never reaches the cart module; orders hang", "k": 0 }
+      ],
+      "expl": "Correct-alone-but-handoff-fails → [[interface fault]] → [[integration testing]]. Can-the-user-find/read/tap-it → [[usability testing]], even when the scenery is devices and screens. A stampede far past normal load → [[stress testing]]."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q3"],
+      "q": "An e-commerce application has separate modules for user authentication, shopping cart management and payment processing. Each module behaves correctly **in isolation**, but customer login sessions are **transferred incorrectly between modules** during checkout. Which type of testing is primarily intended to identify such problems?",
+      "opts": ["Stress testing", "Integration testing", "Regression testing", "Usability testing"],
+      "ans": 1,
+      "expl": "Correct alone + broken handoff = [[interface fault]], exactly what [[integration testing]] targets. [[regression testing]] is the distractor — it re-runs old tests after a change, and nothing here changed. [[stress testing]] needs load, and this bug fires for one calm user."
+    },
+    {
+      "t": "contrast",
+      "hint": "Both mention many devices. One is [[usability testing]]. **Tap it.**",
+      "a": { "txt": "⏱️ measures page-load time on phones, tablets and desktops under normal traffic", "ok": false },
+      "b": { "txt": "👆 checks users can easily find, read and tap the UI on phones, tablets and desktops", "ok": true },
+      "expl": "The devices are scenery in both cards. \"Easily find and use\" is the human-ease criterion — [[usability testing]]; timing under load is [[performance testing]]. 2025-May plants exactly this fork."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q20"],
+      "q": "A test engineer checks a web application to ensure that users can **easily access and use the application user interface** on different types of devices — smartphones, tablets and desktop computers — all with different form factors and screen sizes. Which type of testing does this scenario represent?",
+      "opts": ["Stress Testing", "Usability Testing", "Functional Testing", "Performance Testing"],
+      "ans": 1,
+      "expl": "\"Easily access and use the user interface\" is the deciding phrase — [[usability testing]]. The many-devices scenery tempts a compatibility answer, but that option isn't offered. No load appears (kills stress and performance) and no output is checked against a spec (kills [[functional testing]])."
+    }
+  ]
+}

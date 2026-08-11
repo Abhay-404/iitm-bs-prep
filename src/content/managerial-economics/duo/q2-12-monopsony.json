@@ -1,0 +1,308 @@
+{
+  "id": "me-q2-monopsony",
+  "title": "The only boss in town",
+  "sub": "single buyer · MFC doubling · two-step recipe · unit trap",
+  "marks": "2–4 marks/sitting · asked in all 5 sittings",
+  "glyph": "🏭",
+  "appearances": 10,
+  "terms": ["monopsonist", "MFC", "MRP", "monopsonistic exploitation"],
+  "gloss": {
+    "monopsonist": [
+      "MONOPSONIST — the SINGLE BUYER in a market; here, the only employer of this kind of labour",
+      "One buyer, many sellers — the mirror image of a monopoly. Workers have nowhere else to go."
+    ],
+    "MFC": [
+      "MFC — MARGINAL FACTOR COST (a.k.a. marginal expenditure, ME): the extra cost of one more worker, d(W·n)/dn",
+      "The newcomer's wage PLUS the raise now owed to everyone already hired — always above the wage."
+    ],
+    "MRP": [
+      "MRP — MARGINAL REVENUE PRODUCT: the revenue one more worker brings in; the firm's demand curve for labour",
+      "What the next worker is WORTH to the firm — output price × the extra output they make."
+    ],
+    "monopsonistic exploitation": [
+      "MONOPSONISTIC EXPLOITATION — the gap MRP − W at the chosen hire: workers are paid below their worth",
+      "The single buyer's wedge: each worker produces more value than the wage they receive."
+    ],
+    "supply curve": [
+      "SUPPLY CURVE (of labour) — the lowest wage that attracts each number of workers",
+      "Read it at n to find what you MUST pay to get n workers — this is the line the monopsonist's wage comes from."
+    ],
+    "competitive market": [
+      "COMPETITIVE LABOUR MARKET — many buyers, wage set where supply meets demand (W = MRP)",
+      "The benchmark: more workers hired at a higher wage than under monopsony."
+    ]
+  },
+  "scenarios": {
+    "FACTORY": "The only **garment factory** in a small town hires stitchers by the day. Labour supply: **W = 60 + 25n** (₹/day needed to attract n stitchers). Demand — the value a stitcher adds ([[MRP]]): **W = 510 − 25n**.",
+    "TA": "A university is the **only employer of teaching assistants (TAs)** in its town — a [[monopsonist]] in the TA market. Demand for TAs (the university's [[MRP]]): **W = 30000 − 125n**. Supply of TAs: **W = 1000 + 75n**. W is the annual salary (in \\$); n is the number of TAs.",
+    "NURSE": "A city hospital is the **only employer of nurses** in town. Demand for nurses (the hospital's [[MRP]]): **W = 40000 − 160n**. Supply of nurses: **W = 2000 + 110n**. W is the annual salary (in \\$); n is the number of nurses.",
+    "LABOR26": "A firm produces **Q = 5L**, sold at a fixed price of **\\$10** per unit. **L is measured in thousands of hours of labour per week.** The firm is the only employer in its labour market and faces the labour supply **w = 2 + 2L** (\\$ per hour)."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you run the only factory in a village. Your 3 helpers earn ₹200/day each; to attract a 4th you must offer ₹220 — and pay ALL of them ₹220. What does helper #4 really cost you per day?",
+      "opts": ["₹220 — the new helper's wage", "₹280 — the wage plus everyone's raise"],
+      "ans": 1,
+      "expl": "Helper #4's own wage is ₹220, but the three old hands each get a ₹20 raise: 220 + 3×20 = **₹280**. When the only employer in town hires, every raise ripples backward through the payroll — that hidden ₹60 is what this whole lesson is about."
+    },
+    {
+      "t": "story",
+      "title": "The only boss in town",
+      "text": "A [[monopsonist]] is the single BUYER — one employer, many workers, the mirror image of a monopoly. Being the only place to work, it faces the town's whole labour [[supply curve]]: attracting more workers takes a higher wage, and — no secret side-deals — the higher wage goes to everyone already hired.\n\nSo the true cost of one more worker is his wage plus all the raises: a number ABOVE the wage, called [[MFC]] — marginal factor cost.\n\nFor a straight-line supply curve the shortcut is beautiful: MFC keeps the **same intercept and doubles the slope**. First, feel where the raises hide."
+    },
+    {
+      "t": "worked",
+      "h": "The bill, before and after",
+      "intro": "The factory's day-wage must rise ₹20 for each extra helper it wants: 3 helpers work for ₹200 each, 4 would need ₹220 each.",
+      "steps": [
+        {
+          "prompt": "Daily bill with 3 helpers — 3 × 200 =",
+          "opts": ["₹600", "₹800"],
+          "ans": 0,
+          "reveal": "The whole crew earns the same daily wage — the supply curve's wage at n = 3."
+        },
+        {
+          "prompt": "Bill with 4 helpers — 4 × 220 =",
+          "opts": ["₹880", "₹820"],
+          "ans": 0,
+          "reveal": "Everyone moves to ₹220 — no secret deals. 820 pretends the old three kept ₹200."
+        },
+        {
+          "prompt": "So helper #4 truly costs 880 − 600 =",
+          "opts": ["₹280 — above his ₹220 wage", "₹220 — just his wage"],
+          "ans": 0,
+          "reveal": "₹220 wage + three ₹20 raises = ₹280. That gap between [[MFC]] and the wage grows with every extra hire."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "Supply: W = 90 + 10n. **Build the MFC line.**",
+      "pre": "MFC =",
+      "slots": 2,
+      "sep": " ",
+      "bank": ["90", "+ 20n", "180", "+ 10n", "+ 40n"],
+      "ans": ["90", "+ 20n"],
+      "render": "math",
+      "expl": "The wage bill is W·n = 90n + 10n², and its slope is 90 + 20n: **intercept stays, slope doubles**. Doubling the intercept too (180) is the planted slip. Keeping + 10n is just the supply curve again — that quiet miss will later hand you the competitive answer, not the monopsonist's."
+    },
+    {
+      "t": "compare",
+      "q": "Same town: supply W = 90 + 10n. At n = 2:",
+      "a": "[[MFC]] of the 2nd worker",
+      "b": "the wage W(2)",
+      "ans": ">",
+      "expl": "W(2) = 110, but MFC = 90 + 20(2) = 130. The wage pays only the newcomer; MFC adds the raises owed to the crew already inside. On a linear supply curve the gap widens with every hire — MFC pulls away from supply."
+    },
+    {
+      "t": "story",
+      "title": "The two-step recipe",
+      "text": "Now the full machine. The firm's demand for labour is [[MRP]] — what the next worker is worth in revenue. The [[monopsonist]] keeps hiring while workers bring in more than they cost, so **quantity** comes from MRP = [[MFC]].\n\nThen the wage. It does NOT pay what workers are worth — it pays the least that attracts $n^*$ workers, read off the [[supply curve]] at $n^*$. Two curves, two jobs: MFC decides HOW MANY, supply decides HOW MUCH.\n\nOne recipe, five sittings. Every planted wrong answer is this recipe with one wire crossed — usually a wage read off the wrong curve.",
+      "graph": {
+        "nodes": [
+          { "id": "pick n*", "x": 1, "y": 1, "h": "MRP = MFC" },
+          { "id": "pay W*", "x": 1, "y": 3, "h": "supply at n*" }
+        ],
+        "edges": ["pick n*>pay W*"],
+        "start": "pick n*",
+        "goal": "pay W*"
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Full solve, fresh town",
+      "scenario": "FACTORY",
+      "intro": "Stitchers: supply **W = 60 + 25n**, demand (MRP) **W = 510 − 25n**, both ₹/day. Run the recipe.",
+      "steps": [
+        {
+          "prompt": "Step 1 — MFC from supply W = 60 + 25n:",
+          "opts": ["60 + 50n — intercept stays, slope doubles", "120 + 50n"],
+          "ans": 0,
+          "reveal": "d[(60 + 25n)n]/dn = 60 + 50n. Only the slope doubles — never the intercept."
+        },
+        {
+          "prompt": "Step 2 — hire where MRP = MFC: 510 − 25n = 60 + 50n →",
+          "opts": ["$n^*$ = 6", "$n^*$ = 9"],
+          "ans": 0,
+          "reveal": "450 = 75n → $n^*$ = 6. (9 is what demand = supply would give — hold that thought.)"
+        },
+        {
+          "prompt": "Step 3 — the wage. Read $n^*$ = 6 into —",
+          "opts": ["supply: W = 60 + 25(6) = ₹210", "demand: W = 510 − 25(6) = ₹360"],
+          "ans": 0,
+          "reveal": "Pay the least that fills 6 chairs: ₹210, off the supply curve. ₹360 is what stitcher #6 is WORTH — nobody is paid that."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "scenario": "FACTORY",
+      "hint": "Same board, $n^*$ = 6. Two numbers on the table — **tap the wage the stitchers actually receive.**",
+      "a": { "txt": "₹360 — the demand/MRP line at n = 6", "ok": false },
+      "b": { "txt": "₹210 — the supply line at n = 6", "ok": true },
+      "expl": "Supply says ₹210 already brings 6 stitchers through the door — why offer more? ₹360 is the VALUE of the 6th stitcher, and reading the wage off that curve is the exam's favourite wrong answer. Quantity from MRP = MFC, wage from supply — every time."
+    },
+    {
+      "t": "tablefill",
+      "hint": "New mini-board: supply W = 30 + 15n, demand W = 390 − 15n. **Run the two steps.**",
+      "cols": ["step", "value"],
+      "rows": [
+        ["MFC line", "30 + 30n"],
+        ["$n^*$ from MRP = MFC", { "ans": 8 }],
+        ["wage, from supply at $n^*$", { "ans": 150 }]
+      ],
+      "expl": "390 − 15n = 30 + 30n → 360 = 45n → $n^*$ = 8; supply then pays 30 + 15(8) = ₹150. Demand at n = 8 reads ₹270 — the worth, never the wage. Two steps, same order, every board."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 2 marks", "2024-May · 2 marks", "2025-Jan · 1 mark"],
+      "qids": [
+        "managerial-economics-quiz-2-2024-jan-q244",
+        "managerial-economics-quiz-2-2024-may-q112",
+        "managerial-economics-quiz-2-2025-jan-q223"
+      ],
+      "scenario": "TA",
+      "q": "How many TAs will the university hire as a [[monopsonist]]?",
+      "opts": ["105", "120", "125", "115"],
+      "ans": 0,
+      "hints": ["MFC = 1000 + 150n — double the supply slope", "30000 − 125n = 1000 + 150n"],
+      "expl": "MFC = 1000 + 150n; MRP = MFC gives 29000 = 275n → n ≈ **105** (105.45, rounded to whole TAs). Forgetting to double the slope solves demand = supply and gives 145 — the competitive count, not even on offer. 115, 120 and 125 answer no consistent condition at all. Word-identical in three papers: one recipe, three sittings of marks."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 2 marks", "2024-May · 2 marks", "2025-Jan · 1 mark"],
+      "qids": [
+        "managerial-economics-quiz-2-2024-jan-q245",
+        "managerial-economics-quiz-2-2024-may-q113",
+        "managerial-economics-quiz-2-2025-jan-q224"
+      ],
+      "scenario": "TA",
+      "q": "What wage will it pay to a TA?",
+      "opts": ["8632", "8875", "7868", "9146"],
+      "ans": 1,
+      "hints": ["Drop n = 105 into the SUPPLY curve", "1000 + 75(105)"],
+      "expl": "W = 1000 + 75(105) = **8875** — the supply curve's wage at the chosen hire. The TA is WORTH 30000 − 125(105) = 16875, nearly double the pay — reading the wage off demand (or off MFC, 16750) is the classic error. The other options decode to no consistent n (9146 → n ≈ 108.6; 8632 → n ≈ 101.8): pure arithmetic-care bait.",
+      "why": {
+        "q": "Quick why-check — the supply curve, because:",
+        "opts": ["it is the least wage that attracts the 105 TAs", "it gives the biggest number available"],
+        "ans": 0,
+        "txt": "exactly — a monopsonist never pays worth, only necessity, and supply IS 'what must I offer to get n workers'."
+      }
+    },
+    {
+      "t": "story",
+      "title": "The wedge and the missing jobs",
+      "text": "Why do examiners love this answer? Because it exposes a distortion. At the chosen hire the TA produces 16875 of value and is paid 8875 — a gap of 8000 per TA, every year. That gap is [[monopsonistic exploitation]]: the single buyer marks wages DOWN below worth, exactly as a monopolist marks prices UP above cost.\n\nAgainst the [[competitive market]] benchmark — supply = demand — the monopsonist hires FEWER workers at a LOWER wage. Fewer jobs and thinner pay-packets, at once.\n\nThe papers weaponise that benchmark: the competitive count is planted among the options, waiting for anyone who forgot to double the slope. Spot it, name it, avoid it."
+    },
+    {
+      "t": "compare",
+      "scenario": "FACTORY",
+      "q": "Back at the stitching factory (supply W = 60 + 25n, MRP W = 510 − 25n):",
+      "a": "stitchers hired by the monopsonist",
+      "b": "stitchers a [[competitive market]] would hire",
+      "ans": "<",
+      "expl": "Monopsony: 6. Competitive (demand = supply): 450 = 50n → 9 stitchers, paid ₹285 against the monopsonist's ₹210 — under-hire AND under-pay. And that competitive 9 is exactly the number an un-doubled slope hands you."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q48"],
+      "scenario": "NURSE",
+      "q": "How many nurses will the hospital hire as a [[monopsonist]]?",
+      "opts": ["100", "120", "140", "160"],
+      "ans": 0,
+      "hints": ["MFC = 2000 + 220n", "40000 − 160n = 2000 + 220n"],
+      "expl": "Same recipe, new digits: MFC = 2000 + 220n, so 38000 = 380n → **100** nurses. The planted 140 is the competitive count (demand = supply → n ≈ 140.7) — exactly what forgetting to double 110 produces. 160 exceeds even the competitive market; no single buyer goes there."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q49"],
+      "scenario": "NURSE",
+      "q": "What wage will it pay to a nurse?",
+      "opts": ["12500", "13000", "14000", "16000"],
+      "ans": 1,
+      "hints": ["Supply at n = 100", "2000 + 110(100)"],
+      "expl": "W = 2000 + 110(100) = **13000**. The nurse's worth is MRP = 40000 − 160(100) = 24000 — an 11000-per-nurse wedge of [[monopsonistic exploitation]]; reading the wage off that curve is the trap this family punishes. 12500, 14000 and 16000 decode to no consistent n — arithmetic-care bait."
+    },
+    {
+      "t": "story",
+      "title": "2026 removes the training wheels",
+      "text": "2026-Jan hands you no demand line. Instead: a production function Q = 5L, an output price of \\$10, and supply w = 2 + 2L. You must BUILD the [[MRP]] yourself: each unit of L makes 5 units of output, each worth \\$10, so one more unit of labour brings in 10 × 5 = \\$50 — a flat MRP. The demand line was hiding in plain sight.\n\nThe rest is the same two-step recipe.\n\nBut the paper buries a landmine in the units: **L is measured in thousands of hours**, and the blank asks for hours per week. Solve in the model's own scale — then convert at the door, before you type. And convert only what the stem scaled: L is in thousands; the per-hour wage never is."
+    },
+    {
+      "t": "compare",
+      "q": "A workshop produces Q = 6L, sold at ₹3 per unit:",
+      "a": "[[MRP]] of the 2nd unit of labour",
+      "b": "[[MRP]] of the 9th unit of labour",
+      "ans": "=",
+      "expl": "Q = 6L means EVERY unit of L adds 6 units of output, each worth ₹3: MRP = 18, flat at any L. A straight-line production function has no diminishing returns — the 'demand curve' is horizontal."
+    },
+    {
+      "t": "worked",
+      "h": "Build it all yourself",
+      "intro": "Fresh firm: **Q = 4L**, output sells at **₹8** each; labour supply **w = 2 + 3L**, with **L in thousands of hours**.",
+      "steps": [
+        {
+          "prompt": "MRP = price × extra output per unit of L =",
+          "opts": ["8 × 4 = 32, flat", "4 — the extra output alone"],
+          "ans": 0,
+          "reveal": "Each unit of L adds 4 units of output worth ₹8 each: ₹32 of revenue. Output alone forgets the price."
+        },
+        {
+          "prompt": "MFC from supply w = 2 + 3L:",
+          "opts": ["2 + 6L", "4 + 6L"],
+          "ans": 0,
+          "reveal": "Intercept stays, slope doubles — the same rule as every board before it."
+        },
+        {
+          "prompt": "Hire: 32 = 2 + 6L →",
+          "opts": ["L = 5", "L = 10"],
+          "ans": 0,
+          "reveal": "30 = 6L → L = 5. (10 is supply = MRP — the competitive count sneaking back in.)"
+        },
+        {
+          "prompt": "The stem says L is in THOUSANDS of hours; the ask is 'hours per week'. Type —",
+          "opts": ["5000", "5"],
+          "ans": 0,
+          "reveal": "Solve in the model's scale, convert at the door: 5 × 1000 = 5000. The raw 5 throws the marks away — the unit line is load-bearing."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "The 2026 stem, compressed. **Tap the phrase that sets the SCALE of your final answer.**",
+      "pre": "The stem says:",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "Q = 5L", "ok": false },
+        { "txt": "price \\$10 per unit", "ok": false },
+        { "txt": "L in thousands of hours per week", "ok": true },
+        { "txt": "labour supply w = 2 + 2L", "ok": false }
+      ],
+      "expl": "That parenthetical is load-bearing: solve in thousands, then multiply by 1000 when the ask says 'hours per week'. The other three phrases build MRP and MFC — they set the NUMBER; this one sets the SCALE. 2026 priced this single phrase at 2 marks."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q27"],
+      "scenario": "LABOR26",
+      "q": "How much labor (**hours of labor per week**) would the monopsonist hire to maximize profit? $L^*$ = ____",
+      "ans": "12000",
+      "hints": ["MRP = 10 × 5 = 50, flat; MFC = 2 + 4L", "L solves in THOUSANDS — convert before typing"],
+      "expl": "MRP = 50 and MFC = 2 + 4L, so 50 = 2 + 4L → L = 12 — in the model's THOUSANDS, and the ask is hours per week: **$L^*$ = 12000**. Typing the raw 12 is the 2-mark unit trap; 24 (from 50 = 2 + 2L) is the competitive count, still in thousands. Exam-intel: this data appears in no served figure — the stem above is the whole question."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q28"],
+      "scenario": "LABOR26",
+      "q": "What wage rate (**per hour**) would the monopsonist pay, to maximize profit? $w^*$ = ____",
+      "ans": "26",
+      "hints": ["Supply at L = 12 (thousands)", "w = 2 + 2(12)"],
+      "expl": "Read the supply curve at L = 12: $w^*$ = 2 + 24 = **26** dollars per hour — while each unit of labour brings in \\$50. Answering 50 reads the wage off MRP/MFC (nobody's actual pay, and the competitive wage); the \\$24 gap is [[monopsonistic exploitation]] with the training wheels off. The wage stays in per-hour dollars — no ×1000 here; only L was in thousands."
+    }
+  ]
+}

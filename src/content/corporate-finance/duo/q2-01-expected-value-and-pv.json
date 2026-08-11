@@ -1,0 +1,288 @@
+{
+  "id": "cf-q2-expected-value-and-pv",
+  "title": "Pricing maybe-money",
+  "sub": "E[X] fair price · sign of a loss · expect → discount · σ from states",
+  "marks": "26 marks · asked in all 4 sittings",
+  "glyph": "🎲",
+  "appearances": 8,
+  "terms": ["expected value", "fair price", "risk-neutral", "state", "variance", "standard deviation"],
+  "gloss": {
+    "expected value": ["EXPECTED VALUE — E[X] = Σ (probability × payoff): the probability-weighted mean", "Each outcome times its OWN chance, summed. Not the plain average — the weights are the whole game."],
+    "fair price": ["FAIR PRICE — the price at which a bet breaks even on average: exactly E[X]", "Pay more and you bleed on average; pay less and the seller does."],
+    "risk-neutral": ["RISK-NEUTRAL — an agent who cares only about the mean and ignores the spread", "Values every gamble at its expected value — no fear discount, no thrill premium."],
+    "state": ["STATE — one possible future (boom, rain, bust…) with its own probability and payoff", "An asset is a list of what-you-get in each possible tomorrow."],
+    "variance": ["VARIANCE — Σ p × (x − E[X])²: the probability-weighted squared spread around the mean", "Big variance = wild gamble. With TRUE probabilities there is no n−1 correction, ever."],
+    "standard deviation": ["STANDARD DEVIATION σ — the square root of the variance, back in the payoff's own units", "The gamble's typical distance from its own mean."],
+    "discounting": ["DISCOUNTING — dividing by (1 + r) once for every period until the cash arrives (Quiz-1's tool)", "Money later is worth less today; two years away means dividing by (1 + r) twice."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a fest raffle ticket pays ₹50 half the time, nothing otherwise. The stall sells it for ₹32. Good deal?",
+      "opts": ["Yes — you could win ₹50", "No — it's overpriced on average"],
+      "ans": 1,
+      "expl": "On average the ticket is worth 0.5 × 50 = ₹25, and you paid ₹32 — over many tickets you hand the stall ₹7 apiece. Pricing 'maybe money' by weighing every branch is this lesson, and it's worth 26 marks across all four papers."
+    },
+    {
+      "t": "story",
+      "title": "Every asset is a list of maybes",
+      "graph": {
+        "nodes": [
+          { "id": "now", "x": 0, "y": 2 },
+          { "id": "A", "x": 3, "y": 0, "h": "p 0.3 → +₹320" },
+          { "id": "B", "x": 3, "y": 2, "h": "p 0.5 → +₹140" },
+          { "id": "C", "x": 3, "y": 4, "h": "p 0.2 → −₹50" }
+        ],
+        "edges": ["now>A", "now>B", "now>C"],
+        "start": "now"
+      },
+      "text": "A chai stall's tomorrow isn't one number — rain kills sales, a college fest triples them. In this course EVERY asset is exactly that: a list of [[state]]s — possible tomorrows — each carrying a probability and a payoff. A loss is simply a payoff wearing a minus sign.\n\nThe first price you can put on such a list is its [[expected value]]: multiply each payoff by ITS OWN chance, then add. That number is the [[fair price]] — what a [[risk-neutral]] buyer, who cares only about the average, would pay.\n\nThe drawn tree is one such asset — a snack cart's day, three futures wide. First skill: weigh its branches. Never plain-average them."
+    },
+    {
+      "t": "worked",
+      "h": "Weigh every branch",
+      "graph": {
+        "nodes": [
+          { "id": "now", "x": 0, "y": 2 },
+          { "id": "A", "x": 3, "y": 0, "h": "p 0.3 → +₹320" },
+          { "id": "B", "x": 3, "y": 2, "h": "p 0.5 → +₹140" },
+          { "id": "C", "x": 3, "y": 4, "h": "p 0.2 → −₹50" }
+        ],
+        "edges": ["now>A", "now>B", "now>C"],
+        "start": "now"
+      },
+      "intro": "The snack cart's day, drawn above: fest +₹320 (p 0.3), normal +₹140 (p 0.5), rain −₹50 (p 0.2). Price the day.",
+      "steps": [
+        {
+          "prompt": "First check: 0.3 + 0.5 + 0.2 —",
+          "opts": ["= 1 — every future accounted for", "doesn't matter"],
+          "ans": 0,
+          "reveal": "A state list must exhaust the futures: the probabilities sum to 1, or the machine mis-weighs everything."
+        },
+        {
+          "prompt": "The two win-branches: 0.3×320 + 0.5×140 =",
+          "opts": ["96 + 70 = 166", "320 + 140 = 460"],
+          "ans": 0,
+          "reveal": "Each payoff times its OWN chance. Adding raw payoffs pretends every future is certain at once."
+        },
+        {
+          "prompt": "The rain branch: 0.2 × (−50) =",
+          "opts": ["−10 → E = 166 − 10 = ₹156", "ignore it — losses aren't payoffs"],
+          "ans": 0,
+          "reveal": "A loss is a negative payoff and it PULLS THE PRICE DOWN: fair price ₹156, not 166. Minus signs ride inside the sum."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "A bet pays ₹200 with chance 0.25 and ₹60 with chance 0.75. Compare:",
+      "a": "its [[fair price]]",
+      "b": "the plain average of 200 and 60",
+      "ans": "<",
+      "expl": "Fair price = 0.25×200 + 0.75×60 = 50 + 45 = ₹95; the plain average is 130. Three-quarters of the weight sits on the small payoff and drags the true mean down. Three of the four sittings plant the unweighted number in the options — the weights are the whole game."
+    },
+    {
+      "t": "tablefill",
+      "hint": "A raffle's three branches. **Fill each contribution: payoff × its probability.**",
+      "cols": ["payoff", "probability", "contribution"],
+      "rows": [
+        ["₹400", "0.1", { "ans": 40 }],
+        ["₹250", "0.6", { "ans": 150 }],
+        ["₹80", "0.3", { "ans": 24 }]
+      ],
+      "expl": "40 + 150 + 24 = ₹214 — the [[fair price]]. Notice the ₹400 payoff contributed only 40 — barely above the tiny branch and a fraction of the middle one's 150: its 0.1 chance starves it. Contribution = payoff × its OWN probability, and the sum is the whole valuation."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q225"],
+      "q": "What would be the fair price of a bet that pays **2** with a **25%** probability, pays **4** with a **50%** probability and pays **8** with a **25%** probability?",
+      "opts": ["4", "4.5", "5", "5.5"],
+      "ans": 1,
+      "hints": ["Each payoff × its own probability, then add"],
+      "expl": "0.25(2) + 0.50(4) + 0.25(8) = 0.5 + 2 + 2 = **4.5**. The 5 is the unweighted (2+4+8)/3 = 4.67 rounded — the no-weights slip; 4 is just the middle payoff, ignoring the upward pull of the 8. Weights multiply their OWN payoffs, always."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q249"],
+      "q": "What would be the fair price of a bet that pays **100** with a **20%** probability, pays **80** with a **40%** probability and pays **60** with a **40%** probability?",
+      "opts": ["84", "48", "52", "76"],
+      "ans": 3,
+      "hints": ["Range-check: the answer must sit between 60 and 100"],
+      "expl": "0.20(100) + 0.40(80) + 0.40(60) = 20 + 32 + 24 = **76**. 84 mis-assigns the weights (0.40 onto the 100); 48 and 52 sit BELOW the smallest payoff 60 — an expected value can never leave the payoff range. Range-check before you tick."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q232"],
+      "q": "What is the fair price of a bet that pays **20** with **20%** probability, **50** with **50%** probability, and **90** with **30%** probability?",
+      "opts": ["36", "56", "66", "46"],
+      "ans": 1,
+      "hints": ["Half the weight sits on 50 — the mean lands just above it"],
+      "expl": "0.2(20) + 0.5(50) + 0.3(90) = 4 + 25 + 27 = **56**. 66 swaps the 50/90 weights; 46 is simple-average flavour ((20+50+90)/3 = 53.3); 36 under-weighs the 90 branch. Same recipe as the last two, new digits — every sitting reruns it."
+    },
+    {
+      "t": "contrast",
+      "hint": "A gamble: win ₹340 @ 0.5, win ₹150 @ 0.2, LOSE ₹250 @ 0.3. **Tap the correct expected value.**",
+      "a": { "txt": "0.5×340 + 0.2×150 + 0.3×(−250) = ₹125", "ok": true },
+      "b": { "txt": "0.5×340 + 0.2×150 + 0.3×250 = ₹275", "ok": false },
+      "expl": "The loss enters NEGATIVE: 170 + 30 − 75 = ₹125. Feed the 250 in with a plus sign and the bet balloons to 275 — pricing a wound as a win. The 2026 paper hangs 4 marks on this exact sign, with a 50% losing branch."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q6"],
+      "q": "A [[risk-neutral]] investor is offered a bet: **20%** chance to win **500**, **30%** chance to win **200**, and **50%** chance to **lose 100**. What is the fair price of this bet?",
+      "opts": ["90", "100", "110", "120"],
+      "ans": 2,
+      "hints": ["The 50% branch is a LOSS — it enters with a minus sign"],
+      "expl": "0.2(500) + 0.3(200) + 0.5(−100) = 100 + 60 − 50 = **110**. Ignore the loss branch and you land on 100; shave a spurious 'risk premium' and you land on 90 — but [[risk-neutral]] means the mean IS the price, no premium deducted. The all-plus version gives 210 and a panic: losing 100 is a payoff of −100."
+    },
+    {
+      "t": "story",
+      "title": "Then the waiting",
+      "text": "One wrinkle left: the cart's payoff isn't just uncertain — it arrives LATER. Money later is worth less now, and Quiz-1 built the tool: [[discounting]] — divide by (1 + r) once for every period until the cash lands.\n\nSo risky-and-later takes a fixed two-step: replace the maybes with their [[expected value]] FIRST, then discount that single number for the FULL count of periods. Two years away means dividing by (1 + r) twice — and the papers' favourite mark-harvester is the student who divides once.\n\nThat division prices TIME. The price of risk itself — the premium a nervous investor demands — needs utility curvature, next lesson. Here the given discount rate already carries it."
+    },
+    {
+      "t": "worked",
+      "h": "Expect, then discount",
+      "graph": {
+        "nodes": [
+          { "id": "t0", "x": 0, "y": 1, "h": "PV = ?" },
+          { "id": "t1", "x": 2, "y": 1, "h": "—" },
+          { "id": "t2", "x": 4, "y": 1, "h": "60 or 210 (thousand)" }
+        ],
+        "edges": ["t2>t1", "t1>t0"],
+        "goal": "t0"
+      },
+      "intro": "A samosa cart will be worth ₹**60 thousand** (p 0.4) or ₹**210 thousand** (p 0.6) in **two years**; the cost of capital is **4%** per year. Walk the drawn timeline right to left.",
+      "steps": [
+        {
+          "prompt": "Replace the maybes: E = 0.4×60 + 0.6×210 =",
+          "opts": ["24 + 126 = 150 thousand", "(60 + 210) ÷ 2 = 135"],
+          "ans": 0,
+          "reveal": "Expectation first — probability-weighted, never plain-averaged. One number now rides the timeline."
+        },
+        {
+          "prompt": "The 150 lands in TWO years at 4%. Divide by —",
+          "opts": ["1.04² = 1.0816 — once per period", "1.04 — once"],
+          "ans": 0,
+          "reveal": "Count the arrows on the timeline: two hops back, two divisions. One division is the exam's favourite wrong option."
+        },
+        {
+          "prompt": "PV = 150 ÷ 1.0816 =",
+          "opts": ["≈ ₹138.68 thousand", "150 × 1.0816 = 162.24"],
+          "ans": 0,
+          "reveal": "Divide BACKWARD to today; multiplying travels the wrong way. (The one-division slip would print 150/1.04 = 144.23 — noticeably too high.)"
+        }
+      ]
+    },
+    {
+      "t": "order",
+      "hint": "**Put the risky-PV recipe in order.**",
+      "items": [
+        "Replace the risky payoff with its expected value",
+        "Count the periods until that expected cash actually arrives",
+        "Divide the expectation by (1 + r) once per period counted"
+      ],
+      "render": "text",
+      "expl": "Expectation first, discounting second — and the division count comes from the TIMELINE, not habit. The papers alternate one-year and two-year versions of the same stem precisely to catch autopilot dividing."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q235"],
+      "q": "A garment outlet can be worth **60 thousand** in **two years** with a **25%** probability or **150 thousand** in two years with a **75%** probability, depending on product demand. The appropriate cost of capital is **10%** per year. What is the present value of the outlet? (up to two decimal points)",
+      "opts": ["100.00 thousand", "105.37 thousand", "115.91 thousand", "127.50 thousand"],
+      "ans": 1,
+      "hints": ["Expected value first — 0.25 and 0.75 are the weights", "The payoff is TWO years away"],
+      "expl": "E = 0.25(60) + 0.75(150) = 127.50, then two years back: 127.50/1.21 = **105.37**. The planted 115.91 is 127.50/1.10 — one year of [[discounting]] for a two-year wait, the family's classic harvest; 127.50 skips discounting entirely. Expectation first, then the FULL period count."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q255"],
+      "q": "A grocery store can be worth **100 thousand** in **two years** with a **35%** probability or **200 thousand** in two years with a **65%** probability, depending on local consumer demand. The appropriate cost of capital is **12%** per year. What is the present value of the outlet? (up to two decimal points)",
+      "opts": ["147.32 thousand", "131.54 thousand", "119.98 thousand", "110.50 thousand"],
+      "ans": 1,
+      "hints": ["Same two-step; (1.12)² = 1.2544"],
+      "expl": "E = 0.35(100) + 0.65(200) = 165; two years at 12%: 165/1.2544 = **131.54** (check: 131.54 × 1.2544 = 165 ✓). 147.32 is 165/1.12 — the one-year slip again; 110.50 sits by the swapped-probability run (0.65 on the 100 gives 135, and 135/1.2544 = 107.6). Same recipe as the garment outlet, new digits."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q17"],
+      "q": "A project pays **200** units with probability **0.25**, **400** units with probability **0.40** and **600** units with probability **0.35**, in the **next year**. If the expected annual discount rate is **10%**, what is the project's present value? (rounded off to nearest integer)",
+      "opts": ["382 units", "400 units", "420 units", "462 units"],
+      "ans": 0,
+      "hints": ["Read the clock — this one arrives in ONE year"],
+      "expl": "E = 0.25(200) + 0.40(400) + 0.35(600) = 50 + 160 + 210 = 420, arriving in ONE year: 420/1.10 = 381.8 → **382**. 420 is the undiscounted mean; 400 is the unweighted average AND undiscounted — two slips on one tidy number; 462 compounds FORWARD (420 × 1.10), the wrong direction on the timeline. This sitting shortened the clock to one year — count, don't assume two."
+    },
+    {
+      "t": "story",
+      "title": "The spread has a number",
+      "text": "Two bets can share a mean and still be different animals: ₹50 certain, versus double-or-nothing on a coin. Same [[expected value]] — utterly different sleep quality. The difference is spread, and it gets its own number.\n\n[[variance]]: take each [[state]]'s distance from the mean, square it (so misses in BOTH directions count), and weight by the state's TRUE probability — no n−1 correction, ever; that's for samples, and these are probabilities. Then [[standard deviation]] σ = the square root, back in ordinary units.\n\nA shortcut worth owning: Var = E[x²] − (E[x])². Every portfolio lesson ahead runs on this one machine — and the paper's favourite trap is handing you the MEAN when it asked for the spread."
+    },
+    {
+      "t": "worked",
+      "h": "Give the wobble a number",
+      "intro": "Fresh asset: returns **24%** in Boom (p 0.3), **12%** in Normal (p 0.5), **0%** in Bust (p 0.2). Give its spread a number.",
+      "steps": [
+        {
+          "prompt": "E(r) = 0.3(24) + 0.5(12) + 0.2(0) =",
+          "opts": ["7.2 + 6 + 0 = 13.2%", "(24 + 12 + 0) ÷ 3 = 12%"],
+          "ans": 0,
+          "reveal": "The mean itself is probability-weighted — the plain average would mis-centre every deviation that follows."
+        },
+        {
+          "prompt": "Boom's deviation from that mean:",
+          "opts": ["24 − 13.2 = +10.8", "24 − 12 = +12"],
+          "ans": 0,
+          "reveal": "Distances are measured from the weighted mean 13.2, never from the plain average. The other two: −1.2 and −13.2."
+        },
+        {
+          "prompt": "Var = 0.3(10.8²) + 0.5(1.2²) + 0.2(13.2²) =",
+          "opts": ["34.99 + 0.72 + 34.85 = 70.56", "that sum, then ÷ (n − 1)"],
+          "ans": 0,
+          "reveal": "True probabilities already do the averaging — n−1 is a SAMPLE correction and never belongs in a state table."
+        },
+        {
+          "prompt": "σ = √70.56 =",
+          "opts": ["8.4%", "70.56% — variance is the answer"],
+          "ans": 0,
+          "reveal": "Root the variance to get back to ordinary % units. Shortcut check: E[r²] − E[r]² = 244.8 − 174.24 = 70.56 ✓."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A classmate computes σ from state returns. **Tap the wrong step.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "E = 0.3(22) + 0.4(10) + 0.3(−2) = 10", "ok": false },
+        { "txt": "deviations: +12, 0, −12", "ok": false },
+        { "txt": "Var = [0.3(144) + 0.4(0) + 0.3(144)] ÷ 2 = 43.2", "ok": true },
+        { "txt": "σ = √43.2 ≈ 6.57%", "ok": false }
+      ],
+      "expl": "The ÷ 2 smuggles a sample-style correction into a table of TRUE probabilities — the 0.3/0.4/0.3 weighting IS the averaging: Var = 86.4, σ = 9.30%. Everything downstream was doomed by that one division. The 2026 paper prices exactly this discipline at 4 marks."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q18"],
+      "q": "An asset has a return of **20%** in a Boom condition (probability **0.3**), **8%** in a Normal condition (probability **0.4**) and **2%** in a Bust condition (probability **0.3**). What is the [[standard deviation]] of the asset return?",
+      "opts": ["9.80%", "7.12%", "5.74%", "3.21%"],
+      "ans": 1,
+      "hints": ["Compute the mean first — one of the options IS it", "Var = Σ p(r − mean)², no n−1, then root it"],
+      "expl": "E = 9.8%; deviations +10.2/−1.8/−7.8, squared and weighted: 31.212 + 1.296 + 18.252 = 50.76 → σ = √50.76 = **7.12%**. The planted 9.80% is the MEAN — the misread of what was asked; and the probability-weighted variance takes NO n−1 correction. Cross-check: E[r²] − E[r]² = 146.8 − 96.04 = 50.76 ✓.",
+      "why": {
+        "q": "Quick why-check — 9.80% is wrong because:",
+        "opts": ["it is the expected return; the question asks for the spread AROUND it", "a standard deviation must always be smaller than the mean"],
+        "ans": 0,
+        "txt": "exactly — mean and spread are different questions about the same table. Read which one the stem asks."
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "me-q1-cost-vocabulary",
+  "title": "Paid or forgone?",
+  "sub": "explicit · implicit · opportunity cost · two profits",
+  "marks": "10 marks summed · asked in 4 of 5 sittings",
+  "glyph": "₹",
+  "appearances": 9,
+  "terms": ["explicit cost", "implicit cost", "opportunity cost", "accounting profit", "economic profit"],
+  "gloss": {
+    "explicit cost": ["EXPLICIT COST — money actually paid out", "A real payment leaving your pocket — rent, wages, fuel, EMIs. The accountant's kind of cost."],
+    "implicit cost": ["IMPLICIT COST — the value of what the owner gives up, unbilled", "No cheque exists: your own time, your own building, the salary you walked away from. The economist adds these."],
+    "opportunity cost": ["OPPORTUNITY COST — the value of the best alternative you give up", "For continuing a business: explicit + implicit together — everything staying makes you sacrifice."],
+    "accounting profit": ["ACCOUNTING PROFIT — revenue − explicit costs", "What the books show: money in minus money actually paid out."],
+    "economic profit": ["ECONOMIC PROFIT — revenue − explicit − implicit costs", "Your true gain over the best alternative. It can be negative while the books show a profit."]
+  },
+  "scenarios": {
+    "SNACK": "You run a campus **snack-delivery business**: orders arrive online, you buy from grocers and deliver. You pay **\\$500/mo** to lease server time for your website. You own an SUV used for deliveries: **\\$300/mo** car payment plus **\\$100/mo** insurance. Each order takes **half an hour** and **\\$0.50** of gasoline, and you pay the grocer for the merchandise. If you didn't run the business, you could earn **\\$6/hour** at the campus dining hall.",
+    "OWN": "You own and manage your own business, deciding whether to **continue next year or close**. Staying requires **£100,000** to hire workers' services and **£80,000** to purchase supplies — both avoidable if you close — plus **80 hours** of your time every week. Your best alternative: working the same number of hours in a corporation for **£75,000** per year."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call before we start: you quit an ₹18,000/month job to run your own stall. It brings in ₹25,000 a month; its bills are ₹12,000. Are you actually making money?",
+      "opts": ["Yes — ₹13,000 a month ahead", "No — worse off than at the job"],
+      "ans": 1,
+      "expl": "The books say +13,000, but being here costs you the 18,000 you walked away from — you are 5,000 a month behind. If your gut said yes, you counted like an accountant; the exam pays you to count like an economist. Ten marks across four sittings ride on that switch."
+    },
+    {
+      "t": "story",
+      "title": "Paid, or forgone?",
+      "text": "Ravi quits an ₹18,000-a-month job to open a chai stall. An accountant walks in and totals the cheques — rent, milk, gas, wages — every rupee actually paid out. That pile is the [[explicit cost]]s.\n\nAn economist counts one thing more: the salary Ravi walked away from. Nobody bills him for it, no receipt exists — yet running the stall costs him that job every single month. Value sacrificed without a payment is an [[implicit cost]].\n\nEvery question this week is one sort: paid, or forgone? Ask a single thing of each item — **does cash actually leave the pocket?** — and the bucket picks itself."
+    },
+    {
+      "t": "taps",
+      "hint": "Ravi's chai stall. **Tap every cost where money actually leaves his pocket.**",
+      "items": [
+        { "txt": "🏪 stall rent — ₹3,000/mo", "ok": true },
+        { "txt": "🥛 milk from the dairy — ₹400/day", "ok": true },
+        { "txt": "⏰ his own 10-hour day (a café offered him ₹15,000/mo)", "ok": false },
+        { "txt": "🛵 EMI on the delivery scooter he owns — ₹2,200/mo", "ok": true },
+        { "txt": "🏠 his spare room used as storage (could rent for ₹2,000/mo)", "ok": false }
+      ],
+      "expl": "Rent, milk, and the scooter EMI are real payments — [[explicit cost]]s, even though the scooter is 'his': **the test is the payment, never the ownership**. His time and his room carry no bill, only value forgone — [[implicit cost]]s."
+    },
+    {
+      "t": "contrast",
+      "hint": "Meena runs home tuitions. One of these is an [[implicit cost]]. **Tap it.**",
+      "a": { "txt": "🧾 tuition-centre licence fee paid to the municipality — ₹1,500/yr", "ok": false },
+      "b": { "txt": "🏠 her own hall used as the classroom (₹2,500/mo if rented out)", "ok": true },
+      "expl": "The licence is a payment — explicit. Her hall earns nothing as a classroom, but the ₹2,500 rent it could fetch is sacrificed every month — implicit. Owner-supplied resources hide costs no bill ever shows."
+    },
+    {
+      "t": "classify",
+      "hint": "Six costs from your own shop. Same test every time: **is cash actually paid out?**",
+      "buckets": ["explicit", "implicit"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "💳 EMI on the delivery van you own", "k": 0 },
+        { "txt": "🕐 your Sunday afternoons spent at the shop", "k": 1 },
+        { "txt": "🛡️ yearly insurance premium on the shop", "k": 0 },
+        { "txt": "🏦 interest your savings could earn if not locked in the business", "k": 1 },
+        { "txt": "👷 the helper's weekly wages", "k": 0 },
+        { "txt": "🏢 your own shop floor (a bakery would lease it)", "k": 1 }
+      ],
+      "expl": "The EMI and the premium feel implicit because the van and shop are yours — but you WRITE CHEQUES for both, so they are explicit. Unbilled sacrifices — your time, your idle savings' interest, your own floor — are the implicit pile. The exam plants exactly this feels-like-mine bait."
+    },
+    {
+      "t": "taps",
+      "scenario": "SNACK",
+      "hint": "The exam's scenario, verbatim in three sittings. **Tap every explicit cost.**",
+      "items": [
+        { "txt": "🖥️ \\$500/mo server lease", "ok": true },
+        { "txt": "⛽ \\$0.50 of gasoline per order", "ok": true },
+        { "txt": "🛒 payments to the grocer for merchandise", "ok": true },
+        { "txt": "🚙 \\$300/mo car payment", "ok": true },
+        { "txt": "🛡️ \\$100/mo insurance", "ok": true },
+        { "txt": "🍽️ the \\$6/hr dining-hall wage you skip", "ok": false }
+      ],
+      "expl": "Five cheques, one sacrifice: only the forgone \\$6/hr wage is implicit — the car payment and insurance sit on the EXPLICIT side, same EMI logic you just swiped. Hold the full list in your head: the paper is about to quiz you on exactly these items."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark", "2025-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": [
+        "managerial-economics-quiz-1-2025-jan-q208",
+        "managerial-economics-quiz-1-2025-may-q257",
+        "managerial-economics-quiz-1-2026-jan-q22"
+      ],
+      "scenario": "SNACK",
+      "q": "Your explicit costs include",
+      "opts": ["Leasing computer time", "Gasoline", "Money you pay grocers", "All of these"],
+      "ans": 3,
+      "expl": "Each of the three is cash paid to an outsider, so each alone is true but incomplete — **All of these** is the only complete answer. The scenario's lone implicit item, the \\$6/hr dining-hall wage, is deliberately off the list. Identical wording in three sittings — free marks."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark", "2025-May · 1 mark", "2026-Jan · 1 mark"],
+      "qids": [
+        "managerial-economics-quiz-1-2025-jan-q209",
+        "managerial-economics-quiz-1-2025-may-q258",
+        "managerial-economics-quiz-1-2026-jan-q23"
+      ],
+      "scenario": "SNACK",
+      "q": "Your implicit cost will be",
+      "opts": ["\\$300 car payment", "\\$100 a month insurance cost", "Your wage at campus dining hall \\$6 an hour", "All of these"],
+      "ans": 2,
+      "expl": "Only your time is owner-supplied and unbilled: the **\\$6-an-hour** dining-hall wage forgone (each half-hour order sacrifices \\$3). The \\$300 car payment and \\$100 insurance are cheques you write — the feels-like-mine bait from your sorting drill, both explicit. That also kills 'All of these'."
+    },
+    {
+      "t": "story",
+      "title": "The price of staying open",
+      "text": "New framing, May 2026: you OWN a business and must decide — run it another year, or close down and take a job?\n\nClosing spares you the bills; it also frees your hours to earn a salary elsewhere. So staying sacrifices BOTH piles at once: the avoidable cheques ([[explicit cost]]) and the pay your time could have earned ([[implicit cost]]). That grand total — everything you give up by continuing — is the [[opportunity cost]] of continuing the business.\n\nThe paper asks for all three numbers in a row: explicit, implicit, then the total. Three questions, four marks."
+    },
+    {
+      "t": "worked",
+      "h": "Three numbers, one story",
+      "intro": "Meera runs a boutique: **₹40,000/yr** to a tailor and **₹20,000/yr** on fabric; she gave up a **₹35,000/yr** shop job that took the same hours.",
+      "steps": [
+        {
+          "prompt": "Her explicit cost —",
+          "opts": ["40,000 + 20,000 = ₹60,000", "₹40,000 — only the tailor is a person"],
+          "ans": 0,
+          "reveal": "Every cheque counts — wages AND materials. Explicit = all cash out."
+        },
+        {
+          "prompt": "Her implicit cost —",
+          "opts": ["₹35,000 — the salary her hours could earn", "₹0 — she pays herself nothing"],
+          "ans": 0,
+          "reveal": "Unbilled is not free. Same hours → the whole salary is forgone, no pro-rating."
+        },
+        {
+          "prompt": "The opportunity cost of keeping the boutique —",
+          "opts": ["60,000 + 35,000 = ₹95,000", "60,000 − 35,000 = ₹25,000"],
+          "ans": 0,
+          "reveal": "ADD the piles — the forgone salary stacks on top of the bills; it never offsets them."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student computed Arjun's cost of staying open (garage: parts ₹50,000, helper ₹22,000, forgone salary ₹30,000). **Tap the wrong line.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "explicit = 50,000 + 22,000 = ₹72,000", "ok": false },
+        { "txt": "implicit = forgone salary = ₹30,000", "ok": false },
+        { "txt": "cost of continuing = 72,000 − 30,000 = ₹42,000", "ok": true }
+      ],
+      "expl": "Lines 1 and 2 are perfect. The last line NETS: the forgone salary is a sacrifice on top of the bills, not a rebate against them — cost of continuing = 72,000 + 30,000 = ₹102,000. The paper plants exactly this subtraction among its options."
+    },
+    {
+      "t": "chunks",
+      "scenario": "OWN",
+      "hint": "May-2026's scenario. **Tap the phrase that prices the implicit cost.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "£100,000 to hire workers", "ok": false },
+        { "txt": "£80,000 to purchase supplies", "ok": false },
+        { "txt": "80 hours of your time every week", "ok": false },
+        { "txt": "the same number of hours … for £75,000", "ok": true }
+      ],
+      "expl": "An implicit cost is priced at its best alternative: the £75,000 those same hours could earn at the corporation. 'Same number of hours' matters — nothing to pro-rate; the whole salary is forgone. The £100,000 and £80,000 are cheques, waiting to be sorted explicit."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q6"],
+      "scenario": "OWN",
+      "q": "What is the explicit cost?",
+      "opts": ["75,000", "180,000", "255,000", "100,000"],
+      "ans": 1,
+      "expl": "Cash out of the door: 100,000 + 80,000 = **180,000**. 75,000 is the forgone salary — implicit, not explicit; 100,000 forgets the supplies. 255,000 jumps ahead to the full opportunity cost."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q7"],
+      "scenario": "OWN",
+      "q": "What is the implicit cost?",
+      "opts": ["75,000", "180,000", "255,000", "100,000"],
+      "ans": 0,
+      "expl": "The only owner-supplied resource is your 80 hours a week, valued at its best alternative: **75,000** at the corporation — hours match, so the whole salary counts, nothing pro-rated. 180,000 and 100,000 are cheque piles (explicit). 255,000 is the grand total, not the implicit slice."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q8"],
+      "scenario": "OWN",
+      "q": "What is the opportunity cost of continuing the business over the next year?",
+      "opts": ["75,000", "180,000", "255,000", "105,000"],
+      "ans": 2,
+      "expl": "Staying sacrifices both piles: 180,000 + 75,000 = **255,000**. The bait, 105,000 = 180,000 − 75,000, is arithmetic with no economic meaning — the same netting you corrected on Arjun's garage. 75,000 or 180,000 alone is only half the sacrifice.",
+      "why": {
+        "q": "Quick why-check — 255,000 because:",
+        "opts": ["staying gives up BOTH the bills and the salary — two sacrifices add", "the forgone salary partly pays back the bills"],
+        "ans": 0,
+        "txt": "Exactly — two separate sacrifices, one total. Add, never net."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Two profits, one decision",
+      "text": "Why keep both ledgers? Because they can disagree.\n\nThe books track [[accounting profit]]: revenue minus explicit costs. The economist tracks [[economic profit]]: revenue minus explicit AND implicit — your true gain over the best alternative.\n\nWhen revenue covers the bills but not the forgone salary, the books smile while you quietly earn less than the job you gave up: accounting profit, economic loss — the manager should quit. Whenever the two ledgers argue, trust the economist's."
+    },
+    {
+      "t": "compare",
+      "q": "Meera's boutique: revenue ₹82,000/yr; explicit ₹60,000, implicit ₹35,000. Compare —",
+      "a": "her accounting profit",
+      "b": "zero",
+      "ans": ">",
+      "expl": "The books see 82,000 − 60,000 = +22,000 — a healthy-looking year. The accountant never opens the implicit drawer."
+    },
+    {
+      "t": "compare",
+      "q": "Same boutique: revenue ₹82,000, explicit ₹60,000, implicit ₹35,000. Compare —",
+      "a": "her economic profit",
+      "b": "zero",
+      "ans": "<",
+      "expl": "82,000 − 60,000 − 35,000 = −13,000: the shop job pays better, so Meera should quit despite profitable-looking books. Revenue must clear the FULL 95,000 opportunity cost before staying makes sense."
+    }
+  ]
+}

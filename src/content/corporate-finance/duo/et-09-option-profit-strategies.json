@@ -1,0 +1,398 @@
+{
+  "id": "cf-et-option-profit-strategies",
+  "title": "Payoff is not profit",
+  "sub": "break-evens · profit shapes · covered call · protective put · delta",
+  "marks": "41 marks summed · asked in all 5 papers",
+  "glyph": "📈",
+  "appearances": 14,
+  "terms": ["premium", "break-even", "in the money", "covered call", "protective put", "delta"],
+  "gloss": {
+    "call option": ["CALL OPTION — the right (not the obligation) to BUY at the strike K", "Pay a premium c now; at expiry it pays max(S_T − K, 0)."],
+    "put option": ["PUT OPTION — the right to SELL at the strike K", "Pay p now; at expiry it pays max(K − S_T, 0) — worth more as the stock falls."],
+    "premium": ["PREMIUM (c or p) — the price paid for the option itself", "Sunk the moment you buy: every profit line subtracts it."],
+    "strike price": ["STRIKE PRICE (K or X) — the fixed price the option lets you trade at", "The kink of every payoff diagram."],
+    "payoff": ["PAYOFF — what the option is worth at expiry, before costs", "max(S_T − K, 0) for a call; max(K − S_T, 0) for a put."],
+    "break-even": ["BREAK-EVEN — the expiry price S_T where profit is exactly zero", "Call: K + c. Put: K − p. Profit lives strictly beyond it."],
+    "in the money": ["IN THE MONEY (ITM) — the option has positive payoff right now", "ITM ≠ profitable: the payoff must also out-earn the premium you paid."],
+    "holding period return": ["HOLDING PERIOD RETURN (HPR) — profit ÷ the amount actually invested", "For an option the investment is the PREMIUM — a tiny base, so returns swing hugely."],
+    "covered call": ["COVERED CALL — long stock + a SHORT (written) call on it", "Sell away the upside beyond K, pocket the premium: payoff min(S_T, K)."],
+    "protective put": ["PROTECTIVE PUT — long stock + a LONG (bought) put on it", "Buy a floor at K for your shares: payoff max(S_T, K), premium as the insurance bill."],
+    "delta": ["DELTA (Δ) — the option-price change per ₹1 move in the stock", "Δ_call = N(d1), between 0 and 1; Δ_put = N(d1) − 1, between −1 and 0."],
+    "N(d1)": ["N(d1) — the Black-Scholes term that IS the call's delta", "Between 0 and 1. Its sibling N(d2) multiplies the discounted strike and never enters delta."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you paid **₹6** for the right to buy a share at **₹100**. On expiry day the share trades at **₹103**, so exercising collects ₹3. Did the trade make money?",
+      "opts": ["Yes — ₹3 collected is ₹3 earned", "No — the ₹6 already paid isn't covered"],
+      "ans": 1,
+      "expl": "The ₹3 you collect doesn't cover the ₹6 you already paid — the trade is ₹3 underwater. The right to buy is IN the money, yet the trade is losing: that gap between payoff and profit is this lesson's favourite trap, worth 41 marks across all five papers."
+    },
+    {
+      "t": "story",
+      "title": "The premium moves the goalposts",
+      "text": "An option's [[payoff]] is what it's worth at expiry: max(S_T − K, 0) for a [[call option]], max(K − S_T, 0) for a [[put option]]. But you PAID for that right, and the [[premium]] is sunk. Profit = payoff − premium, always.\n\nThat one subtraction moves the goalposts. A call is [[in the money]] the moment S_T beats K — yet profitable only once the payoff also repays the premium. The [[break-even]]: K + c for calls, K − p for puts. The exam's favourite option value sits INSIDE that gap: in the money, still losing.\n\nAnd because the premium is small, percentage returns explode: [[holding period return]] divides profit by the PREMIUM, never by the stock price. The lever cuts both ways."
+    },
+    {
+      "t": "worked",
+      "h": "Break-even first, verdicts after",
+      "intro": "Fresh board: a call with strike **K = ₹110**, bought for a premium of **₹8**.",
+      "steps": [
+        {
+          "prompt": "Break-even: profit hits zero at S_T = 110 + 8 = —",
+          "opts": ["₹118", "₹110"],
+          "ans": 0,
+          "reveal": "K + c. Below 110 the whole ₹8 is lost; at 110 the payoff only STARTS, still ₹8 behind."
+        },
+        {
+          "prompt": "Stock finishes at ₹114 — in the money, but the trade earns —",
+          "opts": ["a ₹4 loss (payoff 4 − premium 8)", "a ₹4 profit"],
+          "ans": 0,
+          "reveal": "ITM recovers only half the premium. In-the-money describes the option; profit describes the trade."
+        },
+        {
+          "prompt": "Stock finishes at ₹126: profit = (126 − 110) − 8 = —",
+          "opts": ["+₹8", "+₹16"],
+          "ans": 0,
+          "reveal": "Payoff 16 minus the sunk 8. Profit needs S_T past the 118 break-even, not just past K."
+        },
+        {
+          "prompt": "HPR on that ₹126 exercise: profit ₹8 on an outlay of — ",
+          "opts": ["₹8 (the premium) → 100%", "₹110 (the strike) → 7%"],
+          "ans": 0,
+          "reveal": "You only ever invested the premium. Dividing by stock-scale numbers hides the leverage."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Same fresh call: K = ₹110, premium ₹8, stock now at ₹114. **Tap the statement that is TRUE.**",
+      "a": { "txt": "the call is in the money", "ok": true },
+      "b": { "txt": "the trade is already profitable", "ok": false },
+      "expl": "114 > 110, so the option pays ₹4 — but you paid ₹8 for it: still ₹4 underwater. [[in the money]] is a fact about the option; profit is a fact about the whole trade, and it begins only past the [[break-even]] of 118."
+    },
+    {
+      "t": "classify",
+      "hint": "Two fresh boards — call (K = 110, c = 8) and put (K = 94, p = 6). **Sort each finish: profit or loss?**",
+      "buckets": ["profit", "loss"],
+      "items": [
+        { "txt": "call board — stock finishes at ₹126", "k": 0 },
+        { "txt": "call board — stock finishes at ₹114", "k": 1 },
+        { "txt": "put board — stock finishes at ₹76", "k": 0 },
+        { "txt": "put board — stock finishes at ₹91", "k": 1 },
+        { "txt": "put board — stock finishes at ₹99", "k": 1 },
+        { "txt": "call board — stock finishes at ₹105", "k": 1 }
+      ],
+      "expl": "Profit needs the [[break-even]] cleared: 118 on the call board (K + c), 88 on the put board (K − p). The ₹114 and ₹91 finishes are the exam's darlings — in the money yet losing, because the payoff recovers only part of the [[premium]]. Out-of-the-money finishes forfeit the premium whole."
+    },
+    {
+      "t": "contrast",
+      "hint": "The put board again: K = ₹94, premium ₹6. **Tap the finish where the put-buyer actually profits.**",
+      "a": { "txt": "₹76", "ok": true },
+      "b": { "txt": "₹91", "ok": false },
+      "expl": "Break-even = 94 − 6 = ₹88. At 76 the payoff is 18, profit +12; at 91 the payoff is only 3 — in the money, still ₹3 short. Puts profit DOWNWARD, past K − p."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q20"],
+      "q": "A trader buys a call option on a stock with a strike price of Rs 48 when the option price is Rs 4. The trader makes a profit when the stock price is",
+      "opts": ["Rs 30", "Rs 40", "Rs 50", "Rs 60"],
+      "ans": 3,
+      "hints": ["Break-even = K + c — which price clears it?"],
+      "expl": "Break-even = 48 + 4 = Rs 52; only **Rs 60** clears it (payoff 12 − 4 = +8). **Rs 50** is the designed trap: in the money (50 > 48) but recovering just 2 of the 4 premium — a ₹2 loss. 30 and 40 die below the strike and forfeit the whole premium.",
+      "why": {
+        "q": "Quick why-check — Rs 50 is a loss because:",
+        "opts": ["the ₹2 payoff there recovers only half of the ₹4 premium", "50 is below the strike price"],
+        "ans": 0,
+        "txt": "exactly — in the money pays SOMETHING, but profit starts only past K + c = 52."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q20"],
+      "q": "A trader buys a call option on a stock with a strike price of Rs 78 when the option price is Rs 4. The trader makes a profit when the stock price is",
+      "opts": ["Rs 60", "Rs 70", "Rs 80", "Rs 90"],
+      "ans": 3,
+      "hints": ["Same recipe: K + c, then test the options"],
+      "expl": "Break-even = 78 + 4 = Rs 82, and only **Rs 90** clears it (payoff 12 − 4 = +8). **Rs 80** is this board's in-the-money-but-losing plant — it recovers 2 of the 4 premium and still drops ₹2. 60 and 70 sit below the strike: the full premium is gone. Same recipe as the last question, new digits."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q66"],
+      "q": "A trader buys a put option on a stock with a strike price of Rs 48 when the option price is Rs 5. The trader makes a profit when the stock price is (select all)",
+      "opts": ["Rs 30", "Rs 40", "Rs 50", "Rs 60"],
+      "ans": [0, 1],
+      "hints": ["Put break-even = K − p; profit lives BELOW it"],
+      "expl": "Put break-even = 48 − 5 = Rs 43: profit needs the stock BELOW 43, so **Rs 30** (payoff 18, +13) and **Rs 40** (payoff 8, +3) both pay. At 50 and 60 the put dies worthless and the whole ₹5 premium is lost — the bearish mirror of the call questions. **Partial marking**: tick exactly the two winners; an extra tick or a missed one both cost."
+    },
+    {
+      "t": "compare",
+      "q": "A call bought for ₹8 is exercised for a ₹16 payoff (profit ₹8, stock at ₹126). Compare the two HPR readings —",
+      "a": "profit ÷ the ₹8 premium",
+      "b": "profit ÷ the ₹126 stock price",
+      "ans": ">",
+      "expl": "8 ÷ 8 = 100% against 8 ÷ 126 ≈ 6.3% — same trade, wildly different numbers. Your outlay was only the [[premium]], so THAT is the base; the tiny denominator is exactly the leverage options are famous for."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q17"],
+      "q": "Suppose you purchased a call option 26 days ago for Rs. 4.50. The call option has a strike price of Rs. 84, and the stock is now trading for Rs. 92. If you exercise the call option today, what will be your holding period return?",
+      "opts": ["4.17%", "28.57%", "53.17%", "77.78%"],
+      "ans": 3,
+      "hints": ["Profit = (92 − 84) − 4.50; divide by what you actually paid"],
+      "expl": "Payoff 92 − 84 = 8, profit 8 − 4.50 = 3.50, HPR = 3.50/4.50 = **77.78%**. **4.17%** is 3.50 ÷ 84 — dividing by the strike instead of the ₹4.50 you actually invested; the other options ride similar wrong bases. The stock moved under 10% while the option returned nearly 78% — that gap IS the leverage, and the 26 days are scenery (HPR is not annualised)."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q17"],
+      "q": "Suppose you purchased a call option 22 days ago for Rs. 5.50. The call option has a strike price of Rs. 64, and the stock is now trading for Rs. 72. If you exercise the call option today, what will be your holding period return?",
+      "opts": ["4.17%", "28.57%", "45.45%", "77.78%"],
+      "ans": 2,
+      "hints": ["Same recipe: payoff, minus premium, over premium"],
+      "expl": "Payoff 72 − 64 = 8, profit 8 − 5.50 = 2.50, HPR = 2.50/5.50 = **45.45%**. **4.17%** and **28.57%** are wrong-base values recycled from the FN twin's board — no honest denominator here produces them; **77.78%** you have met — it belongs to a ₹3.50-profit-on-₹4.50 trade, not this one. Premium in, premium under: the denominator is always what you actually paid."
+    },
+    {
+      "t": "story",
+      "title": "Read the picture in three questions",
+      "text": "Every single-leg option position draws the same two-piece profit line: one FLAT piece (the option is dead — the premium is simply kept or lost) and one SLOPED piece (the option is alive, moving rupee-for-rupee with the stock).\n\nRead any diagram with three questions. Which side is flat? Flat LEFT of the strike = a call (calls die when S is low); flat RIGHT = a put. Is the flat level positive or negative? Positive = a WRITER keeping premium; negative = a buyer's sunk cost. Where does the sloped piece cross zero? That is the [[break-even]].\n\nBelow, the long call drawn fresh: dead at −c on the left, alive and climbing to the right of K. The exam hands you such a picture and asks its name.",
+      "graph": {
+        "nodes": [
+          { "id": "o", "x": 0, "y": 2, "h": "0" },
+          { "id": "s", "x": 6, "y": 2, "h": "S_T →" },
+          { "id": "c", "x": 0, "y": 2.6, "h": "−c" },
+          { "id": "K", "x": 3, "y": 2.6, "h": "K" },
+          { "id": "BE", "x": 3.9, "y": 2, "h": "break-even" },
+          { "id": "b", "x": 6, "y": 0.6 }
+        ],
+        "edges": ["o-s", "c-K", "K-BE", "BE-b"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Name this picture",
+      "intro": "A fresh profit diagram, drawn above the steps: flat and POSITIVE to the left of K, then falling without floor to the right.",
+      "graph": {
+        "nodes": [
+          { "id": "o", "x": 0, "y": 2, "h": "0" },
+          { "id": "s", "x": 6, "y": 2, "h": "S_T →" },
+          { "id": "p", "x": 0, "y": 1.4, "h": "+c" },
+          { "id": "K", "x": 3, "y": 1.4, "h": "K" },
+          { "id": "BE", "x": 3.9, "y": 2, "h": "break-even" },
+          { "id": "d", "x": 6, "y": 3.4 }
+        ],
+        "edges": ["o-s", "p-K", "K-BE", "BE-d"]
+      },
+      "steps": [
+        {
+          "prompt": "The flat shelf sits LEFT of K — the option is dead when the stock is LOW. Which options die there?",
+          "opts": ["calls", "puts"],
+          "ans": 0,
+          "reveal": "A call has no value below its strike. Flat-left = call; flat-right = put."
+        },
+        {
+          "prompt": "The flat level is POSITIVE — the trader is KEEPING a premium. So the call was —",
+          "opts": ["written (sold)", "bought"],
+          "ans": 0,
+          "reveal": "Buyers sit at −premium when the option dies; writers sit at +premium. Flat sign names the side."
+        },
+        {
+          "prompt": "Flat-positive left, unbounded fall right: this is a —",
+          "opts": ["short call", "long put"],
+          "ans": 0,
+          "reveal": "The long put also falls, but its flat piece is on the RIGHT at a negative level. Three questions, one name."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Another fresh drawing above: high on the left, sliding down through zero, then flat and slightly NEGATIVE to the right of K. **Tap its name.**",
+      "graph": {
+        "nodes": [
+          { "id": "o", "x": 0, "y": 2, "h": "0" },
+          { "id": "s", "x": 6, "y": 2, "h": "S_T →" },
+          { "id": "hi", "x": 0, "y": 0.6 },
+          { "id": "BE", "x": 2.1, "y": 2, "h": "break-even" },
+          { "id": "K", "x": 3, "y": 2.6, "h": "K" },
+          { "id": "r", "x": 6, "y": 2.6, "h": "−p" }
+        ],
+        "edges": ["o-s", "hi-BE", "BE-K", "K-r"]
+      },
+      "a": { "txt": "long put", "ok": true },
+      "b": { "txt": "short call", "ok": false },
+      "expl": "Big gains as the stock collapses toward zero, loss capped at the premium once S_T clears K — a BOUGHT put. The short call also slopes down, but its flat shelf sits on the LEFT at a POSITIVE level (premium kept). Flat side names the instrument; flat sign names the side."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q19"],
+      "q": "What option position results in the profit diagram as given in the figure, on the exercise date? S_T denotes the price of the underlying asset and X denotes the strike price.",
+      "opts": ["Long call", "Short call", "Long put", "Short put"],
+      "ans": 1,
+      "hints": ["Which side is flat, and is the flat level positive or negative?"],
+      "expl": "Flat POSITIVE shelf left of X (premium kept while the option is dead) plus an unbounded fall to the right — the option that dies below X is a call, and a kept premium means it was WRITTEN: **short call**. The long put also falls, but its flat piece sits on the RIGHT at a negative level; the long call is this picture's mirror image. Break-even sits at X + premium, exactly where the drawn line crosses zero."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q19"],
+      "q": "What option position results in the profit diagram as given in the figure, on the exercise date? S_T denotes the price of the underlying asset and X denotes the strike price.",
+      "opts": ["Long call", "Short call", "Long put", "Short put"],
+      "ans": 2,
+      "hints": ["The flat piece is on the RIGHT and sits below zero"],
+      "expl": "High profit near S_T = 0, a slope of −1 crossing zero, then a flat NEGATIVE shelf right of X — gains as the stock collapses, loss capped at the premium once the put dies: **long put**. The short put is its mirror (flat POSITIVE on the right); the short call's flat piece sits on the LEFT. Same three questions, same ten seconds."
+    },
+    {
+      "t": "story",
+      "title": "Bolt an option onto your shares",
+      "text": "Now combine an option with stock you already own. Two blends, two names — and the papers list each one as the other's decoy.\n\nOwn the stock and WRITE a call: a [[covered call]]. You have sold away the upside beyond K in exchange for premium income — payoff min(S_T, K), the shape drawn below: climbing on the left, capped flat to the right of K.\n\nOwn the stock and BUY a put: a [[protective put]] — insurance. The put pays exactly when the shares bleed, flooring the package at K — payoff max(S_T, K) — with the premium as the insurance bill.\n\nName them by what the option DOES to the stock: the written call CAPS, the bought put FLOORS.",
+      "graph": {
+        "nodes": [
+          { "id": "o", "x": 0, "y": 2, "h": "0" },
+          { "id": "s", "x": 6, "y": 2, "h": "S_T →" },
+          { "id": "lo", "x": 0, "y": 3.4 },
+          { "id": "BE", "x": 2.1, "y": 2, "h": "break-even" },
+          { "id": "K", "x": 3, "y": 1.4, "h": "K" },
+          { "id": "r", "x": 6, "y": 1.4, "h": "capped" }
+        ],
+        "edges": ["o-s", "lo-BE", "BE-K", "K-r"]
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "You hold shares AND have written a call on them. **Tap every statement that is TRUE of this position.**",
+      "items": [
+        { "txt": "you still own the stock", "ok": true },
+        { "txt": "you receive the option premium", "ok": true },
+        { "txt": "gains stop growing once S_T passes the strike", "ok": true },
+        { "txt": "you paid a premium for downside insurance", "ok": false },
+        { "txt": "your shares have a guaranteed floor price", "ok": false }
+      ],
+      "expl": "The written call caps the upside at K — payoff min(S_T, K) — and the premium is INCOME, not a bill. Floors and paid-for insurance belong to the [[protective put]], the blend the papers plant right beside the [[covered call]] in every option list here."
+    },
+    {
+      "t": "contrast",
+      "hint": "You hold the stock and BUY a put on it. **Tap the strategy's name.**",
+      "a": { "txt": "protective put", "ok": true },
+      "b": { "txt": "covered call", "ok": false },
+      "expl": "Buying the put buys a floor: S_T + max(K − S_T, 0) = max(S_T, K), insurance for a premium. The [[covered call]] is the reverse trade — SELLING the upside for premium income, payoff min(S_T, K). One word, buy versus sell the option, flips the name and the whole risk profile."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q18"],
+      "q": "A trader executes a strategy by selling a call option on a stock and simultaneously holding a long position (buying) in the same stock. This strategy is known as a",
+      "opts": ["Protective Put", "Long Straddle", "Covered Call", "Long Call"],
+      "ans": 2,
+      "hints": ["Stock owned + call SOLD — what does the shareholding do for the short call?"],
+      "expl": "Long stock + a WRITTEN call = **covered call**: the shares cover the delivery obligation, the premium is income, and the upside stops at the strike — payoff min(S_T, X). The protective put is the mirror blend (long stock + BOUGHT put, paid insurance); a straddle holds a call and a put with no stock at all."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q18"],
+      "q": "A trader executes a strategy by buying a put option on a stock and simultaneously holding a long position (buying) in the same stock. This strategy is known as a",
+      "opts": ["Protective Put", "Long Straddle", "Covered Call", "Long Call"],
+      "ans": 0,
+      "hints": ["Stock owned + put BOUGHT — what does the put do when the shares fall?"],
+      "expl": "Long stock + a BOUGHT put = **protective put**: the put pays exactly when the shares bleed, flooring the package at the strike — payoff max(S_T, X) — for the price of the premium. The covered call is the reverse trade (selling the upside for income). One word — buy versus sell the option — flips the answer."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q63"],
+      "q": "Suppose you take a long position in the stock and write a call option on the stock. This strategy is referred to as",
+      "opts": ["Covered call", "Protective put", "Straddle", "Strip"],
+      "ans": 0,
+      "hints": ["'Write' = sell; the shares cover the delivery"],
+      "expl": "Long stock + writing a call = **covered call**, the buy-write: premium income, upside surrendered beyond K, payoff min(S_T, K). A protective put BUYS a put instead of selling a call; a straddle (call + put) and a strip (a call + two puts) hold no stock at all — the stem's long-stock leg rules them out on sight."
+    },
+    {
+      "t": "story",
+      "title": "Before expiry: the delta dial",
+      "text": "Everything so far was expiry day. BEFORE expiry, option prices move continuously with the stock — and the direction never wavers: calls RISE when the stock rises, puts FALL. 'All else remaining the same' is the exam's cue that only this effect operates.\n\nThe SIZE of the move is [[delta]]: change in option price ≈ Δ × change in stock price. Black-Scholes hands it over directly — Δ_call = [[N(d1)]], between 0 and 1; Δ_put = N(d1) − 1, between −1 and 0.\n\nThe stems also print N(d2). It multiplies the discounted strike inside the PRICING formula and never enters delta — it exists in these questions purely as a planted magnitude. A delta question is one multiplication wearing a Black-Scholes costume."
+    },
+    {
+      "t": "contrast",
+      "hint": "The stock ticks UP by ₹1, everything else frozen. **Tap the option whose price falls.**",
+      "a": { "txt": "a put on that stock", "ok": true },
+      "b": { "txt": "a call on that stock", "ok": false },
+      "expl": "A put is the right to SELL at K — a richer stock makes that right worth less, so put prices fall as S rises (negative [[delta]]). The call moves WITH the stock: its delta N(d1) is strictly positive. Direction first; magnitude next."
+    },
+    {
+      "t": "worked",
+      "h": "The delta dial, fresh numbers",
+      "intro": "Fresh Black-Scholes readout: **N(d1) = 0.8** and **N(d2) = 0.9** for an option pair on one stock.",
+      "steps": [
+        {
+          "prompt": "The call's delta is —",
+          "opts": ["N(d1) = 0.8", "N(d2) = 0.9"],
+          "ans": 0,
+          "reveal": "N(d2) belongs to the discounted-strike term of the price, never to delta. Δ_call = N(d1), always."
+        },
+        {
+          "prompt": "The stock jumps +₹2. The call moves —",
+          "opts": ["+₹1.60", "+₹1.80"],
+          "ans": 0,
+          "reveal": "Δ × ΔS = 0.8 × 2 = 1.60. The 1.80 is the N(d2) impostor doing the same multiplication."
+        },
+        {
+          "prompt": "The put's delta = 0.8 − 1 = −0.2, so the same +₹2 stock move sends the put —",
+          "opts": ["down ₹0.40", "up ₹0.40"],
+          "ans": 0,
+          "reveal": "Negative delta = opposite direction: −0.2 × 2 = −0.40. Put deltas live in (−1, 0), calls in (0, 1)."
+        }
+      ]
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q14"],
+      "q": "A put option decreases in value when the stock price increases, with all else remaining the same.",
+      "ans": true,
+      "expl": "**True** — a put is the right to SELL at K, so a rising stock makes that right less valuable: the payoff max(K − S_T, 0) falls as S_T climbs, and before expiry Δ_put = N(d1) − 1 < 0 says the same. 'All else remaining the same' isolates exactly this one effect."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q14"],
+      "q": "A call option decreases in value when the stock price increases, with all else remaining the same.",
+      "ans": false,
+      "expl": "**False** — that sentence describes a PUT. A call's payoff max(S_T − K, 0) can only gain from a higher stock, and its [[delta]] N(d1) sits strictly between 0 and 1. The twin phrasings across papers flip a single word — re-derive from the instrument, never recall a verdict."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q21"],
+      "q": "Suppose that in the Black-Scholes pricing formula for a call option, we have **N(d1) = 0.5** and **N(d2) = 0.6**. If the stock price increases by Rs 1, then what will be the change in the price of the call option?",
+      "opts": [
+        "The call option price increases by Rs 1.",
+        "The call option price increases by Rs 0.5.",
+        "The call option price decreases by Rs 0.6.",
+        "The call option price decreases by Rs 0.5."
+      ],
+      "ans": 1,
+      "hints": ["Delta of a call = N(d1) — one multiplication"],
+      "expl": "Δ_call = N(d1) = 0.5, so a +Rs 1 stock move lifts the call by **Rs 0.50**. The **0.6** option is the planted N(d2) — it multiplies the discounted strike in the pricing formula and never enters delta; the 'decreases' options wear a PUT's sign, and a call's delta is strictly positive. A full Rs 1 rise (delta = 1) belongs only to a deep-in-the-money call behaving like the stock itself."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q21"],
+      "q": "Suppose that in the Black-Scholes pricing formula for a put option, we have **N(d1) = 0.5** and **N(d2) = 0.6**. If the stock price increases by Rs 1, then what will be the change in the price of the put option?",
+      "opts": [
+        "The put option price increases by Rs 1.",
+        "The put option price increases by Rs 0.5.",
+        "The put option price decreases by Rs 0.6.",
+        "The put option price decreases by Rs 0.5."
+      ],
+      "ans": 3,
+      "hints": ["Δ_put = N(d1) − 1 — mind the sign"],
+      "expl": "Δ_put = N(d1) − 1 = 0.5 − 1 = −0.5: a +Rs 1 stock move cuts the put by **Rs 0.50**. 'Increases by 0.5' is the CALL's delta with the sign forgotten, and **0.6** is N(d2) again — the decoy that never touches delta. Bounds check: a put delta must live between −1 and 0, and −0.5 does."
+    }
+  ]
+}

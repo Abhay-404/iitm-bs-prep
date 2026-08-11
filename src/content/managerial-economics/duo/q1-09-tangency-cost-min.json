@@ -1,0 +1,280 @@
+{
+  "id": "me-q1-tangency-cost-min",
+  "title": "Bang per buck & the cheapest recipe",
+  "sub": "MRTS = w/r · ratio → scale · CES squares the gap · minimum cost",
+  "marks": "17 marks over 5 sittings · the heaviest Quiz-1 lesson",
+  "glyph": "🏭",
+  "appearances": 11,
+  "terms": ["MRTS", "isoquant", "tangency condition", "bang per buck", "CES"],
+  "gloss": {
+    "isoquant": ["ISOQUANT — the curve of all (L, K) bundles that produce the SAME output", "The 'same-quantity' curve: every recipe on it makes exactly Q units."],
+    "MPL": ["MPL — marginal product of labour: the extra output from one more unit of L", "What the next worker-hour adds to output."],
+    "MPK": ["MPK — marginal product of capital: the extra output from one more unit of K", "What the next machine-hour adds to output."],
+    "bang per buck": ["BANG PER BUCK — marginal product ÷ input price: MPL/w or MPK/r", "The extra output your last rupee buys from each input — equal at the cheapest mix."],
+    "MRTS": ["MRTS — marginal rate of technical substitution = MPL ÷ MPK", "The swap rate between workers and machines that keeps output unchanged."],
+    "tangency condition": ["TANGENCY CONDITION — MPL/MPK = w/r at the cost-minimising bundle", "The cheapest recipe sits where the same-output curve just kisses a cost line."],
+    "w": ["w — the WAGE: price of one unit of labour", "What one worker-hour costs."],
+    "r": ["r — the RENTAL RATE: price of one unit of capital", "What one machine-hour costs."],
+    "Cobb-Douglas": ["COBB-DOUGLAS — a multiply-form production function like Q = A·L^a·K^b", "Inputs multiply; with equal exponents the cheapest mix splits spending 50:50."],
+    "CES": ["CES — the substitution family; here Q = (L^0.5 + K^0.5)²", "Square roots add, then everything is squared — so price gaps get squared too."]
+  },
+  "scenarios": {
+    "MIRROR_J25": "The firm's production function is **Q = 50√(LK)**. The price of labour [[w]] is **\\$5** per unit and the price of capital [[r]] is **\\$20** per unit.",
+    "MIRROR_M25": "The firm's production function is **Q = 50√(LK)**. The price of labour [[w]] is **\\$20** per unit and the price of capital [[r]] is **\\$5** per unit.",
+    "AIRFRAME": "Airframe production follows the [[CES]] function $Q = (L^{0.5} + K^{0.5})^2$. Labour costs **\\$10** per unit and capital costs **\\$1** per unit."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a worker-hour costs **₹6** and packs **12** crates; a machine-hour costs **₹9** and packs **9** crates. Your next rupee goes to —",
+      "opts": ["the worker", "the machine"],
+      "ans": 0,
+      "expl": "The worker packs 2 crates per rupee, the machine only 1 — and you just ran this whole chapter's engine: compare output per rupee, shift toward the better deal. The exam only dresses it in algebra."
+    },
+    {
+      "t": "story",
+      "title": "Every target has many recipes",
+      "text": "You must ship 100 crates. Ten workers and one machine can do it — so can two workers and eight machines. Every recipe hitting one output level sits on one curve: the [[isoquant]]. Same output, wildly different bills.\n\nWhich recipe is cheapest? Ask what your NEXT rupee buys. L5 built the marginal products [[MPL]] and [[MPK]]; divide each by its price — the wage [[w]], the rental rate [[r]] — and you get [[bang per buck]]. If a rupee on labour adds more output than a rupee on capital, shift toward labour, and keep shifting until they are EQUAL: MPL/w = MPK/r.\n\nRearranged: MPL/MPK = w/r — the [[MRTS]] equals the price ratio. That is the [[tangency condition]], and all 17 of this lesson's marks hang on it."
+    },
+    {
+      "t": "worked",
+      "h": "The ratio machine",
+      "intro": "The exam's favourite function is Q = A√(LK) — [[Cobb-Douglas]] with equal halves. From L5's marginal products: MPL = (A/2)·√(K/L) and MPK = (A/2)·√(L/K).",
+      "steps": [
+        {
+          "prompt": "MPL ÷ MPK: the (A/2)'s cancel, and √(K/L) ÷ √(L/K) = —",
+          "opts": ["K/L", "1 — everything cancels"],
+          "ans": 0,
+          "reveal": "Dividing by √(L/K) is multiplying by √(K/L), and √(K/L) × √(K/L) = K/L. For this function the [[MRTS]] collapses to plain K/L."
+        },
+        {
+          "prompt": "So the tangency reads K/L = w/r. With w = ₹2, r = ₹18: K/L = —",
+          "opts": ["2/18 = 1/9", "18/2 = 9"],
+          "ans": 0,
+          "reveal": "WAGE on top: K/L = w/r = 1/9. Capital is dear here, so the ratio must come out small."
+        },
+        {
+          "prompt": "One machine per nine workers — this firm leans on —",
+          "opts": ["labour, the ₹2 input", "capital, the ₹18 input"],
+          "ans": 0,
+          "reveal": "More of the CHEAPER input, always. Every inverted ratio in every paper dies on this one check."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Q = A√(LK), w = ₹12, r = ₹2. **Tap the cost-minimising mix.**",
+      "a": { "txt": "🏗️ K = 6L — machines dominate", "ok": true },
+      "b": { "txt": "👷 L = 6K — workers dominate", "ok": false },
+      "expl": "K/L = w/r = 12/2 = 6: dear labour pushes the firm onto cheap machines. L = 6K is the inverted-ratio slip — it stockpiles the ₹12 input and the bill comes out roughly triple. Cheap input big, dear input small."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q213"],
+      "scenario": "MIRROR_J25",
+      "q": "The cost-minimising ratio K/L is —",
+      "opts": ["4", "1/4", "5", "1/5"],
+      "ans": 1,
+      "hints": ["for Q = A√(LK) the [[MRTS]] collapses to K/L", "wage on top: K/L = w/r"],
+      "expl": "K/L = w/r = 5/20 = **1/4** — capital is dear, so one machine serves four workers. 4 is the inverted ratio r/w (it answers L/K, not K/L); 5 and 1/5 recycle a single price instead of the ratio. Cheap input used more — check passed."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q263"],
+      "scenario": "MIRROR_M25",
+      "q": "The cost-minimising ratio K/L is —",
+      "opts": ["4", "1/4", "5", "1/5"],
+      "ans": 0,
+      "hints": ["same function, prices mirrored", "which input is cheap NOW?"],
+      "expl": "Mirror prices, mirror answer: K/L = w/r = 20/5 = **4** — labour is the dear input now, so machines dominate. 1/4, the 2025-Jan answer, is THIS paper's trap: same option list, flipped prices, flipped answer. The cheap-input check settles it in one glance."
+    },
+    {
+      "t": "story",
+      "title": "A ratio is a mix, not a bundle",
+      "text": "K/L = 1/9 says HOW the firm leans — nine workers per machine. It does not say how many. A ratio fits any scale: (9, 1), (18, 2), (90, 10)…\n\nThe output target picks the point: substitute the ratio into the production function and solve for the amounts. The recipe: **ratio from prices → output constraint → solve one input → back out the other**.\n\nOne free gift: with an equal-exponent [[Cobb-Douglas]] like Q = A√(LK), the cheapest bundle always splits spending 50:50 — wL* = rK*. If your two bills differ, you inverted something. The papers reward students who run this self-check."
+    },
+    {
+      "t": "worked",
+      "h": "Scale it — the full recipe",
+      "intro": "Fresh numbers, full recipe: Q = 6√(LK), w = ₹2, r = ₹18, target Q = **54**.",
+      "steps": [
+        {
+          "prompt": "The mix: K/L = w/r = —",
+          "opts": ["2/18 = 1/9, so L = 9K", "18/2 = 9, so K = 9L"],
+          "ans": 0,
+          "reveal": "Wage on top. Cheap labour (₹2) takes the big seat: L = 9K."
+        },
+        {
+          "prompt": "The scale: 6√(LK) = 54, so LK = —",
+          "opts": ["81", "9"],
+          "ans": 0,
+          "reveal": "Divide by the coefficient FIRST: √(LK) = 54/6 = 9, so LK = 81. Ignoring the 6 gives LK = 2,916 — a scale explosion."
+        },
+        {
+          "prompt": "Substitute L = 9K: 9K² = 81, so K = —",
+          "opts": ["3, and L = 27", "9, and L = 81"],
+          "ans": 0,
+          "reveal": "K² = 9 → K = 3, then L = 9K = 27. Check the output: 6√(27 × 3) = 6√81 = 54 ✓."
+        },
+        {
+          "prompt": "The bill: labour 2(27), capital 18(3) —",
+          "opts": ["₹54 each — equal shares", "labour's share is bigger"],
+          "ans": 0,
+          "reveal": "₹54 + ₹54 = ₹108, split 50:50 — the equal-exponent Cobb-Douglas signature. A lopsided split means an inverted ratio."
+        }
+      ]
+    },
+    {
+      "t": "order",
+      "hint": "**Put the tangency recipe in order.**",
+      "items": [
+        "Read the mix off the prices: K/L = w/r",
+        "Impose the output target: √(LK) = Q ÷ coefficient, then LK = a number",
+        "Substitute the ratio into LK and solve for one input",
+        "Back out the other input, then check wL* = rK*"
+      ],
+      "render": "text",
+      "expl": "Prices set the mix, the target sets the scale — a ratio without the target is not a bundle, and a target without the ratio is not cheapest. The 50:50 spending check at the end catches inversions for free."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 2 marks", "2026-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2024-may-q171", "managerial-economics-quiz-1-2026-jan-q10"],
+      "q": "A firm's production function is $q = 10L^{1/2}K^{1/2}$. A unit of labour costs **\\$20** and a unit of capital costs **\\$80**. The firm produces **100** units and has determined the cost-minimising quantities of labour and capital *respectively* —",
+      "opts": ["5, 20", "20, 5", "20, 10", "10, 20"],
+      "ans": 1,
+      "hints": ["K/L = 20/80 = 1/4 → L = 4K", "10√(LK) = 100 → LK = 100"],
+      "expl": "L = 4K and LK = 100 give **(L, K) = (20, 5)** — cost \\$800, split \\$400 + \\$400. '5, 20' is the same pair read backwards — *respectively* is doing the grading — and that bundle costs \\$1,700. '20, 10' and '10, 20' never reach 100 units at all (q = 141.4).",
+      "why": {
+        "q": "Why-check — labour outnumbers capital 4:1 because:",
+        "opts": ["labour is one-quarter the price", "labour always comes first in the pair"],
+        "ans": 0,
+        "txt": "exactly — \\$20 vs \\$80: four times cheaper, four times the quantity."
+      }
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q214"],
+      "scenario": "MIRROR_J25",
+      "q": "The firm wants to produce **1,000** units per year. The cost-minimising L* = ?",
+      "ans": 40,
+      "hints": ["K = L/4 from the prices", "50√(LK) = 1000 → LK = 400"],
+      "expl": "K = L/4, so L(L/4) = 400 → L² = 1,600 → **L* = 40**. Inverting w/r swaps the pair: that mirror bundle still makes 1,000 units but costs \\$850 against \\$400. Cheap labour (\\$5) must be the big number."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2025-jan-q215"],
+      "scenario": "MIRROR_J25",
+      "q": "Same target of **1,000** units per year: the cost-minimising K* = ?",
+      "ans": 10,
+      "hints": ["capital is the dear input — small seat", "K = L*/4"],
+      "expl": "K* = 40/4 = **10**: output 50√(40 × 10) = 50(20) = 1,000 ✓ and the bill 5(40) + 20(10) = \\$400 splits \\$200 + \\$200. Capital at \\$20 is the dear input, so it takes the small seat. Writing 40 here is the swap — that bundle costs \\$850."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q264"],
+      "scenario": "MIRROR_M25",
+      "q": "The firm wants to produce **1,000** units per year. The cost-minimising L* = ?",
+      "ans": 10,
+      "hints": ["labour is the dear input now", "K = 4L and LK = 400"],
+      "expl": "Same algebra, mirrored prices: K = 4L, so 4L² = 400 → **L* = 10**. Dropping the 50 (√(LK) = 1000 → LK = 1,000,000) balloons L to 500 — always divide by the coefficient first. Labour at \\$20 is now the dear input: small seat."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2025-may-q265"],
+      "scenario": "MIRROR_M25",
+      "q": "Same target of **1,000** units per year: the cost-minimising K* = ?",
+      "ans": 40,
+      "hints": ["K = 4L*", "cheap capital takes the big seat"],
+      "expl": "K* = 4(10) = **40**: output 50√(10 × 40) = 1,000 ✓ and the bill 20(10) + 5(40) = \\$400 again. Forgetting the coefficient 50 gives K = 2,000; inverting the prices gives 10. Four times the capital because it is one-quarter the price."
+    },
+    {
+      "t": "compare",
+      "q": "Mirror twins, same target Q = 1,000 — Jan-25 prices (w \\$5, r \\$20) vs May-25 prices (w \\$20, r \\$5). Compare:",
+      "a": "May-25's L*",
+      "b": "Jan-25's K*",
+      "ans": "=",
+      "expl": "Both are 10 — swap the prices and the answers swap seats: (40, 10) becomes (10, 40). One algebra earned two sittings' marks. The cheap-input check tells you which seat each number takes."
+    },
+    {
+      "t": "story",
+      "title": "The function that squares the gap",
+      "text": "2026-May escalates. Airframes follow the [[CES]] function $Q = (L^{0.5} + K^{0.5})^2$ — square roots add, then the whole bracket is squared.\n\nRoots change the tangency. Here MPL/MPK works out to √(K/L), so the [[tangency condition]] reads √(K/L) = w/r — and clearing the root means K/L is the price ratio **squared**. A 10:1 price gap commands a 100:1 input gap. Forgetting that square is exactly the trap the paper set.\n\nThe finale is the bill itself: minimum cost = wL* + rK*. Any bundle on the [[isoquant]] meets the target — only the right MIX meets it cheaply. The wrong mix can make identical output for nine times the money."
+    },
+    {
+      "t": "worked",
+      "h": "CES on fresh numbers",
+      "intro": "Fresh airframe-style numbers: $Q = (L^{0.5} + K^{0.5})^2$, w = ₹9, r = ₹1, target Q = **200**. The marginal products share a bracket: MPL = (√L + √K) ÷ √L and MPK = (√L + √K) ÷ √K.",
+      "steps": [
+        {
+          "prompt": "MPL ÷ MPK — the shared bracket cancels, leaving —",
+          "opts": ["√K ÷ √L = √(K/L)", "K/L"],
+          "ans": 0,
+          "reveal": "The bracket dies, the roots survive: the tangency will equate √(K/L) — not K/L — to the price ratio."
+        },
+        {
+          "prompt": "Set √(K/L) = w/r = 9. Then K/L = —",
+          "opts": ["81 — square both sides", "9"],
+          "ans": 0,
+          "reveal": "Clearing the root squares the price ratio: K = 81L. Writing K = 9L fails the tangency check on substitution."
+        },
+        {
+          "prompt": "Substitute √K = 9√L: Q = (√L + 9√L)² = —",
+          "opts": ["(10√L)² = 100L", "10L"],
+          "ans": 0,
+          "reveal": "Square the whole bracket: 100L. Set 100L = 200 → L* = 2, and K* = 81 × 2 = 162."
+        },
+        {
+          "prompt": "The bill: 9(2) + 1(162) = —",
+          "opts": ["₹180", "₹1,460 — prices swapped"],
+          "ans": 0,
+          "reveal": "₹18 + ₹162 = ₹180. Cheap capital dominates the bill by sheer quantity — cost shares and unit prices are different things."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "CES again: √(K/L) = w/r with w = ₹6, r = ₹1. **Tap the correct mix.**",
+      "a": { "txt": "K = 36L", "ok": true },
+      "b": { "txt": "K = 6L", "ok": false },
+      "expl": "√(K/L) = 6 squares to K/L = 36 — clear the root before reading the mix. K = 6L is the forgot-to-square slip and fails MPL/MPK = w/r on substitution. [[Cobb-Douglas]] ratios copy the price ratio; [[CES]] ratios square it."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q11"],
+      "scenario": "AIRFRAME",
+      "q": "The manufacturer wants to produce **121,000** airframes. The cost-minimising L* = ?",
+      "ans": 1000,
+      "hints": ["√(K/L) = w/r = 10 — then square", "substitute K = 100L into Q"],
+      "expl": "√(K/L) = 10 → K = 100L, so Q = (√L + 10√L)² = 121L = 121,000 → **L* = 1,000**. K = 10L (square forgotten) fails the tangency check, and the 121 is (1 + 10)² — the bracket must be squared. Capital at \\$1 is the cheap input, so labour takes the small seat."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q12"],
+      "scenario": "AIRFRAME",
+      "q": "Same target of **121,000** airframes: the cost-minimising K* = ?",
+      "ans": 100000,
+      "hints": ["K = 100L*", "the price gap is squared, not copied"],
+      "expl": "K* = 100 × 1,000 = **100,000** — a 10:1 price gap becomes a 100:1 input gap because the roots square it. 10,000 is the K = 10L slip. Capital is ten times cheaper and used a hundred times more."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-1-2026-may-q13"],
+      "scenario": "AIRFRAME",
+      "q": "The minimum cost of producing the **121,000** airframes = ?",
+      "ans": 110000,
+      "unit": "\\$",
+      "hints": ["cost = wL* + rK*", "10(1,000) + 1(100,000)"],
+      "expl": "wL* + rK* = 10(1,000) + 1(100,000) = **\\$110,000**. The symmetric bundle (L = 100,000, K = 1,000) makes the SAME output for \\$1,001,000 — nine times dearer: meeting the [[isoquant]] is nothing, the mix is everything. Capital takes \\$100,000 of the bill — cheap per unit, dominant in total."
+    }
+  ]
+}

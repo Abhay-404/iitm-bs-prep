@@ -1,0 +1,406 @@
+{
+  "id": "me-et-foundations-consumer-production-cost",
+  "title": "Two tangencies and two costs",
+  "sub": "consumer optimum · cost-min · curve taxonomy · returns to scale · accounting vs economic",
+  "marks": "18 marks bank-wide · asked in all 5 papers",
+  "glyph": "⚖",
+  "appearances": 16,
+  "terms": ["MRS", "MRTS", "quasi-linear", "perfect complements", "perfect substitutes", "returns to scale", "accounting cost", "economic cost"],
+  "gloss": {
+    "MRS": ["MRS — Marginal Rate of Substitution = MU₁ ÷ MU₂", "The consumer's own swap rate: how much of good 2 she would trade away for one more unit of good 1."],
+    "marginal utility": ["MARGINAL UTILITY (MU) — extra satisfaction from one more unit", "Differentiate U by that good, treating the other as a plain number. For log X it is 1/X."],
+    "MRTS": ["MRTS — Marginal Rate of Technical Substitution = MP_L ÷ MP_K", "The firm's swap rate between workers and machines; cost-min sets it equal to w/r."],
+    "marginal product": ["MARGINAL PRODUCT (MP) — extra output from one more unit of an input", "Differentiate q by that input. For q = 6KL: MP_L = 6K and MP_K = 6L — the partner stays."],
+    "returns to scale": ["RETURNS TO SCALE — what happens when ALL inputs scale together", "Scale K and L by t: output growing by more than t is increasing, exactly t constant, less is decreasing."],
+    "quasi-linear": ["QUASI-LINEAR UTILITY — v(x) + y: linear in ONE good only", "One good enters bent (√x, log x), the other enters straight — the name means 'partly linear'."],
+    "perfect complements": ["PERFECT COMPLEMENTS — U = min{ax, by}: goods used in a fixed recipe", "Extras of one ingredient are useless alone; indifference curves are L-shaped."],
+    "perfect substitutes": ["PERFECT SUBSTITUTES — U = ax + by: swap at a constant rate", "Straight-line indifference curves; buy whichever good gives more utility per rupee."],
+    "accounting cost": ["ACCOUNTING COST — explicit, out-of-pocket payments only", "What the books record: cheques actually written, nothing forgone."],
+    "economic cost": ["ECONOMIC COST — explicit costs + opportunity costs", "Every resource priced at its best alternative use — forgone salary and forgone rent included."],
+    "opportunity cost": ["OPPORTUNITY COST — the best alternative a resource gives up", "The salary not earned, the rent not collected: real sacrifices without cheques."],
+    "budget line": ["BUDGET LINE — p₁X₁ + p₂X₂ = M: bundles that spend the income exactly", "Its slope size p₁/p₂ is the market's swap rate between the two goods."],
+    "budget set": ["BUDGET SET — every bundle the money can buy (spending all or less)", "The whole triangle under the budget line, not just the line itself."],
+    "indifference curve": ["INDIFFERENCE CURVE — all bundles giving one utility level", "The consumer climbs to the highest curve the budget allows; the best one just touches the line."],
+    "isoquant": ["ISOQUANT — all (K, L) mixes producing one output level", "The firm's version of an indifference curve; cost-min finds its cheapest point."],
+    "tangency": ["TANGENCY — the curve just touches the line: the two swap rates are equal", "MRS = p₁/p₂ for consumers; MRTS = w/r for firms. One condition, both markets."]
+  },
+  "scenarios": {
+    "LOGU": "This consumer (restated from the figure printed in BOTH 2026-Jan sessions): utility **U(X₁, X₂) = log X₁ + log X₂**, [[budget line]] **2X₁ + 6X₂ = 240** — so p₁ = **2**, p₂ = **6**, income **240**.",
+    "KL450": "A firm (2026-Jan, both sessions): production function **q = 450KL**, price of capital r = ₹**30**/day, price of labour w = ₹**150**/day. Target output: **9000** units.",
+    "MOHAN": "**Mohan** quits his IT job earning ₹**700,000**/year to start a restaurant in a building he owns, which he was renting out for ₹**290,000**/year. First-year expenses: salary paid to himself ₹**500,000**; rent ₹**0**; other expenses ₹**340,000**."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The swap-rate rule, revisited",
+      "text": "The End-Term invents nothing new in this block — it re-runs Quiz-1's best machine, faster. A consumer with a fixed income faces two goods; her best affordable bundle sits where an [[indifference curve]] just kisses the [[budget line]] (drawn below): her personal swap rate equals the market's.\n\nHer swap rate is the [[MRS]] — the ratio of [[marginal utility]]s, MU₁/MU₂. The market's rate is the price ratio p₁/p₂. Set the two equal — that is [[tangency]] — then let the budget pin the exact numbers.\n\nThe papers' favourite utility here is U = log X₁ + log X₂, and the only calculus it needs is one memorised line: **the slope of log X is 1/X**. Everything after that is substitution.",
+      "graph": {
+        "nodes": [
+          { "id": "Ymax", "x": 0, "y": 0, "h": "all good 2" },
+          { "id": "O", "x": 0, "y": 3 },
+          { "id": "Xmax", "x": 4, "y": 3, "h": "all good 1" },
+          { "id": "T", "x": 2, "y": 1.5, "h": "the kiss — best bundle" }
+        ],
+        "edges": ["O-Ymax", "O-Xmax", "Ymax-Xmax"],
+        "goal": "T"
+      }
+    },
+    {
+      "t": "worked",
+      "h": "The log-utility machine",
+      "intro": "Asha has ₹**112** for vada pav X (₹**4** each) and juice Y (₹**8** each); her utility is U = log X + log Y. Find her best bundle:",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "The only calculus needed — MU of log X is:",
+          "opts": ["1/X — the log's slope", "X"],
+          "ans": 0,
+          "reveal": "Memorise the line: d(log X)/dX = 1/X. Likewise MU_Y = 1/Y."
+        },
+        {
+          "prompt": "MRS = MU_X ÷ MU_Y = (1/X) ÷ (1/Y) = —",
+          "opts": ["Y/X — the ratio flips upside-down", "X/Y"],
+          "ans": 0,
+          "reveal": "Dividing by 1/Y means multiplying by Y: the subscripts swap floors. This flip is where most marks die."
+        },
+        {
+          "prompt": "Tangency: Y/X = p_X/p_Y = 4/8 = 1/2, so —",
+          "opts": ["X = 2Y — double helpings of the cheaper good", "Y = 2X"],
+          "ans": 0,
+          "reveal": "Y/X = 1/2 rearranges to X = 2Y. The CHEAPER good always ends up with more units."
+        },
+        {
+          "prompt": "Budget: 4(2Y) + 8Y = 112 →",
+          "opts": ["16Y = 112 → Y = 7, X = 14", "12Y = 112 → Y ≈ 9.3"],
+          "ans": 0,
+          "reveal": "Spending check: 4×14 = 56 and 8×7 = 56 — equal split of income. Equal log-exponents ALWAYS split spending half-half: the built-in shortcut."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "Own the swap rate. **Build the MRS** — order matters.",
+      "pre": "[[MRS]] =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["MU₁", "MU₂", "p₁", "p₂"],
+      "ans": ["MU₁", "MU₂"],
+      "render": "math",
+      "expl": "MRS = MU₁ ÷ MU₂ — good 1's marginal utility on top. [[tangency]] then equates it to p₁ ÷ p₂: subscript 1 on top on BOTH sides. Flip one side only and every later number inverts."
+    },
+    {
+      "t": "compare",
+      "q": "U = log A + log B, income ₹90, p_A = 5, p_B = 10. Equal exponents split the spending ₹45–₹45. Compare the optimal quantities:",
+      "a": "A*",
+      "b": "B*",
+      "ans": ">",
+      "expl": "A* = 45/5 = 9 beats B* = 45/10 = 4.5. Equal SPENDING never means equal QUANTITIES — the cheaper good gets more units. Buying equal units of both is the exam's planted wrong answer in this family."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q37", "managerial-economics-end-term-2026-jan-fn-q29"],
+      "scenario": "LOGU",
+      "q": "Find the optimal bundle of goods 1 and 2 for this consumer. The optimal bundle will consist of X₁ = ______",
+      "eq": "U = log X₁ + log X₂ · 2X₁ + 6X₂ = 240",
+      "ans": 60,
+      "hints": ["Tangency: X₂/X₁ = p₁/p₂ = 2/6 — then substitute into the budget", "Shortcut: equal exponents → spend half of 240 on good 1, at price 2"],
+      "expl": "Tangency X₂/X₁ = 2/6 = 1/3 gives X₁ = 3X₂; the budget 2(3X₂) + 6X₂ = 12X₂ = 240 solves, and tripling gives X₁ = **60**. Shortcut: half the income, 120, at p₁ = 2 → 60. Equal QUANTITIES (MU₁ = MU₂, no prices) gives 30 — affordable but not optimal: prices must divide."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q38", "managerial-economics-end-term-2026-jan-fn-q30"],
+      "scenario": "LOGU",
+      "q": "Same consumer. The optimal bundle will consist of X₂ = ______",
+      "eq": "U = log X₁ + log X₂ · 2X₁ + 6X₂ = 240",
+      "ans": 20,
+      "hints": ["Half of 240 goes to good 2, at p₂ = 6"],
+      "expl": "12X₂ = 240 → X₂ = **20** (X₁ = 60 spends the other half; check 2×60 + 6×20 = 240 exactly). **36** is the inverted-ratio trap (X₂ = 3X₁ — more of the DEARER good). **40** dumps all income on good 2, impossible under log utility, which forces some of both."
+    },
+    {
+      "t": "story",
+      "title": "The same rule in overalls",
+      "text": "Now the identical logic on the producer's side. A firm must hit an output target and picks machines K and workers L where ITS swap rate — the [[MRTS]], the ratio of [[marginal product]]s MP_L/MP_K — equals the market's rate w/r. The derivative move is one you own: differentiate 6KL by L and the L vanishes, leaving 6K — the partner stays.\n\nOne reflex protects these marks: **the cheap input does the heavy lifting**. If labour costs nine times what capital costs, tangency forces K = 9L, never L = 9K — flip it and the bill explodes.\n\nAnd one last factory fact, worth a mark on its own: scale BOTH inputs by t and $K^pL^q$ becomes $t^{p+q}$ times the old output. The exponent sum alone decides [[returns to scale]]."
+    },
+    {
+      "t": "worked",
+      "h": "Cost-min on fresh numbers",
+      "intro": "Fresh firm: q = 6KL, labour w = ₹**45**/day, capital r = ₹**5**/day, target **486** units. Cheapest way to hit it:",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "MP_L — differentiate 6KL by L:",
+          "opts": ["6K — the L vanishes, its partner stays", "6L"],
+          "ans": 0,
+          "reveal": "Product rule for beginners: coefficient × the other letter. MP_K = 6L the same way."
+        },
+        {
+          "prompt": "Tangency: MP_L/MP_K = w/r → 6K/6L = 45/5 →",
+          "opts": ["K = 9L — pile onto cheap capital", "L = 9K"],
+          "ans": 0,
+          "reveal": "Capital is 9× cheaper, so the firm uses 9× more of it. The RATIO of MPs equals the RATIO of prices, same subscript on top."
+        },
+        {
+          "prompt": "[[isoquant]]: 6(9L)L = 54L² = 486 → L = 3, K = 27. Cost = 45×3 + 5×27 = —",
+          "opts": ["135 + 135 = ₹270", "1215 + 15 = ₹1230"],
+          "ans": 0,
+          "reveal": "Equal spending on each input again — the Cobb-Douglas signature. ₹1230 is what the FLIPPED ratio (L = 9K) would cost."
+        }
+      ]
+    },
+    {
+      "t": "order",
+      "hint": "**Put the cost-min recipe in firing order.**",
+      "items": [
+        "Differentiate q to get MP_L and MP_K",
+        "Set MP_L/MP_K equal to w/r",
+        "Substitute the K–L ratio into the output target",
+        "Compute cost: C = wL* + rK*"
+      ],
+      "render": "text",
+      "expl": "Ratio first, isoquant second: the price ratio pins K against L, THEN the output target turns that ratio into numbers, and cost comes last. Jumping to the output equation with a guessed ratio is exactly how the flipped answer sneaks in."
+    },
+    {
+      "t": "compare",
+      "q": "Same isoquant 6KL = 486, w = ₹45, r = ₹5. Compare the total bill:",
+      "a": "at K = 9L (the tangency mix)",
+      "b": "at L = 9K (the flipped mix)",
+      "ans": "<",
+      "expl": "₹270 against ₹1230 — both mixes produce 486 units, but the flip loads the EXPENSIVE input and multiplies the bill. When your ratio points at the dear input, stop and re-check which price went on top."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark", "2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q34", "managerial-economics-end-term-2026-jan-fn-q16"],
+      "scenario": "KL450",
+      "q": "What is the cost-minimising quantity of labour for producing **9000** units of output? L* = ______",
+      "eq": "q = 450KL · w = 150 · r = 30",
+      "ans": 2,
+      "hints": ["MP_L = 450K, MP_K = 450L — set their ratio equal to w/r = 5", "K = 5L into 450KL = 9000"],
+      "expl": "MP_L/MP_K = K/L must equal w/r = 150/30 = 5, so K = 5L; then 450(5L)L = 2250L² = 9000 → L² = 4 → **L* = 2**. The flip (L = 5K) gives L = 10, K = 2 and a bill of ₹1,560 — capital at ₹30 is the cheap input, so it must be the heavy one. Same digits in both 2026-Jan sessions."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark", "2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q35", "managerial-economics-end-term-2026-jan-fn-q17"],
+      "scenario": "KL450",
+      "q": "Same firm, same target. K* = ______",
+      "eq": "q = 450KL · w = 150 · r = 30",
+      "ans": 10,
+      "hints": ["You already have L* — and tangency said K = 5L"],
+      "expl": "K* = 5L* = 5 × 2 = **10**. Bang-per-rupee check: MP_L/w = 450(10)/150 = 30 equals MP_K/r = 450(2)/30 = 30 — no rupee wants to switch inputs. Answering 2 here means the flipped ratio travelled with you."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark", "2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q36", "managerial-economics-end-term-2026-jan-fn-q18"],
+      "scenario": "KL450",
+      "q": "What is the minimum cost of producing **9000** units of output, in ₹?",
+      "eq": "q = 450KL · w = 150 · r = 30",
+      "ans": 600,
+      "hints": ["C = wL* + rK* = 150·L* + 30·K*"],
+      "expl": "C = 150(2) + 30(10) = 300 + 300 = ₹**600** — the equal split across inputs is the Cobb-Douglas signature. Neighbours on the same isoquant cost more: (L=1, K=20) and (L=4, K=5) both bill ₹750, and the flipped mix (L=10, K=2) bills ₹1,560."
+    },
+    {
+      "t": "worked",
+      "h": "The stretch test",
+      "intro": "Fresh technology: $F(K, L) = K^{0.5}L^{0.7}$. Stretch every input and watch the exponents:",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Scale both inputs by t: $(tK)^{0.5}(tL)^{0.7}$ = —",
+          "opts": ["$t^{1.2}\\,K^{0.5}L^{0.7}$ — the exponents add", "$t\\,K^{0.5}L^{0.7}$"],
+          "ans": 0,
+          "reveal": "t comes out of each bracket with its own exponent, and powers of t multiply: t^0.5 × t^0.7 = t^1.2."
+        },
+        {
+          "prompt": "So doubling both inputs (t = 2) —",
+          "opts": ["more than doubles output — increasing returns", "exactly doubles output"],
+          "ans": 0,
+          "reveal": "2^1.2 ≈ 2.3. The rule: p + q > 1 increasing, = 1 constant, < 1 decreasing [[returns to scale]]."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Read only the **exponent sum p + q**. Sort each technology's returns to scale.",
+      "buckets": ["increasing", "constant", "decreasing"],
+      "mode": "tap",
+      "items": [
+        { "txt": "$K^{0.8}L^{0.8}$", "k": 0 },
+        { "txt": "$K^{0.3}L^{0.7}$", "k": 1 },
+        { "txt": "$K^{0.2}L^{0.3}$", "k": 2 },
+        { "txt": "q = 450KL", "k": 0 },
+        { "txt": "$K^{0.5}L^{0.5}$", "k": 1 },
+        { "txt": "$K^{0.9}L^{0.05}$", "k": 2 }
+      ],
+      "expl": "Only the sum speaks: above 1 increasing, exactly 1 constant, below 1 decreasing — the 450 in 450KL is loud but irrelevant (its sum is 1+1 = 2). Note $K^{0.8}L^{0.8}$: each input alone has diminishing returns, yet scaling BOTH gives increasing returns — single-input curvature and all-input scaling are different questions."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q300"],
+      "q": "The Cobb-Douglas production function $F(K, L) = K^pL^q$ —",
+      "opts": [
+        "Shows only constant returns to scale",
+        "May Shows Increasing, decreasing or constant returns to scale",
+        "Has constant marginal product of labour",
+        "Has constant marginal product of capital"
+      ],
+      "ans": 1,
+      "hints": ["Scale both inputs by t: the exponents add — what does t^(p+q) allow?"],
+      "expl": "$(tK)^p(tL)^q = t^{p+q}K^pL^q$, so everything hangs on p + q — and unspecified exponents can land above, at, or below 1: **may show any** returns to scale. 'Only constant' needs the special case p + q = 1. The MP options fail too: MP_L = $qK^pL^{q-1}$ moves with L, the familiar diminishing marginal product."
+    },
+    {
+      "t": "story",
+      "title": "The reading round",
+      "text": "Not every mark in this block wants algebra — three want careful READING.\n\nFirst, curve taxonomy. [[quasi-linear]] utility is linear in ONE good and bent in the other (√x + y). U = min{ax, by} is a fixed recipe — [[perfect complements]], L-shaped curves. U = ax + by swaps at a constant rate — [[perfect substitutes]], straight lines. The sittings keep these sentences and quietly swap which are printed true: an identical-looking option list can key differently in a different paper.\n\nSecond, a one-line logic question: income rises AND one price falls. Both changes only ADD affordable bundles — the old best choice is still on the table, so the consumer must end at least as well off. No formula. Set-thinking."
+    },
+    {
+      "t": "classify",
+      "hint": "Name the family. The clue is the **operator, not the coefficients**.",
+      "buckets": ["perfect complements", "perfect substitutes", "quasi-linear"],
+      "mode": "tap",
+      "items": [
+        { "txt": "U = min{2x, 3y}", "k": 0 },
+        { "txt": "U = 5x + 2y", "k": 1 },
+        { "txt": "U = √x + y", "k": 2 },
+        { "txt": "U = min{x, 4y}", "k": 0 },
+        { "txt": "U = log x + y", "k": 2 },
+        { "txt": "U = 3x + y", "k": 1 }
+      ],
+      "expl": "min{} locks a recipe — [[perfect complements]]; a bare + swaps at a fixed rate — [[perfect substitutes]]; one bent term plus one straight term is [[quasi-linear]]. Coefficients (2, 3, 5…) never change the family. Careful with 3x + y: BOTH terms straight means substitutes, not quasi-linear."
+    },
+    {
+      "t": "contrast",
+      "hint": "Left shoes and right shoes — useless without each other. **Tap the utility that says so.**",
+      "a": { "txt": "U = min{x, y}", "ok": true },
+      "b": { "txt": "U = x + y", "ok": false },
+      "expl": "Extra left shoes alone add nothing — that veto is min{}, the [[perfect complements]] shape with L-curves. U = x + y happily trades one for the other at 1:1 — [[perfect substitutes]]. Swapping these two labels is exactly the printed trap in this block's MCQs."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q299"],
+      "q": "Choose the correct statement.",
+      "opts": [
+        "Quasi linear preferences are linear in one good and non-linear in other good",
+        "U = min{ax, by} represents substitutes",
+        "U = ax+by represents complements",
+        "All of these"
+      ],
+      "ans": 0,
+      "hints": ["Check min{} and ax+by against their curve shapes — word by word"],
+      "expl": "min{ax, by} is the fixed-recipe COMPLEMENTS function and ax + by the constant-rate SUBSTITUTES — this sitting prints both swapped to false, so only the quasi-linear line survives, and 'All of these' dies with them. Don't memorise this verdict: another sitting prints the corrected clauses. Truth lives in the words."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q341"],
+      "q": "Choose the correct statement.",
+      "opts": [
+        "Quasi linear preferences are linear in one good",
+        "U = min{ax, by} represents complements",
+        "U = ax+by represents substitutes",
+        "All of these"
+      ],
+      "ans": 3,
+      "hints": ["Same skeleton as before — but read each clause afresh"],
+      "expl": "This time every clause is printed true — quasi-linear IS linear in one good, min{} IS complements, ax + by IS substitutes — so **All of these**. The 2025-Jan twin swapped two clauses to false and keyed the quasi-linear line alone. Same skeleton, opposite key: the words decide, never a remembered position.",
+      "why": {
+        "q": "Why does this key differ from the previous slide's?",
+        "opts": ["the min{} and ax+by clauses are corrected to true here", "the examiners changed the underlying theory"],
+        "ans": 0,
+        "txt": "exactly — same skeleton, edited clauses. Read every option, every sitting."
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "Meena's income rises ₹100 → ₹120. **Tap the second change that GUARANTEES she ends at least as well off.**",
+      "a": { "txt": "🍚 price of rice falls ₹2 → ₹1", "ok": true },
+      "b": { "txt": "🍚 price of rice rises ₹2 → ₹3", "ok": false },
+      "expl": "Income up + price down push the SAME way: every old bundle stays affordable, so she can at least repeat her old choice. With a price RISE the old and new budget lines cross — some old bundles die — and welfare can't be ranked. Guarantee needs containment."
+    },
+    {
+      "t": "compare",
+      "q": "Income ₹100 → ₹120 and rice price ₹2 → ₹1. Compare the sets of affordable bundles:",
+      "a": "after the change",
+      "b": "before the change",
+      "ans": ">",
+      "expl": "Everything affordable at (₹100, price 2) is still affordable at (₹120, price 1) — and the cheaper price adds new bundles on top. The old [[budget set]] sits INSIDE the new one. That one-line containment does all the work — no formula ever enters."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q346"],
+      "q": "If the income of the consumer increases and one of the prices decreases at the same time, the consumer will necessarily be at least as well-off.",
+      "ans": true,
+      "hints": ["Can the consumer still afford yesterday's bundle?"],
+      "expl": "**True** — both changes only enlarge the [[budget set]], so yesterday's bundle is still available and the new optimum can't rank below it. 'At least as well-off' (not 'strictly better') is what makes the claim airtight. Ambiguity needs changes pulling OPPOSITE ways, where the budget lines cross; and note the argument used no assumption about preferences at all."
+    },
+    {
+      "t": "story",
+      "title": "Two costs, one business",
+      "text": "Last act: one business, two different cost totals — and one mark each.\n\nThe ACCOUNTANT counts cheques: every rupee actually paid out, including a salary an owner writes to herself. That total is [[accounting cost]].\n\nThe ECONOMIST instead prices every resource at its best alternative: the job the owner gave up, the rent an owned building could have collected. Cheques to outsiders stay as they are; the owner's OWN resources get valued by what they forgo. Explicit plus [[opportunity cost]] — that total is [[economic cost]].\n\nCarry one question into every line of the ledger: what did this resource give up? A resource has one price, not two."
+    },
+    {
+      "t": "taps",
+      "hint": "Rekha quit a ₹3,00,000 job to open a boutique in a shop she owns (it used to earn ₹1,20,000 rent). **Tap everything the ACCOUNTANT records.**",
+      "items": [
+        { "txt": "💰 salary she pays herself — ₹2,00,000", "ok": true },
+        { "txt": "🧵 fabric and electricity bills — ₹1,50,000", "ok": true },
+        { "txt": "💼 the ₹3,00,000 job she gave up", "ok": false },
+        { "txt": "🏠 the ₹1,20,000 rent the shop no longer earns", "ok": false }
+      ],
+      "expl": "Cheques only: 2,00,000 + 1,50,000 = ₹3,50,000 is her [[accounting cost]] — the salary she pays HERSELF is still a real cheque. The quit job and the lost rent are genuine sacrifices with no paper trail: they belong to the economist, next slide."
+    },
+    {
+      "t": "worked",
+      "h": "The economist's ledger",
+      "intro": "Same boutique: Rekha's job forgone ₹**3,00,000**, shop rent forgone ₹**1,20,000**, self-paid salary ₹**2,00,000**, other expenses ₹**1,50,000**. Build both totals:",
+      "steps": [
+        {
+          "prompt": "Accounting cost = cheques only = 2,00,000 + 1,50,000 = —",
+          "opts": ["₹3,50,000", "₹4,70,000"],
+          "ans": 0,
+          "reveal": "The ₹0 rent line stays 0 — no cheque, no entry. ₹4,70,000 smuggled the forgone rent into the books."
+        },
+        {
+          "prompt": "Economic ledger, her TIME: the ₹2,00,000 self-salary is —",
+          "opts": ["replaced by the ₹3,00,000 she gave up", "added to the ₹3,00,000"],
+          "ans": 0,
+          "reveal": "Her year of work is ONE resource; its price is the best alternative, counted once. Adding both is double-counting."
+        },
+        {
+          "prompt": "Economic cost = 3,00,000 + 1,20,000 + 1,50,000 = —",
+          "opts": ["₹5,70,000", "₹7,70,000"],
+          "ans": 0,
+          "reveal": "₹7,70,000 keeps the self-salary on top of the forgone one — the classic double-count. Time at its alternative, rent forgone, cheques to outsiders: three lines, done."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q30"],
+      "scenario": "MOHAN",
+      "q": "The accounting cost associated with Mohan's restaurant business is ______",
+      "ans": 840000,
+      "unit": "₹",
+      "hints": ["Cheques only — including the one he writes to himself"],
+      "expl": "Cheques only: 500,000 + 0 + 340,000 = ₹**840,000** — the salary he pays HIMSELF is a real outflow, so it stays in. The ₹700,000 forgone IT salary and ₹290,000 forgone rent have no cheques: accountants never see them. They wait for the next number."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q31"],
+      "scenario": "MOHAN",
+      "q": "The economic cost associated with Mohan's restaurant business is ______",
+      "ans": 1330000,
+      "unit": "₹",
+      "hints": ["His year of work has ONE price — the best alternative", "Three lines: time forgone + rent forgone + other expenses"],
+      "expl": "Price each resource at its alternative: his time = 700,000 (this REPLACES the 500,000 self-cheque — one resource, one price), the building = 290,000 forgone rent, other inputs = 340,000; total ₹**1,330,000**. **1,830,000** counts his year twice (both salaries); **1,040,000** forgets the building. His revenue must clear 1,330,000 before the restaurant beats his old life."
+    }
+  ]
+}

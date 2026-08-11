@@ -1,0 +1,383 @@
+{
+  "id": "cf-q1-irr-profitability-index",
+  "title": "The rate that zeroes the deal",
+  "sub": "IRR = NPV-zero · roots not splits · the x-trick · PI > 1",
+  "marks": "40 marks · 4 marks each · all 4 sittings",
+  "glyph": "📉",
+  "appearances": 10,
+  "terms": ["IRR", "profitability index", "discount factor", "cost of capital"],
+  "gloss": {
+    "IRR": ["IRR — INTERNAL RATE OF RETURN: the discount rate at which a project's NPV equals ZERO", "The project's own break-even rate — push r past it and the deal turns bad."],
+    "NPV": ["NPV — NET PRESENT VALUE: today's value of all cash flows, cost included (from the NPV lesson)", "Discount every future rupee to today, subtract what you pay now. Positive = worth doing."],
+    "discount rate": ["DISCOUNT RATE r — the per-year rate used to shrink future money to today's value", "What a rupee loses for arriving a year late."],
+    "discount factor": ["DISCOUNT FACTOR x = 1/(1+r) — what ₹1 due in one year is worth today", "Multiply a future rupee by x once per year of waiting."],
+    "PV": ["PV — PRESENT VALUE: a future amount shrunk to today at the discount rate", "FV ÷ (1+r)ⁿ — the compounding machine from lesson 1, run backwards."],
+    "profitability index": ["PROFITABILITY INDEX — PI = PV of future inflows ÷ initial investment", "Value created per rupee invested: above 1 accept, below 1 reject."],
+    "cost of capital": ["COST OF CAPITAL — the return your money could earn elsewhere; the hurdle a project must beat", "The comparison rate: accept when the IRR clears it."],
+    "annuity": ["ANNUITY — equal payments at regular intervals; PV = C × [1 − (1+r)⁻ⁿ]/r (from the annuity lesson)", "Same amount every period; 'beginning next year' means ordinary end-of-year payments."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: a fund turns **₹100 into ₹169** in two years — a 69% total gain. What did it earn per year?",
+      "opts": ["34.5% — half of 69%", "less than 34.5% — year 2 grows on a bigger base"],
+      "ans": 1,
+      "expl": "The yearly rate is 30%: ₹100 → ₹130 → ₹169, because year 2's growth acts on ₹130, not ₹100. Splitting a total return evenly always OVERSHOOTS the true yearly rate — and this chapter is about finding that true rate, the one the papers call the internal rate of return."
+    },
+    {
+      "t": "story",
+      "title": "NPV has a dial",
+      "text": "The [[NPV]] lesson gave every project one number: discount all cash flows to today, subtract the cost. Positive — accept. But NPV has a dial on its side: the [[discount rate]] r. Turn it up and future rupees shrink harder, so NPV slides DOWN — steadily, no bumps.\n\nSlide it far enough and even a good project hits zero. That special rate — where NPV is exactly 0 — is the project's own break-even: the internal rate of return, [[IRR]]. Below it the project adds value; above it, it destroys value.\n\nThe exam asks for this definition straight, dressed in wrong verbs — 'maximised', 'minimised'. Watch a real NPV fall first, and the right verb becomes obvious."
+    },
+    {
+      "t": "worked",
+      "h": "Watch NPV fall",
+      "intro": "Fresh project: pay **₹1,000** today, receive **₹1,690** after two years. Crank the [[discount rate]] and watch the [[NPV]].",
+      "steps": [
+        {
+          "prompt": "At r = 0%: NPV = 1,690 − 1,000 = —",
+          "opts": ["+690", "+1,690"],
+          "ans": 0,
+          "reveal": "With no discounting, future money counts at face value — the project starts comfortably positive."
+        },
+        {
+          "prompt": "At r = 30%: the 1,690 shrinks to 1,690 ÷ 1.30² = 1,690 ÷ 1.69 = 1,000. NPV = —",
+          "opts": ["exactly 0 — this rate is special", "+690 — rates don't change NPV"],
+          "ans": 0,
+          "reveal": "Zero on the nose: 30% is this project's break-even — its [[IRR]]."
+        },
+        {
+          "prompt": "At r = 50%: 1,690 ÷ 1.50² = 1,690 ÷ 2.25 ≈ 751. NPV ≈ —",
+          "opts": ["−249 — the rate overshot", "still 0"],
+          "ans": 0,
+          "reveal": "Past the IRR, NPV turns negative and keeps falling — the slide is one-way. One crossing, one break-even."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "New board: pay ₹2,000 today, get ₹2,640 in one year. **Fill the two missing NPVs.**",
+      "cols": ["discount rate r", "PV of the ₹2,640", "NPV"],
+      "rows": [
+        ["0%", "2,640", "+640"],
+        ["10%", "2,400", { "ans": 400 }],
+        ["32%", "2,000", { "ans": 0 }],
+        ["50%", "1,760", "−240"]
+      ],
+      "bank": ["400", "0", "240", "-400"],
+      "expl": "Each rise in r shrinks the same ₹2,640 harder, so NPV only ever falls: +640, +400, 0, −240. The rate where it lands exactly on zero — 32% — IS this board's [[IRR]]: read it off the table, no formula needed. That is also how you can hunt an IRR among MCQ options — test each rate, keep the one that zeroes NPV."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q130"],
+      "q": "Which of the following statements is true about the internal rate of return?",
+      "opts": [
+        "The internal rate of return is the rate at which the net present value of the cashflows is maximized.",
+        "The internal rate of return is the rate at which the net present value of the cashflows is zero.",
+        "The internal rate of return is the rate at which the net present value of the cashflows is minimized.",
+        "The internal rate of return is always greater than the cost of capital."
+      ],
+      "ans": 1,
+      "hints": ["you watched NPV fall as r rose — where was its max, and what marked the IRR?", "'always' carries a lot of weight in the last option"],
+      "expl": "The IRR is defined as the rate where NPV = **zero** — the crossing you watched twice. NPV falls steadily as r rises, so its maximum sits at r = 0 (no discounting) and it has no interior minimum — that kills 'maximised' and 'minimised'. 'Always greater than the [[cost of capital]]' confuses the definition with the decision RULE: accept when the IRR clears the hurdle — projects below it are exactly the ones you reject.",
+      "why": {
+        "q": "Why-check — 'maximised' can't be right because:",
+        "opts": ["NPV only FALLS as r rises — its maximum sits at r = 0, not at the IRR", "the IRR is always positive"],
+        "ans": 0,
+        "txt": "exactly — the slide is one-way down; the IRR is where NPV crosses zero, not where it peaks."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Solving for the break-even",
+      "text": "How do you FIND the rate that zeroes [[NPV]]? When a single payment comes back, algebra is kind: (1 + r)ⁿ = payoff ÷ cost, so r is an n-th ROOT — never a division. Splitting the total return evenly across the years always overshoots, because year 2's growth rides on year 1's — that gap is compounding, and the papers plant the even split every time.\n\nThe definition also runs backwards: told the [[IRR]], you can rebuild the payoff — compound the cost forward, payoff = cost × (1 + IRR)ⁿ. That is lesson 1's machine wearing new clothes.\n\nRoot forward, compound backward — two exam questions, one equation."
+    },
+    {
+      "t": "worked",
+      "h": "One payment: take the root",
+      "intro": "The opening fund, exam-sized: invest **₹2,000** today, receive **₹3,380** after **two years**. Find the IRR.",
+      "steps": [
+        {
+          "prompt": "NPV = 0 means the discounted payoff equals the cost: (1 + r)² = 3,380 ÷ 2,000 = —",
+          "opts": ["1.69", "0.69"],
+          "ans": 0,
+          "reveal": "Payoff over cost — the two-year growth FACTOR. 0.69 is the gain; the factor keeps the 1."
+        },
+        {
+          "prompt": "Undo the square: 1 + r = √1.69 = —",
+          "opts": ["1.30", "0.845 — halve it"],
+          "ans": 0,
+          "reveal": "A root, never a division: √1.69 = 1.30, so r = 30% a year."
+        },
+        {
+          "prompt": "Check forward: 2,000 × 1.30² = —",
+          "opts": ["3,380 ✓", "3,200"],
+          "ans": 0,
+          "reveal": "2,000 × 1.69 = 3,380 — compounding the cost forward at the IRR rebuilds the payoff exactly. Remember this reverse gear."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "A deposit gains **119.7% total** over three years (₹1,000 → ₹2,197). Compare:",
+      "a": "the true yearly IRR",
+      "b": "39.9% — the total split ÷ 3",
+      "ans": "<",
+      "expl": "(2,197/1,000)^(1/3) = 1.30, so the yearly rate is 30% — three years of interest-on-interest cover the rest. Total ÷ n overshoots every time, and exam option lists bank on it. Two-year board → square root; n-year board → n-th root."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q118"],
+      "q": "An investment costs **Rs 6,000** today and pays off **Rs 7,500** after **two years**. What is the internal rate of return on this investment?",
+      "opts": ["25.00%", "17.47%", "11.80%", "8.64%"],
+      "ans": 2,
+      "hints": ["(1 + r)² = 7500 ÷ 6000 — then take the square root", "the yearly rate sits just UNDER the 12.5% even split"],
+      "expl": "(1 + r)² = 7,500/6,000 = **1.25**, so 1 + r = √1.25 = 1.118 → **11.80%** (forward check: 6,000 × 1.25 = 7,500). 25.00% is the TOTAL two-year gain, not a yearly rate; the even split 12.5% isn't even offered, and the true rate must sit just under it — only 11.80% does. 8.64% fails the forward check: 6,000 × 1.0864² ≈ 7,081, short of 7,500."
+    },
+    {
+      "t": "worked",
+      "h": "The reverse gear",
+      "intro": "A project costs **₹5,000** today, pays once after **two years**, and its IRR is **30%**. What must the payoff be?",
+      "steps": [
+        {
+          "prompt": "NPV = 0 at the IRR, so payoff = 5,000 × 1.30² = 5,000 × —",
+          "opts": ["1.69", "1.60"],
+          "ans": 0,
+          "reveal": "Square the factor: 1.30² = 1.69. Two years COMPOUND — never 1 + 0.60."
+        },
+        {
+          "prompt": "Payoff = —",
+          "opts": ["₹8,450", "₹8,000"],
+          "ans": 0,
+          "reveal": "5,000 × 1.69 = 8,450. The 8,000 is simple interest — year-1's ₹1,500 of growth itself earns 30% in year 2, the missing ₹450."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q55"],
+      "q": "A new project demands an investment of **Rs 10 lakh** today and promises to pay off once, **after two years**. If the estimated internal rate of return of the project is **12%**, what amount is paid off on the payment date?",
+      "opts": ["Rs 12 lakh", "Rs 12.400 lakh", "Rs 12.544 lakh", "Rs 12.838 lakh"],
+      "ans": 2,
+      "hints": ["compound the cost forward at the IRR: 10 × 1.12²", "simple interest is the planted neighbour"],
+      "expl": "Payoff = 10 × 1.12² = 10 × 1.2544 = **Rs 12.544 lakh**; discounting it back two years at 12% returns exactly 10 lakh — NPV 0, as the IRR demands. 12.400 is the simple-interest trap, 10 × (1 + 0.24): it forgets that year-1's interest earns 12% in year 2, worth the missing 0.144 lakh. Rs 12 lakh is a round decoy — even ONE year at 12% gives only 11.2 lakh; two compounded years give 12.544."
+    },
+    {
+      "t": "story",
+      "title": "When the algebra bites back",
+      "text": "Two payments in two different years — now NPV = 0 has r in two denominators. The trick: substitute the [[discount factor]] x = 1/(1+r). Every term becomes a power of x and the equation is a plain quadratic. Solve for x, keep the positive root (a discount factor can't be negative), then flip back: r = 1/x − 1.\n\nBut notice what the quadratic just admitted: two roots exist. Streams that change sign more than once can have TWO break-even rates — or none at all (try zeroing an all-positive stream). And the [[IRR]] is a percentage, blind to size: it can crown a tiny project over one that adds far more rupees.\n\nThat is why [[NPV]] stays the referee — and why the exam asks which IRR statements survive."
+    },
+    {
+      "t": "worked",
+      "h": "Two payments: the x-trick",
+      "intro": "Fresh board: pay **₹1,000** today; receive **₹900** after one year and **₹900** after two. Find the break-even rate.",
+      "steps": [
+        {
+          "prompt": "NPV = 0: −1000 + 900x + 900x² = 0, where x = —",
+          "opts": ["1/(1+r) — the one-year [[discount factor]]", "1 + r"],
+          "ans": 0,
+          "reveal": "Each year of waiting multiplies by x once: 900x for year 1, 900x² for year 2. One substitution, one quadratic."
+        },
+        {
+          "prompt": "Tidy to 9x² + 9x − 10 = 0. The formula gives x = (−9 + √(81 + 360)) ÷ 18 = —",
+          "opts": ["(−9 + 21)/18 = 2/3", "(−9 − 21)/18"],
+          "ans": 0,
+          "reveal": "√441 = 21, and the negative root dies — a discount factor below zero is meaningless. Keep x = 2/3."
+        },
+        {
+          "prompt": "x = 2/3 means 1 + r = 3/2. The IRR = —",
+          "opts": ["50%", "66.7%"],
+          "ans": 0,
+          "reveal": "Flip x back: 1 + r = 1.5 → r = 50%. Reading x itself as the rate gives the 66.7% ghost — always flip."
+        },
+        {
+          "prompt": "Check: 900/1.5 + 900/2.25 = 600 + 400 = —",
+          "opts": ["1,000 ✓ — NPV is zero", "1,800"],
+          "ans": 0,
+          "reveal": "The discounted inflows rebuild the cost exactly — the definition, verified."
+        }
+      ]
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange the x-trick recipe in order.**",
+      "items": [
+        "Write NPV = 0 with each inflow over (1+r) raised to its year",
+        "Substitute x = 1/(1+r) — the equation becomes a quadratic in x",
+        "Solve the quadratic; keep only the positive root",
+        "Flip back: r = 1/x − 1"
+      ],
+      "render": "text",
+      "expl": "The substitution comes BEFORE the solving — that is what turns two different denominators into one quadratic. And the flip is the step the papers bet you will forget: x is a factor, not a rate."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q13"],
+      "q": "An investment offers **Rs 7,000** in Year 1 and **Rs 6,000** in Year 2. If the current cost of this investment is **Rs 10,000**, what is the Internal Rate of Return (IRR) approximately?",
+      "opts": ["8%", "10%", "15%", "20%"],
+      "ans": 3,
+      "hints": ["MCQ gift: plug each option into NPV — the IRR is the one giving 0", "or substitute x = 1/(1+r) and factor the quadratic"],
+      "expl": "Test the options like the NPV table: at 20%, 7,000/1.20 + 6,000/1.44 = 5,833.33 + 4,166.67 = exactly **10,000** — NPV 0, so 20% is the IRR. The x-trick agrees: 6x² + 7x − 10 = 0 factors to (6x − 5)(x + 2), so x = 5/6 and 1 + r = 6/5. At 15% the NPV is still +624 — a rate below break-even is not break-even."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q283"],
+      "q": "An investment costs **Rs 5,000** today and pays off **Rs 3,000** in the next year and **Rs 4,000** in two years. What is the internal rate of return on this investment?",
+      "opts": ["24.34%", "40%", "33.33%", "18.56%"],
+      "ans": 0,
+      "hints": ["substitute x = 1/(1+r): 4x² + 3x − 5 = 0", "√89 ≈ 9.434 — keep the positive root, then flip"],
+      "expl": "x-trick: 4x² + 3x − 5 = 0 → x = (−3 + √89)/8 = (−3 + 9.434)/8 = 0.8042, so 1 + r = 1/0.8042 = 1.2434 → **24.34%** (check: 3,000/1.2434 + 4,000/1.2434² = 2,412.7 + 2,587.3 = 5,000). 40% is the undiscounted total gain, (7,000 − 5,000)/5,000 — a two-year total, never a yearly rate. 18.56% is roughly √(7000/5000) − 1, treating all 7,000 as arriving in year 2 — the early 3,000 pushes the true rate higher."
+    },
+    {
+      "t": "contrast",
+      "hint": "Only ONE can be funded; r = 10%. **Tap the project NPV picks.**",
+      "a": { "txt": "🤏 invest ₹100 → get ₹200 next year (IRR 100%)", "ok": false },
+      "b": { "txt": "🏗️ invest ₹10,000 → get ₹12,100 next year (IRR 21%)", "ok": true },
+      "expl": "At 10%: the tiny project adds 200/1.1 − 100 = ₹81.8 of value; the big one adds 12,100/1.1 − 10,000 = **₹1,000**. IRR crowns the 100% project, NPV the ₹1,000 one — and rupees pay bills, percentages don't. When the two rules disagree, NPV is the referee."
+    },
+    {
+      "t": "classify",
+      "hint": "Cash-flow streams, year 0 → 1 → 2. **Sort: is one clean IRR guaranteed?**",
+      "buckets": ["one clean IRR", "no IRR, or more than one"],
+      "mode": "tap",
+      "items": [
+        { "txt": "−1,000 → +600 → +700", "k": 0 },
+        { "txt": "−1,000 → +2,600 → −1,700", "k": 1 },
+        { "txt": "+500 → +500 → +500", "k": 1 },
+        { "txt": "−2,000 → 0 → +2,900", "k": 0 },
+        { "txt": "+800 → −1,900 → +1,200", "k": 1 }
+      ],
+      "expl": "Count the SIGN CHANGES along the stream: exactly one (money out, then money in) guarantees a single break-even rate; two changes can produce two IRRs; and a stream that never turns negative has none — no rate can zero an all-positive NPV. This is why 'every project has a unique IRR' and 'computable for every project' die on the exam."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q284"],
+      "q": "Which of the following statements is correct regarding internal rate of return (IRR)?",
+      "opts": [
+        "The internal rate of return can be computed for every type of project.",
+        "The internal rate of return can never be zero.",
+        "Every project has a unique internal rate of return.",
+        "The IRR capital budgeting rule may give different answer than the NPV capital budgeting rule."
+      ],
+      "ans": 3,
+      "hints": ["your sort: all-positive streams, double sign changes — what survived?", "a stream of −1,000 now and +1,000 next year zeroes at r = 0"],
+      "expl": "Scale, timing and double sign-changes can split the two rules — and when they split, **NPV wins**, because rupees of value beat percentages (your ₹100-vs-₹10,000 tap). All-positive streams have no zeroing rate (kills 'computed for every type'); −1,000 now returning +1,000 next year zeroes at exactly r = 0% (kills 'never zero'); two sign changes can give two roots (kills 'unique'). 'MAY give a different answer' is the only statement modest enough to be true."
+    },
+    {
+      "t": "story",
+      "title": "NPV's ratio cousin",
+      "text": "One last cousin. [[NPV]] answers in rupees: value MINUS cost. The [[profitability index]] answers in ratio: PI = [[PV]] of inflows ÷ initial investment — value created per rupee put in. Accept when PI > 1; on a single project the two verdicts always agree, because PI = 1 + NPV ÷ investment.\n\nThe exam's trick is meaner than the maths: it computes ONE pair of numbers and lists both — the difference (NPV) and the ratio (PI) — on the same option list. Same digits, different object. Read the ask twice: 'index' means the ratio.\n\nDiscount, divide, compare to 1 — the last four questions are one recipe."
+    },
+    {
+      "t": "worked",
+      "h": "Discount, then divide",
+      "intro": "Fresh project at r = **10%**: invest **₹250** today; receive **₹220** after one year and **₹242** after two.",
+      "steps": [
+        {
+          "prompt": "PV of the first inflow: 220 ÷ 1.10 = —",
+          "opts": ["200", "220"],
+          "ans": 0,
+          "reveal": "One year of waiting, one division by 1.10."
+        },
+        {
+          "prompt": "PV of the second: 242 ÷ 1.10² = 242 ÷ 1.21 = —",
+          "opts": ["200", "242 ÷ 1.20 ≈ 201.7"],
+          "ans": 0,
+          "reveal": "Two years → divide by 1.10², not by 1.20 — each flow gets ITS OWN year's factor. PV of inflows = 200 + 200 = 400."
+        },
+        {
+          "prompt": "[[profitability index]] = PV of inflows ÷ investment = 400 ÷ 250 = —",
+          "opts": ["1.6", "150"],
+          "ans": 0,
+          "reveal": "A RATIO: ₹1.6 of value per rupee invested. The 150 is 400 − 250 — the NPV, a difference in rupees, a different object."
+        },
+        {
+          "prompt": "Verdict at PI = 1.6:",
+          "opts": ["accept — above 1", "reject — below 2"],
+          "ans": 0,
+          "reveal": "The bar is 1, where the inflows' PV just repays the cost. Cross-check: PI = 1 + NPV/investment = 1 + 150/250 = 1.6 ✓."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "One computation, two asks. PV of inflows ₹780, investment ₹600. **Tap the profitability index.**",
+      "a": { "txt": "780 ÷ 600 = 1.3", "ok": true },
+      "b": { "txt": "780 − 600 = 180", "ok": false },
+      "expl": "The INDEX is the ratio — 1.3; the 180 is the [[NPV]], the difference. The papers list both on the same option set, built from the same digits — read whether the ask says 'index' or 'NPV' before touching anything."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q4"],
+      "q": "A project has an initial investment of **Rs 5,000** in Year 0 and generates cash flows of **Rs 3,000** in Year 1 and **Rs 3,000** in Year 2. If the discount rate is **10%**, what is the Profitability Index (PI)?",
+      "opts": ["1.04", "0.96", "1.21", "1.15"],
+      "ans": 0,
+      "hints": ["discount each 3,000 by its own year's factor", "index = PV of inflows ÷ 5,000"],
+      "expl": "PV = 3,000/1.10 + 3,000/1.21 = 2,727.27 + 2,479.34 = 5,206.61, so PI = 5,206.61/5,000 = **1.04**. 0.96 is the ratio upside-down (5,000/5,206.61) — cost over value; 1.21 is the undiscounted 6,000/5,000 (coincidentally 1.10², but no discounting happened); 1.15 discounts only one of the two flows. Above 1 → accept, though barely."
+    },
+    {
+      "t": "compare",
+      "q": "Any single project with **positive [[NPV]]**. Compare:",
+      "a": "its [[profitability index]]",
+      "b": "1",
+      "ans": ">",
+      "expl": "PI = 1 + NPV ÷ investment, so a positive NPV forces PI above 1 — on a single project the two rules never split. Free sanity check: if your PI lands below 1 while NPV is positive, you inverted the ratio — value ÷ cost, always."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q119"],
+      "q": "A project requires an initial investment of **500 units** today and pays off **250 units** after **2 years**, **250** after **4 years** and **250** after **6 years**. The prevailing constant interest rate is **10%** (compounded annually). What is the profitability index of the project?",
+      "opts": ["18.48", "4.68", "1.04", "0.80"],
+      "ans": 2,
+      "hints": ["the years are 2, 4, 6 — factors 1/1.21, 1/1.4641, 1/1.771561", "'index' = ratio, not difference"],
+      "expl": "Each 250 gets its own year's factor: 250 × (0.826446 + 0.683013 + 0.564474) = 206.61 + 170.75 + 141.12 = **518.48**, so PI = 518.48/500 = **1.04**. The option 18.48 is this very computation's NPV (518.48 − 500) — same digits, wrong object. 0.80 sits below 1, a reject signal that cannot coexist with the +18.48 NPV you just computed; accept here, though barely — a rate near 10.9% would push PI to exactly 1."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q285"],
+      "q": "A project requires an initial investment of **500 units** today and pays off **500 units** after **5 years**, **500** after **10 years** and **500** after **15 years**. The prevailing constant interest rate is **10%**. What is the profitability index of the project?",
+      "opts": ["122.93", "3.56", "1.25", "0.80"],
+      "ans": 2,
+      "hints": ["(1.10)⁵ = 1.61051, (1.10)¹⁰ = 2.5937, (1.10)¹⁵ = 4.1772", "ratio, not difference"],
+      "expl": "Far-off money shrinks hard: 500/1.61051 + 500/2.593742 + 500/4.177248 = 310.46 + 192.77 + 119.70 = **622.93**, and PI = 622.93/500 = **1.25**. 122.93 is the same computation's NPV — the paired trap again; 0.80 is the inverted 500/622.93; 3.56 flirts with the undiscounted 1,500/500. Same recipe as the last question, longer waits."
+    },
+    {
+      "t": "worked",
+      "h": "The annuity shortcut, refreshed",
+      "intro": "From the [[annuity]] lesson: n equal end-of-year payments C are worth C × AF, where AF = [1 − (1+r)⁻ⁿ]/r. Fresh drill at r = 10%:",
+      "steps": [
+        {
+          "prompt": "Three ₹6-lakh payments, one per year-end: AF = (1 − 1.10⁻³)/0.10 = (1 − 0.7513)/0.10 = —",
+          "opts": ["2.487 — so PV = 6 × 2.487 ≈ 14.92 lakh", "3 ÷ 1.10 = 2.727"],
+          "ans": 0,
+          "reveal": "The factor bundles three separate discountings: 0.9091 + 0.8264 + 0.7513 = 2.487. Dividing by 1.10 once is one year's shrink, not three."
+        },
+        {
+          "prompt": "The stream 'begins NEXT year'. That makes it —",
+          "opts": ["an ordinary annuity — first cash at t = 1, use AF as is", "an annuity-due — multiply AF by 1.10"],
+          "ans": 0,
+          "reveal": "'Beginning next year' = end-of-year payments, the factor's home case. The ×1.10 version moves every payment a year early — the papers plant exactly that slip."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q57"],
+      "q": "ABC Corporation will invest in one new project; each option costs **Rs 40 lakh** today and the required rate of return is **10%**. Project-A generates **Rs 30 lakh** after 2 years and **Rs 40 lakh** after 5 years; Project-B generates **Rs 10 lakh each year for 6 years (beginning next year)**; Project-C generates **Rs 100 lakh** after 10 years. What is the profitability index of **Project-B**?",
+      "opts": ["1.09", "1.19", "1.88", "0.88"],
+      "ans": 0,
+      "hints": ["Project-B is a 6-year ordinary [[annuity]] of 10 lakh at 10%", "annuity factor = (1 − 1.10⁻⁶)/0.10 = 4.3553"],
+      "expl": "Project-B is an ordinary [[annuity]]: factor = (1 − 1.10⁻⁶)/0.10 = 0.435526/0.10 = 4.35526, so PV = 10 × 4.35526 = 43.553 lakh and PI = 43.553/40 = **1.09**. 'Beginning NEXT year' means end-of-year payments — 1.19 is the annuity-due slip (4.35526 × 1.10, payments moved a year early). 0.88 signals value destruction, impossible beside the positive NPV of 43.553 − 40; and 1.88 outruns even the fully UNDISCOUNTED 60/40 = 1.50 — neither survives a sanity check. Projects A and C are stage dressing — the ask is B alone."
+    }
+  ]
+}

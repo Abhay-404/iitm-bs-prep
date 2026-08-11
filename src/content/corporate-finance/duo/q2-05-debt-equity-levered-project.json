@@ -1,0 +1,326 @@
+{
+  "id": "cf-q2-debt-equity-levered-project",
+  "title": "Slicing the pie: debt and equity",
+  "sub": "senior vs residual · min(V, F) pricing · promised rate · equity payoff",
+  "marks": "35 marks bank-wide · asked in all 4 sittings",
+  "glyph": "🥧",
+  "appearances": 11,
+  "terms": ["debt", "equity", "limited liability", "promised rate", "default premium", "value additivity"],
+  "gloss": {
+    "debt": ["DEBT — the loan claim: a fixed promise, paid FIRST, no ownership", "The lender gets the promised amount when the money exists — and never a rupee more."],
+    "equity": ["EQUITY — the ownership claim: paid LAST, keeps whatever remains", "Votes, unlimited upside, and a floor at zero — the residual slice of the pie."],
+    "limited liability": ["LIMITED LIABILITY — an owner's loss is capped at the amount invested", "The company's unpaid debts die with the company; nobody raids the shareholder's house."],
+    "residual claim": ["RESIDUAL CLAIM — paid only after every senior claim is fully settled", "Equity's seat at the table: last in line, but with no ceiling."],
+    "default": ["DEFAULT — the firm cannot pay the full promise; the lender seizes what exists", "The creditor's payoff is min(firm value, promise) — capped by both."],
+    "promised rate": ["PROMISED RATE — the contractual rate written on the loan: F ÷ L − 1", "What the borrower signs for; collected in full only when there is no default."],
+    "expected return": ["EXPECTED RETURN — the probability-weighted average return the lender actually earns", "For a fairly priced loan this equals the cost of capital — BELOW the promised rate."],
+    "default premium": ["DEFAULT PREMIUM — promised rate minus the required expected return", "Extra contractual interest that pays for the chance of collecting less than the promise."],
+    "cost of capital": ["COST OF CAPITAL — the expected return investors require per year (Quiz-1's discount rate)", "The fair-pricing bar: expected payoff ÷ (1 + this) must equal the money put in today."],
+    "expected payoff": ["EXPECTED PAYOFF — probability-weighted average of NEXT YEAR's payoffs, undiscounted", "Weight each state by its probability and add — no dividing by (1 + r)."],
+    "value additivity": ["VALUE ADDITIVITY — E[debt payoff] + E[equity payoff] = E[firm payoff]", "The pie is fully sliced: the two claims must add back to the whole firm."]
+  },
+  "scenarios": {
+    "FARM": "You purchase a **farm** near a river for **100 thousand** units. There is a **20%** chance of a flood next year: the payoff is then **40 thousand**; otherwise the farm pays **150 thousand**. Cost of capital **20%** per year. Financing: a **loan of 80 thousand** + the remaining amount as equity.",
+    "FARM2": "You purchase a **farm** for **500 thousand** units. There is a **4%** chance of a flood next year: the payoff is then **240 thousand**; otherwise **600 thousand**. Cost of capital **20%** per year. Financing: a **loan of 400 thousand** + the rest as equity.",
+    "VINE": "A new **vineyard** is purchased for **700 thousand** units. There is a **10%** chance of a pest infestation next year: the payoff is then **300 thousand**; otherwise **900 thousand**. Cost of capital **15%** per year. Financing: a **loan of 500 thousand** + the rest as equity.",
+    "PHARMA": "A pharma company's drug project costs **500 thousand** units, financed with a **400 thousand** loan + the rest as equity. **70%** chance of success: payoff **900 thousand** next year; on failure (**30%**) only **100 thousand** is recovered. Cost of capital **10%** per year.",
+    "CAFE": "Fresh board: a café buys an espresso machine for ₹**190 thousand** — ₹**160 thousand** borrowed, ₹**30 thousand** of the owner's own money. There is a **20%** chance the machine fails for good: it is worth ₹**48 thousand** next year; otherwise the coffee year pays ₹**368 thousand**. Cost of capital **5%** per year."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you put ₹1 lakh into a friend's private limited company. It collapses owing the bank ₹5 lakh MORE than its assets can cover. How much can the bank take from your personal savings?",
+      "opts": ["Your share of the missing ₹5 lakh", "Nothing — your loss stops at the ₹1 lakh already in"],
+      "ans": 1,
+      "expl": "The company's unpaid debts die with the company — a shareholder can lose the investment, never more. That shield has a name, [[limited liability]], and it quietly shapes every number in this lesson: who gets paid, how loans are priced, and why the owner's worst case is exactly zero."
+    },
+    {
+      "t": "story",
+      "title": "Two claims on one payoff",
+      "text": "A firm's next-year payoff is one pie; two different pieces of paper slice it. [[debt]] is the senior slice: paid FIRST, but capped — the lender can never collect more than the promise F, and owns nothing. [[equity]] is the [[residual claim]]: paid last, keeps everything above the promise, and votes on how the firm runs.\n\nEquity also carries the shield you just met: [[limited liability]]. If the payoff cannot even cover the debt, the owner walks away — equity's payoff is max(V − F, 0), floored at zero, personal savings untouched.\n\nWatch the waterfall below: value visits the senior claim first; only the remainder trickles down. Two papers print this table as statements — and flip which polarity they ask for.",
+      "graph": {
+        "nodes": [
+          { "id": "V", "x": 0, "y": 1, "h": "firm payoff V" },
+          { "id": "D", "x": 3, "y": 0, "h": "debt first — capped at F" },
+          { "id": "E", "x": 3, "y": 2, "h": "equity — the rest, floor 0" }
+        ],
+        "edges": ["V>D", "V>E"],
+        "start": "V"
+      }
+    },
+    {
+      "t": "classify",
+      "hint": "Six features, two claims. **Sort each feature to its owner.**",
+      "buckets": ["debt creditor", "equity owner"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🥇 paid first when the firm pays out", "k": 0 },
+        { "txt": "🗳️ carries voting rights", "k": 1 },
+        { "txt": "🧢 payoff capped at the promised amount", "k": 0 },
+        { "txt": "🍰 keeps whatever remains after the promise is paid", "k": 1 },
+        { "txt": "📉 bears the FIRST losses when payoffs disappoint", "k": 1 },
+        { "txt": "🚫 no share of the upside, however big", "k": 0 }
+      ],
+      "expl": "Senior + capped + no ownership = [[debt]]; residual + upside + votes = [[equity]]. Because equity stands last in line it absorbs the first losses — which is exactly why it is the RISKIER claim and demands the higher expected return. Every statement question in this family is one of these six lines, worded either way round."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same firm, two claim-holders. **Tap the TRUE statement.**",
+      "a": { "txt": "the equity owner bears less risk than the creditor", "ok": false },
+      "b": { "txt": "the creditor bears less risk than the equity owner", "ok": true },
+      "expl": "Debt is paid first out of a fixed promise, so its payoff barely varies; equity soaks up the first losses and is the riskier claim. Both 2024-Sep and 2025-Jan print this comparison — one hunting the true line, the other the false one. Read which polarity the stem wants before touching an option."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q236"],
+      "q": "Which of the following statements is correct?",
+      "opts": [
+        "Equity owners are paid off first, and then, the debt is paid off.",
+        "Equity owner bears less risk in comparison to debt creditors.",
+        "Equity ownership is an example of limited liability.",
+        "Equity financing does not provide ownership rights."
+      ],
+      "ans": 2,
+      "hints": ["Which claim can lose no more than what it put in?"],
+      "expl": "[[limited liability]] is equity's defining shield: the shareholder's payoff is max(V − F, 0), floored at zero, personal wealth untouchable. The other three invert the table — debt is paid FIRST (equity is residual), equity bears MORE risk (it absorbs the first losses), and equity IS ownership, votes and all. 2025-Jan re-asks this same table demanding the INCORRECT statement — polarity first, options second."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q242"],
+      "q": "Which of the following statements is incorrect?",
+      "opts": [
+        "Debt creditors are paid off first, and then, the equity owners are paid off.",
+        "Debt creditor bears less risk in comparison to equity owner.",
+        "Debt creditors share the profit earned by the concerned project.",
+        "Debt financing does not provide ownership rights."
+      ],
+      "ans": 2,
+      "hints": ["The stem wants the INCORRECT line — hunt for a right that debt does NOT have"],
+      "expl": "A creditor's payoff is CAPPED at the promise — a spectacular project changes nothing for the lender, so 'shares the profit' is the false line: profit-sharing is [[equity]]'s defining right. The other three are all true: senior payment, lower risk, no ownership. Same table as 2024-Sep with the polarity flipped — the stem word 'incorrect' does all the flipping."
+    },
+    {
+      "t": "story",
+      "title": "Pricing a loan that can default",
+      "text": "Now lend into that waterfall. A creditor hands over L today; next year the firm is worth a lot (usually) or a little (sometimes). If the bad state cannot cover the promise F, the lender seizes the whole firm — the [[default]] payoff is min(V, F), capped by the promise AND by the firm.\n\nSo what F must the contract demand? Fair pricing: the loan's [[expected payoff]] has to earn the [[cost of capital]]:\n\nL(1 + r) = p_bad · V_bad + p_good · F\n\nSolve for F; then the [[promised rate]] is F/L − 1.\n\nTwo rates now live on one loan: the promise on paper, and the [[expected return]] the lender actually averages. The gap is the [[default premium]] — and the bad-state recovery is what keeps it from exploding."
+    },
+    {
+      "t": "tablefill",
+      "hint": "The promise is 95; the firm lands at 60 or 280 next year. **Fill each claim's payoff.**",
+      "cols": ["state", "firm worth", "lender gets", "owner gets"],
+      "rows": [
+        ["bad year", "60", { "ans": 60 }, "0"],
+        ["good year", "280", { "ans": 95 }, { "ans": 185 }]
+      ],
+      "expl": "Lender: min(firm, 95) — all 60 in the bad year, the full 95 in the good. Owner: max(firm − 95, 0) — zero, then 280 − 95 = 185. The lender is capped both ways; the owner scoops everything past the promise and nothing below zero."
+    },
+    {
+      "t": "worked",
+      "h": "Price the café loan",
+      "scenario": "CAFE",
+      "intro": "The lender parts with ₹**160 thousand** today. Find the promise F the contract must carry.",
+      "steps": [
+        {
+          "prompt": "Fair pricing at 5%: the loan's expected repayment must be 160 × 1.05 = —",
+          "opts": ["₹168 thousand", "₹160 thousand"],
+          "ans": 0,
+          "reveal": "The expected payoff, discounted at 5%, must equal the 160 lent — so the expectation itself must be 168."
+        },
+        {
+          "prompt": "If the machine dies, the lender collects —",
+          "opts": ["all ₹48 thousand — the whole firm, no more", "the full promise F"],
+          "ans": 0,
+          "reveal": "min(V, F): a broke firm pays what exists. The owner's pocket is off-limits — limited liability."
+        },
+        {
+          "prompt": "So 0.2(48) + 0.8F = 168 → F = —",
+          "opts": ["(168 − 9.6) ÷ 0.8 = ₹198", "168 ÷ 0.8 = ₹210"],
+          "ans": 0,
+          "reveal": "Subtract the bad-state recovery FIRST, then divide by the good-state probability. 210 prices a loan that recovers nothing — recovery lowers the required promise."
+        },
+        {
+          "prompt": "Promised rate = 198/160 − 1 = —",
+          "opts": ["23.75% — far above the 5% expected", "5% — same as the cost of capital"],
+          "ans": 0,
+          "reveal": "The contract promises 23.75% so that the probability-weighted AVERAGE earns 5%. The 18.75-point gap is the default premium."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "Convert the promise into the quoted rate. **Build it.**",
+      "pre": "[[promised rate]] =",
+      "slots": 2,
+      "sep": " ",
+      "bank": ["F ÷ loan", "− 1", "F ÷ E[firm]", "+ 1", "loan ÷ F"],
+      "ans": ["F ÷ loan", "− 1"],
+      "render": "text",
+      "expl": "Promise over the amount actually lent, minus one: 198/160 − 1 = 23.75%. Dividing by the firm's expected payoff mixes the claims; loan ÷ F builds a number below one — a negative 'rate'. The promise F is what the state-table equation just solved for."
+    },
+    {
+      "t": "compare",
+      "q": "The café loan (promise 198 on 160 lent):",
+      "a": "the [[promised rate]]",
+      "b": "the lender's [[expected return]]",
+      "ans": ">",
+      "expl": "23.75% promised against 5% expected — the premium exists only to offset the breakdown state, so the average lands exactly at the cost of capital. A promise EQUAL to the cost of capital would underpay the lender whenever default is possible."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q240"],
+      "scenario": "FARM",
+      "q": "What would be the appropriate promised rate of return that the creditor of the loan would demand?",
+      "opts": ["20%", "27.5%", "32.5%", "37.5%"],
+      "ans": 3,
+      "hints": ["Lender needs 80 × 1.2 = 96 expected; a flood hands him all 40", "96 = 0.2(40) + 0.8F"],
+      "expl": "State table: 80 × 1.2 = 96 = 0.2(40) + 0.8F → F = 110 → promised 110/80 − 1 = **37.5%**. 20% is the cost of capital itself — promising only that underpays once default is possible; 27.5% and 32.5% satisfy no pricing equation (F = 106 returns just 77.3 of the 80 lent). Expected 20%, promised 37.5%: the 17.5-point gap is the [[default premium]].",
+      "why": {
+        "q": "Quick why-check — the promise must exceed 20% because:",
+        "opts": ["the lender sometimes collects only 40, so good states must overpay", "loans always charge more than projects earn"],
+        "ans": 0,
+        "txt": "exactly — F is set so the probability-weighted average still earns the cost of capital."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q258"],
+      "scenario": "FARM2",
+      "q": "What would be the appropriate promised rate of return that the creditor of the loan would demand?",
+      "opts": ["10.69%", "22.50%", "25.50%", "31.43%"],
+      "ans": 1,
+      "hints": ["480 expected (400 × 1.2); the flood state recovers 240"],
+      "expl": "Same recipe, new farm: 400 × 1.2 = 480 = 0.04(240) + 0.96F → F = 490 → **22.50%**. 10.69% sits BELOW the 20% cost of capital — impossible for a defaultable loan; ignoring the 240 recovery gives F = 480/0.96 = 500, a 25% promise — the flavour of the 25.50% and 31.43% overshoots. A 4% flood needs only a 2.5-point [[default premium]]."
+    },
+    {
+      "t": "story",
+      "title": "Equity takes the rest",
+      "text": "Flip to the owner's side of the same table. Equity's payoff in each state is max(V − F, 0): the residual above the promise, floored at zero. In the bad state the lender took everything — [[equity]] gets exactly 0, never a negative number; [[limited liability]] already settled that bill.\n\nThe exam's ask is the [[expected payoff]] NEXT YEAR: weight the states by probability and stop. No discounting — 'in the next year' means the undiscounted number.\n\nAnd carry the free answer-check: the two slices must rebuild the pie, E[debt] + E[equity] = E[firm payoff]. That is [[value additivity]] — if your numbers refuse to add back, a claim is mispriced. Every sitting prints this exact pair: promised rate first, equity payoff second."
+    },
+    {
+      "t": "worked",
+      "h": "The owner's column",
+      "scenario": "CAFE",
+      "intro": "The café's promise is F = ₹**198 thousand** from the pricing act. Now read the owner's row of the same table.",
+      "steps": [
+        {
+          "prompt": "Machine dies (V = 48): the owner receives —",
+          "opts": ["0 — the lender took all 48, and the floor is zero", "−150 — he owes the shortfall"],
+          "ans": 0,
+          "reveal": "max(48 − 198, 0) = 0. Limited liability wipes equity out at worst — it never goes negative."
+        },
+        {
+          "prompt": "Good year (V = 368): the owner receives 368 − 198 = —",
+          "opts": ["₹170 thousand", "₹368 thousand"],
+          "ans": 0,
+          "reveal": "The residual: everything above the promise belongs to equity — that is the whole upside."
+        },
+        {
+          "prompt": "Expected equity payoff = 0.2(0) + 0.8(170) = —",
+          "opts": ["₹136 thousand", "₹170 thousand"],
+          "ans": 0,
+          "reveal": "Weight by probabilities — 170 is only the good state's payoff. And no discounting: the ask is next year's number."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "The café owner's equity claim:",
+      "a": "its [[expected payoff]] next year",
+      "b": "its value today",
+      "ans": ">",
+      "expl": "Next year: 136. Today: 136 ÷ 1.05 ≈ 129.5 — discounting shrinks it. The papers ask for the expected payoff IN THE NEXT YEAR: weight the states and stop; dividing by (1 + r) answers a different question."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q241"],
+      "scenario": "FARM",
+      "q": "What is the expected payoff for the equity owner in the next year?",
+      "opts": ["20 thousand", "25 thousand", "32 thousand", "40 thousand"],
+      "ans": 2,
+      "hints": ["F = 110 from the last part; equity = max(V − 110, 0) per state"],
+      "expl": "Residual with a zero floor: flood → max(40 − 110, 0) = 0; no flood → 150 − 110 = 40; expected = 0.8 × 40 = **32 thousand**. The planted 40 forgets the probability weight — it is the no-flood payoff alone; 20 is today's equity INVESTMENT, not next year's payoff. Check the pie: 96 (debt) + 32 = 128 = the farm's own expected payoff — [[value additivity]] holds."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q233"],
+      "q": "A farm is worth **40 thousand** under flood (**20%** probability) or **150 thousand** with no flood (**80%**) next year. It was purchased for **100 thousand**, financed by a loan of **80 thousand** and equity of **20 thousand**. The loan requires a promised repayment of **110 thousand**. What is the expected payoff for the equity owner next year (in thousands)?",
+      "opts": ["0", "20", "32", "40"],
+      "ans": 2,
+      "hints": ["No pricing needed — F = 110 is given; weight the residuals"],
+      "expl": "The 2024 farm returns with F = 110 handed to you — skip the pricing: 0.8 × (150 − 110) = **32**. The flood state pays equity max(40 − 110, 0) = 0, never −70: that is [[limited liability]], not a loss to book. 0 is the flood-only reading, 40 the unweighted no-flood reading, 20 the money invested today."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q259"],
+      "scenario": "FARM2",
+      "q": "What is the expected payoff for the equity owner in the next year?",
+      "opts": ["105.6 thousand", "250 thousand", "100.75 thousand", "40 thousand"],
+      "ans": 0,
+      "hints": ["Residual above 490, floored at zero, weighted by 0.96"],
+      "expl": "F = 490 carries over: equity gets max(600 − 490, 0) = 110 with probability 0.96 and zero in the flood → 0.96 × 110 = **105.6 thousand**. [[value additivity]] seals it: 480 + 105.6 = 585.6 = 0.04(240) + 0.96(600). 40 reconciles with no clean route on this farm's numbers — and any path through a negative flood payoff breaks the zero floor of [[limited liability]]; 250 and 100.75 reproduce no correct route either — wrong-promise bait."
+    },
+    {
+      "t": "compare",
+      "q": "The café's whole pie, in expected next-year payoffs:",
+      "a": "E[debt] + E[equity] = 168 + 136",
+      "b": "E[machine payoff]",
+      "ans": "=",
+      "expl": "0.2(48) + 0.8(368) = 304 = 168 + 136 — the two slices rebuild the pie exactly, or something is mispriced. Run this [[value additivity]] check after every equity answer: it catches a wrong promise in ten seconds."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q238"],
+      "speed": true,
+      "scenario": "VINE",
+      "q": "What would be the appropriate promised rate of return that the creditor of the loan would demand?",
+      "opts": ["33.33%", "21.11%", "30.88%", "25.00%"],
+      "ans": 1,
+      "hints": ["575 = 30 + 0.9R"],
+      "expl": "500 × 1.15 = 575 = 0.1(300) + 0.9R → R = 545/0.9 = 605.56 → **21.11%**. 25.00% (R = 625) would hand the lender an 18.5% expected return and 33.33% (R = 666.7) a 26% one — both sail past the 15% bar, failing the pricing equation. Promised 21.11 vs expected 15: a 6.11-point [[default premium]] for the 10% pest risk."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q239"],
+      "speed": true,
+      "scenario": "VINE",
+      "q": "What is the expected payoff for the equity owner in the next year?",
+      "opts": ["133.33 thousand", "166.67 thousand", "188.89 thousand", "265.00 thousand"],
+      "ans": 3,
+      "hints": ["R = 605.56; the good-state residual is 294.44"],
+      "expl": "Same R = 605.56: equity takes 900 − 605.56 = 294.44 in the good state, 0 under infestation → 0.9 × 294.44 = **265.00 thousand**. Additivity seals it: 575 + 265 = 840 = 0.1(300) + 0.9(900). The other three all stem from mispriced promises — e.g. R = 666.67 gives 0.9 × 233.33 = 210, and none of the printed values follows a correct route."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q22"],
+      "speed": true,
+      "scenario": "PHARMA",
+      "q": "What would be the appropriate promised rate of return that the creditor of the loan would demand?",
+      "opts": ["28.33%", "35.27%", "46.43%", "58.57%"],
+      "ans": 2,
+      "hints": ["440 = 30 + 0.7D"],
+      "expl": "400 × 1.1 = 440 = 0.3(100) + 0.7D → D = 410/0.7 = 585.71 → promised **46.43%**. Forgetting the 100 recovery gives D = 440/0.7 = 628.57, a 57.1% promise — the neighbourhood of the planted 58.57%; 28.33% and 35.27% satisfy no pricing equation. Expected 10%, promised 46.43%: a 36.4-point [[default premium]] for a 30% failure chance."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q23"],
+      "speed": true,
+      "scenario": "PHARMA",
+      "q": "What is the expected payoff for the equity owner in the next year?",
+      "opts": ["110.33 thousand", "147.67 thousand", "180.19 thousand", "220.00 thousand"],
+      "ans": 3,
+      "hints": ["D = 585.71; the success residual is 314.29"],
+      "expl": "D = 585.71 carries over: success residual 900 − 585.71 = 314.29, failure 0 → 0.7 × 314.29 = **220.00 thousand**, undiscounted as 'in the next year' demands. Check the pie: 440 + 220 = 660 = 0.7(900) + 0.3(100). The other three reproduce no correct route — 220/1.1 = 200 (discounting) and 0.7 × (900 − 628.57) = 190 (zero-recovery promise) show the flavour of slips they bait."
+    }
+  ]
+}

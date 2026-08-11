@@ -1,0 +1,369 @@
+{
+  "id": "cf-et-covariance-beta",
+  "title": "Only co-movement gets paid",
+  "sub": "Cov = ρσσ · β = ρσᵢ/σ_M · weighted betas · sign",
+  "marks": "41 marks bank-wide · asked in all 5 papers",
+  "glyph": "🧲",
+  "appearances": 14,
+  "terms": ["covariance", "correlation", "beta", "systematic risk", "idiosyncratic risk", "asset beta"],
+  "gloss": {
+    "covariance": ["COVARIANCE Cov(r₁, r₂) — how two returns move together, in squared units", "Positive: they rise together. Negative: one zigs when the other zags. Built from σ's, never from means."],
+    "correlation": ["CORRELATION ρ — covariance rescaled to live in [−1, +1]", "A bare number. Dress it before use: Cov = ρ·σ₁·σ₂."],
+    "beta": ["BETA β — units of market movement: β = Cov(rᵢ, r_M)/Var(r_M) = ρ·σᵢ/σ_M", "How far the stock moves per 1-point market move. It carries covariance's SIGN, and ρ scales the σ-ratio down."],
+    "systematic risk": ["SYSTEMATIC RISK — the market-wide component; diversification cannot touch it", "The only risk that earns compensation. Beta is its meter."],
+    "idiosyncratic risk": ["IDIOSYNCRATIC RISK — the firm-private component; washes out across many holdings", "Factory fires and lucky quarters. Nobody pays you for risk you could shred for free."],
+    "asset beta": ["ASSET BETA — the business's own beta: (D/V)·β_debt + (E/V)·β_equity", "What you would bear owning the WHOLE firm — every claim, debt and equity together."],
+    "diversification": ["DIVERSIFICATION — mixing many assets so private shocks cancel (Quiz-2's tool)", "The free lunch that erases idiosyncratic risk — never the market's own swings."],
+    "risk-free asset": ["RISK-FREE ASSET — certain return, zero covariance with everything: β = 0 exactly", "T-bill-like. Its RATE is irrelevant to any beta question — the zero does all the work."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you hold 30 different stocks. One of them announces its factory burned down overnight. How badly does your PORTFOLIO get hurt?",
+      "opts": [
+        "barely — one bad story among thirty washes out",
+        "badly — a disaster is a disaster"
+      ],
+      "ans": 0,
+      "expl": "One firm's private disaster touches ~1/30th of your money, and someone else's lucky quarter offsets it — [[diversification]] shreds firm-specific shocks. What it can NEVER shred is the whole market sinking together. That is why only CO-movement earns compensation, and this lesson learns to price it."
+    },
+    {
+      "t": "story",
+      "title": "Only co-movement is priced",
+      "text": "Quiz-2 built the machine: spread money widely and private wobbles cancel. Carried to the limit, [[diversification]] erases every [[idiosyncratic risk]] — fires, lawsuits, lucky quarters. What survives is the part of a stock's movement that happens WITH everyone else. That surviving part is what a rational market pays attention to.\n\nIts raw measure is the [[covariance]]. The papers almost never hand it over directly; they hand you the [[correlation]] ρ and two σ's, and the dressing rule is one line:\n\nCov = ρ · σ₁ · σ₂\n\nTwo guardrails. Expected returns NEVER enter — they are printed as bait every time this is asked. And |Cov| can never exceed σ₁σ₂ — that product is the ρ = ±1 ceiling."
+    },
+    {
+      "t": "worked",
+      "h": "Dress the correlation",
+      "intro": "Fresh pair: stock A (E(r) = **14%**, σ = **40%**), stock B (E(r) = **8%**, σ = **25%**), correlation ρ = **0.4**.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Covariance is dressed correlation:",
+          "opts": ["\\mathrm{Cov} = \\rho\\,\\sigma_A\\sigma_B = 0.4(0.40)(0.25)", "\\mathrm{Cov} = \\rho\\,\\bar r_A\\,\\bar r_B = 0.4(0.14)(0.08)"],
+          "ans": 0,
+          "reveal": "Covariance is about SPREAD, never about means — the printed returns are furniture. The mean-route lands near 0.0045, and options in that style are planted."
+        },
+        {
+          "prompt": "Compute:",
+          "opts": ["0.4 \\times 0.10 = 0.04", "0.4 + 0.10 = 0.44"],
+          "ans": 0,
+          "reveal": "σ_Aσ_B = 0.10 first; then ρ keeps only its share: 0.04."
+        },
+        {
+          "prompt": "The ceiling — the biggest |Cov| this pair could EVER show:",
+          "opts": ["\\sigma_A\\sigma_B = 0.10, \\text{ at } \\rho = \\pm 1", "\\text{unbounded}"],
+          "ans": 0,
+          "reveal": "ρ lives in [−1, 1], so |Cov| ≤ σ₁σ₂. Any option beyond that ceiling is dead on arrival."
+        },
+        {
+          "prompt": "Flip the correlation to ρ = −0.4:",
+          "opts": ["\\mathrm{Cov} = -0.04 \\text{ — they move opposite ways}", "\\text{covariance cannot go negative}"],
+          "ans": 0,
+          "reveal": "The sign rides straight through the dressing rule. Negative co-movement is real — and, as the last act shows, prized."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "Covariance duty. **Tap every number the dressing rule Cov = ρσσ consumes.**",
+      "items": [
+        { "txt": "🔗 the correlation ρ = 0.4", "ok": true },
+        { "txt": "📊 σ_A = 40%", "ok": true },
+        { "txt": "📊 σ_B = 25%", "ok": true },
+        { "txt": "📈 E(r_A) = 14%", "ok": false },
+        { "txt": "📈 E(r_B) = 8%", "ok": false }
+      ],
+      "expl": "Correlation and the two σ's — nothing else. The expected returns decorate every covariance stem in this family and never enter; feeding a mean where a σ belongs is exactly how the wrong options are manufactured."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q9"],
+      "q": "Your portfolio consists of two stocks, X and Y, with returns that have a correlation coefficient of **0.2**. Stock X has an expected return of **18%** and a standard deviation of **30%**; Stock Y has an expected return of **10%** and a standard deviation of **25%**. What is the covariance between the returns of the two stocks?",
+      "opts": ["0.006", "0.012", "0.015", "0.025"],
+      "ans": 2,
+      "hints": ["Dress the correlation: 0.2 × 0.30 × 0.25 — the returns are furniture"],
+      "expl": "Cov = 0.2 × 0.30 × 0.25 = **0.015**. The expected returns 18%/10% never enter — 0.006 is what feeding Y's 10% MEAN in place of its 25% σ produces. Ceiling check: σσ = 0.075 at ρ = 1, and a weak ρ = 0.2 keeps exactly a fifth of it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q9"],
+      "q": "Your portfolio consists of two stocks, X and Y, with returns that have a correlation coefficient of **0.5**. Stock X has an expected return of **12%** and a standard deviation of **20%**; Stock Y has an expected return of **10%** and a standard deviation of **25%**. What is the covariance between the returns of the two stocks?",
+      "opts": ["0.006", "0.012", "0.018", "0.025"],
+      "ans": 3,
+      "hints": ["Same dressing rule, this sitting's digits: 0.5 × 0.20 × 0.25"],
+      "expl": "Cov = 0.5 × 0.20 × 0.25 = **0.025** — same recipe as the twin, new digits. 0.012 ≈ 0.12 × 0.10, the two MEANS multiplied; 0.006 folds ρ into that same mean-product. In %² units 0.5 × 20 × 25 = 250 %² = 0.025 — either unit road works if you convert at the end."
+    },
+    {
+      "t": "story",
+      "title": "Standardise it: beta",
+      "text": "Covariance wears awkward squared units. Divide by the market's own variance and a pure number appears:\n\n[[beta]] = Cov(rᵢ, r_M) / Var(r_M) = ρ · σᵢ/σ_M\n\n— how many points the stock moves per point of MARKET move. Beta is the meter of [[systematic risk]], the only kind that survives diversification.\n\nThe ratio σᵢ/σ_M alone is NOT beta. A stock can be wildly volatile yet mostly on its own private schedule; the correlation scales the ratio down to the market-driven share. Dropping ρ is the single most-planted wrong option in this family.\n\nAnd beta responds to SURPRISES: if the market beats its expectation, only the surprise — actual minus expected — moves the stock, by beta times that surprise."
+    },
+    {
+      "t": "worked",
+      "h": "From ratio to beta to surprise",
+      "intro": "Fresh stock: E(r) = **11%**, σ = **32%**; market: E(r_M) = **7%**, σ_M = **16%**; correlation ρ = **0.45**.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "The beta:",
+          "opts": ["\\beta = \\rho \\cdot \\tfrac{\\sigma_i}{\\sigma_M} = 0.45 \\times 2 = 0.9", "\\beta = \\tfrac{\\sigma_i}{\\sigma_M} = 2 \\text{ — the volatility ratio}"],
+          "ans": 0,
+          "reveal": "Twice as volatile as the market, but only 0.45-correlated: just 0.9 units of market risk. The bare ratio is the ρ = 1 fantasy."
+        },
+        {
+          "prompt": "The market was expected to return 7% but delivers 9%. The surprise is:",
+          "opts": ["9 - 7 = 2 \\text{ points}", "\\text{the whole } 9 \\text{ points}"],
+          "ans": 0,
+          "reveal": "The expected 7% is already priced into the stock's own 11%. Only NEWS moves it."
+        },
+        {
+          "prompt": "So the stock should return about:",
+          "opts": ["11 + 0.9 \\times 2 = 12.8\\%", "11 + 0.9 \\times 9 = 19.1\\%"],
+          "ans": 0,
+          "reveal": "Own expectation + β × surprise. Multiplying beta by the market's WHOLE return double-counts everything already expected."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "The fresh stock again (ρ = 0.45, σᵢ = 32%, σ_M = 16%). Compare:",
+      "a": "its beta",
+      "b": "the bare ratio σᵢ/σ_M",
+      "ans": "<",
+      "expl": "β = 0.45 × 2 = 0.9 against the ratio's 2 — only the correlated share of volatility is market risk. The bare ratio is the ρ = 1 ceiling, and two sittings plant it outright in their option lists. If your beta comes out EQUAL to the σ-ratio, you forgot the ρ."
+    },
+    {
+      "t": "contrast",
+      "hint": "Market expected 7%, delivered 9%. The fresh stock (β 0.9, own E(r) 11%). **Tap its expected showing.**",
+      "a": { "txt": "12.8% — beta times the 2-point surprise", "ok": true },
+      "b": { "txt": "19.1% — beta times the full 9% the market made", "ok": false },
+      "expl": "The stock's 11% already contains everything the market was EXPECTED to do; beta amplifies only the news, 9 − 7 = 2 points, giving 11 + 1.8 = 12.8%. Scaling the whole market return is the planted error — it pays the expectation twice. Surprise in, surprise out."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q18"],
+      "q": "OPQ Inc. has an expected rate of return of **20%** and a standard deviation of the rate of return of **18%**. The expected market return is **12%**, and the standard deviation of market return is **15%**. OPQ Inc. has a correlation coefficient with the market of **0.5**. What is the market beta of OPQ Inc.?",
+      "opts": ["0.6", "1.0", "1.2", "1.5"],
+      "ans": 0,
+      "hints": ["β = ρ × σᵢ/σ_M — the ratio first, then the ρ haircut"],
+      "expl": "β = 0.5 × (18/15) = 0.5 × 1.2 = **0.6**; the covariance road agrees (0.0135/0.0225 = 0.6). The bare ratio 18/15 = 1.2 sits in the options — the dropped-ρ classic. Defensive despite 18% volatility: only half its movement is the market's. Returns 20%/12% are bait.",
+      "why": {
+        "q": "Quick why-check — why isn't 1.2 the beta?",
+        "opts": ["1.2 is only the σ-ratio; just half of OPQ's volatility is market-linked", "because betas cannot exceed 1"],
+        "ans": 0,
+        "txt": "exactly — the correlation keeps only the co-moving share. (Betas above 1 are perfectly legal.)"
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q18"],
+      "q": "OPQ Inc. has an expected rate of return of **25%** and a standard deviation of the rate of return of **20%**. The expected market return is **12%**, and the standard deviation of market return is **12%**. OPQ Inc. has a correlation coefficient with the market of **0.6**. What is the market beta of OPQ Inc.?",
+      "opts": ["0.8", "1.0", "1.2", "1.5"],
+      "ans": 1,
+      "hints": ["Same recipe as the twin — recompute: 0.6 × (20/12)"],
+      "expl": "β = 0.6 × (20/12) = 0.6 × 1.667 = **1.0** exactly — market-strength despite far higher total volatility. Check: Cov = 0.6(0.20)(0.12) = 0.0144 = 0.12² = Var(M), forcing β = 1. 1.5 lives in the dropped-ρ family; 0.8 reconciles with no clean route from these givens (a true inversion, 0.6 × 12/20, gives 0.36). The returns 25%/12% never enter."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan AN · 4 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q65"],
+      "q": "Cisco Inc. has an expected rate of return of **10%** and standard deviation of rate of return of **15%**. The expected market return is **6%** and the standard deviation of market return is **5%**. Cisco Inc. has a correlation coefficient with the market of **0.5**. Then, (select all)",
+      "opts": [
+        "The market beta of Cisco Inc. is 1.5.",
+        "The market beta of Cisco Inc. is 3.",
+        "If the market returns a rate of return of 8%, then one would expect Cisco Inc. to have a rate of return of 13%.",
+        "If the market returns a rate of return of 8%, then one would expect Cisco Inc. to have a rate of return of 16%."
+      ],
+      "ans": [0, 2],
+      "hints": ["β = 0.5 × 15/5, then β × the SURPRISE (8 − 6)", "The 3 and the 16% stand or fall together"],
+      "expl": "β = 0.5 × 15/5 = **1.5** — the 3 is the bare σ-ratio with ρ forgotten. Surprise: 8 − 6 = 2 points, so expect 10 + 1.5 × 2 = **13%**; the 16% inherits the broken beta (10 + 3 × 2). Partial marking: exactly the 1.5-and-13% pair — a stray pick or a miss both cost."
+    },
+    {
+      "t": "story",
+      "title": "A firm is a portfolio",
+      "text": "Beta's superpower is linearity: covariance adds, so the beta of any bundle is the value-weighted average of its parts' betas — weights are shares of value, summing to 1.\n\nThe exam wears this three ways. A FIRM is a bundle of divisions: weight each division's beta by its share of assets. A firm's assets are a bundle of the claims financing them: [[asset beta]] = (D/V)·β_debt + (E/V)·β_equity. And your own portfolio may hold cash — the [[risk-free asset]] never moves with anything, so its beta is 0 exactly, no rate required.\n\nTwo sanity bolts before any arithmetic: a weighted average must land BETWEEN the extreme betas, leaning toward the heavier weight — and the simple equal-thirds average is a planted option whenever the weights differ."
+    },
+    {
+      "t": "worked",
+      "h": "One rule, three costumes",
+      "intro": "Fresh firm: division A holds **75%** of assets at β = **0.4**; division B holds **25%** at β = **2.2**.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "The firm's beta:",
+          "opts": ["0.75(0.4) + 0.25(2.2) = 0.30 + 0.55 = 0.85", "(0.4 + 2.2)/2 = 1.3 \\text{ — average the betas}"],
+          "ans": 0,
+          "reveal": "Weights are asset shares, not head-counts of divisions. The simple average 1.3 ignores that A is three times B's size."
+        },
+        {
+          "prompt": "Sanity bolt — 0.85 must sit:",
+          "opts": ["\\text{between } 0.4 \\text{ and } 2.2, \\text{ close to } 0.4 \\text{ — the heavy side}", "\\text{at the midpoint } 1.3 \\text{ exactly}"],
+          "ans": 0,
+          "reveal": "A weighted average leans toward the heavier weight. An answer outside the extremes, or hugging the midpoint under lopsided weights, is wrong before you re-check the arithmetic."
+        },
+        {
+          "prompt": "Costume two — claims. Same rule on financing: 20% debt (β 0.1), 80% equity (β 2.2):",
+          "opts": ["\\beta_{asset} = 0.2(0.1) + 0.8(2.2) = 0.02 + 1.76 = 1.78", "0.8(0.1) + 0.2(2.2) = 0.52 \\text{ — weights swapped}"],
+          "ans": 0,
+          "reveal": "Owning ALL the debt plus ALL the equity is owning the assets. Pair each weight with ITS OWN claim — the swap is the exam's favourite twin-maker."
+        },
+        {
+          "prompt": "Costume three — cash. 70% in a β = 1.9 stock, 30% in T-bills:",
+          "opts": ["0.7(1.9) + 0.3(0) = 1.33 \\text{ — cash's beta is 0}", "\\text{need the T-bill rate to finish}"],
+          "ans": 0,
+          "reveal": "The risk-free asset has zero covariance with everything: β = 0 by definition. Its RATE is never needed — 'insufficient information' is a planted doubt."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q59"],
+      "q": "A company has two divisions: production and sales. The production division has a beta of **1.2** and the sales division a beta of **1.8**. Production holds **70%** of the company's assets and **30%** are in sales. What is the company's overall beta?",
+      "opts": ["1.08", "1.38", "1.58", "1.88"],
+      "ans": 1,
+      "hints": ["Weight × beta, then add: 0.7(1.2) + 0.3(1.8)", "Bound: between 1.2 and 1.8, leaning to production's 70%"],
+      "expl": "0.70(1.2) + 0.30(1.8) = 0.84 + 0.54 = **1.38** — between 1.2 and 1.8 and leaning toward production's side. 1.08 sits BELOW the smaller beta and 1.88 above the larger — impossible for any weighted average; 1.58 overweights the riskier sales division (the swap-flavoured error — the true swap gives 1.62)."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Fresh three-division firm. **Fill the contribution ledger.**",
+      "cols": ["division", "weight", "beta", "weight × beta"],
+      "rows": [
+        ["P", "0.50", "1.8", "0.90"],
+        ["Q", "0.30", "1.1", { "ans": 0.33 }],
+        ["R", "0.20", "0.3", { "ans": 0.06 }],
+        ["firm β (sum)", "1.00", "—", { "ans": 1.29 }]
+      ],
+      "bank": ["0.33", "0.06", "1.29", "0.36"],
+      "expl": "0.3 × 1.1 = 0.33 and 0.2 × 0.3 = 0.06; the firm's beta is 0.90 + 0.33 + 0.06 = 1.29. The 0.36 chip pairs the 20% weight with the wrong division's 1.8 — mis-pairing weights to betas is how the wrong options get built. Check weights sum to 1 before anything."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-an-q22"],
+      "q": "A firm has three divisions: sales (beta **2.1**, **50%** of assets), accounting (beta **0.7**, **20%**) and logistics (beta **1.4**, **30%**). What is the company's overall beta?",
+      "opts": ["1.15", "1.41", "1.61", "1.81"],
+      "ans": 2,
+      "hints": ["Three contributions: 0.5(2.1) + 0.2(0.7) + 0.3(1.4)"],
+      "expl": "1.05 + 0.14 + 0.42 = **1.61**. 1.41 shadows the equal-thirds average (4.2/3 = 1.40) — but the divisions are nowhere near equal; 1.15 comes from mis-pairing weights with betas. Bound: between 0.7 and 2.1, pulled high by the half-weight on 2.1 ✓."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2026-jan-fn-q22"],
+      "q": "A firm has three divisions: sales (beta **2.7**, **50%** of assets), accounting (beta **0.6**, **20%**) and logistics (beta **1.5**, **30%**). What is the company's overall beta?",
+      "opts": ["1.12", "1.52", "1.72", "1.92"],
+      "ans": 3,
+      "hints": ["Same ledger as the twin, new digits — recompute all three rows"],
+      "expl": "0.5(2.7) + 0.2(0.6) + 0.3(1.5) = 1.35 + 0.12 + 0.45 = **1.92**. 1.52 shadows the equal-thirds average (4.8/3 = 1.60); the other options are weight-permutation errors. Half the firm sits on β 2.7, so the answer must run high in the 0.6-to-2.7 band ✓."
+    },
+    {
+      "t": "compare",
+      "q": "The fresh firm from the worked example (20% debt at β 0.1, 80% equity at β 2.2). Compare:",
+      "a": "its asset beta",
+      "b": "its equity beta",
+      "ans": "<",
+      "expl": "β_asset = 1.78 < β_equity = 2.2 — the debt claim dilutes, so the assets are always tamer than the levered equity slice (with low-beta debt). If your computed [[asset beta]] comes out ABOVE the equity beta, a weight got swapped. That ordering is a free audit on every claims question."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q8"],
+      "q": "A firm is financed with **40% debt** and **60% equity**. The equity beta is **2.5**. The debt has a beta of **0.2**. What is the asset beta of the firm?",
+      "opts": ["0.88", "1.42", "1.58", "1.72"],
+      "ans": 2,
+      "hints": ["Pair each weight with ITS claim: 0.40 × 0.2 and 0.60 × 2.5"],
+      "expl": "β_asset = 0.40(0.2) + 0.60(2.5) = 0.08 + 1.50 = **1.58** — and 1.58 < 2.5, passing the leverage audit. The 60% belongs to EQUITY here; mis-pairing the weights is exactly how the twin sitting builds its own question, so recompute rather than remember. Ignoring debt entirely would give 1.50 — the 0.08 matters."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q8"],
+      "q": "A firm is financed with **60% debt** and **40% equity**. The equity beta is **2.5**. The debt has a beta of **0.2**. What is the asset beta of the firm?",
+      "opts": ["0.88", "1.00", "1.12", "1.20"],
+      "ans": 2,
+      "hints": ["Same betas as the twin, weights flipped — pair 0.60 with the DEBT now"],
+      "expl": "β_asset = 0.60(0.2) + 0.40(2.5) = 0.12 + 1.00 = **1.12**. Same claims as the AN twin with weights flipped — 1.58 there, 1.12 here: the pairing IS the question. 1.00 is the equity slice alone (0.40 × 2.5) with debt's 0.12 forgotten; audit: 1.12 < 2.5 ✓, leaning toward debt's 60% ✓."
+    },
+    {
+      "t": "contrast",
+      "hint": "40% of your money sits in T-bills, 60% in a risky stock. To compute the portfolio beta you need — **tap the true list.**",
+      "a": { "txt": "just the weights and the risky stock's beta", "ok": true },
+      "b": { "txt": "those, plus the T-bill rate", "ok": false },
+      "expl": "The [[risk-free asset]]'s beta is 0 BY DEFINITION — zero covariance with everything — so its rate never enters. The exam plants 'Insufficient information' for students who wait for a risk-free rate that isn't needed. Cash simply scales the risky beta by its weight."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-an-q10"],
+      "q": "You invest **75%** of your money in a security with a beta of **1.6**, and the rest of your money in a risk-free security. What is the beta of your resulting portfolio?",
+      "opts": ["0.80", "1.20", "1.50", "Insufficient information"],
+      "ans": 1,
+      "hints": ["β_cash = 0 exactly — one multiplication finishes it"],
+      "expl": "β_p = 0.75 × 1.6 + 0.25 × 0 = **1.20**. 'Insufficient information' is the planted doubt — no rate, no market σ needed; the zero does all the work. 1.50 forgets the cash drag; 0.80 uses a phantom 50% weight."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["corporate-finance-end-term-2025-sep-fn-q10"],
+      "q": "You invest **80%** of your money in a security with a beta of **1.5**, and the rest of your money in a risk-free security. What is the beta of your resulting portfolio?",
+      "opts": ["0.80", "1.20", "1.50", "Insufficient information"],
+      "ans": 1,
+      "hints": ["Same recipe as the twin: 0.80 × 1.5 + 0.20 × 0"],
+      "expl": "β_p = 0.80 × 1.5 + 0.20 × 0 = **1.20** — the FN twin lands on the same number by a different route. 0.80 is the WEIGHT masquerading as an answer; 1.50 is the risky asset alone, as if the cash weren't there diluting it."
+    },
+    {
+      "t": "story",
+      "title": "The sign and the price",
+      "text": "Two judgment calls close the chapter.\n\nSign: [[beta]] inherits covariance's sign, so a NEGATIVE beta means the asset tends to RISE when the market falls — gold-like, portfolio insurance. Such assets are precious exactly because they pay off in everyone's bad times.\n\nPrice: a high beta is heavy [[systematic risk]] — the kind no amount of mixing removes. Risk-averse investors do not pay extra for that; they bid the price DOWN until the expected return grows attractive. Price and required return are two ends of one seesaw.\n\nThe papers serve both as bare TRUE/FALSE sentences. Re-derive each from the definitions every time — a remembered verdict is how this exam collects its marks."
+    },
+    {
+      "t": "classify",
+      "hint": "Negative-beta asset or high-beta asset? **Sort each trait.**",
+      "buckets": ["negative-beta asset", "high-beta asset"],
+      "mode": "tap",
+      "items": [
+        { "txt": "tends to rise when the market tanks", "k": 0 },
+        { "txt": "amplifies the market's swings", "k": 1 },
+        { "txt": "its covariance with the market is negative", "k": 0 },
+        { "txt": "risk-averse buyers demand a steep discount to hold it", "k": 1 },
+        { "txt": "worth holding even at a puny expected return", "k": 0 },
+        { "txt": "gold-like behaviour in a crash", "k": 0 }
+      ],
+      "expl": "Negative beta = negative covariance = opposite-to-market movement — insurance you would accept a tiny return to own. High beta rides the market harder, so risk-averse money marks its price DOWN until the expected return compensates. Sign describes direction; the discount prices the danger."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two assets promise identical expected cash flows; one has β 0.3, the other β 2.4. **Tap the one investors pay MORE for.**",
+      "a": { "txt": "the β 0.3 asset", "ok": true },
+      "b": { "txt": "the β 2.4 asset — more risk, more reward, more value", "ok": false },
+      "expl": "Same promised cash, but the β 2.4 version delivers it correlated with everyone's bad times — risk-averse buyers mark it DOWN, and that discount is precisely what makes its expected return higher. Paying MORE for high beta would be risk-seeking. Low price and high required return are the same fact, read from two ends."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q40"],
+      "q": "If a project has a negative beta with respect to the market, it means that it tends to go up when the market goes down.",
+      "opts": ["TRUE", "FALSE"],
+      "ans": 0,
+      "hints": ["Beta carries covariance's sign — what does negative co-movement mean?"],
+      "expl": "**TRUE** — Var(R_m) is always positive, so beta's sign IS the covariance's sign, and negative covariance means opposite-to-market movement. That is portfolio insurance, gold-flavoured, and it is why such assets are prized. (Total volatility σ can never be negative — the sign lives in co-movement, not in spread.)"
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["corporate-finance-end-term-2025-jan-an-q41"],
+      "q": "Holding everything else constant, risk-averse investors would prefer to pay more for the assets that have higher market betas.",
+      "opts": ["TRUE", "FALSE"],
+      "ans": 1,
+      "hints": ["Who pays a PREMIUM for extra undiversifiable risk — the risk-averse or the risk-seeking?"],
+      "expl": "**FALSE** — high beta is heavy undiversifiable risk, and risk-averse investors demand compensation: with the promised cash held constant, they bid the PRICE DOWN, which is what pushes the expected return UP. Paying more for more systematic risk describes a risk-seeker. Price and required return: one seesaw, two ends."
+    }
+  ]
+}

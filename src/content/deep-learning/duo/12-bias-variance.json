@@ -1,0 +1,339 @@
+{
+  "id": "dl-q2-bias-variance",
+  "title": "Where the misses come from",
+  "sub": "bias · variance · loss-curve reading · capacity",
+  "marks": "21 marks over 5 sittings · asked in all 5 papers",
+  "glyph": "🎯",
+  "appearances": 8,
+  "terms": ["bias", "variance", "decision boundary", "underfitting", "overfitting", "validation loss", "capacity", "autoencoder", "tied weights"],
+  "gloss": {
+    "bias": ["BIAS — the models' average prediction minus the truth: E[f̂(x)] − f(x)", "How far off the model is ON AVERAGE across retrainings — the systematic miss. Plus and minus misses cancel."],
+    "variance": ["VARIANCE — average squared scatter of predictions around their OWN mean: Σ(f̂ − f̄)²/n", "How much the prediction wobbles when you retrain on a different sample. Divide by n, and the truth never enters."],
+    "decision boundary": ["DECISION BOUNDARY — the line/curve where a classifier switches from one class to the other", "The fence the model draws between red and blue points. Its shape shows how flexible the model is."],
+    "underfitting": ["UNDERFITTING — the model is too rigid to capture the true pattern: high bias", "Even the training data isn't fitted well — the model can't bend enough."],
+    "overfitting": ["OVERFITTING — the model memorises its training sample: low bias, high variance", "Perfect on training data, wobbly on new data — it learned the noise, not the pattern."],
+    "training loss": ["TRAINING LOSS — the error measured on the data the model learns from", "The score on questions the model has already seen. Its final height reads out bias."],
+    "validation loss": ["VALIDATION LOSS — the error on held-out data never used for weight updates", "The score on unseen questions — the honest number that all model selection uses."],
+    "learning rate": ["LEARNING RATE (η) — the step-size knob in w ← w − η∇", "How big each downhill stride is. Too big and every step overshoots, so the loss RISES."],
+    "L2 regularization": ["L2 REGULARIZATION — adds λ·Σw² to the loss to shrink the weights", "A penalty on big weights. The knob λ trades flexibility (small λ) against rigidity (big λ)."],
+    "ReLU": ["ReLU — max(0, x), a non-linear activation", "Passes positives, zeroes negatives — that kink is what lets stacked layers draw curves."],
+    "capacity": ["CAPACITY — the range of functions a model can represent", "How much the model can bend. Too little = underfit; too much, unchecked = overfit."],
+    "autoencoder": ["AUTOENCODER — a network trained to reproduce its input through a narrower hidden layer", "Squeeze n inputs into a small hidden layer, then rebuild them — input and output sizes match."],
+    "tied weights": ["TIED WEIGHTS — the decoder matrix is fixed as the encoder's transpose: W₂ = W₁ᵀ", "The same numbers reused in both directions — stored once, halving the parameter count."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Same net, different luck",
+      "text": "Every act so far asked one question: does training converge? This chapter asks a scarier one — does the model work on data it never saw?\n\nHere is the experiment the exam loves. Take ONE architecture and train it three times, each time on a different sample of the data. You get three different weight settings — so at the same test input x, you get three different predictions. The prediction at x has become a random variable: it has an average, and it has a wobble.\n\nTwo ways to fail follow. All three predictions can cluster tightly around the WRONG value — a systematic miss. Or they can scatter wildly around the right one — an unstable model. This lesson gives each failure a name, a number, and a cure."
+    },
+    {
+      "t": "guess",
+      "q": "Gut call: one architecture, trained on three different data samples, predicts a flat's price three times: **₹49L, ₹50L, ₹51L**. The true price is **₹30L**. What is this model's real problem?",
+      "opts": ["Where it centres — all three cluster near 50 while truth is 30", "That the three runs disagree with each other"],
+      "ans": 0,
+      "expl": "The disagreement is tiny — ±1L of wobble. The killer is the systematic 20L miss shared by every run. That split — average-off-truth versus scatter — is the whole chapter, and the exam prices each separately."
+    },
+    {
+      "t": "taps",
+      "hint": "Three retrained runs each predict at the same x, where truth is 25. **Tap every trio whose average lands exactly on 25.**",
+      "items": [
+        { "txt": "🎯 24 · 25 · 26", "ok": true },
+        { "txt": "🎯 10 · 10.1 · 9.9", "ok": false },
+        { "txt": "🎯 5 · 25 · 45", "ok": true },
+        { "txt": "🎯 30 · 31 · 32", "ok": false },
+        { "txt": "🎯 15 · 25 · 35", "ok": true }
+      ],
+      "expl": "The averages are 25, 10, 25, 31, 25 — three trios centre perfectly. But look at 5·25·45: dead-centred, yet scattered across a 40-wide range. Centre-off-truth and scatter are different diseases in one model. The next slide names them."
+    },
+    {
+      "t": "story",
+      "title": "Two numbers, two blames",
+      "text": "Name the failures.\n\n[[bias]] = the models' average prediction minus the truth. Signs cancel: a +0.1 miss and a −0.1 miss average to zero, so a model can be perfectly UNbiased while every single prediction is wrong.\n\n[[variance]] = how far the predictions scatter around their OWN mean: square each deviation, average over the n models. Two house rules the papers grade hard. One — divide by n, never n−1. Two — notice who is missing: the true label y never enters. Variance only watches the models disagree with each other; truth belongs to bias alone.\n\nTwo tiny computations, asked in three different papers. Let's own them."
+    },
+    {
+      "t": "compare",
+      "q": "Three retrained runs predict at the same x: **7, 9, 8**. The truth there is **8**. Compare:",
+      "a": "the [[bias]] at x",
+      "b": "0",
+      "ans": "=",
+      "expl": "Mean = (7+9+8)/3 = 8, so bias = 8 − 8 = 0 — the −1 and +1 miss cancel. Averaging the SIZES of the misses gives 2/3, which is a mean absolute error, not bias. Zero bias, yet not one prediction was right."
+    },
+    {
+      "t": "build",
+      "hint": "Scatter as a formula (f̂ = one run's prediction, f̄ = their mean). **Assemble the variance** over n runs.",
+      "pre": "\\mathrm{Var} =",
+      "slots": 2,
+      "sep": "\\; \\div \\;",
+      "bank": ["\\sum(\\hat f - \\bar f)^2", "\\sum(\\hat f - y)^2", "n", "n-1", "\\sum|\\hat f - \\bar f|"],
+      "ans": ["\\sum(\\hat f - \\bar f)^2", "n"],
+      "render": "math",
+      "expl": "Squared deviations from the runs' OWN mean f̄, divided by plain n. The (f̂ − y)² chip builds mean squared error — the truth y never enters [[variance]]. The n−1 chip is the statistics-class habit; this course always divides by n."
+    },
+    {
+      "t": "worked",
+      "h": "Bias and variance, by hand",
+      "intro": "Three runs of one architecture predict at a test point x: **4.2, 3.8, 4.0**. The truth there is **3.0**.",
+      "steps": [
+        {
+          "prompt": "mean prediction = (4.2 + 3.8 + 4.0)/3 = —",
+          "opts": ["4.0", "3.75 — average the truth in too"],
+          "ans": 0,
+          "reveal": "12.0/3 = 4.0. Everything starts from the runs' own mean; the truth waits outside."
+        },
+        {
+          "prompt": "bias = mean − truth = 4.0 − 3.0 = —",
+          "opts": ["1.0", "0.33"],
+          "ans": 0,
+          "reveal": "One subtraction, signs kept — this model systematically overshoots by 1.0. No extra division: the /3 already happened inside the mean."
+        },
+        {
+          "prompt": "deviations from 4.0 are +0.2, −0.2, 0 → variance = (0.04 + 0.04 + 0) ÷ —",
+          "opts": ["3", "2"],
+          "ans": 0,
+          "reveal": "Divide by n = 3 runs: 0.08/3 ≈ 0.027. Dividing by n−1 = 2 is the statistics-textbook reflex — never in this course."
+        },
+        {
+          "prompt": "the truth 3.0 entered the variance —",
+          "opts": ["never — only the bias touched it", "yes — through the deviations"],
+          "ans": 0,
+          "reveal": "Variance is scatter around the runs' own mean; y belongs to bias alone."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q9"],
+      "q": "Sample **5** points from the training data and fit $y = w_0 + w_1x$; repeat **three** times on different samples. At $x = 2$ the fits give $\\hat f_1(2) =$ **1.1**, $\\hat f_2(2) =$ **0.9**, $\\hat f_3(2) =$ **1.0**. The true output is $y =$ **1**. Compute the [[bias]] at $x = 2$.",
+      "ans": 0,
+      "expl": "Mean = (1.1 + 0.9 + 1.0)/3 = 1.0, so bias = 1.0 − 1 = **0** — the +0.1 and −0.1 cancel. Averaging absolute misses gives 0.0667 and averaging squared misses gives 0.0067; both are wrong here because bias keeps signs. All the error at x = 2 is variance — the next part."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q10"],
+      "q": "Same setup: $\\hat f(2)$ takes the values **1.1, 0.9, 1.0** over the three samples, true $y =$ **1**. Compute the [[variance]] at $x = 2$, correct to **four decimal places**.",
+      "ans": 0.0067,
+      "range": [0.0064, 0.0070],
+      "expl": "Deviations from the mean 1.0 are +0.1, −0.1, 0 → squares 0.01, 0.01, 0 → sum 0.02 ÷ n = 3 → **0.0067** to four decimals. Dividing by n−1 = 2 gives the planted 0.0100. The truth y = 1 never appeared — and Bias² + Var = 0 + 0.0067 matches the MSE at x = 2 exactly."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Now a whole test set: two points, three runs. **Fill the missing mean and per-point variances** (divide by 3).",
+      "cols": ["point", "A", "B", "C", "mean", "Var"],
+      "rows": [
+        ["x₁", "3", "6", "9", "6", { "ans": 6 }],
+        ["x₂", "2", "8", "14", { "ans": 8 }, { "ans": 24 }]
+      ],
+      "bank": ["6", "8", "24", "12", "36", "15"],
+      "expl": "x₁: deviations −3, 0, +3 → (9+0+9)/3 = 6; x₂: deviations −6, 0, +6 → 72/3 = 24. The exam then averages over the test points: (6 + 24)/2 = **15**. No true label was needed at any step — variance comes from the runs alone, one point at a time."
+    },
+    {
+      "t": "order",
+      "hint": "**Put the test-set variance recipe in order.**",
+      "items": [
+        "At ONE test point, average the runs' predictions",
+        "Square each run's deviation from that mean",
+        "Divide the sum by n = the number of runs",
+        "Repeat for every test point, then average the variances"
+      ],
+      "expl": "Per point first, average across the test set LAST — pooling all predictions into one big variance is the wrong-order trap. And the true labels never appear in any step."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q73"],
+      "q": "One regression architecture, three models **A, B, C** trained on three distinct subsets. Test set of size **4** with true labels y = [**1, 3, 6, 8**]. Predictions — A: [**1, 4, 7, 8**], B: [**3, 5, 6, 9**], C: [**2, 3, 5, 7**]. Calculate the variance of these models averaged over all data points (**2** decimal places).",
+      "ans": 0.67,
+      "range": [0.62, 0.72],
+      "expl": "At every point the three predictions sit at mean−1, mean, mean+1, so each per-point variance = (1+1+0)/3 = 2/3; the average of four 2/3's is **0.67**. Using the labels [1,3,6,8] computes MSE, not variance — y is pure bait. Dividing by n−1 = 2 gives 1.00, outside the accepted band."
+    },
+    {
+      "t": "story",
+      "title": "Reading the scans",
+      "text": "On the exam you rarely get to retrain three times and average. You get pictures — and you diagnose like a doctor reading scans.\n\nScan 1: the [[decision boundary]]. A rigid straight line through curvy data cannot bend — high bias. A boundary that loops out to grab every stray point bends too much — high variance. So flexibility ranks the models one way, variance ranks WITH flexibility, and bias ranks exactly in REVERSE.\n\nScan 2: the loss curves. Where the [[training loss]] ends tells you about bias; the gap up to the [[validation loss]] tells you about variance. And one curve shape has nothing to do with either — you will walk into it shortly."
+    },
+    {
+      "t": "classify",
+      "hint": "Five classifiers, each described by its [[decision boundary]]. **Sort each by its disease.**",
+      "buckets": ["high bias", "high variance", "balanced"],
+      "items": [
+        { "txt": "✏️ a dead-straight line through a curvy class border", "k": 0 },
+        { "txt": "🌀 loops far out to capture two stray points", "k": 1 },
+        { "txt": "〰️ a smooth gentle curve following the border", "k": 2 },
+        { "txt": "⚡ zig-zags until every training point is perfectly classified", "k": 1 },
+        { "txt": "➖ ignores one feature entirely, splits on a single threshold", "k": 0 }
+      ],
+      "expl": "Too rigid to follow the true border = [[underfitting]] = high bias; chasing individual points = [[overfitting]] = high variance. Perfect training accuracy is the seduction — the zig-zag memorised THIS sample and will wobble on the next one. Rigidity and wiggle are the two ends of one flexibility dial."
+    },
+    {
+      "t": "contrast",
+      "hint": "Three classifiers ranked by flexibility: P > Q > R. **Tap the BIAS ranking.**",
+      "a": { "txt": "P > Q > R", "ok": false },
+      "b": { "txt": "R > Q > P", "ok": true },
+      "expl": "Bias runs OPPOSITE to flexibility — the stiffest model (R) misses the most systematically. The unreversed P > Q > R is the [[variance]] ordering, and the papers plant it as an option every time bias is asked. Flip before you answer."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q79"],
+      "img": "/duo-assets/deep-learning/2024T3-Quiz2_p6_27c9eb0ef7.jpeg",
+      "q": "Three models classify the same 2-D data (figure). **Model A**: a perfectly straight-line boundary. **Model B**: a highly contorted boundary, looping out to grab stray points. **Model C**: a smooth gentle curve. Which option is the correct ordering of the models' [[bias]]?",
+      "opts": ["A > B > C", "B > C > A", "C > B > A", "A > C > B"],
+      "ans": 3,
+      "expl": "Flexibility ranks B > C > A, so bias reverses: **A > C > B** — the straight line is the stiffest, the wiggle the freest. The option B > C > A is exactly the VARIANCE ordering, planted for anyone who forgot to flip. Rigid = biased; wiggly = varianced."
+    },
+    {
+      "t": "taps",
+      "hint": "Four 50-epoch training runs, described below. **Tap the one that no bias–variance mix can explain.**",
+      "items": [
+        { "txt": "📉 training loss falls, validation falls with it, both end low", "ok": false },
+        { "txt": "📈 training loss RISES steadily for all 50 epochs", "ok": true },
+        { "txt": "🕳️ training loss flattens at a high floor; validation sits just above it", "ok": false },
+        { "txt": "✂️ training loss nears zero; validation bottoms out, then climbs", "ok": false }
+      ],
+      "expl": "A high-bias model still DESCENDS its training loss — it just stops at a high floor, so nothing in bias or variance makes training loss rise. Rising loss means every step overshoots the minimum: the [[learning rate]] is too high. That one anchor eliminates most options on the exam's matching question."
+    },
+    {
+      "t": "classify",
+      "hint": "Same axes every time — solid = training loss, dashed = validation loss. **Diagnose each run.**",
+      "buckets": ["high bias", "high variance", "healthy"],
+      "items": [
+        { "txt": "solid ends near zero; dashed bottoms mid-training, then climbs — the gap yawns", "k": 1 },
+        { "txt": "both flatten early at a clearly high value, tiny constant gap", "k": 0 },
+        { "txt": "both fall smoothly and end low, nearly touching", "k": 2 },
+        { "txt": "solid keeps falling; dashed turned upward twenty epochs ago", "k": 1 },
+        { "txt": "solid stuck on a high plateau since epoch 10; dashed just above it", "k": 0 }
+      ],
+      "expl": "Two reads decide everything: where the SOLID curve ends (high floor = high bias, it cannot even fit the training set) and the GAP up to the dashed one (widening gap = high variance, it memorised this sample). Low floor + small gap = healthy. Every panel question in the papers is these two reads."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q233"],
+      "q": "Four networks train on the same data for **50** epochs; the epoch-50 model is kept in each case. Solid = training loss, dashed = validation loss (figure). Statements: (A) learning rate too high · (B) low bias, high variance · (C) low bias, low variance · (D) high bias, low variance. Choose the pairing.",
+      "opts": [
+        "M₁→C, M₂→A, M₃→B, M₄→D",
+        "M₁→D, M₂→A, M₃→C, M₄→B",
+        "M₁→A, M₂→C, M₃→B, M₄→D",
+        "M₁→D, M₂→C, M₃→B, M₄→A"
+      ],
+      "ans": 0,
+      "expl": "Anchor first: only M₂'s losses RISE, so M₂→(A) — that alone kills the last two options. M₃ drives training loss to zero while validation turns back up: low bias, high variance (B); M₄ floors high with a small steady gap: high bias, low variance (D). M₁, falling together to a low finish, is the healthy (C).",
+      "why": {
+        "q": "Why can't M₂ be a bias case?",
+        "opts": ["high bias still lets training loss FALL — it just stops high", "high bias makes the loss rise, slowly"],
+        "ans": 0,
+        "txt": "exactly — no bias–variance mix explains a RISING training loss; only an overshooting step size does."
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "[[L2 regularization]] adds λ·Σw² to the loss — one knob, two failure ends. **Tap the UNDERFIT model.**",
+      "a": { "txt": "🎈 λ = 0.0001 — weights run free: training loss near zero, validation gap yawning", "ok": false },
+      "b": { "txt": "🪨 λ = 10 — weights crushed flat: training AND validation loss stuck high together", "ok": true },
+      "expl": "Cranking λ up makes the weights rigid — both losses floor high, which is M₄'s scan: high [[bias]]. Shrinking λ toward 0 frees the model to hug its sample — M₃'s yawning gap, [[overfitting]]. So the winning λ sits between the ends, and only one number can find it."
+    },
+    {
+      "t": "contrast",
+      "hint": "Cross-validation: train one model per λ, score every model on both losses. **Tap the number that picks the winner.**",
+      "a": { "txt": "📉 each model's [[training loss]]", "ok": false },
+      "b": { "txt": "📊 each model's [[validation loss]]", "ok": true },
+      "expl": "Training loss ALWAYS prefers λ → 0 — a smaller penalty lets the weights grow and hug the sample tighter, which is exactly [[overfitting]]. Validation loss is the dress rehearsal on unseen data, and its minimum is the bias–variance sweet spot. Model selection happens on validation, never on training."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q75"],
+      "q": "You train an image classifier with [[L2 regularization]], cross-validating $\\lambda \\in \\{$**0.001, 0.01, 0.1, 1**$\\}$. Training loss decreases as λ decreases; validation loss is lowest at $\\lambda =$ **0.1**. Which statement is most appropriate?",
+      "opts": [
+        "Choose λ = 0.001, since it gives the lowest training loss and lets the model fit the data best",
+        "Choose λ = 0.01, as it provides a reasonable compromise between model complexity and generalization",
+        "Choose λ = 0.1, since it yields the lowest validation loss and achieves the best bias–variance trade-off",
+        "Choose λ = 1, as it produces a highly regularized model that minimizes the risk of overfitting"
+      ],
+      "ans": 2,
+      "expl": "The validation minimum estimates the test-error minimum, so λ = **0.1** wins. λ = 0.001's lowest training loss is what shrinking the penalty always buys — it is the overfit pick and proves nothing about generalization. λ = 1 over-regularizes into high bias, and λ = 0.01's 'compromise' has no measured number behind it."
+    },
+    {
+      "t": "story",
+      "title": "Adding bend, sharing weight",
+      "text": "Diagnosis done — now the cures.\n\n[[underfitting]] means the hypothesis class cannot bend, so the fix is genuine non-linear [[capacity]]: a hidden layer with [[ReLU]] between, or polynomial features. Quiz-1's collapse result returns as the trap — stacking LINEAR layers, however deep, multiplies out to one linear map: zero new capacity.\n\nCapacity has a price: parameters on disk. The [[autoencoder]] — a network trained to reproduce its own input through a narrow hidden layer — can pay half price via [[tied weights]]: make the decoder matrix the transpose of the encoder's and store it once. One question in the corpus asks exactly what that saves."
+    },
+    {
+      "t": "taps",
+      "hint": "A linear regression underfits — its residuals (the leftover errors) trace a clear curve. **Tap every change that adds genuine non-linear capacity.**",
+      "items": [
+        { "txt": "🧠 replace it with a 2-hidden-layer network, ReLU between layers", "ok": true },
+        { "txt": "📐 feed it x², x³ as extra input features", "ok": true },
+        { "txt": "🥞 stack 5 layers with NO activation between them", "ok": false },
+        { "txt": "⚖️ add an L2 penalty to the loss", "ok": false },
+        { "txt": "📏 standardize inputs to mean 0, variance 1", "ok": false }
+      ],
+      "expl": "ReLU layers and polynomial features both let the fitted curve BEND. The 5-layer linear stack is Quiz-1's collapse: W₅W₄W₃W₂W₁x is still one matrix times x — zero new [[capacity]]. L2 SHRINKS capacity (the cure for the opposite disease), and standardizing only rescales the same straight line."
+    },
+    {
+      "t": "contrast",
+      "hint": "**Tap the network that can draw a curve.**",
+      "a": { "txt": "🧠 1 hidden layer, [[ReLU]] activation", "ok": true },
+      "b": { "txt": "🥞 5 hidden layers, purely linear", "ok": false },
+      "expl": "Depth without non-linearity buys nothing — a product of matrices is one matrix, so the 5-layer stack is still a straight line. One non-linear hidden layer already makes a universal approximator. The exam plants the deep-linear option precisely for this reflex."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q81"],
+      "q": "A linear regression trained on a large set shows a clear **non-linear pattern in its residuals** — it is [[underfitting]]. Which TWO modifications most likely improve performance by increasing its capacity to capture non-linear relationships? (select all)",
+      "opts": [
+        "Adding a regularization term (such as an L2 or L1 penalty) to the mean squared error loss",
+        "Using a 2-hidden-layer feedforward network with ReLU activation functions in place of linear regression",
+        "Applying a polynomial feature transformation of degree k > 1 to the input variables",
+        "Standardizing all training samples to have mean zero and unit variance",
+        "Using a 5-hidden-layer feedforward network without non-linear activation functions in place of linear regression"
+      ],
+      "ans": [1, 2],
+      "expl": "ReLU hidden layers and degree-k>1 polynomial features are the two that add bend. The 5-linear-layer net collapses to one linear map, regularization shrinks capacity, and standardizing is an affine rescale linear regression absorbs unchanged. **Partial marking**: a missed correct or an extra wrong both cost — tick exactly these two."
+    },
+    {
+      "t": "contrast",
+      "hint": "An [[autoencoder]] ties its decoder: W₂ = W₁ᵀ, where W₁ holds 0.3n² numbers. **Tap what the disk must store.**",
+      "a": { "txt": "💾 0.6n² numbers", "ok": false },
+      "b": { "txt": "💾 0.3n² numbers", "ok": true },
+      "expl": "A transpose contains no new numbers — it is the same 0.3n² values read in the other index order, so tying halves storage. W₂ still exists at compute time, but it is derived, never written to disk. That halving is the exam question coming up."
+    },
+    {
+      "t": "worked",
+      "h": "Counting a tied autoencoder",
+      "intro": "Fresh numbers: input **10** neurons → hidden **4** → output **10**, no biases anywhere.",
+      "steps": [
+        {
+          "prompt": "W₁ (input → hidden) stores 4 × 10 = —",
+          "opts": ["40 weights", "14 weights"],
+          "ans": 0,
+          "reveal": "A dense weight matrix stores rows × columns — Quiz-1's counting rule, and no biases to add here."
+        },
+        {
+          "prompt": "untied network: n₁ = W₁ + W₂ = 40 + 40 = —",
+          "opts": ["80", "40"],
+          "ans": 0,
+          "reveal": "W₂ (hidden → output) is 10 × 4 = 40 independent numbers of its own — both matrices get stored."
+        },
+        {
+          "prompt": "tied network (W₂ = W₁ᵀ): stored n₂ = —",
+          "opts": ["40", "80"],
+          "ans": 0,
+          "reveal": "Store W₁ once, rebuild W₂ on the fly — so n₁/n₂ = 80/40 = 2, and the layer sizes cancel out of the ratio."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q235"],
+      "q": "An [[autoencoder]] has an input layer of **n** neurons, one hidden layer with **30%** of the input layer's neurons, and an output layer of **n** neurons; ignore biases. Network-1: W₁ and W₂ are NOT tied (no sharing). Network-2: [[tied weights]], $W_2 = W_1^T$. With storage efficiency the focus, the parameters stored are n₁ and n₂. Find **n₁/n₂**.",
+      "ans": 2,
+      "expl": "n₁ = 0.3n² + 0.3n² = 0.6n²; the tied network stores only W₁, so n₂ = 0.3n², giving the ratio **2**. The n² and the 30% both cancel — answering 0.6 or 0.3 hands back a coefficient, not the ratio. Tying a symmetric autoencoder always halves storage, whatever the layer sizes."
+    }
+  ]
+}

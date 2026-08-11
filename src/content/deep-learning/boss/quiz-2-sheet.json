@@ -1,0 +1,98 @@
+{
+  "title": "DL Quiz-2 — Boss Night-Before Sheet",
+  "sub": "Eight lessons, every trap priced with its value — read the stem before you compute anything.",
+  "sections": [
+    {
+      "h": "Gradient flow & the activation zoo",
+      "items": [
+        { "k": "anchor", "txt": "$\\sigma' = \\sigma(1-\\sigma)$ **caps at 0.25** (z=0), ≈0 in both tails. Slope card: ReLU 1/0, Leaky ReLU **0.01**, tanh ≤1." },
+        { "k": "trap", "txt": "**This course keys ReLU as PRONE to vanishing** — S24 answer = Sigmoid, Tanh, ReLU; the hard zero is the extreme vanish. Leaky/GELU/MaxOut are not." },
+        { "k": "recipe", "txt": "Any $\\partial L/\\partial w$ = (error)·(gates $\\mathbb{1}$)·(weights)·(input). **Scan for one zero factor** — it freezes the weight." },
+        { "k": "anchor", "txt": "All-k chain, gates open: $\\hat y = k^n$ (never $k^{n-1}$); $\\partial L/\\partial w_1 = k^{2n-1}$ with printed ½." },
+        { "k": "trap", "txt": "w₁ freezes iff a factor dies: $w_1x+b_1<0$, $w_2=0$, or $\\hat y=y$. **ELU slope $ae^z=1$ at z=0** revives a stuck weight — S25 answer **−0.4**." }
+      ]
+    },
+    {
+      "h": "AdaGrad, RMSProp & the moving average",
+      "items": [
+        { "k": "formula", "txt": "$v_t = v_{t-1} + (\\nabla w_t)^2$, then $w_{t+1} = w_t - \\frac{\\eta}{\\sqrt{v_t}}\\nabla w_t$ (papers set ε = 0)." },
+        { "k": "trap", "txt": "**First AdaGrad step is always ±η** — ∇ cancels (S24 w₁=1, J25 w₁=1.5); plain-SGD **−2/−5** are the standing distractors." },
+        { "k": "trap", "txt": "'Find v₁' **includes the fresh gradient at w₁**: 20 not 16; 272.56 not 196. Stale √v₀ gives the planted 1.19; true w₂ = **1.235**." },
+        { "k": "formula", "txt": "EWMA: $v_t = \\beta v_{t-1} + (1-\\beta)\\nabla w_t$ — **β multiplies the history**. J25 raw v₂ = **1.075**; ÷(1−β³) gives 3.97, wrong there." },
+        { "k": "recipe", "txt": "Line search: accept η iff $J(w_{t+1}) \\le J(w_t) - 10\\eta$, keep the **largest passer** — J26 answer **0.4** (η=1.0 raises cost)." }
+      ]
+    },
+    {
+      "h": "Adam & the optimizer family tree",
+      "items": [
+        { "k": "formula", "txt": "$w \\leftarrow w - \\eta\\, m/(\\sqrt{v}+\\epsilon)$: **momentum numerator + RMSProp denominator** — Adam keeps both memories." },
+        { "k": "anchor", "txt": "Bias correction $\\hat m = m/(1-\\beta_1^t)$, $\\hat v = v/(1-\\beta_2^t)$ **undoes the zero-start underestimate**, fades as t grows — asked verbatim in 2 papers." },
+        { "k": "trap", "txt": "**Adaptive = per-parameter ÷ √(squared-gradient history)**. Momentum/NAG and lr-decay schedules are NEVER adaptive — 'NAG with step decay' is the planted card." },
+        { "k": "anchor", "txt": "AdaDelta: lr-free, update carries w's units, still adaptive. **NAdam = Nesterov look-ahead inside Adam**. J26 matching: Adam takes TWO properties." }
+      ]
+    },
+    {
+      "h": "Bias, variance & reading curves",
+      "items": [
+        { "k": "formula", "txt": "Bias = mean($\\hat f$) − truth, **signs cancel** — J26: 1.1/0.9/1.0 vs y=1 → bias **0**." },
+        { "k": "formula", "txt": "Var = $\\sum(\\hat f-\\bar f)^2/n$ — **÷n never n−1, y never enters**. J25 = **0.67** (n−1 gives 1.00, out of band); J26 = **0.0067**, 4 decimals demanded." },
+        { "k": "trap", "txt": "Bias ordering = **flexibility reversed**: S24 key **A > C > B**; the unflipped B > C > A is the VARIANCE ordering, planted every time." },
+        { "k": "anchor", "txt": "**Rising training loss = learning rate too high** — no bias–variance mix explains it (M25 anchor: M₂→A kills half the options)." },
+        { "k": "recipe", "txt": "Pick λ at the **validation-loss minimum** (S25: λ = 0.1). Tied autoencoder $W_2=W_1^T$ stores half: n₁/n₂ = **2**." }
+      ]
+    },
+    {
+      "h": "Regularization: L2, noise, dropout",
+      "items": [
+        { "k": "convention", "txt": "L2 adds $(\\lambda/2)\\sum w^2$ — **weights only, never biases**; one SGD step = $(1-\\eta\\lambda)w - \\eta\\nabla L$ = weight decay." },
+        { "k": "anchor", "txt": "Quadratic bowls shrink by $\\frac{2}{2+\\lambda}$: M25 λ = **2** (dropping the ½ gives λ=1). **No λ>0 ever grows ‖w‖** — one-way street." },
+        { "k": "recipe", "txt": "Soft-target CE: **every class pays**, $-\\sum y_i \\ln \\hat y_i$, natural log. M25 = **0.69** (one-hot 0.51, swapped 1.54, log₁₀ 0.30)." },
+        { "k": "trap", "txt": "Dropout at test: keep all units, **×(1−p)**. S25: [2.5, 0] → ×0.5 → σ(1.25) = **0.777**; σ(2.5) = 0.92 is the forgot-scaling plant." },
+        { "k": "anchor", "txt": "Dropout = **fresh mask every iteration**, per-layer p allowed; sparse WEIGHTS is L1's signature, never dropout's." },
+        { "k": "anchor", "txt": "J26 chain: forward CE **0.35** (ln!), penalty (0.05/2)·8 = 0.20 → **0.55**; biases inside ‖w‖² give the planted 0.62." }
+      ]
+    },
+    {
+      "h": "Conv layer: shapes & parameters",
+      "items": [
+        { "k": "formula", "txt": "Output size $(W-F+2P)/S+1$; depth out = filter count K. Pool 2×2 s2: **W,H halve, depth survives, volume ÷4**." },
+        { "k": "formula", "txt": "Params = $k \\cdot k \\cdot C_{in} \\cdot C_{out}$ — **stride, padding, image size never enter** (J26 difference = **0**; M25 'remains the same')." },
+        { "k": "trap", "txt": "S24 FC-vs-conv difference = **564, weights only** (600−36); adding biases gives 563 and loses the mark. Read what the stem grants." },
+        { "k": "trap", "txt": "ConvLayer2's $C_{in}$ = **32 from the pool, never the image's 3**: 5·5·32·64 = **51,200** (4800 is the RGB slip); skip-the-pool plants 861,184 vs true **200,704**." },
+        { "k": "anchor", "txt": "Pooling params = **0** always, whatever F/S/P — two sittings pay a full mark for typing one 0." }
+      ]
+    },
+    {
+      "h": "CNN by hand: slide, squash, pool",
+      "items": [
+        { "k": "convention", "txt": "DL convolution = cross-correlation: **kernel never flipped** — J25 key $[[-1,1],[2,5]]$; flipping matches NO printed option." },
+        { "k": "trap", "txt": "'**Input to the pooling layer**' = the post-ReLU map: S25 key $[[3,0],[5,1]]$; pre-ReLU $[[3,-1],[5,1]]$ is the planted option." },
+        { "k": "anchor", "txt": "Avg-pool divides by **window size 4** (never kernel area 9); ReLU zeros stay in: J25 7/4 = **1.75**, S25 9/4 = **2.25** (dropping the 0 gives 3.00)." },
+        { "k": "recipe", "txt": "Backward: max-pool blames only the **argmax**; avg-pool hands ¼ each; a shared kernel weight **sums every window** — J25 **−0.126** (one window only → −0.032)." }
+      ]
+    },
+    {
+      "h": "1×1, Inception & ResNet",
+      "items": [
+        { "k": "anchor", "txt": "1×1 conv keeps W×H, **depth out = K**: J25 volume **100,352**, params 1·1·256·128 = **32,768** (×784 counts FLOPs, not weights)." },
+        { "k": "trap", "txt": "Inner conv's $C_{in}$ = **previous filter count, not module depth**: S25 total **163,328**; using 192 throughout plants 221,184/153,600." },
+        { "k": "trap", "txt": "Serial bottleneck vs parallel Inception, same parts: J26 **40,960 vs 151,552**. Read the wiring — **does the 1×1 FEED the 3×3?**" },
+        { "k": "anchor", "txt": "Pool branch passes **full depth** (256/192) with 0 params; 'same' padding P=(F−1)/2 keeps 28×28 so concat can stack." },
+        { "k": "anchor", "txt": "ResNet: $y = F(x) + x$, **elementwise addition** (concatenation = DenseNet's move); gradient $\\partial F/\\partial x + I$ — the +I highway." }
+      ]
+    },
+    {
+      "h": "Convention flips — read the stem first",
+      "items": [
+        { "k": "convention", "txt": "½ in the squared loss: M25/J26 print it; **S25 prints none → answer 4.00, not 2.00** (its own explanation warns)." },
+        { "k": "convention", "txt": "Biases in or out of counts: S24 keys **564 = weights-only** (563 with biases); most CNN stems say 'no bias' — check the one that doesn't." },
+        { "k": "convention", "txt": "**This course keys ReLU as PRONE to vanishing gradient** — keep it ticked in the MSQ; folklore says drop it." },
+        { "k": "convention", "txt": "Raw EWMA vs bias-corrected: a stem wanting raw $v_t$ **never divides by 1−βᵗ** — raw **1.075**, corrected 3.97 is right Adam maths, wrong answer." },
+        { "k": "convention", "txt": "Variance **÷n, never n−1** (0.67 not 1.00; 0.0067 not 0.0100) — and the true labels y are pure bait." },
+        { "k": "convention", "txt": "'Input to pooling' = **post-ReLU**, always; and the kernel is **never flipped** — cross-correlation is the graded convention." },
+        { "k": "convention", "txt": "Dropout at test time **scales every activation by keep-prob (1−p)**: 0.777, never σ(2.5) = 0.92." },
+        { "k": "convention", "txt": "L2 penalty sums **weights only**: 0.549 ≈ 0.55; including biases hands in the planted 0.62." }
+      ]
+    }
+  ]
+}

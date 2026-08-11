@@ -1,0 +1,323 @@
+{
+  "id": "me-et-signalling-moral-hazard",
+  "title": "The signal must hurt",
+  "sub": "pooling · warranty signal · match or not · credibility test · moral hazard",
+  "marks": "18 marks summed · asked in 4 of 5 papers",
+  "glyph": "🛡️",
+  "appearances": 18,
+  "terms": ["asymmetric information", "pooling price", "signal", "separating", "adverse selection", "moral hazard"],
+  "gloss": {
+    "asymmetric information": ["ASYMMETRIC INFORMATION — one side of a deal knows more than the other", "The seller knows the quality; the buyer can only guess — the root of this whole chapter."],
+    "pooling price": ["POOLING PRICE — what uninformed buyers pay: the average value across the types", "50-50 between a \\$9000 car and a \\$6000 car → \\$7500 for either. Great for lemons, terrible for gems."],
+    "signal": ["SIGNAL — a costly action that proves your type", "It works only if the low type finds copying it MORE expensive than the price gain — differential cost is the whole trick."],
+    "separating": ["SEPARATING — the outcome where the signal splits the types apart", "Buyers price each seller correctly: the signaller gets the informed high price, the other the informed low price."],
+    "adverse selection": ["ADVERSE SELECTION — a hidden TYPE problem, BEFORE the contract", "Who shows up to trade? The lemons, the high-risk — fog about WHAT you are buying."],
+    "moral hazard": ["MORAL HAZARD — a hidden ACTION problem, AFTER the contract", "Once insured or hired, the agent's interests pull away from the principal's — and the action can't be watched."],
+    "principal": ["PRINCIPAL — the party who bears the outcome of someone else's action", "The insurer, the owner, the lender: writes the contract, cannot watch the action."],
+    "agent": ["AGENT — the party who acts after the contract is signed", "The driver, the manager, the borrower: acts in self-interest where the principal can't see."]
+  },
+  "scenarios": {
+    "CARS": "Two used-car dealers side by side. **Hamid's Cars** sells high quality: cost **\\$7000** per car; informed buyers would pay **\\$9000**. **Latif's Motors** sells low quality: cost **\\$4000**; informed buyers would pay **\\$6000**. Uninformed buyers assume 50-50 and pay the [[pooling price]] **\\$7500** for any car. A **Y-year warranty** costs Hamid **\\$500Y** per car but costs Latif **\\$1000Y**. Hamid offers a **one-year** warranty on all his cars. (Data restated from the paper.)",
+    "DOSA": "Fresh numbers, one thread: **Meena's** stall sells great dosas — cost **₹50** a plate; locals who know would pay **₹90**. **Raju's** plates: cost **₹20**, worth **₹46** to an informed local. Tourists can't tell the stalls apart — they assume 50-50. A **money-back guarantee lasting D days** costs Meena **₹5·D** a plate but costs Raju **₹10·D** (his plates come back more often)."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: two strangers each sell you the same used phone model at the same price. One says 'return it any time this month for a full refund'. Whose phone do you trust more?",
+      "opts": ["the one with the money-back promise", "no difference — talk is talk"],
+      "ans": 0,
+      "expl": "The promise isn't talk — it's expensive to make when your phone is junk, and cheap when it's genuinely good. An offer that hurts a faker more than an honest seller carries real information. This chapter prices that idea across 18 exam marks: when a warranty proves quality, when it gets copied and dies, and what happens to promises AFTER a contract is signed."
+    },
+    {
+      "t": "story",
+      "title": "The fog price",
+      "text": "Hamid's cars are gems: cost \\$7000, worth \\$9000 to a buyer who KNOWS. Latif's are lemons: cost \\$4000, worth \\$6000. But buyers can't see quality — [[asymmetric information]] — so they price the fog: 50-50 odds, pay the average \\$7500 for either car. That is the [[pooling price]]: the lemon sells dear, the gem sells cheap.\n\nThe gem-seller wants to PROVE his type. Words are free — anyone can shout 'top quality'. Proof must be a [[signal]]: an action that costs real money, and costs the lemon-seller MORE. Hamid's warranty costs him \\$500 a year; Latif's breakdown-prone cars make the same promise cost \\$1000 a year.\n\nFirst, feel the fog on fresh numbers."
+    },
+    {
+      "t": "worked",
+      "h": "Price the fog",
+      "scenario": "DOSA",
+      "intro": "Tourists know only the 50-50 odds. Predict what the fog does to each stall.",
+      "steps": [
+        {
+          "prompt": "Tourists price the fog: ½(90) + ½(46) = —",
+          "opts": ["₹68", "₹90"],
+          "ans": 0,
+          "reveal": "The pooling price averages the two informed values — every plate, gem or lemon, sells at 68."
+        },
+        {
+          "prompt": "Who loves the fog? Raju pockets 68 − 20 = 48 per plate; informed, he'd earn only —",
+          "opts": ["46 − 20 = 26", "90 − 20 = 70"],
+          "ans": 0,
+          "reveal": "The fog nearly doubles Raju's margin — lemons adore pooling."
+        },
+        {
+          "prompt": "Meena earns 68 − 50 = 18 in the fog, but 90 − 50 = 40 if buyers knew. She wants —",
+          "opts": ["to prove her type — if proof exists", "the fog to stay"],
+          "ans": 0,
+          "reveal": "The gem pays for the fog. That is why the SIGNAL is always the high type's idea, never the lemon's."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "Meena wants proof that Raju can't copy. **Tap every action that works as a signal.**",
+      "items": [
+        { "txt": "🛡️ a long money-back guarantee (returned plates cost the seller)", "ok": true },
+        { "txt": "📣 a bigger 'BEST QUALITY' banner — same price for any stall", "ok": false },
+        { "txt": "🎓 a hygiene certificate that takes real kitchen upgrades to earn", "ok": true },
+        { "txt": "💬 a heartfelt promise to every customer", "ok": false },
+        { "txt": "💸 simply charging a higher price", "ok": false }
+      ],
+      "expl": "A [[signal]] separates only when imitating it hurts the low type more: returns and upgrade audits are cheap for good kitchens, ruinous for bad ones. Banners, promises and price tags cost both stalls the same — any lemon can copy them, so buyers learn nothing. Differential cost is the whole trick."
+    },
+    {
+      "t": "story",
+      "title": "Call and answer",
+      "text": "A [[signal]] is a move in a game, not a decree. Hamid offers the warranty; Latif answers — match it, or stay out. Four cells of profits, two for each dealer, under match and no-match.\n\nRead the answer first. Latif matches if copying pays: the pooled price minus his car-plus-warranty cost, against the honest \\$6000 minus \\$4000. Whichever number is bigger wins — sentiment plays no part.\n\nThen judge Hamid's move KNOWING the answer. And his yardstick is never zero: it is the \\$500 he'd earn doing NOTHING (pooled \\$7500 minus \\$7000). A warranty that lands him below that baseline is a bad idea, whatever it promised on paper.\n\nWatch a cheap guarantee die exactly this way — then price the exam's four cells."
+    },
+    {
+      "t": "worked",
+      "h": "The cheap guarantee",
+      "scenario": "DOSA",
+      "intro": "Meena tries a **2-day** guarantee: costs her ₹10 a plate, would cost Raju ₹20. Predict the game.",
+      "steps": [
+        {
+          "prompt": "If Raju stays out, tourists learn his type. His profit = 46 − 20 = —",
+          "opts": ["26", "48"],
+          "ans": 0,
+          "reveal": "No guarantee = revealed lemon: he sells at the informed ₹46, not the pooled 68."
+        },
+        {
+          "prompt": "If Raju copies (his cost ₹20), the fog returns at 68: profit = 68 − 20 − 20 = —",
+          "opts": ["28", "48"],
+          "ans": 0,
+          "reveal": "28 beats 26 — Raju copies. A guarantee this cheap is an invitation, not a wall."
+        },
+        {
+          "prompt": "Fog restored. Meena's profit = 68 − 50 − 10 = —",
+          "opts": ["8", "30"],
+          "ans": 0,
+          "reveal": "The 30 she dreamed of needed separation; matched, she keeps 8."
+        },
+        {
+          "prompt": "Doing nothing would earn her 68 − 50 = 18. The 2-day guarantee is —",
+          "opts": ["a bad idea — 8 < 18", "still worth it — proof matters"],
+          "ans": 0,
+          "reveal": "Judge a signal at the cell the game actually reaches, against the do-nothing baseline."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "scenario": "DOSA",
+      "hint": "The 2-day game, all four cells. **Fill the missing profits.**",
+      "cols": ["Raju's answer", "Meena's profit (₹)", "Raju's profit (₹)"],
+      "rows": [
+        ["stays out", "30", { "ans": 26 }],
+        ["copies", { "ans": 8 }, { "ans": 28 }]
+      ],
+      "bank": ["26", "8", "28", "18"],
+      "expl": "Stay-out row: Meena separates (90 − 50 − 10 = 30) and Raju sells honest (46 − 20 = 26). Copy row: fog at 68 → Meena 8, Raju 28. Raju reads HIS column: 28 > 26, so the game lands in the copy row — Meena's 30 was never really on the table."
+    },
+    {
+      "t": "contrast",
+      "hint": "Raju is deciding whether to copy the guarantee. **Tap the comparison that decides it.**",
+      "a": { "txt": "his copy profit vs his stay-out profit (28 vs 26)", "ok": true },
+      "b": { "txt": "his profit vs Meena's profit (28 vs 8)", "ok": false },
+      "expl": "Each player compares his OWN two options — Raju never cares that Meena suffers, only that copying beats staying out by 2. Beating the rival is not the test; beating your own alternative is. The exam's Yes/No questions are exactly this comparison."
+    },
+    {
+      "t": "compare",
+      "q": "The 2-day guarantee gets copied. Meena's two strategies, compared:",
+      "a": "profit offering the guarantee (once Raju copies)",
+      "b": "profit doing nothing at all",
+      "ans": "<",
+      "expl": "8 < 18: the guarantee burns ₹10 a plate and buys no price rise once copied. The do-nothing baseline — never zero — is the yardstick every signal must beat."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q281", "managerial-economics-end-term-2025-may-an-q307"],
+      "scenario": "CARS",
+      "q": "What is Latif's profit (per car, in \\$) if he does **not** offer a one-year warranty?",
+      "ans": 2000,
+      "unit": "\\$",
+      "hints": ["No warranty on Latif's lot = revealed low quality — which price applies now?"],
+      "expl": "Hamid's unmatched warranty separates the market, so buyers pay Latif's cars their informed value \\$6000: profit = 6000 − 4000 = **2000**. **3500** (= 7500 − 4000) is the trap — it uses the pooled price the warranty just destroyed. Staying out also means no warranty bill."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q282", "managerial-economics-end-term-2025-may-an-q308"],
+      "scenario": "CARS",
+      "q": "What is Latif's profit (per car, in \\$) if he **offers** a one-year warranty?",
+      "ans": 2500,
+      "unit": "\\$",
+      "hints": ["Matching restores the fog — and Latif's warranty rate is his own, not Hamid's."],
+      "expl": "Both lots warranted → buyers pool again at \\$7500; Latif's cost = 4000 + 1000×1 = 5000, so profit = 7500 − 5000 = **2500**. **3000** charges Latif Hamid's \\$500 rate — his lemons cost \\$1000 a year to warrant; **3500** forgets the warranty bill entirely."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q283", "managerial-economics-end-term-2025-may-an-q309"],
+      "scenario": "CARS",
+      "q": "What is Hamid's profit (per car, in \\$) if Latif does **not** offer a one-year warranty?",
+      "ans": 1500,
+      "unit": "\\$",
+      "hints": ["Separation pays the informed \\$9000 — but the signal itself has a price."],
+      "expl": "Separation: buyers pay \\$9000; Hamid's cost = 7000 + 500 = 7500, so profit = **1500**. **2000** forgets the \\$500 the warranty itself costs him. This is the cell Hamid HOPES for — the next parts ask whether the game ever reaches it."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q284", "managerial-economics-end-term-2025-may-an-q310"],
+      "scenario": "CARS",
+      "q": "What is Hamid's profit (per car, in \\$) if Latif **offers** a one-year warranty too?",
+      "ans": 0,
+      "unit": "\\$",
+      "hints": ["Matched warranties say nothing — the pool is back, the bill remains."],
+      "expl": "Pooling returns at \\$7500 against Hamid's cost 7000 + 500 = 7500: profit = **0** — he paid for a signal that now says nothing. **1500** is the separating dream cell; **500** forgets he is still paying for the warranty. Matched, this is the worst of his three worlds."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q285", "managerial-economics-end-term-2025-may-an-q311"],
+      "scenario": "CARS",
+      "q": "Will Latif match Hamid's one-year warranty?",
+      "opts": ["Yes", "No"],
+      "ans": 0,
+      "hints": ["Latif's own two cells: 2500 against 2000."],
+      "expl": "Match pays 2500, staying out pays 2000 — **Yes**, he copies. The mechanism: imitation costs him \\$1000 but the pooled price sits \\$1500 above his honest \\$6000, so copying nets +\\$500. A signal this cheap cannot separate the types."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q286", "managerial-economics-end-term-2025-may-an-q312"],
+      "scenario": "CARS",
+      "q": "Is it a good idea for Hamid to offer a one-year warranty?",
+      "opts": ["Yes", "No"],
+      "ans": 1,
+      "hints": ["First anticipate Latif's answer, then compare with doing nothing at all."],
+      "expl": "Anticipate the reply: Latif matches, so Hamid lands in the 0-profit cell — below the **\\$500** he earns doing nothing (7500 − 7000). **Yes** tempts by pricing the 1500 separating cell, but that branch is never reached once Latif answers. Judge the move at the cell the game reaches, against the do-nothing baseline.",
+      "why": {
+        "q": "Why is the yardstick \\$500 and not \\$0?",
+        "opts": [
+          "doing nothing already earns 500 in the pool — the warranty must beat that",
+          "profits below zero are impossible"
+        ],
+        "ans": 0,
+        "txt": "Exactly — the baseline is his best alternative (no warranty, pooled 7500 − 7000 = 500), never zero."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Stretch the signal",
+      "text": "The one-year warranty died because copying was cheap: \\$1000 bought Latif a \\$1500 price jump. So stretch it. Every extra year costs Hamid \\$500 but costs Latif \\$1000 — the gap between the types WIDENS with length, and somewhere the copy stops paying.\n\nA credible [[signal]] must pass TWO tests, in order: (1) the low type is deterred — matching would LOWER his profit; (2) the high type still gains — the [[separating]] profit beats his do-nothing baseline. Deterrence without profit is pointless; profit without deterrence is fantasy.\n\nStretch Meena's guarantee first, then test the exam's two-year warranty."
+    },
+    {
+      "t": "worked",
+      "h": "The 3-day guarantee",
+      "scenario": "DOSA",
+      "intro": "Stretch Meena's guarantee to **3 days**: her cost ₹15 a plate, Raju's ₹30. Re-run the game.",
+      "steps": [
+        {
+          "prompt": "Raju copying now earns 68 − 20 − 30 = 18. Against staying out (26), he —",
+          "opts": ["stays out — 18 < 26", "copies — the fog is always worth it"],
+          "ans": 0,
+          "reveal": "The stretch flipped his answer: imitation now costs more than the price jump is worth."
+        },
+        {
+          "prompt": "Separation holds, so Meena sells at the informed ₹90: profit = 90 − 50 − 15 = —",
+          "opts": ["25", "40"],
+          "ans": 0,
+          "reveal": "25 — proof is not free, but the informed price more than covers it."
+        },
+        {
+          "prompt": "Final test — her 25 against the do-nothing 18:",
+          "opts": ["credible signal — both tests pass", "bad idea — proof always burns money"],
+          "ans": 0,
+          "reveal": "Copier deterred AND baseline beaten: the 3-day guarantee is a credible signal."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "**Sort each statement: required for a credible signal, or not?**",
+      "buckets": ["required", "not required"],
+      "mode": "tap",
+      "items": [
+        { "txt": "copying the signal would LOWER the low type's profit", "k": 0 },
+        { "txt": "offering it beats the signaller's do-nothing profit", "k": 0 },
+        { "txt": "the signal costs the high type nothing", "k": 1 },
+        { "txt": "a government stamp certifies the signal", "k": 1 },
+        { "txt": "both sellers end up offering it", "k": 1 }
+      ],
+      "expl": "Two tests, both about profits: the imitator must lose by copying, and the signaller must beat his baseline. The signal may well cost the high type real money (Hamid pays \\$500 a year) — it just has to cost the LOW type more; and if both sellers offer it, it has already failed. No certifier needed: the price tag does the certifying."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q287", "managerial-economics-end-term-2025-may-an-q313"],
+      "scenario": "CARS",
+      "q": "What if Hamid offers a **two-year** warranty? Will this generate a credible signal of quality?",
+      "opts": ["Yes", "No"],
+      "ans": 0,
+      "hints": ["Run both tests: Latif's copy cell at Y = 2, then Hamid against his 500 baseline."],
+      "expl": "Test 1: copying now costs Latif 1000×2 = 2000, so his match cell is 7500 − (4000 + 2000) = 1500 < 2000 from staying out — deterred. Test 2: Hamid separates at 9000 − (7000 + 1000) = 1000 > his 500 do-nothing baseline — worth offering. Both tests pass → **Yes**, a credible signal. Checking 1000 > 0 instead of 1000 > 500 happens to give the same key — but the baseline is the do-nothing 500, and that is the logic the 'good idea?' twin grades."
+    },
+    {
+      "t": "story",
+      "title": "After the ink dries",
+      "text": "Everything so far was fog BEFORE a deal: hidden TYPE. Who is this seller? That problem is [[adverse selection]] — lemons crowd used-car lots, the high-risk crowd insurance pools.\n\nThe exam's last mark lives on the other side of the signature: hidden ACTION. Once the contract is signed, one party — the [[agent]] — acts where the other — the [[principal]] — cannot see: the fully insured driver parks anywhere; the salaried manager coasts. That is [[moral hazard]], and it occurs when the contract lets the agent's and principal's interests DIVERGE.\n\nRead the exam options with that word. 'Converge' and 'maximize the principal's utility' describe the CURE — deductibles, bonuses and profit shares realign interests. Four sittings ask this stem; two append a fourth option about achieved efficiency — also the cure's fantasy, not the problem."
+    },
+    {
+      "t": "classify",
+      "hint": "Fog BEFORE the deal, or misbehaviour AFTER it? **Sort each mess.**",
+      "buckets": ["adverse selection — hidden type, before", "moral hazard — hidden action, after"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🚗 freshly insured, he starts parking on the road", "k": 1 },
+        { "txt": "🏥 mostly the already-sick sign up for the health plan", "k": 0 },
+        { "txt": "🛋️ the salaried manager coasts once hired", "k": 1 },
+        { "txt": "🍋 the used-car market fills up with lemons", "k": 0 },
+        { "txt": "🧾 a fully reimbursed hospital orders extra tests", "k": 1 }
+      ],
+      "expl": "The clock is the test: [[adverse selection]] is about WHO walks in before the ink dries — types you can't see; [[moral hazard]] is what they DO after — actions you can't watch. The warranty fought the first problem; the exam's final mark names the second."
+    },
+    {
+      "t": "contrast",
+      "hint": "One phrase states the moral-hazard PROBLEM; the other states its CURE. **Tap the problem.**",
+      "a": { "txt": "the contract lets the [[agent]]'s interests pull away from the [[principal]]'s", "ok": true },
+      "b": { "txt": "the contract ties the agent's bonus to the principal's profit", "ok": false },
+      "expl": "Diverging interests plus an unwatchable action — that is the problem. Bonuses, deductibles and profit shares are the realignment that CURES it. The exam's wrong options ('converge', 'maximize the principal's utility') all live on the cure side — read every option for the direction of interests."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q303", "managerial-economics-end-term-2025-may-an-q344"],
+      "q": "Moral hazard occurs when contracts are written in such a way that —",
+      "opts": [
+        "the interests of agent and principal converge",
+        "the interests of agent and principal diverge",
+        "agents will wish to maximize the principal's utility"
+      ],
+      "ans": 1,
+      "expl": "**Diverge** — [[moral hazard]] needs misaligned interests plus an action the [[principal]] cannot observe: the insured driver, the coasting manager. 'Converge' and 'maximize the principal's utility' both describe a well-designed, incentive-aligned contract — the cure, not the disease. Asked word-for-word in both 2025 AN sittings."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 1 mark", "2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q351", "managerial-economics-end-term-2026-jan-fn-q37"],
+      "q": "Moral hazard occurs when contracts are written in such a way that —",
+      "opts": [
+        "the interests of agent and principal converge",
+        "the interests of agent and principal diverge",
+        "agents will wish to maximize the principal's utility",
+        "production and risk-bearing efficiency are achieved"
+      ],
+      "ans": 1,
+      "expl": "Same stem, same key — **diverge**. The FN sittings append a fourth option, and it is also cure-side: achieving BOTH production and risk-bearing efficiency is the first-best that [[moral hazard]] makes impossible, because giving the [[agent]] incentives means loading risk onto him. If interests converged or the first-best held, there would be no problem left to name. Judge every option with one question: problem, or cure?"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "dl-q1-boss",
+  "title": "Quiz-1 boss run",
+  "sub": "MP quantifiers · PLA trace · the ½ flip · 2ⁿ width · param count · ŷ−y shortcut · decay off-by-one · momentum stall",
+  "marks": "the 8 signature traps of 5 papers",
+  "glyph": "🏆",
+  "appearances": 8,
+  "terms": [],
+  "gloss": {
+    "Boolean function": ["BOOLEAN FUNCTION — f: {0,1}ⁿ → {0,1}", "A truth table: every row of n bits gets an output bit."],
+    "perceptron": ["PERCEPTRON — outputs 1 if w·x + b ≥ 0, else 0", "A hard yes/no switch: it fires or it stays silent, nothing in between."],
+    "sigmoid": ["SIGMOID σ — the 0-to-1 squasher", "σ(z) = 1/(1+e⁻ᶻ): any number becomes something strictly between 0 and 1; σ(0) = 0.5."],
+    "softmax": ["SOFTMAX — scores → probabilities", "Exponentiate each output score and divide by their total: positive numbers that sum to 1."],
+    "cross-entropy": ["CROSS-ENTROPY LOSS — −log(probability of the true class)", "Zero when the net is 100% sure and right; explodes as confidence in the truth drops."],
+    "logit": ["LOGIT (pre-activation a) — the raw score", "The weighted sum a neuron computes BEFORE the squashing function (sigmoid or softmax) is applied."],
+    "vanilla GD": ["VANILLA (BATCH) GRADIENT DESCENT — gradient over ALL N points, then ONE update", "Reads the entire dataset, then moves once. Exactly 1 update per epoch, always."],
+    "learning rate": ["LEARNING RATE (η) — the fixed step-size knob in w ← w − η∇", "How big a stride each step takes. Too small = crawl, too big = overshoot."],
+    "momentum GD": ["MOMENTUM GRADIENT DESCENT — GD plus a velocity that remembers past gradients", "The ball gets memory: each step follows a blend of today's slope and where it was already heading."]
+  },
+  "scenarios": {
+    "M26PLA": "2026-May setup: w = (**2**, **−1**), b = **0**. Predict +1 if wᵀx + b ≥ 0, else −1. On a misclassified (xᵢ, yᵢ) with yᵢ ∈ {−1, +1}: w ← w + yᵢxᵢ and b ← b + yᵢ. Points processed once, in order: A(**3**, **1**) y = +1 · B(**2**, **0**) y = −1 · C(**1**, **2**) y = −1 · D(**4**, **4**) y = +1.",
+    "STALL": "Optimising a function of **two parameters** with [[momentum GD]]: $u_t = \\beta u_{t-1} + \\nabla w_t$, then $w_{t+1} = w_t - \\eta u_t$. Given **β = 0.8**, **η = 0.1**, and the history vector **$u_{t-1} = (1, -1)$**."
+  },
+  "slides": [
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q3"],
+      "q": "Consider the following two statements and select the correct option.\n\nStatement I: A single MP neuron can be used to represent all linearly separable Boolean functions.\n\nStatement II: Every linearly separable boolean function can be represented using at least one MP neuron.",
+      "opts": [
+        "Only Statement I is true",
+        "Only Statement II is true",
+        "Both the statements are true.",
+        "None of the statements are true."
+      ],
+      "ans": 1,
+      "expl": "Statement I already fell to copy-x₁: linearly separable, yet no single MP neuron reaches it — the tilt is welded. Statement II says 'at least one' neuron, i.e. a small NETWORK is allowed, and networks of MP gates (AND/OR/NOR) build every Boolean function. If you memorised the earlier true sentence, 'Both' is the trap — that sentence claimed a linear boundary for SOME functions; Statement I claims ALL."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q10"],
+      "scenario": "M26PLA",
+      "q": "Which statements are correct? (select all; options restated from the paper)",
+      "opts": [
+        "The first weight update occurs after processing point B",
+        "The second weight update occurs after processing point C",
+        "The final bias equals −1",
+        "The perceptron performs exactly two weight updates"
+      ],
+      "ans": [0, 3],
+      "expl": "A scores +5 (correct); B scores +4 with y = −1 → update #1, giving w = (0,−1), b = −1; C under the NEW parameters scores −3 → correct; D scores −5 with y = +1 → update #2, w = (4,3), b back to 0. 'Second update at C' is the stale-weights phantom — with the old w, C scores 0 and looks wrong. Final b = −1 + 1 = 0: the two updates carry opposite labels and cancel. Partial marking: every stray tick costs."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q7"],
+      "q": "A content-engagement model uses $\\hat{y} = \\sigma(w^Tx + b)$ with squared-error loss $L = (y-\\hat{y})^2$ — no ½ this time. For input x = (1, 1), true label y = 1, w initialised to (0, 0) and b = 0, compute the loss after ONE gradient-descent update of w and b with η = 1 (correct to two decimal places).",
+      "ans": 0.1,
+      "range": [0.08, 0.12],
+      "expl": "ŷ = σ(0) = 0.5; ∂L/∂z = −2(0.5) × 0.25 = −0.25, so w → (0.25, 0.25) and b → 0.25, giving new z = 0.75, new ŷ = σ(0.75) ≈ 0.68, and L = (1 − 0.68)² ≈ **0.10**. Keeping a ½ this paper never printed halves every step (w = b = 0.125, L ≈ 0.17) — the 2× flip in the flesh. Updating w but forgetting b is the other planted slip."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q41"],
+      "q": "Let f be a [[Boolean function]] with **10** inputs, represented exactly using a network of [[perceptron]]s with **one hidden layer** and one perceptron in the output layer. Let k be the **sufficient** number of perceptrons in the hidden layer to represent f exactly. Enter the value of k.",
+      "ans": "1024",
+      "expl": "One lookout per row: 2¹⁰ = 1024. Not 10 — that is the input count — and not a 2^(2¹⁰)-style monster, which counts the functions themselves. 'Sufficient' asks for the size that always works, even though many particular f need fewer."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q5"],
+      "q": "A regression network has input **x ∈ R¹⁰**, **2 hidden layers with 5 sigmoid neurons each**, and an output layer with **1 sigmoid neuron**. Enter the number of **parameters** in the network.",
+      "ans": 91,
+      "expl": "'Parameters', and nothing kills the biases — count both piles: (10×5 + 5) + (5×5 + 5) + (5×1 + 1) = 55 + 30 + 6 = **91**. Weights-only gives 80 — the convention trap pointing the opposite way from 2025-May's 350. The input layer contributes no biases of its own."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q17"],
+      "q": "A feedforward net sorts products into **10** categories from **50** features: hidden layer 1 (**64** [[sigmoid]] neurons), hidden layer 2 (**32** sigmoid neurons), [[softmax]] output, [[cross-entropy]] loss L = −log ŷ_l where l is the true class. On a training example the softmax gives the true class **ŷ_l = 0.99**. What is $\\partial \\mathcal{L}/\\partial a_{3,l}$, the gradient at the true class's [[logit]]? Enter the answer correct to two decimal places.",
+      "ans": -0.01,
+      "range": [-0.03, 0.01],
+      "expl": "ŷ_l − y_l = 0.99 − 1 = **−0.01** — negative and nearly zero is CORRECT: 99% sure and right leaves almost nothing to learn, and descent nudges the true logit gently up. +0.01 is the dropped-sign trap; 0.01 = −log 0.99 is the loss VALUE, not the gradient; −1.01 = −1/0.99 stopped at ∂L/∂ŷ before the softmax folded in. One subtraction, three marks — the 64/32 architecture is stage dressing."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q6"],
+      "eq": "$\\eta_t = 0.8\\exp(-0.2t)$",
+      "q": "A training set has **12** samples. [[vanilla GD]] updates the model parameters over **4** epochs. The [[learning rate]] follows the exponential decay above, where t starts from zero and increments only when the parameters are updated. Value of η at the end of training? (up to 3 decimal points: 0.12345 → 0.123)",
+      "ans": 0.439,
+      "range": [0.436, 0.442],
+      "expl": "Vanilla ⇒ 4 updates, indexed t = 0, 1, 2, 3, so the last uses η = 0.8e^{−0.6} = 0.4390… → **0.439**. **0.359** (t = 4) is the off-by-one — that η belongs to a 5th update that never happens. The **12** samples are bait for the SGD misread (48 updates)."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q253"],
+      "scenario": "STALL",
+      "q": "After **one iteration** of momentum GD it is observed that $w_{t+1} = w_t$ — the weights did not move. Find the gradient of the objective at time step t, $\\nabla w_t$.",
+      "opts": ["(−0.8, 0.8)", "(0.08, −0.08)", "(−0.08, 0.08)", "(1, −1)"],
+      "ans": 0,
+      "expl": "A zero step forces u_t = (0, 0), so ∇w_t = −βu_{t−1} = −0.8 × (1, −1) = **(−0.8, 0.8)**. (−0.08, 0.08) is the scale trap — multiplying by ηβ = 0.08, but η never enters the u-rule. (0.08, −0.08) botches sign AND scale. (1, −1) would give u_t = 1.8 × (1, −1), the biggest possible move — the opposite of a stall."
+    }
+  ]
+}

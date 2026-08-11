@@ -1,0 +1,297 @@
+{
+  "id": "me-et-externalities-public-goods",
+  "title": "When markets fail: the unpaid bill",
+  "sub": "positive/negative externality · MSC=MPC+MEC · free-riding · network goods",
+  "marks": "23 marks bank-wide · in all 5 papers",
+  "glyph": "🐝",
+  "appearances": 16,
+  "terms": ["externality", "marginal social benefit", "marginal social cost", "free-rider problem", "public good", "network good"],
+  "gloss": {
+    "externality": ["EXTERNALITY — a side-effect on someone who wasn't part of the deal", "An unpaid benefit (pollination, shade) or an uncharged harm (effluent). It never enters the decider's own arithmetic — that is the market failure."],
+    "marginal social benefit": ["MARGINAL SOCIAL BENEFIT (MSB) = private benefit + external benefit", "Everything ONE more unit does for society. With a positive externality, add the neighbour's unpaid gain on top of the owner's."],
+    "marginal social cost": ["MARGINAL SOCIAL COST (MSC) = MPC + MEC", "What one more unit truly costs society: the producer's own marginal cost plus the unpaid harm to third parties."],
+    "marginal external cost": ["MARGINAL EXTERNAL COST (MEC) — the harm one more unit dumps on outsiders", "Stacks onto the COST side: MSC = MPC + MEC. It never touches the demand curve."],
+    "free-rider problem": ["FREE-RIDER PROBLEM — everyone waits for someone else to pay", "When non-payers can't be excluded, nobody volunteers to pay; private revenue collapses and the good is under-provided."],
+    "public good": ["PUBLIC GOOD — non-rival AND non-excludable", "Your use doesn't reduce mine, and non-payers can't be kept out: lighthouse, national defence, a town fireworks show."],
+    "network good": ["NETWORK GOOD — its value RISES with each extra user", "A social feed or a shared file format: more users make it better FOR YOU. Different from a public good, where others merely don't subtract."]
+  },
+  "scenarios": {
+    "MANGO": "Teaching board — Arun plants mango trees: each tree earns him **₹24** of fruit; each also shades his neighbour's porch, worth **₹14** to her — and she pays him nothing. Planting cost rises: **MC = 3 + 7Q** (Q = trees).",
+    "BEES40": "The 2025-Jan beekeeper: each hive pollinates about one acre of the next-door apple orchard, saving its owner **\\$10 per acre** of artificial pollination — he pays the beekeeper nothing. Beekeeping cost **MC = 10 + 5Q** (Q = hives); each hive yields **\\$40** worth of honey.",
+    "BEES30": "The 2025-May-AN beekeeper — same orchard story, new honey price: pollination saves the orchard owner **\\$10 per acre** (unpaid), **MC = 10 + 5Q**, and each hive now yields **\\$30** worth of honey.",
+    "BEES50": "The 2025-May-FN beekeeper — same orchard story again: unpaid pollination worth **\\$10 per acre**, **MC = 10 + 5Q**, and each hive yields **\\$50** worth of honey.",
+    "DYE": "Teaching board — dye works on a river: demand **Qd = 660 − 10P**, supply **Qs = 100 + 10P** (Q in drums, P in ₹). Every drum's effluent costs downstream farms **MEC = 0.2·Q** — and nobody bills the dyers.",
+    "MILL": "The 2026-Jan paper market (AN ≡ FN, word-for-word): **QD = 160,000 − 2000P**, **QS = 40,000 + 2000P**, Q in 100-pound lots, P per lot. Mills dump effluent into the rivers unregulated; the damage is **MEC = 0.0006·QS**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: your neighbour's beehives pollinate your orchard for free. Left entirely to himself, will he keep too many hives, too few, or just right?",
+      "opts": [
+        "Just right — it's his business and his money",
+        "Too few — part of each hive's value lands on YOU, unpaid"
+      ],
+      "ans": 1,
+      "expl": "He plants until HIS gain equals his cost — the pollination you enjoy never enters his sum, so he stops early. Side-effects that miss the decider's arithmetic are this whole lesson: they make markets under-produce good things, over-produce harmful ones, and skip some goods entirely. Five papers, 23 marks, one idea."
+    },
+    {
+      "t": "story",
+      "title": "The unpaid benefit",
+      "text": "Markets price what gets PAID for. Arun's mango trees shade his neighbour free of charge; a beekeeper's hives pollinate the orchard next door free of charge. These unpaid side-effects are [[externality]] — value that never enters the decider's own arithmetic.\n\nWhen the side-effect is a BENEFIT, the decider stops too early: he expands until HIS marginal gain equals his marginal cost, ignoring yours. Society would count every gain first — [[marginal social benefit]] = private + external — and expand until THAT equals cost. Two sums, two answers, and the gap is the under-provision.\n\nThe exam runs one beekeeper across three sittings, changing only the honey price. Learn both sums on mango trees; then harvest all three papers."
+    },
+    {
+      "t": "worked",
+      "h": "Arun's mango trees",
+      "scenario": "MANGO",
+      "intro": "Run both sums on the same board: Arun's own choice, then society's.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Arun, alone with his fruit money, plants until —",
+          "opts": ["24 = 3 + 7Q → 21 = 7Q → Q = 3", "24 + 14 = 3 + 7Q — he counts the shade too"],
+          "ans": 0,
+          "reveal": "The private choice uses PRIVATE benefit only — the shade money never reaches Arun, so it never enters his sum."
+        },
+        {
+          "prompt": "Society counts every benefit. [[marginal social benefit]] = —",
+          "opts": ["24 + 14 = 38 — fruit plus shade", "14 alone — the neighbour's gain replaces his"],
+          "ans": 0,
+          "reveal": "External benefit ADDS on top of private benefit — never swapped in, never subtracted."
+        },
+        {
+          "prompt": "Efficient trees: 38 = 3 + 7Q → —",
+          "opts": ["35 = 7Q → Q = 5", "still Q = 3 — efficiency can't exceed his choice"],
+          "ans": 0,
+          "reveal": "Positive [[externality]] ⇒ the market plants TOO FEW (3 < 5). A ₹14-per-tree subsidy — or the neighbour simply paying — closes the gap."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "scenario": "MANGO",
+      "hint": "One line of the stem decides which sum you run. **Tap the ask that uses ONLY the ₹24.**",
+      "a": { "txt": "How many trees will Arun plant, left to himself?", "ok": true },
+      "b": { "txt": "What number of trees is socially efficient?", "ok": false },
+      "expl": "'Left to himself' / 'if we ignore the neighbour' = PRIVATE: 24 = 3 + 7Q → 3 trees. 'Socially efficient' = add the ₹14 first: 38 = 3 + 7Q → 5. The papers ask BOTH, back to back, and grade you on reading which line you're standing on."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q267"],
+      "scenario": "BEES40",
+      "q": "How many beehives will the beekeeper maintain if we ignore the apple orchard? ______",
+      "ans": 6,
+      "expl": "Honey only: 40 = 10 + 5Q → 30 = 5Q → **6** hives — the 6th breaks even, the 7th costs 45 for \\$40 of honey. 'Ignore the orchard' is the private line: the \\$10 pollination saving stays OUT of this sum; it belongs to the next part."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan AN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q266"],
+      "scenario": "BEES40",
+      "q": "What should be the socially efficient number of hives that the beekeeper should maintain? ______",
+      "ans": 8,
+      "expl": "Add the unpaid pollination: [[marginal social benefit]] = 40 + 10 = 50, so 50 = 10 + 5Q → **8** hives — two more than the private 6, the classic under-provision. Setting the \\$10 alone against MC, or subtracting it, misses the rule: external benefits ADD to the benefit side. Watch this beekeeper — he returns twice with a different honey price."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q333"],
+      "scenario": "BEES30",
+      "q": "How many beehives will the beekeeper maintain if we ignore the apple orchard? ______",
+      "ans": 4,
+      "speed": true,
+      "expl": "Honey is \\$30 now: 30 = 10 + 5Q → **4** hives. Same bees, new price — carrying January's numbers across sittings is the burn; read the honey value FIRST, then run the same one-line sum."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q332"],
+      "scenario": "BEES30",
+      "q": "What should be the socially efficient number of hives that the beekeeper should maintain? ______",
+      "ans": 6,
+      "speed": true,
+      "expl": "MSB = 30 + 10 = 40 → 40 = 10 + 5Q → **6**. Notice the rotation: this sitting's SOCIAL answer equals January's PRIVATE answer — yesterday's numbers migrate one seat over, which is exactly why memorising answers instead of the sum fails here."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q325"],
+      "scenario": "BEES50",
+      "q": "How many beehives will the beekeeper maintain if we ignore the apple orchard? ______",
+      "ans": 8,
+      "speed": true,
+      "expl": "50 = 10 + 5Q → **8** hives — which was January's SOCIAL answer; the rotation strikes again. The \\$10 saving is still ignored on the private line; 40 and 50 are dollar figures, not hive counts."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q324"],
+      "scenario": "BEES50",
+      "q": "What should be the socially efficient number of hives that the beekeeper should maintain? ______",
+      "ans": 10,
+      "speed": true,
+      "expl": "MSB = 50 + 10 = 60 → 60 = 10 + 5Q → **10** hives. 12 double-counts the externality; 6 subtracts it — the \\$10 adds to the benefit side exactly once. Full trio: 6/8, 4/6, 8/10 — one recipe, three honey prices, private always two hives short."
+    },
+    {
+      "t": "story",
+      "title": "The unpaid harm",
+      "text": "Flip the sign. A dye works profits from every drum, but the effluent poisons farms downstream — an uncharged HARM. Counting only private cost, the market now stops too LATE: it over-produces.\n\nEfficiency does the honest accounting. Invert demand and supply into price form, stack the harm onto the COST side — [[marginal social cost]] = MPC + [[marginal external cost]] — and intersect with demand. Quantity falls, and the price consumers should face RISES; read it off the demand curve at the new quantity, never off the cost curves' equations alone.\n\nThe 2026 twin (both sessions, word-for-word) pays six marks a session for this: two unregulated numbers, then two efficient ones.",
+      "graph": {
+        "nodes": [
+          { "id": "D0", "x": 0, "y": 0, "h": "demand" },
+          { "id": "D1", "x": 4, "y": 4 },
+          { "id": "C0", "x": 0, "y": 4, "h": "both cost curves start" },
+          { "id": "MPC", "x": 4, "y": 0, "h": "private cost" },
+          { "id": "MSC", "x": 2.5, "y": 0, "h": "cost + harm" },
+          { "id": "M", "x": 2, "y": 2, "h": "market stops here" },
+          { "id": "S", "x": 1.54, "y": 1.54, "h": "society would stop here" }
+        ],
+        "edges": ["D0-D1", "C0-MPC", "C0-MSC"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Dye on the river",
+      "scenario": "DYE",
+      "intro": "Two answers live on this one board: what the market does, and what society wants.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Nobody regulates. The market settles where —",
+          "opts": ["660 − 10P = 100 + 10P → P = 28, Q = 380", "demand meets MPC + MEC — markets count all costs"],
+          "ans": 0,
+          "reveal": "Unregulated firms pay only their PRIVATE costs; the farmers' loss enters nobody's books. 560 = 20P → 28, and Q = 660 − 280 = 380."
+        },
+        {
+          "prompt": "For efficiency, flip both curves into price form first:",
+          "opts": ["P = 66 − 0.1Q and MPC = 0.1Q − 10", "P = 660 − 10Q and MPC = 100 + 10Q"],
+          "ans": 0,
+          "reveal": "Q-form curves must be INVERTED before costs can stack: solve each for P."
+        },
+        {
+          "prompt": "Stack the harm: [[marginal social cost]] = —",
+          "opts": ["(0.1Q − 10) + 0.2Q = 0.3Q − 10", "add 0.2Q to DEMAND — buyers should feel it"],
+          "ans": 0,
+          "reveal": "[[marginal external cost]] is a COST: it piles onto the cost curve, never onto demand. Demand stays what buyers will pay."
+        },
+        {
+          "prompt": "MSB = MSC: 66 − 0.1Q = 0.3Q − 10 → 76 = 0.4Q → Q = 190. The efficient PRICE is —",
+          "opts": ["off demand: 66 − 0.1 × 190 = 47", "off MPC: 0.1 × 190 − 10 = 9"],
+          "ans": 0,
+          "reveal": "Consumers pay the demand height at the efficient Q; the MPC height (9) is what dyers would keep under the matching tax — not a price anyone quotes."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "scenario": "DYE",
+      "hint": "Society trims the river to Q = 190. **Tap the price consumers then face.**",
+      "a": { "txt": "💧 ₹47 — the demand height at 190", "ok": true },
+      "b": { "txt": "💧 ₹9 — the private-cost height at 190", "ok": false },
+      "expl": "Consumers pay what DEMAND says at the efficient quantity: 66 − 0.1 × 190 = 47. The 9 is what dyers would keep under the matching effluent tax — a real number with a different job. Efficient quantity falls, consumer price RISES; the mill's price blank grades exactly this read."
+    },
+    {
+      "t": "compare",
+      "scenario": "DYE",
+      "q": "On the dye-works river:",
+      "a": "the output the unregulated market chooses",
+      "b": "the output society would choose",
+      "ans": ">",
+      "expl": "380 versus 190 — an uncharged harm makes the market overshoot, the mirror image of Arun's under-planted trees (3 < 5). The paper-mill twin grades both numbers, market first, efficient second. If your 'efficient' quantity ever comes out BIGGER, the MEC landed on the wrong side."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q2", "managerial-economics-end-term-2026-jan-fn-q2"],
+      "scenario": "MILL",
+      "q": "Calculate the output of paper if it is produced under competitive conditions and no attempt is made to monitor or regulate the dumping of effluent. Q = ______",
+      "ans": 100000,
+      "expl": "Unregulated = private curves only, and since QD = QS = Q you can ADD the two equations to cancel P: 2Q = 200,000 → **Q = 100,000** lots. The [[marginal external cost]] never enters — that's the market failure, not a slip in your algebra; folding it in answers a LATER part. 160,000 and 40,000 are intercepts, not equilibria."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q3", "managerial-economics-end-term-2026-jan-fn-q3"],
+      "scenario": "MILL",
+      "q": "Calculate the price of paper if it is produced under competitive conditions and no attempt is made to monitor or regulate the dumping of effluent. P = ______",
+      "ans": 30,
+      "expl": "160,000 − 2000P = 40,000 + 2000P → 120,000 = 4000P → **P = 30**, and both curves read 100,000 there. The unregulated PRICE ignores the effluent entirely — nothing shifts, because nobody pays. At this output the unpaid damage is 0.0006 × 100,000 = 60 per lot, so society's true cost of the last lot is 90 while buyers pay 30 — hold that wedge for the next parts."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q5", "managerial-economics-end-term-2026-jan-fn-q5"],
+      "scenario": "MILL",
+      "q": "Determine the socially efficient quantity of the paper. Q = ______",
+      "ans": 62500,
+      "expl": "Invert: MSB is P = 80 − 0.0005Q, MPC = 0.0005Q − 20; stack the harm: [[marginal social cost]] = 0.0011Q − 20; set MSB = MSC: 100 = 0.0016Q → **Q = 62,500**. Down from 100,000 — the market over-produced by 37,500 lots because nobody billed the effluent. Equating demand to MPC alone just returns the market's 100,000."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q4", "managerial-economics-end-term-2026-jan-fn-q4"],
+      "scenario": "MILL",
+      "q": "Determine the socially efficient price of the paper. P = ______",
+      "ans": 48.75,
+      "range": [48.7, 48.8],
+      "expl": "Read it off DEMAND at the efficient quantity: P = 80 − 0.0005 × 62,500 = 80 − 31.25 = **48.75** (the key is a band, 48.7–48.8). Off MPC you'd get 11.25 — that's what mills keep under the matching 37.50-per-lot tax, not the consumer price; 30 is the unregulated market's number. Negative externality's signature: efficient quantity DOWN, efficient price UP."
+    },
+    {
+      "t": "story",
+      "title": "Goods the market skips",
+      "text": "Last stop: some goods the market barely supplies at all. A lighthouse beam is non-excludable — you get it whether you paid or not. So everyone waits for someone else to pay: the [[free-rider problem]]. Private sellers can't collect, revenue dies, and the [[public good]] is under-provided. THAT is why governments provide them — the tax power fixes the collection problem, not the construction.\n\nWeek 12 adds a different beast: the [[network good]]. A messaging app or a shared file format gets MORE valuable to you with every extra user.\n\nKeep the two apart: public good — others' use doesn't SUBTRACT from yours; network good — others' use ADDS to yours. Two one-markers close on exactly this line."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each good. Two tests: **can non-payers be kept out, and do extra users help YOU?**",
+      "buckets": ["public good", "network good", "ordinary private good"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🗼 a lighthouse beam", "k": 0 },
+        { "txt": "💬 a messaging app", "k": 1 },
+        { "txt": "🥤 a can of Pepsi", "k": 2 },
+        { "txt": "🎆 a town fireworks show", "k": 0 },
+        { "txt": "📊 a spreadsheet format everyone shares files in", "k": 1 },
+        { "txt": "🛋 a couch", "k": 2 }
+      ],
+      "expl": "Lighthouse and fireworks: non-payers can't be kept out → [[public good]]. The app and the shared format get better with every extra user → [[network good]]. Pepsi and the couch work identically with one user or a million. The real paper plants 'fireworks, lighthouse, swimming pool' as a NETWORK option — non-rival is not the same as value-adding."
+    },
+    {
+      "t": "contrast",
+      "hint": "Why do GOVERNMENTS build lighthouses? **Tap the real reason.**",
+      "a": { "txt": "governments build more efficiently than private firms", "ok": false },
+      "b": { "txt": "non-payers can't be kept out, so a private seller could never collect", "ok": true },
+      "expl": "Non-excludability → everyone free-rides → revenue can't cover cost → private UNDER-production; the state's tax power fixes the collecting, never the crafting. 'Governments are more efficient' is a planted option on the actual paper — the argument is about financing, not skill."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q349"],
+      "q": "Public goods are provided by the government because",
+      "opts": [
+        "Private firms do not take into account the impact of external costs.",
+        "Governments are more efficient than private firms at producing public goods.",
+        "People value national defence very highly.",
+        "Private firms will make an economic profit.",
+        "free-rider problems result in underproduction by private markets."
+      ],
+      "ans": 4,
+      "expl": "Non-excludable → free-riders → private markets under-produce: the [[free-rider problem]] line is the definition. 'External costs' is the paper-mill story — a different failure; 'more efficient' mistakes financing for production; high valuation and profitability describe chai and phones too. One definition, one mark."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q350"],
+      "q": "Which goods represent network goods?",
+      "opts": [
+        "Pepsi, toilet paper, headphones",
+        "calculator, oven, couch",
+        "Twitter, Microsoft Excel, Facebook",
+        "fireworks, lighthouse, swimming pool"
+      ],
+      "ans": 2,
+      "expl": "Twitter, Excel and Facebook all gain value with every extra user — direct effects for the feeds, the shared .xlsx standard for Excel. The fireworks–lighthouse–swimming-pool set is the planted PUBLIC-GOOD list from the sort you just did: others not subtracting is not others ADDING. Pepsi, ovens and couches work the same with one user or a million."
+    }
+  ]
+}

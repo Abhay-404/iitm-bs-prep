@@ -1,0 +1,513 @@
+{
+  "id": "dl-et-word2vec",
+  "title": "Two tables, one guess",
+  "sub": "one-hot selection · argmax shortcut · p−y updates · pair counting",
+  "marks": "31 marks · asked in all 5 papers — the biggest End-Term block",
+  "glyph": "🔤",
+  "appearances": 14,
+  "terms": ["CBOW", "skip-gram", "one-hot", "embedding", "input table", "output table", "logit", "softmax", "argmax", "cross-entropy", "window"],
+  "gloss": {
+    "CBOW": ["CBOW — CONTINUOUS BAG OF WORDS: the context words predict the centre word", "Cover a word with your thumb; its neighbours vote on what's underneath."],
+    "skip-gram": ["SKIP-GRAM — the centre word predicts each of its context words", "CBOW flipped: one word guesses its neighbours, one (centre → context) pair at a time."],
+    "one-hot": ["ONE-HOT — a vector of all 0s with a single 1 at the word's index", "A word's ID badge: length = vocabulary size, the 1 sits at that word's slot."],
+    "embedding": ["EMBEDDING — the short list of learned numbers standing for a word", "The word's coordinates. word2vec learns TWO per word: one for input duty, one for output duty."],
+    "input table": ["INPUT TABLE (W_in, or C in the May paper) — embeddings used when a word is the input/context", "The lookup shelf: the one-hot's 1 selects this word's row (or column) as h."],
+    "output table": ["OUTPUT TABLE (W_out, or W in the May paper) — embeddings used to score words at the output", "Every word's scoring vector lives here: dot each with h to get that word's logit."],
+    "logit": ["LOGIT — the raw dot-product score of one word, before softmax", "z = (word's output vector) · h. Bigger logit = the model likes that word more."],
+    "softmax": ["SOFTMAX — turns a score list into probabilities: e^z_i divided by the sum of all e^z_j", "Exponentiate everything, divide by the total: all positive, sums to 1, and the ORDER never changes."],
+    "argmax": ["ARGMAX — the INDEX of the largest value in a list", "Not the biggest number itself — the position where it sits."],
+    "cross-entropy": ["CROSS-ENTROPY LOSS — with a one-hot truth it collapses to L = −ln p̂(correct word)", "One line: look up the probability the model gave the right word, take minus its natural log."],
+    "window": ["WINDOW (m or d) — how many neighbours on EACH side count as context", "m = 2 means up to 2 words left and 2 right — fewer at the sentence's edges."],
+    "gradient": ["GRADIENT (∇) — the slope of the loss with respect to a weight; zero gradient = no update", "Which way, and how hard, to nudge each number so the error shrinks."],
+    "learning rate": ["LEARNING RATE (η) — the step-size knob in w ← w − η·gradient", "How big a stride each update takes."],
+    "vocabulary": ["VOCABULARY (V) — the model's word list; V is its size", "Every distinct word the model knows, each with a fixed integer index."]
+  },
+  "scenarios": {
+    "CANTEEN": "Canteen toy model — 4 words **{0 chai, 1 dosa, 2 idli, 3 vada}**, [[embedding]] size 2. Input table $M$ (row $i$ = word $i$): $M=\\begin{bmatrix}2&1\\\\0&3\\\\-1&2\\\\1&1\\end{bmatrix}$. Output table $O$ (column $j$ = word $j$): $O=\\begin{bmatrix}1&-1&0&2\\\\0&2&-1&1\\end{bmatrix}$.",
+    "MAY": "A [[CBOW]] model, vocabulary **{good, bad, ugly}**, [[window]] **1** — the next word is predicted from the current word alone. Both matrices are **2×3** and COLUMNS are the [[embedding]]s, in order good, bad, ugly: word matrix $W=\\begin{bmatrix}1&0&-1\\\\-1&1&0\\end{bmatrix}$, context matrix $C=\\begin{bmatrix}1&-1&1\\\\1&-1&-1\\end{bmatrix}$. Predictions use [[softmax]] at the output.",
+    "SEPAN": "A [[CBOW]] model predicts the missing word in: **red green ??? are colors**. Vocabulary: **0 are · 1 blue · 2 colors · 3 green · 4 pink · 5 red · 6 white · 7 yellow**. $W_{context}\\in\\mathbb{R}^{2\\times 8}$ (a [[one-hot]] selects a COLUMN): $\\begin{bmatrix}-2&-1.5&-1&-0.5&0.5&1&1.5&2\\\\-4&-3&-2&-1&1&2&3&4\\end{bmatrix}$. $W_{word}\\in\\mathbb{R}^{8\\times 2}$ (ROW $i$ = output vector of word $i$): $\\begin{bmatrix}-2&1\\\\1&1\\\\1&-2\\\\-1.5&-2\\\\-1.5&-1.5\\\\-1&1\\\\-1&-3\\\\1&-1\\end{bmatrix}$. Context embedding $u_c=W_{context}\\,x_c$; combined $h=\\sum_c u_c$ over the [[window]].",
+    "SEPFN": "A [[skip-gram]] model on: **deep neural networks learn complex data patterns**. Centre word: **networks**. Vocabulary: **0 complex · 1 data · 2 deep · 3 learn · 4 models · 5 networks · 6 neural · 7 patterns**. $W_{in}\\in\\mathbb{R}^{8\\times 2}$ (ROW $i$ = input vector of word $i$): $\\begin{bmatrix}0.5&1\\\\1&0.5\\\\-1&-1\\\\0&2\\\\1.5&-0.5\\\\1&-2\\\\-0.5&1\\\\-1&1\\end{bmatrix}$. $W_{out}\\in\\mathbb{R}^{2\\times 8}$ (COLUMN $j$ = output vector of word $j$): $\\begin{bmatrix}1&-1&-2&2&0&1&1.5&-1\\\\2&-1.5&1&3&-2&-1&-0.5&2\\end{bmatrix}$. Hidden layer $h=W_{in}^{T}x_{center}$; scores $z=W_{out}^{T}h$."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Two tables, one guess",
+      "text": "Last chapter scored words by **counting** their neighbours. word2vec flips it: build a tiny network that must **predict** a word's neighbours — the numbers it learns while trying become the [[embedding]]s.\n\nIt keeps TWO tables: an [[input table]] used when a word walks in, and an [[output table]] used to score words at the exit. [[CBOW]] lets the context predict the centre word; [[skip-gram]] lets the centre predict its context.\n\nA word enters as a [[one-hot]] — all zeros, one 1. Multiplying a table by a one-hot computes nothing new: the zeros kill every row except one, so it simply **selects** the word's row. Own that selection trick first — the forward pass, the training step and all 31 marks stand on it."
+    },
+    {
+      "t": "worked",
+      "h": "The selection trick",
+      "scenario": "CANTEEN",
+      "intro": "Word **idli** has index **2**, so its [[one-hot]] is $x=(0,0,1,0)$ — feed $h = M^{T}x$.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "First entry: $h_1 = 2\\cdot 0 + 0\\cdot 0 + (-1)\\cdot 1 + 1\\cdot 0 =$ —",
+          "opts": ["−1", "2"],
+          "ans": 0,
+          "reveal": "The 0s kill every row except idli's — only the −1 survives."
+        },
+        {
+          "prompt": "So the whole of $h$ equals —",
+          "opts": ["row 2 of M: (−1, 2)", "a blend of all four rows"],
+          "ans": 0,
+          "reveal": "One-hot × table = SELECTION. Read the row off; never grind the multiplication."
+        },
+        {
+          "prompt": "Vada's one-hot $(0,0,0,1)$ would select —",
+          "opts": ["(1, 1)", "(−1, 2)"],
+          "ans": 0,
+          "reveal": "The 1's position picks the row: index 3 → row 3 = (1, 1)."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "scenario": "SEPFN",
+      "hint": "New board — the exam's Skip-gram setup. In the vocabulary, learn = index 3. **Tap the vector its one-hot selects.**",
+      "pre": "u_{learn} =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "(0,\\ 2)", "ok": true },
+        { "txt": "(1,\\ 0.5)", "ok": false },
+        { "txt": "(2,\\ 3)", "ok": false },
+        { "txt": "(-1,\\ -1)", "ok": false }
+      ],
+      "expl": "Row 3 of $W_{in}$ is **(0, 2)** — rows count from 0, so the third row you SEE, (−1, −1), is the count-from-1 slip. (2, 3) is column 3 of $W_{out}$ — the table-swap trap that stalks this whole chapter. (1, 0.5) is row 1 — a different word's vector entirely. Selection first, arithmetic never."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 1 mark"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q12"],
+      "scenario": "SEPFN",
+      "q": "Calculate the hidden layer representation $h = W_{in}^{T}x_{center}$ for the centre word **networks**.",
+      "opts": ["$h = (1.5,\\ -0.5)$", "$h = (1,\\ -2)$", "$h = (0,\\ -2)$", "$h = (1,\\ -1)$"],
+      "ans": 1,
+      "expl": "networks = index 5, and its one-hot selects ROW 5 of $W_{in}$: **(1, −2)**. (1.5, −0.5) is row 4 — the off-by-one trap ('models'). The paper printed these options as images; the recipe is unchanged: select, don't compute."
+    },
+    {
+      "t": "story",
+      "title": "Score everyone, crown the biggest",
+      "text": "Selection gave you $h$. The forward pass finishes by dotting $h$ against EVERY word's vector in the [[output table]] — one raw score per word, its [[logit]]. [[softmax]] then exponentiates and divides, turning scores into probabilities.\n\nBut softmax never reorders: $e^x$ only grows, and every word shares the same denominator. The biggest logit already owns the biggest probability — so when a question asks WHICH word wins, take the [[argmax]] of the logits and skip every exponential.\n\nOne habit before the marks: the input word is looked up in the [[input table]]; the words being scored live in the [[output table]]. May's favourite wrong answer — 0.106 instead of 0.665 — is exactly that swap.\n\nIn [[CBOW]] with several context words, $h$ is the SUM of their selected columns."
+    },
+    {
+      "t": "worked",
+      "h": "Score the canteen",
+      "scenario": "CANTEEN",
+      "intro": "Input was **idli**, so $h=(-1,2)$. Score every word: $z_j = (\\text{column } j \\text{ of } O)\\cdot h$.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "$z_{chai} = (1)(-1) + (0)(2) =$ —",
+          "opts": ["−1", "1"],
+          "ans": 0,
+          "reveal": "Column 0 of O is (1, 0): dot it with h entry by entry."
+        },
+        {
+          "prompt": "$z_{dosa} = (-1)(-1) + (2)(2) =$ —",
+          "opts": ["5", "3"],
+          "ans": 0,
+          "reveal": "1 + 4 = 5. One dot product per vocabulary word — V of them in total."
+        },
+        {
+          "prompt": "Full scores z = (−1, 5, −2, 0). The most probable next word, WITHOUT touching softmax —",
+          "opts": ["dosa — the biggest logit wins", "can't tell until we exponentiate"],
+          "ans": 0,
+          "reveal": "argmax(softmax(z)) = argmax(z). For 'which word' questions, never compute an exponential."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q13"],
+      "scenario": "SEPFN",
+      "q": "The true next word after 'networks' is '**learn**'. Calculate the **unnormalized score** for this specific target word.",
+      "ans": -4,
+      "hints": ["learn = index 3 → **column 3** of W_out.", "z = h · (that column), with h = (1, −2)."],
+      "expl": "h = row 5 of $W_{in}$ = (1, −2); learn = index 3, so column 3 of $W_{out}$ = (2, 3) and $z = (1)(2) + (-2)(3) = -4$. 'Unnormalized' means stop at the raw [[logit]] — no softmax. Column 4 instead gives (1)(0) + (−2)(−2) = +4, the off-by-one flip."
+    },
+    {
+      "t": "compare",
+      "scenario": "SEPFN",
+      "q": "Centre 'networks', $h = (1, -2)$. Compare the [[logit]]s:",
+      "a": "$z_{learn}$ — the word that ACTUALLY follows",
+      "b": "$z_{models}$ — a word not even in the sentence",
+      "ans": "<",
+      "expl": "z_learn = 2 − 6 = −4 while z_models = 0 + 4 = 4. If your gut said the real neighbour must score higher — that's the trap: these weights are UNTRAINED, so the model's favourite can be any word at all. That gap between prediction and truth is exactly what training will punish."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q14"],
+      "scenario": "SEPFN",
+      "q": "Which vocabulary word has the **highest probability** of being predicted as a context word for the centre 'networks'? Enter its integer index (key).",
+      "ans": 4,
+      "hints": ["All 8 logits: dot h with **every column** of W_out.", "argmax(softmax) = argmax(logits) — no exponentials."],
+      "expl": "All eight logits $z = W_{out}^{T}h$ = (−3, 2, −4, −4, 4, 3, 2.5, −5): the [[argmax]] sits at index **4**, 'models'. No exponentials — [[softmax]] keeps the order. The runner-up z = 3 at index 5 is 'networks' itself, and the word that actually follows, 'learn', sits near the bottom at −4: an untrained model owes the sentence nothing."
+    },
+    {
+      "t": "chunks",
+      "scenario": "SEPAN",
+      "hint": "CBOW board now. $W_{context}$ is 2×8, so a one-hot picks a COLUMN. **Tap $u_{red}$, red = index 5.**",
+      "pre": "u_{red} =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "(1,\\ 2)", "ok": true },
+        { "txt": "(0.5,\\ 1)", "ok": false },
+        { "txt": "(-1,\\ 1)", "ok": false },
+        { "txt": "(2,\\ 4)", "ok": false }
+      ],
+      "expl": "Column 5 of $W_{context}$ = **(1, 2)**. (0.5, 1) is column 4 — off-by-one; (−1, 1) is ROW 5 of $W_{word}$ — the table swap again; (2, 4) is column 7, read from the wrong end. Row or column is decided by the shapes: a 2×8 table times a length-8 one-hot hands you a length-2 column, and on the output side $W_{word}$ is 8×2, so THERE the words are rows."
+    },
+    {
+      "t": "taps",
+      "scenario": "SEPAN",
+      "hint": "h sums the selected columns of every context word, window 2 each side of ???. **Tap every word that feeds h.**",
+      "items": [
+        { "txt": "red", "ok": true },
+        { "txt": "green", "ok": true },
+        { "txt": "are", "ok": true },
+        { "txt": "colors", "ok": true },
+        { "txt": "blue — in the vocabulary, not in the sentence", "ok": false },
+        { "txt": "the ??? slot itself", "ok": false }
+      ],
+      "expl": "All four neighbours count: 2 left (red, green) + 2 right (are, colors) — and the missing word contributes nothing. Vocabulary membership buys nothing either: blue never entered the window. Four columns get selected and SUMMED, not averaged."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep AN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-an-q11"],
+      "scenario": "SEPAN",
+      "q": "With [[window]] **d = 2** (2 tokens from both sides), compute the combined context representation $h$ of the missing word ???, then enter the **sum of all the values in h**, correct to two decimal places.",
+      "ans": -7.5,
+      "hints": ["Columns 5, 3, 0, 2 of W_context — then **add them up**.", "h = (−2.5, −5); the question wants one number."],
+      "expl": "Selected columns: red (1, 2) + green (−0.5, −1) + are (−2, −4) + colors (−1, −2) = (−2.5, −5); sum of values = **−7.5**. Selecting rows instead of columns is the shape trap — a 2×8 table has no length-2 rows to give. Window 1 (green + are only) drops the outer pair."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep AN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-an-q12"],
+      "scenario": "SEPAN",
+      "q": "Identify the vocabulary word with the **highest predicted probability** for the missing word ???, and enter its corresponding integer index (key).",
+      "ans": 6,
+      "hints": ["Scores = W_word · h: dot each **ROW** with h = (−2.5, −5).", "Enter the index, not the word."],
+      "expl": "Dot each row of $W_{word}$ with h = (−2.5, −5): row 6 'white' gives (−1)(−2.5) + (−3)(−5) = 2.5 + 15 = **17.5**, the [[argmax]] — and 'red green white are colors' reads perfectly. Runners-up green 13.75 and pink 11.25 catch one-slip arithmetic. The answer line wants the key: **6**, not 'white'."
+    },
+    {
+      "t": "contrast",
+      "scenario": "MAY",
+      "hint": "Last board — May's CBOW, columns are the embeddings. Input word 'good' walks in. **Tap the vector that becomes h.**",
+      "a": { "txt": "$c_{good} = (1,\\ 1)$ — good's column in C", "ok": true },
+      "b": { "txt": "$w_{good} = (1,\\ -1)$ — good's column in W", "ok": false },
+      "expl": "The INPUT word is looked up in the context matrix C; the words being SCORED live in W. Swapping the roles gives logits (0, 0, 2) and P(bad) = 0.106 — May's flagged wrong path, a full 2 marks. Here h = c_good = (1, 1)."
+    },
+    {
+      "t": "worked",
+      "h": "Softmax by hand",
+      "intro": "Three [[logit]]s: $z = (2, 0, -2)$. Turn them into probabilities.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "$e^{2} \\approx$ —",
+          "opts": ["7.39", "4"],
+          "ans": 0,
+          "reveal": "e ≈ 2.718, so e² ≈ 7.39; also e⁰ = 1 and e⁻² ≈ 0.14."
+        },
+        {
+          "prompt": "Denominator = 7.39 + 1 + 0.14 = —",
+          "opts": ["8.53", "7.39"],
+          "ans": 0,
+          "reveal": "EVERY word's exponential joins the denominator — that shared sum is what couples all the outputs."
+        },
+        {
+          "prompt": "$p_{top} = 7.39 / 8.53 \\approx$ —",
+          "opts": ["0.87", "0.39"],
+          "ans": 0,
+          "reveal": "Each probability = its exponential over the shared sum; all of them together sum to 1."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-may-an-q114"],
+      "scenario": "MAY",
+      "q": "With what probability does the model output the word '**bad**' given '**good**' as context — that is, find $P(bad \\mid good)$? Enter the answer correct to two places after the decimal.",
+      "ans": 0.67,
+      "range": [0.62, 0.72],
+      "hints": ["h = c_good = (1, 1); logits = each **column of W** · h.", "u = (0, 1, −1) → softmax the middle one."],
+      "expl": "h = $c_{good}$ = (1, 1); logits u = (0, 1, −1); softmax: $e^{1}/(e^{0}+e^{1}+e^{-1})$ = 2.718/4.086 = **0.665 ≈ 0.67**. The 0.106 answer is the W↔C swap you just dodged. Sanity: 0.245 + 0.665 + 0.090 = 1."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-may-an-q115"],
+      "scenario": "MAY",
+      "q": "The model now generates a 'sentence': pass '**good**' in, keep the highest-probability word as word₁, feed it back as the next input, and run for **exactly three time steps**. The output 'word₁ word₂ word₃' is:",
+      "opts": ["bad ugly good", "good bad ugly", "bad bad bad", "good good good", "bad ugly bad"],
+      "ans": 0,
+      "expl": "Three [[argmax]] rounds, zero exponentials: h = c_good = (1,1) → u = (0, 1, −1) → bad; h = c_bad = (−1,−1) → u = (0, −1, 1) → ugly; h = c_ugly = (1,−1) → u = (2, −1, −1) → good. The model has learned a 3-cycle: good → bad → ugly → good. 'bad ugly bad' survives two steps, then dies at u_good = 2.",
+      "why": {
+        "q": "Quick why-check — skipping softmax inside the loop is safe because:",
+        "opts": ["softmax never changes which logit is biggest", "softmax makes every score positive"],
+        "ans": 0,
+        "txt": "exactly — e^x only grows and the denominator is shared, so the order of the logits survives."
+      }
+    },
+    {
+      "t": "story",
+      "title": "The one-line loss and the nudge back",
+      "text": "Training needs a score for 'how wrong'. [[cross-entropy]] sounds grand, but against a [[one-hot]] truth every term dies except one: $L = -\\ln \\hat{p}(\\text{correct word})$. Vocabulary size, the word's index number — pure decoration. One lookup, one log.\n\nThe push back is just as clean. At the output the [[gradient]] is $p - y$: predicted probability minus one-hot truth. Each output vector then moves by [[learning rate]] × $(p_k - y_k)\\,h$, subtracted — so the correct word's vector is pulled TOWARD $h$ and every other is pushed away.\n\nNotice who that touches: every word has $p_k > 0$, so the WHOLE [[output table]] moves — while on the input side only the SELECTED rows ever met the data. The next two runs of questions cash in exactly this."
+    },
+    {
+      "t": "build",
+      "hint": "**Build the loss** for one training pair — only what actually enters.",
+      "pre": "L =",
+      "slots": 2,
+      "sep": " ",
+      "bank": ["-\\ln", "\\ln", "\\hat{p}(\\text{correct})", "1/V", "\\text{index(correct)}"],
+      "ans": ["-\\ln", "\\hat{p}(\\text{correct})"],
+      "render": "math",
+      "expl": "L = −ln p̂(correct) — nothing else enters. The [[vocabulary]] size V and the target's index are the exam's planted decoys (Jan prints 20,000 and 150 purely to distract). Bigger probability on the right word → smaller loss."
+    },
+    {
+      "t": "compare",
+      "q": "Same vocabulary, two models. [[cross-entropy]] loss on the correct word:",
+      "a": "model giving it $\\hat{p} = 0.5$",
+      "b": "model giving it $\\hat{p} = 0.25$",
+      "ans": "<",
+      "expl": "−ln 0.5 = 0.69 < −ln 0.25 = 1.39 — every halving of the probability ADDS ln 2 to the loss. Confidence in the right word shrinks it; V never appears anywhere."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-fn-q20"],
+      "q": "A [[CBOW]] model outputs a probability distribution over a vocabulary of **20,000** words. The correct target is word number **150**, and the model's predicted probability for this word is **0.2**. Calculate the cross-entropy loss (use natural log), correct to two decimal places.",
+      "ans": 1.61,
+      "range": [1.57, 1.63],
+      "hints": ["One lookup, one log: **−ln 0.2**.", "20,000 and 150 never enter the formula."],
+      "expl": "L = −ln 0.2 = ln 5 = **1.61**. The 20,000 and the 150 never enter — the one-hot truth kills every other term of the sum. Using log₁₀ gives 0.70, the wrong-log trap."
+    },
+    {
+      "t": "worked",
+      "h": "One nudge, clean numbers",
+      "intro": "Toy step: $h=(2,1)$, the correct word's output vector $w=(0,1)$, its softmax probability came out **0.3**, and $\\eta = 1$.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "$p - y$ for the correct word = 0.3 − 1 = —",
+          "opts": ["−0.7", "0.7"],
+          "ans": 0,
+          "reveal": "y = 1 on the correct word. Negative gradient signal = this score must GROW."
+        },
+        {
+          "prompt": "Gradient for w: $(p-y)\\,h = -0.7\\,(2,1) =$ —",
+          "opts": ["(−1.4, −0.7)", "(1.4, 0.7)"],
+          "ans": 0,
+          "reveal": "The logit is w·h, so its slope with respect to w is h — scaled by (p − y)."
+        },
+        {
+          "prompt": "$w \\leftarrow w - \\eta \\cdot \\text{grad} = (0,1) - (-1.4,-0.7) =$ —",
+          "opts": ["(1.4, 1.7)", "(−1.4, 0.3)"],
+          "ans": 0,
+          "reveal": "Subtracting a negative ADDS: the correct word's vector moves toward h. That double sign is where the May marks die."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "For the CORRECT word, $p - y = -0.755$. With η = 1, its output vector w — **tap what the update does.**",
+      "a": { "txt": "w gains 0.755·h — pulled toward h", "ok": true },
+      "b": { "txt": "w loses 0.755·h — pushed away from h", "ok": false },
+      "expl": "Update = w − η(p − y)h = w + 0.755h: two minus signs make a plus. The push-away happens to every WRONG word, whose p − y is positive. Mixing the two signs is exactly the (1.24, −0.76) distractor waiting on the next slide."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-end-term-2025-may-an-q116"],
+      "scenario": "MAY",
+      "q": "Update using the sample '**good good**' — the first 'good' is context, the second is the true label. Cross-entropy loss, one iteration of gradient descent with **η = 1**, starting from the existing embeddings. Find the updated **word embedding** of 'good' (not its context embedding).",
+      "opts": ["(1.76, -0.24)", "(1.24, -0.76)", "(1.76, 1.76)", "(1.76, -1.76)", "(1.24, -1.24)"],
+      "ans": 0,
+      "hints": ["p_good = 0.245 — from the softmax you already ran on this board.", "w ← w − η(p − 1)h, and (p − 1) is **negative**."],
+      "expl": "p_good = 1/4.086 = 0.245, so p − y = −0.755 and the update ADDS: $w_{good} = (1,-1) + 0.755\\,(1,1) = (1.755, -0.245)$ ≈ **(1.76, −0.24)**. (1.24, −0.76) and (1.24, −1.24) subtract instead — the sign trap from the worked step. h stays $c_{good}$ = (1, 1) throughout; only W's column moves here."
+    },
+    {
+      "t": "classify",
+      "scenario": "SEPFN",
+      "hint": "One skip-gram step on centre 'networks', full softmax. Sort each weight: **does it get a non-zero gradient this step?**",
+      "buckets": ["moves", "frozen"],
+      "mode": "tap",
+      "items": [
+        { "txt": "W_in row 5 — 'networks', the centre", "k": 0 },
+        { "txt": "W_in row 2 — 'deep', not the centre", "k": 1 },
+        { "txt": "W_out column 3 — 'learn', the target", "k": 0 },
+        { "txt": "W_out column 4 — 'models', not the target", "k": 0 },
+        { "txt": "W_in row 7 — 'patterns', in the sentence but not the input", "k": 1 },
+        { "txt": "W_out column 7 — the lowest-scoring word of all", "k": 0 }
+      ],
+      "expl": "Output side: EVERY column moves — each p_j > 0, so p − y is non-zero everywhere; softmax's shared denominator couples all 8. Input side: only row 5 was selected; the other rows met nothing but zeros. Being in the sentence buys nothing — 'patterns' freezes too, because selection is all that counts."
+    },
+    {
+      "t": "worked",
+      "h": "Count the movers",
+      "intro": "Fresh toy: [[CBOW]] with [[vocabulary]] **V = 5**, [[embedding]] size **k = 3**, and **2** context words selected this step.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "Output table (5 words × 3 numbers each): how many entries move?",
+          "opts": ["all 15", "only the target's 3"],
+          "ans": 0,
+          "reveal": "Full softmax touches every output vector. 'Only the target' is the negative-sampling world — not this exam's."
+        },
+        {
+          "prompt": "Input table: entries that move = —",
+          "opts": ["2 × 3 = 6", "5 × 3 = 15"],
+          "ans": 0,
+          "reveal": "Only the 2 selected context columns; the other 3 columns were multiplied by zeros."
+        },
+        {
+          "prompt": "Total weights updated this iteration = —",
+          "opts": ["21", "30"],
+          "ans": 0,
+          "reveal": "15 + 6 = 21. 30 — 'everything moves' — forgets input-side sparsity, the exam's favourite."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep AN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-an-q13"],
+      "scenario": "SEPAN",
+      "q": "During backpropagation with cross-entropy loss, how many **total weights** (combining $W_{context}$ and $W_{word}$) are updated in a single iteration? Assume any one word from the vocabulary can be the correct output.",
+      "ans": 24,
+      "hints": ["Output table: **all of it** moves. Input: only selected columns.", "4 context words × 2 entries, plus 8 × 2."],
+      "expl": "$W_{word}$ (8×2): all **16** move — every word's p > 0. $W_{context}$: only the 4 selected columns (red, green, are, colors) × 2 entries = **8**; blue, pink, white, yellow stay frozen. 16 + 8 = **24** — answering 32 is the everything-moves trap."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q15"],
+      "scenario": "SEPFN",
+      "q": "How many total weights from $W_{in}$ and $W_{out}$ combined will be updated?",
+      "ans": 18,
+      "hints": ["Skip-gram selects **ONE** input row.", "2 + (2 × 8)."],
+      "expl": "Skip-gram selects a single centre row: **2** weights of $W_{in}$; the full-softmax output side moves entirely: 2 × 8 = **16**. Total **18**. 32 ignores sparsity, 16 counts one table only, and 4 assumes just the target column moves — that's negative sampling, not full softmax."
+    },
+    {
+      "t": "story",
+      "title": "The pair factory and the bill",
+      "text": "Where does the training data come from? No labels — the sentence IS the label. Slide along it: each position becomes a centre, paired with every neighbour within [[window]] m on each side. Each ORDERED (centre → context) pair is one training example — (deep → neural) and (neural → deep) are two different rows.\n\nMid-sentence words give 2m pairs each, but the edges run short: position 1 has no left neighbours at all. The full count is $2mn - m(m+1)$ — the naive $2mn$ minus the pairs that fell off the two ends.\n\nLast beat: what does the model COST? Just the two tables — count BOTH, and when the input side is indexed by something huge (say, every bigram), that table swallows the whole bill."
+    },
+    {
+      "t": "worked",
+      "h": "Chop a fresh sentence",
+      "intro": "Sentence: '**chai tastes best with pakoras**' — n = 5 words, [[window]] m = 2 on each side.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "'chai' (position 1) pairs with —",
+          "opts": ["2 words — right side only", "4 words"],
+          "ans": 0,
+          "reveal": "No left neighbours exist; the window truncates at the boundary."
+        },
+        {
+          "prompt": "'best' (position 3) pairs with —",
+          "opts": ["4 words", "2 words"],
+          "ans": 0,
+          "reveal": "Full window: chai, tastes on the left; with, pakoras on the right."
+        },
+        {
+          "prompt": "(chai → tastes) and (tastes → chai) are —",
+          "opts": ["two different training pairs", "one pair, counted once"],
+          "ans": 0,
+          "reveal": "Pairs are ORDERED: centre predicts context. Halving to 'unordered' is the 15-not-30 exam trap."
+        },
+        {
+          "prompt": "Total: $2mn - m(m+1) = 20 - 6 =$ —",
+          "opts": ["14", "20"],
+          "ans": 0,
+          "reveal": "Hand check: 2 + 3 + 4 + 3 + 2 = 14. Answering 20 forgets the boundary correction."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "n words, window m each side (n > 2m). **Build the pair count.**",
+      "pre": "\\#\\text{pairs} =",
+      "slots": 2,
+      "sep": " ",
+      "bank": ["2mn", "-\\ m(m+1)", "mn", "-\\ 2m", "+\\ m(m+1)"],
+      "ans": ["2mn", "-\\ m(m+1)"],
+      "render": "math",
+      "expl": "2mn pretends every word has a full window; m(m+1) removes what hangs off the two edges (m + … + 1 missing on each side). mn counts only one side, and +m(m+1) doubles the error instead of fixing it."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q11"],
+      "q": "Skip-gram with a [[window]] of size **3 on each side**: how many unique input and output pairs are generated for the sentence '**deep neural networks learn complex data patterns**'?",
+      "ans": 30,
+      "hints": ["2mn − m(m+1) with **n = 7, m = 3**.", "42 − 12."],
+      "expl": "n = 7, m = 3: 2(3)(7) − 3(4) = 42 − 12 = **30**. Hand check: 3 + 4 + 5 + 6 + 5 + 4 + 3 = 30. 42 forgets boundary truncation, 15 counts unordered pairs, 21 takes one side only."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-fn-q21"],
+      "q": "Skip-gram with a [[window]] of size **2 on each side**: how many unique pairs of target and context words are generated for '**Learning from data helps build intelligent systems for society**'? (Ignore punctuation.)",
+      "ans": 30,
+      "hints": ["Same recipe, new digits: **n = 9, m = 2**.", "36 − 6."],
+      "expl": "Same recipe, new digits: n = 9, m = 2: 2(2)(9) − 2(3) = 36 − 6 = **30**. Hand check: 2 + 3 + 4 + 4 + 4 + 4 + 4 + 3 + 2 = 30. All nine words are distinct, so 'unique' still means the 30 ordered pairs — 36 is the no-truncation trap."
+    },
+    {
+      "t": "worked",
+      "h": "Price the tables",
+      "intro": "Fresh count: [[skip-gram]] scoring **1,000** unigrams, embedding **d = 10**, but the INPUT tokens are **5,000** bigrams.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "How many trainable tables does word2vec have?",
+          "opts": ["2 — input and output", "1 — 'the embeddings'"],
+          "ans": 0,
+          "reveal": "Two separate tables, no biases, no hidden non-linearity. BOTH are learned parameters."
+        },
+        {
+          "prompt": "Input table (one d-vector per BIGRAM) = —",
+          "opts": ["5,000 × 10 = 50,000", "1,000 × 10 = 10,000"],
+          "ans": 0,
+          "reveal": "The input table is indexed by whatever walks in as input — here, the bigrams."
+        },
+        {
+          "prompt": "Total parameters = —",
+          "opts": ["50,000 + 10,000 = 60,000", "50,000"],
+          "ans": 0,
+          "reveal": "Output side: 10 × 1,000 = 10,000 for the unigrams it scores. Quoting one table is the single-table trap."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "Input tokens: bigrams (|B| of them). Context tokens: unigrams (|V|). **Build the parameter count.**",
+      "pre": "\\#\\text{params} =",
+      "slots": 2,
+      "sep": " ",
+      "bank": ["|B|\\times d", "+\\ d\\times|V|", "|V|\\times d", "+\\ |B|\\times|V|", "2|V|\\times d"],
+      "ans": ["|B|\\times d", "+\\ d\\times|V|"],
+      "render": "math",
+      "expl": "One d-vector per input bigram, one per output unigram — two tables, different vocabularies. 2|V|×d forgets the bigrams entirely, and |B|×|V| builds a giant co-occurrence table that word2vec exists to avoid."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q20"],
+      "q": "A skip-gram model learns **bigram** embeddings: the input tokens are bigrams, the context tokens are still unigrams. Vocabulary size **|V| = 8000**, number of unique bigrams **|B| = 120000**, embedding dimension **d = 50**. How many parameters are learned in this model?",
+      "ans": 6400000,
+      "hints": ["Two tables, two different vocabularies — **count both**.", "120000 × 50 + 50 × 8000."],
+      "expl": "Input table 120000 × 50 = 6,000,000; output table 50 × 8000 = 400,000; total **6,400,000**. Both tables count: 6.0M and 0.4M are the single-table traps, and 2 × 8000 × 50 = 800,000 forgets that bigrams index the input side. The bigram table swallows the bill — exactly why subword tricks exist."
+    }
+  ]
+}

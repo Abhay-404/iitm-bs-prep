@@ -1,0 +1,369 @@
+{
+  "id": "dl-q2-cnn-by-hand",
+  "title": "CNN by hand: slide, squash, pool",
+  "sub": "cross-correlation · ReLU · pooling · shared-kernel backprop",
+  "marks": "20 marks bank-wide · asked in 3 of 5 papers",
+  "glyph": "🪟",
+  "appearances": 9,
+  "terms": ["convolution", "kernel", "feature map", "ReLU", "max-pooling", "average-pooling", "weight sharing", "argmax"],
+  "gloss": {
+    "convolution": ["DL CONVOLUTION — slide, multiply, sum (kernel NOT flipped)", "Lay the kernel on a patch, multiply matching cells, add them up — one number per stop. Frameworks call it convolution; mathematicians call it cross-correlation."],
+    "kernel": ["KERNEL (filter) K — the small sliding grid of weights", "A tiny matrix (2×2 or 3×3 here) laid over each patch of the image; its entries are the network's weights."],
+    "feature map": ["FEATURE MAP — the grid of window results", "The output matrix A: one entry per stop of the sliding window."],
+    "stride": ["STRIDE S — how far the window jumps each move", "Stride 1 slides one cell at a time; stride 2 skips every other position."],
+    "padding": ["PADDING P — extra zero border around the input", "P = 0 means no border: the window stays fully inside the image."],
+    "ReLU": ["ReLU — max(0, x)", "Keeps positives exactly as they are and replaces every negative with 0."],
+    "max-pooling": ["MAX-POOLING — keep the biggest in each window", "Slides a window and keeps only the largest value inside it; the rest are discarded."],
+    "average-pooling": ["AVERAGE-POOLING — mean of each window", "Adds the window's entries — zeros included — and divides by how many cells the WINDOW has (2×2 → 4)."],
+    "weight sharing": ["WEIGHT SHARING — one kernel, every window", "The same kernel weights are reused at every stop, so each weight's gradient SUMS a contribution from every window it touched."],
+    "argmax": ["ARGMAX — the position of the winner", "Not the biggest value itself, but WHERE it sat — max-pool remembers this cell for the backward pass."],
+    "sigmoid": ["SIGMOID σ — the 0-to-1 squasher", "σ(z) = 1/(1+e⁻ᶻ): any number becomes something strictly between 0 and 1; σ(0) = 0.5."],
+    "sigmoid derivative": ["SIGMOID DERIVATIVE — ŷ(1−ŷ)", "The sigmoid's slope, read off its own output; at most 0.25 (at ŷ = 0.5), tiny near 0 or 1."],
+    "chain rule": ["CHAIN RULE — effects through a chain multiply", "When a change passes through several steps, multiply each step's local slope to get the total effect."],
+    "gradient": ["GRADIENT — which way the loss tilts", "The slope of the loss with respect to one weight; descent nudges the weight AGAINST it."]
+  },
+  "scenarios": {
+    "J25": "The 2025-Jan board: input $X=\\begin{bmatrix}1&0&-2&1\\\\1&2&0&1\\\\-1&-1&1&0\\\\0&1&0&1\\end{bmatrix}$, [[kernel]] $K=\\begin{bmatrix}1&0&1\\\\0&0&1\\\\1&0&1\\end{bmatrix}$, [[stride]] **1**, no [[padding]].",
+    "M25": "The 2025-May net (regression, **no bias**): image $X=\\begin{bmatrix}1&0&2&0\\\\0&1&1&0\\\\0&2&0&1\\\\1&1&0&1\\end{bmatrix}$, true label **y = 4**, one [[kernel]] $W=\\begin{bmatrix}0&1&1\\\\1&0&1\\\\0&1&0\\end{bmatrix}$ (S = **1**, P = **0**) → [[ReLU]] → [[max-pooling]] (F = **2**, S = **1**, P = **0**) → ŷ.",
+    "S25": "The 2025-Sep block: 4×4 image $X=\\begin{bmatrix}2&0&1&3\\\\1&-1&-2&1\\\\0&1&2&-1\\\\3&0&1&2\\end{bmatrix}$, label **y = 1/4**, [[kernel]] $K=\\begin{bmatrix}1&1&0\\\\0&1&0\\\\1&0&1\\end{bmatrix}$ → conv (S = **1**, P = **0**) → [[ReLU]] → [[average-pooling]] (F = **2**, S = **2**, P = **0**) → ŷ.",
+    "B2": "Board 2: $X=\\begin{bmatrix}2&0&1\\\\1&3&0\\\\0&2&2\\end{bmatrix}$, same [[kernel]] $K=\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}$, [[stride]] **1**, no [[padding]].",
+    "SHARE": "Board: $X=\\begin{bmatrix}1&2&0\\\\0&1&-2\\\\2&-1&0\\end{bmatrix}$ under a 2×2 [[kernel]], stride 1 — the window stops at **4** positions. K₀₀ is the kernel's top-left weight."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "One pattern, everywhere",
+      "text": "A photo is just a grid of numbers. To find a pattern in it — an edge, a whisker — a CNN takes a small grid of weights, the [[kernel]], and slides it across the image: at each stop, multiply overlapping cells and add them up. One number per stop; the grid of results is the [[feature map]].\n\nMaths textbooks flip the kernel 180° first and call THAT convolution. Deep learning never flips — every framework slides the kernel as-is (cross-correlation), and this course grades the unflipped version.\n\nThis act: learn the slide on a tiny board, then score a 2025-Jan question with it. Watch the kernel's zeros — they let you sum just a few cells per stop."
+    },
+    {
+      "t": "worked",
+      "h": "Slide, multiply, sum",
+      "intro": "A tiny board: $X=\\begin{bmatrix}1&2&0\\\\0&1&3\\\\2&0&1\\end{bmatrix}$, [[kernel]] $K=\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}$, [[stride]] 1, no [[padding]]. Predict each move as the window slides.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Output size first: n = 3, f = 2, p = 0, s = 1 → the [[feature map]] A is —",
+          "opts": ["(3−2+0)/1 + 1 = 2 → a 2×2 map", "3 − 2 = 1 → a single number"],
+          "ans": 0,
+          "reveal": "out = (n − f + 2p)/s + 1. Run this before touching ANY window — it kills wrong-shaped options for free."
+        },
+        {
+          "prompt": "Top-left stop, patch $\\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$. Matching cells multiply, then —",
+          "opts": ["SUM: 1·1 + 2·0 + 0·0 + 1·2 = 3", "average: (1+2+0+1)/4 = 1"],
+          "ans": 0,
+          "reveal": "[[convolution]] is a dot product — multiply and ADD. Dividing by the cell count is pooling's job, a different layer entirely."
+        },
+        {
+          "prompt": "Slide right, patch $\\begin{bmatrix}2&0\\\\1&3\\end{bmatrix}$. Laying K as-is gives 2·1 + 3·2 = 8. Flipping K 180° first would give —",
+          "opts": ["2·2 + 3·1 = 7 — a different, wrong number", "the same 8"],
+          "ans": 0,
+          "reveal": "Flipping changes the answer, so the convention matters: DL frameworks and this course NEVER flip. Slide the kernel exactly as printed."
+        },
+        {
+          "prompt": "K's zeros sit top-right and bottom-left, so every stop really needs —",
+          "opts": ["2 products: patch top-left ×1, patch bottom-right ×2", "all 4 products, every time"],
+          "ans": 0,
+          "reveal": "Exploit the kernel's zeros — the papers hand you kernels full of them. Finishing the board: A = [3 and 8 on top, 0 and 3 below]."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "The maths textbook says 'flip the kernel 180° first'. **Tap what a DL framework's Conv2D actually does.**",
+      "a": { "txt": "🔄 rotate $K$ by 180°, then slide-multiply-sum", "ok": false },
+      "b": { "txt": "⬇️ lay $K$ down as-is, then slide-multiply-sum", "ok": true },
+      "expl": "DL [[convolution]] is cross-correlation: the kernel is **never flipped**. On the 2025-Jan paper, flipping produces a matrix that matches NO option — the paper itself is telling you the convention."
+    },
+    {
+      "t": "tablefill",
+      "scenario": "B2",
+      "hint": "Same kernel, new board — **fill the two missing cells** of the feature map A.",
+      "cols": ["A", "col 0", "col 1"],
+      "rows": [
+        ["row 0", "8", { "ans": 0 }],
+        ["row 1", { "ans": 5 }, "7"]
+      ],
+      "expl": "Two products per stop (K's zeros kill the rest): A₀₁ = 0·1 + 0·2 = **0** and A₁₀ = 1·1 + 2·2 = **5**. A zero output is a legal value, not a hole in the map."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q75"],
+      "scenario": "J25",
+      "q": "Convolve the [[kernel]] K over the input X with [[stride]] s = **1** and no [[padding]] to obtain matrix A. Which option represents A?",
+      "opts": [
+        "$\\begin{bmatrix}-1&1\\\\2&5\\end{bmatrix}$",
+        "$\\begin{bmatrix}-1/9&1/9\\\\2/9&5/9\\end{bmatrix}$",
+        "$9$",
+        "$\\begin{bmatrix}-1&-1\\\\-2&-5\\end{bmatrix}$"
+      ],
+      "ans": 0,
+      "expl": "Only K's five 1-cells matter — the four corners plus middle-right — so each window is a 5-cell sum: −1, 1, 2, 5. The ÷9 option is pooling-brain: [[convolution]] SUMS, it never divides. The scalar 9 fails the size check, (4−3)/1 + 1 = 2 → A must be 2×2; the all-negative one is a sign slip. Flipping the kernel first matches NO option — cross-correlation confirmed."
+    },
+    {
+      "t": "story",
+      "title": "Squash, then shrink",
+      "text": "A conv layer's sums can go negative. Between conv and pooling sits [[ReLU]]: it keeps positives and turns every negative into 0. So when a paper asks for 'the input to the pooling layer', it means the map AFTER ReLU — that one reading is worth 2 marks on its own.\n\nThen pooling shrinks the map. [[max-pooling]] keeps one survivor per window and discards the rest. [[average-pooling]] adds ALL the window's cells — ReLU's zeros included — and divides by the window's own size.\n\nThree papers run this exact block forward with different numbers. This act runs all three."
+    },
+    {
+      "t": "worked",
+      "h": "The middle squash",
+      "intro": "The conv layer of a Conv → [[ReLU]] → Pool block just produced $Z=\\begin{bmatrix}8&-2\\\\-1&3\\end{bmatrix}$. Predict what each stage does with it.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "[[ReLU]] hits Z. The map becomes —",
+          "opts": ["$\\begin{bmatrix}8&0\\\\0&3\\end{bmatrix}$", "$\\begin{bmatrix}8&2\\\\1&3\\end{bmatrix}$"],
+          "ans": 0,
+          "reveal": "ReLU = max(0, x): negatives become 0. It does NOT strip minus signs — that would be absolute value."
+        },
+        {
+          "prompt": "A paper asks for 'the input to the pooling layer'. In this block that means —",
+          "opts": ["the post-ReLU map $\\begin{bmatrix}8&0\\\\0&3\\end{bmatrix}$", "the raw conv map $\\begin{bmatrix}8&-2\\\\-1&3\\end{bmatrix}$"],
+          "ans": 0,
+          "reveal": "Read the block left to right: pooling eats what ReLU serves. 'Input to pooling' = post-activation, always."
+        },
+        {
+          "prompt": "[[max-pooling]] (one 2×2 window) over $\\begin{bmatrix}8&0\\\\0&3\\end{bmatrix}$ returns —",
+          "opts": ["8 — the single survivor", "11 — the sum of the window"],
+          "ans": 0,
+          "reveal": "Max keeps ONE value and discards the rest — and remember WHICH cell won; the backward pass will ask."
+        },
+        {
+          "prompt": "[[average-pooling]] instead returns —",
+          "opts": ["(8+0+0+3)/4 = 2.75", "(8+3)/2 = 5.5 — skip the zeros"],
+          "ans": 0,
+          "reveal": "ReLU's zeros are real values: they stay in the sum, and the divisor is the WINDOW size (4) — never the conv kernel's area."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Block: Input → Conv → [[ReLU]] → AvgPool. Conv just produced $\\begin{bmatrix}2&-4\\\\1&3\\end{bmatrix}$. **Tap the map the pooling layer receives.**",
+      "a": { "txt": "$\\begin{bmatrix}2&-4\\\\1&3\\end{bmatrix}$", "ok": false },
+      "b": { "txt": "$\\begin{bmatrix}2&0\\\\1&3\\end{bmatrix}$", "ok": true },
+      "expl": "ReLU stands between conv and pool, so pooling sees $\\begin{bmatrix}2&0\\\\1&3\\end{bmatrix}$ — never the raw map. The −4 didn't vanish by magic: max(0, −4) = 0 executed it. Handing pooling the pre-ReLU matrix is the exam's favourite planted option."
+    },
+    {
+      "t": "compare",
+      "q": "One 2×2 window covers the whole post-[[ReLU]] map $\\begin{bmatrix}9&0\\\\0&3\\end{bmatrix}$. Compare the two pools:",
+      "a": "[[max-pooling]] output",
+      "b": "[[average-pooling]] output",
+      "ans": ">",
+      "expl": "Max keeps the single survivor, 9. Average adds every cell — ReLU's zeros included — and divides by the window size: (9+0+0+3)/4 = 3. Same window, wildly different numbers: check WHICH pool the stem names before computing anything."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q76"],
+      "scenario": "J25",
+      "q": "Apply [[average-pooling]] of size **2×2** on $A=\\begin{bmatrix}-1&1\\\\2&5\\end{bmatrix}$ to produce matrix B. Which option represents B?",
+      "opts": [
+        "$\\begin{bmatrix}-1&1\\\\2&5\\end{bmatrix}$",
+        "$\\begin{bmatrix}-1/9&1/9\\\\2/9&5/9\\end{bmatrix}$",
+        "$1.75$",
+        "$\\begin{bmatrix}1/9&-1/9\\\\-2/9&-5/9\\end{bmatrix}$"
+      ],
+      "ans": 2,
+      "expl": "A 2×2 window on a 2×2 map fits exactly once, so B is a single number: (−1+1+2+5)/4 = 7/4 = **1.75**. The unchanged matrix is the forgot-to-pool trap; the ÷9 options rescale each cell in place using the conv kernel's area — pooling divides its window SUM by the window's own size, 4. No ReLU in this chain, so the −1 genuinely stays and drags the mean below 2."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q246"],
+      "scenario": "M25",
+      "q": "Which of the following is the output produced by the conv+ReLU layer?",
+      "opts": [
+        "$\\begin{bmatrix}5&3\\\\3&4\\end{bmatrix}$",
+        "$\\begin{bmatrix}5&4\\\\4&3\\end{bmatrix}$",
+        "$\\begin{bmatrix}1&0&2\\\\0&1&1\\\\0&2&0\\end{bmatrix}$",
+        "$\\begin{bmatrix}1&3\\\\5&2\\end{bmatrix}$"
+      ],
+      "ans": 0,
+      "expl": "Size first: (4−3)/1 + 1 = 2, so the 3×3 option dies instantly — it is just a patch of X copied out. W's five 1-positions give window sums 5, 3, 3, 4; every entry is already positive, so [[ReLU]] changes nothing. $\\begin{bmatrix}5&4\\\\4&3\\end{bmatrix}$ comes from mis-indexed windows; $\\begin{bmatrix}1&3\\\\5&2\\end{bmatrix}$ is the flipped-kernel family — DL never flips."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q247"],
+      "scenario": "M25",
+      "q": "The conv+ReLU map now enters [[max-pooling]] with F = **2**, S = **1**, P = **0**. Find ŷ.",
+      "eq": "$\\text{conv+ReLU output}=\\begin{bmatrix}5&3\\\\3&4\\end{bmatrix}$",
+      "ans": 5,
+      "expl": "(2−2)/1 + 1 = 1: one window covers the whole map, so ŷ = max{5, 3, 3, 4} = **5**. Averaging gives 3.75 — wrong pool; the sum 15 isn't pooling at all. Note WHERE the 5 sat (top-left): the backward pass will send everything there."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q86"],
+      "scenario": "S25",
+      "q": "What will be the input to the Pooling Layer?",
+      "opts": [
+        "$\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$",
+        "$\\begin{bmatrix}3&0\\\\5&1\\end{bmatrix}$",
+        "$\\begin{bmatrix}3&-1\\\\5&1\\end{bmatrix}$",
+        "$\\begin{bmatrix}5&0\\\\5&1\\end{bmatrix}$"
+      ],
+      "ans": 1,
+      "expl": "The conv sums give $\\begin{bmatrix}3&-1\\\\5&1\\end{bmatrix}$ — but the block is Conv → ReLU → Pool, so pooling receives the post-[[ReLU]] map $\\begin{bmatrix}3&0\\\\5&1\\end{bmatrix}$. The pre-ReLU matrix is the planted trap: 'input to the pooling layer' means AFTER the activation. $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$ is just a chunk of the kernel; $\\begin{bmatrix}5&0\\\\5&1\\end{bmatrix}$ is a top-left arithmetic slip.",
+      "why": {
+        "q": "Quick why-check — the −1 is gone before pooling because:",
+        "opts": ["ReLU already replaced it with 0", "average pooling deletes negatives"],
+        "ans": 0,
+        "txt": "exactly — the activation sits between conv and pool, so pooling never sees raw conv output."
+      }
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q87"],
+      "scenario": "S25",
+      "q": "Find the output after average pooling. Answer correct up to **2 digits** after the decimal.",
+      "eq": "$\\text{input to pooling}=\\begin{bmatrix}3&0\\\\5&1\\end{bmatrix}$",
+      "ans": 2.25,
+      "range": [2.22, 2.28],
+      "expl": "F = 2, S = 2 on a 2×2 map → one window: (3+0+5+1)/4 = 9/4 = **2.25**. Dropping the ReLU zero and dividing by 3 gives 3.00 — the zero is a real activation, it stays in the sum. Pooling the pre-ReLU map gives 8/4 = 2.00, the near-miss. This ŷ = 2.25 feeds the next question."
+    },
+    {
+      "t": "compare",
+      "q": "Two sittings print their loss line differently. With $\\hat y - y = 3$ in both:",
+      "a": "$L$ under $L=\\frac{1}{2}(\\hat y-y)^2$",
+      "b": "$L$ under $L=(\\hat y-y)^2$",
+      "ans": "<",
+      "expl": "4.5 against 9 — a factor of 2 for one glance at the stem. The ½ is a printing convention, not a law of nature: **read the loss line** before computing. Sep-2025 prints no ½; May-2025 prints it."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-sep-q88"],
+      "scenario": "S25",
+      "q": "The paper defines $L(y,\\hat y)=(\\hat y-y)^2$. With ŷ = **2.25** from the previous part and label y = **1/4**, compute L correct up to **2 digits** after the decimal.",
+      "ans": 4,
+      "range": [3.8, 4.2],
+      "expl": "2.25 − 0.25 = 2, and 2² = **4.00** — this paper's loss prints NO ½, so 2.00 is the halving trap. Misreading the label as 1 gives 1.5625. If you had skipped the ReLU upstream (ŷ = 2.00), you'd land on 3.0625 — these chains propagate every slip forward."
+    },
+    {
+      "t": "story",
+      "title": "Blame flows backwards",
+      "text": "Forward is done; training now needs [[gradient]]s — ∂L/∂(each kernel weight) — by the [[chain rule]] you walked in Quiz-1: multiply local slopes from the loss back to the weight.\n\nTwo new links. Pooling, backwards: [[max-pooling]] sends ALL the blame to the winner (the [[argmax]]) and 0 to everyone else; [[average-pooling]] hands every cell ¼. And the kernel: [[weight sharing]] means one weight touched EVERY window, so its gradient is a SUM of one contribution per window — forgetting that sum is the most expensive slip in this chapter.\n\nTwo 3–4 mark questions close the lesson: one back through a max-pool, one back through an average-pool."
+    },
+    {
+      "t": "worked",
+      "h": "Backward through max-pool",
+      "intro": "Fresh net, same wiring as 2025-May: $X=\\begin{bmatrix}1&2&0\\\\0&3&1\\\\2&2&1\\end{bmatrix}$ convolved with $K=\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}$ gave the all-positive map $\\begin{bmatrix}7&4\\\\4&5\\end{bmatrix}$ (ReLU changes nothing), max-pool output ŷ = 7, target y = 5, loss $L=\\frac{1}{2}(\\hat y-y)^2$. Walk backwards to ∂L/∂K₁₁ — the bottom-right weight, the 2.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "First link: ŷ = 7, y = 5. ∂L/∂ŷ = —",
+          "opts": ["ŷ − y = 2 — the ½ cancels the square's 2", "(ŷ − y)² = 4"],
+          "ans": 0,
+          "reveal": "Differentiate x² → 2x, and the printed ½ cancels that 2. No ½ printed? Then it's 2(ŷ−y) — read the loss line first, every time."
+        },
+        {
+          "prompt": "The 7 came from the top-left window. How much gradient do the other three map cells (4, 4, 5) receive?",
+          "opts": ["0 — max-pool blames only its [[argmax]]", "¼ each — spread it fairly"],
+          "ans": 0,
+          "reveal": "¼-each is AVERAGE-pool's backward rule. Max forwarded exactly one number, so only that one path exists going back."
+        },
+        {
+          "prompt": "Inside the winning patch $\\begin{bmatrix}1&2\\\\0&3\\end{bmatrix}$, the weight K₁₁ (the 2, bottom-right) multiplied —",
+          "opts": ["the 3 — the cell sitting directly under it", "the 1 — the patch's top-left"],
+          "ans": 0,
+          "reveal": "Each kernel weight's partner is the patch cell directly beneath it in that window — match positions, not values."
+        },
+        {
+          "prompt": "Chain the links: ∂L/∂K₁₁ = 2 × 3 = —",
+          "opts": ["6", "1.5 — divide by the window size"],
+          "ans": 0,
+          "reveal": "No ¼ anywhere: that factor belongs to average pooling. Max-pool's backward is pure routing — a ×1 on the winner's path."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Same map $\\begin{bmatrix}7&4\\\\4&5\\end{bmatrix}$, max-pooled to ŷ = 7. **Tap the value of ∂ŷ/∂A₀₁** — the top-right cell's gradient.",
+      "a": { "txt": "0", "ok": true },
+      "b": { "txt": "¼", "ok": false },
+      "expl": "The top-right 4 never reached ŷ — max discarded it, so its gradient is **0**. ¼ is [[average-pooling]]'s split; a max-pool backward has exactly one live cell, the [[argmax]] (here the 7)."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-2-2025-may-q248"],
+      "scenario": "M25",
+      "q": "Continuation: the loss is $L(y,\\hat y)=\\frac{1}{2}(\\hat y-y)^2$ and the kernel is indexed $W_{11}\\dots W_{33}$ (row, column, starting at 1). From the earlier parts: the conv+ReLU map was $\\begin{bmatrix}5&3\\\\3&4\\end{bmatrix}$, max-pooling gave ŷ = **5** (the top-left window won), and y = **4**. Compute ∂L/∂W₁₃.",
+      "ans": 2,
+      "expl": "∂L/∂ŷ = ŷ − y = 1 — the printed ½ cancels the square's 2. Max-pool routes that 1 only to the winning top-left window; there W₁₃'s partner pixel is X's row-1, col-3 entry = **2**, so ∂L/∂W₁₃ = 1 × 2 = **2**. The other three windows flow through discarded cells, so they contribute 0 — summing them anyway, or slipping in average-pool's ¼, are the planted errors."
+    },
+    {
+      "t": "worked",
+      "h": "Every window pays",
+      "intro": "No ReLU in this wiring (same as 2025-Jan): $X=\\begin{bmatrix}1&2&0\\\\0&1&-2\\\\2&-1&0\\end{bmatrix}$ convolved with $K=\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}$ gave $A=\\begin{bmatrix}3&-2\\\\-2&1\\end{bmatrix}$, average-pool gave B = 0, then ŷ = σ(1·B) with ∂L/∂ŷ = −1 given. Walk back to ∂L/∂K₀₀.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "B = 0, so ŷ = σ(0) = 0.5. The sigmoid's local slope ∂ŷ/∂z = ŷ(1−ŷ) = —",
+          "opts": ["0.5 × 0.5 = 0.25", "0.5"],
+          "ans": 0,
+          "reveal": "Quiz-1's move, back on duty: the [[sigmoid derivative]] reads off the output as ŷ(1−ŷ) — never ŷ alone."
+        },
+        {
+          "prompt": "Average pooling built B = ¼(A₀₀ + A₀₁ + A₁₀ + A₁₁). Each map cell's share ∂B/∂A = —",
+          "opts": ["¼ — all four cells, equally", "1 to the largest cell, 0 to the rest"],
+          "ans": 0,
+          "reveal": "Winner-takes-all routing is max-pool's rule. Average built B from all four, so all four carry ¼ back."
+        },
+        {
+          "prompt": "K₀₀ rode along on EVERY window; its partner pixels were X₀₀, X₀₁, X₁₀, X₁₁ = 1, 2, 0, 1. So ∂B/∂K₀₀ = —",
+          "opts": ["¼ × (1+2+0+1) = 1 — sum ALL four windows", "¼ × 1 = 0.25 — just the first window"],
+          "ans": 0,
+          "reveal": "[[weight sharing]]: one weight, four crime scenes — its gradient SUMS a contribution from every window it touched."
+        },
+        {
+          "prompt": "Multiply the chain: ∂L/∂K₀₀ = (−1) × 0.25 × 1 × 1 = —",
+          "opts": ["−0.25", "+0.25"],
+          "ans": 0,
+          "reveal": "The given ∂L/∂ŷ = −1 keeps its sign to the very end — dropping it flips the final answer."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "scenario": "SHARE",
+      "hint": "**Tap every pixel K₀₀ multiplies** across all 4 window stops.",
+      "items": [
+        { "txt": "X₀₀ = 1", "ok": true },
+        { "txt": "X₀₁ = 2", "ok": true },
+        { "txt": "X₁₀ = 0", "ok": true },
+        { "txt": "X₁₁ = 1", "ok": true },
+        { "txt": "X₀₂ = 0", "ok": false },
+        { "txt": "X₂₂ = 0", "ok": false }
+      ],
+      "expl": "As the window slides, K₀₀ always sits on the window's top-left corner: it touches X₀₀, X₀₁, X₁₀, X₁₁ and never reaches the right or bottom edge. Four touches → four contributions to SUM into its [[gradient]]. Tapping only X₀₀ is the [[weight sharing]] trap the next question prices in real marks."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q77"],
+      "scenario": "J25",
+      "q": "Pass B = **1.75** (the pooled output) through the [[sigmoid]] with weight **1** and no bias to get ŷ = σ(B). L is some loss with $\\frac{\\partial L}{\\partial \\hat y}=-1$ given. Determine ∂L/∂K₀₀, where K₀₀ is K's entry at index **(0,0)** (zero-indexing). Enter **3 digits** after the decimal.",
+      "ans": -0.126,
+      "range": [-0.136, -0.116],
+      "expl": "σ(1.75) = 0.852, so the local slope is 0.852 × 0.148 = 0.126; K₀₀'s four partner pixels are X₀₀, X₀₁, X₁₀, X₁₁ = 1, 0, 1, 2, so ∂B/∂K₀₀ = ¼(1+0+1+2) = 1; total (−1) × 0.126 × 1 × 1 = **−0.126**. Using only the first window gives −0.032 — the [[weight sharing]] trap. Dropping average-pool's ¼ gives −0.504; dropping the minus gives +0.126."
+    },
+    {
+      "t": "classify",
+      "hint": "Last sort — max or average? **Apply the fork one more time.**",
+      "buckets": ["max-pool", "average-pool"],
+      "items": [
+        { "txt": "on $\\begin{bmatrix}8&0\\\\0&3\\end{bmatrix}$ it outputs 2.75", "k": 1 },
+        { "txt": "on $\\begin{bmatrix}8&0\\\\0&3\\end{bmatrix}$ it outputs 8", "k": 0 },
+        { "txt": "backward: sends the whole gradient to one cell", "k": 0 },
+        { "txt": "backward: hands each of the four cells ¼", "k": 1 },
+        { "txt": "forward: its output ignores three of the four cells", "k": 0 },
+        { "txt": "a ReLU zero in the window pulls its output down", "k": 1 }
+      ],
+      "expl": "Max: one survivor forward, one blamed cell ([[argmax]]) backward. Average: everything counts forward — zeros included, ÷4 — and everyone shares ¼ of the blame backward. The shared kernel then SUMS its per-window gradients through whichever pool is live."
+    }
+  ]
+}

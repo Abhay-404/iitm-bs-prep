@@ -1,0 +1,321 @@
+{
+  "id": "st-q1-fsm-coverage",
+  "title": "The machine that remembers",
+  "sub": "FSM · states · transitions · coverage twins",
+  "marks": "37 marks · asked in 4 of 5 papers",
+  "glyph": "🚦",
+  "appearances": 7,
+  "terms": [
+    "FSM",
+    "state",
+    "transition",
+    "guard",
+    "sequencing constraint",
+    "FIFO",
+    "state coverage",
+    "transition coverage",
+    "transition-pair coverage"
+  ],
+  "gloss": {
+    "FSM": [
+      "FSM — Finite State Machine: states joined by labelled transitions",
+      "A map of every situation an object can be in, and which operation moves it where."
+    ],
+    "state": [
+      "STATE — one situation the system can be in",
+      "A snapshot like 'file open' or 'buffer holds 2 items' — one circle in the machine."
+    ],
+    "transition": [
+      "TRANSITION — one operation moving the machine from state A to state B",
+      "An arrow: call the method, the machine jumps to its next state."
+    ],
+    "guard": [
+      "GUARD — the condition that must hold for a transition to fire",
+      "The bouncer on an arrow: enqueue only adds when !isFull() is true."
+    ],
+    "sequencing constraint": [
+      "SEQUENCING CONSTRAINT — a rule about the ORDER operations may happen in",
+      "'Open the file before you read it' — a rule about order, not about values."
+    ],
+    "FIFO": [
+      "FIFO — First In, First Out",
+      "A canteen queue: join at the back, get served from the front."
+    ],
+    "CFG": [
+      "CFG — Control Flow Graph: one method's statements and the jumps between them",
+      "A map of the code inside a single function — not of an object's life story."
+    ],
+    "call graph": [
+      "CALL GRAPH — nodes are methods, edges mean 'may call'",
+      "Shows who calls whom across the program — no states, no order of events."
+    ],
+    "activity diagram": [
+      "ACTIVITY DIAGRAM — a UML picture of workflow activities and decisions",
+      "Steps of a business process — activities, not states of one object."
+    ],
+    "state coverage": [
+      "STATE COVERAGE — every state of the FSM visited by some test",
+      "Touch every circle of the machine at least once."
+    ],
+    "transition coverage": [
+      "TRANSITION COVERAGE — every transition of the FSM taken by some test",
+      "Ride every arrow of the machine at least once."
+    ],
+    "transition-pair coverage": [
+      "TRANSITION-PAIR COVERAGE — every pair of consecutive transitions exercised",
+      "Every arrow-then-arrow combo of length two."
+    ]
+  },
+  "scenarios": {
+    "QB": "`QueueBuffer` is a **FIFO** queue of capacity **3**; each slot is abstracted to `[null]` or `[obj]` — the stored values are irrelevant, only occupancy matters."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Bugs that live in the order",
+      "text": "Some bugs aren't about wrong values — they're about wrong order. Read a file before opening it: crash. Pop an empty stack: crash. Rules like 'open before read' are [[sequencing constraint]]s, and the code maps you may know can't see them: a [[CFG]] draws one method's insides, a [[call graph]] only says who calls whom, an [[activity diagram]] draws workflow steps. None remembers what the object is in the middle of.\n\nThis chapter builds the model that does: the [[FSM]]. Circles are [[state]]s — 'file open', 'buffer full'. Arrows are the operations that move between them. The legal orders of operations are exactly the paths through the machine."
+    },
+    {
+      "t": "taps",
+      "hint": "Testers collect rules before modelling. **Tap every rule that constrains the ORDER of operations.**",
+      "items": [
+        { "txt": "📂 a file must be opened before read() is called", "ok": true },
+        { "txt": "🧮 pop() must never run on an empty stack", "ok": true },
+        { "txt": "🏧 an ATM accepts the PIN only after reading the card", "ok": true },
+        { "txt": "💰 deposit amounts must be positive numbers", "ok": false },
+        { "txt": "⚡ every request must finish within 2 seconds", "ok": false }
+      ],
+      "expl": "Three rules say *when* an operation may run — [[sequencing constraint]]s. 'Positive numbers' constrains a value and '2 seconds' constrains speed; neither cares about order. Order rules need a model that remembers the current [[state]]."
+    },
+    {
+      "t": "classify",
+      "hint": "Pick the right map for each testing job. Same test every time: **what do the nodes stand for?**",
+      "buckets": ["FSM", "CFG", "call graph"],
+      "items": [
+        { "txt": "which of 40 methods may invoke which, to plan integration", "k": 2 },
+        { "txt": "every if/else route inside one method's body", "k": 1 },
+        { "txt": "a music player: play() allowed only while paused or stopped", "k": 0 },
+        { "txt": "a file object: read() legal only between open() and close()", "k": 0 },
+        { "txt": "does some input skip the loop inside compute()?", "k": 1 },
+        { "txt": "a vending machine across coin → select → dispense", "k": 0 }
+      ],
+      "expl": "Nodes name the model: methods → [[call graph]], one method's statements → [[CFG]], situations of an object → [[FSM]]. Only the FSM remembers what the object is in the middle of, so only it can check operation order."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q9"],
+      "q": "Which of the following models is best to capture state behavior when testing sequencing constraints of a program or module?",
+      "opts": [
+        "Activity Diagrams",
+        "Control Flow Graphs (CFGs)",
+        "Finite State Machines (FSMs)",
+        "Call Graphs"
+      ],
+      "ans": 2,
+      "hints": ["'Sequencing constraint' = order rule — which model has **states**?"],
+      "expl": "'Open before read' lives in states and the operations that move between them — exactly what an [[FSM]] draws. An [[activity diagram]] draws workflow steps, a [[CFG]] draws one method's insides, a [[call graph]] draws who-may-call-whom — none tracks the object's current [[state]]."
+    },
+    {
+      "t": "story",
+      "title": "One class, how many states?",
+      "img": "/duo-assets/software-testing/2025T1-Quiz1_p8_c7bb3ef5aa.jpeg",
+      "text": "The 2025-Jan paper hands you real Java — a `QueueBuffer` class — and asks you to design its FSM. The spec fixes the abstraction: capacity **3**, each slot recorded only as `[null]` or `[obj]` (the stored values are irrelevant), and it is [[FIFO]] — elements are enqueued at the back and dequeued from the front.\n\nSo what counts as a [[state]]? Not every slot pattern you can imagine — only the configurations the queue can actually reach. First job: find them, then count them."
+    },
+    {
+      "t": "taps",
+      "hint": "It's FIFO: add at the back, remove from the front. **Tap every configuration this buffer can actually reach.**",
+      "items": [
+        { "txt": "`{[null],[null],[null]}`", "ok": true },
+        { "txt": "`{[null],[null],[obj]}`", "ok": true },
+        { "txt": "`{[obj],[null],[obj]}`", "ok": false },
+        { "txt": "`{[null],[obj],[obj]}`", "ok": true },
+        { "txt": "`{[obj],[obj],[obj]}`", "ok": true }
+      ],
+      "expl": "`{[obj],[null],[obj]}` needs a **hole**, and FIFO cannot make one: enqueue only appends at the back, dequeue only removes the front. Only the contiguous fill levels are reachable, so counting states means counting fill levels — not slot patterns."
+    },
+    {
+      "t": "worked",
+      "h": "The state-counting machine",
+      "intro": "Fresh spec, same rules: a [[FIFO]] buffer of capacity **6**, slots abstracted to `[null]`/`[obj]`. Predict each step.",
+      "steps": [
+        {
+          "prompt": "Can `{[obj],[null],[obj],[null],[null],[null]}` ever occur?",
+          "opts": ["never — FIFO keeps elements contiguous", "yes — any slot pattern can occur"],
+          "ans": 0,
+          "reveal": "Enqueue touches only the back, dequeue only the front — a hole can never form."
+        },
+        {
+          "prompt": "So the only thing that distinguishes two states is —",
+          "opts": ["how many slots are filled", "which exact slots are filled"],
+          "ans": 0,
+          "reveal": "Values are abstracted away and holes are impossible: the fill count IS the state."
+        },
+        {
+          "prompt": "Fill count runs 0,1,2,3,4,5,6. How many states?",
+          "opts": ["7", "2⁶ = 64"],
+          "ans": 0,
+          "reveal": "States = capacity + 1. 64 treats each slot as an independent bit — the exam's planted trap."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q33"],
+      "scenario": "QB",
+      "q": "What is the number of states in the FSM?",
+      "opts": ["4", "5", "6", "8"],
+      "ans": 0,
+      "hints": ["FIFO leaves no holes — count the **fill levels**", "Capacity 3 → levels 0, 1, 2, 3"],
+      "expl": "Fill levels 0–3 give **4** states — capacity + 1. **8** = 2³ treats each slot as an independent bit; FIFO contiguity makes those holey patterns unreachable. **5** invents a phantom exception state the abstraction never defines."
+    },
+    {
+      "t": "story",
+      "title": "Reading the arrows",
+      "graph": {
+        "nodes": [
+          { "id": "0", "x": 0, "y": 0, "h": "0 obj" },
+          { "id": "1", "x": 2, "y": 0, "h": "1 obj" },
+          { "id": "2", "x": 4, "y": 0, "h": "2 obj" },
+          { "id": "3", "x": 6, "y": 0, "h": "3 obj" }
+        ],
+        "edges": ["0>1", "1>2", "2>3", "3>2", "2>1", "1>0"],
+        "start": "0"
+      },
+      "text": "Here is the machine those states make — each node is a fill count, and neighbours are joined both ways (arrowheads at both ends). Moving **right** adds an `[obj]`: that is `enqueue()`, legal only while there is room — [[guard]] `!isFull()`. Moving **left** removes one: `dequeue()`, guard `!isEmpty()`.\n\nAnd `isEmpty()` / `isFull()` themselves? They only read `queue.size()` and answer true or false — pure observers, no arrow, no [[transition]].\n\nThe exam hands you one arrow and asks which method fired it and which guard allowed it. The tell is occupancy: count the `[obj]`s. Up by one → enqueue. Down by one → dequeue."
+    },
+    {
+      "t": "chunks",
+      "hint": "Straight from the class. **Tap the guard of enqueue().**",
+      "render": "code",
+      "chunks": [
+        { "txt": "public void enqueue(int n) {", "ok": false },
+        { "txt": "  if (!isFull())", "ok": true },
+        { "txt": "    queue.addLast(n);", "ok": false },
+        { "txt": "public int dequeue() {", "ok": false },
+        { "txt": "  if (!isEmpty())", "ok": false },
+        { "txt": "    return queue.removeFirst();", "ok": false }
+      ],
+      "expl": "`if (!isFull())` wraps `addLast` — that condition is enqueue's [[guard]]. `!isEmpty()` guards `removeFirst()`, which is dequeue. The paper's favourite trick is pinning one method's guard on the other's transition."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each call. One test: **does the buffer's contents change?**",
+      "buckets": ["changes the state", "state unchanged"],
+      "items": [
+        { "txt": "isEmpty() on a half-full buffer", "k": 1 },
+        { "txt": "enqueue(7) on a half-full buffer", "k": 0 },
+        { "txt": "isFull() on an empty buffer", "k": 1 },
+        { "txt": "dequeue() on a full buffer", "k": 0 },
+        { "txt": "enqueue(9) on a FULL buffer", "k": 1 },
+        { "txt": "dequeue() on an empty buffer", "k": 1 }
+      ],
+      "expl": "Observers never move the machine — and neither does a blocked operation: `enqueue` on a full buffer only prints a message, `dequeue` on an empty one only throws. Contents change only when a [[guard]] is true and its operation actually runs."
+    },
+    {
+      "t": "contrast",
+      "hint": "One method fired `{[null],[null],[obj]}` → `{[null],[obj],[obj]}`. **Tap it.**",
+      "graph": {
+        "nodes": [
+          { "id": "0", "x": 0, "y": 0, "h": "0 obj" },
+          { "id": "1", "x": 2, "y": 0, "h": "1 obj" },
+          { "id": "2", "x": 4, "y": 0, "h": "2 obj" },
+          { "id": "3", "x": 6, "y": 0, "h": "3 obj" }
+        ],
+        "edges": ["1>2"],
+        "start": "1",
+        "goal": "2"
+      },
+      "a": { "txt": "enqueue() — guard `!isFull()`", "ok": true },
+      "b": { "txt": "dequeue() — guard `!isEmpty()`", "ok": false },
+      "expl": "Count the `[obj]`s: 1 → 2, occupancy went up, so an element was added — `enqueue()`, [[guard]] `!isFull()`. `dequeue()` only ever moves occupancy down. The arrow's direction names the method, and the method names its own guard."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q34"],
+      "scenario": "QB",
+      "q": "Identify the statement(s) that is/are true about the FSM.",
+      "opts": [
+        "isEmpty() method does not result in a change of state.",
+        "(!isEmpty()) is the precondition for the transition {[null],[obj],[obj]} → {[obj],[obj],[obj]}.",
+        "The transition {[null],[obj],[obj]} → {[obj],[obj],[obj]} is triggered by dequeue().",
+        "The transition {[null],[null],[null]} → {[null],[null],[obj]} is triggered by enqueue()."
+      ],
+      "ans": [0, 3],
+      "hints": ["Count the `[obj]`s on each side of every arrow", "Occupancy up = enqueue, guard **!isFull()**"],
+      "expl": "The transition 2 obj → 3 obj moves occupancy UP, so it is `enqueue()` guarded by `!isFull()` — calling it dequeue() or guarding it with `!isEmpty()` pins the wrong method on the arrow. `isEmpty()` is a pure observer, and 0 obj → 1 obj is a textbook `enqueue()` — both true. **Partial marking**: a missed true or an extra false both cost, so pick exactly these two."
+    },
+    {
+      "t": "story",
+      "title": "Two names, one picture",
+      "text": "Step back and squint: an FSM is just a graph in costume. A [[state]] is a node; a [[transition]] is an edge with a label. Nothing else changes.\n\nSo every graph coverage criterion translates word for word: touch every node ↔ [[state coverage]]. Ride every edge ↔ [[transition coverage]]. Take every two-edge sequence ↔ [[transition-pair coverage]]. The equivalence is exact — same requirements, different vocabulary.\n\nThe exam's favourite distractor is the stronger neighbour: it offers edge-pair when the twin is edge, transition-pair when the twin is transition. Translate the noun; refuse anything stronger or weaker."
+    },
+    {
+      "t": "classify",
+      "hint": "Translate each FSM demand into its graph twin — **exact twin, not the stronger neighbour.**",
+      "buckets": ["node coverage", "edge coverage", "edge-pair coverage"],
+      "items": [
+        { "txt": "every state visited at least once", "k": 0 },
+        { "txt": "every transition taken at least once", "k": 1 },
+        { "txt": "every pair of consecutive transitions taken", "k": 2 },
+        { "txt": "every arrow of the machine ridden by some test", "k": 1 },
+        { "txt": "every circle of the machine reached by some test", "k": 0 }
+      ],
+      "expl": "State ↔ node, transition ↔ edge, transition-pair ↔ edge-pair — a mechanical dictionary. Drifting to edge-pair for 'every transition' is taking the **stronger neighbour**, the exam's planted distractor. Translate the noun; keep the strength."
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange weakest to strongest** — how much each demands of the same test set.",
+      "items": [
+        "state coverage — touch every circle",
+        "transition coverage — ride every arrow",
+        "transition-pair coverage — every two-arrow sequence"
+      ],
+      "expl": "Riding every arrow already touches every circle, and covering every two-arrow pair already rides every arrow — each level subsumes the one below. That is why a stronger criterion is never *equivalent* to a weaker one; equivalence questions want the exact twin."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q202"],
+      "q": "Which of the following graph coverage criteria is equivalent to state coverage on a finite state machine (FSM)?",
+      "opts": ["Node coverage", "Edge coverage", "Edge-pair coverage", "Prime path coverage"],
+      "ans": 0,
+      "hints": ["Translate the noun: state = **node**"],
+      "expl": "States are the nodes, so 'visit every state' is literally **node coverage**. Edge coverage is [[transition coverage]]'s twin — the stronger neighbour, not an equivalent. Stronger is not equal."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q26"],
+      "q": "Edge coverage on graphs is equivalent to which of the following coverage criteria on finite state machines (FSM)?",
+      "opts": ["State coverage", "Transition coverage", "Transition-pair coverage", "None of these"],
+      "ans": 1,
+      "hints": ["Translate the noun: edge = **transition**"],
+      "expl": "Edges are transitions: walking every edge is taking every transition — **[[transition coverage]]**. Transition-pair is the planted stronger neighbour (edge-pair's twin); [[state coverage]] is the weaker one (node's twin). Same dictionary, read in the other direction."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks", "2026-May · 5 marks"],
+      "qids": [
+        "software-testing-quiz-1-2026-jan-q11",
+        "software-testing-quiz-1-2026-may-q10"
+      ],
+      "q": "Which of the following graph coverage criteria is equivalent to transition coverage on a finite state machine (FSM)?",
+      "opts": ["Node coverage", "Edge coverage", "Edge-pair coverage", "Prime path coverage"],
+      "ans": 1,
+      "hints": ["Translate the noun: transition = **edge**"],
+      "expl": "A transition IS an edge, so [[transition coverage]] translates to **edge coverage**, exactly. This wording appeared verbatim in two sittings, and both times edge-pair — the stronger neighbour — sat there as bait. Node coverage is [[state coverage]]'s twin: too weak.",
+      "why": {
+        "q": "Quick why-check — edge coverage and not edge-pair, because:",
+        "opts": [
+          "a transition is ONE edge — the twin must match exactly",
+          "edge-pair also covers every edge, so it works too"
+        ],
+        "ans": 0,
+        "txt": "equivalence means the same requirements — stronger is not equal."
+      }
+    }
+  ]
+}

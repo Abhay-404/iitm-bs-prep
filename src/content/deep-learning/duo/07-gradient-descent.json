@@ -1,0 +1,355 @@
+{
+  "id": "dl-q1-gradient-descent",
+  "title": "Count the steps, size the stride",
+  "sub": "update rule · updates/epoch · lr decay · η curves",
+  "marks": "30 marks over 5 sittings · asked in all 5 papers",
+  "glyph": "⛰️",
+  "appearances": 11,
+  "terms": ["epoch", "batch size", "vanilla GD", "mini-batch GD", "SGD", "learning rate", "decay schedule"],
+  "gloss": {
+    "gradient": ["GRADIENT (∇) — the slope of the loss at the current weights", "How steep the ground is under your feet right now — big gradient = steep, near-zero = flat."],
+    "learning rate": ["LEARNING RATE (η) — the fixed step-size knob in w ← w − η∇", "How big a stride each step takes. Too small = crawl, too big = overshoot."],
+    "update": ["UPDATE — one application of w ← w − η∇", "One nudge of every weight in the network. Also called a step or an iteration."],
+    "epoch": ["EPOCH — one complete pass over the whole training set", "Every data point seen exactly once = one epoch."],
+    "batch size": ["BATCH SIZE (B) — how many data points feed one gradient", "How many examples you look at before taking ONE step."],
+    "vanilla GD": ["VANILLA (BATCH) GRADIENT DESCENT — gradient over ALL N points, then ONE update", "Reads the entire dataset, then moves once. Exactly 1 update per epoch, always."],
+    "mini-batch GD": ["MINI-BATCH GRADIENT DESCENT — one update per batch of B points", "Chops the N points into batches of B: N ÷ B updates every epoch."],
+    "SGD": ["SGD — STOCHASTIC GRADIENT DESCENT, batch size 1", "One update per single data point: N updates per epoch — many steps, each noisy."],
+    "decay schedule": ["DECAY SCHEDULE — η shrinks as training runs, e.g. η_t = η₀e^(−kt)", "Big strides early, careful steps later. t counts UPDATES and starts at 0."],
+    "loss": ["LOSS — the error number training tries to shrink", "The score of how wrong the network is; gradient descent walks downhill on it."]
+  },
+  "scenarios": {
+    "BIRDS": "You are training a neural network to classify **200** species of birds from audio recordings, on a dataset of **100,000** audio clips."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "One step becomes a run",
+      "text": "The sigmoid chapter ended with ONE downhill move: w ← w − η∇ — read the slope ∇, step against it, stride sized by the [[learning rate]] η.\n\nReal training repeats that move over a dataset of N examples, and one full pass over all N is an [[epoch]]. The choice that decides everything: feed ALL N examples into one gradient before moving ([[vanilla GD]]), feed one example at a time ([[SGD]]), or feed batches of B ([[mini-batch GD]]).\n\nSame data, wildly different move counts — and every sitting of this exam grades that counting. This act asks two things of one step: how BIG is it, and how OFTEN does it happen?"
+    },
+    {
+      "t": "guess",
+      "q": "Gut call: a network trains on **10,000** photos with [[vanilla GD]]. In one [[epoch]], how many times do the weights actually move?",
+      "opts": ["10,000 — once per photo", "Once — after all photos are seen"],
+      "ans": 1,
+      "expl": "Most guess 10,000 — but [[vanilla GD]] reads ALL the photos, averages one [[gradient]], and takes ONE step per epoch. Every sitting cashes in on that instinct; by the end you'll count updates cold."
+    },
+    {
+      "t": "chunks",
+      "hint": "The move itself, up close. **Tap the piece that measures how steep the ground is** right now.",
+      "pre": "w_{t+1} =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "w_t", "ok": false },
+        { "txt": "-\\ \\eta", "ok": false },
+        { "txt": "\\nabla w_t", "ok": true }
+      ],
+      "expl": "∇w_t is the [[gradient]] — the local slope of the [[loss]]. η is the fixed [[learning rate]] knob, so one step's length is η × |gradient|. Nothing else modulates it: steep ground → long step, flat ground → tiny step."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same η at both spots. **Tap the spot where one update barely moves the weights.**",
+      "a": { "txt": "⛰️ steep hillside — gradient = 8", "ok": false },
+      "b": { "txt": "🏜️ flat plateau — gradient = 0.1", "ok": true },
+      "expl": "Step = η × |[[gradient]]|: 0.1η versus 8η. On plateaus [[vanilla GD]] crawls — the step faithfully copies the steepness, and the papers grade exactly that proportionality."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q249"],
+      "q": "Gradient descent uses the update rule $w_{t+1} = w_t - \\eta\\nabla w_t$, where $w_t$ is the weight vector at time step t and η is the [[learning rate]]. Select the behaviour of the algorithm. (select all)",
+      "opts": [
+        "The weight update is tiny at a gentle loss surface.",
+        "The weight update is tiny at a steep loss surface.",
+        "The weight update is large at a steep loss surface.",
+        "The weight update is large at a gentle loss surface."
+      ],
+      "ans": [0, 2],
+      "expl": "Step length = η × |[[gradient]]|, so it tracks steepness: large where steep, tiny where gentle. The other pair describes an ADAPTIVE optimiser (Adam-style damping), not what w − η∇ does. **Partial marking**: tick exactly the proportional pair."
+    },
+    {
+      "t": "classify",
+      "hint": "A TA tunes a marking scheme over 100 answer sheets — one full pass = one epoch. Sort each batch setting: **updates per pass?**",
+      "buckets": ["1 update", "2–10 updates", "100 updates"],
+      "items": [
+        { "txt": "🗂️ batch size = 100 (all sheets at once)", "k": 0 },
+        { "txt": "🗂️ batch size = 10", "k": 1 },
+        { "txt": "🗂️ batch size = 1", "k": 2 },
+        { "txt": "🗂️ batch size = 25", "k": 1 },
+        { "txt": "🗂️ batch size = 50", "k": 1 }
+      ],
+      "expl": "Updates per pass = 100 ÷ [[batch size]]. Batch **1** is the trap: it gives 100 updates — the MOST, not one. Batch = all 100 is [[vanilla GD]]: exactly 1. Batch size and update count run in opposite directions."
+    },
+    {
+      "t": "worked",
+      "h": "The counting recipe",
+      "intro": "A dataset of **600** points, [[mini-batch GD]] with [[batch size]] **20**, trained for **5** epochs.",
+      "steps": [
+        {
+          "prompt": "updates in ONE epoch = 600 ÷ 20 = —",
+          "opts": ["30", "20"],
+          "ans": 0,
+          "reveal": "Updates per epoch = N ÷ B, one per batch (round UP if a partial batch is left over)."
+        },
+        {
+          "prompt": "total updates across all 5 epochs = —",
+          "opts": ["30 × 5 = 150", "still 30"],
+          "ans": 0,
+          "reveal": "Total = (N ÷ B) × epochs. Every update touches every parameter once."
+        },
+        {
+          "prompt": "same 600 points, but VANILLA GD (batch = all 600): updates per epoch = —",
+          "opts": ["1", "600"],
+          "ans": 0,
+          "reveal": "Vanilla GD eats all N points, then moves ONCE. Always 1 per epoch — N is bait."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q42"],
+      "q": "To learn the parameters of a neural network, [[mini-batch GD]] is run on a dataset of size **1000** with [[batch size]] **25** for **10** epochs. Find the number of times each parameter is updated.",
+      "ans": 400,
+      "expl": "1000 ÷ 25 = 40 updates per epoch; × 10 epochs = **400**. **40** stops after one epoch; **10** is the vanilla-GD answer; **10000** would be [[SGD]] with batch 1.",
+      "why": {
+        "q": "Quick why-check — it's 400 because:",
+        "opts": ["each of 10 epochs gives 1000 ÷ 25 = 40 updates", "each of 25 batches gives 1000 ÷ 10 = 100 updates"],
+        "ans": 0,
+        "txt": "exactly — batches per epoch first (N ÷ B), then multiply by epochs."
+      }
+    },
+    { "t": "speedintro" },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q250"],
+      "speed": true,
+      "q": "A network trains on **5000** data-points using [[mini-batch GD]] with a batch size of **50**, for **100** epochs. How many times does each parameter in the network get updated?",
+      "ans": 10000,
+      "expl": "(5000 ÷ 50) × 100 = 100 × 100 = **10000**. **100** is the forgot-to-multiply trap; **500000** would be [[SGD]] with batch size 1."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q18"],
+      "scenario": "BIRDS",
+      "speed": true,
+      "q": "You decide to start with **vanilla** gradient descent. How many parameter updates does the network perform per epoch?",
+      "ans": 1,
+      "expl": "[[vanilla GD]] averages all **100,000** clip-gradients into one, then moves once — exactly **1** per epoch. 100,000 counts forward passes, not updates."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q19"],
+      "scenario": "BIRDS",
+      "speed": true,
+      "q": "You switch to [[mini-batch GD]] with batch size **50**. How many parameter updates does the network now perform per epoch?",
+      "ans": 2000,
+      "expl": "100,000 ÷ 50 = **2000** — same sweep of the data, 2000 moves instead of 1. **50** confuses batch size with batch count. If B didn't divide N evenly, round UP: ⌈N/B⌉."
+    },
+    {
+      "t": "compare",
+      "q": "Dataset of 100,000 points. Compute-time to earn ONE parameter [[update]]:",
+      "a": "vanilla (batch) GD",
+      "b": "mini-batch GD, B = 50",
+      "ans": ">",
+      "expl": "Batch GD must run forward-and-backward over all 100,000 points before it may move once; mini-batch pays for only 50. One update costs a full-dataset pass versus a 50-clip pass — 2000× the work per step."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q48"],
+      "q": "A data scientist trains a model on a massive dataset of **billions** of points and finds Batch GD computationally infeasible. What is the primary reason, requiring an alternative like [[SGD]]?",
+      "opts": [
+        "It is impossible to fit the entire large dataset into the computer's memory (RAM) at once.",
+        "The gradient calculated by Batch GD is often too noisy and inaccurate, leading to poor convergence.",
+        "Batch GD is guaranteed to get stuck in sharp local minima, whereas SGD can escape them.",
+        "Batch GD requires calculating the gradient of the loss function with respect to the parameters over the entire dataset for a single update, which is computationally very expensive."
+      ],
+      "ans": 3,
+      "expl": "One update = a full pass over billions of points — that per-update cost is the blocker. **RAM** is the bait: you can stream data from disk and accumulate the gradient, so memory is not fundamental. Batch GD's gradient is the LEAST noisy (that option is backwards), and 'guaranteed' stuck is far too strong."
+    },
+    {
+      "t": "story",
+      "title": "The step size is a dial",
+      "text": "You can count the moves. This act sizes them.\n\nη is a dial. Too small: the [[loss]] creeps down for 50 epochs and never arrives. Too big: each step overshoots the valley floor and lands on the far wall — the loss bounces, or even grows. The papers hand you loss-vs-epoch curves and ask which η drew each one.\n\nTo read those shapes, watch η act on the simplest loss there is: f(x) = x². One line of algebra will tell you whether a run glides home or explodes."
+    },
+    {
+      "t": "worked",
+      "h": "Two steps down x²",
+      "intro": "Take f(x) = x², start at x₀ = **5**, [[learning rate]] η = **0.1** — watch two steps.",
+      "steps": [
+        {
+          "prompt": "slope of x² at x = 5 is 2 × 5 = —",
+          "opts": ["10", "5"],
+          "ans": 0,
+          "reveal": "The slope (gradient) of x² is 2x — the power 2 falls down in front."
+        },
+        {
+          "prompt": "x₁ = 5 − 0.1 × 10 = —",
+          "opts": ["4", "4.9"],
+          "ans": 0,
+          "reveal": "new = old − η × gradient. So every step: x → x − η·2x = (1 − 2η)·x."
+        },
+        {
+          "prompt": "each step multiplies x by 1 − 2(0.1) = 0.8, so TWO steps multiply by —",
+          "opts": ["0.8² = 0.64", "0.8 × 2 = 1.6"],
+          "ans": 0,
+          "reveal": "k steps ⇒ factor (1 − 2η)ᵏ. Check: 5 → 4 → 3.2 = 5 × 0.64."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "f(x) = x², η = 0.25, start x₀ = 8. Each step: x → (1 − 2η)·x. **Fill the two missing values.**",
+      "cols": ["step t", "xₜ"],
+      "rows": [
+        ["0", "8"],
+        ["1", { "ans": 4 }],
+        ["2", { "ans": 2 }]
+      ],
+      "expl": "Factor 1 − 2(0.25) = 0.5, so 8 → 4 → 2: after k steps, x = (1 − 2η)ᵏ × x₀. One multiplier tells the whole trajectory."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2025-may-q50"],
+      "eq": "f(x, y) = x² + y²",
+      "q": "Starting at (x₀, y₀), run **two** steps of gradient descent with [[learning rate]] η = **0.2** to obtain (x₂, y₂). If (x₂, y₂) = α · (x₀, y₀), enter the value of α correct to **two** places after the decimal.",
+      "ans": 0.36,
+      "range": [0.35, 0.37],
+      "hints": ["Same recipe as the table: **one shrink factor**, applied twice."],
+      "expl": "∇f = (2x, 2y), so each step scales both coordinates by 1 − 2(0.2) = 0.6; two steps → 0.6² = **0.36**, whatever the start point. **0.6** stops after one step; **0.64** comes from dropping the 2 in the derivative (0.8²)."
+    },
+    {
+      "t": "contrast",
+      "hint": "Gradient descent runs on L(w) = w², start w₀ = 3. **Tap the η that makes the loss GROW every step.**",
+      "a": { "txt": "η = 0.2", "ok": false },
+      "b": { "txt": "η = 1.2", "ok": true },
+      "expl": "Each step multiplies w by 1 − 2η. η = 0.2 → factor 0.6: w shrinks toward 0. η = 1.2 → factor −1.4, and |−1.4| > 1: w flips sign and GROWS, [[loss]] ×1.96 per step. A bouncing or climbing loss curve is the too-big-η signature."
+    },
+    {
+      "t": "classify",
+      "hint": "Four training runs, seen only as loss-vs-epoch curves. Sort each by **what the learning rate must have been.**",
+      "buckets": ["η too small", "η about right", "η too big"],
+      "items": [
+        { "txt": "📉 creeps down slowly, still falling at epoch 50", "k": 0 },
+        { "txt": "📉 dives in the first 10 epochs, then flat at a low value", "k": 1 },
+        { "txt": "📈 bounces between 0.5 and 1.0, no downward trend", "k": 2 },
+        { "txt": "📈 climbs higher every single epoch", "k": 2 }
+      ],
+      "expl": "Bouncing or climbing = overshooting the valley each step = **too big** — a tiny η can never oscillate, only crawl. 'Still falling at 50' is the too-small signature: smooth, patient, unfinished. Fast fall that settles low = about right."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q46"],
+      "q": "Training loss across 50 epochs for three learning rates **0.001, 0.01, 1.0**. Graph A: smooth but very slow convergence. Graph B: fast convergence to a low loss. Graph C: oscillates, never converges. Match each graph with its most likely [[learning rate]].",
+      "opts": [
+        "A → 0.01 , B → 0.001 , C → 1.0",
+        "A → 0.001 , B → 0.01 , C → 1.0",
+        "A → 1.0 , B → 0.001 , C → 0.01",
+        "A → 0.01 , B → 1.0 , C → 0.001"
+      ],
+      "ans": 1,
+      "expl": "Rank the curves by speed and stability, then hand out η in increasing order: slow-smooth A → **0.001**, fast-stable B → **0.01**, oscillating C → **1.0**. The tempting wrong option hands A the bigger 0.01 — but a bigger step size cannot be the slower curve on the same problem."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q4"],
+      "q": "Two runs of gradient descent on $\\mathcal{L}(w) = w^2$ from the same start $w_0 = 2$ use learning rates **0.3** and **1.1**. Graph X: loss **4 → 0.64 → ≈0.1**, flat at 0 from step 3. Graph Y: loss grows from **4** to **≈220** by step 11. Which option could be correct?",
+      "opts": [
+        "X uses η = 1.1, Y uses η = 0.3",
+        "X uses η = 0.3, Y uses η = 1.1"
+      ],
+      "ans": 1,
+      "expl": "Multiplier 1 − 2η: for η = 0.3 it's 0.4, loss ×0.16 per step — 4 → 0.64 → 0.10, exactly X. For η = 1.1 it's −1.2, loss ×1.44 per step — ≈220 by step 11, exactly Y. Converging curve takes the small rate, diverging curve the big one."
+    },
+    {
+      "t": "story",
+      "title": "Scheduling the dial",
+      "text": "One fixed η is a compromise: far from the valley you want big strides, near it you want careful steps.\n\nA [[decay schedule]] gives you both — $\\eta_t = \\eta_0 e^{-kt}$ shrinks the rate as training runs. Read the fine print the papers always include: t counts UPDATES, not epochs; it starts at ZERO; and it bumps only when the weights actually move.\n\nSo the whole question is bookkeeping: how many updates happen (act one's counting recipe), and which t the FINAL one carries."
+    },
+    {
+      "t": "worked",
+      "h": "Decay's off-by-one",
+      "intro": "[[vanilla GD]] on **30** samples for **3** epochs; [[decay schedule]] $\\eta_t = 0.95e^{-0.25t}$, where t starts at 0 and increments only when the parameters are updated.",
+      "steps": [
+        {
+          "prompt": "total updates during training = —",
+          "opts": ["3", "90"],
+          "ans": 0,
+          "reveal": "Vanilla = 1 update per epoch → 3 updates. The 30 samples are bait for the SGD misread."
+        },
+        {
+          "prompt": "3 updates, counting from zero, carry the indices t = —",
+          "opts": ["0, 1, 2", "1, 2, 3"],
+          "ans": 0,
+          "reveal": "n updates from zero use t = 0 … n−1 — the LAST update runs on t = n−1, never n."
+        },
+        {
+          "prompt": "final η = $0.95e^{-0.25\\times 2}$ = 0.576204… and the paper says 'if your answer is 0.12345, enter 0.123' — so enter —",
+          "opts": ["0.576", "0.576204"],
+          "ans": 0,
+          "reveal": "Exactly three decimals — no calculator tail. The graded band around the key absorbs any last-digit wobble."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Vanilla GD, 5 epochs, t starts at 0 and bumps on each update. **Tap the t the FINAL update carries.**",
+      "a": { "txt": "t = 4", "ok": true },
+      "b": { "txt": "t = 5", "ok": false },
+      "expl": "5 updates counted from zero carry t = 0, 1, 2, 3, 4 — the final one uses t = **4**, one less than the update count. t = 5 would belong to a 6th update that never happens."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q6"],
+      "eq": "$\\eta_t = 0.8\\exp(-0.2t)$",
+      "q": "A training set has **12** samples. [[vanilla GD]] updates the model parameters over **4** epochs. The [[learning rate]] follows the exponential decay above, where t starts from zero and increments only when the parameters are updated. Value of η at the end of training? (up to 3 decimal points: 0.12345 → 0.123)",
+      "ans": 0.439,
+      "range": [0.436, 0.442],
+      "hints": ["Vanilla ⇒ **4 updates** total. Which t does the LAST one carry?"],
+      "expl": "Vanilla ⇒ 4 updates, indexed t = 0, 1, 2, 3, so the last uses η = 0.8e^{−0.6} = 0.4390… → **0.439**. **0.359** (t = 4) is the off-by-one — that η belongs to a 5th update that never happens. The **12** samples are bait for the SGD misread (48 updates)."
+    },
+    {
+      "t": "story",
+      "title": "What is a step made of?",
+      "text": "Counting told you how OFTEN the weights move; η and its schedule told you how FAR. The chapter's closing multi-select asks one last thing: WHAT each step is made of.\n\n[[vanilla GD]] steps on the exact [[gradient]] of the average [[loss]] — every point consulted, so a small-enough η is guaranteed to step downhill. [[SGD]] steps on a one-point ESTIMATE: right on average, noisy every single time.\n\nAnd one optimiser you'll meet properly next lesson — momentum — remembers its past steps as a stored velocity and adds that to each move. Fast on long slopes; but at the valley floor the velocity doesn't vanish instantly, so it can carry the weights PAST the minimum."
+    },
+    {
+      "t": "contrast",
+      "hint": "The total loss averages all N points. **Tap the method whose every step uses that loss's EXACT gradient.**",
+      "a": { "txt": "batch GD (B = N)", "ok": true },
+      "b": { "txt": "SGD (B = 1)", "ok": false },
+      "expl": "The exact gradient of an average over N points needs all N — that's batch GD. [[SGD]]'s one-point gradient is an unbiased ESTIMATE: right on average, noisy at every individual step — hence the zig-zag path."
+    },
+    {
+      "t": "contrast",
+      "hint": "The weights reach the valley floor, where the [[gradient]] ≈ 0. **Tap the optimiser that can still sail past the minimum.**",
+      "a": { "txt": "🛑 plain GD — step = η × gradient", "ok": false },
+      "b": { "txt": "🎳 momentum GD — step also adds the stored velocity", "ok": true },
+      "expl": "Plain GD's step is η × [[gradient]] — at the floor that is η × 0, so it parks. Momentum's stored velocity is NOT zero on arrival: the weights get carried past the minimum and up the far wall, then have to U-turn — next lesson's whole story."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q7"],
+      "q": "Which of the following statements are TRUE about training neural networks? (select all)",
+      "opts": [
+        "Stochastic gradient descent (batch size B = 1) computes the true gradient of the total loss function at each step.",
+        "In mini-batch gradient descent with batch size B on a dataset of N points, one epoch consists of ⌈N/B⌉ parameter updates.",
+        "Momentum-based gradient descent can overshoot a narrow valley because accumulated velocity carries the parameters past the minimum.",
+        "In vanilla (batch) gradient descent, each step is guaranteed to decrease the loss for a sufficiently small learning rate on a smooth loss function."
+      ],
+      "ans": [1, 2, 3],
+      "hints": ["**⌈N/B⌉** is act one's recipe — and what would stored velocity do at the valley floor?"],
+      "expl": "True: ⌈N/B⌉ updates per epoch, momentum's stored velocity carries weights past a minimum (next lesson's whole story), and a small-enough η on a smooth [[loss]] always steps downhill. [[SGD]]'s one-point gradient is an unbiased ESTIMATE, never the true gradient at a given step. **Partial marking**: an extra wrong tick costs as much as a missed right one."
+    }
+  ]
+}

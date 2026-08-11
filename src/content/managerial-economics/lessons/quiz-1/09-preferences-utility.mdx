@@ -1,0 +1,135 @@
+---
+id: q1-l9-preferences-utility
+title: Preferences & utility
+exam: Quiz-1
+week: 4
+order: 9
+marksPerSitting: 1.2
+recurs: "2/5"
+concept: preferences-utility
+prereqs: [q1-l8-budget-line]
+questionIds:
+  - managerial-economics-quiz-1-2025-jan-q216
+  - managerial-economics-quiz-1-2025-jan-q217
+  - managerial-economics-quiz-1-2025-may-q261
+  - managerial-economics-quiz-1-2025-may-q262
+glossary:
+  - term: completeness
+    gloss: Given any two baskets you can always say which you prefer, or that you like them equally. No shrugging.
+  - term: transitivity
+    gloss: If you like A at least as much as B, and B at least as much as C, you must like A at least as much as C.
+  - term: monotonicity
+    gloss: More is better. Adding to a basket never makes you worse off.
+  - term: convex preferences
+    gloss: A mix of two equally good baskets is never worse than either of them. Balance beats extremes.
+  - term: upper contour set
+    gloss: All the baskets you consider at least as good as one particular basket.
+  - term: indifference curve
+    gloss: A line joining every basket that leaves you exactly equally happy.
+  - term: marginal utility
+    gloss: The extra satisfaction from one more unit of a good, holding the other good fixed.
+  - term: diminishing marginal utility
+    gloss: Each extra unit of the same good adds less than the one before it.
+  - term: perfect complements
+    gloss: Two goods that are only useful together in a fixed recipe. Extra of one alone is worthless.
+---
+
+<Hook>
+A vending machine takes exactly two ₹5 coins and one ₹2 coin. Nothing else works.
+Hand it a pocketful of ₹5 coins and it gives you nothing. What you own is not what
+you can *use* — and that is a statement about your preferences.
+</Hook>
+
+<Idea>
+Preferences are a ranking of shopping baskets. Four assumptions make that ranking
+usable — <T>completeness</T>, <T>transitivity</T>, <T>monotonicity</T> and
+<T>convex preferences</T> — and the *shape* of the <T>indifference curve</T> on a
+graph is just those assumptions drawn.
+</Idea>
+
+<Recipe title="Checking the four assumptions, and the shape">
+1. **Complete?** Can the consumer rank *any* two baskets? Yes, unless the stem says
+   they cannot decide.
+2. **Transitive?** Are the rankings consistent, with no loop of "A over B over C
+   over A"?
+3. **Monotonic?** Does the stem say more is better? If yes, indifference curves
+   slope downward and both marginal utilities are positive.
+4. **Convex?** Ask this exact question: *is the average of two equally good baskets
+   at least as good as either one?* Equivalently, is the
+   <T>upper contour set</T> — everything at least as good as a given basket — a
+   convex set? Do **not** ask whether the curve is smooth or whether the MRS
+   strictly falls.
+5. **Match shape to formula.** $U = ax+by$ ⇒ straight-line curves;
+   $U = \min(ax, by)$ ⇒ L-shaped curves; $U = x^a y^b$ ⇒ bowed-in curves.
+6. For <T>marginal utility</T> claims, differentiate. An exponent below 1 on a good
+   gives <T>diminishing marginal utility</T> of that good; an exponent of exactly 1
+   gives *constant* marginal utility, which is not the same thing as diminishing.
+</Recipe>
+
+<Worked qid="managerial-economics-quiz-1-2025-jan-q216">
+Elmo's Coke machine needs exactly two quarters and one dime; no other combination
+works. Quarters and dimes are therefore <T>perfect complements</T> in a 2 : 1 recipe:
+
+$$\text{drinks} = \min\!\left(\frac{q}{2},\, d\right)$$
+
+With 4 quarters and 2 dimes: $\min(4/2,\; 2/1) = \min(2,2) = \mathbf{2}$ drinks.
+
+Now `managerial-economics-quiz-1-2025-jan-q217` asks whether Elmo has convex
+preferences. Test it with the definition. Take $(q,d) = (4,2)$, worth 2 drinks, and
+$(4,6)$, also worth 2 drinks. Their midpoint $(4,4)$ gives $\min(2,4) = 2$ drinks —
+just as good. Take $(2,1)$ and $(6,1)$, each worth 1 drink; the midpoint $(4,1)$
+gives $\min(2,1) = 1$ drink — again no worse. Mixtures are never worse, so the
+answer is **Yes, his preferences are convex.**
+</Worked>
+
+<Worked qid="managerial-economics-quiz-1-2025-may-q262">
+The consumer in the 2025-May pair has $U(x,y) = y\sqrt{x}$. Differentiate once each:
+
+$$MU_x = \frac{y}{2\sqrt{x}}, \qquad MU_y = \sqrt{x}$$
+
+Both are strictly positive for $x, y > 0$, so *more is better for each good* is a
+correct statement — that settles `managerial-economics-quiz-1-2025-may-q261`.
+
+Differentiate again for the "incorrect alternative" question.
+$\partial MU_x/\partial x = -\tfrac{y}{4}x^{-3/2} < 0$, so $x$ **does** have
+diminishing marginal utility. But $MU_y = \sqrt{x}$ contains no $y$ at all, so
+$\partial MU_y/\partial y = 0$: the marginal utility of $y$ is *constant*, not
+diminishing. The false claim is therefore the one saying the preferences
+**exhibit a diminishing marginal utility of $y$** — and since the question asks for
+the *incorrect* alternative, that is what you select.
+</Worked>
+
+<Trap>
+**The one that costs a mark to the diligent student.** On
+`managerial-economics-quiz-1-2025-jan-q217` the bait is **"No"**, and the course
+notes are what plant it: Week-04 defines convexity as *"an indifference curve is
+convex if the MRS diminishes along the curve"*. Elmo's L-shaped curves have a corner
+where the MRS is not even defined, so a student who learned convexity from that
+sentence answers No and loses. Convexity is a claim about the *upper contour set*,
+not about smoothness. Perfect complements are **weakly convex** — mixtures are never
+worse, even though they are not strictly better along the flat arms.
+
+**The counting bait.** On `managerial-economics-quiz-1-2025-jan-q216` the wrong
+answers are 6 (counting the coins) and 3 (six coins split into pairs). Perfect
+complements are limited by the *binding* good, never by the total.
+
+**The reading flip.** `managerial-economics-quiz-1-2025-may-q261` asks for the
+**correct** alternative and `…-q262`, immediately after it, asks for the
+**incorrect** one — from a near-identical option list, at 2 marks each. Circle the
+words "correct" and "incorrect" in the stem before you look at the options.
+
+**The "Both" reflex.** Both questions dangle a compound option. In
+`managerial-economics-quiz-1-2025-may-q261` the option *"Marginal utility of the
+good x is independent of x and marginal utility of the good y is independent of y"*
+is *half* true — $MU_y$ really does not depend on $y$ — which makes the
+*"Both this consumer believes that more is better … & Marginal utility of the good x
+is independent of x …"* option feel safe. A compound statement is false if any part
+of it is false, and $MU_x = y/(2\sqrt{x})$ plainly depends on $x$.
+</Trap>
+
+<Practice />
+
+*The consumer-theory sections of the course notes for Week 4 — the budget set, the
+rationality assumptions, and the indifference-curve properties this lesson builds
+on — were contributed by **Sejal Anand**. The one correction we make above is to the
+definition of convexity; everything else in that week is worth reading in full.*

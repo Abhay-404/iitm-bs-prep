@@ -1,0 +1,406 @@
+{
+  "id": "dl-et-transformer-numbers",
+  "title": "Transformers by the numbers",
+  "sub": "two conventions · shape-chase · B·h·T² · MHA & FFN params",
+  "marks": "18 marks · asked in 4 of 5 papers",
+  "glyph": "🧮",
+  "appearances": 9,
+  "terms": ["token", "d_model", "query", "key", "value", "score matrix", "W_O", "d_ff"],
+  "gloss": {
+    "transformer": ["TRANSFORMER — the attention-based architecture behind modern language models", "A network that lets every word in a sentence look at every other word, all at once."],
+    "token": ["TOKEN — one unit of the input sequence (here: one word)", "Each word the sentence is chopped into; t counts how many there are."],
+    "embedding": ["EMBEDDING — a word rewritten as a vector of numbers", "Instead of the word 'cat', the model holds a list of d_model numbers that stands for it."],
+    "d_model": ["d_model — the embedding dimension", "How many numbers represent each word; 64 in these papers."],
+    "head": ["HEAD — one independent copy of the attention machinery", "Each head has its own W_Q, W_K, W_V and reads the sentence its own way; h counts them."],
+    "query": ["QUERY (Q) — what a token is looking for", "Each word's 'question vector'; it gets dotted against every key to score relevance."],
+    "key": ["KEY (K) — what a token offers to be matched against", "Each word's 'label vector'; queries dot against keys to make scores."],
+    "value": ["VALUE (V) — the content a token hands over once attended to", "What actually gets averaged into the output; its width d_v sets the output's width."],
+    "d_k": ["d_k — width of each query/key vector (= d_q)", "Usually d_model/h; it sizes the dot products but cancels out of the final shape."],
+    "d_v": ["d_v — width of each value vector", "These papers set d_v = 16 on purpose, NOT d_model/h — check the stem every time."],
+    "score matrix": ["SCORE MATRIX — every query dotted with every key (QKᵀ, or QᵀK)", "A t×t square: one number per pair of words, saying how much one attends to the other."],
+    "softmax": ["SOFTMAX — turns each row of scores into positive weights summing to 1", "The same squasher from the activation zoo; it never changes a matrix's shape."],
+    "self-attention": ["SELF-ATTENTION — attention of a sentence over itself", "Every word scores every word of the same sentence, then averages their values."],
+    "W_O": ["W_O — the output projection of multi-head attention", "One shared matrix that glues the h concatenated head outputs (width h·d_v) back to d_model."],
+    "FFN": ["FFN — the position-wise feed-forward network after attention", "Two plain linear layers with a ReLU between, applied to each token separately with the same weights."],
+    "d_ff": ["d_ff — the FFN's hidden width", "The wide middle layer, usually 4 × d_model; 256 in these papers."],
+    "parameters": ["PARAMETERS — the learned weights and biases a model stores", "The machine's knobs; their count depends on layer sizes, never on how long the input is."]
+  },
+  "scenarios": {
+    "JA": "A sentence contains **8** words, and each word embedding has dimension **64**. For a single-head self-attention layer, $H$ is the input embedding matrix, with $Q = HW^Q$, $K = HW^K$, $V = HW^V$, where $W^Q \\in \\mathbb{R}^{64\\times32}$, $W^K \\in \\mathbb{R}^{64\\times32}$, $W^V \\in \\mathbb{R}^{64\\times16}$.",
+    "MJF": "A transformer attention setup: sequence length **t = 32**, number of heads **h = 2**, embedding dimension **d_model = 64**, **d_v = 16**, and $d_k = d_q = d_{model}/h$. Input $X \\in \\mathbb{R}^{d_{model}\\times t}$, with $W_Q \\in \\mathbb{R}^{d_q\\times d_{model}}$, $W_K \\in \\mathbb{R}^{d_k\\times d_{model}}$, $W_V \\in \\mathbb{R}^{d_v\\times d_{model}}$, $W_O \\in \\mathbb{R}^{d_{model}\\times(h\\cdot d_v)}$."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The whole game is shapes",
+      "text": "Four of five end-term papers play the same game with [[transformer]]s: push a sentence through matrices and track the shapes. Each word becomes an [[embedding]] vector; the layer projects the sentence into three matrices — [[query]], [[key]], [[value]] — mixes them, and outputs one vector per [[token]]. No calculus anywhere. One rule runs it all: an (a×b) matrix times a (b×c) matrix is (a×c) — inner numbers must match, then vanish.\n\nOne catch: papers write the sentence two ways. Some stack each word as a ROW of the input; others stand each word up as a COLUMN. Same machine, every shape transposed. So the skill has two halves: first read which way the stem stacked its tokens, then chase shapes. Eighteen marks ride on it."
+    },
+    {
+      "t": "worked",
+      "h": "The shape machine",
+      "intro": "Two matrices: $A$ is $3\\times5$, $B$ is $5\\times2$. One rule decides everything this lesson does.",
+      "steps": [
+        {
+          "prompt": "$AB$ — is the product even allowed?",
+          "opts": ["yes — the inner 5s match", "no — 3 ≠ 2"],
+          "ans": 0,
+          "reveal": "The LEFT matrix's column count must equal the RIGHT's row count. Only the inner pair matters."
+        },
+        {
+          "prompt": "shape of $AB$?",
+          "opts": ["$3\\times2$", "$5\\times5$"],
+          "ans": 0,
+          "reveal": "Outer numbers survive, inner 5s cancel: $(3\\times5)(5\\times2) = 3\\times2$."
+        },
+        {
+          "prompt": "$BA$, i.e. $(5\\times2)(3\\times5)$?",
+          "opts": ["undefined — 2 ≠ 3", "$5\\times5$"],
+          "ans": 0,
+          "reveal": "Order matters in matrix land. That is exactly why the two stacking conventions matter: transpose the setup and every product changes."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Six exam stems. **Which way are the tokens stacked?**",
+      "buckets": ["rows are tokens", "columns are tokens"],
+      "items": [
+        { "txt": "a sentence of 8 words; $H \\in \\mathbb{R}^{8\\times64}$", "k": 0 },
+        { "txt": "$X \\in \\mathbb{R}^{d_{model}\\times t}$", "k": 1 },
+        { "txt": "$Q = HW^Q$ — the input comes first", "k": 0 },
+        { "txt": "$Q = W_Q X$ — the weight comes first", "k": 1 },
+        { "txt": "the $t\\times t$ score square is built as $QK^\\top$", "k": 0 },
+        { "txt": "the $t\\times t$ score square is built as $Q^\\top K$", "k": 1 }
+      ],
+      "expl": "Tokens-as-rows reads $H \\in \\mathbb{R}^{t\\times d}$, multiplies input-first ($HW^Q$), and scores with $QK^\\top$; tokens-as-columns reads $X \\in \\mathbb{R}^{d\\times t}$, weight-first ($W_QX$), and scores with $Q^\\top K$. Same transformer, transposed everything. **Read the stem before touching a number.**"
+    },
+    {
+      "t": "worked",
+      "h": "Chase one: rows are tokens",
+      "intro": "A **5-word** sentence, each word embedded as **12** numbers, one word per row; $W^Q, W^K \\in \\mathbb{R}^{12\\times6}$, $W^V \\in \\mathbb{R}^{12\\times4}$. S is the score square, O the output — resolve every ?.",
+      "graph": {
+        "nodes": [
+          { "id": "H", "x": 0, "y": 1, "h": "5×12" },
+          { "id": "Q", "x": 2, "y": 0, "h": "?" },
+          { "id": "K", "x": 2, "y": 2, "h": "?" },
+          { "id": "V", "x": 3, "y": 3, "h": "?" },
+          { "id": "S", "x": 4, "y": 1, "h": "?" },
+          { "id": "O", "x": 6, "y": 2, "h": "?" }
+        ],
+        "edges": ["H>Q", "H>K", "H>V", "Q>S", "K>S", "S>O", "V>O"]
+      },
+      "steps": [
+        {
+          "prompt": "5 words, 12 numbers each, one word per ROW — shape of $H$?",
+          "opts": ["$5\\times12$", "$12\\times5$"],
+          "ans": 0,
+          "reveal": "Rows-are-tokens: (number of words) × (embedding dim)."
+        },
+        {
+          "prompt": "$Q = HW^Q$: $(5\\times12)(12\\times6)$ →",
+          "opts": ["$5\\times6$", "$12\\times12$"],
+          "ans": 0,
+          "reveal": "Inner 12s cancel. $K$ is $5\\times6$ too, $V$ is $5\\times4$ — the 5 rows never change: one row per word, forever."
+        },
+        {
+          "prompt": "scores $S = QK^\\top$: $(5\\times6)(6\\times5)$ →",
+          "opts": ["$5\\times5$", "$6\\times6$"],
+          "ans": 0,
+          "reveal": "Token × token — one score for every (query word, key word) pair. The [[softmax]] that follows just rescales rows; shapes untouched."
+        },
+        {
+          "prompt": "output $O = \\mathrm{softmax}(S)\\,V$: $(5\\times5)(5\\times4)$ →",
+          "opts": ["$5\\times4$", "$5\\times5$"],
+          "ans": 0,
+          "reveal": "Output width copies V's width $d_v = 4$: one 4-number summary per word."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q18"],
+      "scenario": "JA",
+      "q": "What is the dimension of the input embedding matrix $H$?",
+      "opts": ["$8\\times64$", "$64\\times8$", "$8\\times32$", "$64\\times64$"],
+      "ans": 0,
+      "hints": ["$HW^Q$ must be a legal product — check inner dimensions.", "8 words → 8 rows."],
+      "expl": "$HW^Q$ must be legal, so $H$'s columns must be 64 — that kills $64\\times8$ and $8\\times32$. 8 words → 8 rows: $8\\times64$. $64\\times64$ would mean a 64-word sentence, contradicting the stem."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q19"],
+      "scenario": "JA",
+      "q": "What are the dimensions of $Q$, $K$, and $V$?",
+      "opts": [
+        "$Q: 8\\times32,\\; K: 8\\times32,\\; V: 8\\times16$",
+        "$Q: 32\\times8,\\; K: 32\\times8,\\; V: 16\\times8$",
+        "$Q: 64\\times32,\\; K: 64\\times32,\\; V: 64\\times16$",
+        "$Q: 8\\times64,\\; K: 8\\times64,\\; V: 8\\times64$"
+      ],
+      "ans": 0,
+      "hints": ["Every projection keeps one row per word.", "$(8\\times64)(64\\times32)$ — outer numbers survive."],
+      "expl": "$(8\\times64)(64\\times32) = 8\\times32$ twice, and $(8\\times64)(64\\times16) = 8\\times16$ — every projection keeps 8 rows, one per word. The $32\\times8$ set is this exact question transposed into the OTHER convention. $64\\times32$ is the weight matrices themselves, unmultiplied."
+    },
+    {
+      "t": "worked",
+      "h": "Chase two: columns are tokens",
+      "intro": "New paper, new habit: **10** tokens stand as columns, $X \\in \\mathbb{R}^{20\\times10}$; $W_Q, W_K \\in \\mathbb{R}^{5\\times20}$, $W_V \\in \\mathbb{R}^{3\\times20}$, and one head computes $\\mathrm{softmax}(Q^\\top K/\\sqrt{d_k})\\,V^\\top$.",
+      "graph": {
+        "nodes": [
+          { "id": "X", "x": 0, "y": 1, "h": "20×10" },
+          { "id": "Q", "x": 2, "y": 0, "h": "?" },
+          { "id": "K", "x": 2, "y": 2, "h": "?" },
+          { "id": "V", "x": 3, "y": 3, "h": "?" },
+          { "id": "S", "x": 4, "y": 1, "h": "?" },
+          { "id": "O", "x": 6, "y": 2, "h": "?" }
+        ],
+        "edges": ["X>Q", "X>K", "X>V", "Q>S", "K>S", "S>O", "V>O"]
+      },
+      "steps": [
+        {
+          "prompt": "$Q = W_Q X$: $(5\\times20)(20\\times10)$ →",
+          "opts": ["$5\\times10$", "$10\\times5$"],
+          "ans": 0,
+          "reveal": "Weight-first now. Every projection keeps t = 10 as its COLUMN count: $K$ is $5\\times10$, $V$ is $3\\times10$."
+        },
+        {
+          "prompt": "scores $S = Q^\\top K$: $(10\\times5)(5\\times10)$ →",
+          "opts": ["$10\\times10$", "$5\\times5$"],
+          "ans": 0,
+          "reveal": "The transpose puts Q's 10 tokens back on the rows — token × token again. $\\sqrt{d_k}$ and softmax never touch a shape."
+        },
+        {
+          "prompt": "output $O = \\mathrm{softmax}(S)\\,V^\\top$: $(10\\times10)(10\\times3)$ →",
+          "opts": ["$10\\times3$ — 30 elements", "$10\\times10$ — 100 elements"],
+          "ans": 0,
+          "reveal": "$t\\times d_v$, counted: 10 · 3 = 30. Stopping at the 10×10 square (100) is the exam's planted trap."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "Same chase, drawn out. **Tap the factor that sets the output's WIDTH.**",
+      "graph": {
+        "nodes": [
+          { "id": "X", "x": 0, "y": 1, "h": "20×10" },
+          { "id": "Q", "x": 2, "y": 0, "h": "5×10" },
+          { "id": "K", "x": 2, "y": 2, "h": "5×10" },
+          { "id": "V", "x": 3, "y": 3, "h": "3×10" },
+          { "id": "S", "x": 4, "y": 1, "h": "10×10" },
+          { "id": "O", "x": 6, "y": 2, "h": "10×3" }
+        ],
+        "edges": ["X>Q", "X>K", "X>V", "Q>S", "K>S", "S>O", "V>O"]
+      },
+      "pre": "$\\mathrm{output} = \\mathrm{softmax}\\!\\left(\\frac{Q^{\\top}K}{\\sqrt{d_k}}\\right)V^{\\top}$",
+      "multi": false,
+      "chunks": [
+        { "txt": "$Q^\\top$", "ok": false },
+        { "txt": "$K$", "ok": false },
+        { "txt": "$\\sqrt{d_k}$", "ok": false },
+        { "txt": "$V^\\top$", "ok": true }
+      ],
+      "expl": "The softmax square is always $t\\times t$; multiplying by $V^\\top$ ($t\\times d_v$) hands the output its $d_v$ columns. Width comes from the [[value]]s — never from K, and [[d_k]] cancels out entirely. Answering 100 instead of 30 means you stopped at the square."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 2 marks", "2026-Jan FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-may-an-q111", "deep-learning-end-term-2026-jan-fn-q17"],
+      "scenario": "MJF",
+      "q": "For a **single head**, compute the **total number of elements** in the output of $\\mathrm{Attention}(Q,K,V) = \\mathrm{softmax}\\!\\left(\\frac{Q^{\\top}K}{\\sqrt{d_k}}\\right)V^{\\top}$.",
+      "ans": 512,
+      "hints": ["Chase it: $Q$ is $32\\times32$, $V$ is $16\\times32$.", "The output is t × d_v."],
+      "expl": "$Q^\\top K$ is $32\\times32$; times $V^\\top$ ($32\\times16$) gives $t\\times d_v = 32\\times16 = \\mathbf{512}$. **1024** stopped at the score square (or used $d_k$ for the width); **2048** used $d_{model} = 64$ instead of $d_v = 16$. Word for word, this exact question appeared in two papers.",
+      "why": {
+        "q": "Why 32×16 and not 32×32?",
+        "opts": ["the ×Vᵀ step swaps score-columns for d_v features", "the softmax halves the width"],
+        "ans": 0,
+        "txt": "right — each of the 32 tokens ends with a d_v = 16 summary; d_k lives only inside the square."
+      }
+    },
+    {
+      "t": "story",
+      "title": "The square in the middle",
+      "text": "Halfway through every chase sits the same object: the [[score matrix]] — every word's [[query]] dotted with every word's [[key]], its own included. So a sentence of T words makes T×T scores. Not T; every pair.\n\nThat square is why attention is famously expensive: double the sentence, quadruple the scores. And squares multiply — every [[head]] carries its own W_Q and W_K, so it builds its own square, and every sequence in a batch gets its own too. One forward pass therefore computes B · h · T² scores in total. One paper asks for exactly that number, for 3 marks."
+    },
+    {
+      "t": "worked",
+      "h": "Counting the squares",
+      "intro": "A batch of **2** sequences, **3** heads, **5** tokens each — count every attention score in one forward pass.",
+      "steps": [
+        {
+          "prompt": "one head, one sequence:",
+          "opts": ["25 — every (query, key) pair", "5 — one per token"],
+          "ans": 0,
+          "reveal": "The square is $T\\times T = 5\\times5$. Each of the 5 queries meets all 5 keys, itself included."
+        },
+        {
+          "prompt": "across all 3 heads:",
+          "opts": ["75 — each head builds its own square", "still 25 — heads share scores"],
+          "ans": 0,
+          "reveal": "Each head has its own $W_Q, W_K$, so its own $5\\times5$ square: $3\\cdot25 = 75$."
+        },
+        {
+          "prompt": "the whole batch of 2:",
+          "opts": ["150 = B·h·T²", "75 — the batch shares one square"],
+          "ans": 0,
+          "reveal": "Sequences are independent: $2\\cdot3\\cdot25 = 150$. Notice $d_k$ never entered — it sizes each dot product, not how many there are."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every number that changes HOW MANY scores** one forward pass computes.",
+      "items": [
+        { "txt": "batch size B", "ok": true },
+        { "txt": "sequence length T", "ok": true },
+        { "txt": "number of heads h", "ok": true },
+        { "txt": "key width d_k", "ok": false },
+        { "txt": "value width d_v", "ok": false },
+        { "txt": "embedding size d_model", "ok": false }
+      ],
+      "expl": "Scores count $B\\cdot h\\cdot T^2$ — one $T\\times T$ square per head per sequence. The d's are the planted trap: [[d_k]] decides how much arithmetic each score costs, never how many scores exist. Only T enters squared."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q8"],
+      "q": "A transformer with a single [[self-attention]] layer has batch size **B = 4**, context length **T = 12**, and **h = 2** heads. How many attention scores are computed in total, across both heads and all sequences, in one forward pass?",
+      "ans": 1152,
+      "hints": ["One head, one sequence: T × T = 144 scores.", "Multiply by heads AND batch."],
+      "expl": "$B\\cdot h\\cdot T^2 = 4\\cdot2\\cdot144 = \\mathbf{1152}$. **288** forgot the batch, **576** forgot the heads, and **96** ($4\\cdot2\\cdot12$) counted one score per token instead of one per pair."
+    },
+    {
+      "t": "story",
+      "title": "Count the machine, not the sentence",
+      "text": "Now the exam flips the question: not what flows through the machine, but how many knobs it stores — its [[parameters]]. One idea answers half of it: weights are shared across positions. The same W_Q multiplies word 1 and word 500, so the sequence length never enters a parameter count. Cross out t before you start; batch size too.\n\nWhat remains is bookkeeping. Multi-head attention owns exactly four kinds of matrix: W_Q, W_K, W_V — one set per [[head]] — and a single shared [[W_O]] that glues the concatenated head outputs back to [[d_model]]. Count those four from their declared shapes, and nothing else."
+    },
+    {
+      "t": "classify",
+      "hint": "The exam's MHA machine. **Does each number enter its parameter count?**",
+      "buckets": ["enters the count", "never enters"],
+      "items": [
+        { "txt": "sequence length t = 32", "k": 1 },
+        { "txt": "d_model = 64", "k": 0 },
+        { "txt": "d_v = 16", "k": 0 },
+        { "txt": "number of heads h = 2", "k": 0 },
+        { "txt": "batch size B = 4", "k": 1 },
+        { "txt": "d_k = 32", "k": 0 }
+      ],
+      "expl": "Parameters are the machine, not the data: the same $W_Q$ multiplies token 1 and token 32, so t and B never appear. Everything that shapes a weight matrix — $d_{model}$, $d_k$, [[d_v]], h — does. Multiplying anything by t = 32 is this paper's standing trap."
+    },
+    {
+      "t": "worked",
+      "h": "Four matrices, one recipe",
+      "intro": "Fresh machine: $d_{model} = 48$, $h = 3$ heads, $d_v = 8$, so $d_k = d_q = 48/3 = 16$. Count its attention parameters (no biases).",
+      "steps": [
+        {
+          "prompt": "one head's $W_Q \\in \\mathbb{R}^{16\\times48}$:",
+          "opts": ["768", "2304 = 48²"],
+          "ans": 0,
+          "reveal": "$d_q\\times d_{model} = 16\\cdot48 = 768$. $W_K$ matches: another 768."
+        },
+        {
+          "prompt": "that head's $W_V \\in \\mathbb{R}^{8\\times48}$:",
+          "opts": ["384 — d_v is smaller here", "768 — same as W_Q"],
+          "ans": 0,
+          "reveal": "Per head: $768+768+384 = 1920$. When $d_v \\ne d_k$, V refuses to match Q and K — check every stem."
+        },
+        {
+          "prompt": "3 heads, then $W_O \\in \\mathbb{R}^{48\\times24}$:",
+          "opts": ["3·1920 + 1152 = 6912", "3·1920 = 5760 — done"],
+          "ans": 0,
+          "reveal": "Concatenated heads are $h\\cdot d_v = 24$ wide; ONE shared $W_O$ ($48\\times24 = 1152$) maps back to 48. Stopping at 5760 = forgetting $W_O$, the classic slip."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A topper counts the papers' MHA (d_model = 64, h = 2, d_v = 16) from memory. **Tap the wrong line.**",
+      "chunks": [
+        { "txt": "$d_k = d_q = 64/2 = 32$", "ok": false },
+        { "txt": "the matrices are $W_Q, W_K, W_V$ per head, one $W_O$", "ok": false },
+        { "txt": "$\\mathrm{params} = 4\\,d_{model}^2 = 4\\cdot64^2 = 16384$", "ok": true }
+      ],
+      "expl": "$4d^2$ silently assumes $d_v = d_{model}/h = 32$ — but this paper sets $d_v = 16$, so **16384** over-counts. The shortcut died the moment the stem decoupled [[d_v]]; only the four-matrix chase survives. Count $W_V$ and [[W_O]] from their declared shapes."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 2 marks", "2026-Jan FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-may-an-q112", "deep-learning-end-term-2026-jan-fn-q18"],
+      "scenario": "MJF",
+      "q": "What will be the number of parameters in the Multi-Head Attention? (**ignore the bias**)",
+      "ans": 12288,
+      "hints": ["Per head: W_Q, W_K, W_V — then one shared W_O.", "2 × (2048 + 2048 + 1024), then add W_O = 64×32."],
+      "expl": "Per head $2048+2048+1024 = 5120$; two heads give $10240$; add $W_O$ ($64\\times32$) $= 2048$ → $\\mathbf{12288}$. **10240** forgot $W_O$; **16384** is the dead $4d^2$ shortcut. Multiplying by the sequence length is the shared-weights trap — and both papers printed this word for word."
+    },
+    {
+      "t": "story",
+      "title": "The quiet giant",
+      "text": "Attention gets the fame; the parameters live next door. After every attention layer, each token walks alone through the [[FFN]] — two plain linear layers: expand from [[d_model]] up to a wide [[d_ff]] (usually 4×), ReLU, project back down. Same weights at every position, so t stays banned.\n\nBecause d_ff is wide, this quiet block outweighs the entire multi-head attention nearly three to one in these papers. Its whole count is one line — two weight matrices plus a bias tail — and it closed the transformer section of both papers, word for word."
+    },
+    {
+      "t": "worked",
+      "h": "The FFN recipe",
+      "intro": "Fresh block: $\\mathrm{FFN}(x) = \\max(0,\\;xW_1+b_1)W_2 + b_2$ with $d_{model} = 32$, $d_{ff} = 128$. Count everything, biases included.",
+      "steps": [
+        {
+          "prompt": "$W_1 \\in \\mathbb{R}^{32\\times128}$:",
+          "opts": ["4096", "160 = 32 + 128"],
+          "ans": 0,
+          "reveal": "Weights multiply: in × out $= 32\\cdot128 = 4096$."
+        },
+        {
+          "prompt": "$b_1$ has how many entries?",
+          "opts": ["128 — one per unit the layer OUTPUTS", "32 — one per input"],
+          "ans": 0,
+          "reveal": "A bias is added to the layer's output, so it copies the output width: $d_{ff} = 128$."
+        },
+        {
+          "prompt": "$W_2$ ($128\\times32$) plus $b_2$:",
+          "opts": ["4096 + 32", "4096 + 128"],
+          "ans": 0,
+          "reveal": "$b_2$ copies ITS layer's output width, $d_{model} = 32$."
+        },
+        {
+          "prompt": "grand total:",
+          "opts": ["8352", "8192 — weights only"],
+          "ans": 0,
+          "reveal": "One line: $2\\,d_{model}\\,d_{ff} + d_{ff} + d_{model} = 8192 + 128 + 32 = 8352$. The 160-entry bias tail is exactly what 'including bias terms' pays for."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same recipe, new digits: $d_{model} = 50$, $d_{ff} = 200$. **Fill the missing counts.**",
+      "cols": ["piece", "lives in", "count"],
+      "rows": [
+        ["$W_1$", "$\\mathbb{R}^{50\\times200}$", "10000"],
+        ["$b_1$", "one entry per layer-1 output", { "ans": 200 }],
+        ["$W_2$", "$\\mathbb{R}^{200\\times50}$", { "ans": 10000 }],
+        ["$b_2$", "one entry per layer-2 output", "50"],
+        ["total", "$2\\,d_{model}\\,d_{ff} + d_{ff} + d_{model}$", { "ans": 20250 }]
+      ],
+      "expl": "$2\\cdot50\\cdot200 + 200 + 50 = 20250$. $b_1$ copies [[d_ff]] $= 200$ — its layer's OUTPUT — not 50. And the sequence length never showed up: same weights at every position."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 1 mark", "2026-Jan FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-may-an-q113", "deep-learning-end-term-2026-jan-fn-q19"],
+      "scenario": "MJF",
+      "q": "A Feed-Forward Network follows the Multi-Head Attention in the encoder: $\\mathrm{FFN}(x) = \\max(0,\\;xW_1+b_1)W_2+b_2$, with $W_1 \\in \\mathbb{R}^{d_{model}\\times d_{ff}}$, $W_2 \\in \\mathbb{R}^{d_{ff}\\times d_{model}}$. Calculate the total number of parameters in the FFN layer (**including bias terms**), where **d_ff = 256** and **d_model = 64**.",
+      "ans": 33088,
+      "hints": ["2 · d_model · d_ff for the weights — then the bias tail.", "b₁ has d_ff = 256 entries; b₂ has 64."],
+      "expl": "$16384 + 256 + 16384 + 64 = \\mathbf{33088}$, i.e. $2\\,d_{model}\\,d_{ff} + d_{ff} + d_{model} = 32768 + 320$. **32768** dropped the biases the stem explicitly buys; multiplying by t = 32 dragged the sequence into a parameter count. Third word-identical repeat: both papers printed exactly this."
+    },
+    {
+      "t": "compare",
+      "q": "For the papers' encoder block ($d_{model} = 64$, $h = 2$, $d_v = 16$, $d_{ff} = 256$):",
+      "a": "FFN parameters",
+      "b": "whole Multi-Head Attention parameters",
+      "ans": ">",
+      "expl": "33088 against 12288 — the quiet [[FFN]] holds nearly three times the attention block. With the standard $d_{ff} = 4\\,d_{model}$ the FFN always dominates; if your FFN count ever comes out smaller, recount."
+    }
+  ]
+}

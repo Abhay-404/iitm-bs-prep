@@ -1,0 +1,633 @@
+{
+  "id": "st-q2-edge-pairs-prime-paths",
+  "title": "Between edges and everything",
+  "sub": "edge-pair counting · EPC test sets · prime paths · subsumption",
+  "marks": "41 marks · asked in all 5 papers",
+  "glyph": "🪜",
+  "appearances": 8,
+  "terms": [
+    "edge-pair coverage",
+    "tour",
+    "simple path",
+    "prime path",
+    "subsumption",
+    "du-path"
+  ],
+  "gloss": {
+    "CFG": [
+      "CFG — Control Flow Graph: the program drawn as a map",
+      "Circles are statements or blocks, arrows show what can run next; one initial node, one final node."
+    ],
+    "test requirement": [
+      "TEST REQUIREMENT — one item on the coverage checklist",
+      "A specific thing some test must touch: a node, an edge, or a path. Counting them is the exam's favourite ask."
+    ],
+    "edge coverage": [
+      "EDGE COVERAGE (EC) — take every arrow at least once",
+      "Your test paths, together, traverse every edge. One rung above visiting every node."
+    ],
+    "edge-pair coverage": [
+      "EDGE-PAIR COVERAGE (EPC) — every two arrows in a row",
+      "The checklist is every length-2 walk [a, b, c]. Count = Σ (ways in × ways out) at each node."
+    ],
+    "test path": [
+      "TEST PATH — one full trip, initial node to final node",
+      "What a real test actually runs. Repeats allowed — it just must start at the initial node and end at the final one."
+    ],
+    "tour": [
+      "TOUR — meeting a requirement CONTIGUOUSLY",
+      "A trip tours a path requirement only when its nodes appear consecutively inside the trip. Merely using the edges is not enough."
+    ],
+    "simple path": [
+      "SIMPLE PATH — a walk where no node repeats",
+      "One exception: it may end exactly where it started, so one full lap of a loop is still simple."
+    ],
+    "prime path": [
+      "PRIME PATH — a simple path that cannot grow",
+      "Extend it at either end and it stops being simple. Maximal simple = prime."
+    ],
+    "prime path coverage": [
+      "PRIME PATH COVERAGE (PPC) — one requirement per prime path",
+      "The checklist is the graph's complete prime-path list; every rotation of every cycle is on it."
+    ],
+    "self-loop": [
+      "SELF-LOOP — an arrow from a node back to itself",
+      "n → n is a way in AND a way out of n; taken twice in a row it makes the edge-pair [n, n, n]."
+    ],
+    "subsumption": [
+      "SUBSUMPTION — X subsumes Y if satisfying X always satisfies Y",
+      "The criteria ladder: any test set that meets the higher rung meets the lower one for free."
+    ],
+    "du-path": [
+      "DU-PATH — def to use, clean and simple",
+      "A path from where a variable is written to where it is read, with no rewrite in between and no repeated node."
+    ]
+  },
+  "scenarios": {
+    "J25G": "The 2025-Jan CFG, printed as data (the drawing recovers it): V = {1, 2, 3, 4, 5}, E = {(1,2), (1,3), (2,5), (3,4), (3,5), (4,3)}, initial vertex **1**, final vertex **5**.",
+    "S24G": "The 2024-Sep CFG, given as data (the drawing shows it): V = {1, 2, 3, 4, 5, 6}, E = {(1,2), (1,3), (2,3), (3,4), (3,6), (4,5), (4,6), (5,4)}, initial vertex **1**, final vertex **6**."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Two arrows in a row",
+      "text": "A program's [[CFG]] is its map: circles for blocks, arrows for what can run next. Quiz-1 taught you to take every arrow — [[edge coverage]]. But a bug can hide in a *combination*: the code works entering the loop from above, and crashes coming back around. One arrow at a time never sees that.\n\nSo [[edge-pair coverage]] raises the bar: the [[test requirement]]s are all walks of length 2 — every [a, b, c] where both arrows exist. Counting them is pure mechanics: at each node, every way in pairs with every way out, so the total is Σ in × out over the nodes. Three papers ask for exactly this number. The map below is our practice ground.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 3, "y": 1 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "4>2", "4>5"],
+        "start": "1",
+        "goal": "5"
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "The 2⇄4 segment is TWO arrows. **Tap every [a, b, c] whose both arrows exist** on this map.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 3, "y": 1 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "4>2", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "items": [
+        { "txt": "[1, 3, 4]", "ok": true },
+        { "txt": "[4, 2, 4]", "ok": true },
+        { "txt": "[2, 4, 5]", "ok": true },
+        { "txt": "[4, 5, 2]", "ok": false },
+        { "txt": "[2, 3, 4]", "ok": false }
+      ],
+      "expl": "Winners are two real arrows back to back — into a node, straight out. [4,5,2] dies because node 5 is final: nothing leaves it. [2,3,4] dies because no arrow runs 2→3 here. Requirements exist only where arrows do."
+    },
+    {
+      "t": "worked",
+      "h": "The in × out machine",
+      "intro": "Count this map's edge-pairs one node at a time: ways in × ways out.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 3, "y": 1 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "4>2", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "steps": [
+        {
+          "prompt": "Node 2: ways in = {1→2, 4→2}, ways out = {2→4}. Pairs through node 2 —",
+          "opts": ["2 × 1 = 2", "2 + 1 = 3"],
+          "ans": 0,
+          "reveal": "Every way in pairs with every way out: [1,2,4] and [4,2,4]. Multiply, never add."
+        },
+        {
+          "prompt": "Node 4: ways in = {2→4, 3→4}, ways out = {4→2, 4→5}. Pairs —",
+          "opts": ["2 × 2 = 4", "just 2 — the edge 4→2 was already counted at node 2"],
+          "ans": 0,
+          "reveal": "[2,4,2], [2,4,5], [3,4,2], [3,4,5]. One edge can serve one node as a way in and its other node as a way out."
+        },
+        {
+          "prompt": "Node 3 gives 1 × 1 = 1; nodes 1 and 5 give 0. Total —",
+          "opts": ["2 + 4 + 1 = 7", "2 + 4 + 1 + 2 = 9"],
+          "ans": 0,
+          "reveal": "Σ in × out = 7. The entry (no way in) and the final node (no way out) contribute nothing."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Fresh map — 3⇄5 is two edges. **Fill the missing cells** of the in × out table.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 1, "y": 2 },
+          { "id": "4", "x": 3, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 },
+          { "id": "6", "x": 3, "y": 4 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "2>4", "3>5", "4>5", "4>6", "5>3", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "cols": ["node", "ways in", "ways out", "in × out"],
+      "rows": [
+        ["1", "0", "2", "0"],
+        ["2", "1", "2", "2"],
+        ["3", { "ans": 3 }, "1", { "ans": 3 }],
+        ["4", "1", "2", "2"],
+        ["5", "2", "2", "4"],
+        ["6", "2", "0", "0"],
+        ["Σ", "", "", { "ans": 11 }]
+      ],
+      "expl": "Node 3 collects THREE ways in — 1→3, 2→3, AND the back edge 5→3; miss the back edge and its row reads 2, landing the total on 10, the classic drop. Node 6 is final: two ways in, no way out, zero pairs. Σ = 0 + 2 + 3 + 2 + 4 + 0 = **11**."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q29"],
+      "q": "The 2025-May CFG, given as data (the drawing shows it): V = {1, 2, 3, 4, 5, 6, 7}, E = {(1,2), (2,3), (2,7), (3,4), (4,5), (5,3), (5,6), (6,7)}, initial vertex **1**, final vertex **7**. How many test requirements are there for [[edge-pair coverage]] on G?",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 1, "y": 2 },
+          { "id": "4", "x": 0, "y": 3 },
+          { "id": "5", "x": 1, "y": 4 },
+          { "id": "6", "x": 2, "y": 4 },
+          { "id": "7", "x": 3, "y": 3 }
+        ],
+        "edges": ["1>2", "2>3", "2>7", "3>4", "4>5", "5>3", "5>6", "6>7"],
+        "start": "1",
+        "goal": "7"
+      },
+      "opts": ["11", "9", "8", "6"],
+      "ans": 2,
+      "hints": [
+        "Σ in × out — node 3 has TWO ways in: 2→3 and 5→3.",
+        "Node 7 is final: no way out, zero pairs."
+      ],
+      "expl": "Σ in × out: node 2 → 1×2 = 2, node 3 → 2×1 = 2, node 4 → 1, node 5 → 1×2 = 2, node 6 → 1, total **8**. **6** drops the back-edge pairs at node 3 such as [5,3,4]. **9** invents a pair beyond final node 7; **11** mixes the 8 edges into the count.",
+      "why": {
+        "q": "Why does node 7 contribute zero pairs?",
+        "opts": ["nothing leaves it — no way out to pair with", "it has only two ways in"],
+        "ans": 0,
+        "txt": "pairs = in × out; out-degree 0 makes the product 0, however many arrows arrive."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q40"],
+      "q": "The 2025-Sep CFG: V = {1, 2, 3, 4, 5, 6}, E = {(1,2), (2,3), (2,6), (3,4), (4,5), (5,3), (5,6)}, initial vertex **1**, final vertex **6**. How many test requirements are there for [[edge-pair coverage]] on G?",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 1, "y": 2 },
+          { "id": "4", "x": 0, "y": 3 },
+          { "id": "5", "x": 1, "y": 4 },
+          { "id": "6", "x": 3, "y": 3 }
+        ],
+        "edges": ["1>2", "2>3", "2>6", "3>4", "4>5", "5>3", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "opts": ["9", "7", "10", "8"],
+      "ans": 1,
+      "hints": ["Same machine: Σ in × out. The back edge 5→3 doubles node 3's ways in."],
+      "expl": "Node 2 → 1×2 = 2, node 3 → 2×1 = 2, node 4 → 1, node 5 → 1×2 = 2 — Σ = **7**. **8** pairs something after (2,6) or (5,6), but final node 6 has no way out. Exam-intel: the textbook's 'paths of length *up to* 2' would add the 7 single edges → 14, not offered — this paper means length exactly 2."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q14"],
+      "q": "The 2026-Jan CFG: V = {1, 2, 3, 4, 5, 6}, E = {(1,2), (2,3), (2,6), (3,4), (4,5), (5,4), (5,6)}, initial vertex **1**, final vertex **6**. How many test requirements are there for [[edge-pair coverage]] on G?",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 1, "y": 2 },
+          { "id": "4", "x": 1, "y": 3 },
+          { "id": "5", "x": 2, "y": 4 },
+          { "id": "6", "x": 3, "y": 2 }
+        ],
+        "edges": ["1>2", "2>3", "2>6", "3>4", "4>5", "5>4", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "opts": ["8", "7", "9", "10"],
+      "ans": 1,
+      "hints": ["The 4⇄5 segment is TWO edges — count node 4's ways in carefully."],
+      "expl": "Node 2 → 2, node 3 → 1, node 4 → 2×1 = 2 (ways in: 3→4 AND 5→4), node 5 → 1×2 = 2 — Σ = **7**. The 4⇄5 loop hides two pairs, [4,5,4] and [5,4,5] — exactly what EPC adds over [[edge coverage]]. **10** counts every pair of edges sharing a node in either direction; **8** and **9** pair past final node 6."
+    },
+    {
+      "t": "story",
+      "title": "The checklist is not the trip",
+      "text": "Counting requirements was bookkeeping. Satisfying them takes [[test path]]s — full trips from the initial node to the final one, repeats allowed. A trip meets a pair only when its three nodes appear *consecutively* — slide a three-node window along the trip and read what falls out. That is what it means to [[tour]] a requirement.\n\nHere is the sting: a pair like [2, 4, 2] — around the loop and straight back in — is toured only by a trip that takes the loop **twice in a row**. Loop once and both loop edges get used, yet the pair never happens. One paper builds its whole question on that gap.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 3, "y": 1 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "4>2", "4>5"],
+        "start": "1",
+        "goal": "5"
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "One trip: [1, 3, 4, 2, 4, 5]. Slide a 3-node window along it. **Tap every pair this trip tours.**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 3, "y": 1 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "4>2", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "items": [
+        { "txt": "[1, 3, 4]", "ok": true },
+        { "txt": "[3, 4, 2]", "ok": true },
+        { "txt": "[4, 2, 4]", "ok": true },
+        { "txt": "[2, 4, 5]", "ok": true },
+        { "txt": "[1, 2, 4]", "ok": false },
+        { "txt": "[2, 4, 2]", "ok": false }
+      ],
+      "expl": "The trip's windows: [1,3,4], [3,4,2], [4,2,4], [2,4,5] — four pairs from one trip. [2,4,2] is the sting: the trip walks 2→4 and 4→2, but never as 2→4→2 consecutively — edges used is not pairs toured. And [1,2,4] never happens because this trip leaves node 1 toward 3."
+    },
+    {
+      "t": "contrast",
+      "hint": "The pair [2, 4, 2] is on the checklist. **Tap the trip that tours it.**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 3, "y": 1 },
+          { "id": "4", "x": 2, "y": 2 },
+          { "id": "5", "x": 2, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "4>2", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "a": { "txt": "[1, 2, 4, 2, 4, 5]", "ok": true },
+      "b": { "txt": "[1, 3, 4, 2, 4, 5]", "ok": false },
+      "expl": "Windows of the winner: [1,2,4], [2,4,2], [4,2,4], [2,4,5] — taking the loop **twice in a row** is the only way [2,4,2] ever appears. The other trip loops once: both loop edges walked, pair never toured. Exams plant a one-lap option for exactly this reason."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q32"],
+      "scenario": "J25G",
+      "q": "Identify the set of [[test path]]s that provides [[edge-pair coverage]].",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 3, "y": 1 },
+          { "id": "4", "x": 4, "y": 2 },
+          { "id": "5", "x": 2, "y": 2 }
+        ],
+        "edges": ["1>2", "1>3", "2>5", "3>4", "4>3", "3>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "opts": [
+        "{[1,3,4,3,4,3,5]}",
+        "{[1,2,5], [1,3,4,3,4,3,5]}",
+        "{[1,2,5], [1,3,5], [1,3,4,3,4,3,5]}",
+        "{[1,2,5], [1,3,5], [1,3,4,3,5]}"
+      ],
+      "ans": 2,
+      "hints": [
+        "List the six pairs first — [4,3,4] is one of them.",
+        "Which option loops 3⇄4 twice in a row?"
+      ],
+      "expl": "Six requirements: [1,2,5], [1,3,4], [1,3,5], [3,4,3], [4,3,4], [4,3,5] — and [4,3,4] is toured only by two consecutive laps, which [1,3,4,3,4,3,5] delivers. The one-lap trap {[1,2,5], [1,3,5], [1,3,4,3,5]} misses exactly **[4,3,4]**. {[1,3,4,3,4,3,5]} alone misses [1,2,5] and [1,3,5]; adding only [1,2,5] still leaves [1,3,5] untoured."
+    },
+    {
+      "t": "story",
+      "title": "Paths that cannot grow",
+      "text": "Longer routes hide longer bugs, but 'all paths' turns infinite the moment a loop exists. The compromise: keep only [[simple path]]s — no node repeats, except that a walk may end where it began, so one full lap of a loop still counts. Then drop every path that fits inside a bigger one: a [[prime path]] is a simple path that cannot be extended at either end. [[prime path coverage]] makes the primes the checklist.\n\nHunting them is physical: grow every path until it jams. Two habits pay marks: a cycle contributes every *rotation* as a separate prime, and a prime path does not owe you the exit — jammed is enough.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 2, "y": 2 },
+          { "id": "4", "x": 1, "y": 3 },
+          { "id": "5", "x": 0, "y": 4 },
+          { "id": "6", "x": 2, "y": 4 }
+        ],
+        "edges": ["1>2", "2>3", "3>4", "4>5", "5>4", "4>6"],
+        "start": "1",
+        "goal": "6"
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "Same map. One of these walks is a [[simple path]]. **Tap it.**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 2, "y": 2 },
+          { "id": "4", "x": 1, "y": 3 },
+          { "id": "5", "x": 0, "y": 4 },
+          { "id": "6", "x": 2, "y": 4 }
+        ],
+        "edges": ["1>2", "2>3", "3>4", "4>5", "5>4", "4>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "a": { "txt": "[5, 4, 5]", "ok": true },
+      "b": { "txt": "[1, 2, 3, 4, 5, 4]", "ok": false },
+      "expl": "[5,4,5] repeats node 5 only as first-and-last — the one sanctioned repeat, a full lap of the loop. In [1,2,3,4,5,4] the second 4 is an interior repeat (the walk starts at 1), so it is not simple. First = last is the ONLY repeat a [[simple path]] allows."
+    },
+    {
+      "t": "worked",
+      "h": "Grow until it jams",
+      "intro": "Every [[prime path]] on this map, by brute growth — push each walk both ways until it jams.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 2, "y": 2 },
+          { "id": "4", "x": 1, "y": 3 },
+          { "id": "5", "x": 0, "y": 4 },
+          { "id": "6", "x": 2, "y": 4 }
+        ],
+        "edges": ["1>2", "2>3", "3>4", "4>5", "5>4", "4>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "steps": [
+        {
+          "prompt": "[1,2,3,4,5]: right — 5's only exit is 4, already inside (and 4 ≠ first node); left — nothing enters 1. Verdict —",
+          "opts": ["prime — jammed at both ends", "not prime — it never reached exit 6"],
+          "ans": 0,
+          "reveal": "Prime paths don't owe you the exit — maximal is the only test. [1,2,3,4,6] is the other 1-rooted prime."
+        },
+        {
+          "prompt": "The loop 4⇄5. How many primes does the cycle itself contribute?",
+          "opts": ["2 — [4,5,4] and its rotation [5,4,5]", "1 — one circle, one path"],
+          "ans": 0,
+          "reveal": "Each rotation is a different simple path, each jammed at both ends. Cycles pay once per rotation."
+        },
+        {
+          "prompt": "[5,4,6]: right — 6 is final; left — 5's only feeder is 4, already inside. Verdict —",
+          "opts": ["prime", "not prime — it hides inside [4,5,4,6]"],
+          "ans": 0,
+          "reveal": "[4,5,4,6] repeats 4 with first ≠ last — not simple, so it shelters nobody. Full list: 2 one-rooted + the loop's 3 = 5 primes."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Same map. Sort each walk — the test: **simple AND jammed at both ends?**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 2, "y": 1 },
+          { "id": "3", "x": 2, "y": 2 },
+          { "id": "4", "x": 1, "y": 3 },
+          { "id": "5", "x": 0, "y": 4 },
+          { "id": "6", "x": 2, "y": 4 }
+        ],
+        "edges": ["1>2", "2>3", "3>4", "4>5", "5>4", "4>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "buckets": ["prime", "not prime"],
+      "items": [
+        { "txt": "[1, 2, 3, 4, 6]", "k": 0 },
+        { "txt": "[2, 3, 4, 5]", "k": 1 },
+        { "txt": "[4, 5, 4]", "k": 0 },
+        { "txt": "[4, 5, 4, 6]", "k": 1 },
+        { "txt": "[5, 4, 6]", "k": 0 },
+        { "txt": "[3, 4, 6]", "k": 1 }
+      ],
+      "expl": "[2,3,4,5] still grows left to 1, and [3,4,6] hides inside [1,2,3,4,6] — simple but not jammed. [4,5,4,6] repeats 4 with first ≠ last: not even simple — the exam's favourite fake 'loop then exit'. Prime = simple AND jammed at both ends."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 6 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q41"],
+      "scenario": "S24G",
+      "q": "How many [[prime path]]s are present in the given CFG?",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 2, "y": 2 },
+          { "id": "4", "x": 1, "y": 3 },
+          { "id": "5", "x": 0, "y": 4 },
+          { "id": "6", "x": 3, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "3>4", "3>6", "4>5", "5>4", "4>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "opts": ["6", "7", "8", "9"],
+      "ans": 3,
+      "hints": [
+        "Six primes start at node 1 — then the 4⇄5 loop adds its own.",
+        "Rotation [5,4,5] and loop-exit [5,4,6] are separate primes."
+      ],
+      "expl": "Six 1-rooted primes ([1,2,3,4,5], [1,2,3,4,6], [1,2,3,6], [1,3,4,5], [1,3,4,6], [1,3,6]) plus the loop's three — [4,5,4], its rotation [5,4,5], and the exit [5,4,6] — total **9**. **6** forgets the loop's own primes entirely; **7** takes [4,5,4] but misses the rotation and the exit; **8** spots only one of those two. [1,3,…] paths are not inside [1,2,3,…] paths — subpaths must be contiguous."
+    },
+    {
+      "t": "contrast",
+      "hint": "Nine primes counted; now they must be toured. **Tap the trip that tours [1, 2, 3, 4, 6].**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 2, "y": 2 },
+          { "id": "4", "x": 1, "y": 3 },
+          { "id": "5", "x": 0, "y": 4 },
+          { "id": "6", "x": 3, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "3>4", "3>6", "4>5", "5>4", "4>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "a": { "txt": "[1, 2, 3, 4, 5, 4, 6]", "ok": false },
+      "b": { "txt": "[1, 2, 3, 4, 6]", "ok": true },
+      "expl": "The long trip walks every edge of [1,2,3,4,6], but node 5 interrupts — the five nodes never appear consecutively, so it is NOT toured. Touring is [[tour]]-by-contiguity, same window rule as edge-pairs. This is why a looping trip can never absorb the skip combinations — they need their own test paths."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q42"],
+      "scenario": "S24G",
+      "q": "Identify the set of [[test path]]s that provides [[prime path coverage]].",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 1, "y": 1 },
+          { "id": "3", "x": 2, "y": 2 },
+          { "id": "4", "x": 1, "y": 3 },
+          { "id": "5", "x": 0, "y": 4 },
+          { "id": "6", "x": 3, "y": 3 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "3>4", "3>6", "4>5", "5>4", "4>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "opts": [
+        "{[1,2,3,4,5,4,6], [1,3,4,5,4,5,4,6]}",
+        "{[1,2,3,4,5,4,6], [1,3,6], [1,3,4,5,4,5,4,6]}",
+        "{[1,2,3,4,5,4,6], [1,2,3,4,6], [1,3,6], [1,3,4,5,4,5,4,6]}",
+        "{[1,2,3,4,5,4,6], [1,2,3,4,6], [1,2,3,6], [1,3,4,6], [1,3,6], [1,3,4,5,4,5,4,6]}"
+      ],
+      "ans": 3,
+      "hints": [
+        "Can a looping trip tour [1,2,3,6]? Node 4 or 5 always interrupts.",
+        "The skip primes 3→6 and 4→6 need their own short trips."
+      ],
+      "expl": "Touring needs contiguity: [1,2,3,6] and [1,3,4,6] never appear consecutively inside any looping trip, so they need their own test paths — only the six-path set carries them. The two-path set misses four short primes; the three-path set still misses [1,2,3,4,6], [1,2,3,6] and [1,3,4,6]; the four-path set misses **[1,2,3,6]** and **[1,3,4,6]**. Six test paths is the price of nine primes."
+    },
+    {
+      "t": "story",
+      "title": "The ladder — and the broken rung",
+      "text": "Criteria form a ladder: satisfy a higher one and the lower comes free — that is [[subsumption]]. Prime paths sit near the top. Even data-flow testing bows to them: a [[du-path]] — def to use, no redefinition in between, no repeated node — is by definition simple, and every simple path is prime or lives inside some prime. Tour all primes and every du-path is toured for free.\n\nBut one rung is broken. A [[self-loop]] n → n makes [n, n, n] a perfectly legal edge-pair — the loop twice in a row — yet a walk that repeats a node three times is not simple, so no prime path contains it. PPC does NOT subsume [[edge-pair coverage]]. Two papers ask exactly why.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0 },
+          { "id": "2", "x": 1, "y": 1, "h": "↺ 2→2" },
+          { "id": "3", "x": 1, "y": 2 }
+        ],
+        "edges": ["1>2", "2>2", "2>3"],
+        "start": "1",
+        "goal": "3"
+      }
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange the subsumption argument** — from du-path to verdict.",
+      "items": [
+        "A du-path never repeats a node — it is a simple path",
+        "Every simple path is prime or sits inside some prime path",
+        "Touring every prime path therefore tours every du-path",
+        "So prime path coverage subsumes all-du-paths coverage"
+      ],
+      "render": "text",
+      "expl": "Chain: du-path ⇒ simple ⇒ inside some prime ⇒ toured whenever every prime is toured. That is [[subsumption]]: any test set satisfying PPC automatically satisfies all-du-paths coverage. The exam asks this straight — and then asks where the same logic breaks."
+    },
+    {
+      "t": "taps",
+      "hint": "The loop 2→2 is a way in AND a way out of node 2. **Tap every legal edge-pair [a, b, c]** on this map.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0 },
+          { "id": "2", "x": 1, "y": 1, "h": "↺ 2→2" },
+          { "id": "3", "x": 1, "y": 2 }
+        ],
+        "edges": ["1>2", "2>2", "2>3"],
+        "start": "1",
+        "goal": "3"
+      },
+      "items": [
+        { "txt": "[1, 2, 3]", "ok": true },
+        { "txt": "[1, 2, 2]", "ok": true },
+        { "txt": "[2, 2, 3]", "ok": true },
+        { "txt": "[2, 2, 2]", "ok": true },
+        { "txt": "[2, 3, 2]", "ok": false },
+        { "txt": "[1, 1, 2]", "ok": false }
+      ],
+      "expl": "Node 2: ways in {1→2, 2→2} × ways out {2→2, 2→3} = 4 pairs — and [2,2,2], the loop twice in a row, is a perfectly legal requirement. [2,3,2] needs an arrow 3→2 that doesn't exist, and only node 2 loops, so [1,1,2] is fiction. Now look hard at [2,2,2] — can a walk that visits a node three times ever be simple?"
+    },
+    {
+      "t": "contrast",
+      "hint": "Node 2 loops to itself. **Tap the EPC requirement no PPC test set is forced to tour.**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0 },
+          { "id": "2", "x": 1, "y": 1, "h": "↺ 2→2" },
+          { "id": "3", "x": 1, "y": 2 }
+        ],
+        "edges": ["1>2", "2>2", "2>3"],
+        "start": "1",
+        "goal": "3"
+      },
+      "a": { "txt": "[2, 2, 2]", "ok": true },
+      "b": { "txt": "[1, 2, 3]", "ok": false },
+      "expl": "[2,2,2] is a legal length-2 walk — the [[self-loop]] twice in a row — but node 2 appears three times: not simple, inside no prime path. The primes here are just [1,2,3] and [2,2], and the set {[1,2,3], [1,2,2,3]} tours both without ever doubling the loop. [1,2,3] is itself a prime path, so PPC forces it. PPC leaves exactly [2,2,2] on the table — remember this counterexample."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q28"],
+      "q": "Which of the following structural graph coverage criteria subsumes All DU-Paths Coverage on a data flow graph?",
+      "opts": ["Edge-pair coverage", "Edge coverage", "Prime path coverage", "Node coverage"],
+      "ans": 2,
+      "hints": ["A du-path never repeats a node — what does that make it?"],
+      "expl": "Every [[du-path]] is a [[simple path]], and every simple path is prime or sits inside a prime — so touring all primes tours all du-paths: **prime path coverage** subsumes All-DU-Paths. Node and edge coverage are rungs below; visiting everything once cannot force a specific def-clear route. [[edge-pair coverage]] only forces length-2 windows, while a du-path can be as long as any simple path."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q2"],
+      "q": "Edge-pair coverage is not subsumed by prime path coverage due to which of the following reasons?",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 1, "y": 0 },
+          { "id": "2", "x": 1, "y": 1, "h": "↺ 2→2" },
+          { "id": "3", "x": 1, "y": 2 }
+        ],
+        "edges": ["1>2", "2>2", "2>3"],
+        "start": "1",
+        "goal": "3"
+      },
+      "opts": [
+        "Because prime path coverage does not subsume edge coverage.",
+        "Because all edge-pairs are simple paths.",
+        "Because edge-pair coverage requires self-loops to be visited.",
+        "Edge-pair coverage is subsumed by prime path coverage."
+      ],
+      "ans": 2,
+      "hints": ["Which edge-pair did the loop map create that no prime path contains?"],
+      "expl": "A [[self-loop]] makes [n,n,n] a legal edge-pair — the loop twice in a row — but it is not simple and sits inside no prime path, so PPC can be satisfied without it. 'All edge-pairs are simple paths' is exactly backwards: if they were, PPC WOULD subsume EPC. And PPC does subsume plain [[edge coverage]] (every edge lives inside some prime), so 'does not subsume edge coverage' is itself a false statement."
+    }
+  ]
+}

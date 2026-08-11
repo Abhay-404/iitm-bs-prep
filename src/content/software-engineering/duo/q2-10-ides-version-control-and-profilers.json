@@ -1,0 +1,264 @@
+{
+  "id": "se-q2-ides-version-control-and-profilers",
+  "title": "The toolchain: who does what",
+  "sub": "editor vs IDE · pull = fetch + merge · profiler",
+  "marks": "24 marks · asked in 4/5 sittings",
+  "glyph": "🧰",
+  "appearances": 6,
+  "terms": ["IDE", "framework", "version control", "commit", "branch", "profiler"],
+  "gloss": {
+    "IDE": ["IDE — Integrated Development Environment", "One app where you edit, run AND debug your program without leaving it — VS Code, PyCharm, Thonny."],
+    "framework": ["FRAMEWORK — ready-made code you build your app ON", "A library like Flask that hands you routes and templates; you write code with it — it never manages your code."],
+    "version control": ["VERSION CONTROL SYSTEM (VCS) — where code history lives and how it is shared", "A tool like Git: every change is recorded, any old state can be restored, and a whole team shares one codebase."],
+    "commit": ["COMMIT — one recorded checkpoint in Git", "A snapshot of the files plus who made it, when, and a message saying why."],
+    "branch": ["BRANCH — a parallel line of commits", "A separate track (like feature1) for risky work, merged back into the main line when ready."],
+    "staging area": ["STAGING AREA — the pick-list for your next commit", "Where you choose which changed files go into the next commit — a local, pre-commit step."],
+    "remote": ["REMOTE — the team's shared copy of the repository", "Lives on a server and is usually named origin; everyone pushes their commits to it and pulls new ones from it."],
+    "master": ["MASTER — the main branch", "The default branch carrying the team's official line of commits (also called main)."],
+    "profiler": ["PROFILER — measures where a running program spends resources", "Reports CPU time per function and memory hot spots, ranking the bottlenecks — the tool for correct-but-slow programs."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Four tools, four jobs",
+      "text": "You're building your first app, and you'll touch four kinds of tools. The exam's only question: can you tell their jobs apart?\n\nAn **editor** (Vim, Notepad, TextEdit) edits characters — nothing more. An [[IDE]] (VS Code, PyCharm, Thonny) goes further: edit, run AND debug, all inside one application. A [[framework]] (Flask) is ready-made code you build your app ON. And a [[version control]] system (Git) is where the code's history lives and how a team shares it.\n\nFour tools, four jobs — and every question in this chapter plants a tool from the wrong row. Let's learn the tests that sort them."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two apps on your laptop. **Tap the one that passes the IDE test: edit, run and debug without leaving it.**",
+      "a": { "txt": "📝 App A — you type code, save, then open a terminal to run it", "ok": false },
+      "b": { "txt": "🐞 App B — you type code, press Run, and pause it mid-line at a breakpoint", "ok": true },
+      "expl": "App B is an [[IDE]]: the whole workflow — edit, run, **debug** — happens in one window. App A only edits characters; the running happens elsewhere, so it's an editor. Integration is the test, nothing else."
+    },
+    {
+      "t": "taps",
+      "hint": "Real tools now. **Tap every one that is an IDE** — edit, run and debug inside one app.",
+      "items": [
+        { "txt": "🐍 PyCharm — JetBrains' Python app: breakpoints and a variable inspector", "ok": true },
+        { "txt": "🧒 Thonny — the beginner app on Raspberry Pi OS; steps through code line by line", "ok": true },
+        { "txt": "🖥️ VS Code — Microsoft's code app with a built-in debugger and terminal", "ok": true },
+        { "txt": "🍎 TextEdit (Mac) — Apple's built-in app for .txt and .rtf documents", "ok": false },
+        { "txt": "⌨️ Notepad — Windows' built-in plain-text app", "ok": false }
+      ],
+      "expl": "Thonny is the exam's plant: it looks **too simple** to be an IDE, but it edits, runs and debugs Python in one app — simple is not the test. TextEdit and Notepad only store characters."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q43"],
+      "q": "Which of the following is not an Integrated Development Environment (IDE)?",
+      "opts": ["Visual Studio Code", "PyCharm", "Thonny", "TextEdit (Mac)"],
+      "ans": 3,
+      "hints": ["Ask: **can I edit, run and debug here?**"],
+      "expl": "TextEdit only stores characters — no run, no debugger, so it fails the [[IDE]] test. **Thonny is the planted trap**: minimal, yes, but it edits, runs and debugs Python in one app. The test is integration, never sophistication."
+    },
+    {
+      "t": "taps",
+      "hint": "A [[version control]] system has one job description. **Tap everything that's on it.**",
+      "items": [
+        { "txt": "🕰️ rewind the project to last Tuesday's working state", "ok": true },
+        { "txt": "🧑‍🤝‍🧑 let 20 developers work on one shared codebase", "ok": true },
+        { "txt": "🧾 record every change — who, what, when", "ok": true },
+        { "txt": "🎨 colour your syntax and autocomplete as you type", "ok": false },
+        { "txt": "🧱 supply ready-made URL routes for a web app", "ok": false }
+      ],
+      "expl": "History plus sharing — that is [[version control]], i.e. Git. Syntax colouring belongs to editors and IDEs; ready-made routes belong to a [[framework]] like Flask. Rows of the tool table never swap jobs."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each tool into its row. Test: **what job does it actually perform?**",
+      "buckets": ["writes/runs code", "built on", "keeps history"],
+      "items": [
+        { "txt": "⌨️ Vim — keyboard-only, famous for being hard to exit", "k": 0 },
+        { "txt": "🧒 Thonny — Run and step-through built in", "k": 0 },
+        { "txt": "🖥️ VS Code — ships with a Source Control panel and commit buttons", "k": 0 },
+        { "txt": "🌶️ Flask — `from flask import Flask` starts your web app", "k": 1 },
+        { "txt": "🌿 Git — `commit`, `push`, `pull` from any terminal", "k": 2 }
+      ],
+      "expl": "**VS Code is the exam's favourite plant**: its Source Control panel is only a front-end to Git — uninstall Git and the buttons die. The tool that actually stores and shares versions is Git itself."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q6"],
+      "q": "Which of the following software can be used for sharing and maintaining code versions?",
+      "opts": ["Vim", "Git", "Flask", "Visual Studio Code"],
+      "ans": 1,
+      "hints": ["Sharing + history = **version control** — which row is that?"],
+      "expl": "Sharing plus version history is the [[version control]] job, so Git. **Visual Studio Code is the trap** — its Source Control panel is a front-end to Git, not a VCS itself. Vim only edits; Flask is a [[framework]] you build on."
+    },
+    {
+      "t": "story",
+      "title": "The time machine",
+      "text": "Why does a team of 20 trust Git with everything? Because Git never forgets.\n\nEvery time you save work into Git, it records a [[commit]]: a full snapshot of the files, **who** made it, **when**, and a message saying why. That growing chain of commits is the project's **version history** — a time machine. Someone crashed the app yesterday? The history names the author and hands back any earlier working state.\n\nAround it sit helpers: a [[branch]] keeps risky work off the main line, and the [[staging area]] lets you pick which files enter the next commit. Helpers prevent mess. Only the history can undo one."
+    },
+    {
+      "t": "taps",
+      "hint": "A teammate just made a [[commit]]. **Tap everything Git recorded** in it.",
+      "items": [
+        { "txt": "📸 a snapshot of the files", "ok": true },
+        { "txt": "🧑 who made it", "ok": true },
+        { "txt": "🕐 when it was made", "ok": true },
+        { "txt": "💬 a message describing the change", "ok": true },
+        { "txt": "⏳ how many hours the code took to write", "ok": false },
+        { "txt": "⌨️ which editor was used", "ok": false }
+      ],
+      "expl": "Snapshot + author + timestamp + message — every commit, forever. That is why `git log` can show who changed what and when, and why any earlier state can be restored. Editors and effort are never stored."
+    },
+    {
+      "t": "classify",
+      "hint": "Faulty code on master. Sort each Git feature: **prevents the mess, or cleans it up afterwards?**",
+      "buckets": ["prevents it", "cleans it up"],
+      "items": [
+        { "txt": "🌿 a [[branch]] — risky work stays off master until reviewed", "k": 0 },
+        { "txt": "🧺 the [[staging area]] — choose which files enter the next commit", "k": 0 },
+        { "txt": "🧾 `git log` — every commit with author and time", "k": 1 },
+        { "txt": "⏪ restoring the last working snapshot", "k": 1 },
+        { "txt": "🔍 `git blame` — shows which commit last touched each line", "k": 1 }
+      ],
+      "expl": "Branches and staging act **before** damage lands; log, blame and restore read the history **after**. The exam's trap: branching would have prevented the crash, but it cannot undo or attribute a commit that already exists — only history does."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q19"],
+      "q": "A team of **20** developers is working on a large web application. One developer commits faulty code to the main branch and the system crashes; other developers are unable to test their own changes. The team wants to quickly revert to a stable version and identify who made the faulty change. Which feature of a Version Control System directly addresses this situation?",
+      "opts": ["Branching", "Version history tracking", "Staging area", "Distributed repositories"],
+      "ans": 1,
+      "hints": ["Two needs: **rewind + name the author**", "prevention is not cure"],
+      "expl": "Revert and attribute are both services of the recorded [[commit]] history — log, blame, revert. **Branching is the plant**: it would have prevented this, but it neither names the author nor rolls back a commit that already exists. Staging picks files pre-commit; distributed repositories just mean everyone holds a full copy."
+    },
+    {
+      "t": "story",
+      "title": "Download is not integrate",
+      "text": "Twenty local copies, one shared copy on a server — the [[remote]], usually named `origin`. Git's sharing commands move commits between them, and the exam's whole game is one identity:\n\n**`git pull` = `git fetch` + integrate.**\n\n`git fetch` only downloads: it updates your local record of what the remote has, and touches nothing you are working on. Read-only, safe. `git pull` does the fetch **and then merges** the new commits into your current branch — your files actually change.\n\nAnd when your own [[branch]] needs what's already on [[master]] (drawn above), you integrate branch-to-branch: `git merge master` or `git rebase master`. Downloading is never enough — someone has to do the merging.",
+      "graph": {
+        "nodes": [
+          { "id": "M1", "x": 0, "y": 0, "h": "master" },
+          { "id": "M2", "x": 2, "y": 0 },
+          { "id": "fix", "x": 4, "y": 0 },
+          { "id": "F1", "x": 2, "y": 2, "h": "feature" },
+          { "id": "F2", "x": 4, "y": 2 }
+        ],
+        "edges": ["M1>M2", "M2>fix", "M1>F1", "F1>F2"],
+        "start": "F2",
+        "goal": "fix"
+      }
+    },
+    {
+      "t": "build",
+      "hint": "**Build the identity.** Tap chips in order.",
+      "pre": "git pull =",
+      "slots": 2,
+      "sep": " + ",
+      "bank": ["git fetch", "git merge", "git clone", "git commit", "git branch"],
+      "ans": ["git fetch", "git merge"],
+      "render": "code",
+      "expl": "First download (`git fetch`), then integrate (`git merge`) into the current branch — pull does both in one shot. That is exactly why fetch alone never changes your files."
+    },
+    {
+      "t": "contrast",
+      "hint": "A teammate pushed new code to `origin`. **Tap the command after which the files in your working branch contain it.**",
+      "a": { "txt": "⬇️ `git fetch origin`", "ok": false },
+      "b": { "txt": "🔀 `git pull origin`", "ok": true },
+      "expl": "Fetch downloads the commits and updates your record of the remote — but your checked-out files stay untouched. Pull = fetch **+ merge**, so only pull lands the code in your branch."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q44"],
+      "q": "**Statement 1:** Executing `git pull` in Git fetches changes from the remote repository and automatically merges them into the current branch.\n\n**Statement 2:** Executing `git fetch` in Git retrieves changes from the remote repository and automatically merges them into the current branch.\n\nIdentify the option that is correct about the above statements.",
+      "opts": [
+        "Statement 1 is correct, Statement 2 is incorrect.",
+        "Statement 1 is incorrect, Statement 2 is correct.",
+        "Both statements are correct.",
+        "Both statements are incorrect."
+      ],
+      "ans": 0,
+      "hints": ["Which of the two commands is **read-only**?"],
+      "expl": "Statement 1 is the definition itself: pull = fetch + merge. Statement 2 hands the merging to `git fetch` — but fetch is read-only and **never merges**; that misattribution is exactly what the question hunts. If both merged, fetch would be pointless."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each command by **what it does to your repository**.",
+      "buckets": ["downloads only", "integrates into my branch", "brand-new copy"],
+      "items": [
+        { "txt": "⬇️ `git fetch origin`", "k": 0 },
+        { "txt": "🔀 `git pull`", "k": 1 },
+        { "txt": "🧵 `git merge master`", "k": 1 },
+        { "txt": "🪜 `git rebase master`", "k": 1 },
+        { "txt": "📦 `git clone <url>`", "k": 2 }
+      ],
+      "expl": "Merge and rebase both bring another branch's commits **into the branch you are standing on** — rebase replays your commits on top, giving a straight-line history. Clone is a one-time copy of a whole repository; fetch changes nothing you can see."
+    },
+    {
+      "t": "taps",
+      "hint": "You're on branch `pay-ui`; the fix you need is already merged into [[master]]. **Tap every command that lands the fix inside `pay-ui`.**",
+      "graph": {
+        "nodes": [
+          { "id": "M1", "x": 0, "y": 0, "h": "master" },
+          { "id": "M2", "x": 2, "y": 0 },
+          { "id": "fix", "x": 4, "y": 0 },
+          { "id": "P1", "x": 2, "y": 2, "h": "pay-ui" },
+          { "id": "P2", "x": 4, "y": 2 }
+        ],
+        "edges": ["M1>M2", "M2>fix", "M1>P1", "P1>P2"],
+        "start": "P2",
+        "goal": "fix"
+      },
+      "items": [
+        { "txt": "🪜 `git rebase master`", "ok": true },
+        { "txt": "🧵 `git merge master`", "ok": true },
+        { "txt": "⬇️ `git fetch master`", "ok": false },
+        { "txt": "🔀 `git pull origin pay-ui`", "ok": false },
+        { "txt": "📦 `git clone master`", "ok": false }
+      ],
+      "expl": "Only merge and rebase integrate master into your branch. `git fetch master` is doubly wrong — fetch takes a **remote** name, not a branch, and downloads without integrating. `git pull origin pay-ui` fetches your own branch's remote copy (the fix isn't there), and clone only creates a brand-new repository."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q18"],
+      "q": "A developer is working on a branch `feature1` while another developer fixes a bug in branch `issueP` and merges it into the `master`. The developer now needs to use a function (`fun1`) added in the bug-fix branch, inside `feature1`. Which Git command should be used before merging, to bring the latest changes from `master` into `feature1`?",
+      "opts": ["git fetch master", "git pull origin feature1", "git rebase master", "git clone master"],
+      "ans": 2,
+      "hints": ["**Integrate**, not download — which options change your current branch?", "fetch and clone never touch your branch"],
+      "expl": "Run on `feature1`, `git rebase master` replays your commits on top of the newest master — `fun1` arrives underneath your work. `git fetch master` is malformed (fetch takes a remote) and never integrates; `git pull origin feature1` brings feature1's own remote copy, not master's fix; clone makes a new repository. Same recipe you just tapped, exam nouns."
+    },
+    {
+      "t": "story",
+      "title": "Correct, but slow",
+      "text": "One last tool, for a different disease. Every debugging technique — logging, dump-and-diff, backward debugging — starts from a **wrong output** and hunts the fault that caused it.\n\nBut what if the output is perfectly right and the app is just painfully slow? There is no fault to hunt. You need measurements: which function eats the most CPU time, where memory peaks, which parts are the bottleneck. That is a [[profiler]] — it watches a whole run and hands you a ranked bill of costs, per function.\n\nOne-line rule: **correct but slow → profile; wrong output → debug.**"
+    },
+    {
+      "t": "contrast",
+      "hint": "Two user complaints about your app. **Tap the one a [[profiler]] answers.**",
+      "a": { "txt": "🐞 \"Checkout billed me ₹499 instead of ₹399\"", "ok": false },
+      "b": { "txt": "🐢 \"Checkout works, but takes 40 seconds to load\"", "ok": true },
+      "expl": "The ₹499 bill is a **wrong output** — a fault to hunt, so you log, trace or dump-and-diff. The 40-second checkout is correct but slow: no fault exists, only costs to measure, which is precisely the profiler's job."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each question the team asks. **Is there a wrong output to hunt, or only cost to measure?**",
+      "buckets": ["measure → profiler", "hunt → debugger"],
+      "items": [
+        { "txt": "⏱️ which function uses the most CPU time?", "k": 0 },
+        { "txt": "🧠 where does memory usage peak?", "k": 0 },
+        { "txt": "🥇 which part of the program is the bottleneck?", "k": 0 },
+        { "txt": "❌ why is the invoice total wrong for empty carts?", "k": 1 },
+        { "txt": "🔙 which earlier step produced this bad value on screen?", "k": 1 }
+      ],
+      "expl": "The first three are exactly a [[profiler]]'s report: per-function CPU, memory hot spots, ranked bottlenecks. The last two start from a wrong result — logging or **backward debugging** territory, which needs a bad output to trace back from."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q21"],
+      "q": "A video-streaming application is **functionally correct**, but users complain that it is very slow when playing high-resolution videos. The development team wants to find out: which functions consume the most CPU time, where memory usage is highest, and which parts of the program are performance bottlenecks. Which debugging tool or technique should the team use?",
+      "opts": ["Logging", "Dump & Diff", "Profiling Tool", "Backward Debugging"],
+      "ans": 2,
+      "hints": ["The output is **correct** — is there any fault to trace?"],
+      "expl": "Per-function CPU, memory hot spots, bottleneck ranking — a [[profiler]]'s exact report. **Backward Debugging is the plant**: it traces back from a wrong output, and the stem says the output is correct. Logging records events (and distorts timing); dump-and-diff compares state snapshots to catch corruption."
+    }
+  ]
+}

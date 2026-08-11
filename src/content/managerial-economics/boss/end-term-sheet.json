@@ -1,0 +1,134 @@
+{
+  "title": "ME End-Term — Night-Before Boss Sheet",
+  "sub": "Twelve lessons distilled — formulas, recipes, and the exact traps with their wrong numbers.",
+  "sections": [
+    {
+      "h": "Two tangencies and two costs (consumer · cost-min · RTS · ledgers)",
+      "items": [
+        { "k": "formula", "txt": "Consumer: MRS = MU₁/MU₂ = p₁/p₂. For U = log X₁ + log X₂, MU = 1/X so MRS = X₂/X₁ — the ratio FLIPS. Equal log-exponents split spending 50:50: income 240 at p₁ = 2 → **X₁ = 60**, X₂ = 20 (equal-quantities 30 is affordable but wrong)." },
+        { "k": "recipe", "txt": "Cost-min: MP_L/MP_K = w/r — the CHEAP input does the heavy lifting. q = 450KL, w 150 / r 30 → K = 5L → **L* = 2, K* = 10, C = ₹600**; equal spend per input is the Cobb-Douglas signature; the flipped ratio bills ₹1,560." },
+        { "k": "anchor", "txt": "Returns to scale = exponent SUM only: $t^{p+q}$ — above 1 increasing, exactly 1 constant, below decreasing; the coefficient (450) is noise. Cobb-Douglas **MAY show any** returns; 'only constant' needs p + q = 1." },
+        { "k": "convention", "txt": "min{ax, by} = complements (L-curves) · ax + by = substitutes (straight) · one bent + one straight = quasi-linear. Sittings swap which clauses print true: 2025-May keys **All of these**, 2025-Jan keys the quasi-linear line alone — read every clause." },
+        { "k": "anchor", "txt": "Income ↑ AND one price ↓ → the old budget set sits INSIDE the new one → **at least as well off**, with no formula and no preference assumptions. Guarantee dies when the two changes pull opposite ways." },
+        { "k": "trap", "txt": "One resource, one price: Mohan's economic cost = 700,000 (REPLACES the 500,000 self-salary) + 290,000 rent forgone + 340,000 = **1,330,000**; keeping both salaries gives 1,830,000. Accounting cost = cheques only = **840,000**." }
+      ]
+    },
+    {
+      "h": "One pizza market, ten marks (equilibrium · triangles · tax wedge)",
+      "items": [
+        { "k": "anchor", "txt": "Board P = 300 − Q, P = 60 + 2Q → **(Q*, P*) = (80, 220)**; CS = ½·80·(300−220) = **3,200**; PS = ½·80·(220−60) = **6,400** — heights run to the choke (300) and the intercept (60); CS + PS = 9,600." },
+        { "k": "recipe", "txt": "Tax wedge, don't redraw: 300 − Q = (60 + 2Q) + 15 → **Q = 75**; P_b = 225 off DEMAND, P_s = 210 off SUPPLY; certificate P_b − P_s = 15 = t. Quick check ΔQ = −t/(slope sum) = −15/3 = −5." },
+        { "k": "trap", "txt": "Losses are trapezoids, not rectangles: ΔCS = 5×75 + ½·5·5 = **387.5**; ΔPS = 10×75 + ½·10·5 = **775**. The rectangle alone (375 / 750) undercounts the killed trades' sliver." },
+        { "k": "convention", "txt": "Revenue = t × NEW quantity: 15 × 75 = **1,125** — the tax shrank its own base from 80 (1,200 is never offered). DWL = ½ × t × LOST units = ½·15·5 = **37.5**, never ½·15·75." },
+        { "k": "anchor", "txt": "Iron identity: **ΔCS + ΔPS = revenue + DWL** (387.5 + 775 = 1,125 + 37.5). Incidence = own slope over slope-sum: buyers ⅓ (₹5 of 15), sellers ⅔ (₹10) — the steeper side eats more." }
+      ]
+    },
+    {
+      "h": "Tariffs at the border (autarky · imports gap · ledger)",
+      "items": [
+        { "k": "recipe", "txt": "Autarky first: 100 − P = P → P* = 50, CS = PS = **1,250**. Border open at Pw = 20: imports = the GAP = (100−20) − 20 = **60** — never total consumption (80), never home output (20)." },
+        { "k": "convention", "txt": "A non-prohibitive tariff lifts the internal price to exactly **Pw + t** (20 + 10 = 30) — never back to autarky's 50. Recount both feet: Qd 70, Qs 30, imports 40 — the gap shrinks from BOTH ends." },
+        { "k": "trap", "txt": "'How much did PS change' wants the CHANGE: ½·30² − ½·20² = **+250**, not the 450 level. Revenue = duty × POST-tariff imports = 10 × 40 = **400** — 600 uses the dead free-trade gap, 700 taxes home-made pens." },
+        { "k": "anchor", "txt": "Pens ledger: consumers −750, producers +250, government +400 → society **−100** = two ½·10·10 DWL triangles. The consumer trapezoid always beats the revenue rectangle when quantity falls." },
+        { "k": "recipe", "txt": "No home producers (palm oil): price = COST STACK (50 + 10 = 60 → Q = 1,760); a FLAT world supply passes the tariff through 100% (→ 70, Q = 1,720). Lost CS = trapezoid ½(1760+1720)·10 = **17,400** vs revenue 17,200 → net **−200: society loses**." }
+      ]
+    },
+    {
+      "h": "Monopoly playbook (MR=MC · thousands · MC = 0 landlord · the wall)",
+      "items": [
+        { "k": "recipe", "txt": "Four lines: MR = a − 2bQ; MR = MC → Q*; price off DEMAND, never off MR; with constant AC, π = (P − AC)·Q. Board P = 48 − 6Q, AC 12: Q* = 3 thousand, **P* = 30**, π = **54,000**." },
+        { "k": "trap", "txt": "Both classic slips land on one number: price-off-MR (48 − 36 = 12) and the competitive P = MC (12). If your 'price' equals MC, you never left the cost line." },
+        { "k": "convention", "txt": "Thousands boards: solve in the model's scale, answer in the blank's — Q* = 3 → type **3000** units; raw profit 54 is thousand-dollars → type **54000**. Prices never scale." },
+        { "k": "anchor", "txt": "MC = 0 landlord (60 flats, D = 100 − 2p): profit = revenue → stop at MR = 50 − Q = 0 → rent 50 at **p = 25**, TEN deliberately vacant (1,250 beats 1,200). Vacancy is the playbook working." },
+        { "k": "anchor", "txt": "Wall inside the hill (40 < 50): MR at the wall = +10 > 0 → sell ALL 40 at the clearing price 100 − 2p = 40 → **p = 30**. Scarcity RAISES the rent; carrying 25 across sub-questions is the planted slip." }
+      ]
+    },
+    {
+      "h": "The markup meter (Lerner · −1/e · pipeline · monopolistic competition)",
+      "items": [
+        { "k": "formula", "txt": "L = (P − MC)/P, always in [0, 1]: the 48 − 6Q board gives (30 − 12)/30 = **0.6**. Dividing by MC gives 1.5 — the mark-on convention, impossible as a Lerner number." },
+        { "k": "formula", "txt": "L = −1/E_d — no cost curve needed: P = 40, e = −2 → MC = **20**, markup **50% of the PRICE** (of cost it would read 100% — the stem's phrase picks the denominator)." },
+        { "k": "trap", "txt": "AC means average TOTAL cost — the printed fixed cost already lives inside it: 800 units, P 40, AC 15 → π = **20,000**; subtracting the 2,000 FC again gives the planted 18,000." },
+        { "k": "recipe", "txt": "Pipeline on P = 20 − 2Q, MC = 10 + 6Q: MR slope **−4** (twice demand's); Q* = **1** (MR = MC — both hit 16, which is NOT the price); P* = **18** off demand; e = (dQ/dP)(P/Q) = −0.5 × 18 = **−9**, a point elasticity. Loop check: −1/e = (P − MC)/P." },
+        { "k": "anchor", "txt": "A monopolist always produces on the ELASTIC branch: MR = P(1 − 1/|e|) must equal a positive MC, so |e| > 1 — your own answers (−3.4, −9) obey it." },
+        { "k": "convention", "txt": "Monopolistic competition = differentiated products AND free entry: three sittings key **Both**; 2026-Jan-FN quietly negates the entry limb ('not free') so the differentiation line stands **alone** — a compound dies with its weakest limb." }
+      ]
+    },
+    {
+      "h": "Two fares on one flight (3 degrees · kink · per-market MR=MC · books)",
+      "items": [
+        { "k": "convention", "txt": "Degrees by keyword: each UNIT at the buyer's max = 1st · QUANTITY discounts = 2nd · GROUP prices = 3rd — the papers swap the last two's definitions. First degree is **Pareto efficient**: competitive output, zero CS, no DWL." },
+        { "k": "anchor", "txt": "A summed market demand KINKS at the SECOND group's choke price — business 650, students 600 → kink at **600**. The higher choke (650) is where the curve STARTS, not where it bends." },
+        { "k": "recipe", "txt": "Third degree: one MC (90), separate MR = MC per market, each fare off its OWN demand: QA = 224 → **PA = 370**; QB = 102 → **PB = 345**. The clingier (less elastic) crowd pays more." },
+        { "k": "trap", "txt": "Profit: both contributions minus the fixed cost ONCE — and the stem quietly REVISED FC to 25,000: π = 62,720 + 26,010 − 25,000 = **63,730** (88,730 forgets FC; 68,730 uses the stale 20,000)." },
+        { "k": "trap", "txt": "CS with two fares = TWO triangles against each market's own choke: ½·224·(650−370) + ½·102·(600−345) = 31,360 + 13,005 = **44,365**. Dropping the ½ doubles it (88,730); quantity intercepts 520/240 are not chokes." }
+      ]
+    },
+    {
+      "h": "Cournot: two firms, one price",
+      "items": [
+        { "k": "formula", "txt": "Pocket forms for P = a − Q, cost c: each firm q = (a−c)/3; P = c + (a−c)/3; π = q² each. a−c = 48 → **16/16, P 21, π 256 each**; a−c = 60 → **20/20, P 30, π 400 each**." },
+        { "k": "recipe", "txt": "Reaction rule: your own Q doubles in MR, the rival's enters once → Q₁ = (a−c)/2 − Q₂/2. **Halve the rival FIRST** — skipping the halving returns the monopoly output (24 / 27 / 30)." },
+        { "k": "trap", "txt": "One market, one price: P reads the TOTAL (53 − 32 = 21). Reading demand at your own 16 invents the private price 37 — a named grave in the official solutions." },
+        { "k": "anchor", "txt": "Ladder on the 53/5 board: monopoly 24 @ 29 (π 576) → Cournot 32 @ 21 (256 each) → competition 48 @ 5. The May ask: monopolist π − ONE duopolist π = 576 − 256 = **320** (the industry version, 64, answers a different question)." }
+      ]
+    },
+    {
+      "h": "Stackelberg: move first, take the bigger half",
+      "items": [
+        { "k": "recipe", "txt": "Backward induction: follower's rule Q₂ = (a−c)/2b − Q₁/2 → the leader's residual demand falls HALF as fast → the leader produces the **monopoly quantity** (a−c)/2; the follower answers with half of it." },
+        { "k": "formula", "txt": "Closed forms: leader (a−c)/2, follower (a−c)/4, price c + (a−c)/4; profits (a−c)²/8b and (a−c)²/16b — a **2:1 split**. 53/5 board: 24/12, P 17, π 288/144; 70/10 board: 30/15, P 25, π 450/225." },
+        { "k": "anchor", "txt": "Output ladder: Cournot 32 < Stackelberg 36 < competitive 48 — commitment ADDS real production, so price FALLS (21 → 17); consumers quietly love a leader." },
+        { "k": "trap", "txt": "Joint profit shreds: 512 → 432, and the paper subtracts in ITS order: (π₁+π₂)_Cournot − (π₁+π₂)_Stackelberg = **+80**. The leader's gain is 32, the follower's bleed 112 — three different numbers for three different asks." }
+      ]
+    },
+    {
+      "h": "Same average, different animal (EV · variance · attitude · thresholds)",
+      "items": [
+        { "k": "formula", "txt": "EV = Σ p·x — and symmetric tail-shifts leave it alone: gourmet marmite AND honey both average \\$**1 million**. When means tie, the mean cannot choose." },
+        { "k": "formula", "txt": "Var = Σ p·(x − EV)² — the on-mean middle payoff contributes ZERO; variance lives in the tails. Marmite 0.15 > honey 0.10 → 'first is riskier' and 'second has lower variance' are the SAME fact: tick both." },
+        { "k": "convention", "txt": "Shape decides attitude, coefficients are noise: 25I² is still convex (risk-loving), √(25I) still concave (averse). Transform each payoff FIRST, then average — the loving pick marmite (E[I²] = Var + EV²), the averse pick honey." },
+        { "k": "recipe", "txt": "MBA threshold: write both branches in p with the 10 cost INSIDE the MBA branch — 20p + 4 vs 8p + 6 → tie at **p = 1/6**. 'Get' keys ≥ 1/6; the twin's 'NOT get' keys ≤ 1/6 — one boundary, two directions." },
+        { "k": "trap", "txt": "p = 0.4 'highest price the university can charge': the stated 10 STANDS; the add-on only eats surplus — 22 − 10 = 12 net vs stay 9.2 → **2.8**. The 12.8 answer lets the fee replace the 10. (Weak-market probability = 0.5 − p = 0.1: probabilities sum to 1.)" }
+      ]
+    },
+    {
+      "h": "The seller knows; you don't (lemons check · premium filter · conventions)",
+      "items": [
+        { "k": "recipe", "txt": "Lemons: pool the BUYERS' values — ½·1,700 + ½·600 = **1,150** — then TEST the good sellers' reservation: 1,150 > 1,100 → **all 200 cars trade at 1,150**. The unravelling slogan is a bluff until the check fails; sellers' average 800 is the wrong side of the market." },
+        { "k": "recipe", "txt": "A premium is a FILTER: WTP below it exits. At \\$1,000 the low-risk (WTP 800) walk; judge P&L on the survivors — 50 × 1,000 in, 50 × 1,200 out → **lose 10,000**, even though 1,000 beats the town average 850. 2026 twin at \\$2,000 → **−12,000**." },
+        { "k": "convention", "txt": "'Total surplus' has two graded readings: 2025 = the BUYERS' side (50 × (1,500 − 1,300) = **10,000**, keying 'Both'); 2026 = strict WTP − cost (60 × 400 = **24,000**, so the offered 12,000 is one half — first limb only). Compute both, match the printed number." },
+        { "k": "anchor", "txt": "The causal arrow names the disease: buys cover BECAUSE risky (hidden TYPE, before signing) = adverse selection; takes risks BECAUSE covered (hidden ACTION, after) = moral hazard. Verbatim MCQ in three sittings, each under an unrelated preamble." }
+      ]
+    },
+    {
+      "h": "The signal must hurt (warranty game · credibility tests · moral hazard)",
+      "items": [
+        { "k": "anchor", "txt": "CARS board (pooled 7,500): Latif's own two cells decide — match 7,500 − (4,000 + 1,000) = **2,500** beats stay-out 6,000 − 4,000 = 2,000 → he copies a one-year warranty. A signal this cheap cannot separate." },
+        { "k": "anchor", "txt": "Hamid matched: 7,500 − (7,000 + 500) = **0**, below his do-nothing **500** (7,500 − 7,000) → the one-year warranty is a bad idea; the separating 1,500 is a cell the game never reaches. The baseline is do-nothing, never zero." },
+        { "k": "recipe", "txt": "Credibility = two tests, in order, at Y = 2: the imitator is deterred (7,500 − 6,000 = 1,500 < 2,000 from staying out) AND the signaller beats his baseline (9,000 − 8,000 = 1,000 > 500) → **credible**. Deterrence without profit is pointless; profit without deterrence is fantasy." },
+        { "k": "anchor", "txt": "Moral hazard occurs when contracts let interests **DIVERGE** — 'converge', 'maximize the principal's utility' and 'production and risk-bearing efficiency achieved' are all CURE-side statements. The FN sittings append that fourth option; the key never moves." }
+      ]
+    },
+    {
+      "h": "When markets fail (MSB/MSC · bees rotation · mill · public vs network)",
+      "items": [
+        { "k": "recipe", "txt": "Positive externality: MSB = private + external, ADDED once. The beekeeper trio (MC = 10 + 5Q, pollination \\$10): honey 40 → private **6**, social **8**; honey 30 → **4/6**; honey 50 → **8/10**. Answers rotate one seat per sitting — run the sum, never the memory." },
+        { "k": "recipe", "txt": "Negative externality: invert to price form, stack harm on the COST side. Mill board: unregulated = add the Q-forms → **100,000 @ P = 30**; efficient: 80 − 0.0005Q = (0.0005Q − 20) + 0.0006Q → **Q = 62,500**, price off DEMAND = **48.75** (band 48.7–48.8; 11.25 is the mills'-keep height under the matching tax)." },
+        { "k": "anchor", "txt": "Signs: unpaid BENEFIT → market does too LITTLE (3 trees vs 5); unpaid HARM → too MUCH (100,000 vs 62,500) — and pricing the harm makes the efficient consumer price RISE (30 → 48.75)." },
+        { "k": "convention", "txt": "Public good = non-rival + non-excludable → free-riders → private UNDER-production — that financing failure is WHY governments provide them (not superior efficiency). Network good = extra users ADD value to you: Twitter/Excel/Facebook; 'fireworks, lighthouse, swimming pool' is the planted public-good list." }
+      ]
+    },
+    {
+      "h": "Ladders, identities, and the reads that span lessons",
+      "items": [
+        { "k": "anchor", "txt": "The welfare identity closes every wedge ledger: **ΔCS + ΔPS = revenue + DWL** — pizza tax (387.5 + 775 = 1,125 + 37.5) and the tariff ledger (750 = 250 + 400 + 100) alike. Compute three, the fourth has nowhere to hide." },
+        { "k": "anchor", "txt": "Structure ladder: monopoly → Cournot → Stackelberg → perfect competition — quantity climbs every rung, price falls. Any duopoly answer outside its rung is wrong before you re-check a line of algebra." },
+        { "k": "convention", "txt": "The PRICE always reads off the demand curve at the chosen quantity — monopoly boards, each discrimination market, the efficient mill. MR = MC values and MPC heights are stopping CONDITIONS, never prices." },
+        { "k": "convention", "txt": "Government money is levied on what STILL trades: tax revenue = t × post-tax Q (1,125); tariff revenue = duty × post-tariff imports (400). Every levy shrinks its own base first." },
+        { "k": "trap", "txt": "CHANGE vs LEVEL, in the paper's own subtraction order: ΔPS = +250 (not the 450 level); (Cournot − Stackelberg) joint profit = **+80**. Quote the asked difference and keep its sign." },
+        { "k": "convention", "txt": "External benefits ADD to the benefit side, external harms to the COST side — never to demand. Fixed costs enter profit once and never MC. Probability tables must sum to 1 (the 0.5 − p row). Compounds die with their weakest limb — reread every clause, every sitting." }
+      ]
+    }
+  ]
+}

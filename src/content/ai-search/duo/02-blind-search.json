@@ -1,0 +1,637 @@
+{
+  "id": "ai-q1-blind-search",
+  "title": "The stack dives, the queue sweeps",
+  "sub": "DFS · BFS · OPEN/CLOSED traces · DFID theory",
+  "marks": "~5 marks/sitting · asked in all 6 papers",
+  "glyph": "🧭",
+  "appearances": 26,
+  "terms": ["state", "MoveGen", "OPEN", "CLOSED", "inspected", "RemoveSeen", "DFS", "BFS", "DFID"],
+  "gloss": {
+    "state": ["STATE — one arrangement of the puzzle world", "A snapshot, like 'knight on A' or '123 shells'. Search hops between states."],
+    "MoveGen": ["MoveGen(x) — the neighbours function", "Feed it a state; it returns every state one legal move away, in alphabetical or ascending order."],
+    "OPEN": ["OPEN — the to-visit list", "States the search knows about but has not examined yet, waiting in line."],
+    "CLOSED": ["CLOSED — the done list", "States already inspected. They never re-enter the search."],
+    "inspected": ["INSPECTED — picked from the head of OPEN and goal-tested", "Being written down as a neighbour does NOT count; only pick-up from OPEN counts."],
+    "RemoveSeen": ["RemoveSeen — the duplicate filter", "Children already sitting in OPEN or CLOSED are dropped, never added twice."],
+    "DFS": ["DFS — Depth-First Search", "OPEN behaves as a stack: new children cut to the FRONT, so it dives down one branch."],
+    "BFS": ["BFS — Breadth-First Search", "OPEN behaves as a queue: new children join the BACK, so it sweeps level by level."],
+    "stack": ["STACK — last in, first out", "Like a pile of plates: the newest one, on top, is taken first."],
+    "queue": ["QUEUE — first in, first out", "Like a ticket line: whoever has waited longest is served next."],
+    "parent pointer": ["PARENT POINTER — who generated this node", "Stamped once, at generation. The path is read by walking parents back from the goal."],
+    "goal test": ["GOAL TEST — 'is this node the goal?'", "It fires when a node is PICKED from OPEN, not when it is generated."],
+    "DFID": ["DFID — Depth-First Iterative Deepening", "Runs depth-limited DFS with bound 1, 2, 3, … until a goal appears; each rerun is one cycle."],
+    "DFID-C": ["DFID-C — DFID that reopens CLOSED nodes", "Re-visiting lets every path within the bound be tried — shallowest goal guaranteed."],
+    "DFID-N": ["DFID-N — DFID that opens only NEW nodes", "Never reopens a seen node, so it can miss the shallowest route."],
+    "hop": ["HOP — one edge of a path", "Path length in hops = number of moves, each edge counting 1."],
+    "heuristic": ["HEURISTIC h(n) — a guess of remaining distance", "Best-First and Hill Climbing chase this guess; DFS and BFS ignore it completely."],
+    "priority queue": ["PRIORITY QUEUE — always serves the top-key item", "A max-priority queue on depth always serves the DEEPEST waiting node."]
+  },
+  "scenarios": {
+    "GRID24": "**2024-Jan board** (figure): locations on a grid of 1×1 tiles, joined by two-way edges. Start **S**, goal **G**. [[MoveGen]] returns neighbours alphabetically; [[RemoveSeen]] drops nodes already in [[OPEN]]/[[CLOSED]]. NO SPACES in answers.",
+    "GRID25": "**2025-Jan board** (figure): grid map, two-way edges. Start **S**, goal **G**. [[MoveGen]] alphabetical; [[RemoveSeen]] as usual. NO SPACES in answers.",
+    "PALLA": "**Pallanguzhi space (2025-May)**: cups A, B, C; a [[state]] 'abc' counts their shells. A move empties one cup, dealing shells round-robin from the NEXT cup; valid only if the first digit does not drop. [[MoveGen]] returns valid children in ascending order. Start **123**, goal **600**.",
+    "TABLE25": "**2025-Sep board**: no map — the figure's table lists [[MoveGen]](x) and h(x) for every node. Start **S**, goal **G**; alphabetical tie-breaks; [[RemoveSeen]] as usual.",
+    "KNIGHT": "**2026-Jan board** (figure): 4×3 chessboard; a knight jumps across a 2×3 rectangle, over obstacles. [[MoveGen]] returns knight moves alphabetically, e.g. MoveGen(B) = [F,G,I]. Start **A**, goal **G**. [[RemoveSeen]] as usual.",
+    "HEX": "**2026-May board** (figure): 12 hexagon tiles, knight-style moves, [[MoveGen]] alphabetical, e.g. MoveGen(A) = [E,L]. Start **F**, goal **C**. [[RemoveSeen]] as usual."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call. A maze has many routes to the exit. Friend one dives down the first corridor every time, backing up only at dead ends. Friend two checks every room 1 step away, then every room 2 steps away, and so on. Who is GUARANTEED to reach the exit in the fewest steps?",
+      "opts": ["The diver", "The level-sweeper"],
+      "ans": 1,
+      "expl": "The sweeper cannot start step k+1 before finishing step k, so its first arrival is a fewest-steps route; the diver may get lucky, but no guarantee. These two friends are [[DFS]] and [[BFS]] — this lesson makes you run both by hand, because all 6 papers demand it."
+    },
+    {
+      "t": "taps",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 0, "y": 2 },
+          { "id": "M", "x": 1, "y": 0 },
+          { "id": "Q", "x": 2, "y": 1 },
+          { "id": "R", "x": 4, "y": 0 },
+          { "id": "T", "x": 6, "y": 1 },
+          { "id": "U", "x": 2, "y": 4 },
+          { "id": "Z", "x": 5, "y": 3 }
+        ],
+        "edges": ["P-Q", "P-U", "Q-M", "Q-R", "R-T", "T-Z", "U-Z"],
+        "start": "P",
+        "goal": "Z"
+      },
+      "hint": "A chai-delivery map: each circle is a stop, each line one legal ride. **Tap every stop one ride away from P.**",
+      "items": [
+        { "txt": "Q", "ok": true },
+        { "txt": "M", "ok": false },
+        { "txt": "U", "ok": true },
+        { "txt": "R", "ok": false },
+        { "txt": "Z", "ok": false }
+      ],
+      "expl": "P's edges run to Q and U only — each circle is a [[state]], and [[MoveGen]](P) = [Q,U], always alphabetical. M hangs off Q, one more ride away: read edges, never nearness. This little map is our test bench for both machines."
+    },
+    {
+      "t": "worked",
+      "h": "The diving machine (DFS)",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 0, "y": 2 },
+          { "id": "M", "x": 1, "y": 0 },
+          { "id": "Q", "x": 2, "y": 1 },
+          { "id": "R", "x": 4, "y": 0 },
+          { "id": "T", "x": 6, "y": 1 },
+          { "id": "U", "x": 2, "y": 4 },
+          { "id": "Z", "x": 5, "y": 3 }
+        ],
+        "edges": ["P-Q", "P-U", "Q-M", "Q-R", "R-T", "T-Z", "U-Z"],
+        "start": "P",
+        "goal": "Z"
+      },
+      "intro": "[[OPEN]] is the to-visit list, [[CLOSED]] the done list. [[DFS]] pushes new children to the FRONT of OPEN — predict each move:",
+      "steps": [
+        {
+          "prompt": "Inspect P: [[MoveGen]](P) = Q,U, both unseen, pushed to the front in that order. Inspected next —",
+          "opts": ["Q", "U"],
+          "ans": 0,
+          "reveal": "Front of OPEN = a [[stack]]: alphabetical Q lands on top, so DFS dives through Q."
+        },
+        {
+          "prompt": "Inspect Q: MoveGen(Q) = M,P,R. [[RemoveSeen]] keeps —",
+          "opts": ["M and R only", "M, P and R"],
+          "ans": 0,
+          "reveal": "P is already in CLOSED — a seen node is never re-added, ever."
+        },
+        {
+          "prompt": "OPEN = M,R,U. M is inspected but every neighbour of M is already seen. Inspected next —",
+          "opts": ["R", "U"],
+          "ans": 0,
+          "reveal": "Dead end: nothing is pushed, the next head R takes over. U keeps waiting at the bottom."
+        },
+        {
+          "prompt": "R→T→Z follow; Z is picked from OPEN and the [[goal test]] passes. The reported path is —",
+          "opts": ["P,Q,R,T,Z — the parent chain", "P,Q,M,R,T,Z — the inspection list"],
+          "ans": 0,
+          "reveal": "Path = [[parent pointer]] chain Z←T←R←Q←P; dead-end M drops out. Inspection list ≠ path."
+        }
+      ]
+    },
+    {
+      "t": "worked",
+      "h": "Same map, one change (BFS)",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 0, "y": 2 },
+          { "id": "M", "x": 1, "y": 0 },
+          { "id": "Q", "x": 2, "y": 1 },
+          { "id": "R", "x": 4, "y": 0 },
+          { "id": "T", "x": 6, "y": 1 },
+          { "id": "U", "x": 2, "y": 4 },
+          { "id": "Z", "x": 5, "y": 3 }
+        ],
+        "edges": ["P-Q", "P-U", "Q-M", "Q-R", "R-T", "T-Z", "U-Z"],
+        "start": "P",
+        "goal": "Z"
+      },
+      "intro": "Rewind to P. One change only: [[BFS]] sends new children to the BACK of [[OPEN]].",
+      "steps": [
+        {
+          "prompt": "P gives Q,U. Inspect Q: children M,R join the back, so OPEN = U,M,R. Inspected next —",
+          "opts": ["U", "M"],
+          "ans": 0,
+          "reveal": "A [[queue]] serves the oldest first — every 1-hop node finishes before any 2-hop node."
+        },
+        {
+          "prompt": "Inspect U: MoveGen(U) = P,Z. Z enters OPEN stamped with parent —",
+          "opts": ["U", "T"],
+          "ans": 0,
+          "reveal": "The parent is fixed at generation time, first come first served — it never changes later."
+        },
+        {
+          "prompt": "M and R pass; Z reaches the head and the [[goal test]] passes. Path —",
+          "opts": ["P,U,Z — 2 hops", "P,Q,R,T,Z — 4 hops"],
+          "ans": 0,
+          "reveal": "BFS's first arrival is always a fewest-hops route; the diver took 4 hops for the same trip."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 0, "y": 2 },
+          { "id": "M", "x": 1, "y": 0 },
+          { "id": "Q", "x": 2, "y": 1 },
+          { "id": "R", "x": 4, "y": 0 },
+          { "id": "T", "x": 6, "y": 1 },
+          { "id": "U", "x": 2, "y": 4 },
+          { "id": "Z", "x": 5, "y": 3 }
+        ],
+        "edges": ["P-Q", "P-U", "Q-M", "Q-R", "R-T", "T-Z", "U-Z"],
+        "start": "P",
+        "goal": "Z"
+      },
+      "hint": "You just ran both machines on this map. **Sort each fact to its machine.**",
+      "buckets": ["DFS", "BFS"],
+      "items": [
+        { "txt": "new children cut to the FRONT of OPEN", "k": 0 },
+        { "txt": "new children join the BACK of OPEN", "k": 1 },
+        { "txt": "reached Z by P,Q,R,T,Z — 4 hops", "k": 0 },
+        { "txt": "reached Z by P,U,Z — 2 hops", "k": 1 },
+        { "txt": "first arrival at any node is guaranteed fewest hops", "k": 1 },
+        { "txt": "commits to one branch, backs up only at dead ends", "k": 0 }
+      ],
+      "expl": "Front = [[stack]] = dive; back = [[queue]] = level sweep. Same map, same [[MoveGen]] — the ONLY difference is where children enter [[OPEN]], and that alone decided 4 hops versus 2."
+    },
+    {
+      "t": "contrast",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 0, "y": 2 },
+          { "id": "M", "x": 1, "y": 0 },
+          { "id": "Q", "x": 2, "y": 1 },
+          { "id": "R", "x": 4, "y": 0 },
+          { "id": "T", "x": 6, "y": 1 },
+          { "id": "U", "x": 2, "y": 4 },
+          { "id": "Z", "x": 5, "y": 3 }
+        ],
+        "edges": ["P-Q", "P-U", "Q-M", "Q-R", "R-T", "T-Z", "U-Z"],
+        "start": "P",
+        "goal": "Z"
+      },
+      "hint": "The paper's answer line reads 'Answer Format: P,X,Y,Z'. Your DFS path here has 5 nodes. **Tap what you type.**",
+      "a": { "txt": "P,Q,R,T,Z", "ok": true },
+      "b": { "txt": "P,Q,T,Z", "ok": false },
+      "expl": "The format line shows the SHAPE — commas, capitals, no spaces — never the length: papers print S,X,Y,G even when the real path has 6 nodes. Squeezing to fit, like P,Q,T,Z, invents an illegal move and loses the mark. Also obey the shouty line: NO SPACES, TABS, DOTS OR BRACKETS."
+    },
+    {
+      "t": "taps",
+      "img": "/duo-assets/ai-search/2024T1-Quiz1_p6_3ab584a833.jpeg",
+      "hint": "Your first real exam board (2024-Jan). **Tap every node MoveGen(S) returns.**",
+      "items": [
+        { "txt": "B", "ok": true },
+        { "txt": "A", "ok": false },
+        { "txt": "H", "ok": true },
+        { "txt": "D", "ok": false },
+        { "txt": "I", "ok": false }
+      ],
+      "expl": "[[MoveGen]](S) = [B,H] — alphabetical, so B is handled first. A and D touch B, not S: on exam maps you trace drawn edges, not distances. Every question on this board grows from this one read."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q25"],
+      "scenario": "GRID24",
+      "q": "List the first **4** nodes [[inspected]] by [[DFS]], in the order inspected. Format: S,X,Y,Z",
+      "ans": "S,B,A,C",
+      "expl": "Stack: S opens B,H; B's children A,D cut in FRONT of H, and alphabetical A tops the pile, then A's lone new child C. **S,B,H,A** is the queue's order — wrong machine. [[RemoveSeen]] kills B's copies of H and S — a seen node never re-enters OPEN."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q26"],
+      "scenario": "GRID24",
+      "q": "What is the path found by [[DFS]]? Enter NIL if there is no path. Format: S,X,Y,G",
+      "ans": "S,B,A,C,E,G",
+      "expl": "Parent chain G←E←C←A←B←S — six nodes despite the 4-slot format line, which is only a shape hint. **S,B,D,E,G** is the BFS answer, the classic cross-wire. Here the dive never backtracked, so path and inspection order coincide — don't count on that."
+    },
+    {
+      "t": "chunks",
+      "img": "/duo-assets/ai-search/2024T1-Quiz1_p6_3ab584a833.jpeg",
+      "hint": "A student's BFS inspection list for this board. **Tap the first wrong entry.**",
+      "pre": "BFS:",
+      "multi": false,
+      "chunks": [
+        { "txt": "S", "ok": false },
+        { "txt": "B", "ok": false },
+        { "txt": "A", "ok": true },
+        { "txt": "C", "ok": false }
+      ],
+      "expl": "After S,B the [[queue]] already holds H — queued back when S was expanded — so H is served before B's children. S,B,A,C is the DFS list; copying it into a BFS blank is the exam's favourite cross-wire, and this paper plants it."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q27"],
+      "scenario": "GRID24",
+      "q": "List the first **4** nodes [[inspected]] by [[BFS]], in the order inspected. Format: S,X,Y,Z",
+      "ans": "S,B,H,A",
+      "expl": "Queue: level 1 = B,H finishes before any level-2 node, then A — queued first among B's children — is fourth. **S,B,H,I** rushes I in, but I joined the queue after A and D. **S,B,A,C** is the stack's order."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-Jan · 2 marks"],
+      "qids": ["ai-search-quiz-1-2024-jan-q28"],
+      "scenario": "GRID24",
+      "q": "What is the path found by [[BFS]]? Enter NIL if there is no path. Format: S,X,Y,Z,G",
+      "ans": "S,B,D,E,G",
+      "expl": "Parent chain G←E←D←B←S: 4 hops, the guaranteed minimum. E is dequeued before F, so E stamps itself as G's parent — [[RemoveSeen]] stops F re-parenting it. **S,B,A,C,E,G** is DFS's 5-hop answer; 2 marks ride on not mixing them."
+    },
+    {
+      "t": "taps",
+      "img": "/duo-assets/ai-search/2025T1-Quiz1_p5_7394f16ae9.jpeg",
+      "hint": "New board (2025-Jan), same rules. **Tap every node MoveGen(S) returns.**",
+      "items": [
+        { "txt": "B", "ok": true },
+        { "txt": "D", "ok": true },
+        { "txt": "A", "ok": false },
+        { "txt": "E", "ok": true },
+        { "txt": "C", "ok": false }
+      ],
+      "expl": "[[MoveGen]](S) = [B,D,E] — three children this time, so stack and queue part ways immediately. A and C sit two hops out. Same recipe, busier junction."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q6"],
+      "scenario": "GRID25",
+      "q": "List the first **4** nodes [[inspected]] by [[DFS]], in the order inspected. Format: S,X,Y,Z",
+      "ans": "S,B,A,C",
+      "expl": "B's children A,C cut in front of D,E; A dead-ends (B closed, C already in [[OPEN]]), so C follows. **S,B,D,E** is the BFS list. **S,B,C,F** skips A — alphabetical order puts A on top first."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q7"],
+      "scenario": "GRID25",
+      "q": "What is the path found by [[DFS]]? Enter NIL if there is no path. Format: S,X,Y,G",
+      "ans": "S,B,C,F,G",
+      "expl": "Parent chain G←F←C←B←S. A was inspected third but produced nothing — like M on our practice map, it is NOT on the path: **S,B,A,C,F,G** is the planted wrong entry. **S,E,I,G** is BFS's shorter route, coming up."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q8"],
+      "scenario": "GRID25",
+      "q": "List the first **4** nodes [[inspected]] by [[BFS]], in the order inspected. Format: S,X,Y,Z",
+      "ans": "S,B,D,E",
+      "expl": "All three of S's children are served before any grandchild — level order, nothing more. **S,B,A,C** is the DFS list; **S,B,D,A** forgets E was queued at step 1, long before A."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["ai-search-quiz-1-2025-jan-q9"],
+      "scenario": "GRID25",
+      "q": "What is the path found by [[BFS]]? Enter NIL if there is no path. Format: S,X,Y,G",
+      "ans": "S,E,I,G",
+      "expl": "G enters [[OPEN]] as I's child; F meets G a step later but [[RemoveSeen]] refuses the re-parent. 3 hops — the guaranteed minimum on this map. **S,B,C,F,G** (DFS, 4 hops) and **S,D,H,F,G** are the planted longer twins. Both papers now ask a theory twist: can anything match this guarantee without BFS's appetite?"
+    },
+    {
+      "t": "order",
+      "hint": "Meet [[DFID]]: depth-limited DFS re-run with bound 1, 2, 3… **Arrange one cycle of its loop in order.**",
+      "items": [
+        "Run DFS, refusing to go deeper than the current bound",
+        "Count the nodes visited in this cycle",
+        "Compare that count with the previous cycle's count",
+        "Same count → stop, no goal; bigger count → raise the bound by 1 and rerun"
+      ],
+      "expl": "[[DFID]] = DFS re-run with bound 1, 2, 3, … — DFS's tiny memory plus BFS's shallowest-first guarantee. The node counter is its brake on finite goal-less graphs, and a whole exam question hangs on why. Two flavours exist: [[DFID-C]] reopens closed nodes, [[DFID-N]] never does."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q22"],
+      "q": "One needs to count the number of nodes visited in each cycle of [[DFID]] __________.",
+      "opts": [
+        "to compute the complexity of search",
+        "to make sure that the path returned is the shortest",
+        "to prevent the algorithm from getting into an infinite loop on an INFINITE graph when a goal node exists in the connected component",
+        "to prevent the algorithm from getting into an infinite loop on a FINITE graph when the goal node does not exist in the connected component"
+      ],
+      "ans": 3,
+      "notSure": true,
+      "hints": ["Two cycles report the **same count** — what did the graph just confess?"],
+      "expl": "Equal counts on a FINITE graph mean the whole component is exhausted with no goal — stop, or DFID loops forever. The INFINITE-graph option is the mirror trap: there the count never stabilises, and if a goal exists some cycle simply finds it. Shortest-path comes free from the rising bound, never from counting."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q3"],
+      "q": "Select the algorithms that find the shortest path (measured in number of [[hop]]s).",
+      "opts": [
+        "Breadth-First Search",
+        "Best-First Search",
+        "Depth-First Search",
+        "DFID-N (opens only new nodes)",
+        "DFID-C (reopens closed nodes)",
+        "Hill Climbing"
+      ],
+      "ans": [0, 4],
+      "expl": "[[BFS]] sweeps levels; [[DFID-C]] retries every path within each bound, so its first success is shallowest — both guaranteed on ANY graph. [[DFID-N]] is the one-letter trap: refusing to reopen a closed node can hide the shallowest route. DFS you have watched lose twice; Best-First and Hill Climbing chase a [[heuristic]] guess. Partial marking: a stray tick or a miss both cost."
+    },
+    {
+      "t": "contrast",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 0, "y": 2 },
+          { "id": "M", "x": 1, "y": 0 },
+          { "id": "Q", "x": 2, "y": 1 },
+          { "id": "R", "x": 4, "y": 0 },
+          { "id": "T", "x": 6, "y": 1 },
+          { "id": "U", "x": 2, "y": 4 },
+          { "id": "Z", "x": 5, "y": 3 }
+        ],
+        "edges": ["P-Q", "P-U", "Q-M", "Q-R", "R-T", "T-Z", "U-Z"],
+        "start": "P",
+        "goal": "Z"
+      },
+      "hint": "Our map again: DFS has just picked Z and the goal test passed. **Tap what OPEN still holds besides Z.**",
+      "a": { "txt": "U", "ok": true },
+      "b": { "txt": "M, R, T", "ok": false },
+      "expl": "M, R, T were inspected — they moved to [[CLOSED]] long ago. U was pushed at the very first fork and never picked: the road not taken waits in [[OPEN]] forever. One paper asks exactly this — 'when GoalTest fires, what else is in OPEN?' — and OPEN-vs-CLOSED confusion is the mark-killer."
+    },
+    {
+      "t": "worked",
+      "h": "MoveGen for cups",
+      "img": "/duo-assets/ai-search/2025T2-Quiz1_p3_f04204e898.jpeg",
+      "intro": "New space, no map: cups A, B, C hold shells; a [[state]] 'abc' counts them. A move empties one cup and deals its shells round-robin starting at the NEXT cup — the figure shows one valid and one invalid deal.",
+      "steps": [
+        {
+          "prompt": "Take state 213. Empty cup A (2 shells): they land in B, C → 024. Valid move?",
+          "opts": ["invalid — the first digit fell from 2 to 0", "valid — every shell was placed"],
+          "ans": 0,
+          "reveal": "A move is valid only if the new first digit ≥ the old one: cup A never loses ground."
+        },
+        {
+          "prompt": "Empty B (1 shell) → lands in C → 204. Empty C (3 shells) → A,B,C → 321. MoveGen(213) returns —",
+          "opts": ["[204, 321]", "[321, 204]"],
+          "ans": 0,
+          "reveal": "Valid children come back in ASCENDING numeric order — that ordering steers the whole trace."
+        },
+        {
+          "prompt": "Shells are never created or lost. A friend's trace writes 213 → 412. Trust it?",
+          "opts": ["no — the digits now sum to 7, not 6", "yes — the first digit grew"],
+          "ans": 0,
+          "reveal": "Digit-sum is conserved; a two-second sum check catches most trace slips."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q75"],
+      "scenario": "PALLA",
+      "q": "Use [[DFS]] to find a path from **123** to **600**. When GoalTest returns true the goal is in [[OPEN]] — what OTHER states are in OPEN at that point? Enter states in ascending order, comma separated; NIL if none. Format: 123,204",
+      "ans": "231",
+      "hints": [
+        "MoveGen(123) = [204, 231] — **ascending**, so the dive takes 204 first.",
+        "The dive runs 204→411→(402)→510→501→600. **Who was left behind** at the first fork?"
+      ],
+      "expl": "Dive: 123→204→411→(402 dead-ends)→510→501→600; only the first-fork sibling **231** still waits in OPEN. At 402, [[RemoveSeen]] refuses the duplicate 510 — skip that and a ghost 510 pollutes your answer. And it asked for OPEN, not CLOSED."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May · 2 marks"],
+      "qids": ["ai-search-quiz-1-2025-may-q76"],
+      "scenario": "PALLA",
+      "q": "Now use [[BFS]] from **123** to **600**. When GoalTest returns true, what OTHER states are in [[OPEN]]? Ascending, comma separated; NIL if none. Format: 123,204",
+      "ans": "NIL",
+      "hints": [
+        "The whole space is only **12 states** — BFS drains it level by level.",
+        "Late children (330→411, 402→510, 420→501) all die at **RemoveSeen**."
+      ],
+      "expl": "By the time 600 reaches the head, everything else has been dequeued into CLOSED: OPEN = [600] alone → **NIL**. Wrong non-NIL answers come from duplicates left alive — [[RemoveSeen]] kills every late copy of 411, 510 and 501. Type NIL exactly as the paper demands."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q78"],
+      "scenario": "PALLA",
+      "q": "For the state space **Graph-123**, which algorithms will find the shortest path from **123** to **600** when [[MoveGen]] returns neighbours in ascending order?",
+      "opts": [
+        "Best-First Search",
+        "Breadth-First Search",
+        "Depth-First Search",
+        "Hill Climbing"
+      ],
+      "ans": [1, 2],
+      "expl": "THIS graph, not 'in general': your own trace watched DFS dive straight to a 5-edge path — the minimum — so DFS qualifies alongside BFS here. Pattern-matching January's general key {BFS, DFID-C} is the planted loss: check whether the stem says 'this graph'. Best-First detours through 330 (6 edges) and Hill Climbing dies at that local peak. Partial marking: tick exactly these two."
+    },
+    {
+      "t": "taps",
+      "img": "/duo-assets/ai-search/2025T3-Quiz1_p4_b467bd577c.jpeg",
+      "hint": "Board three (2025-Sep) gives no picture — the table IS the graph. **Tap every node in MoveGen(S).**",
+      "items": [
+        { "txt": "F", "ok": true },
+        { "txt": "C", "ok": false },
+        { "txt": "H", "ok": true },
+        { "txt": "A", "ok": false },
+        { "txt": "E", "ok": false }
+      ],
+      "expl": "Row S reads F,H — each row is that node's [[MoveGen]] list, already ordered. The h(x) column is bait for the next lesson; [[DFS]] and [[BFS]] never look at it. Same recipe from here — this board is rep work."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q122"],
+      "scenario": "TABLE25",
+      "q": "List the first **4** nodes [[inspected]] by [[DFS]], in the order inspected. Format: S,X,Y,Z",
+      "ans": "S,F,C,A",
+      "expl": "Stack: S opens F,H; F's child C cuts in front of H, then C's child A. **S,F,H,C** is the queue's order. At F, [[RemoveSeen]] drops H (in OPEN) and S (closed) — only C survives."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q123"],
+      "scenario": "TABLE25",
+      "q": "What is the path found by [[DFS]]? Enter NIL if a path to goal is not found. Format: S,X,Y,G",
+      "ans": "S,F,C,A,B,G",
+      "expl": "Parent chain G←B←A←C←F←S — six letters in a 4-slot format line, again. **S,H,E,I,G** is the BFS answer waiting two slides ahead. NIL is bait: G is reachable."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q124"],
+      "scenario": "TABLE25",
+      "q": "List the first **4** nodes [[inspected]] by [[BFS]], in the order inspected. Format: S,X,Y,Z",
+      "ans": "S,F,H,C",
+      "expl": "Queue: level 1 = F,H must finish before F's child C. **S,F,C,A** is the stack's order — the same cross-wire, third board running. C (queued at step 2) beats H's child E to the head."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q125"],
+      "scenario": "TABLE25",
+      "q": "What is the path found by [[BFS]]? Enter NIL if a path to goal is not found. Format: S,X,Y,G",
+      "ans": "S,H,E,I,G",
+      "expl": "G is generated by I at step 8; B regenerates it a step later but [[RemoveSeen]] refuses, so the parent stays I. Chain G←I←E←H←S: 4 hops, the minimum. **S,F,C,A,B,G** is DFS's answer."
+    },
+    {
+      "t": "taps",
+      "img": "/duo-assets/ai-search/AI_p7_42b610868b.png",
+      "hint": "Board four (2026-Jan): a knight jumps across a 2×3 rectangle, over obstacles. **Tap every position MoveGen(A) returns.**",
+      "items": [
+        { "txt": "B", "ok": false },
+        { "txt": "E", "ok": false },
+        { "txt": "H", "ok": true },
+        { "txt": "G", "ok": false },
+        { "txt": "I", "ok": false }
+      ],
+      "expl": "From corner A only one jump lands legally: [[MoveGen]](A) = [H]. B and E are one step away — not knight moves — and the grey block can be jumped over but never landed on. One lone child means both machines open identically; the fork comes later."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q9"],
+      "scenario": "KNIGHT",
+      "q": "List the first **4** positions [[inspected]] by [[DFS]], in the order inspected. Format: A,B,C,D",
+      "ans": "A,H,C,E",
+      "expl": "A→H forced; H opens C,F; C's children E,J cut in FRONT of F, so E is fourth. **A,H,C,F** is the queue's order — the machines fork exactly at slot four."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q10"],
+      "scenario": "KNIGHT",
+      "q": "What is the path found by [[DFS]]? Enter NIL if a path to the goal is not found. Format: A,B,C,D",
+      "ans": "A,H,C,E,I,B,G",
+      "expl": "Chain G←B←I←E←C←H←A — seven letters in a 4-slot format line. At B, [[RemoveSeen]] kills F (in OPEN) and I (closed); only G survives and tops the stack. **A,H,F,B,G** is BFS's shorter path — next questions."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q11"],
+      "scenario": "KNIGHT",
+      "q": "List the first **4** positions [[inspected]] by [[BFS]], in the order inspected. Format: A,B,C,D",
+      "ans": "A,H,C,F",
+      "expl": "Queue: C's children E,J join BEHIND F, so F keeps its place and is fourth. **A,H,C,E** is the stack's order. C beats F because [[MoveGen]](H) = [A,C,F] lists C first."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q12"],
+      "scenario": "KNIGHT",
+      "q": "What is the path found by [[BFS]]? Enter NIL if a path to the goal is not found. Format: A,B,C,D",
+      "ans": "A,H,F,B,G",
+      "expl": "Chain G←B←F←H←A: 4 moves, guaranteed fewest. G is generated when B is expanded but only goal-tested on pick-up — I gets inspected in between. DFS's 6-move **A,H,C,E,I,B,G** is the planted twin."
+    },
+    {
+      "t": "taps",
+      "img": "/duo-assets/ai-search/AI_p6_6ab0537443.jpeg",
+      "hint": "Last board — hex tiles, knight-ish moves. It is one ring: A–E–F–J–K–B–C–G–H–L–A, with D, I stranded. **Tap MoveGen(F).**",
+      "items": [
+        { "txt": "E", "ok": true },
+        { "txt": "A", "ok": false },
+        { "txt": "J", "ok": true },
+        { "txt": "K", "ok": false }
+      ],
+      "expl": "In the ring F sits between E and J → [[MoveGen]](F) = [E,J], E first alphabetically. Two arms reach the goal C: F–J–K–B–C (4 moves) and F–E–A–L–H–G–C (6 moves). You own this recipe now — race the clock on the last four."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q9"],
+      "scenario": "HEX",
+      "speed": true,
+      "q": "List the first **4** positions [[inspected]] by [[DFS]], in the order inspected. Format: X,Y,Z",
+      "ans": "F,E,A,L",
+      "expl": "Alphabetical E before J sends the dive down the LONG arm, and it never looks back. **F,E,J,A** is BFS's alternating order."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q10"],
+      "scenario": "HEX",
+      "speed": true,
+      "q": "What is the path found by [[DFS]]? Enter NIL if a path to the goal is not found. Format: X,Y,Z",
+      "ans": "F,E,A,L,H,G,C",
+      "expl": "The long arm in full: 6 moves, no backtracking, so path = inspection list here. **NIL** is bait — C sits on the ring; **F,J,K,B,C** is BFS's arm."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q11"],
+      "scenario": "HEX",
+      "speed": true,
+      "q": "List the first **4** positions [[inspected]] by [[BFS]], in the order inspected. Format: X,Y,Z",
+      "ans": "F,E,J,A",
+      "expl": "The queue alternates arms: E, J (level 1), then A (level 2). **F,E,A,L** is the stack's dive. Stop at exactly 4 — adding K is the over-answer slip."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q12"],
+      "scenario": "HEX",
+      "speed": true,
+      "q": "What is the path found by [[BFS]]? Enter NIL if a path to the goal is not found. Format: X,Y,Z",
+      "ans": "F,J,K,B,C",
+      "expl": "Short arm, 4 moves — guaranteed fewest. Path follows [[parent pointer]]s, not inspection order: B was inspected seventh yet parents C. DFS's **F,E,A,L,H,G,C** is the long twin. Clock off — this paper has one last twist: the whole stack-vs-queue story dressed up as a data-structure swap."
+    },
+    {
+      "t": "contrast",
+      "hint": "OPEN with a serving rule instead of a position. **Tap the rule that behaves exactly like a stack.**",
+      "a": { "txt": "always remove the OLDEST node in OPEN", "ok": false },
+      "b": { "txt": "always remove the DEEPEST node in OPEN", "ok": true },
+      "expl": "Deepest-out = last-in-first-out = a [[stack]] — that rule is [[DFS]] in costume. Oldest-out is the [[queue]], i.e. [[BFS]]. A 'max-[[priority queue]] keyed on depth' is just the deepest-out rule in exam clothing."
+    },
+    {
+      "t": "compare",
+      "q": "Every node has **10** children (b=10); the goal sits **10** levels down (d=10). Compare the biggest [[OPEN]] each machine must hold:",
+      "a": "[[BFS]]'s OPEN",
+      "b": "[[DFS]]'s OPEN",
+      "ans": ">",
+      "expl": "BFS must store an entire level before finishing the one above: about 10¹⁰ nodes. DFS stores only the unexplored siblings along one branch: about 10×10 = 100. Exponential O(b^d) versus linear O(b·d) — that gap is the whole memory story."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q20"],
+      "q": "You implement [[BFS]] using a First-In-First-Out [[queue]], then replace the queue with a Max-[[priority queue]] based on node depth (larger depth = higher priority). The memory footprint of the queue would __________.",
+      "opts": [
+        "drop to O(1)",
+        "practically remain the same",
+        "significantly decrease",
+        "significantly increase"
+      ],
+      "ans": 2,
+      "why": {
+        "q": "Quick why-check — memory drops because:",
+        "opts": [
+          "deepest-first is a stack: you rebuilt DFS, so OPEN goes exponential → linear",
+          "priority queues store the same nodes more compactly"
+        ],
+        "ans": 0,
+        "txt": "exactly — the swap changes the ALGORITHM, and DFS's OPEN is one branch, not one whole level."
+      },
+      "expl": "Always serving the deepest node is a [[stack]] — your 'BFS' is now [[DFS]]. OPEN shrinks from a whole level, O(b^d), to one branch's siblings, O(b·d): significantly decrease. **O(1)** is too strong — siblings still wait; 'remain the same' ignores exponential→linear; 'increase' is the min-priority swap, the opposite direction."
+    }
+  ]
+}

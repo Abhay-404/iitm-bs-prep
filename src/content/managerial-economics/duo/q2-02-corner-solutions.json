@@ -1,0 +1,322 @@
+{
+  "id": "me-q2-corner-solutions",
+  "title": "All-in: when tangency fails",
+  "sub": "MU subscripts · failed tangency · bang per buck · corner geometry",
+  "marks": "4 marks/sitting · asked in 3 of 5 sittings",
+  "glyph": "∟",
+  "appearances": 12,
+  "terms": ["marginal utility", "MRS", "tangency", "interior solution", "corner solution", "bang per buck"],
+  "gloss": {
+    "utility": ["UTILITY — U(x, y), a satisfaction score for a bundle of goods", "Bigger score = happier consumer; the goal is the highest-scoring bundle the money allows."],
+    "marginal utility": ["MARGINAL UTILITY — MU_x = ∂U/∂x, the extra utility from one more unit of x", "Differentiate U treating the OTHER good as a plain number; MU_y works the same way."],
+    "MRS": ["MRS — Marginal Rate of Substitution = MU_x ÷ MU_y", "How many units of y the consumer would gladly give up for one more unit of x."],
+    "budget line": ["BUDGET LINE — Px·x + Py·y = I: every bundle that spends the income exactly", "Its slope size Px/Py is the market's swap rate between the two goods."],
+    "indifference curve": ["INDIFFERENCE CURVE — all bundles sharing one utility score", "A contour of U; the consumer climbs to the highest curve the budget allows."],
+    "tangency": ["TANGENCY — MRS = Px/Py: the indifference curve just touches the budget line", "The textbook condition for an optimum that buys BOTH goods — and it can fail."],
+    "interior solution": ["INTERIOR SOLUTION — an optimum with a positive amount of BOTH goods", "Lives strictly inside the axes; found by tangency plus the budget line."],
+    "corner solution": ["CORNER SOLUTION — an optimum sitting on an axis: one good at exactly 0", "All income on the winner; the signature is a tangency attempt with no feasible answer."],
+    "bang per buck": ["BANG PER BUCK — MU ÷ price: the utility the last rupee buys on that good", "If one good wins this ratio at every affordable bundle, it takes the whole budget."]
+  },
+  "scenarios": {
+    "NM": "**Narendra** (2024-May calls him Mohan) buys food **x** and clothing **y**. His [[utility]] is **U(x, y) = xy + 10x**. Income **I = \\$10**; prices **Px = \\$1**, **Py = \\$2**, so the [[budget line]] is **x + 2y = 10**. (Data restated from the paper.)",
+    "MEERA": "**Meera** splits **₹12** of pocket money between juice packs **x** at **₹2** each and biscuit packs **y** at **₹1** each — [[budget line]] **2x + y = 12**. Her [[utility]] is **U(x, y) = xy + 8y**: the bonus term rides on biscuits."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: canteen chips give you a little joy per rupee; samosas a LOT — every single time, no matter how many you've had. You have ₹20. Your best spend looks like —",
+      "opts": ["a sensible mix of both", "all ₹20 on samosas"],
+      "ans": 1,
+      "expl": "All-in. When one good beats the other per rupee at EVERY bundle, mixing wastes money. The textbook's tangency mix has a famous failure mode, and three sittings mine four marks each from exactly that failure — this lesson is that block."
+    },
+    {
+      "t": "story",
+      "title": "One function, four marks a sitting",
+      "text": "Three sittings hand you the SAME consumer — food x, clothing y, [[utility]] U(x, y) = xy + 10x, income \\$10, prices \\$1 and \\$2 — and mine four marks from him each time.\n\nThe first mark only tests whether you can READ derivatives. [[marginal utility]] is utility's derivative: MU_x asks how much extra score one more unit of x buys, computed by differentiating U while treating y as a plain number.\n\nDifferentiate the product xy and something odd happens: the x vanishes and its PARTNER stays behind. So MU_x ends up depending on y, and MU_y on x — and the exam bets a mark that you'll misread those subscripts. Build both derivative lines with your own hands first."
+    },
+    {
+      "t": "worked",
+      "h": "The derivative machine",
+      "scenario": "MEERA",
+      "intro": "Two derivatives from U = xy + 8y, one rule both times: treat the other letter as a plain number.",
+      "steps": [
+        {
+          "prompt": "MU_x — differentiate by x, with y frozen: the term xy becomes",
+          "opts": ["y", "x"],
+          "ans": 0,
+          "reveal": "d(xy)/dx = y — the x vanishes, its partner stays. And 8y holds no x, so it dies: MU_x = y."
+        },
+        {
+          "prompt": "MU_y — now y moves and x is frozen: xy + 8y becomes",
+          "opts": ["x + 8", "y + 8"],
+          "ans": 0,
+          "reveal": "Each term drops its y and keeps y's partner: x from xy, 8 from 8y. MU_y = x + 8."
+        },
+        {
+          "prompt": "Read MU_y = x + 8. It depends on —",
+          "opts": ["x only — there is no y anywhere in it", "y — it is the derivative BY y"],
+          "ans": 0,
+          "reveal": "The derivative BY y contains no y at all: MU_y is independent of y, its own good. That one sentence is worth a mark, twice."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "Five [[marginal utility]] expressions. **Tap every one that is independent of y** — no y anywhere in it.",
+      "items": [
+        { "txt": "MU = x + 4", "ok": true },
+        { "txt": "MU = 2y", "ok": false },
+        { "txt": "MU = 9", "ok": true },
+        { "txt": "MU = 3x − y", "ok": false },
+        { "txt": "MU = xy", "ok": false }
+      ],
+      "expl": "Independence is a reading test: scan the expression for the letter y. x + 4 and the constant 9 have none — nudging y leaves them untouched; the other three all move when y moves. Next twist: a marginal utility can even be independent of its OWN good."
+    },
+    {
+      "t": "contrast",
+      "hint": "Meera's MU_y = x + 8. **Tap the claim that is actually true.**",
+      "a": { "txt": "MU_y is independent of y", "ok": true },
+      "b": { "txt": "MU_y is independent of x", "ok": false },
+      "expl": "x + 8 contains no y — so the marginal utility OF y doesn't depend ON y; but it is built entirely from x, so it fails independence of x. Swapping those two sentences is the exam's whole trap here — the subscript and the 'independent of' letter must be read separately."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 1 mark", "2024-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q240", "managerial-economics-quiz-2-2024-may-q108"],
+      "scenario": "NM",
+      "q": "Choose the correct alternative.",
+      "opts": [
+        "Marginal utility of x is independent of y",
+        "Marginal utility of y is independent of y",
+        "Both",
+        "None"
+      ],
+      "ans": 1,
+      "hints": [
+        "Differentiate both first: MU_x and MU_y. Only then read the options.",
+        "MU_y = x — is there any y in that expression?"
+      ],
+      "expl": "MU_x = y + 10 has y sitting right in it — the first statement is false; MU_y = x holds no y at all, so 'marginal utility of y is independent of y' is the one true line. The killer misread is testing 'independent of x' instead — MU_y = x fails THAT, but it is not what's asked. 2025-Jan re-pairs these statements, so read them fresh every sitting."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q228"],
+      "scenario": "NM",
+      "q": "Choose the correct alternative.",
+      "opts": [
+        "Marginal utility of x is independent of x",
+        "Marginal utility of y is independent of y",
+        "Both Marginal utility of x is independent of x and Marginal utility of y is independent of y",
+        "None"
+      ],
+      "ans": 2,
+      "hints": [
+        "The first statement changed since 2024 — test THESE two, not the remembered ones."
+      ],
+      "expl": "This sitting's first statement says independent of x — and MU_x = y + 10 contains no x, so it is true; MU_y = x still holds no y, also true → **Both**. Same function, re-paired statements, different key: match options by their text, never by remembered position. The deeper structure: each marginal utility is free of its OWN good, so neither good shows diminishing marginal utility."
+    },
+    {
+      "t": "story",
+      "title": "The recipe that snaps",
+      "text": "The remaining marks ask for the best affordable bundle. The textbook recipe: climb [[indifference curve]]s until one just kisses the [[budget line]] — [[tangency]], where [[MRS]] = Px/Py — then let the budget pin the exact numbers. That delivers an [[interior solution]]: some of each good.\n\nRun that recipe on this chapter's consumer and the algebra spits out a NEGATIVE quantity. Don't fix the sign, and don't box it as the answer: a negative quantity is the recipe telling you that no feasible tangency exists.\n\nWhen the mix is impossible, the optimum slides to the edge of the budget — a [[corner solution]], one good at exactly zero. Watch the recipe snap on Meera's numbers first."
+    },
+    {
+      "t": "worked",
+      "h": "Run the recipe till it snaps",
+      "scenario": "MEERA",
+      "intro": "Tangency first, then the budget. Predict each line before it opens.",
+      "steps": [
+        {
+          "prompt": "[[MRS]] = MU_x ÷ MU_y = y/(x + 8). Tangency sets this equal to Px/Py =",
+          "opts": ["2/1 = 2", "1/2"],
+          "ans": 0,
+          "reveal": "Price of x over price of y: juice ₹2, biscuits ₹1 → 2. So y/(x + 8) = 2, i.e. y = 2x + 16."
+        },
+        {
+          "prompt": "Substitute y = 2x + 16 into the budget 2x + y = 12:",
+          "opts": ["4x + 16 = 12 → x = −1", "4x = 28 → x = 7"],
+          "ans": 0,
+          "reveal": "2x + 2x + 16 = 12 → 4x = −4 → x = −1. Negative juice."
+        },
+        {
+          "prompt": "x = −1 means —",
+          "opts": ["no feasible tangency: the optimum sits at a corner", "Meera returns one juice pack for a refund"],
+          "ans": 0,
+          "reveal": "You cannot buy −1 of anything. The recipe just reported: no interior optimum exists — go hunt the corner."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "You ran tangency + budget and the algebra returned this quantity. **What is it telling you?**",
+      "buckets": ["feasible — interior optimum", "infeasible — corner signal"],
+      "mode": "tap",
+      "items": [
+        { "txt": "y = 3.2", "k": 0 },
+        { "txt": "x = −6", "k": 1 },
+        { "txt": "y = −0.8", "k": 1 },
+        { "txt": "x = 4.5", "k": 0 }
+      ],
+      "expl": "The sign is the verdict: any negative quantity puts the tangency point outside the feasible set — no [[interior solution]], go find the corner. Size is irrelevant: −0.8 signals a corner as loudly as −6. The classic mark-loser is boxing the negative number as the final answer — a quantity you cannot buy is never an answer."
+    },
+    {
+      "t": "story",
+      "title": "Winner takes the wallet",
+      "text": "A corner means ALL the money on one good. Which one? Ask what the last rupee buys: [[bang per buck]] — MU ÷ price — good by good.\n\nIf one good's bang per buck beats the other's at EVERY affordable bundle, mixing is pure waste: the winner takes the whole income, I ÷ (its price) units, and the loser gets exactly zero. A bonus term like the 10x in this chapter's function is what creates that lopsidedness — it hands one good a big constant punch the other can never match at these prices.\n\nTwo checks seal any corner claim: the winner's bang per buck stays ahead everywhere, and direct [[utility]] scores along the [[budget line]] fall as you step away from the corner. Meera first."
+    },
+    {
+      "t": "worked",
+      "h": "Pick the winning corner",
+      "scenario": "MEERA",
+      "intro": "Compare what the last rupee buys, then spend the whole ₹12.",
+      "steps": [
+        {
+          "prompt": "Biscuits: MU_y ÷ Py = (x + 8)/1. Its SMALLEST feasible value (x can't exceed 6) is",
+          "opts": ["8 — at zero juice", "14 — at maximum juice"],
+          "ans": 0,
+          "reveal": "x + 8 bottoms out at x = 0: biscuits pay at least 8 per rupee, always."
+        },
+        {
+          "prompt": "Juice: MU_x ÷ Px = y/2. Its LARGEST feasible value (y can't exceed 12) is",
+          "opts": ["12/2 = 6", "24"],
+          "ans": 0,
+          "reveal": "Juice's very best rupee buys 6 — biscuits' very worst buys 8. Biscuits win everywhere."
+        },
+        {
+          "prompt": "So Meera's optimum is —",
+          "opts": ["y* = 12/1 = 12, x* = 0", "a split: x = 3, y = 6"],
+          "ans": 0,
+          "reveal": "Winner takes the wallet: all ₹12 on biscuits. The corner is (0, 12) — the biscuit axis, because biscuits won."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "scenario": "MEERA",
+      "hint": "Doubt the corner? **Score bundles along Meera's budget line** with U = xy + 8y.",
+      "cols": ["bundle (x, y)", "U = xy + 8y"],
+      "rows": [
+        ["(0, 12)", "96"],
+        ["(1, 10)", { "ans": 90 }],
+        ["(2, 8)", { "ans": 80 }]
+      ],
+      "bank": ["90", "80", "104", "68"],
+      "expl": "U(1, 10) = 10 + 80 = 90 and U(2, 8) = 16 + 64 = 80 — every step away from the biscuit corner burns utility, so (0, 12) with 96 tops the line. Direct comparison like this is the exam-day sanity check for any corner claim."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Jan · 1 mark", "2024-May · 1 mark", "2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q242", "managerial-economics-quiz-2-2024-may-q110", "managerial-economics-quiz-2-2025-jan-q230"],
+      "scenario": "NM",
+      "q": "Optimal quantity of food is x* =",
+      "ans": 10,
+      "hints": [
+        "Run the tangency recipe — can you actually buy the y it returns?",
+        "Corner: compare [[bang per buck]] — (y + 10)/1 against x/2. Who wins?"
+      ],
+      "expl": "Tangency demands (y + 10)/x = 1/2 → x = 2y + 20, and the budget x + 2y = 10 then forces y = −2.5: infeasible, so it's a corner. Food's [[bang per buck]] (y + 10)/1 ≥ 10 beats clothing's x/2 ≤ 5 at every affordable bundle, so the whole \\$10 goes to food: **x* = 10/1 = 10**. **5** is the Cobb-Douglas half-split reflex — the 10x bonus term is exactly what breaks that rule. Identical digits in all three sittings."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Jan · 1 mark", "2024-May · 1 mark", "2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q243", "managerial-economics-quiz-2-2024-may-q111", "managerial-economics-quiz-2-2025-jan-q231"],
+      "scenario": "NM",
+      "q": "Optimal quantity of clothing is y* =",
+      "ans": 0,
+      "hints": [
+        "Food already spent the entire \\$10 — what's left for clothing?"
+      ],
+      "expl": "Food ate the whole budget, so **y* = 0** — the optimum is the corner (10, 0). The mark-losers: **−2.5** (boxing the infeasible tangency output), **2.5** (the half-split reflex 10/4), and **5** (the wrong corner — all clothing scores U = 0). Verify like Meera: U(10, 0) = 100 beats U(8, 1) = 88 and U(6, 2) = 72."
+    },
+    {
+      "t": "story",
+      "title": "Name the corner's geometry",
+      "graph": {
+        "nodes": [
+          { "id": "C", "x": 0, "y": 0, "h": "(0, 5) all clothing" },
+          { "id": "O", "x": 0, "y": 3, "h": "(0, 0)" },
+          { "id": "F", "x": 5, "y": 3, "h": "(10, 0) all food" }
+        ],
+        "edges": ["O-C", "O-F", "C-F"],
+        "goal": "F"
+      },
+      "text": "Where does (10, 0) LIVE on the picture? Its y-coordinate is 0, so it sits ON THE X-AXIS — the food axis. The Y-axis corner is the other one, (0, 5): all clothing, scoring zero here.\n\nAnd how do the curves meet there? At (10, 0), [[MRS]] = (0 + 10)/10 = 1 while the price ratio is 1/2 — the [[indifference curve]] is steeper than the [[budget line]], so it CROSSES at the optimum. No [[tangency]] anywhere feasible.\n\nThe sittings weaponise this vocabulary: the 2024 papers list 'corner point' among the options; 2025-Jan silently swaps it for 'lies on Y-axis'. Read every option's text — the remembered letter lies."
+    },
+    {
+      "t": "contrast",
+      "graph": {
+        "nodes": [
+          { "id": "C", "x": 0, "y": 0, "h": "(0, 5) all clothing" },
+          { "id": "O", "x": 0, "y": 3, "h": "(0, 0)" },
+          { "id": "F", "x": 5, "y": 3, "h": "(10, 0) all food" }
+        ],
+        "edges": ["O-C", "O-F", "C-F"],
+        "goal": "F"
+      },
+      "hint": "Narendra's optimum is (x, y) = (10, 0). **Tap the axis it sits on.**",
+      "a": { "txt": "the X-axis — the food axis", "ok": true },
+      "b": { "txt": "the Y-axis — the clothing axis", "ok": false },
+      "expl": "A point sits on the X-axis when its SECOND coordinate, y, is 0: all food, no clothing. The zero names the good you DROPPED; the axis names the good you kept. 2025-Jan's wrong option lives exactly on this confusion."
+    },
+    {
+      "t": "classify",
+      "hint": "Statements about Narendra's optimum (10, 0). **Sort: true or false there?**",
+      "buckets": ["true at (10, 0)", "false at (10, 0)"],
+      "mode": "tap",
+      "items": [
+        { "txt": "the bundle sits at a corner of the budget set", "k": 0 },
+        { "txt": "the bundle lies in the interior", "k": 1 },
+        { "txt": "the budget line is tangent to the indifference curve there", "k": 1 },
+        { "txt": "the indifference curve crosses the budget line there", "k": 0 },
+        { "txt": "the bundle lies on the Y-axis", "k": 1 }
+      ],
+      "expl": "True: corner, and crossing — [[MRS]] = 1 beats the price ratio 1/2, so the curve cuts through the line. False: interior needs BOTH goods positive, tangency is exactly what failed, and (10, 0) hugs the X-axis — the Y-axis corner is (0, 5), scoring U = 0. These five sentences are the papers' option pool, reshuffled each sitting."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 1 mark", "2024-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q241", "managerial-economics-quiz-2-2024-may-q109"],
+      "scenario": "NM",
+      "q": "What is true about the optimal bundle?",
+      "opts": [
+        "The optimal bundle lies in interior",
+        "The optimal bundle is at a corner point",
+        "Budget line is a tangent to the indifference curve at optimal bundle",
+        "None"
+      ],
+      "ans": 1,
+      "hints": [
+        "Where did the tangency attempt land?"
+      ],
+      "expl": "Tangency self-destructs (y = −2.5), so the optimum is the **corner** (10, 0) — and 'corner point' is on this list, so take it. 'Interior' dies with that negative y, and at (10, 0) the curve is steeper than the line (MRS 1 vs 1/2): they cross, so no tangent either. 'None' only wins when every listed claim fails — here one survives."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q229"],
+      "scenario": "NM",
+      "q": "What is true about the optimal bundle?",
+      "opts": [
+        "The optimal bundle lies in interior",
+        "The optimal bundle lies on Y-axis",
+        "Budget line is a tangent to the indifference curve at optimal bundle",
+        "None"
+      ],
+      "ans": 3,
+      "hints": [
+        "(10, 0) — which axis is that on?"
+      ],
+      "expl": "The optimum hasn't moved — it is still the corner (10, 0) — but this sitting's list swaps 'corner point' for 'lies on Y-axis', and (10, 0) sits on the **X**-axis. Interior and tangency stay false as before, so **None** is all that survives. Same stem, mutated options, different key: the block's final reading test.",
+      "why": {
+        "q": "Why 'None' here, when 2024 keyed 'corner point'?",
+        "opts": [
+          "'corner point' vanished from this list, and (10, 0) is on the X-axis — every remaining claim is false",
+          "Narendra's optimum moved between sittings"
+        ],
+        "ans": 0,
+        "txt": "Exactly — same optimum, mutated option list. Match options by text, never by memory."
+      }
+    }
+  ]
+}

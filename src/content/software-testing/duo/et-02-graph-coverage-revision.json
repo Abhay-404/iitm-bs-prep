@@ -1,0 +1,620 @@
+{
+  "id": "st-et-graph-coverage-revision",
+  "title": "Two numbers and a ladder",
+  "sub": "cyclomatic V(G) · edge-pairs · data-flow ladder",
+  "marks": "~13 marks/sitting · in all 5 papers",
+  "glyph": "🕸️",
+  "appearances": 14,
+  "terms": [
+    "cyclomatic complexity",
+    "decision node",
+    "dead end",
+    "edge-pair coverage",
+    "du-path",
+    "All-Defs",
+    "All-Uses",
+    "All-DU-Paths"
+  ],
+  "gloss": {
+    "CFG": [
+      "CFG — Control Flow Graph",
+      "Nodes are statements, arrows are possible next steps; one entry vertex, one exit vertex."
+    ],
+    "cyclomatic complexity": [
+      "CYCLOMATIC COMPLEXITY — V(G) = |E| − |V| + 2",
+      "The number of linearly independent paths through the graph: edges minus nodes plus 2."
+    ],
+    "decision node": [
+      "DECISION NODE — a node with 2 or more outgoing edges",
+      "Where the program picks a branch; on well-formed graphs V(G) = decisions + 1."
+    ],
+    "dead end": [
+      "DEAD END — a node with no route onward to the exit",
+      "You can enter it but never reach the final vertex from it; it breaks the decisions+1 shortcut."
+    ],
+    "edge coverage": [
+      "EDGE COVERAGE — tour every single edge",
+      "|E| requirements, one per edge — the exam's favourite wrong answer for edge-PAIR counts."
+    ],
+    "edge-pair coverage": [
+      "EDGE-PAIR COVERAGE — tour every path of length 2",
+      "Every way of entering a node then leaving it; requirements = Σ over nodes of (in-degree × out-degree)."
+    ],
+    "def": [
+      "DEF — a statement that WRITES a variable",
+      "`x = ...` defines x; a later def of the same variable kills the earlier value."
+    ],
+    "c-use": [
+      "C-USE — a computation use, inside a node",
+      "The value is read in a statement: `z = x + y` c-uses x and y."
+    ],
+    "p-use": [
+      "P-USE — a predicate use, on an edge",
+      "The value is read to decide a branch: the guard `x < y` written on an edge."
+    ],
+    "du-path": [
+      "DU-PATH — a simple, def-clear path from a def to a use",
+      "Starts where the variable is written, ends where it is read, nothing rewrites it in between."
+    ],
+    "def-clear": [
+      "DEF-CLEAR — nobody rewrites the variable on the way",
+      "If the route passes a fresh def of the same variable, the old value is killed — not def-clear."
+    ],
+    "test path": [
+      "TEST PATH — one full run from entry to exit, e.g. [1,2,5]",
+      "A requirement is 'toured' when it appears as a consecutive chunk of some test path."
+    ],
+    "All-Defs": [
+      "ALL-DEFS — every def reaches SOME use",
+      "Weakest rung: for each definition, at least one du-path to at least one use is toured."
+    ],
+    "All-Uses": [
+      "ALL-USES — every def-use PAIR is reached",
+      "Middle rung: each (def, use) pair needs at least one toured du-path."
+    ],
+    "All-DU-Paths": [
+      "ALL-DU-PATHS — EVERY du-path is toured",
+      "Top rung: not just one route per pair — every simple def-clear route must be toured."
+    ]
+  },
+  "scenarios": {
+    "GT": "Practice CFG, given both ways — as data and drawn below: V = **{1, 2, 3, 4, 5, 6}**, E = **{(1,2), (1,3), (2,3), (2,4), (3,4), (3,5), (4,5), (5,6)}**, initial vertex **1**, final vertex **6**.",
+    "SEP8": "The 2025-Sep CFG, given as bare data: V = **{1, 2, 3, 4, 5, 6, 7, 8}**, E = **{(1,2), (1,3), (2,4), (3,4), (4,5), (4,7), (5,6), (5,7), (6,8), (7,8)}**, initial vertex **1**, final vertex **8**.",
+    "JAN6": "The 2026-Jan CFG (both sittings), given as bare data: V = **{1, 2, 3, 4, 5, 6}**, E = **{(1,2), (1,3), (2,3), (2,5), (3,4), (3,6), (4,5), (5,6)}**, initial vertex **1**, final vertex **6**.",
+    "MAY7A": "The 2025-May AN CFG, printed as data with no figure: V = **{1, 2, 3, 4, 5, 6, 7}**, E = **{(1,2), (1,3), (2,4), (3,4), (3,5), (4,6), (5,3), (6,7)}**, initial vertex **1**, final vertex **7**.",
+    "MAY7F": "The 2025-May FN CFG: V = **{1, 2, 3, 4, 5, 6, 7}**, E = **{(1,2), (1,3), (2,4), (3,4), (4,5), (4,7), (5,6), (5,7)}**, initial vertex **1**, final vertex **7**. Any attached truth-table image belongs to a neighbouring question — the data here is complete.",
+    "MAYDFG": "The 2025-May data-flow graph (figure below): node 1 runs `x = a; y = b`, branching to node 2 on `x >= y` and to node 3 on `x < y`. Node 2 runs `z = x + y`, exiting to node 5 on `z > c` and to node 3 on `z <= c`. Node 3 runs `z = x; x = c`, then flows to node 4, which flows to node 5. Node 5 runs `print(x); print(y); print(z)`.",
+    "JANDFG": "The 2026-Jan data-flow graph (figure below): node 1 runs `x = a; y = b; z = c`, with three guarded exits — to node 2 on `x > z`, to node 3 on `x == z`, to node 4 on `x < z`. Node 2 exits to node 4 on `x <= y` and to node 5 on `x > y`. Node 3 runs `x = b`, then flows to node 4. Node 4 runs `y = a`, then flows to node 5. Node 5 runs `print(x); print(y); print(z)`.",
+    "SEPDFG": "The 2025-Sep data-flow graph (figure below): node 1 runs `x = a; y = b; z = c`, branching to node 2 on `x >= y` and to node 3 on `x < y`. Node 2 runs `y = x + 1`, then flows to node 3. Node 3 runs `x = y + 1`, exiting to node 4 on `y > z` and to node 5 on `y <= z`. Node 4 runs `z = x + y`, then flows to node 5. Node 5 is the exit.",
+    "DT": "Practice data-flow graph (drawn below), variable **v**: node 1 runs `v = k`, branching to node 2 on `v > 0` and to node 3 on `v <= 0`. Node 2 runs `w = v + 1`, exiting to node 3 on `w <= 9` and to node 4 on `w > 9`. Node 3 runs `v = 0`, then flows to node 4. Node 4 runs `print(v)`."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Two numbers, five papers",
+      "text": "Every End-Term paper hands you a [[CFG]] as bare set notation — V, E, an initial vertex, a final vertex — and asks for the same two numbers. Number one: how many linearly independent paths run through the graph? That is [[cyclomatic complexity]], and the exam's canonical method is one line: **V(G) = |E| − |V| + 2**. Count the edges, subtract the nodes, add 2 — four or five marks for careful counting. Worked solutions also carry a cross-check: V(G) = [[decision node]]s + 1 — count the branch points, add one. So the first skill is exactly that: reading |V| and |E| off set notation without dropping a pair."
+    },
+    {
+      "t": "tablefill",
+      "scenario": "GT",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1.5 },
+          { "id": "2", "x": 1.5, "y": 0.5 },
+          { "id": "3", "x": 1.5, "y": 2.5 },
+          { "id": "4", "x": 3, "y": 1.5 },
+          { "id": "5", "x": 4.5, "y": 2 },
+          { "id": "6", "x": 5.5, "y": 1 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "2>4", "3>4", "3>5", "4>5", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "hint": "Same graph, two forms: drawing and set notation. **Count |V| and |E| from the set notation.**",
+      "cols": ["quantity", "value"],
+      "rows": [
+        ["|V| — nodes", { "ans": 6 }],
+        ["|E| — edges", { "ans": 8 }]
+      ],
+      "expl": "6 nodes, 8 edges — count the pairs in E one by one. Exam graphs arrive exactly like this: sets, no picture. Miscounting |E| is the top mark-loss in this family."
+    },
+    {
+      "t": "build",
+      "hint": "Rebuild the exam's formula. **Edges term first, then the constant.**",
+      "pre": "V(G) =",
+      "slots": 2,
+      "sep": " ",
+      "bank": ["|E| − |V|", "|V| − |E|", "+ 2", "+ 1", "− 2", "+ |E|"],
+      "ans": ["|E| − |V|", "+ 2"],
+      "render": "text",
+      "expl": "V(G) = |E| − |V| + 2. The two classic slips: |V| − |E| (goes negative), and + 1 instead of + 2 — the +1 answer is planted as an option in every sitting."
+    },
+    {
+      "t": "worked",
+      "h": "Run the formula",
+      "intro": "Same practice graph: |V| = 6, |E| = 8. Predict each move:",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1.5 },
+          { "id": "2", "x": 1.5, "y": 0.5 },
+          { "id": "3", "x": 1.5, "y": 2.5 },
+          { "id": "4", "x": 3, "y": 1.5 },
+          { "id": "5", "x": 4.5, "y": 2 },
+          { "id": "6", "x": 5.5, "y": 1 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "2>4", "3>4", "3>5", "4>5", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "steps": [
+        {
+          "prompt": "V(G) = 8 − 6 + 2 =",
+          "opts": ["4", "2"],
+          "ans": 0,
+          "reveal": "2 is the forgot-the-+2 trap — |E| − |V| alone is never the exam's answer."
+        },
+        {
+          "prompt": "Cross-check — the [[decision node]]s here are {1, 2, 3}, so decisions + 1 =",
+          "opts": ["4", "3"],
+          "ans": 0,
+          "reveal": "3 + 1 = 4 — both methods agree, because every node sits on a route from entry to exit."
+        },
+        {
+          "prompt": "An option sheet offers 6. That number is —",
+          "opts": ["just |V|, a planted distractor", "a valid alternative formula"],
+          "ans": 0,
+          "reveal": "Distractors recycle |V|, |E| and |E| − |V| + 1. Compute, never recognise."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-testing-end-term-2025-sep-an-q20"],
+      "scenario": "SEP8",
+      "q": "What is the cyclomatic complexity of G?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 1,
+      "hints": ["Count E carefully — there are 10 pairs.", "|E| − |V| + 2"],
+      "expl": "|E| = 10, |V| = 8 → 10 − 8 + 2 = **4**. Cross-check: decisions {1, 4, 5} + 1 = 4 ✓. 3 is the +1 slip, 6 is the count of complete paths, 5 is a miscount."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN", "2026-Jan FN"],
+      "qids": [
+        "software-testing-end-term-2026-jan-an-q21",
+        "software-testing-end-term-2026-jan-fn-q21"
+      ],
+      "scenario": "JAN6",
+      "q": "What is the cyclomatic complexity of G?",
+      "opts": ["6", "3", "4", "5"],
+      "ans": 2,
+      "hints": ["8 edges, 6 nodes.", "|E| − |V| + 2"],
+      "expl": "8 − 6 + 2 = **4**; cross-check: decisions {1, 2, 3} + 1 = 4 ✓. 6 is just |V|, 3 is the |E| − |V| + 1 slip. Wording-identical in both Jan sittings — one slide, two badges."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN"],
+      "qids": ["software-testing-end-term-2025-may-an-q76"],
+      "scenario": "MAY7A",
+      "q": "What is the cyclomatic complexity of G?",
+      "ans": 3,
+      "hints": ["The back edge (5,3) is still just ONE edge.", "8 − 7 + 2"],
+      "expl": "8 − 7 + 2 = **3**. The back edge (5,3) makes a loop but counts once, like any edge. The booklet lost this question's options; the derived key is 3."
+    },
+    {
+      "t": "story",
+      "title": "The shortcut that lies",
+      "text": "Worked solutions love a cross-check: V(G) also equals [[decision node]]s + 1. On a **well-formed** graph — every node sitting on some route from entry to exit — the two always agree, as you just saw. But one exam graph hides a [[dead end]]: a node you can enter and never leave toward the exit. There the shortcut quietly over-counts, and the paper keys the formula's answer, not the shortcut's. When they disagree, trust |E| − |V| + 2. First, learn to spot the dead end."
+    },
+    {
+      "t": "taps",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1 },
+          { "id": "2", "x": 1.5, "y": 0 },
+          { "id": "3", "x": 1.5, "y": 2 },
+          { "id": "4", "x": 3.5, "y": 1 },
+          { "id": "5", "x": 3.5, "y": 0 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "2>5"],
+        "start": "1",
+        "goal": "4"
+      },
+      "hint": "Entry 1, exit 4. **Tap the one node that can never reach the exit.**",
+      "items": [
+        { "txt": "node 2", "ok": false },
+        { "txt": "node 3", "ok": false },
+        { "txt": "node 4", "ok": false },
+        { "txt": "node 5", "ok": true }
+      ],
+      "expl": "Node 5 has a way in and no way onward — a [[dead end]]. Nodes 2 and 3 flow to the exit; node 4 IS the exit. One dead end makes the whole graph ill-formed, and that is when the shortcut starts lying."
+    },
+    {
+      "t": "worked",
+      "h": "Two formulas, one dead end",
+      "intro": "Same 5-node graph: |V| = 5, |E| = 5, node 5 a dead end.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1 },
+          { "id": "2", "x": 1.5, "y": 0 },
+          { "id": "3", "x": 1.5, "y": 2 },
+          { "id": "4", "x": 3.5, "y": 1 },
+          { "id": "5", "x": 3.5, "y": 0 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "2>5"],
+        "start": "1",
+        "goal": "4"
+      },
+      "steps": [
+        {
+          "prompt": "V(G) = 5 − 5 + 2 =",
+          "opts": ["2", "0"],
+          "ans": 0,
+          "reveal": "|E| = |V| here, so only the +2 survives."
+        },
+        {
+          "prompt": "The shortcut — decision nodes are {1, 2}, so decisions + 1 =",
+          "opts": ["3", "2"],
+          "ans": 0,
+          "reveal": "Node 1 branches to 2/3, node 2 branches to 4/5: the shortcut says 3."
+        },
+        {
+          "prompt": "2 vs 3 — which number goes on the answer sheet?",
+          "opts": ["2 — the formula's answer", "3 — the shortcut's answer"],
+          "ans": 0,
+          "reveal": "The dead end makes node 2's branch a fake decision, path-wise. |E| − |V| + 2 is the exam's keyed method."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN"],
+      "qids": ["software-testing-end-term-2025-may-fn-q66"],
+      "scenario": "MAY7F",
+      "q": "What is the cyclomatic complexity of G?",
+      "opts": ["6", "5", "4", "3"],
+      "ans": 3,
+      "hints": ["Check node 6 — where can it go?", "The formula, not the shortcut: 8 − 7 + 2."],
+      "expl": "8 − 7 + 2 = **3**. The shortcut counts decisions {1, 4, 5} + 1 = **4** — the planted trap — because node 6 is a dead end and the graph isn't well-formed. When the two methods disagree, the formula is the keyed one."
+    },
+    {
+      "t": "story",
+      "title": "Pairs, not edges",
+      "text": "Number two on the paper: test requirements for [[edge-pair coverage]]. [[edge coverage]] tours every single edge — |E| requirements, one per edge. Edge-pairs go one level deeper: tour every **path of length 2**, every way of entering a node and then leaving it, because faults hide where two branches interact. The count has a machine: at each node, multiply ways-in by ways-out, then add everything up — Σ (in × out). Entry and exit contribute zero, since one of their factors is zero. First learn to see length-2 paths, then run the machine."
+    },
+    {
+      "t": "taps",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1.5 },
+          { "id": "2", "x": 1.5, "y": 0.5 },
+          { "id": "3", "x": 1.5, "y": 2.5 },
+          { "id": "4", "x": 3, "y": 1.5 },
+          { "id": "5", "x": 4.5, "y": 2 },
+          { "id": "6", "x": 5.5, "y": 1 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "2>4", "3>4", "3>5", "4>5", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "hint": "**Tap every path of exactly two edges** (three nodes) in this graph.",
+      "items": [
+        { "txt": "[1,2,4]", "ok": true },
+        { "txt": "[4,5,6]", "ok": true },
+        { "txt": "[2,4]", "ok": false },
+        { "txt": "[1,2,4,5]", "ok": false },
+        { "txt": "[2,5,6]", "ok": false }
+      ],
+      "expl": "[1,2,4] and [4,5,6] chain two consecutive edges — length 2. [2,4] is a single edge, and [1,2,4,5] is a real path but length 3. [2,5,6] isn't a path at all: (2,5) doesn't exist. Edge-pair requirements are exactly the length-2 chains."
+    },
+    {
+      "t": "tablefill",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1.5 },
+          { "id": "2", "x": 1.5, "y": 0.5 },
+          { "id": "3", "x": 1.5, "y": 2.5 },
+          { "id": "4", "x": 3, "y": 1.5 },
+          { "id": "5", "x": 4.5, "y": 2 },
+          { "id": "6", "x": 5.5, "y": 1 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "2>4", "3>4", "3>5", "4>5", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "hint": "Entry 1 and exit 6 contribute 0. **Fill in × out for each middle node.**",
+      "cols": ["node", "in", "out", "in × out"],
+      "rows": [
+        ["2", "1", "2", "2"],
+        ["3", "2", "2", { "ans": 4 }],
+        ["4", "2", "1", { "ans": 2 }],
+        ["5", "2", "1", { "ans": 2 }]
+      ],
+      "expl": "Total: 2 + 4 + 2 + 2 = **10** requirements. Node 3 is the multiplier — two ways in × two ways out = 4 pairs through it. And 10 ≠ |E| = 8: pairs and edges are different counts."
+    },
+    {
+      "t": "compare",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1.5 },
+          { "id": "2", "x": 1.5, "y": 0.5 },
+          { "id": "3", "x": 1.5, "y": 2.5 },
+          { "id": "4", "x": 3, "y": 1.5 },
+          { "id": "5", "x": 4.5, "y": 2 },
+          { "id": "6", "x": 5.5, "y": 1 }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "2>4", "3>4", "3>5", "4>5", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "q": "For the practice graph you just counted:",
+      "a": "test requirements for edge-pair coverage",
+      "b": "test requirements for edge coverage",
+      "ans": ">",
+      "expl": "Edge-pairs: 10. Edge coverage: one per edge = 8. An option equal to |E| is almost always the planted [[edge coverage]] confusion — run Σ (in × out) before trusting any familiar-looking number."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN", "2026-Jan FN"],
+      "qids": [
+        "software-testing-end-term-2026-jan-an-q22",
+        "software-testing-end-term-2026-jan-fn-q22"
+      ],
+      "scenario": "JAN6",
+      "q": "How many test requirements are there for edge-pair coverage on G?",
+      "opts": ["6", "9", "8", "7"],
+      "ans": 1,
+      "hints": ["Node 3 has two ways in AND two ways out.", "Σ (in × out) over nodes 2, 3, 4, 5."],
+      "expl": "Σ(in × out): node 2 → 2, node 3 → 4, node 4 → 1, node 5 → 2, total **9**. The 8 option is |E| — the [[edge coverage]] trap. Identical in both Jan sittings."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-testing-end-term-2025-sep-an-q21"],
+      "scenario": "SEP8",
+      "q": "How many test requirements are there for edge-pair coverage on G?",
+      "opts": ["9", "10", "11", "12"],
+      "ans": 2,
+      "hints": ["Node 7 has TWO predecessors — 4 and 5.", "Σ (in × out) over nodes 2 through 7."],
+      "expl": "Nodes 2:1, 3:1, 4:4, 5:2, 6:1, 7:2 → **11**. 10 is |E| — [[edge coverage]], not pairs. 9 forgets node 7's two predecessors: [4,7,8] and [5,7,8] are separate requirements."
+    },
+    {
+      "t": "worked",
+      "h": "When a pair can't be toured",
+      "intro": "Back to the dead-end graph: Σ (in × out) = 2 + 1 = 3 pairs — [1,2,4], [1,2,5], [1,3,4]. But a [[test path]] must run entry → exit.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1 },
+          { "id": "2", "x": 1.5, "y": 0 },
+          { "id": "3", "x": 1.5, "y": 2 },
+          { "id": "4", "x": 3.5, "y": 1 },
+          { "id": "5", "x": 3.5, "y": 0 }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4", "2>5"],
+        "start": "1",
+        "goal": "4"
+      },
+      "steps": [
+        {
+          "prompt": "Which complete test path 1 → … → 4 tours the pair [1,2,5]?",
+          "opts": ["none — from node 5 there is no way on", "[1,2,5,4]"],
+          "ans": 0,
+          "reveal": "(5,4) doesn't exist: the pair strands in the [[dead end]]. A requirement no complete path can tour is infeasible."
+        },
+        {
+          "prompt": "So how many of the 3 pairs can tests actually tour?",
+          "opts": ["2", "3"],
+          "ans": 0,
+          "reveal": "Σ says 3; feasibility keeps only [1,2,4] and [1,3,4]. With a dead end in the graph, compute Σ first, then discard what no complete path can tour."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN"],
+      "qids": ["software-testing-end-term-2025-may-fn-q67"],
+      "scenario": "MAY7F",
+      "q": "How many test requirements are there for edge-pair coverage on G?",
+      "ans": 7,
+      "hints": ["Σ (in × out) = 8 — then check [4,5,6] against the dead end.", "No complete 1→7 path can tour [4,5,6] — discard it."],
+      "expl": "Σ (in × out) — 2:1, 3:1, 4:4, 5:2 — gives the textbook count 8, equal to |E| by coincidence. But node 6 is a dead end: no complete 1→7 test path can ever tour [4,5,6], so the feasible count is **7**. This paper's options never offered 8 — it graded the feasibility reading. Run Σ first, then discard untourable pairs; the options tell you which reading a paper wants."
+    },
+    {
+      "t": "story",
+      "title": "The du ladder",
+      "text": "Last family — five marks in every paper. A [[def]] writes a variable; a [[c-use]] reads it inside a node; a [[p-use]] reads it on a branching edge. A [[du-path]] carries a def to a use [[def-clear]]: nothing rewrites the variable strictly in between, and a fresh def **kills** every older route through it. The exam gives a data-flow graph, a set of [[test path]]s and one variable, then asks which rung of a ladder the tests reach: [[All-Defs]] — each def reaches *some* use; [[All-Uses]] — *every* def-use pair reached; [[All-DU-Paths]] — *every* def-clear route toured. Recipe: list the du-paths, tick what the tests tour, report the **highest rung that holds**."
+    },
+    {
+      "t": "taps",
+      "scenario": "DT",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1.5, "h": "v = k" },
+          { "id": "2", "x": 2, "y": 0.5, "h": "w = v + 1" },
+          { "id": "3", "x": 2, "y": 2.5, "h": "v = 0" },
+          { "id": "4", "x": 4, "y": 1.5, "h": "print(v)" }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "2>4", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "hint": "**Tap every USE of v** — reads only, writes don't count.",
+      "items": [
+        { "txt": "edge (1,2): guard v > 0", "ok": true },
+        { "txt": "node 2: w = v + 1", "ok": true },
+        { "txt": "node 3: v = 0", "ok": false },
+        { "txt": "node 4: print(v)", "ok": true },
+        { "txt": "edge (2,4): guard w > 9", "ok": false }
+      ],
+      "expl": "Edge guards that read v are [[p-use]]s; w = v + 1 and print(v) read it inside nodes — [[c-use]]s. Node 3 only WRITES v: that's a [[def]], and a killer one. Edge (2,4) reads w, not v."
+    },
+    {
+      "t": "classify",
+      "scenario": "DT",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1.5, "h": "v = k" },
+          { "id": "2", "x": 2, "y": 0.5, "h": "w = v + 1" },
+          { "id": "3", "x": 2, "y": 2.5, "h": "v = 0" },
+          { "id": "4", "x": 4, "y": 1.5, "h": "print(v)" }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "2>4", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "hint": "Each path carries v's def at node 1 toward a use. **Does anything rewrite v strictly in between?**",
+      "buckets": ["def-clear", "killed"],
+      "items": [
+        { "txt": "[1,2] — to the read in w = v + 1", "k": 0 },
+        { "txt": "[1,2,4] — to print(v)", "k": 0 },
+        { "txt": "[1,3,4] — to print(v)", "k": 1 },
+        { "txt": "[1,2,3,4] — to print(v)", "k": 1 }
+      ],
+      "expl": "Node 3 writes v = 0, so any route through 3 delivers the NEW v to print — the node-1 def is killed there. Only routes dodging node 3 are [[def-clear]]. Killed routes are never test requirements."
+    },
+    {
+      "t": "worked",
+      "h": "Climb the ladder",
+      "intro": "One test path is run: T = {[1,2,3,4]}. Which rung holds for v?",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1.5, "h": "v = k" },
+          { "id": "2", "x": 2, "y": 0.5, "h": "w = v + 1" },
+          { "id": "3", "x": 2, "y": 2.5, "h": "v = 0" },
+          { "id": "4", "x": 4, "y": 1.5, "h": "print(v)" }
+        ],
+        "edges": ["1>2", "1>3", "2>3", "2>4", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "steps": [
+        {
+          "prompt": "[[All-Defs]] — def@1 must reach SOME use def-clear. Does it?",
+          "opts": ["yes — [1,2] reaches w = v + 1 inside the tour", "no — node 3 kills it first"],
+          "ans": 0,
+          "reveal": "The kill at 3 happens AFTER the use at 2. Def@3 also reaches print(v) via [3,4] — All-Defs holds."
+        },
+        {
+          "prompt": "[[All-Uses]] — now the p-use on edge (1,3):",
+          "opts": ["untoured — All-Uses fails", "covered, since the tour visits node 3"],
+          "ans": 0,
+          "reveal": "Arriving at node 3 via 2→3 is not the edge (1,3). Every def-use pair needs its own toured du-path."
+        },
+        {
+          "prompt": "Report:",
+          "opts": ["All-Defs only", "None of these"],
+          "ans": 0,
+          "reveal": "One rung holding kills 'None'. Report the highest rung that holds — here, the bottom one."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN"],
+      "qids": ["software-testing-end-term-2025-may-an-q71"],
+      "scenario": "MAYDFG",
+      "q": "Given the [[test path]]s **T = {[1,2,5], [1,2,3,4,5]}**, which coverage criterion is satisfied for the variable **y**?",
+      "opts": [
+        "All-Defs Coverage only",
+        "All-Uses Coverage only",
+        "All-DU-Paths Coverage",
+        "None of these"
+      ],
+      "ans": 0,
+      "hints": ["y is defined once, at node 1 — list its uses.", "Which test path ever takes edge (1,3)?"],
+      "expl": "y's single def (node 1) reaches uses def-clear — [[All-Defs]] holds. But the p-use on edge (1,3) is never toured: both paths leave node 1 by (1,2). So [[All-Uses]] fails, and All-DU-Paths falls with it — answer **All-Defs only**.",
+      "why": {
+        "q": "T never uses edge (1,3). Why does that one miss settle options B and C together?",
+        "opts": [
+          "every rung above All-Defs needs EVERY pair — one missed use fells All-Uses and everything higher",
+          "All-DU-Paths only counts c-uses, so it fails for a separate reason"
+        ],
+        "ans": 0,
+        "txt": "the ladder breaks upward — fail one pair and every stronger criterion falls with it."
+      }
+    },
+    {
+      "t": "contrast",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 1, "h": "v = k" },
+          { "id": "2", "x": 1.5, "y": 0 },
+          { "id": "3", "x": 1.5, "y": 2 },
+          { "id": "4", "x": 3, "y": 1, "h": "print(v)" }
+        ],
+        "edges": ["1>2", "1>3", "2>4", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "hint": "T = {[1,2,4]}. v defined at 1, read only at 4, two def-clear routes. **Tap the strongest rung T reaches.**",
+      "a": { "txt": "All-Uses — every def-use pair has at least one toured du-path", "ok": true },
+      "b": { "txt": "All-DU-Paths — every def-clear route is toured", "ok": false },
+      "expl": "The one pair (def@1, print@4) is covered once, via [1,2,4] — [[All-Uses]] is happy. But [1,3,4] is a second simple def-clear route, untoured, so [[All-DU-Paths]] fails. That gap is exactly what the exam's 'All-Uses only' answers hinge on."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN"],
+      "qids": ["software-testing-end-term-2025-may-fn-q61"],
+      "scenario": "MAYDFG",
+      "q": "Given the [[test path]]s **T = {[1,2,5], [1,3,4,5]}**, which coverage criterion is satisfied for the variable **x**?",
+      "opts": [
+        "All-Defs Coverage only",
+        "All-Uses Coverage only",
+        "All-DU-Paths Coverage",
+        "None of these"
+      ],
+      "ans": 1,
+      "hints": ["x has defs at nodes 1 and 3 — check every pair first.", "Pair (def@1, use@3) has TWO du-paths: [1,3] and [1,2,3]."],
+      "expl": "Every def-use pair of x is toured — even (def@1, print@5) via [1,2,5], since node 3 rewrites x on the other route. But the pair (def@1, c-use@3) has TWO [[du-path]]s, [1,3] and [1,2,3], and [1,2,3] is untoured — [[All-DU-Paths]] fails. Strongest rung standing: **All-Uses only**."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN"],
+      "qids": ["software-testing-end-term-2026-jan-an-q16"],
+      "scenario": "JANDFG",
+      "q": "Given the [[test path]]s **T = {[1,2,5], [1,4,5], [1,2,4,5], [1,3,4,5]}**, which coverage criterion is satisfied for the variable **x**?",
+      "opts": [
+        "All-Defs Coverage only",
+        "All-Uses Coverage only",
+        "All-DU-Paths Coverage",
+        "None of these"
+      ],
+      "ans": 2,
+      "hints": ["List x's du-paths — node 3's def kills routes through it.", "All 9 du-paths sit inside some test path."],
+      "expl": "Node 3's def kills x on routes through it, leaving exactly 9 [[du-path]]s — and every one sits inside some test path, so [[All-DU-Paths]] holds. When all routes are toured, report the TOP rung. A weaker rung is 'true' but loses the marks."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q16"],
+      "scenario": "JANDFG",
+      "q": "Given the [[test path]]s **T = {[1,2,5], [1,3,4,5]}**, which coverage criterion is satisfied for the variable **x**?",
+      "opts": [
+        "All-Defs Coverage only",
+        "All-Uses Coverage only",
+        "All-DU-Paths Coverage",
+        "None of these"
+      ],
+      "ans": 0,
+      "hints": ["Which paths take edge (1,4) or edge (2,4)?", "Both defs reach a use — but is every PAIR toured?"],
+      "expl": "Both defs reach a use — def@1 via [1,2], def@3 via [3,4,5] to print(x) — so [[All-Defs]] holds. But the p-uses on edges (1,4) and (2,4) are never toured, so [[All-Uses]] fails and everything higher falls. Same board as the AN sitting; only the tour changed."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-testing-end-term-2025-sep-an-q14"],
+      "scenario": "SEPDFG",
+      "q": "Given the [[test path]]s **T = {[1,3,5], [1,2,3,5], [1,3,4,5]}**, which coverage criterion is satisfied for the variable **x**?",
+      "opts": [
+        "All-Defs Coverage only",
+        "All-Uses Coverage only",
+        "All-DU-Paths Coverage",
+        "None of these"
+      ],
+      "ans": 1,
+      "hints": ["Node 3 rewrites x — which pairs stay feasible?", "This paper's key counts the killed pair def@1 → c-use@4 as live."],
+      "expl": "Standard math: node 3 rewrites x, so the live [[du-path]]s are [1,2], [1,3], [3,4] — all toured, which derives All-DU-Paths. The paper's key is **All-Uses only**: it treats the killed pair def@1 → c-use@4 as a live, untoured requirement. Exam-intel: give the key's answer on THIS question; its Jan twin keys the clean standard derivation."
+    }
+  ]
+}

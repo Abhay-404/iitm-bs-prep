@@ -1,0 +1,319 @@
+{
+  "id": "dl-q1-momentum",
+  "title": "Momentum: the ball remembers",
+  "sub": "velocity u · β vs oscillation · sign-flip traces · NAG lookahead",
+  "marks": "19 marks over 4 sittings · absent only in 2025-May",
+  "glyph": "🎢",
+  "appearances": 7,
+  "terms": ["momentum GD", "velocity", "β", "anti-parallel", "NAG", "lookahead"],
+  "gloss": {
+    "momentum GD": ["MOMENTUM GRADIENT DESCENT — GD plus a velocity that remembers past gradients", "The ball gets memory: each step follows a blend of today's slope and where it was already heading."],
+    "velocity": ["VELOCITY (u) — the running, fading sum of past gradients", "The optimiser's memory. Pushes in a consistent direction pile up; flip-flopping pushes cancel out."],
+    "β": ["β (BETA) — the momentum coefficient, 0 ≤ β < 1: how slowly the memory fades", "β = 0 forgets instantly (plain GD); β = 0.99 remembers almost everything and swings for ages."],
+    "gradient": ["GRADIENT (∇) — the slope of the loss at the current weights", "How steep the ground is under your feet right now — big gradient = steep, near-zero = flat."],
+    "learning rate": ["LEARNING RATE (η) — the fixed step-size knob", "How big a stride each step takes. In momentum it scales the velocity in the w-update, never the u-update."],
+    "loss": ["LOSS — the error number training tries to shrink", "The score of how wrong the model is; optimisers walk downhill on it."],
+    "vanilla GD": ["VANILLA GD — plain gradient descent, w ← w − η∇, no memory (β = 0)", "Reads today's slope, steps, forgets. The zigzag victim this lesson fixes."],
+    "anti-parallel": ["ANTI-PARALLEL — pointing in exactly opposite directions; angle 180°", "One vector is a negative multiple of the other: same line, opposite arrows."],
+    "NAG": ["NAG — NESTEROV ACCELERATED GRADIENT", "Momentum's twin with ONE change: take the memory step first, measure the slope THERE."],
+    "lookahead": ["LOOKAHEAD — the tentative point w_t − ηβu_{t−1} where NAG measures its gradient", "Peek at where the memory is about to carry you, and read the slope at that spot."]
+  },
+  "scenarios": {
+    "STALL": "Optimising a function of **two parameters** with [[momentum GD]]: $u_t = \\beta u_{t-1} + \\nabla w_t$, then $w_{t+1} = w_t - \\eta u_t$. Given **β = 0.8**, **η = 0.1**, and the history vector **$u_{t-1} = (1, -1)$**.",
+    "MINIBATCH": "Linear regression $\\hat y = wx$ trained with momentum mini-batch GD. Loss $J(w) = \\frac{1}{2m}\\sum_{i=1}^{m}(wx_i - y_i)^2$, batch size **m = 2**, **η = 0.1**, **β = 0.9**, initial **$w_0 = 1$**, **$u_{-1} = 0$**. Printed rules: $u_t = \\beta u_{t-1} + \\nabla J(w_t)$, $w_{t+1} = w_t - \\eta u_t$. First mini-batch: **(x = 1, y = 2)** and **(x = 2, y = 4)**."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The valley and the zigzag",
+      "text": "Plain gradient descent has no memory. Each step reads only today's slope, so in a narrow valley the [[gradient]] yanks it left, then right — a slow zigzag.\n\nThe fix: give the ball memory. Keep a [[velocity]] u, a fading sum of past gradients, and step along it: $u_t = \\beta u_{t-1} + \\nabla w_t$, then $w_{t+1} = w_t - \\eta u_t$. That is [[momentum GD]]. The knob [[β]] sets how slowly memory fades.\n\nConsistent pushes pile up — the ball accelerates; opposite pushes cancel — and a perfect cancel pauses the ball even on sloped ground. Long memory's price: the ball barrels past the minimum and swings before settling. Higher β, longer memory, bigger swings."
+    },
+    {
+      "t": "chunks",
+      "hint": "The course-default rule; w then moves by $w_{t+1} = w_t - \\eta u_t$. **Tap the piece that carries yesterday's pushes.**",
+      "pre": "u_t \\; =",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "\\beta\\, u_{t-1}", "ok": true },
+        { "txt": "+\\ \\nabla w_t", "ok": false }
+      ],
+      "expl": "βu_{t−1} is the memory: yesterday's blended pushes, faded by [[β]]. ∇w_t is today's fresh push, added at full strength. The weight then moves by −η·u_t — the step follows the blend, not the raw slope, with η the same [[learning rate]] knob as plain GD."
+    },
+    {
+      "t": "compare",
+      "q": "An optimiser felt a big gradient **20 steps ago**. How much of that old push still survives inside u today?",
+      "a": "with β = 0.5",
+      "b": "with β = 0.99",
+      "ans": "<",
+      "expl": "The old push survives scaled by β²⁰: 0.5²⁰ ≈ 0.000001 — gone; 0.99²⁰ ≈ 0.82 — still 82% alive. Long memory carries the ball far past the minimum before it fades, then it swings back: higher [[β]], bigger and longer oscillations. Four exam curves hang on exactly this."
+    },
+    {
+      "t": "classify",
+      "hint": "Four loss-curve behaviours. Same test each time: **short memory or long memory?**",
+      "buckets": ["low β (0 or 0.5)", "high β (0.9 or 0.99)"],
+      "mode": "tap",
+      "items": [
+        { "txt": "📉 loss slides straight down — never once overshoots", "k": 0 },
+        { "txt": "🌊 still swinging past the minimum after 100 steps", "k": 1 },
+        { "txt": "⚡ the fastest curve of all, with no visible wiggle", "k": 0 },
+        { "txt": "🔁 swing #12 is nearly as tall as swing #5", "k": 1 },
+        { "txt": "🍃 each step reflects almost only the newest gradient", "k": 0 },
+        { "txt": "🏔️ carries enough speed to climb far up the valley's far wall", "k": 1 }
+      ],
+      "expl": "Bigger [[β]] = longer memory = bigger, slower-dying swings. The planted trap: 'fastest, no wiggle' is **β = 0.5**, not β = 0 — a little memory speeds you up without oscillating. Oscillation needs β near 1, where the ball keeps overshooting."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2026-may-q5"],
+      "q": "The [[loss]] $\\mathcal{L}(w) = (w-5)^2$ is minimised starting at **$w_0 = -5$** with **η = 0.04**, using four methods: [[vanilla GD]] (**β = 0**) and [[momentum GD]] with **β ∈ {0.5, 0.9, 0.99}**. Match each curve (S, T, U, V in the figure) to its β value.",
+      "opts": [
+        "S: β = 0, T: β = 0.5, U: β = 0.9, V: β = 0.99",
+        "S: β = 0.99, T: β = 0.9, U: β = 0.5, V: β = 0",
+        "S: β = 0.5, T: β = 0, U: β = 0.99, V: β = 0.9",
+        "S: β = 0, T: β = 0.9, U: β = 0.5, V: β = 0.99"
+      ],
+      "ans": 0,
+      "expl": "S smooth but slow = 0; T fastest and monotone = 0.5; U mild bumps dying by step ~50 = 0.9; V still swinging at step 145 = 0.99. The killer distractor is 'T: 0.9, U: 0.5' — it assumes β = 0.5 must wiggle. It doesn't: small memory accelerates without overshooting, and swing size then orders the rest."
+    },
+    {
+      "t": "contrast",
+      "hint": "A momentum step moves w by exactly zero. **Tap what must be true.**",
+      "a": { "txt": "🛑 the gradient there is zero — flat ground", "ok": false },
+      "b": { "txt": "⚖️ the fresh gradient exactly cancels β × the stored velocity", "ok": true },
+      "expl": "u_t = βu_{t−1} + ∇w_t = 0 needs ∇w_t = −βu_{t−1} — sloped ground, not flat. A rolling ball can pause mid-slope when the fresh push exactly opposes its stored memory. 'The gradient must be zero' is the instinct the 2025-Jan paper cashes in on."
+    },
+    {
+      "t": "contrast",
+      "hint": "**Tap the pair pointing in exactly opposite directions** — angle 180°.",
+      "a": { "txt": "(6, −2) and (−3, 1)", "ok": true },
+      "b": { "txt": "(6, −2) and (2, 6)", "ok": false },
+      "expl": "(−3, 1) = −0.5 × (6, −2): a negative multiple — same line, opposite arrows, [[anti-parallel]], 180°. The other pair's dot product is 6×2 + (−2)×6 = 0: perpendicular, 90°, the classic wrong guess. Cancellation needs 180°; perpendicular pushes never cancel, they add sideways."
+    },
+    {
+      "t": "worked",
+      "h": "The stalled ball",
+      "intro": "Fresh numbers: [[momentum GD]] with **β = 0.5, η = 0.1**, stored velocity $u_{t-1} = (3, 4)$ — and this step, w does not move at all.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "$w_{t+1} = w_t - \\eta u_t$ didn't move, and η = 0.1 ≠ 0 — so $u_t$ =",
+          "opts": ["(0, 0)", "\\nabla w_t"],
+          "ans": 0,
+          "reveal": "A zero step with nonzero η forces the whole blended velocity to zero."
+        },
+        {
+          "prompt": "$0 = 0.5\\,(3, 4) + \\nabla w_t$, so $\\nabla w_t$ =",
+          "opts": ["(-1.5, -2)", "(1.5, 2)"],
+          "ans": 0,
+          "reveal": "∇w_t = −β·u_{t−1} = −(1.5, 2). Dropping that minus is the exam's favourite slip."
+        },
+        {
+          "prompt": "angle between $u_{t-1} = (3, 4)$ and $\\nabla w_t = (-1.5, -2)$:",
+          "opts": ["180°", "90°"],
+          "ans": 0,
+          "reveal": "∇ is a negative multiple of u — anti-parallel, cos θ = −1, θ = 180°. The stall IS the perfect cancel."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q253"],
+      "scenario": "STALL",
+      "q": "After **one iteration** of momentum GD it is observed that $w_{t+1} = w_t$ — the weights did not move. Find the gradient of the objective at time step t, $\\nabla w_t$.",
+      "opts": ["(−0.8, 0.8)", "(0.08, −0.08)", "(−0.08, 0.08)", "(1, −1)"],
+      "ans": 0,
+      "expl": "A zero step forces u_t = (0, 0), so ∇w_t = −βu_{t−1} = −0.8 × (1, −1) = **(−0.8, 0.8)**. (−0.08, 0.08) is the scale trap — multiplying by ηβ = 0.08, but η never enters the u-rule. (0.08, −0.08) botches sign AND scale. (1, −1) would give u_t = 1.8 × (1, −1), the biggest possible move — the opposite of a stall."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q254"],
+      "scenario": "STALL",
+      "q": "Same stall ($w_{t+1} = w_t$). Find the angle between the history vector $u_{t-1}$ and the gradient vector $\\nabla w_t$. Enter your answer in degrees, in the range **[0, 360)**.",
+      "ans": 180,
+      "unit": "°",
+      "expl": "∇w_t = (−0.8, 0.8) = −0.8 × (1, −1): a negative multiple of the history, [[anti-parallel]], so **180°** (cos θ = −1.6 ⁄ 1.6 = −1). Answering 0 forgets the minus in −βu. Answering 90 assumes stalling means perpendicular — but perpendicular pushes never cancel. Stay inside [0, 360): not −180, not 540."
+    },
+    {
+      "t": "story",
+      "title": "Two papers, mirrored signs",
+      "text": "Now the trap worth the most marks. Different sittings print the SAME momentum two ways.\n\n2025-Sep: $u_t = \\beta u_{t-1} - \\nabla w_t$ with $w_t = w_{t-1} + \\eta u_t$ — minus inside u, so w ADDS ηu. 2026-Jan: $u_t = \\beta u_{t-1} + \\nabla J(w_t)$ with $w_{t+1} = w_t - \\eta u_t$ — plus inside, so w SUBTRACTS.\n\nThe trajectory is identical either way; only u's sign flips. Copy the pair you memorised onto the other paper's question and you walk uphill. So the skill is reading the printed rule, then tracing it exactly — one trace in each convention, coming up. (2026-Jan also wraps its trace in a mini-batch [[loss]]: that gradient is just the average of error × input.)"
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these printed pairs descends; the other climbs. **Tap the broken pair.**",
+      "a": { "txt": "u = βu + ∇w,  then  w ← w + ηu", "ok": true },
+      "b": { "txt": "u = βu − ∇w,  then  w ← w + ηu", "ok": false },
+      "expl": "The pair 'u = βu + ∇w, w ← w + ηu' feeds the gradient in with + and then ADDS ηu — the step points UP the slope. Valid pairs mirror: minus inside u ↔ w + ηu (2025-Sep style), plus inside u ↔ w − ηu (2026-Jan style). Stitching halves from two papers is exactly how the sign flip costs marks."
+    },
+    {
+      "t": "worked",
+      "h": "Trace 1 — minus lives inside u",
+      "intro": "Fresh numbers: $L(w) = (w-1)^2$, so $\\nabla w = 2(w-1)$. Printed rules: $u_t = \\beta u_{t-1} - \\nabla w_t$, $w_t = w_{t-1} + \\eta u_t$, with **η = 0.1, β = 0.5, w₀ = 3, u₀ = 0**.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "\\nabla \\text{ at } w_0 = 3:\\;\\; 2(3-1) =",
+          "opts": ["4", "2"],
+          "ans": 0,
+          "reveal": "The 2 out front comes from differentiating the square — dropping it halves every step after."
+        },
+        {
+          "prompt": "u_1 = 0.5(0) - 4 =",
+          "opts": ["-4", "4"],
+          "ans": 0,
+          "reveal": "No memory yet, so u₁ is just minus the gradient: −4."
+        },
+        {
+          "prompt": "w_1 = 3 + 0.1(-4) =",
+          "opts": ["2.6", "3.4"],
+          "ans": 0,
+          "reveal": "PLUS ηu — the minus already lives inside u. w slides toward the minimum at 1."
+        },
+        {
+          "prompt": "\\text{step 2: } \\nabla = 2(2.6-1) = 3.2;\\;\\; u_2 = 0.5(-4) - 3.2 =",
+          "opts": ["-5.2", "-1.2"],
+          "ans": 0,
+          "reveal": "Carried memory −2 plus fresh −3.2. So w₂ = 2.6 + 0.1(−5.2) = 2.08 — momentum made step 2 longer than plain GD's 0.32."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["deep-learning-quiz-1-2025-sep-q52"],
+      "q": "Minimise the quadratic loss $L(w) = (w+3)^2$ using momentum-based gradient descent. The printed update rules are $u_t = \\beta u_{t-1} - \\nabla w_t$ and $w_t = w_{t-1} + \\eta u_t$. Given **η = 0.2**, **β = 0.8**, **$w_0 = 5$**, **$u_0 = 0$**: calculate the parameter after the second iteration, $w_2$. (Round your final answer to **two decimal places**.)",
+      "eq": "u_t = βu_{t−1} − ∇w_t,   w_t = w_{t−1} + ηu_t",
+      "ans": -2.68,
+      "range": [-2.72, -2.64],
+      "expl": "∇₁ = 2(5+3) = 16, u₁ = 0 − 16 = −16, w₁ = 5 + 0.2(−16) = 1.8; then ∇₂ = 2(1.8+3) = 9.6, u₂ = 0.8(−16) − 9.6 = −22.4, w₂ = 1.8 + 0.2(−22.4) = **−2.68**. Forgetting the carried −12.8 inside u₂ gives −0.12 — that's plain GD, not momentum. Reusing the old gradient 16 in step 2 is the other classic slip. This paper's pair: minus inside u, w PLUS ηu."
+    },
+    {
+      "t": "worked",
+      "h": "Trace 2 — same numbers, other paper",
+      "intro": "Same setup — $L = (w-1)^2$, **η = 0.1, β = 0.5, w₀ = 3, u₀ = 0** — but this paper prints $u_t = \\beta u_{t-1} + \\nabla w_t$, $w_{t+1} = w_t - \\eta u_t$.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "u_1 = 0.5(0) + 4 =",
+          "opts": ["4", "-4"],
+          "ans": 0,
+          "reveal": "Plus inside u now: u₁ = +4 where Trace 1 gave −4. The ledger flipped sign."
+        },
+        {
+          "prompt": "w_1 = 3 - 0.1(4) =",
+          "opts": ["2.6", "3.4"],
+          "ans": 0,
+          "reveal": "MINUS ηu this time — and w₁ = 2.6, exactly where Trace 1 landed."
+        },
+        {
+          "prompt": "u_2 = 0.5(4) + 3.2 = 5.2. \\text{ So } w_2 =",
+          "opts": ["2.08 \\text{ — same as Trace 1}", "3.12 \\text{ — a mirrored path}"],
+          "ans": 0,
+          "reveal": "w₂ = 2.6 − 0.1(5.2) = 2.08 again. Identical trajectory, mirrored algebra: only u's sign differs. Read the printed rule, then trace THAT."
+        }
+      ]
+    },
+    {
+      "t": "worked",
+      "h": "The mini-batch gradient",
+      "intro": "2026-Jan wraps its trace in a mini-batch [[loss]]. Fresh numbers: $\\hat y = wx$, $J(w) = \\frac{1}{2m}\\sum(wx_i - y_i)^2$, batch **(x = 1, y = 3)** and **(x = 2, y = 2)**, at **w = 2**.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "\\text{The } \\tfrac{1}{2} \\text{ inside } \\tfrac{1}{2m} \\text{ exists to —}",
+          "opts": ["\\text{cancel the 2 from the chain rule}", "\\text{halve the learning rate}"],
+          "ans": 0,
+          "reveal": "∇J = (1/m) Σ (wxᵢ − yᵢ)·xᵢ — predict, subtract, multiply by x, average."
+        },
+        {
+          "prompt": "\\text{Sample 1: } \\hat y = 2,\\; (2-3)(1) = -1. \\text{ Sample 2: } \\hat y = 4,\\; (4-2)(2) =",
+          "opts": ["4", "-4"],
+          "ans": 0,
+          "reveal": "Error is prediction minus truth: 4 − 2 = +2, times x = 2 gives +4."
+        },
+        {
+          "prompt": "\\nabla J = (-1 + 4) \\div m =",
+          "opts": ["1.5", "3"],
+          "ans": 0,
+          "reveal": "Divide by m = 2. Forgetting the ÷m and reporting the raw sum is the planted wrong option on the real paper."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q14"],
+      "scenario": "MINIBATCH",
+      "q": "Compute the gradient $\\nabla J(w_0)$ for this mini-batch.",
+      "opts": ["−2.5", "−5.0", "−7.5", "5.0"],
+      "ans": 0,
+      "expl": "Errors at w₀ = 1: (1−2)×1 = −1 and (2−4)×2 = −4; sum −5, divide by m = 2 → **−2.5**. −5.0 is the forgot-÷m trap. +5.0 computes y − ŷ and drops the 1/m — a double flip. The momentum machinery (β, η, u) is a decoy here: this part is gradient only."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2026-jan-q15"],
+      "scenario": "MINIBATCH",
+      "q": "Using the gradient computed in the previous question ($\\nabla J(w_0) = -2.5$), determine the velocity $u_0$ after the first iteration. Enter the answer correct to **one decimal place**.",
+      "eq": "u_t = βu_{t−1} + ∇J(w_t)",
+      "ans": -2.5,
+      "expl": "u₀ = βu₋₁ + ∇J(w₀) = 0.9 × 0 + (−2.5) = **−2.5** — with zero initial velocity, the first velocity IS the gradient. −0.25 is the η-trap: η lives in the w-update, never the u-update. −2.25 applies β to the gradient instead of the old velocity. This paper's pair: plus inside u, w − ηu."
+    },
+    {
+      "t": "story",
+      "title": "Look before you leap",
+      "text": "Momentum has one blind spot: it measures the slope where it STANDS, then lets memory fling it forward — sometimes far past the minimum.\n\nNesterov's fix, [[NAG]], changes exactly one thing. Take the memory step first — slide to the [[lookahead]] point $w_t - \\eta\\beta u_{t-1}$ — and measure the [[gradient]] THERE, at the spot momentum is about to carry you. If the ground ahead already rises, the lookahead gradient says brake one step earlier, so NAG overshoots less.\n\nEverything else is untouched: the same velocity, the same β, a fixed η, exactly one gradient per step. The exam asks one thing: WHERE is the gradient evaluated?"
+    },
+    {
+      "t": "chunks",
+      "hint": "NAG's full recipe. **Tap the line with no counterpart in classical momentum's recipe.**",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "w_{look} = w_t - \\eta\\beta u_{t-1}", "ok": true },
+        { "txt": "u_t = \\beta u_{t-1} + \\nabla L(w_{look})", "ok": false },
+        { "txt": "w_{t+1} = w_t - \\eta u_t", "ok": false }
+      ],
+      "expl": "The [[lookahead]] line is the whole invention: peek where memory is about to carry you, then measure the slope there — ∇L(w_look), not ∇L(w_t). The other two lines are pure momentum in shape. Still exactly one gradient per step, and η stays fixed."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each fact — the deciding test is **where the gradient is evaluated**.",
+      "buckets": ["Momentum", "NAG", "both"],
+      "mode": "tap",
+      "items": [
+        { "txt": "measures the slope at the current position $w_t$", "k": 0 },
+        { "txt": "measures the slope at a tentative future position", "k": 1 },
+        { "txt": "keeps a fading memory u of past gradients", "k": 2 },
+        { "txt": "computes exactly ONE gradient per step", "k": 2 },
+        { "txt": "the learning rate η stays fixed throughout training", "k": 2 },
+        { "txt": "starts braking before it overshoots the minimum", "k": 1 }
+      ],
+      "expl": "Only the WHERE separates them: current point = momentum, [[lookahead]] point = [[NAG]]. Both keep a velocity, both compute one gradient per step, both keep η fixed — so 'NAG is costlier per step' and 'adjusts the step size' are both false. Braking early is the lookahead's payoff."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-1-2025-jan-q247"],
+      "q": "Which of the following statements correctly distinguishes between the Momentum optimizer and the Nesterov Accelerated Momentum ([[NAG]]) optimizer?",
+      "opts": [
+        "Momentum uses the current gradient to update the velocity, while NAG uses a lookahead gradient based on a tentative future position.",
+        "Momentum is computationally faster than NAG because it skips calculating the gradient at a lookahead position.",
+        "NAG is a variant of momentum that adjusts the step size dynamically during training.",
+        "Momentum uses an adaptive learning rate, whereas NAG uses a fixed learning rate."
+      ],
+      "ans": 0,
+      "expl": "Momentum reads the slope at w_t; NAG reads it at the [[lookahead]] w_t − ηβu_{t−1}. Both compute exactly one gradient per step, so 'momentum is computationally faster' is false. Neither adapts the step size — η is fixed in both; adaptive learning rates belong to Adam/RMSProp, not NAG.",
+      "why": {
+        "q": "Why-check — the real discriminator is:",
+        "opts": ["WHERE the gradient is evaluated", "how many gradients are computed per step"],
+        "ans": 0,
+        "txt": "exactly — one gradient each; NAG just measures it at the lookahead point."
+      }
+    }
+  ]
+}

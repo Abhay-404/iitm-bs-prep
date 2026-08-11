@@ -1,0 +1,274 @@
+{
+  "id": "q1-l4-marginal-product",
+  "title": "Marginal and average product",
+  "exam": "Quiz-1",
+  "week": 5,
+  "order": 4,
+  "marksPerSitting": 2.2,
+  "recurs": "5/5",
+  "concept": "marginal-product",
+  "prereqs": [],
+  "glossary": [
+    {
+      "term": "average product",
+      "gloss": "Total output divided by the amount of one input."
+    },
+    {
+      "term": "marginal product",
+      "gloss": "The extra output from one more unit of an input, everything else unchanged."
+    },
+    {
+      "term": "input",
+      "gloss": "Something a firm uses up to make output — usually labour or capital."
+    },
+    {
+      "term": "labour",
+      "gloss": "The people input: workers, or hours of work. Its symbol is L."
+    },
+    {
+      "term": "capital",
+      "gloss": "The machine input: machines, ovens, tools, equipment hours. Its symbol is K."
+    },
+    {
+      "term": "holding other inputs constant",
+      "gloss": "Freeze every other input where it is and change only the one being named."
+    },
+    {
+      "term": "partial derivative",
+      "gloss": "Differentiate with respect to one variable, treating the others as fixed numbers."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "big": "5/5",
+      "text": "Four cooks share one kitchen and turn out 200 dosas a day. You hire a fifth. The trays go to 230 — and the queue for the single stove gets longer."
+    },
+    {
+      "kind": "check",
+      "prompt": "A rival poaches that fifth cook tomorrow. How many dosas a day do you lose?",
+      "options": ["**30** dosas", "**46** dosas"],
+      "answer": 0,
+      "why": "30 — you drop from 230 back to 200. The 46 is real too: 230 shared over five cooks. Nobody in particular made it, so nobody in particular takes it away."
+    },
+    {
+      "kind": "teach",
+      "text": "Two honest numbers, two different questions. **Extra output from one more** is [marginal product](g) — the 30. **Output per cook** is [average product](g): 200 over four was 50, and the fifth drags it to 46. Every paper baits one with the other."
+    },
+    {
+      "kind": "formula",
+      "lead": "The paper will not say cooks and dosas. It says this.",
+      "tex": "q = f(L, K)",
+      "where": [
+        {
+          "sym": "q",
+          "say": "output",
+          "means": "what the kitchen turns out; some papers print the same thing as capital Q"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "the people input — your cooks, or hours of work"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "the machine input — the stove, ovens, tools, equipment hours"
+        },
+        {
+          "sym": "f",
+          "say": "the recipe",
+          "means": "the rule that turns those inputs into that output"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "In $q = f(L, K)$, with five cooks at one stove, which number is $L$?",
+      "options": ["$5$ — the cooks", "$230$ — the dosas"],
+      "answer": 0,
+      "why": "$L$ counts the cooks; the 230 is $q$, what they made. $K$ is the stove they queue for — one of it, five of them."
+    },
+    {
+      "kind": "formula",
+      "lead": "So the 46 — 230 dosas shared over five cooks — has a name and a shape.",
+      "tex": "AP_L = \\frac{q}{L}",
+      "where": [
+        {
+          "sym": "AP",
+          "say": "average product",
+          "means": "output per unit of that input — the plain, ordinary average"
+        },
+        {
+          "sym": "q",
+          "say": "output",
+          "means": "everything the kitchen made, added up"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "how many cooks shared that output between them"
+        }
+      ]
+    },
+    {
+      "kind": "formula",
+      "lead": "And the 30 — what the fifth cook added, stove untouched. The $\\partial$ sign just means \"change in\", with everything else frozen.",
+      "tex": "MP_L = \\frac{\\partial q}{\\partial L}",
+      "where": [
+        {
+          "sym": "MP",
+          "say": "marginal product",
+          "means": "the extra output one more unit of that input brings in"
+        },
+        {
+          "sym": "q",
+          "say": "output",
+          "means": "total output, measured just before and just after that unit"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "the input you added — one more cook, nothing else moved"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "A real stem, word for word: \"The marginal product of **capital** is defined as…\"",
+      "options": [
+        "Extra output from one more unit of **labour**, other inputs held constant",
+        "Extra output from one more unit of **capital**, other inputs held constant"
+      ],
+      "answer": 1,
+      "why": "Easy — the stem said capital and so does the answer. Now hold that exact sentence in your head for ten seconds."
+    },
+    {
+      "kind": "check",
+      "prompt": "Next question, same paper: \"The **average** product of labour is defined as…\"",
+      "options": [
+        "Extra output from one more unit of **capital**, other inputs held constant",
+        "Total output divided by total **labour** input"
+      ],
+      "answer": 1,
+      "why": "The sentence you were just holding is reprinted here as a wrong answer. 2026-May runs these two back to back, sharing three options word for word."
+    },
+    {
+      "kind": "compare",
+      "title": "The sentence that changes sides",
+      "left": "$MP_L$ — extra output from one more unit of **labour**, other inputs held constant.",
+      "right": "$MP_K$ — extra output from one more unit of **capital**, other inputs held constant.",
+      "verdict": "2025-Jan and 2024-May ask labour and key the labour sentence. 2026-Jan asks capital off three of those very same options — so that sentence becomes the bait."
+    },
+    {
+      "kind": "check",
+      "prompt": "One more bait, in every paper. Both endings name capital — which is $MP_K$?",
+      "options": [
+        "…one more unit of capital, **holding other inputs constant**",
+        "…one more unit of capital, **letting other inputs vary too**"
+      ],
+      "answer": 0,
+      "why": "Add a stove and hire two cooks at the same time, and you can no longer say the extra dosas came from the stove."
+    },
+    {
+      "kind": "teach",
+      "text": "So far, sentences. The rest of the paper hands you the kitchen as algebra — $q = 10L + 2K$ — and still wants to know what one more cook adds."
+    },
+    {
+      "kind": "check",
+      "prompt": "Stove frozen, one more cook. How much does $q = 10L + 2K$ rise?",
+      "options": ["$10$", "$2$"],
+      "answer": 0,
+      "why": "Only the labour term moves, and it moves by 10. On a linear technology the coefficient in front of an input is its marginal product — freeze labour instead and $MP_K$ is 2."
+    },
+    {
+      "kind": "teach",
+      "text": "So that reading-off has a name: a [partial derivative](g). But do not bank the 10 — the 2025-May sitting prints the very same sentence under $q = 5L + 2K$, and there $MP_L$ is 5. Take the coefficient in front of you."
+    },
+    {
+      "kind": "teach",
+      "text": "Linear was kind — the answer was just a coefficient. Airframes are not: $q = (L^{0.5} + K^{0.5})^{2}$. Differentiate by labour: the square brings a 2 down, and inside the bracket only the labour term moves."
+    },
+    {
+      "kind": "check",
+      "prompt": "So which of these is $MP_L$?",
+      "options": [
+        "$(L^{0.5}+K^{0.5})L^{-0.5}$",
+        "$(L^{0.5}+K^{0.5})K^{-0.5}$"
+      ],
+      "answer": 0,
+      "why": "Inside the bracket $L^{0.5}$ drops to $0.5L^{-0.5}$, and that half cancels the square's 2. $K$ was frozen, so no $K^{-0.5}$ can appear."
+    },
+    {
+      "kind": "trap",
+      "text": "The other option is not junk — it is the key to the very next question on that page, $MP_K$. The two answers are mirror images, so the wrong one feels every bit as right."
+    },
+    {
+      "kind": "check",
+      "prompt": "So $MP_K$ for the same airframe function ends in:",
+      "options": ["$L^{-0.5}$", "$K^{-0.5}$"],
+      "answer": 1,
+      "why": "Mirror image. Whichever letter you differentiate by is the one left holding the negative half power — that is the whole tell."
+    },
+    {
+      "kind": "recipe",
+      "title": "Before you answer any product question",
+      "lines": [
+        "Underline the [input](g) in the stem. Delete every option naming the other one.",
+        "Then ask: output shared over that input, or extra from one more unit?",
+        "Marginal keeps [holding other inputs constant](g). An option that lets them vary is out.",
+        "Given a function, differentiate by the named letter, treating the other as a number.",
+        "Linear? Read the coefficient. Power? Bring it down, subtract one, keep your own letter.",
+        "One paper asks $\\partial e/\\partial b$ on a graph: if $b$ reaches $e$ twice, add both routes."
+      ]
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q5"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q227"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2024-may-q169"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q4"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-jan-q5"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q218"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q219"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q269"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-may-q270"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q9"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2026-may-q10"
+    },
+    {
+      "kind": "question",
+      "qid": "managerial-economics-quiz-1-2025-jan-q206"
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "id": "st-q2-determination-mcdc",
+  "title": "Making a clause matter",
+  "sub": "determination pₓ · substitute-substitute-XOR · De Morgan · MC/DC",
+  "marks": "5–6 marks/Q · asked in all 5 papers",
+  "glyph": "💡",
+  "appearances": 6,
+  "terms": [
+    "predicate",
+    "clause",
+    "masking",
+    "determination",
+    "XOR",
+    "De Morgan",
+    "Active Clause Coverage",
+    "MC/DC"
+  ],
+  "gloss": {
+    "predicate": [
+      "PREDICATE — a whole boolean expression, e.g. a ∨ (¬b ∧ c)",
+      "The full condition inside an if — the thing that finally comes out true or false."
+    ],
+    "clause": [
+      "CLAUSE — an atomic piece of a predicate, no logical operator inside",
+      "A single letter like a, b or c — one switch in the circuit."
+    ],
+    "masking": [
+      "MASKING — the other clauses pin the predicate's value, so flipping this clause changes nothing",
+      "The other switch already decides the bulb — yours is dead."
+    ],
+    "determination": [
+      "DETERMINATION — pₓ = p(x=T) ⊕ p(x=F): the condition on the OTHER clauses under which flipping x flips p",
+      "The setting of the other switches that makes YOUR switch actually control the bulb."
+    ],
+    "major clause": [
+      "MAJOR CLAUSE — the clause under test, the one being flipped",
+      "The switch whose turn it is. Its own letter never appears in pₓ."
+    ],
+    "minor clause": [
+      "MINOR CLAUSE — every other clause, held fixed while the major one flips",
+      "The background switches you set so the main one matters."
+    ],
+    "XOR": [
+      "XOR (⊕) — exclusive or: true exactly when the two sides DIFFER",
+      "A did-it-change detector: T ⊕ F = T, T ⊕ T = F. XOR with true negates; XOR with false changes nothing."
+    ],
+    "De Morgan": [
+      "DE MORGAN'S LAW — ¬(x ∧ y) = ¬x ∨ ¬y and ¬(x ∨ y) = ¬x ∧ ¬y",
+      "Push the NOT inside: negate each piece AND flip the operator."
+    ],
+    "Active Clause Coverage": [
+      "ACTIVE CLAUSE COVERAGE (ACC) — for every clause: set the minors so it determines p, then test it true and false",
+      "Every switch is proven to matter: set the others so it controls the bulb, then flip it both ways."
+    ],
+    "MC/DC": [
+      "MODIFIED CONDITION/DECISION COVERAGE — every condition shown to independently affect the decision's outcome",
+      "The avionics-grade criterion (DO-178C flight software) — and it is ACC under a classical name."
+    ],
+    "decision coverage": [
+      "DECISION COVERAGE — every decision (whole predicate) evaluates true once and false once; a.k.a. branch coverage",
+      "Two names, one criterion: the if goes both ways, individual clauses unchecked."
+    ],
+    "predicate coverage": [
+      "PREDICATE COVERAGE (PC) — the whole predicate must be true once and false once",
+      "Only the final bulb is watched — on source code this IS branch/decision coverage."
+    ],
+    "statement coverage": [
+      "STATEMENT COVERAGE — every line of code executes at least once",
+      "The weakest bar: each line touched, logic ignored."
+    ]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: your hostel corridor bulb lights if the mains switch OR the genset switch is ON. Mains is already ON. You flip the genset switch up and down — does the bulb blink?",
+      "opts": [
+        "Yes — flipping a switch always shows",
+        "No — it stays lit either way"
+      ],
+      "ans": 1,
+      "expl": "With mains ON the OR is already decided — the genset flip is invisible. The exam's word for 'when DOES my flip show?' is [[determination]], and it pays 5–6 marks in all five papers. Let's build it."
+    },
+    {
+      "t": "story",
+      "title": "The switch nobody notices",
+      "text": "That genset flip you just judged: a tester who makes each condition true once and false once has officially 'covered' it — yet with mains ON, the bulb never blinked. The [[predicate]] (the whole condition) ignored the [[clause]] (one switch). That silent flip is [[masking]]: the other clauses pinned the outcome, so the test proved nothing.\n\nThe fix is to ask BEFORE flipping a clause: what must the OTHER clauses be, so that my flip must show? That exact condition has a name — the [[determination]] of x, written pₓ — and computing it is worth 5–6 marks in every single sitting of this paper.\n\nFirst, feel it with switches. Then a three-step ritual computes pₓ for any predicate."
+    },
+    {
+      "t": "contrast",
+      "hint": "Bulb = mains ∨ genset. You want the genset flip to SHOW on the bulb. **Tap the mains setting that allows it.**",
+      "a": { "txt": "🔌 mains ON", "ok": false },
+      "b": { "txt": "🔌 mains OFF", "ok": true },
+      "expl": "Mains ON pins the bulb ON — the genset is masked. Rule one: an **OR-neighbour must be false** for your switch to matter. So here, genset determines the bulb exactly when mains = F."
+    },
+    {
+      "t": "classify",
+      "hint": "Same genset switch, different wirings. Sort each setup: **does flipping the genset change the bulb?**",
+      "buckets": ["genset matters", "genset is masked"],
+      "items": [
+        { "txt": "bulb = mains ∨ genset · mains OFF", "k": 0 },
+        { "txt": "bulb = mains ∨ genset · mains ON", "k": 1 },
+        { "txt": "bulb = mains ∧ genset · mains ON", "k": 0 },
+        { "txt": "bulb = mains ∧ genset · mains OFF", "k": 1 },
+        { "txt": "bulb = mains ∨ solar ∨ genset · mains OFF, solar ON", "k": 1 },
+        { "txt": "bulb = mains ∧ solar ∧ genset · mains ON, solar ON", "k": 0 }
+      ],
+      "expl": "One rule sorts all six: **OR-neighbours must be false, AND-neighbours must be true** — anything else pins the bulb. The trap was mains ∨ solar ∨ genset with solar ON: mains OFF looks promising, but ONE true OR-neighbour is enough to mask you."
+    },
+    {
+      "t": "story",
+      "title": "Substitute, substitute, XOR",
+      "text": "Switch intuition doesn't scale to exam predicates like a ∨ (¬b ∧ c). For those, one formula:\n\npₓ = p(x = T) ⊕ p(x = F)\n\nThe ritual is three steps, drilled in every sitting. Substitute x = true, simplify. Substitute x = false, simplify. Then [[XOR]] the two — ⊕ is a did-they-differ detector, so pₓ is true on exactly the minor-clause settings where flipping x flips p.\n\nTwo micro-moves finish the algebra every time: XOR with true is negation, and negating a bracket is [[De Morgan]]'s job — negate every piece AND flip the operator. Own those two and any [[determination]] question is ninety seconds of writing."
+    },
+    {
+      "t": "tablefill",
+      "hint": "[[XOR]] (⊕) is true when the two sides **differ**. Fill the last row.",
+      "cols": ["q", "T ⊕ q", "F ⊕ q"],
+      "rows": [
+        [ "T", "F", "T" ],
+        [ "F", { "ans": "T" }, { "ans": "F" } ]
+      ],
+      "bank": ["T", "F"],
+      "expl": "Read the answer columns whole: **T ⊕ q = ¬q** (XOR with true NEGATES) and F ⊕ q = q (XOR with false changes nothing). Those two lines are step 3 of every determination question in the bank."
+    },
+    {
+      "t": "contrast",
+      "hint": "Push the NOT inside ¬(r ∧ s). **Tap the equivalent.**",
+      "a": { "txt": "¬r ∨ ¬s", "ok": true },
+      "b": { "txt": "¬r ∧ ¬s", "ok": false },
+      "expl": "[[De Morgan]]: negate each piece AND flip ∧ to ∨, so ¬(r ∧ s) = ¬r ∨ ¬s. Keeping the ∧ gives ¬r ∧ ¬s — 'both must be off' when one is enough — too strong, and a standing wrong option in these papers."
+    },
+    {
+      "t": "worked",
+      "h": "The ritual, live",
+      "intro": "Fresh letters, from no paper: **p = q ∨ (r ∧ s)** — compute p_q. Substitute, substitute, XOR: predict each line.",
+      "steps": [
+        {
+          "prompt": "Step 1 — substitute q = T: p(q=T) = T ∨ (r ∧ s) = ?",
+          "opts": ["T — a true side decides an OR", "r ∧ s"],
+          "ans": 0,
+          "reveal": "One true operand settles an OR instantly; the bracket becomes irrelevant."
+        },
+        {
+          "prompt": "Step 2 — substitute q = F: p(q=F) = F ∨ (r ∧ s) = ?",
+          "opts": ["F", "r ∧ s"],
+          "ans": 1,
+          "reveal": "A false side vanishes from an OR — what's left is the other operand."
+        },
+        {
+          "prompt": "Step 3 — XOR the two: p_q = T ⊕ (r ∧ s) = ?",
+          "opts": ["¬(r ∧ s)", "r ∧ s"],
+          "ans": 0,
+          "reveal": "XOR with true negates. Leaving r ∧ s unchanged is the exam's favourite complement trap."
+        },
+        {
+          "prompt": "Step 4 — De Morgan: ¬(r ∧ s) = ?",
+          "opts": ["¬r ∨ ¬s", "¬r ∧ ¬s"],
+          "ans": 0,
+          "reveal": "Negate each piece, flip ∧ to ∨. So p_q = ¬r ∨ ¬s: q matters unless the other branch is already true."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student computes p_m for p = m ∨ (¬n ∧ k). **Tap the wrong step.**",
+      "render": "code",
+      "multi": false,
+      "chunks": [
+        { "txt": "p(m=T) = T ∨ (¬n ∧ k) = T", "ok": false },
+        { "txt": "p(m=F) = F ∨ (¬n ∧ k) = ¬n ∧ k", "ok": false },
+        { "txt": "p_m = T ⊕ (¬n ∧ k) = ¬n ∧ k", "ok": true },
+        { "txt": "so m determines p whenever ¬n ∧ k holds", "ok": false }
+      ],
+      "expl": "T ⊕ x = ¬x — line 3 dropped the negation. ¬n ∧ k is exactly the MASKED case (the other branch already true on its own), and every sitting plants it as an option. Correct: p_m = ¬(¬n ∧ k) = n ∨ ¬k."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 6 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q32"],
+      "q": "Consider the predicate $P = a \\lor (\\neg b \\land c)$. What will be $P_a$?",
+      "opts": [
+        "$\\neg b \\land c$",
+        "$b \\land \\neg c$",
+        "$\\neg b \\lor c$",
+        "$b \\lor \\neg c$"
+      ],
+      "ans": 3,
+      "expl": "Substitute: P(a=T) = T, P(a=F) = ¬b ∧ c; XOR-with-T negates: ¬(¬b ∧ c). [[De Morgan]] does BOTH jobs — negate each piece and flip ∧ to ∨ — giving **b ∨ ¬c**. ¬b ∧ c is the masked-case complement; the other two options each do only half of De Morgan.",
+      "why": {
+        "q": "Quick why-check — $P_a = b \\lor \\neg c$ means:",
+        "opts": [
+          "exactly the (b, c) settings where flipping a flips P",
+          "exactly the settings where P is true"
+        ],
+        "ans": 0,
+        "txt": "right — determination asks when the flip SHOWS, never when P is true."
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Negated major clause",
+      "intro": "The papers love a ¬ on the major clause: **p = ¬u ∨ (v ∧ w)**, find p_u. Same ritual — watch which side collapses.",
+      "steps": [
+        {
+          "prompt": "Step 1 — substitute u = T: p(u=T) = ¬T ∨ (v ∧ w) = ?",
+          "opts": ["v ∧ w", "T"],
+          "ans": 0,
+          "reveal": "u = T makes ¬u = F, and F ∨ x = x. The ¬ swaps WHICH substitution goes flat — nothing else changes."
+        },
+        {
+          "prompt": "Step 2 — substitute u = F: p(u=F) = ¬F ∨ (v ∧ w) = ?",
+          "opts": ["T", "v ∧ w"],
+          "ans": 0,
+          "reveal": "¬F = T, and T ∨ anything = T. This side collapses now."
+        },
+        {
+          "prompt": "Step 3 — XOR and finish: p_u = (v ∧ w) ⊕ T = ?",
+          "opts": ["¬v ∨ ¬w", "v ∧ w"],
+          "ans": 0,
+          "reveal": "XOR-with-T negates, De Morgan flips: ¬(v ∧ w) = ¬v ∨ ¬w. Same two moves as before."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q16"],
+      "q": "Consider the predicate $p = \\neg a \\lor (b \\land c)$. Which of the following options represents $p_a$, i.e. the conditions under which clause $a$ determines $p$?",
+      "opts": [
+        "$\\neg b \\land \\neg c$",
+        "$b \\land c$",
+        "$\\neg b \\lor \\neg c$",
+        "$\\neg a \\lor b$"
+      ],
+      "ans": 2,
+      "expl": "p(a=T) = b ∧ c, p(a=F) = T; XOR-with-T negates: ¬(b ∧ c) = **¬b ∨ ¬c**. b ∧ c is the masked case; ¬b ∧ ¬c is De Morgan without the operator flip. And ¬a ∨ b still contains the [[major clause]] a — a determination NEVER mentions its own clause, so it's auto-wrong."
+    },
+    {
+      "t": "worked",
+      "h": "A NOT already in place",
+      "intro": "Fresh letters: **p = ¬(v ∧ w) ∨ u** — find p_u. This time the OR-neighbour arrives pre-negated; watch what XOR-with-T does to it.",
+      "steps": [
+        {
+          "prompt": "Step 1 — substitute u = T: p(u=T) = ¬(v ∧ w) ∨ T = ?",
+          "opts": ["T", "¬(v ∧ w)"],
+          "ans": 0,
+          "reveal": "A true side settles the OR — this substitution goes flat, as always."
+        },
+        {
+          "prompt": "Step 2 — substitute u = F: p(u=F) = ¬(v ∧ w) ∨ F = ?",
+          "opts": ["¬(v ∧ w)", "F"],
+          "ans": 0,
+          "reveal": "F drops out of an OR — the pre-negated bracket survives whole."
+        },
+        {
+          "prompt": "Step 3 — XOR: what does the ⊕ T do to ¬(v ∧ w)?",
+          "opts": ["stacks a second NOT: ¬¬(v ∧ w)", "pushes the NOT inside: ¬v ∨ ¬w"],
+          "ans": 0,
+          "reveal": "XOR-with-T negates the WHOLE expression — it adds a ¬ outside, it never rearranges what's inside."
+        },
+        {
+          "prompt": "Step 4 — so p_u = ¬¬(v ∧ w) = ?",
+          "opts": ["v ∧ w", "¬v ∨ ¬w"],
+          "ans": 0,
+          "reveal": "A double NOT cancels: p_u = v ∧ w. The De-Morgan reflex gives ¬v ∨ ¬w — the OR-neighbour still true, i.e. the masked case — and the papers plant exactly that option."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q30"],
+      "q": "Consider the predicate $p = \\neg(a \\land c) \\lor b$. Which of the following options represents $p_b$, i.e. the conditions under which clause $b$ determines $p$?",
+      "opts": [
+        "$\\neg a \\lor c$",
+        "$\\neg a \\land \\neg c$",
+        "$a \\land c$",
+        "$\\neg a \\lor \\neg c$"
+      ],
+      "ans": 2,
+      "expl": "p(b=T) = T, p(b=F) = ¬(a ∧ c); XOR-with-T negates and the double ¬ cancels: p_b = **a ∧ c**. Intuition agrees: b's OR-neighbour ¬(a ∧ c) must be false, i.e. a ∧ c true. ¬a ∨ ¬c is that neighbour left true — the masked case, planted as ever."
+    },
+    {
+      "t": "taps",
+      "hint": "p = x ∧ (y ∨ z). You want z to matter. **Tap every setting it needs.**",
+      "items": [
+        { "txt": "x = T", "ok": true },
+        { "txt": "x = F", "ok": false },
+        { "txt": "y = F", "ok": true },
+        { "txt": "y = T", "ok": false }
+      ],
+      "expl": "AND-neighbour x must be TRUE — x = F pins p to false. OR-neighbour y must be FALSE — y = T fires the bracket without z. Read the answer straight off the switches: p_z = x ∧ ¬y."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q24"],
+      "q": "Consider the predicate $p = a \\land (b \\lor c)$. Which of the following represents $p_c$?",
+      "opts": [
+        "$a \\lor b$",
+        "$a \\land b$",
+        "$a \\land \\neg b$",
+        "$a \\lor \\neg b$"
+      ],
+      "ans": 2,
+      "expl": "Off the switch rule: AND-neighbour a true, OR-neighbour b false → **p_c = a ∧ ¬b**. The ritual agrees: p(c=T) = a, p(c=F) = a ∧ b, and a ⊕ (a ∧ b) = a ∧ ¬b. a ∧ b is the masked case — b already fires the bracket — the standing complement plant."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q4"],
+      "q": "Consider the predicate $p = (a \\lor b) \\land \\neg c$. Which of the following options represents $p_c$, i.e. the conditions under which clause $c$ determines $p$?",
+      "opts": [
+        "$\\neg a \\land \\neg b$",
+        "$\\neg a \\lor b$",
+        "$a \\lor \\neg b$",
+        "$a \\lor b$"
+      ],
+      "ans": 3,
+      "expl": "p(c=T) = (a ∨ b) ∧ F = F; p(c=F) = a ∨ b; XOR-with-F changes nothing: **p_c = a ∨ b**. Intuition: ¬c sits under an ∧, so its neighbour (a ∨ b) must be true. ¬a ∧ ¬b is the negation of the answer — the settings where c is dead."
+    },
+    {
+      "t": "story",
+      "title": "The criterion with a licence",
+      "text": "Name what you've been doing. For each [[clause]] you found the settings where it determines p, then flipping it both ways gives two tests in which that clause ALONE flips the outcome. Demanding this for every clause is [[Active Clause Coverage]] — ACC.\n\nAviation got there first: DO-178C, the standard for flight software, mandates [[MC/DC]] — every condition shown to 'independently affect the decision's outcome'. That phrase IS determination, so ACC and MC/DC are the same criterion under two names.\n\nBelow them sit the weak ones: [[decision coverage]] — the same thing as branch coverage — only swings the whole predicate true and false (mere [[predicate coverage]]), and [[statement coverage]] just runs each line once. The exam pays 5 marks for matching the names."
+    },
+    {
+      "t": "classify",
+      "hint": "Six coverage demands. Sort each one: **must a single clause be shown to flip the outcome?**",
+      "buckets": ["no — whole outcome only", "yes — determination required"],
+      "items": [
+        { "txt": "the whole predicate evaluates true in one test, false in another", "k": 0 },
+        { "txt": "each condition independently affects the decision's outcome", "k": 1 },
+        { "txt": "every statement executes at least once", "k": 0 },
+        { "txt": "[[minor clause]]s fixed so the [[major clause]] determines p, then it takes both values", "k": 1 },
+        { "txt": "every clause takes true and false somewhere, outcome unchecked", "k": 0 },
+        { "txt": "both exits of every branch are executed", "k": 0 }
+      ],
+      "expl": "Only two demands force one clause to flip the outcome — the DO-178C phrasing and the ACC phrasing — which is why **ACC = MC/DC**. Branch, decision and predicate coverage are one criterion with three names; statement coverage sits below even that. Flipping every clause 'somewhere' without watching the outcome is clause coverage — the masked-flip mistake this lesson opened with."
+    },
+    {
+      "t": "order",
+      "hint": "**Rank weakest to strongest.**",
+      "items": [
+        "statement coverage",
+        "branch / decision coverage",
+        "MC/DC (Active Clause Coverage)"
+      ],
+      "expl": "Statement coverage touches lines; branch/decision only swings the whole predicate; [[MC/DC]] makes every clause prove itself. Strength runs upward — each level catches everything below it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q33"],
+      "q": "[[Active Clause Coverage]] (ACC) is equivalent to which of the following classical coverage criteria for source code?",
+      "opts": [
+        "Branch coverage",
+        "Decision coverage",
+        "Modified condition decision coverage (MCDC)",
+        "Statement coverage"
+      ],
+      "ans": 2,
+      "expl": "'Independently affect the outcome' — MC/DC's defining phrase — is exactly ACC's determination requirement, so **ACC = MC/DC**. Branch and decision coverage are the same criterion under two names (mere predicate coverage) — two synonymous options can't both be right, which is itself the hint. Statement coverage is the weakest of all."
+    }
+  ]
+}

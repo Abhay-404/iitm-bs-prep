@@ -1,0 +1,299 @@
+{
+  "id": "se-et-solid-design-patterns",
+  "title": "Name the pattern, name the sin",
+  "sub": "Strategy vs Factory · Builder · SOLID by symptom",
+  "marks": "8 marks/sitting · asked in all 5 papers",
+  "glyph": "🧩",
+  "appearances": 10,
+  "terms": ["Strategy", "Factory", "Builder", "SOLID", "LSP", "OCP", "ISP", "DIP"],
+  "gloss": {
+    "Strategy": ["STRATEGY PATTERN — swap the algorithm at runtime", "Several interchangeable ways to do one job sit behind one interface; the running app picks one."],
+    "Factory": ["FACTORY PATTERN — hide which class gets created", "The client asks one method for an object and never writes `new` itself."],
+    "Builder": ["BUILDER PATTERN — assemble a complex object step by step", "Set the mandatory parts, chain optional parts in any order, finish with build()."],
+    "Adapter": ["ADAPTER PATTERN — make an incompatible interface fit", "A wrapper translates the interface old code offers into the one new code expects."],
+    "Facade": ["FACADE PATTERN — one simple door to a messy subsystem", "A single easy interface hides many collaborating classes behind it."],
+    "SOLID": ["SOLID — five class-design principles (SRP, OCP, LSP, ISP, DIP)", "A checklist for designs that survive change without breaking."],
+    "LSP": ["LSP — Liskov Substitution Principle", "A subclass must work anywhere its parent was expected — never throw on an inherited method."],
+    "OCP": ["OCP — Open-Closed Principle", "Add new behaviour with new code; never reopen and edit tested code."],
+    "ISP": ["ISP — Interface Segregation Principle", "No class should be forced to implement methods it can't honour — split fat interfaces."],
+    "DIP": ["DIP — Dependency Inversion Principle", "High-level code depends on abstractions, never on a concrete class it creates itself with `new`."],
+    "telescoping constructor": ["TELESCOPING CONSTRUCTOR — one constructor per parameter combination", "Book(t), Book(t,a), Book(t,a,i)… the pile-up Builder exists to kill."],
+    "instantiate": ["INSTANTIATE — create an object from a class", "Running `new BlueDart()` makes an object; whoever runs it must know the concrete class."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Sentences with names",
+      "text": "Design patterns are pre-approved answers to sentences that keep recurring in real codebases. The exam quotes the sentence; you name the pattern.\n\nThis chapter's rotation: [[Strategy]] — several interchangeable algorithms behind one interface, swapped **at runtime**. [[Factory]] — hide **which concrete class gets created**, so the client never writes `new`.\n\nTwo decoys ride every option list: [[Adapter]] (translate an incompatible interface so old code fits) and [[Facade]] (one simple door in front of a messy subsystem). Each question plants the others — the deciding word is always in the stem."
+    },
+    {
+      "t": "contrast",
+      "hint": "Both apps hide several implementations behind one interface. **Tap the [[Strategy]].**",
+      "a": { "txt": "🚚 checkout calls getPartner(pincode) and receives a BlueDart, Delhivery or Ekart object — it never writes `new`", "ok": false },
+      "b": { "txt": "📈 a running portfolio app switches its ROI formula from fixed-deposit to stock-market when the client taps a button", "ok": true },
+      "expl": "The portfolio app swaps the *algorithm* on a live object — [[Strategy]]. The courier app hides *which class is created* — that's [[Factory]], and the exam plants each as the other's decoy."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each sentence. Ask: **is it swapping an algorithm, creating an object, or translating an interface?**",
+      "buckets": ["Strategy", "Factory", "Adapter"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🧾 three GST-calculation rules behind one interface, picked per state while the app runs", "k": 0 },
+        { "txt": "📦 getParser(file) returns an XmlParser or a JsonParser depending on the file extension", "k": 1 },
+        { "txt": "🔌 a wrapper turns the legacy logger's log_msg() into the write() the new code expects", "k": 2 },
+        { "txt": "💳 the payment-gateway object is picked by currency at the moment it is created", "k": 1 },
+        { "txt": "🗂️ the user flips list sorting from price to rating mid-session", "k": 0 },
+        { "txt": "🌡️ an old SDK speaks °F; a shim converts its calls to the app's °C interface", "k": 2 }
+      ],
+      "expl": "The gateway item is the exam's trap — 'picked by currency' sounds like [[Strategy]], but the choice happens **at creation**, so it's [[Factory]]. Swap after birth = Strategy; choose at birth = Factory; translate = [[Adapter]]."
+    },
+    {
+      "t": "chunks",
+      "hint": "This stem is Factory, not Strategy. **Tap the phrase that decides it.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "The client should get", "ok": false },
+        { "txt": "the right courier object", "ok": false },
+        { "txt": "without instantiating", "ok": true },
+        { "txt": "the concrete class itself.", "ok": false }
+      ],
+      "expl": "To [[instantiate]] is to create the object — creation talk means [[Factory]]. 'Concrete class' alone can't decide: [[Strategy]] also has concrete classes; what only Factory does is take the act of *creating* them away from the client."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q19"],
+      "q": "A portfolio system calculates ROI by one of several methods — Fixed Deposit, Stock Market, Real Estate. The team defines a **common interface for ROI calculation**; each method implements it with its own logic, and the system **selects and applies the method at runtime** from the client's choice, so new methods can be added without modifying existing code. Which design pattern is this?",
+      "opts": ["Builder design pattern", "Facade design pattern", "Adapter design pattern", "Strategy design pattern"],
+      "ans": 3,
+      "expl": "Interchangeable algorithms behind one interface, chosen at runtime = [[Strategy]]. Nothing is assembled stepwise (kills [[Builder]]), no messy subsystem is hidden ([[Facade]]), no incompatible interface is wrapped ([[Adapter]])."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q5"],
+      "q": "A logistics module must use different delivery partners — BlueDart, Delhivery, Ekart — chosen by pin code and priority. This choice should be encapsulated so client code **does not instantiate the correct partner explicitly**. Which design pattern decouples the client from the instantiation logic?",
+      "opts": ["Strategy Pattern", "Factory Pattern", "Builder Pattern", "Adapter Pattern"],
+      "ans": 1,
+      "expl": "The stem is about who *creates* the object — [[Factory]]. [[Strategy]] is the planted decoy: it swaps algorithms on an object that already exists and says nothing about who instantiates it. In practice a factory often *supplies* the strategy — the emphasis word 'instantiate' picks Factory."
+    },
+    {
+      "t": "story",
+      "title": "The 32-constructor explosion",
+      "text": "A Book needs a title and an author — plus maybe an ISBN, an edition, a cover, a language. Write one constructor per combination and you hit the [[telescoping constructor]]: Book(t), Book(t,a), Book(t,a,i)… five optional fields already means 32 versions.\n\nThe exam's favourite fix — asked in **three of the five papers** — is the [[Builder]]: set the mandatory parts first, chain optional parts in any order, finish with build().\n\nThe fingerprints are always the same three: many **optional** parameters, constructors turning unmanageable, step-by-step order-free assembly."
+    },
+    {
+      "t": "chunks",
+      "hint": "This stem is [[Builder]]. **Tap the phrase that gives it away.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "A Pizza needs a base and a size;", "ok": false },
+        { "txt": "customers", "ok": false },
+        { "txt": "may add any of six optional toppings in any order", "ok": true },
+        { "txt": "before the kitchen returns", "ok": false },
+        { "txt": "the finished object.", "ok": false }
+      ],
+      "expl": "Optional parts, added in any order, assembled stepwise — the [[Builder]] fingerprint. Six optional toppings means $2^6 = 64$ combinations, so a plain constructor per combination is dead on arrival — that's the [[telescoping constructor]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "Creational twins. **Tap the [[Builder]].**",
+      "a": { "txt": "🧾 an object put together field by field — skip any optional field, finish with one final call", "ok": true },
+      "b": { "txt": "📦 one call inspects the pincode and hands back a ready-made courier object", "ok": false },
+      "expl": "Assembly of one complex object = [[Builder]]; selection among ready-made alternatives = [[Factory]]. Both are creational — the exam separates them by *optional parts* vs *which class*."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q46"],
+      "q": "You need to create a `Book` object where **some parameters are mandatory while others are optional**. Directly using constructors leads to complex and unreadable code. Which design pattern should be used to address this issue?",
+      "opts": ["Factory Pattern", "Builder Pattern", "Facade Pattern", "Adapter Pattern"],
+      "ans": 1,
+      "expl": "Mandatory + optional parameters and unreadable constructors = [[Builder]]. [[Factory]] hides *which class* you get — its creation method would still need the same long parameter list."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q7"],
+      "q": "A `SellerProfile` object requires **many optional parameters** — GST number, website, alternate contact, warehouse list. You want a flexible and readable way to construct such objects **without passing all parameters in a constructor**. Which pattern best supports this requirement?",
+      "opts": ["Factory Pattern", "Builder Pattern", "Facade Pattern", "Adapter Pattern"],
+      "ans": 1,
+      "expl": "Same recipe, new nouns — many optional parameters → [[Builder]]. [[Facade]] simplifies *using* a messy subsystem and [[Adapter]] translates an incompatible interface; neither constructs anything."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q22"],
+      "q": "A custom laptop ordering system: every laptop must have a **Processor and RAM**; customers may optionally choose a **graphics card, storage type, operating system, extended warranty, pre-installed software**. The team first created many constructor versions for the combinations, which became unmanageable. They redesigned: choose the mandatory features first, then **any number of optional features in any order**. Which design pattern best fits this redesign?",
+      "opts": ["Factory Pattern", "Builder Pattern", "Adapter Pattern", "Facade Pattern"],
+      "ans": 1,
+      "expl": "2 mandatory + 5 optional parts = $2^5 = 32$ constructor combinations — the [[telescoping constructor]] smell [[Builder]] exists to kill. Third paper, same three fingerprints: optional parts, unmanageable constructors, order-free steps.",
+      "why": {
+        "q": "Quick why-check — Builder wins here because:",
+        "opts": ["the problem is assembling one object from optional parts", "the problem is choosing which laptop subclass to create"],
+        "ans": 0,
+        "txt": "exactly — assembly of optional parts, not selection of a class. Selection would be Factory."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Name the sin",
+      "text": "[[SOLID]] is five principles for designs that survive change. The End-Term never asks definitions — it quotes a *symptom* and asks which principle broke.\n\nFour fingerprints carry all the marks: a subclass **throws on an inherited method** → [[LSP]]. Adding a variant means **editing a switch ladder** → [[OCP]]. A **fat interface** forces classes to fake methods they can't honour → [[ISP]]. A high-level class **creates its own concrete dependency with `new`** → [[DIP]]. The fifth, Single Responsibility — one reason to change per class — appears only as a decoy.\n\nLearn the fingerprints; then match the quoted symptom, not the vibe."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two subclasses of `File`. **Tap the one that breaks [[LSP]].**",
+      "a": { "txt": "🗜️ CompressedFile overrides save() to zip the bytes before writing them", "ok": false },
+      "b": { "txt": "🔒 ReadOnlyFile throws an exception whenever the inherited save() is called", "ok": true },
+      "expl": "Client code looping `f.save()` dies the moment a ReadOnlyFile arrives — the subtype can't stand in for its base. Changing *how* you save is fine; refusing the inherited contract is the [[LSP]] fingerprint: **throws on an inherited method**."
+    },
+    {
+      "t": "classify",
+      "hint": "Match each symptom to the broken principle. **Quote the fingerprint to yourself first.**",
+      "buckets": ["LSP", "ISP", "OCP"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🐧 Penguin extends Bird and throws UnsupportedOperation on fly()", "k": 0 },
+        { "txt": "🤖 Robot must implement eat() because the Worker interface demands it", "k": 1 },
+        { "txt": "🧾 adding a CSV export means inserting another case into the same switch", "k": 2 },
+        { "txt": "🖨️ clients depend on a 9-method interface but call only 2 of them", "k": 1 },
+        { "txt": "💰 every new discount tier reopens and edits the tested applyDiscount()", "k": 2 },
+        { "txt": "📄 a subclass narrows the inputs its inherited method accepts, so old calls crash", "k": 0 }
+      ],
+      "expl": "Refusing or narrowing the inherited contract → [[LSP]]; forced to depend on methods you don't use → [[ISP]]; edit-to-extend → [[OCP]]. The exam quotes exactly one fingerprint per question."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q6"],
+      "q": "A base class `Document` has a method `print()`. A derived class `EncryptedDocument` **throws an exception when print() is called** because it must first be decrypted. Which SOLID principle is violated in this scenario?",
+      "opts": ["Single Responsibility Principle", "Liskov Substitution Principle", "Open-Closed Principle", "Interface Segregation Principle"],
+      "ans": 1,
+      "expl": "Throws on an inherited method — the [[LSP]] fingerprint: EncryptedDocument cannot substitute for Document. [[ISP]] tempts because a separate Printable interface would *fix* it, but the principle *broken* by the throwing override is LSP."
+    },
+    {
+      "t": "taps",
+      "hint": "Interface `Worker { code(), lift(), invoice() }`. **Tap every class forced to fake a method.**",
+      "items": [
+        { "txt": "🤖 Robot — lifts crates in the warehouse", "ok": true },
+        { "txt": "👩‍💻 Developer — writes and reviews code", "ok": true },
+        { "txt": "📊 Accountant — raises and sends invoices", "ok": true },
+        { "txt": "🦸 Founder — codes, lifts and invoices, all in one day", "ok": false }
+      ],
+      "expl": "Three of the four must stub or throw the methods they can't honour — the fat-interface smell. [[ISP]]'s remedy: split Worker into Codes, Lifts, Invoices role interfaces, and each class implements only what it truly does."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q20"],
+      "q": "A `ContentManager` works with `Article`, `Video` and `Podcast`, all implementing one interface `Content` with `play()`, `download()` and `share()`. But Articles do not support `play()` and Podcasts do not support `download()`. The designer **splits `Content` into smaller interfaces — `Playable`, `Downloadable`, `Shareable`** — and each class implements only what it supports. Which SOLID principle is applied to improve the design?",
+      "opts": ["Open-Closed principle", "Liskov substitution principle", "Interface segregation principle", "Dependency inversion principle"],
+      "ans": 2,
+      "expl": "The *action taken* decides: a fat interface **split into role interfaces** is [[ISP]]'s literal remedy. Yes, an Article throwing on play() also smells of [[LSP]] — the strongest distractor — but the question names the fix, and the fix is interface decomposition."
+    },
+    {
+      "t": "chunks",
+      "hint": "Yesterday this method knew regular and premium; today VIP shipped. **Tap the edit that [[OCP]] forbids.**",
+      "render": "code",
+      "pre": "def discount(ctype):",
+      "multi": false,
+      "chunks": [
+        { "txt": "    if ctype == \"regular\": return 5", "ok": false },
+        { "txt": "    elif ctype == \"premium\": return 10", "ok": false },
+        { "txt": "    elif ctype == \"vip\": return 20", "ok": true }
+      ],
+      "expl": "Extending behaviour by *editing* a tested method is the [[OCP]] violation — open for extension, **closed for modification**. The compliant fix: a DiscountStrategy interface plus a new VIPDiscount class, so the ladder never reopens — and that fix is literally the [[Strategy]] pattern."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q8"],
+      "q": "A `DiscountCalculator` class applies discount rules for Regular and Premium customers using a **switch statement**. To add a new customer type **VIP**, the developer **modifies the same method** to add another case block. Which SOLID principle is being violated?",
+      "opts": ["Interface Segregation Principle", "Dependency Inversion Principle", "Open-Closed Principle", "Liskov Substitution Principle"],
+      "ans": 2,
+      "expl": "Edit-to-extend = [[OCP]]. [[DIP]] is the planted cousin — the *fix* does introduce an abstraction — but the quoted symptom is 'modify the same method to add a variant', and the symptom picks the principle."
+    },
+    {
+      "t": "story",
+      "title": "One refactor, three names",
+      "text": "Look back at the fixes. OCP's cure was 'extract a DiscountStrategy interface' — which is literally the [[Strategy]] pattern, and depending on that abstraction is exactly what [[DIP]] demands. **One refactor, three names.**\n\nThe exam picks the name by the symptom it quotes: edit-to-extend → [[OCP]]; 'creates a concrete with `new`' → [[DIP]]; algorithms swapped at runtime → Strategy. When two fit, **read the option list** — papers sometimes omit the obvious name and key the other.\n\nOne last move: using [[LSP]] *constructively* — building the hierarchy that makes substitution possible in the first place."
+    },
+    {
+      "t": "chunks",
+      "hint": "Inside the high-level `Seller` class. **Tap the line that violates [[DIP]].**",
+      "render": "code",
+      "multi": false,
+      "chunks": [
+        { "txt": "BankAccount account = new BankAccount();", "ok": true },
+        { "txt": "account.pay(amount);", "ok": false }
+      ],
+      "expl": "`new BankAccount()` welds Seller to one concrete class — every new payment type means editing Seller. [[DIP]] says depend on a `PaymentMethod` abstraction and let the concrete be injected; the *call* line is innocent once `account` is abstract."
+    },
+    {
+      "t": "classify",
+      "hint": "Two principles, one refactor. **Sort by the symptom quoted, not the fix.**",
+      "buckets": ["DIP", "OCP"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "🗄️ ReportService builds its own new PdfWriter() in the constructor", "k": 0 },
+        { "txt": "📤 adding CSV export means editing exportReport()'s switch", "k": 1 },
+        { "txt": "📧 NotificationSender directly instantiates SmtpClient", "k": 0 },
+        { "txt": "💸 each new discount tier reopens the tested applyDiscount()", "k": 1 }
+      ],
+      "expl": "'Creates a concrete with `new`' → [[DIP]]; 'edit to add a variant' → [[OCP]]. Both are cured by the same extracted interface — which is why each haunts the other's option list; the quoted symptom (and the options offered) decide."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q23"],
+      "q": "The `Seller` class directly uses: `BankAccount account = new BankAccount(); account.pay(amount);`. The company now wants to support Google Pay, UPI and Paytm — and **each time a new payment type is added, Seller must be modified**. Which SOLID principle is violated?",
+      "opts": ["Interface Segregation", "Dependency Inversion", "Liskov Substitution", "Single Responsibility"],
+      "ans": 1,
+      "expl": "'Must be modified per new type' sounds like [[OCP]] — but OCP is not on the option list. Among the offered four, the direct cause is Seller depending on the concrete `new BankAccount()` → [[DIP]]. Read the options before pattern-matching the symptom."
+    },
+    {
+      "t": "order",
+      "hint": "**Order the LSP-applying refactor** for a payment system gaining wallets.",
+      "render": "text",
+      "graph": {
+        "nodes": [
+          { "id": "Payment", "x": 2, "y": 0 },
+          { "id": "Card", "x": 1, "y": 1 },
+          { "id": "Wallet", "x": 3, "y": 1 }
+        ],
+        "edges": ["Card>Payment", "Wallet>Payment"]
+      },
+      "items": [
+        "Spot the shared contract: every payment method can pay(amount)",
+        "Extract a Payment base class declaring pay(amount)",
+        "Make CreditCardPayment and DigitalWalletPayment subclasses of Payment",
+        "Write client code against Payment only — any subclass substitutes"
+      ],
+      "expl": "[[LSP]] used *constructively*: substitution needs a supertype to substitute against, so extract the base first, then make siblings honour its contract. Adding UpiPayment later touches no client code — which is [[OCP]] arriving for free."
+    },
+    {
+      "t": "contrast",
+      "hint": "Wallets must work wherever cards did. **Tap the redesign that keeps substitution safe.**",
+      "a": { "txt": "🧱 an if-else added inside CreditCardPayment so it also handles wallets", "ok": false },
+      "b": { "txt": "🌳 a Payment base class with CreditCardPayment and DigitalWalletPayment as siblings", "ok": true },
+      "expl": "With one god-class there is **no supertype**, so nothing can substitute — [[LSP]] cannot even apply. A base class plus well-behaved siblings is what LSP looks like when used as a design tool rather than a violation name."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q52"],
+      "q": "A payment processing system initially supports credit card payments through a `CreditCardPayment` class. It must now also support digital wallet payments like PayPal and Google Pay. **Applying the Liskov Substitution Principle**, how should the system be modified?",
+      "opts": [
+        "Modify the existing CreditCardPayment class to include digital wallet functionality",
+        "Create a Payment base class and have CreditCardPayment and DigitalWalletPayment as its subclasses",
+        "Replace CreditCardPayment with an all-in-one UniversalPayment class",
+        "Add an if-else check in CreditCardPayment to handle digital wallet payments as well"
+      ],
+      "ans": 1,
+      "expl": "The refactor you just ordered: extract `Payment`, make card and wallet siblings, code clients against the base. The other three each leave **a single concrete type** — no supertype, no substitution, no [[LSP]]."
+    }
+  ]
+}

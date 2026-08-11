@@ -1,0 +1,265 @@
+{
+  "id": "cf-q1-annuities-emi",
+  "title": "Streams, SIPs and the EMI mirror",
+  "sub": "stream FV · annuity formula · r/365 · EMI mirror · two floors",
+  "marks": "32 marks summed · asked in all 4 sittings",
+  "glyph": "🏦",
+  "appearances": 8,
+  "terms": ["annuity", "ordinary annuity", "annuity factor", "banking convention", "EMI"],
+  "gloss": {
+    "annuity": ["ANNUITY — a stream of EQUAL payments at regular intervals", "₹100 every day, ₹24,000 every year — same amount, same gap. That regularity is what the formulas exploit."],
+    "ordinary annuity": ["ORDINARY ANNUITY — payments land at the END of each period", "First payment one period from now; the LAST payment earns no interest at all."],
+    "annuity factor": ["ANNUITY FACTOR — [(1+i)ⁿ − 1]/i for future value; [1 − (1+i)⁻ⁿ]/i for present value", "Value a whole stream by multiplying ONE payment by the factor."],
+    "banking convention": ["BANKING CONVENTION — daily rate = annual rate ÷ 365, deposits at day-end", "A quoted 8% becomes 0.08/365 per day, over 365 days a year."],
+    "EMI": ["EMI — EQUATED MONTHLY INSTALMENT: the level payment that exactly repays a loan", "EMI = P·i / [1 − (1+i)⁻ⁿ], where i is the PER-MONTH rate the paper quotes."],
+    "FV": ["FV — FUTURE VALUE: what money grows into by a later date", "L1's compounding target — here every deposit in a stream gets its own FV."],
+    "PV": ["PV — PRESENT VALUE: what a future stream is worth today", "Loans live here: the principal equals the PV of all the repayments."]
+  },
+  "scenarios": {
+    "DEPOSITS": "You have been depositing money at the **end of each year** into an account drawing **8%** interest annually. End-of-year deposits — Year 1: **Rs 35,000** · Year 2: **Rs 50,000** · Year 3: **Rs 72,500** · Year 4: **Rs 40,000**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you drop **₹10,000** into a savings account at the END of each year, four years running. The moment the fourth deposit lands, you check the balance. How much interest has that FOURTH deposit earned?",
+      "opts": ["One year's worth", "Nothing at all"],
+      "ans": 1,
+      "expl": "Nothing — it landed on the very date you're checking, so it has had no time to grow, while the year-1 deposit has worked for three full years. Streams are valued deposit-by-deposit, each on its own clock. That one timing fact opens this lesson's 32 marks."
+    },
+    {
+      "t": "story",
+      "title": "Every deposit has its own clock",
+      "text": "L1 grew ONE lump sum. Real life saves in streams — a deposit every year, every month, every day. To value a stream, run each deposit through the same [[FV]] machine SEPARATELY: each one compounds for however long IT sits in the account.\n\nTiming is the whole game. With end-of-year deposits valued at the end of year 4: the year-1 deposit works for three years, year-2 for two, year-3 for one — and the year-4 deposit earns NOTHING, because it lands on the valuation date itself.\n\nTwo wrong directions lurk in the options: discounting the stream back to today (that's a [[PV]] — a different question), and handing every deposit one extra year (start-of-year deposits, which these papers don't use)."
+    },
+    {
+      "t": "worked",
+      "h": "Three deposits, three clocks",
+      "intro": "Fresh stream: end-of-year deposits of **₹2,000**, **₹3,000**, **₹1,000** into an account paying **10%**. Find the balance at the end of year 3.",
+      "steps": [
+        {
+          "prompt": "The ₹2,000 (end of year 1) grows for — years",
+          "opts": ["2", "3"],
+          "ans": 0,
+          "reveal": "End of year 1 → end of year 3 is two years: 2,000 × 1.10² = 2,420."
+        },
+        {
+          "prompt": "The ₹1,000 (end of year 3) becomes —",
+          "opts": ["1,000 — no time to grow", "1,100"],
+          "ans": 0,
+          "reveal": "It lands on the valuation date. The last deposit of an end-of-period stream always enters at face value."
+        },
+        {
+          "prompt": "Balance = 2,420 + 3,000 × 1.10 + 1,000 = —",
+          "opts": ["6,720", "6,000"],
+          "ans": 0,
+          "reveal": "2,420 + 3,300 + 1,000 = 6,720. The raw sum 6,000 is the zero-interest floor — any right answer must beat it."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "New stream, same clock rule: end-of-year deposits, 5% interest, valued at end of year 2. **Fill the two values.**",
+      "cols": ["deposit", "years it grows", "value at end of yr 2"],
+      "rows": [
+        ["₹6,000 (end of yr 1)", "1", { "ans": 6300 }],
+        ["₹4,500 (end of yr 2)", "0", { "ans": 4500 }]
+      ],
+      "expl": "6,000 × 1.05 = 6,300; the year-2 deposit has zero years left, so it enters at face value, 4,500. Total 10,800 against 10,500 deposited — the [[FV]] machine, run one deposit at a time."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q276"],
+      "scenario": "DEPOSITS",
+      "q": "What is the balance in the account at the end of year four? (Rounded off to the nearest integer)",
+      "opts": ["Rs 162,209", "Rs 189,467", "Rs 220,710", "Rs 268,754"],
+      "ans": 2,
+      "hints": ["Years of growth: 3, 2, 1, 0 — the last deposit just landed"],
+      "expl": "Each deposit rides its own clock: 35,000·1.08³ + 50,000·1.08² + 72,500·1.08 + 40,000 = 44,090 + 58,320 + 78,300 + 40,000 = **Rs 220,710**. **162,209** runs the machine BACKWARDS (a present value); **268,754** hands every deposit an extra year (start-of-year deposits); 189,467 loses most of the interest. The floor check: deposits total 197,500, so the balance had to sit a bit above that."
+    },
+    {
+      "t": "story",
+      "title": "When the payments are equal",
+      "text": "When every payment in the stream is the SAME — an [[annuity]] — the deposit-by-deposit sum telescopes into one formula:\n\nFV = C × [(1+i)ⁿ − 1] / i — C the payment, i the rate PER PERIOD, n the number of payments. The bracket ÷ i is the [[annuity factor]]: one payment times the factor values the whole stream.\n\nMatch i and n to the payment's period. Daily deposits use the [[banking convention]]: i = r/365, n = 365 × years. Yearly SIPs: i is the annual rate, n the years. An [[ordinary annuity]] pays at period-END, so the final payment earns nothing.\n\nAnd check before touching options: the answer must beat C × n — the zero-interest floor — and not by a silly multiple."
+    },
+    {
+      "t": "classify",
+      "hint": "Same machinery, two directions. **Sort each situation: growing a future pile, or repaying a present loan?**",
+      "buckets": ["FV of a stream — pile grows", "PV of a stream — loan shrinks"],
+      "items": [
+        { "txt": "🏦 daily savings deposits — the balance at year-end", "k": 0 },
+        { "txt": "🏠 a home loan taken today, repaid in equal monthly instalments", "k": 1 },
+        { "txt": "📈 a yearly SIP — its value after 20 years", "k": 0 },
+        { "txt": "🚗 the size of a car-loan instalment", "k": 1 },
+        { "txt": "🥤 junk-food money banked every evening for 2 years", "k": 0 },
+        { "txt": "🚌 a school-bus loan — the monthly payment that clears it", "k": 1 }
+      ],
+      "expl": "Savings streams compound FORWARD to a [[FV]]; loans equate the principal to the [[PV]] of the payments. Same annuity machinery, opposite directions — and the papers print the loan-shaped formula as a distractor on the savings question. Direction first, digits second."
+    },
+    {
+      "t": "chunks",
+      "hint": "A saver deposits C at each period-end, n periods, rate i per period. **Tap the formula for the final balance.**",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "C\\,\\frac{(1+i)^n - 1}{i}", "ok": true },
+        { "txt": "C(1+i)^n", "ok": false },
+        { "txt": "C \\cdot n \\cdot (1+i)", "ok": false },
+        { "txt": "\\frac{C\\,i}{1-(1+i)^{-n}}", "ok": false }
+      ],
+      "expl": "The [[annuity factor]] [(1+i)^n − 1]/i accumulates n separate deposits, each on its own clock. C(1+i)^n grows just ONE deposit; C·n·(1+i) hands every rupee a full period of interest; the last shape is the LOAN payment — present value, not future. Learn the shapes before the digits."
+    },
+    {
+      "t": "worked",
+      "h": "₹10 a day, one year",
+      "intro": "Fresh saver: **₹10** at the end of every day for **1 year**, at **3.65%** annual interest compounded daily (365 days).",
+      "steps": [
+        {
+          "prompt": "The daily rate i = 0.0365 ÷ 365 = —",
+          "opts": ["0.0001", "0.0365"],
+          "ans": 0,
+          "reveal": "The banking convention: divide the annual rate by 365 — 0.01% per day, never 3.65% per day."
+        },
+        {
+          "prompt": "(1.0001)³⁶⁵ ≈ 1.0372, so the annuity factor = 0.0372 ÷ 0.0001 = —",
+          "opts": ["372", "37.2"],
+          "ans": 0,
+          "reveal": "[(1+i)^n − 1]/i: the bracket is tiny, the ÷ i scales it up."
+        },
+        {
+          "prompt": "FV = 10 × 372 = ₹3,720, against deposits of 10 × 365 = ₹3,650. Sensible?",
+          "opts": ["yes — just above the zero-interest floor", "no — compounding should double it"],
+          "ans": 0,
+          "reveal": "Short horizon, low rate: the floor plus a sliver. The floor check exposes wrong-direction answers instantly."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q15"],
+      "q": "You save Rs 50 every day and deposit it into a bank account at the end of the day. The bank pays 7.3% annual interest compounded daily. (Assume 1 year = 365 days). Which formula represents your balance after 1 year?",
+      "opts": [
+        "$50 \\times \\dfrac{(1 + 0.073/365)^{365} - 1}{0.073/365}$",
+        "$50 \\times (1 + 0.073)^{365}$",
+        "$50 \\times 365 \\times (1 + 0.073)$",
+        "$50 \\times \\dfrac{0.073}{1-(1+0.073)^{-365}}$"
+      ],
+      "ans": 0,
+      "hints": ["Daily deposits ⇒ daily rate r/365, and 365 separate clocks"],
+      "expl": "Only the keyed shape does BOTH jobs: converts the nominal rate to a daily one (0.073/365) and accumulates 365 separate deposits with the [[annuity factor]]. Compounding the ANNUAL rate 365 times gives an astronomical number; the ×365×(1.073) shape hands every rupee a full year's interest; the last is the LOAN shape — a present value, not a balance."
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q281"],
+      "speed": true,
+      "q": "You believe in the power of compounding and decide to save Rs 100 per day by avoiding junk foods. You deposit the Rs 100 at the end of each day in a bank account that pays 8% annual interest compounded daily. How much money will you have in 5 years, assuming 365 days per year? (use banking convention: daily interest rate = r/365) (Rounded off to the nearest integer)",
+      "opts": ["Rs 182,500", "Rs 214,131", "Rs 224,365", "Rs 254,689"],
+      "ans": 2,
+      "expl": "i = 0.08/365, n = 1,825: (1+i)ⁿ = 1.49176, factor 2,243.6 → FV ≈ **Rs 224,365**. **182,500** is the zero-interest floor (100 × 1,825) — the answer must beat it; **214,131** credits interest only once a year on the yearly totals. Exact arithmetic lands a couple of rupees off the option — take the paper's option, don't fight the rounding."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q131"],
+      "speed": true,
+      "q": "You save Rs 100 per day by avoiding junk food and deposit it at the end of each day in a bank account paying 3.65% annual interest compounded daily. How much money will you have in 2 years, assuming 365 days per year (use banking convention: daily interest rate = r/365, round off to the nearest integer)?",
+      "opts": ["Rs 73,000", "Rs 75,727", "Rs 81,234", "Rs 85,000"],
+      "ans": 1,
+      "expl": "i = 0.0365/365 = 0.0001, n = 730: (1.0001)⁷³⁰ = 1.07573 → factor 757.26 → **Rs 75,727**. **73,000** is the floor (100 × 730) — the compounding bonus is only about ₹2,727 in two years; 81,234 and 85,000 imply interest no 3.65% account can pay. Short horizons keep compounding modest — don't overshoot."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q24"],
+      "speed": true,
+      "q": "Systematic Investment Plan (SIP) is a popular method of investing by contributing a fixed amount of money at regular intervals. You start an SIP of Rs 24,000 per year (beginning next year) towards a fund that earns 7.5% annual interest. What will be the value of your investment after 20 years?",
+      "opts": ["Rs 4,80,000", "Rs 10,39,312", "Rs 15,24,854", "Rs 20,38,968"],
+      "ans": 1,
+      "expl": "Annual period now: i = 0.075, n = 20; 1.075²⁰ = 4.24785 → factor 43.3047 → 24,000 × 43.3047 = **Rs 10,39,312**. **4,80,000** is the zero-interest floor (24,000 × 20). 'Beginning next year' puts payments at period-END — an [[ordinary annuity]], no extra ×1.075. Same formula as the daily savers, new period."
+    },
+    {
+      "t": "story",
+      "title": "The same formula, run as a loan",
+      "text": "Flip the direction: instead of depositing a stream to BUILD money, you take money now and repay a stream. A loan is fair when the principal equals the PRESENT value of all the payments — so the [[EMI]] comes from the mirror formula:\n\nEMI = P · i / [1 − (1+i)⁻ⁿ].\n\nTwo conventions decide the marks. These papers quote EMI interest rates PER MONTH — '2% monthly' means i = 0.02, never 0.02 ÷ 12. And a self-check that can clear options on sight: the EMI must EXCEED the first month's interest P·i, or the balance never shrinks and the loan never ends. It must also beat P ÷ n, the zero-interest split. Two floors, free eliminations."
+    },
+    {
+      "t": "worked",
+      "h": "A loan runs backwards",
+      "intro": "Fresh loan: **₹1,00,000** at **2.5% per month**, repaid over **60 months**, first payment next month.",
+      "steps": [
+        {
+          "prompt": "The periodic rate i = —",
+          "opts": ["0.025", "0.025 ÷ 12"],
+          "ans": 0,
+          "reveal": "Quoted per month → use it raw. Dividing by 12 shrinks the EMI below anything a bank would accept."
+        },
+        {
+          "prompt": "(1.025)⁶⁰ ≈ 4.40, so the PV annuity factor = [1 − 1/4.40] ÷ 0.025 = —",
+          "opts": ["30.9", "3.09"],
+          "ans": 0,
+          "reveal": "1 − 0.2273 = 0.7727; ÷ 0.025 = 30.9. The loan is worth 30.9 payment-units."
+        },
+        {
+          "prompt": "EMI = 1,00,000 ÷ 30.9 ≈ —",
+          "opts": ["₹3,236", "₹2,500"],
+          "ans": 0,
+          "reveal": "≈ ₹3,236. The 2,500 is the first month's interest (1,00,000 × 0.025) — the floor the EMI must clear, never the payment itself."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "The bank quotes 'a monthly interest rate of 2%'. **Tap the i that enters the EMI formula.**",
+      "a": { "txt": "i = 0.02", "ok": true },
+      "b": { "txt": "i = 0.02 ÷ 12", "ok": false },
+      "expl": "'Monthly rate' hands you the per-period rate directly — dividing by 12 belongs to ANNUAL quotes only. Every EMI question in this track quotes per month (2%, 3%, 1%), and misreading it as annual shrinks the EMI far below what the loan needs — one sitting even prints that slip as an option."
+    },
+    {
+      "t": "compare",
+      "q": "A loan of ₹3,00,000 at 2% per month. Compare —",
+      "a": "the correct EMI",
+      "b": "₹6,000 — the first month's interest",
+      "ans": ">",
+      "expl": "A payment at or below P·i = 6,000 covers only the interest (or less): the principal never shrinks and the loan never ends. Every valid [[EMI]] clears the interest floor — and the zero-interest split P ÷ n as well. Two floors, checked in seconds."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q9"],
+      "q": "You take a loan of Rs 2,00,000 at a monthly interest rate of 1% to be repaid over 2 years (24 months). What is the Equated Monthly Instalment (EMI)? (EMI is the promised equal monthly payment against a loan)",
+      "opts": ["Rs 8,333", "Rs 9,415", "Rs 10,240", "Rs 11,500"],
+      "ans": 1,
+      "hints": ["i = 0.01 already monthly; n = 24"],
+      "expl": "AF = [1 − 1.01⁻²⁴]/0.01 = 21.2434 → EMI = 2,00,000/21.2434 = 9,414.7 → **Rs 9,415**. **8,333** is 2,00,000 ÷ 24, the zero-interest split — impossible, since a real EMI must beat P ÷ n whenever interest is positive. 10,240 and 11,500 overstate what 1% a month costs."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q129"],
+      "q": "Suresh wants to build a house. He takes a home loan of Rs 5,00,000 at a 2% monthly interest rate for 10 years. What would be the equated monthly instalment (EMI) that he will be paying each month for the next 10 years, beginning next month (Round off to nearest integer)?",
+      "opts": ["Rs 4,167", "Rs 5,000", "Rs 9,462", "Rs 11,024"],
+      "ans": 3,
+      "hints": ["i = 0.02 per month, n = 120 — never divide the 2% by 12"],
+      "expl": "1.02¹²⁰ = 10.765 → AF = [1 − 1/10.765]/0.02 = 45.355 → EMI = 5,00,000/45.355 = **Rs 11,024**. The floors clear the rest: **5,000** is the first month's interest P·i (pay only that and the loan never ends), **4,167** is P ÷ 120, the zero-interest split, and **9,462** comes from wrongly dividing the 2% by 12."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q63"],
+      "q": "Manish runs a private school in his town. He wants to start a bus service for the students. He asks the bank for a loan of Rs 8,00,000. The bank official tells him the loan will have a monthly interest rate of 3% for 10 years. What would be the equated monthly instalment (EMI) that he will be paying each month for the next 10 years, beginning next month (Round off to nearest integer)?",
+      "opts": ["Rs 12,000", "Rs 22,746", "Rs 24,711", "Rs 28,437"],
+      "ans": 2,
+      "hints": ["First month's interest alone is 8,00,000 × 0.03 — which options survive that floor?"],
+      "expl": "1.03¹²⁰ = 34.711 → AF = 32.373 → EMI = 8,00,000/32.373 = **Rs 24,711**. The first month's interest alone is 8,00,000 × 0.03 = **24,000**, so **12,000** and **22,746** sit below the floor and could never repay the loan — the true EMI clears it by just ₹711. **28,437** belongs to a shorter tenor.",
+      "why": {
+        "q": "Quick why-check — 22,746 can never be this loan's EMI because:",
+        "opts": ["it is below the first month's interest of 24,000, so the balance would grow", "EMIs are always round multiples of a thousand"],
+        "ans": 0,
+        "txt": "exactly — any payment under P·i doesn't even cover interest; the debt compounds instead of shrinking."
+      }
+    }
+  ]
+}

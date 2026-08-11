@@ -1,0 +1,272 @@
+{
+  "id": "cf-q1-yield-curve-sensitivity",
+  "title": "Tiny steps, long levers, hidden rates",
+  "sub": "basis points · price–yield seesaw · yield curve · forward rates",
+  "marks": "32 marks · asked in all 4 sittings",
+  "glyph": "📉",
+  "appearances": 8,
+  "terms": ["basis point", "yield curve", "duration", "forward rate"],
+  "gloss": {
+    "basis point": ["BASIS POINT (bp) — one-hundredth of one percent: 1 bp = 0.01%, 100 bp = 1%", "The market's unit for tiny rate moves — always an absolute step: 6.25% plus 15 bp is 6.40%."],
+    "zero-coupon bond": ["ZERO-COUPON BOND — pays nothing until maturity, then one lump sum F; price P = F ÷ (1+y)^n", "One promise, n years out — L9's pricing: today's value is that lump sum, discounted."],
+    "yield": ["YIELD (y) — the annual rate the market uses to discount a bond's payments", "The going rate for money of that maturity; when it moves, every old bond reprices."],
+    "duration": ["DURATION — the price-sensitivity lever; for a zero-coupon bond it equals the maturity", "% price change ≈ −(maturity) × (rate change): longer bond, harder swing — the exact move lands slightly gentler."],
+    "yield curve": ["YIELD CURVE — yields of same-credit bonds plotted against time to maturity (the term structure)", "Line the maturities up left to right and join the dots; the horizontal axis is TIME, never default risk."],
+    "inverted yield curve": ["INVERTED YIELD CURVE — short rates above long rates: the curve slopes down", "The market betting on rate cuts ahead — the classic recession warning."],
+    "spot rate": ["SPOT RATE (s₁, s₂, …) — today's quoted rate for money held 1, 2, … years", "What the curve shows directly; the forward rates hide between the spots."],
+    "forward rate": ["FORWARD RATE (f) — next year's 1-year rate, implied by today's curve: (1+s₂)² = (1+s₁)(1+f)", "The rate that makes the 1-year-then-roll road tie with the 2-year road."],
+    "compounding": ["COMPOUNDING — FV = PV(1+r)^n: growth multiplies, never adds (L1's machine)", "Each year multiplies the pile by (1+r); two years at 7% is ×1.07², not +14%."]
+  },
+  "scenarios": {},
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: you hold a paper promising fixed payments at the old **7%** rate. This week banks start offering **8%** on identical new paper. If you tried to sell your old paper today, it fetches —",
+      "opts": ["Less than before — who wants 7% paper in an 8% world?", "More than before — it's still paying solid interest"],
+      "ans": 0,
+      "expl": "Nobody pays full price for a 7% promise when 8% is on the shelf — your paper must sell at a discount until its buyer effectively earns 8% too. Rates up, old prices down: that seesaw is the heart of this lesson, and by the end you'll price the swing to two decimals."
+    },
+    {
+      "t": "story",
+      "title": "A unit for tiny steps",
+      "text": "Interest rates move in steps far smaller than a percent — and \"the rate rose half a percent\" is dangerously ambiguous: from 6% to 6.5%, or from 6% to 6.03%? The market's fix is a dedicated unit: the [[basis point]], one-hundredth of one percent. 1 bp = 0.01%; 100 bp = 1%.\n\nA bp move is always an ABSOLUTE step on the rate: 6.25% plus 15 bp is 6.40%, no ambiguity left. Central banks hike \"25 bp\"; bond desks mourn \"a 10 bp rise\".\n\nA four-mark definition question hangs on the unit itself — and every hard question in this lesson speaks it. Make it reflexive first; then we find out what a 10 bp rise does to a bond you already own."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Rate desk warm-up, starting from 6.00%. **Fill the two missing cells.**",
+      "cols": ["move", "in percent", "new rate from 6.00%"],
+      "rows": [
+        ["25 bp", "0.25%", "6.25%"],
+        ["10 bp", { "ans": 0.1 }, "6.10%"],
+        ["200 bp", "2.00%", { "ans": 8 }]
+      ],
+      "expl": "Divide bp by 100 to get percent: 10 bp = 0.10%, and 200 bp = 2.00% lifts 6.00% to 8.00%. The step is always ABSOLUTE — added straight onto the rate, never a relative 10% of it."
+    },
+    {
+      "t": "compare",
+      "q": "Two headlines about the same deposit rate:",
+      "a": "\"raised by 30 basis points\"",
+      "b": "\"raised by 0.25 percentage points\"",
+      "ans": ">",
+      "expl": "30 bp = 0.30%, which beats 0.25 percentage points. Basis points and percentage points inter-convert at 100:1 — fluency in that flip is a free exam mark and the reading key for every bond stem ahead."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q272"],
+      "q": "A [[basis point]] is equal to",
+      "opts": ["One percent", "One-tenth of one percent", "One-hundredth of one percent", "One-half of one percent"],
+      "ans": 2,
+      "expl": "1 bp = **one-hundredth of one percent** = 0.01%, so 100 bp make 1%. 'One percent' is 100 bp, 'one-tenth' is 10 bp, 'one-half' is 50 bp — each option is just a different bp count. The unit exists because 'rose half a percent' is ambiguous; a bp quote is always an absolute step."
+    },
+    {
+      "t": "story",
+      "title": "The seesaw and the lever",
+      "text": "You already voted on the guess: a promise written at old rates loses shine when rates rise. Precisely: a [[zero-coupon bond]] pays one fixed lump F after n years, so its price is L9's discounting, P = F ÷ (1 + y)^n, where y is the going [[yield]]. Rates rise → the divisor grows → the price FALLS. Price and yield sit on a seesaw; direction is a law, not a guess.\n\nMagnitude has a lever: every extra year is one more (1+y) in the divisor, so the swing scales with maturity. That sensitivity is [[duration]] — for a zero it simply equals n. Rough rule: % fall ≈ maturity × rate rise, with the exact answer landing slightly gentler.\n\nTwo papers grade this seesaw — and direction alone kills half of each option list."
+    },
+    {
+      "t": "worked",
+      "h": "One seesaw, priced",
+      "intro": "Fresh bond: a 15-year [[zero-coupon bond]] paying ₹1,000, yields at **6%**. Overnight the market rate climbs **40 bp** to 6.4%.",
+      "steps": [
+        {
+          "prompt": "Direction first — the bond's price now —",
+          "opts": ["falls — the same ₹1,000 gets divided by a bigger (1.064)¹⁵", "rises — higher rates mean the bond earns more"],
+          "ans": 0,
+          "reveal": "The promise is FIXED; only the divisor moved. Rates up ⇒ old prices down, every single time — that instantly kills every 'increases' option."
+        },
+        {
+          "prompt": "Quick size via the lever: ≈ −maturity × rate rise = −15 × 0.40% = —",
+          "opts": ["≈ −6%", "≈ −0.4% — maturity doesn't matter"],
+          "ans": 0,
+          "reveal": "Fifteen years of divisor each feel the 40 bp: the swing scales with maturity. That lever estimate is [[duration]] doing its job."
+        },
+        {
+          "prompt": "Exact, via the ratio of growth factors: (1.060/1.064)¹⁵ ≈ 0.9451, so the change is —",
+          "opts": ["−5.49% — slightly gentler than the straight-line −6%", "−15% — one percent per year"],
+          "ans": 0,
+          "reveal": "New price ÷ old price = (old factor ÷ new factor)^n — no bond prices needed. The exact fall always lands a bit gentler than the lever estimate; the curve cushions."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Fresh 10-year paper's market rate jumps **40 bp**. Your OLD 10-year zero — tap the true claim.",
+      "a": { "txt": "📉 it lost roughly 4% of its value", "ok": true },
+      "b": { "txt": "📈 it GAINED — bonds pay more when rates rise", "ok": false },
+      "expl": "Old bonds never gain from a rate RISE — their payments are fixed, so only the divisor grows. Size: ≈ −10 × 0.40% = −4%, the lever rule again. New bonds are issued at the better rate; old ones reprice downward to compete."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q64"],
+      "q": "Consider a 20-year zero-coupon bond that promises to pay **1000** units after 20 years. The annualized interest rate is **2.5%**. Due to geopolitical tensions, the prevailing interest rate increases by **10 basis points** to 2.6%. What would be the change in the value of the bond?",
+      "opts": ["increases by 1.93%", "decreases by 1.93%", "increases by 1.20%", "decreases by 1.20%"],
+      "ans": 1,
+      "hints": ["direction first: rates rose — which two options die instantly?", "lever: ≈ −20 × 0.10%, then the exact ratio (1.025/1.026)²⁰"],
+      "expl": "Rates up ⇒ the zero falls — both 'increases' cards die before any arithmetic. Exact: (1.025/1.026)²⁰ = 0.9807 → **decreases by 1.93%**, and the lever check −20 × 0.10% = −2% brackets it from above (the exact fall lands gentler, as always). The 1.20% magnitude is a much shorter lever (about 12 years' worth) — not this bond.",
+      "why": {
+        "q": "Quick why-check — a rate RISE cuts the old bond's price because:",
+        "opts": ["the fixed 1000 is divided by a bigger (1+y)²⁰, and old paper must discount to compete with better new paper", "the bond's own interest payments shrink when rates rise"],
+        "ans": 0,
+        "txt": "exactly — the promise never changes, only the divisor; a zero has no payments to shrink at all."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q19"],
+      "q": "Consider a 10-year zero-coupon bond that promises to pay **1000** units after 10 years. The annualized interest rate is **5%**. Due to rising uncertainty, the prevailing interest rate increases by **20 basis points** to 5.2%. What would be the impact on the value of the bond?",
+      "opts": ["Increases by 2.88%", "Decreases by 2.88%", "Increases by 1.88%", "Decreases by 1.88%"],
+      "ans": 3,
+      "hints": ["same seesaw: rises are dead on arrival", "1.05¹⁰ = 1.6289, 1.052¹⁰ = 1.6602 — price 613.91 → 602.34"],
+      "expl": "Direction kills both rises; exact: 613.91 → 602.34 = **decreases by 1.88%**, with the lever check −10 × 0.20% = −2% just above it (the exact fall lands gentler, as always). The −2.88% would need roughly a 30 bp step on this lever — a misread rate move. Same recipe as the 20-year twin: half the lever, double the step."
+    },
+    {
+      "t": "story",
+      "title": "A curve made of maturities",
+      "text": "Now stop watching one bond and line up MANY: same borrower, different maturities, one dot each — [[yield]] against years to maturity. Joining the dots draws the [[yield curve]], the term structure of interest rates. Read the axes with care: TIME sits underneath, never default risk — plot rates against riskiness and you have drawn the credit-spread curve, a different chart that the 2026 paper uses as bait.\n\nThe shape talks. Upward — short rates below long — is NORMAL: lenders demand extra to lock money away longer. An [[inverted yield curve]] — shorts above longs — says the market expects rate CUTS: the classic recession warning.\n\nFour sittings pay four marks each for reading the slope and pairing shape to signal without flipping either."
+    },
+    {
+      "t": "classify",
+      "hint": "Same borrower, rates by maturity. **Sort each observation by curve shape.**",
+      "buckets": ["normal (upward)", "inverted", "flat"],
+      "mode": "tap",
+      "items": [
+        { "txt": "📈 1-year 3.2% · 10-year 6.1%", "k": 0 },
+        { "txt": "📉 1-year 7.8% · 10-year 5.9%", "k": 1 },
+        { "txt": "➡️ every maturity near 6.4%", "k": 2 },
+        { "txt": "🚨 the shape that historically precedes recessions", "k": 1 },
+        { "txt": "😌 the everyday shape — locking money longer costs the borrower extra", "k": 0 }
+      ],
+      "expl": "Short below long = upward = normal; short ABOVE long = inverted — and inversion, not the everyday upward slope, is the recession flag. Flat means maturity is barely being priced. Keep shape and signal glued: upward↔normal, inverted↔recession."
+    },
+    {
+      "t": "chunks",
+      "hint": "'The yield curve plots interest rates against default risk.' One phrase makes it false. **Tap the imposter phrase.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "The yield curve", "ok": false },
+        { "txt": "plots interest rates", "ok": false },
+        { "txt": "against", "ok": false },
+        { "txt": "default risk", "ok": true }
+      ],
+      "expl": "Swap in 'time to maturity' and the sentence becomes the textbook definition — the curve is drawn for SAME-credit bonds precisely so risk stays constant. Rates-versus-default-risk is the credit-spread curve, a different object. The 2026 paper prints both sentences as near-twin options; they cannot both be true."
+    },
+    {
+      "t": "contrast",
+      "hint": "Shape and signal. **Tap the TRUE pairing.**",
+      "a": { "txt": "🔻 inverted curve ↔ recession warning", "ok": true },
+      "b": { "txt": "🔺 upward curve ↔ recession warning", "ok": false },
+      "expl": "Upward is the healthy, normal shape — a term premium, nothing sinister. The warning is the INVERSION: shorts above longs because markets price future rate cuts. The papers plant the flipped pairing as a live option under an upward-slope question — untangle it now, cash it twice below."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q273"],
+      "q": "What is the term for a graphical representation of the relationship between interest rates and the maturities of debt securities?",
+      "opts": ["GDP growth", "Maturity chart", "Yield curve", "Inflationary expectations"],
+      "ans": 2,
+      "expl": "Rate against maturity for same-credit debt is the **[[yield curve]]** — the term structure, drawn. 'Maturity chart' is a plausible-sounding non-term, and GDP growth and inflation expectations are forces AROUND the curve, not the graph itself."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q54"],
+      "q": "An upward sloping [[yield curve]] shows:",
+      "opts": [
+        "Short-term rates are higher than long-term rates.",
+        "Short-term rates are lower than long-term rates.",
+        "Maturity is irrelevant.",
+        "It is one of the indications of upcoming recession."
+      ],
+      "ans": 1,
+      "expl": "Upward means the curve RISES toward longer maturities, so **short rates sit below long rates** — the definition read straight off the axes. Short-above-long is the inverted curve, and 'maturity is irrelevant' describes a flat one. The recession card is the flipped pairing you just untangled — that flag belongs to the inversion."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q128"],
+      "q": "What type of yield curve is often associated with an impending recession?",
+      "opts": ["Upward sloping yield curve", "Inverted yield curve", "Humped yield curve", "Flat yield curve"],
+      "ans": 1,
+      "expl": "The **[[inverted yield curve]]** — shorts above longs, the market pricing future rate cuts — is the textbook recession flag. Upward is the healthy norm, flat is a transition, and humped is the in-between oddity, not the named predictor."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q8"],
+      "q": "Which of the following statements regarding the Yield Curve is FALSE?",
+      "opts": [
+        "An inverted yield curve is often considered a predictor of recession.",
+        "A normal yield curve is upward sloping.",
+        "The yield curve plots the relationship between interest rates and default risk.",
+        "The yield curve plots the relationship between interest rates and time to maturity."
+      ],
+      "ans": 2,
+      "expl": "The two near-twin sentences differ only in the last phrase and can't both be true — that corners the FALSE one between them. The curve's other axis is **time to maturity**, so the **default-risk** version is the imposter (that's the credit-spread curve, the phrase you tapped earlier). The inversion-flag and normal-upward statements are the two facts you've already banked."
+    },
+    {
+      "t": "story",
+      "title": "Tomorrow's rate, hiding in the curve",
+      "graph": {
+        "nodes": [
+          { "id": "S", "x": 0, "y": 2, "h": "₹1 today" },
+          { "id": "B", "x": 2, "y": 1, "h": "year 1 at s₁" },
+          { "id": "E", "x": 4, "y": 2, "h": "must tie" },
+          { "id": "A", "x": 2, "y": 3, "h": "2 years at s₂" }
+        ],
+        "edges": ["S>B", "B>E", "S>A", "A>E"],
+        "goal": "E"
+      },
+      "text": "One last trick: today's curve quietly quotes NEXT year's rate. Two roads run from today to two years out (drawn above). Road A holds the 2-year bond at the [[spot rate]] s₂. Road B holds the 1-year at s₁, then rolls into next year's 1-year rate — the [[forward rate]] f.\n\nIf one road ended richer, everyone would crowd onto it until prices moved. So the ends must tie: (1+s₂)² = (1+s₁)(1+f), pure [[compounding]] — factors multiply, never add.\n\nIntuition for free: the 2-year rate is roughly the AVERAGE of this year and next. On a rising curve, next year's rate must sit ABOVE that average to pull it up — a sanity rule that kills options before you compute anything."
+    },
+    {
+      "t": "build",
+      "hint": "Unlock the hidden rate. **Build the forward-rate formula.**",
+      "pre": "1 + f =",
+      "slots": 2,
+      "sep": "\\; \\div \\;",
+      "bank": ["(1+s_2)^2", "(1+s_1)", "(1+s_2)", "(1+s_1)^2"],
+      "ans": ["(1+s_2)^2", "(1+s_1)"],
+      "render": "math",
+      "expl": "Rearrange the tie: 1 + f = (1+s₂)² ÷ (1+s₁) — the two-year pile divided by year one's growth. Using un-squared (1+s₂) forgets that the 2-year rate compounds twice; squaring s₁ grows the wrong road. Factors divide; rates never simply subtract."
+    },
+    {
+      "t": "worked",
+      "h": "Roll the roads",
+      "intro": "Fresh curve: 1-year money at **6%**, 2-year money at **7%**. What does year 2 secretly pay?",
+      "steps": [
+        {
+          "prompt": "Road A, two years at 7%: ₹1 grows to —",
+          "opts": ["1.07² = 1.1449", "1.14 — just add 7% twice"],
+          "ans": 0,
+          "reveal": "[[compounding]] multiplies: ×1.07, twice. Adding percentages is the planted simple-interest reflex from L1 — it undershoots every time."
+        },
+        {
+          "prompt": "Road B must tie: 1.06 × (1+f) = 1.1449, so f = —",
+          "opts": ["1.1449 ÷ 1.06 − 1 = 8.01%", "7% — the same as the 2-year rate"],
+          "ans": 0,
+          "reveal": "Divide the factors: 1.0801 → f ≈ 8.01%. The 2-year rate is an AVERAGE over both years, not year 2's own rate."
+        },
+        {
+          "prompt": "Sanity: the curve rose 6% → 7%, and f landed —",
+          "opts": ["ABOVE 7% — year 2 must pull the average up", "between 6% and 7%"],
+          "ans": 0,
+          "reveal": "A rising curve always hides a forward ABOVE the long spot. Any option at or below the 2-year rate is arithmetically impossible — cross those out before computing."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q65"],
+      "q": "On the Indian yield curve, the annualized rate on a 1-year bond (expiring September 2026) is **4%** and the annualized rate on a 2-year bond (expiring September 2027) is **4.5%**. What would be the 1-year interest rate from September 2026 to September 2027?",
+      "opts": ["4.28%", "4.50%", "4.72%", "5.00%"],
+      "ans": 3,
+      "hints": ["rising curve ⇒ the forward sits ABOVE 4.5% — cross out what can't be", "(1.045)² ÷ 1.04, then subtract 1"],
+      "expl": "The sanity rule strikes first: on a rising curve the [[forward rate]] must sit ABOVE the 4.5% average, killing 4.28% and the spot-echo 4.50% on sight. Between the survivors, compute: (1.045)² = 1.092025, ÷ 1.04 = 1.05002 → **5.00%**. Intuition check: to average 4.5% over two years when year 1 pays only 4%, year 2 must pay about 5%."
+    }
+  ]
+}

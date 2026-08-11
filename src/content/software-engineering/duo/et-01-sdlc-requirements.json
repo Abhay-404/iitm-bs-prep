@@ -1,0 +1,347 @@
+{
+  "id": "se-et-sdlc-requirements",
+  "title": "Before the first line of code",
+  "sub": "SDLC phases · prototypes · FR vs NFR · elicitation",
+  "marks": "55 marks · asked in all 5 papers",
+  "glyph": "📋",
+  "appearances": 14,
+  "terms": ["SDLC", "throwaway prototype", "functional requirement", "non-functional requirement", "elicitation"],
+  "gloss": {
+    "SDLC": ["SDLC — Software Development Life Cycle", "The chain of phases software goes through: requirements → design → implementation → testing → maintenance."],
+    "maintenance": ["MAINTENANCE — all work on software after release", "Fixing, adapting or improving a product that is already live — patches included."],
+    "design phase": ["DESIGN PHASE — deciding structure before coding", "Where modules, interfaces and function signatures are agreed, so developers don't collide."],
+    "throwaway prototype": ["THROWAWAY PROTOTYPE — a limited working version built to be discarded", "A quick sketch or mock you show customers, argue over, learn from — then bin."],
+    "build-and-fix": ["BUILD-AND-FIX — code first, patch forever", "No spec, no design: write code and keep fixing until complaints stop. The artefact is kept, not discarded."],
+    "functional requirement": ["FUNCTIONAL REQUIREMENT — what the system does", "A behaviour you can invoke and test: search, update, export — even the order output appears in."],
+    "non-functional requirement": ["NON-FUNCTIONAL REQUIREMENT — how well it must do it", "A numeric quality bound on the system: 2-second loads, 1,000 users, 99.9% uptime."],
+    "incomplete": ["INCOMPLETE — needed information is missing", "The requirement is silent about a case a developer needs — nothing to interpret, just a hole."],
+    "ambiguous": ["AMBIGUOUS — present words, multiple readings", "The wording exists but can be understood more than one way — 'fast', 'user-friendly'."],
+    "inconsistent": ["INCONSISTENT — two statements contradict", "One line says 30 days, another says 90 — they cannot both hold."],
+    "client": ["CLIENT — anything that requests services from the system", "A human user or another program (even in-house) that calls on the system. Its builders don't count."],
+    "elicitation": ["ELICITATION — getting requirements out of people's heads", "The techniques for collecting requirements: watching work, asking questions, group sessions."],
+    "naturalistic observation": ["NATURALISTIC OBSERVATION — watch real work in its real setting", "The analyst shadows users doing their normal job; the watched work is the data, not the answers."],
+    "focus group": ["FOCUS GROUP — one moderated session, many stakeholders", "A joint discussion where differing views confront each other and conflicts surface live."],
+    "unstructured interview": ["UNSTRUCTURED INTERVIEW — no prepared question list", "Open-ended questions where each answer decides the next — for when you don't yet know what to ask."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Where software really dies",
+      "text": "Most software doesn't fail because someone typed bad code — it fails **at the start**, when nobody agreed what to build or how the pieces fit. The industry's answer is the [[SDLC]]: requirements → design → implementation → testing → maintenance, each phase existing to kill one specific kind of failure while it's still cheap.\n\nSkip design and developers break each other's function signatures; call post-release patching 'testing' and you've misread the whole timeline. This chapter follows a product from fuzzy idea to live patch, and almost every question asks the same thing: **which phase owns this mess?**",
+      "graph": {
+        "nodes": [
+          { "id": "Req", "x": 0, "y": 0 },
+          { "id": "Design", "x": 1.5, "y": 0 },
+          { "id": "Code", "x": 3, "y": 0 },
+          { "id": "Test", "x": 4.5, "y": 0 },
+          { "id": "Maintain", "x": 6, "y": 0 }
+        ],
+        "edges": ["Req>Design", "Design>Code", "Code>Test", "Test>Maintain"]
+      }
+    },
+    {
+      "t": "order",
+      "hint": "**Put the SDLC phases in order.**",
+      "items": [
+        "Gather and specify the requirements",
+        "Design the modules and their interfaces",
+        "Implement — write the code",
+        "Test the integrated system",
+        "Maintain the released product"
+      ],
+      "expl": "Each phase feeds the next: you can't design what nobody specified, and anything fixed after release is [[maintenance]] by definition — however much testing the fix involves."
+    },
+    {
+      "t": "classify",
+      "hint": "Each mess traces to one phase. **Sort by the phase responsible.**",
+      "buckets": ["design", "testing", "maintenance"],
+      "items": [
+        { "txt": "🧩 modules keep breaking because nobody agreed which function calls which", "k": 0 },
+        { "txt": "🔍 the team runs the assembled system against sample data before launch", "k": 1 },
+        { "txt": "🩹 after release, engineers reproduce a user-reported crash and ship a fix", "k": 2 },
+        { "txt": "📐 two developers pass different parameter types to the same function", "k": 0 },
+        { "txt": "📲 an update adds support for a new OS version, two years after launch", "k": 2 },
+        { "txt": "✅ testers check every payment path against the spec, pre-release", "k": 1 }
+      ],
+      "expl": "The 🩹 crash-fix feels like testing — engineers literally re-test — but the product is **live**, and everything after release is [[maintenance]]. Testing is the pre-release gate; maintenance is the post-release repair shop."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep-FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q19"],
+      "q": "A team of developers begins coding a complex online payment system without discussing a common structure. One developer modifies a function signature without informing others, breaking multiple components dependent on that function. Which phase was likely skipped or inadequately done?",
+      "opts": ["Requirement Gathering", "Testing", "Design", "Maintenance"],
+      "ans": 2,
+      "expl": "Function signatures are interface contracts, and contracts are frozen in the [[design phase]] — 'no common structure discussed' means design was skipped. Testing would only *detect* the breakage; the question asks where the fault was born. Nothing is post-release, so maintenance is out."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep-AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q17"],
+      "q": "A digital wallet app was released after rigorous testing. Users then report that transactions sometimes fail on specific browsers. The team investigates and releases a patch update to resolve this. Which phase of the software development process does this activity belong to?",
+      "opts": ["Design", "Testing", "Requirement Specification", "Maintenance"],
+      "ans": 3,
+      "expl": "The app is **released** — every repair after delivery is [[maintenance]] (corrective, here). 'Testing' is the planted trap: the team does test while fixing, but the phase is decided by when in the lifecycle the work happens, and this is a live product being repaired."
+    },
+    {
+      "t": "story",
+      "title": "The cheapest mistake ever made",
+      "text": "Phase one hides a trap: customers **cannot tell you what they want** — but show them something and they'll instantly tell you what's wrong with it.\n\nSo engineers build a [[throwaway prototype]]: a limited working version — a sketch, a clickable mock — whose entire purpose is to be shown, argued over, and discarded. It looks like waste; it's the cheapest failure-prevention device in the lifecycle, because changing a sketch costs minutes and changing shipped code costs months.\n\nWatch for one word in exam stems: **discarded**. A version built to be thrown away after teaching you something is the prototype model — never waterfall, never build-and-fix."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is a [[throwaway prototype]]. **Tap it.**",
+      "a": { "txt": "💾 v0.1 shipped to paying users, then patched in place for two years", "ok": false },
+      "b": { "txt": "📝 a three-screen clickable mock shown at Friday's customer demo, deleted the week after", "ok": true },
+      "expl": "The mock existed to be reacted to, then discarded — the prototype model's signature. Ship-and-patch-forever with no spec is [[build-and-fix]], and the exam plants it right next to prototype every time."
+    },
+    {
+      "t": "taps",
+      "hint": "A paper sketch of the new app is on the table. **Tap everything it can genuinely do for the team.**",
+      "items": [
+        { "txt": "🗣️ turn 'make it intuitive' into 'put the filter on the left'", "ok": true },
+        { "txt": "⚡ prove pages will load within 2 seconds", "ok": false },
+        { "txt": "🙋 pull out reactions the customer couldn't put into words", "ok": true },
+        { "txt": "✅ verify the final implementation before release", "ok": false },
+        { "txt": "💬 replace the need for user feedback", "ok": false }
+      ],
+      "expl": "A sketch has no code and no runtime, so it can promise nothing about speed — and it is deliberately not the final product, so it verifies nothing final. Its one job is conversation: vague words become concrete reactions. It **invites** feedback; it never replaces it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q12"],
+      "q": "A development team builds a simplified working version of a system with limited functionality to help customers understand what they actually need. This version is discarded later. Which model does this describe?",
+      "opts": ["Waterfall model", "Prototype model", "Spiral model", "Build-and-fix model"],
+      "ans": 1,
+      "expl": "Built to clarify needs, then **discarded** — the throwaway prototype's signature. Waterfall freezes requirements up front and discards nothing; spiral is risk-driven iteration; build-and-fix keeps its patched artefact as the product."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep-FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q16"],
+      "q": "During a design meeting, a product owner is unclear about a feature's purpose. The designer draws a simple sketch of a UI and explains how the user will interact with it. What benefit of prototyping does this illustrate?",
+      "opts": ["Ensures performance optimization", "Clarifies vague requirements", "Tests final implementation", "Avoids need for feedback"],
+      "ans": 1,
+      "expl": "'Unclear about the purpose' plus a sketch to react to = **clarifying vague requirements**. A sketch has no runtime, so no performance claims; it isn't the product, so it tests nothing final; and the scene IS a feedback conversation, not an escape from one."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep-AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q14"],
+      "q": "A startup jumps straight into coding a mobile app based on initial requirements, but later learns users are unhappy with the interface. Which of the following would have helped them avoid this?",
+      "opts": ["Conducting user interviews before starting development", "Writing detailed code documentation", "Creating and testing low-fidelity prototypes", "Hiring a UI developer before starting"],
+      "ans": 2,
+      "expl": "Users can't describe an interface they haven't seen — you must **show** them something cheap before coding. Interviews are the planted near-miss: asking elicits stated needs, but interface dissatisfaction only surfaces when users react to a visible artefact. Documentation and hiring change nothing about validation.",
+      "hints": ["The complaint is about the **interface** — asking or showing?"]
+    },
+    {
+      "t": "story",
+      "title": "Requirements a tester can check",
+      "text": "Whatever the sketches reveal must be written so a tester can later say pass or fail. Requirements split two ways: a [[functional requirement]] says **what the system does** — behaviour you can invoke, including what order output appears in; a [[non-functional requirement]] says **how well** — numeric bounds like 2 seconds, 1,000 users, 99.9% uptime.\n\nA written requirement can still be broken three ways: silent about a needed case ([[incomplete]]), readable two ways ([[ambiguous]]), or at war with another line ([[inconsistent]]).\n\nAnd even 'who is a [[client]]?' is a requirements question — anything that asks the system for services counts, human or machine."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is a [[non-functional requirement]]. **Tap it.**",
+      "a": { "txt": "🔎 the user shall be able to search bookings by date", "ok": false },
+      "b": { "txt": "⏱️ search results must appear within 2 seconds", "ok": true },
+      "expl": "'Search by date' is a behaviour you can invoke — a [[functional requirement]]. 'Within 2 seconds' is a numeric bound on how well it happens — non-functional (NFR for short). Spot a number with units (seconds, users, %) and you're in NFR territory."
+    },
+    {
+      "t": "classify",
+      "hint": "Same test each time: **behaviour you can invoke, or numeric quality bound?**",
+      "buckets": ["functional", "non-functional"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "🚉 departures must be listed in chronological order", "k": 0 },
+        { "txt": "⏱️ the checkout page must respond within 3 seconds", "k": 1 },
+        { "txt": "🔐 users shall be able to reset passwords by email", "k": 0 },
+        { "txt": "👥 the game must support 500 simultaneous players", "k": 1 },
+        { "txt": "🧾 sellers shall be able to export invoices as PDF", "k": 0 },
+        { "txt": "⏰ the service must stay available 99.5% of the time", "k": 1 }
+      ],
+      "expl": "'Listed in chronological order' feels like presentation polish, but it's a testable behaviour of the output — **functional**, and the papers plant it deliberately. Seconds, players, uptime %: a number with a unit is non-functional."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep-AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q15"],
+      "q": "A hospital management system lists three requirements. **1)** Doctors should be able to update patient records. **2)** The system must be available **99.9%** of the time. **3)** Patient data must be displayed in chronological order. What is the correct classification?",
+      "opts": [
+        "1 and 3 are functional requirements, 2 is a nonfunctional requirement",
+        "1 and 2 are functional requirements, 3 is a nonfunctional requirement",
+        "1 and 2 are nonfunctional requirements, 3 is a functional requirement",
+        "1 is a functional requirement, 2 and 3 are nonfunctional requirements"
+      ],
+      "ans": 0,
+      "expl": "Updating records (1) and chronological display (3) are behaviours — functional; 99.9% availability (2) is the textbook NFR. '1 functional, 2 and 3 nonfunctional' is the trap: display order is output behaviour, not a quality bound.",
+      "hints": ["Requirement 3: could a tester **check the output order**? Then it's behaviour."]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep-FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q17"],
+      "q": "An e-commerce platform lists three requirements. **1)** The user shall be able to filter products based on categories. **2)** The product details page must load within **2 seconds**. **3)** The system must support up to **1,000** concurrent users. Which option correctly classifies them?",
+      "opts": [
+        "1 and 3 is a functional, 2 is a nonfunctional requirement",
+        "1 and 2 are nonfunctional, 3 is a functional requirement",
+        "1 is a functional, 2 and 3 are nonfunctional requirements",
+        "1 and 2 are functional, 3 is a nonfunctional requirement"
+      ],
+      "ans": 2,
+      "expl": "Filtering (1) is an invocable feature; the 2-second load (2) and 1,000 concurrent users (3) are numeric bounds — performance and capacity NFRs. Nobody 'invokes concurrency': same recipe as the hospital system, different split."
+    },
+    {
+      "t": "contrast",
+      "hint": "One requirement is [[incomplete]]. **Tap it.**",
+      "a": { "txt": "📄 'reports should be generated quickly' — quickly is never defined", "ok": false },
+      "b": { "txt": "📄 'passengers can reschedule bookings' — nothing says whether past-departure bookings are included", "ok": true },
+      "expl": "'Quickly' is present but readable many ways — [[ambiguous]]. The reschedule rule is **silent** about a case a developer needs — incomplete. The split: missing information vs multiple readings of present information."
+    },
+    {
+      "t": "classify",
+      "hint": "Diagnose each broken requirement. **Missing info, multiple readings, or self-contradiction?**",
+      "buckets": ["incomplete", "ambiguous", "inconsistent"],
+      "items": [
+        { "txt": "🖥️ 'the UI should be user-friendly'", "k": 1 },
+        { "txt": "🔔 'notify the seller on order events' — the events are never listed", "k": 0 },
+        { "txt": "🗄️ page 3 says data is kept 30 days; page 9 says 90 days", "k": 2 },
+        { "txt": "🔎 'users can search products' — searchable fields never stated", "k": 0 },
+        { "txt": "⚡ 'login must be fast for admins'", "k": 1 }
+      ],
+      "expl": "Never-written details → incomplete; written words with two readings ('user-friendly', 'fast') → ambiguous; colliding statements (30 vs 90 days) → [[inconsistent]]. The exam's one genuine judgement call is incomplete-vs-ambiguous: 'does not specify' means silence, and silence is incompleteness."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q13"],
+      "q": "A seller requests the ability to **'track orders'**, but does not specify whether this includes shipped, returned, or in-transit orders. This requirement is best described as:",
+      "opts": ["Ambiguous", "Inconsistent", "Incomplete", "Invalid"],
+      "ans": 2,
+      "expl": "'Does not specify' = information **missing**, not present words read two ways — incomplete. Ambiguous is the deliberate near-miss (the official solution flags this pair as the one judgement call); nothing contradicts anything and order-tracking is in scope, so inconsistent and invalid fall away.",
+      "hints": ["Is the problem words you can misread, or **information that was never stated**?"]
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is a [[client]] of the wallet system. **Tap it.**",
+      "a": { "txt": "📊 an internal analytics service that queries the wallet for daily totals", "ok": true },
+      "b": { "txt": "🧪 the QA engineer who tests the wallet before each release", "ok": false },
+      "expl": "A client is anything that **asks the system for services** — even software, even in-house. The QA engineer works ON the system, not through it: builders and testers are producers, not consumers."
+    },
+    {
+      "t": "taps",
+      "hint": "A food-delivery system is being specified. **Tap every client of the system.**",
+      "items": [
+        { "txt": "🍔 a customer placing an order from the app", "ok": true },
+        { "txt": "🏪 a restaurant's stock service requesting menu sync", "ok": true },
+        { "txt": "💳 a payment gateway calling the order API", "ok": true },
+        { "txt": "⌨️ the programmer who wrote the checkout module", "ok": false },
+        { "txt": "🛠️ the engineer who deploys each release", "ok": false }
+      ],
+      "expl": "Humans, internal services and API-connected systems all request services — all clients. Developers and deployers build and run the system; they never consume its services. That developer option is exactly what the exam plants in its MSQ."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q26"],
+      "q": "During requirement analysis of a digital wallet system, the development team identifies multiple types of clients. Which of the following can validly be considered clients of the system? (Select all that apply)",
+      "opts": [
+        "End users performing transactions",
+        "Internal inventory management service",
+        "Payment gateway interacting via APIs",
+        "Developers who write the code"
+      ],
+      "ans": [0, 1, 2],
+      "expl": "Anyone or anything requesting services counts: humans, in-house services, API gateways. Developers build the system — producers, never clients. **Partial marking**: a missed correct or an extra wrong both cost, so run the requests-services test on each option."
+    },
+    {
+      "t": "story",
+      "title": "Getting it out of their heads",
+      "text": "Last problem: requirements live in people's heads, and [[elicitation]] is how you extract them. Pick the instrument by the **shape of the missing information**.\n\nUsers do the work but can't describe it? Watch them in their real workplace — [[naturalistic observation]]. Stakeholders disagree and must hear each other? One joint session — a [[focus group]] surfaces consensus and conflict live. Don't yet know what to ask? An [[unstructured interview]]: no prepared questions, each answer chooses the next.\n\nEvery paper plants 'Interviews' as the near-miss, so hold this line: in an interview the **conversation** is the data; in observation the **work** is."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each scene. Same test: **what is the data source — work, conversation, or clash?**",
+      "buckets": ["observation", "interview", "focus group"],
+      "items": [
+        { "txt": "🏭 an analyst spends a week on the packing floor noting how orders really move", "k": 0 },
+        { "txt": "👀 while shadowing nurses, the analyst asks why a value was re-entered", "k": 0 },
+        { "txt": "🗣️ the analyst books an hour with the warehouse manager and works through questions", "k": 1 },
+        { "txt": "🌊 no prepared list — each shop-owner answer decides the analyst's next question", "k": 1 },
+        { "txt": "🤝 sales, finance and support argue out the new dashboard in one moderated session", "k": 2 },
+        { "txt": "🗓️ two department heads discover in the same meeting that they want different report periods", "k": 2 }
+      ],
+      "expl": "The shadowing-with-questions scene is the exam's favourite trap: clarifying questions during observation do NOT make it an interview — the watched work is still the data source. And the no-prepared-list scene is still an interview (unstructured): one respondent, conversation as data."
+    },
+    {
+      "t": "chunks",
+      "hint": "An exam-style stem. **Tap the two phrases that give away focus group.**",
+      "multi": true,
+      "chunks": [
+        { "txt": "HR wants weekly reports, IT wants monthly —", "ok": false },
+        { "txt": "a clash you notice", "ok": false },
+        { "txt": "while running a joint session", "ok": true },
+        { "txt": "with multiple stakeholders", "ok": true }
+      ],
+      "expl": "'Joint session' + 'multiple stakeholders' — one facilitator, many voices, conflict surfacing live. When views must confront each other inside one meeting, only a group technique fits, and among elicitation techniques [[focus group]] is the group one."
+    },
+    {
+      "t": "contrast",
+      "hint": "You have no idea yet what clinic receptionists need. **Tap the interview format that fits.**",
+      "a": { "txt": "🗒️ arrive with a prepared skeleton of core topics, probe freely around it", "ok": false },
+      "b": { "txt": "🌊 arrive with no question list; let every answer choose the next question", "ok": true },
+      "expl": "'Unclear what to ask' means there is nothing to prepare — [[unstructured interview]]. Semi-structured is the exam's near-miss: it also allows follow-ups, but it presupposes a planned core the stem says you don't have."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q24"],
+      "q": "A startup developing a fitness center management platform studies daily gym operations to understand how staff manage memberships, schedule personal training sessions, and track equipment usage. The goal is to identify issues such as overlapping schedules, missed booking notifications, or difficulties updating member profiles. Identify the type of requirement collection technique used.",
+      "opts": ["Questionnaires", "Interviews", "Focus Groups", "Naturalistic Observations"],
+      "ans": 3,
+      "expl": "'Studies daily operations' = watching real work in its real setting — [[naturalistic observation]], the only technique that elicits by watching rather than asking. It surfaces problems staff have normalised and would never volunteer in an interview."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 3 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q42"],
+      "q": "A researcher is trying to understand how warehouse employees manage inventory updates in real time. They shadow employees, take notes, and ask clarifying questions while observing daily operations. Which technique is being applied here?",
+      "opts": ["Questionnaires", "Interviews", "Naturalistic Observations", "Focus Groups"],
+      "ans": 2,
+      "expl": "Shadowing real work in the real workplace is observation — and the clarifying questions don't change that, though 'Interviews' is planted for exactly this misread. In an interview the conversation is the data; here the questions stay subordinate to the watched work.",
+      "why": {
+        "q": "Why-check — still observation despite the questions, because:",
+        "opts": ["the watched work stays the primary data source", "any technique done in a warehouse counts as observation"],
+        "ans": 0,
+        "txt": "exactly — clarifying questions during shadowing stay subordinate to the work being watched."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep-AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q16"],
+      "q": "You're unclear about what features independent sellers want in a new portal. You ask open-ended questions and follow up based on their responses. Which type of interview format are you likely using?",
+      "opts": ["Structured Interview", "Semi-structured Interview", "Unstructured Interview", "Focus Group"],
+      "ans": 2,
+      "expl": "Two clues line up: unclear what sellers want (nothing to prepare) and follow-ups driven purely by responses — an [[unstructured interview]]. Semi-structured is the near-miss, but it presupposes a prepared core of questions the stem rules out."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep-FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q18"],
+      "q": "The mobile sales team wants daily sales summaries, while the furniture department prefers 30-day summaries. You identify this difference while conducting a joint session with multiple stakeholders. What requirement gathering technique is this?",
+      "opts": ["Questionnaire", "Focus Group", "Observation", "Structured Interview"],
+      "ans": 1,
+      "expl": "'Joint session' + 'multiple stakeholders' + a conflict surfacing live — the three [[focus group]] giveaways. Questionnaires and structured interviews reach people one at a time, so the clash could never surface inside one session."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q14"],
+      "q": "Different sales managers from various industries discuss their expectations from a seller portal. Some emphasize daily sales, while others prefer monthly summaries. Which technique best helps identify consensus and conflicts?",
+      "opts": ["Interviews", "Questionnaires", "Focus groups", "Documentation analysis"],
+      "ans": 2,
+      "expl": "Consensus and conflict only appear when stakeholders **hear and react to each other** — a moderated [[focus group]]. Interviews collect views in isolation; questionnaires never interact; documentation analysis reveals how things work today, not what these managers now expect."
+    }
+  ]
+}

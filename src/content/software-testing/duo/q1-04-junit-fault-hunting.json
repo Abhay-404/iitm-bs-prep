@@ -1,0 +1,325 @@
+{
+  "id": "st-q1-junit-fault-hunting",
+  "title": "Which test catches the bug?",
+  "sub": "JUnit basics · assert semantics · fault traces · RIP",
+  "marks": "6–10 marks/sitting · in all 5 papers",
+  "glyph": "🐞",
+  "appearances": 8,
+  "terms": ["JUnit", "@Test", "fixture", "assertion", "off-by-one", "RIP model"],
+  "gloss": {
+    "JUnit": ["JUNIT — the standard Java framework for automated testing", "A tool that runs your Java tests for you and reports pass/fail."],
+    "@Test": ["@Test — the JUnit annotation that marks a method as one test", "Put @Test above a method and JUnit runs it as one separate test."],
+    "fixture": ["FIXTURE — the setup state tests need, built by @Before/@BeforeEach", "The objects and arrays a test needs, rebuilt fresh before every test method."],
+    "assertion": ["ASSERTION — a checked claim like assertTrue(x); if it breaks, the test fails", "A line that says 'this must be true here' — if it isn't, the test fails."],
+    "test runner": ["TEST RUNNER — the JUnit engine that finds @Test methods and records pass/fail", "The part of JUnit that runs each test and keeps score."],
+    "unit testing": ["UNIT TESTING — testing one method or class in isolation", "Checking one small piece of code by itself."],
+    "integration testing": ["INTEGRATION TESTING — testing several classes/objects working together", "Checking that the pieces plug together correctly."],
+    "system testing": ["SYSTEM TESTING — testing the complete deployed system against user-level requirements", "Testing the whole finished app end to end, screens and all."],
+    "off-by-one": ["OFF-BY-ONE — a loop bound wrong by exactly one, so one element is skipped", "The loop stops one step too early and misses one item."],
+    "RIP model": ["RIP MODEL — Reachability, Infection, Propagation: the three conditions a test needs to expose a fault", "A test catches a bug only if the bad line runs, corrupts the state, AND the corruption reaches the output."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The robot examiner",
+      "text": "Checking code by hand — run it, type inputs, squint at the output — collapses the moment a project has fifty methods. [[JUnit]] is Java's answer: you write the tests as code, and a machine runs them all, every time, for free.\n\nThe grammar is small. Each test is one method marked [[@Test]]. Before every test, [[fixture]] methods (@Before / @BeforeEach) rebuild the setup fresh, so no test contaminates the next. Inside, an [[assertion]] like assertTrue(...) is the verdict line: if it holds, the [[test runner]] records a pass; if it breaks, a FAIL.\n\nOne boundary: JUnit can only call Java methods. That covers [[unit testing]] and [[integration testing]] — but it cannot drive the finished app's screens, so [[system testing]] is beyond it."
+    },
+    {
+      "t": "taps",
+      "hint": "Your team just adopted JUnit. **Tap every job it can actually do.**",
+      "items": [
+        { "txt": "🔬 check one method's return value with assertEquals", "ok": true },
+        { "txt": "🔗 test whether three classes work together correctly", "ok": true },
+        { "txt": "🖥️ click through the deployed app's login screen like a real user", "ok": false },
+        { "txt": "📋 verify the finished product against user-level requirements", "ok": false },
+        { "txt": "🔁 rebuild setup objects before every test with @Before", "ok": true }
+      ],
+      "expl": "JUnit calls **Java methods** and checks returned values — that is [[unit testing]], [[integration testing]], and built-in [[fixture]] support. Screens, deployments and user-level requirements belong to [[system testing]], which JUnit cannot touch. That boundary is a repeated exam statement."
+    },
+    {
+      "t": "classify",
+      "hint": "The papers recycle these exact sentences. **Sort each claim: true or false of JUnit?**",
+      "buckets": ["true of JUnit", "false of JUnit"],
+      "items": [
+        { "txt": "each test is embedded into one test method", "k": 0 },
+        { "txt": "JUnit does not support test fixtures", "k": 1 },
+        { "txt": "each test method checks an assertion and reports the result to the test runner", "k": 0 },
+        { "txt": "JUnit can be used for unit, integration as well as system testing", "k": 1 },
+        { "txt": "a failing assertion makes the runner record that test as failed", "k": 0 }
+      ],
+      "expl": "Fixtures ARE supported — @Before / @BeforeEach exist for nothing else — and every test lives in one [[@Test]] method. The overreach claim fails on one word: **system**. These sentences are recycled almost verbatim across three papers."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q194"],
+      "q": "Choose the correct option.\ni) In JUnit, each test is embedded into one test method.\nii) JUnit can be used for unit, integration as well as system testing.",
+      "opts": [
+        "Statement i) is correct and Statement ii) is incorrect.",
+        "Statement ii) is correct and Statement i) is incorrect.",
+        "Both statements are incorrect.",
+        "Both statements are correct."
+      ],
+      "ans": 0,
+      "hints": ["ii) lists three levels — is every one really within JUnit's reach?"],
+      "expl": "i) is JUnit's structural rule — one test, one [[@Test]] method. ii) overreaches: unit and integration yes, but **system testing** needs the deployed app, its GUI and real interfaces. 'Both are correct' is the bait for anyone who reads ii) as generous rather than wrong.",
+      "why": {
+        "q": "Why-check — ii) is wrong because:",
+        "opts": ["JUnit only calls Java methods — it cannot drive the deployed system", "JUnit is too slow for large systems"],
+        "ans": 0,
+        "txt": "right — the boundary is capability, not speed."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q5"],
+      "q": "Test automation with JUnit — choose the correct option.\ni) JUnit does not support test fixtures.\nii) In a test class, each test method checks an assertion and reports to the test runner whether the test failed or succeeded.",
+      "opts": [
+        "Statement i) is correct and Statement ii) is incorrect.",
+        "Statement ii) is correct and Statement i) is incorrect.",
+        "Both statements are incorrect.",
+        "Both statements are correct."
+      ],
+      "ans": 1,
+      "hints": ["What do @Before / @BeforeEach exist for?"],
+      "expl": "i) denies [[fixture]] support — but @Before / @BeforeEach exist precisely to build fixtures, so i) is false. ii) is the plain assert-and-report cycle, exactly how JUnit works. Same family as the last question, but the papers flip WHICH statement is the false one — judge each sentence, never the pattern."
+    },
+    {
+      "t": "story",
+      "title": "Reading the verdict line",
+      "text": "Exam questions quote a single [[assertion]] and ask: pass or fail? You must evaluate it exactly like the machine — inside-out, no instinct.\n\nStep one: reduce the condition to a plain true or false. In Java, % is the remainder, not division: 11 % 4 asks what is left over after taking out the 4s — the answer is 3, never 2.75.\n\nStep two: apply the rule. assertTrue passes when the condition is true. assertFalse passes when it is false — so assertFalse(false) PASSES, a double negative the papers love to plant. Condition first, verdict second."
+    },
+    {
+      "t": "worked",
+      "h": "Evaluate like the machine",
+      "intro": "Fresh one: `assertFalse(9 % 4 == 0)`. Work inside-out:",
+      "steps": [
+        {
+          "prompt": "9 % 4 = ?",
+          "opts": ["1", "2.25"],
+          "ans": 0,
+          "reveal": "% is remainder: 9 = 4 × 2 + 1, so 9 % 4 = 1. Reading % as division is the classic slip."
+        },
+        {
+          "prompt": "so the condition 1 == 0 is —",
+          "opts": ["false", "true"],
+          "ans": 0,
+          "reveal": "1 is not 0 — the condition collapses to plain false."
+        },
+        {
+          "prompt": "assertFalse(false) —",
+          "opts": ["passes", "fails"],
+          "ans": 0,
+          "reveal": "assertFalse wanted false and got false: satisfied, the test passes. Only assertFalse(true) fails."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Condition first, verdict second. **Sort each assertion: pass or fail?**",
+      "buckets": ["passes", "fails"],
+      "render": "code",
+      "items": [
+        { "txt": "assertTrue(8 % 2 == 0)", "k": 0 },
+        { "txt": "assertFalse(8 % 2 == 0)", "k": 1 },
+        { "txt": "assertTrue(7 % 2 == 0)", "k": 1 },
+        { "txt": "assertFalse(7 % 3 == 0)", "k": 0 },
+        { "txt": "assertFalse(10 % 5 == 0)", "k": 1 },
+        { "txt": "assertTrue(6 % 4 == 2)", "k": 0 }
+      ],
+      "expl": "Compute the remainder, collapse to true or false, then match: assertTrue wants true, assertFalse wants false. Two planted traps: assertFalse(7 % 3 == 0) **passes** because 7 % 3 = 1 makes the condition false, while 10 % 5 = 0 makes its condition true, so that assertFalse fails."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q4"],
+      "q": "Choose the correct option.\ni) In JUnit, each test is embedded into one test method.\nii) The assertion `assertFalse(5 % 2 == 0)` would fail.",
+      "opts": [
+        "Statement i) is correct and Statement ii) is incorrect.",
+        "Statement ii) is correct and Statement i) is incorrect.",
+        "Both statements are incorrect.",
+        "Both statements are correct."
+      ],
+      "ans": 0,
+      "hints": ["Evaluate 5 % 2 first — remainder, not division"],
+      "expl": "5 % 2 = 1, so 1 == 0 is false and assertFalse(false) **passes** — ii) is wrong. i) is the standing structural rule you have now seen twice. The two slips that flip people: reading 5 % 2 as 2.5, or treating assertFalse like assertTrue."
+    },
+    {
+      "t": "story",
+      "title": "The fault hunt",
+      "text": "Now the big-marks format, in every paper: a method with planted bugs, four @Test cases, and one ask — which tests UNCOVER the faults?\n\nUncover has a precise meaning: the test's [[assertion]] actually FAILS. So the recipe is fixed. Find the fault. Trace each test through the BUGGY code — never through the spec. Mark FAIL only where actual ≠ asserted.\n\nThe favourite plant is an [[off-by-one]] loop bound. A backward loop `for (i = length - 1; i > 0; i--)` looks fine, but when i reaches 0 the guard shuts it off — index 0 is never checked. And watch inner loops: `for (k = 2; k < v; k++)` never starts when v ≤ 2, so 0, 1, 2 and every negative sail through as 'prime'."
+    },
+    {
+      "t": "chunks",
+      "hint": "Spec: check **every element**. One piece of this loop breaks that — tap it.",
+      "pre": "for (",
+      "render": "code",
+      "multi": false,
+      "chunks": [
+        { "txt": "int i = a.length - 1;", "ok": false },
+        { "txt": " i > 0;", "ok": true },
+        { "txt": " i--)", "ok": false }
+      ],
+      "expl": "The loop visits i = length − 1 down to 1; then i becomes 0, the guard i > 0 turns false, and **index 0 is never checked**. Starting from the back is legal — the honest guard is i >= 0. Two papers plant exactly this guard."
+    },
+    {
+      "t": "chunks",
+      "hint": "Inner loop, v = −4. **Tap the piece that stops it from ever starting.**",
+      "pre": "for (",
+      "render": "code",
+      "multi": false,
+      "chunks": [
+        { "txt": "int k = 2;", "ok": false },
+        { "txt": " k < v;", "ok": true },
+        { "txt": " k++)", "ok": false }
+      ],
+      "expl": "At entry k = 2, and 2 < v is already false for any v ≤ 2 — including every negative — so the body never runs. If the code assumed 'prime until a divisor is found', no divisor is ever found: 0, 1, 2 and −40 all get declared prime. That silent wave-through is the second planted fault."
+    },
+    {
+      "t": "worked",
+      "h": "Trace the buggy hunt",
+      "intro": "Fresh code, same faults: allPrimes should return true iff every element is prime, but the outer loop is `for (i = a.length - 1; i > 0; i--)` with inner `for (k = 2; k < a[i]; k++)`. Trace {21, 5, -6} with assertFalse:",
+      "steps": [
+        {
+          "prompt": "i = 2, value −6: how many times does the inner loop run?",
+          "opts": ["zero", "four"],
+          "ans": 0,
+          "reveal": "Guard 2 < −6 is false at entry — no divisor is ever found, so −6 is treated as prime. Fault 2, silently."
+        },
+        {
+          "prompt": "i = 1, value 5: prime. What happens next?",
+          "opts": ["the loop stops", "it checks index 0"],
+          "ans": 0,
+          "reveal": "i drops to 0 and i > 0 fails — the composite 21 is never examined. Fault 1."
+        },
+        {
+          "prompt": "code returns true; the test said assertFalse. Verdict?",
+          "opts": ["FAIL — this test uncovers the faults", "pass"],
+          "ans": 0,
+          "reveal": "Actual true ≠ asserted false: the assertion throws and the runner logs a FAIL. That failing is exactly what 'uncover' means."
+        },
+        {
+          "prompt": "different test: {7, 11, 13}, assertTrue. Verdict?",
+          "opts": ["pass", "FAIL"],
+          "ans": 0,
+          "reveal": "The code skips the 7 — but 7 is prime anyway, so true comes out and the test passes. Fault executed, verdict untouched — hold that thought."
+        }
+      ]
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q32"],
+      "q": "Primes.allPrimes(int[] numbers) above should return true iff EVERY integer in the list is prime. The code base has faults. Identify the test case method(s) that will fail.",
+      "opts": ["testCase1()", "testCase2()", "testCase3()", "testCase4()"],
+      "ans": [2, 3],
+      "hints": ["Which index does i > 0 never reach? Find the composite sitting there.", "−4 fools the inner loop — but what did the spec expect anyway?"],
+      "expl": "testCase3 {6, 3, 5, 7, −4} trips both faults: −4 sails through the dead inner loop as 'prime' AND the composite **6** at index 0 is skipped, so true comes back against assertFalse — FAIL. testCase4 {6, 31, 29, 11, 47} hides its only composite, 6, at the same skipped slot: true again, FAIL again. testCase1 passes because the skipped 5 is prime anyway; testCase2's 12 is caught at i = 4, returning false as asserted. Partial marking: an extra tick costs as much as a missed one — trace all four."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 6 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q29"],
+      "q": "Primes.containsPrime(int[] numbers) above should return true if ANY integer in the array is prime, else false. There are faults in the code base. Based on the given unit tests, identify which test cases would uncover the faults.",
+      "opts": ["testcase1()", "testcase2()", "testcase3()", "testcase4()"],
+      "ans": [1, 3],
+      "hints": ["testcase2: where does its only prime sit?", "testcase4: run k = 2; k < −40 in your head"],
+      "expl": "testcase2 {23, 81, 68, 30, 55}: the only prime, **23**, sits at index 0 — skipped, so the code returns false and assertTrue FAILS. testcase4: at −40 the inner-loop guard 2 < −40 is false at entry, so no divisor is ever tried — −40 is declared 'prime', the code returns true and assertFalse FAILS. testcase1 and testcase3 pass — their skipped index-0 values (91, 15) are composite anyway, so nothing changes. Partial marking: check all four independently."
+    },
+    {
+      "t": "story",
+      "title": "Why a pass can lie",
+      "text": "Flip the loop and the same disease returns: `for (i = 0; i < length - 1; i++)` stops one early — now the LAST element is never examined. On a one-element array, length − 1 is 0 and the loop never starts at all.\n\nSo when does a test actually catch it? Testing theory names three conditions — the [[RIP model]]. Reachability: the faulty line runs. Infection: the program state goes wrong. Propagation: the wrongness survives into the output the [[assertion]] sees.\n\nIn every paper, some test reaches the fault yet passes — the skipped element was negative, composite, or summed to zero, so the verdict never changed. A pass is not proof of health; sometimes it is a fault with an alibi."
+    },
+    {
+      "t": "chunks",
+      "hint": "Spec: true if any number is **odd**. Two pieces are wrong — tap both.",
+      "pre": "// spec: return true if ANY element is odd",
+      "render": "code",
+      "multi": true,
+      "chunks": [
+        { "txt": "for (int i = 0; i < v.length - 1; i++) {", "ok": true },
+        { "txt": "  if (v[i] % 2 == 0) {", "ok": true },
+        { "txt": "    return true;", "ok": false },
+        { "txt": "return false;", "ok": false }
+      ],
+      "expl": "Two hits: i < v.length - 1 stops before the **last element** — the mirror of i > 0 — and % 2 == 0 tests EVEN where the spec said odd, a reversed predicate. The return lines are innocent. The papers plant exactly this pair together: one bound fault, one predicate fault."
+    },
+    {
+      "t": "worked",
+      "h": "The zero that hides the bug",
+      "intro": "Buggy addVectors: `result[i] = v1[i] + v2[i]` inside `for (i = 0; i < len - 1; i++)`, writing into a fresh `int[]` — and Java fills a new `int[]` with 0s. Trace {1, 2} + {3, 4}:",
+      "steps": [
+        {
+          "prompt": "which result slots actually get computed?",
+          "opts": ["only result[0]", "both slots"],
+          "ans": 0,
+          "reveal": "len − 1 = 1, so only i = 0 runs: result[0] = 1 + 3 = 4. result[1] keeps Java's default — actual = {4, 0}."
+        },
+        {
+          "prompt": "the test asserts {4, 6}. Verdict?",
+          "opts": ["FAIL — uncovers", "pass"],
+          "ans": 0,
+          "reveal": "Asserted {4, 6}, actual {4, 0} — assertArrayEquals throws. Detection worked because the true last sum, 6, differs from the default 0."
+        },
+        {
+          "prompt": "new test: {1, 2} + {3, -2}, asserts {4, 0}. Verdict?",
+          "opts": ["pass", "FAIL"],
+          "ans": 0,
+          "reveal": "True last sum 2 + (−2) = 0 — identical to the default already in the slot. The fault ran, yet the output matches: no propagation, no failure."
+        },
+        {
+          "prompt": "same guard on one-element vectors: loop iterations?",
+          "opts": ["0", "1"],
+          "ans": 0,
+          "reveal": "len − 1 = 0 and 0 < 0 is false — the loop never starts. Singleton arrays make this fault scream; the papers know it."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "A buggy sum of positives skips the **last element**. Sort each test.",
+      "buckets": ["assertion FAILS — uncovers", "passes — fault hidden"],
+      "items": [
+        { "txt": "{2, 3, 4} — asserts 9", "k": 0 },
+        { "txt": "{5, −1} — asserts 5", "k": 1 },
+        { "txt": "{−3, −6} — asserts 0", "k": 1 },
+        { "txt": "{0, 7} — asserts 7", "k": 0 },
+        { "txt": "{6, 0} — asserts 6", "k": 1 },
+        { "txt": "{9} — asserts 9", "k": 0 }
+      ],
+      "expl": "One check decides everything: is the skipped **last** element positive? {2, 3, 4} loses the 4, {0, 7} loses the 7, and {9} sums nothing at all — actual ≠ asserted, all FAIL. Last element −1 or 0 would never have been added, so the buggy answer coincides with the asserted one. That is reachability without propagation — the fault ran, the verdict never noticed."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q204"],
+      "q": "LinAlg.addVectors(vec1, vec2) above should add two equal-length vectors slot by slot. There are faults in it. Identify which of the test cases of TestVectorAddition would be able to uncover the faults.",
+      "opts": ["testCase1()", "testCase2()", "testCase3()", "testCase4()"],
+      "ans": [1, 3],
+      "hints": ["Only the LAST slot can be wrong — and it holds 0", "A test FAILS iff its true last sum ≠ 0"],
+      "expl": "The loop stops one early, so the last slot keeps Java's default **0** — a test FAILS iff its true last sum isn't 0. testCase2: 8 + (−5) = 3 ≠ 0, and testCase4: 1 + 1 = 2 ≠ 0 — both fail and uncover. testCase1 (50 − 50 = 0) and testCase3 (0 + 0 = 0) are masked: the correct answer IS 0, so nothing propagates. Partial marking: compute the last sum for all four."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q15"],
+      "q": "NumbersUtil.hasEven(int[] values) above should return true if ANY number in the array is even, but the implementation has faults; it is tested by the JUnit class TestNumbersUtil. Identify which of the test cases would be able to uncover the faults.",
+      "opts": ["testCase1()", "testCase2()", "testCase3()", "testCase4()"],
+      "ans": [2, 3],
+      "hints": ["The if-condition tests the OPPOSITE of the spec", "{4}: how many times does i < length − 1 let the loop run?"],
+      "expl": "Two faults: % 2 == 1 tests ODD, and the bound skips the last element. testCase3 {1, 3, 5, 7}: 1 is odd so the code returns true against assertFalse — FAIL; testCase4 {4}: length − 1 = 0, the loop never runs, false against assertTrue — FAIL. testCase1 and testCase2 pass by luck — an early odd value (3, then 9) returns true, which is what they asserted anyway. Partial marking — judge each of the four separately."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q15"],
+      "q": "MathUtils.sumPositiveNumbers(int[] arr) above should return the sum of all numbers greater than 0 (and 0 for a null/empty array), but it has a fault; it is tested by TestPositiveSum. Identify which of the test cases would be able to uncover the fault.",
+      "opts": ["testCase1()", "testCase2()", "testCase3()", "testCase4()"],
+      "ans": [0, 3],
+      "hints": ["Look only at the last element of each array", "Positive last element ⇒ the assert FAILS"],
+      "expl": "Detection iff the skipped LAST element is positive. testCase1 {2, 3, 4, 5} loses the 5: actual 9 ≠ asserted 14 — FAIL; testCase4 {−4, −2, 8, 10} loses the 10: actual 8 ≠ 18 — FAIL. testCase2 ends in −1 and testCase3 in 0 — neither would have been added, so the buggy sums match the assertions exactly. Same recipe as the sorting drill, new digits; partial marking applies."
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "me-q2-boss",
+  "title": "Boss run: the twelve marquee traps",
+  "sub": "one marquee-trap PYQ per lesson · the night-before gauntlet",
+  "marks": "16.5 marks of planted traps · 13 paper appearances",
+  "glyph": "🏆",
+  "appearances": 13,
+  "terms": [],
+  "gloss": {
+    "utility": ["UTILITY — U(x, y), a satisfaction score for a bundle of goods", "Bigger score = happier consumer; the goal is the highest-scoring bundle the money allows."],
+    "budget line": ["BUDGET LINE — Px·x + Py·y = I: every bundle that spends the income exactly", "Its slope size Px/Py is the market's swap rate between the two goods."],
+    "per-unit tax": ["PER-UNIT (SPECIFIC) TAX t — a fixed amount collected on every unit sold", "₹t per plate or pack, whatever the price is — the papers also call it an excise tax."],
+    "subsidy": ["SUBSIDY s — a per-unit payment from the government to producers", "A negative tax: every unit sold earns the seller the market price PLUS s."],
+    "producer surplus": ["PRODUCER SURPLUS (PS) — the area between the price line and the MC curve up to q*; equals TR − VC", "Every unit before q* costs less than P — PS stacks up all those gaps. Fixed cost is NOT subtracted."],
+    "TR": ["TR — TOTAL REVENUE = P × q", "Price times units sold."],
+    "VC": ["VC — VARIABLE COST: the output-dependent cost; the area UNDER the MC curve", "Integrate MC (reverse Quiz-1's derivative): 10 + 2q becomes 10q + q²."],
+    "deadweight loss": ["DEADWEIGHT LOSS (DWL) — total surplus that vanishes when trades die", "Surplus destroyed, not transferred: the triangle between the curves over the units no longer traded."],
+    "monopolist": ["MONOPOLIST — the ONLY seller in a market, facing the entire demand curve", "No rivals: buyers have nowhere else to go, so to sell more it must cut its own price."],
+    "payoff": ["PAYOFF — the number a player earns in a given cell", "Profit, utility, satisfaction — the score each player is trying to maximise."],
+    "default premium": ["DEFAULT PREMIUM — promised rate minus the required expected return", "Extra contractual interest that pays for the chance of collecting less than the promise."]
+  },
+  "scenarios": {
+    "NM": "**Narendra** (2024-May calls him Mohan) buys food **x** and clothing **y**. His [[utility]] is **U(x, y) = xy + 10x**. Income **I = \\$10**; prices **Px = \\$1**, **Py = \\$2**, so the [[budget line]] is **x + 2y = 10**. (Data restated from the paper.)",
+    "ANITA": "Anita's [[utility]] from food F and clothing C is **U(F, C) = FC + F**. Food costs **\\$1** a unit, clothing **\\$2** a unit. Her income is **\\$22**.",
+    "MKT26": "The 2026-Jan market: demand **Qd = 10 − 0.5·Pd**, supply **Qs = −2 + Ps** when **Ps ≥ 2** (zero below — sellers quit under \\$2). Qd, Qs in **millions**; prices in \\$. The government scraps its \\$3 subsidy and instead levies an excise [[per-unit tax]] of **\\$6 per unit on producers**.",
+    "CIG2": "**Cigarettes, 2025-May:** demand **P = 10 − Q**, supply **P = Q − 4**, Q in **thousands** of units, P in ₹ per unit. The government acts weird: it removes its **₹2** tax and instead pays producers a [[subsidy]] of **₹2 per unit**.",
+    "MKT": "The 2024 exam market (both sittings): demand **Qd = 10 − 0.5P**; supply **Qs = −2 + P** for **P ≥ 2** (sellers supply nothing below \\$2). 2024-Jan imposes a **price ceiling of \\$6**; 2024-May imposes a **price floor of \\$12**. Rationing is efficient: highest-value buyers and lowest-cost sellers trade first.",
+    "CF1": "A competitive firm's marginal cost of producing output q is **MC(q) = 3 + 2q**. The market price of the firm's product is **₹9**. (2025-Jan and 2026-Jan board; data restated from the paper.)",
+    "MONO53": "The 2025-May monopoly run: a [[monopolist]] produces at constant average and marginal cost **AC = MC = \\$5** and faces market demand **Q = 53 − P**.",
+    "TMB": "The exam's recurring matrix. Player 1 picks the row (**T, M or B**), Player 2 picks the column (**L or R**); only **Player 1's** [[payoff]]s are shown:\n`T:  L→1   R→0`\n`M:  L→2   R→0`\n`B:  L→2   R→1`",
+    "PHARMA": "A pharma company's drug project costs **500 thousand** units, financed with a **400 thousand** loan + the rest as equity. **70%** chance of success: payoff **900 thousand** next year; on failure (**30%**) only **100 thousand** is recovered. Cost of capital **10%** per year."
+  },
+  "slides": [
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-may-q103"],
+      "q": "Choose the incorrect statement",
+      "opts": [
+        "Quasi linear preferences are linear in one good and non-linear in other good",
+        "Marginal utility does not change for a monotonic transformation of the utility function",
+        "MRS does not change for a monotonic transformation of utility function",
+        "All of these"
+      ],
+      "ans": 1,
+      "expl": "One word — 'not' — turns the MU statement false: marginal utility DOES change under a monotonic transformation, so that claim is the incorrect one. The quasi-linear and MRS statements stay true, which also kills 'All of these'. 2024-Jan asked for the correct statement, 2024-May for the incorrect — read the ask before touching the options."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q229"],
+      "scenario": "NM",
+      "q": "What is true about the optimal bundle?",
+      "opts": [
+        "The optimal bundle lies in interior",
+        "The optimal bundle lies on Y-axis",
+        "Budget line is a tangent to the indifference curve at optimal bundle",
+        "None"
+      ],
+      "ans": 3,
+      "expl": "The optimum hasn't moved — it is still the corner (10, 0) — but this sitting's list swaps 'corner point' for 'lies on Y-axis', and (10, 0) sits on the **X**-axis. Interior and tangency stay false as before, so **None** is all that survives. Same stem, mutated options, different key: the block's final reading test."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q11"],
+      "scenario": "ANITA",
+      "q": "What is true about the optimal bundle of Anita?",
+      "opts": [
+        "The optimal bundle lies on X-axis",
+        "The optimal bundle lies on Y-axis",
+        "Budget line is a tangent to Anita’s indifference curve at optimal bundle",
+        "None"
+      ],
+      "ans": 2,
+      "expl": "Run the recipe: (C+1)/F = 1/2 plus the budget solves to a bundle with BOTH goods strictly positive — a genuine interior tangency, which is exactly what the tangency option states. The X-corner (22, 0) fails the swap test: MRS there = 1/22, far below 1/2, so she'd buy clothing; the Y-corner (0, 11) is worse — $MU_C = F = 0$ makes clothing worthless without food. Last sitting's corner key is wrong here: corner vs interior lives in the data."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q233"],
+      "q": "Choose the correct alternative:",
+      "opts": [
+        "The fraction of quantity tax paid by buyers rises as supply becomes less own-price elastic",
+        "The fraction of quantity tax paid by buyers rises as demand becomes more own-price elastic",
+        "Both the fraction of quantity tax paid by buyers rises as supply becomes less own-price elastic & the fraction of quantity tax paid by buyers rises as demand becomes more own-price elastic",
+        "None"
+      ],
+      "ans": 3,
+      "expl": "The supply limb runs its dial backwards — LESS elastic supply shrinks e_s, so the share FALLS (e_s 2 → 0.5 at |e_d| = 1 drops it 2/3 → 1/3) — and the demand limb is the symmetry error you already stepped around: more elastic demand also lowers the share. Both limbs false ⇒ **None**. 'Both' is bait for anyone pattern-matching the true versions without reading the directions."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q23"],
+      "scenario": "MKT26",
+      "q": "Price that buyers pay now will be PB = ______",
+      "ans": 12,
+      "unit": "\\$",
+      "expl": "From 18 = 1.5·Pd: **PB = 12**. The paper's planted trap is **14** = 8 + the whole \\$6 — sellers cannot pass everything forward, because buyers flee as the price climbs. Buyers still eat \\$4 of the \\$6: demand here is the steeper, less price-sensitive line, and the steep side pays more."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q66"],
+      "scenario": "CIG2",
+      "q": "Total cost to the government will be (in RUPEES) ______",
+      "ans": 16000,
+      "expl": "2 × 8 thousand = 16 thousand = **16,000 rupees** — the ask's bracket does the last multiply. A naked 16 loses the mark; 14,000 pays on the old quantity 7; 12,000 is the ₹2 TAX's revenue on 6 thousand."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Jan · 2 marks"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q249"],
+      "scenario": "MKT",
+      "q": "With the **\\$6 price ceiling**, what is the [[deadweight loss]]?",
+      "ans": 6,
+      "expl": "Ledger route: free total = 36 + 18 = 54; ceiling total = 40 + 8 = 48; DWL = **6**. Triangle check: from Q = 4 to Q* = 6, gap = 12 − 6 = 6 at Q = 4 → ½ × 2 × 6 = 6 ✓. Spanning the shortage (Q = 4 to 7) gives the bait 9. Exam-intel: this paper printed no official key — 6 is verified by three independent routes."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark", "2026-Jan · 1 mark"],
+      "qids": [
+        "managerial-economics-quiz-2-2025-jan-q226",
+        "managerial-economics-quiz-2-2026-jan-q26"
+      ],
+      "scenario": "CF1",
+      "q": "Producer surplus of the firm is",
+      "opts": ["7", "8", "9", "6"],
+      "ans": 2,
+      "expl": "Height 9 − 3 = 6 at q = 0, base q* = 3: ½ × 3 × 6 = **9** — or [[TR]] − [[VC]] = 27 − 18. The **6** option subtracts the fixed cost — that's profit's job, a different question; [[producer surplus]] keeps FC out. Multiplying the FINAL gap (9 − 9 = 0) by q is the other classic dead end — its 0 isn't even on the list."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q52"],
+      "scenario": "MONO53",
+      "q": "Calculate the profit-maximizing **price** (in \\$) for this monopolist.",
+      "ans": 29,
+      "unit": "\\$",
+      "expl": "Q* = 24 from MR = MC; the price is the DEMAND curve's height there: P* = 53 − 24 = **29**. Answering **5** reads the price off the MR curve — at Q* that is just MC again. **24** hands over the quantity instead of the price."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-may-q106"],
+      "q": "Consider the following two statements: I. Peak load pricing is a form of price discrimination. II. It makes consumers worse off. Choose the True statements:",
+      "opts": ["I", "II", "I and II both", "None of these"],
+      "ans": 0,
+      "expl": "Statement I is unchanged and true — discrimination by time; but II now claims consumers are WORSE off, which is false (off-peak prices fall, capacity is better used), so only **I** survives. A learner who memorised 'Both' from 2024-Jan walks straight into this. One negated word flips the key — read statement II letter by letter, every sitting."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q9"],
+      "scenario": "TMB",
+      "q": "B strictly dominates M",
+      "ans": false,
+      "expl": "B vs M: strict win at R (1 > 0) but a tie at L (2 = 2) — one tie and STRICT is dead: **False**. The very same pair passes the WEAK test (2025-Jan asked exactly that, keyed True): the adverb is the entire question. Read strict/weak before you read the matrix."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q22"],
+      "scenario": "PHARMA",
+      "q": "What would be the appropriate promised rate of return that the creditor of the loan would demand?",
+      "opts": ["28.33%", "35.27%", "46.43%", "58.57%"],
+      "ans": 2,
+      "expl": "440 expected (400 × 1.1) = 0.3(100) + 0.7D → D = 410/0.7 = 585.71 → promised **46.43%**. Forgetting the 100 recovery gives D = 440/0.7 = 628.57, a 57.1% promise — the neighbourhood of the planted 58.57%; 28.33% and 35.27% satisfy no pricing equation. Expected 10%, promised 46.43% — a 36.4-point [[default premium]] for a 30% failure chance."
+    }
+  ]
+}

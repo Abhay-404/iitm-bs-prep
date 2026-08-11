@@ -1,0 +1,289 @@
+{
+  "id": "cf-q2-mean-variance-preferences",
+  "title": "A score for every gamble",
+  "sub": "U = μ − Aσ² · derived vs given σ² · solve for A · w* · tangency",
+  "marks": "26 marks summed · asked in all 4 sittings",
+  "glyph": "⚖️",
+  "appearances": 8,
+  "terms": ["mean-variance utility", "risk aversion coefficient", "variance", "excess return", "indifference curve"],
+  "gloss": {
+    "expected return": ["EXPECTED RETURN (μ) — the probability-weighted average return", "Each outcome times its probability, summed: the centre of the gamble."],
+    "variance": ["VARIANCE (σ²) — the probability-weighted average SQUARED distance from μ", "The spread of outcomes. For a two-outcome gamble: σ² = p(1−p)(high − low)²."],
+    "standard deviation": ["STANDARD DEVIATION (σ) — the square root of the variance", "Same spread, in return units. Square it before it enters the utility score."],
+    "mean-variance utility": ["MEAN-VARIANCE UTILITY — U = μ − Aσ² (or μ − ½Aσ²): return minus a risk penalty", "One number per asset: the average return, minus a charge for every unit of variance."],
+    "risk aversion coefficient": ["RISK-AVERSION COEFFICIENT (A) — the investor's price per unit of variance", "Bigger A, bigger hatred of swings — safer assets start winning."],
+    "risk-free asset": ["RISK-FREE ASSET — pays a certain return, so σ² = 0", "No spread, no penalty: its utility score IS its return."],
+    "excess return": ["EXCESS RETURN — E(r) − r_f, the reward above the risk-free rate", "The only slice of return that pays you for bearing risk; the numerator of w*."],
+    "indifference curve": ["INDIFFERENCE CURVE — all choices giving the SAME utility score", "The 'equally happy' contour; its slope says how you trade one thing for another."],
+    "budget line": ["BUDGET LINE — all bundles that spend exactly the whole income", "The constraint; its slope is the price ratio."],
+    "MRS": ["MRS — MARGINAL RATE OF SUBSTITUTION: the slope of the indifference curve", "How much of one good the consumer gives up for a unit of the other, staying equally happy."],
+    "marginal utility": ["MARGINAL UTILITY (MU) — the extra utility from one more unit of a good", "At the optimum it's MU per RUPEE that equalises across goods — not raw MU."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: Fund G averages **14%** but swings wildly year to year; Fund H averages **12%**, steady as a clock. Your grandmother asks which one to buy. Is 'the higher average' the whole answer?",
+      "opts": ["Yes — the average return decides", "No — the swings matter too"],
+      "ans": 1,
+      "expl": "The average alone can't answer — a wild fund can hand her its worst year first. Investors trade average return against spread, and this chapter builds the SCORE that makes the trade exact: return minus a penalty for [[variance]]. Four sittings, 26 marks, one scoreboard."
+    },
+    {
+      "t": "story",
+      "title": "Compress the gamble to a score",
+      "text": "Fund G versus H needs a referee. Expected-utility theory is exact but clumsy — outcome-by-outcome curvature. Finance compresses it to one score per asset:\n\nU = μ − Aσ² — the [[expected return]] minus a penalty for [[variance]]. The [[risk aversion coefficient]] A is the investor's personal price per unit of variance: big A, big hatred of swings.\n\nTwo inputs. μ: the probability-weighted average. σ²: the spread — and for a two-outcome gamble there's a shortcut, σ² = p(1−p) × (high − low)². Score each asset, rank the scores. Negative scores are fine; only the ORDER matters.\n\nThe papers dress the same machine in three costumes: U = μ − 20σ², U = 2μ − 10σ², and U = μ − ½Aσ². Learn the machine, not the costume."
+    },
+    {
+      "t": "worked",
+      "h": "Meera's scoreboard",
+      "intro": "Meera scores assets with **U = μ − 40σ²**. Asset P pays **8%** or **16%** on a fair coin; asset Q pays **22%** or **6%**, also 50–50.",
+      "steps": [
+        {
+          "prompt": "μ_P = 0.5(0.08) + 0.5(0.16) = —",
+          "opts": ["0.12", "0.24"],
+          "ans": 0,
+          "reveal": "Probability-weighted average — the centre of the coin flip."
+        },
+        {
+          "prompt": "Two-outcome shortcut: σ²_P = 0.5 × 0.5 × (0.16 − 0.08)² = —",
+          "opts": ["0.0016", "0.04"],
+          "ans": 0,
+          "reveal": "p(1−p)(high − low)² = 0.25 × 0.0064 = 0.0016. Forgetting to square the gap gives 0.04."
+        },
+        {
+          "prompt": "U_P = 0.12 − 40 × 0.0016 = —",
+          "opts": ["0.056", "0.12"],
+          "ans": 0,
+          "reveal": "0.12 − 0.064 = 0.056. The variance penalty is real score, not decoration."
+        },
+        {
+          "prompt": "Q: μ = 0.14, σ² = 0.25 × (0.16)² = 0.0064, so U_Q = 0.14 − 0.256 = −0.116. Winner?",
+          "opts": ["P — despite the lower mean", "Q — 14% beats 12%"],
+          "ans": 0,
+          "reveal": "Q's fatter mean cannot pay its variance bill at A = 40. Rank the scores, never the means."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Meera again (U = μ − 40σ²), two new funds. **Fill both scores.**",
+      "cols": ["fund", "μ", "σ²", "U = μ − 40σ²"],
+      "rows": [
+        ["R", "0.10", "0.001", { "ans": 0.06 }],
+        ["S", "0.18", "0.004", { "ans": 0.02 }]
+      ],
+      "expl": "R wins: 0.06 > 0.02. S's extra 0.08 of mean costs 0.003 of extra variance, and at 40 per unit that is a 0.12 penalty against a 0.08 gain. The scoreboard settles what means alone cannot."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two assets, ANY investor scoring U = μ − Aσ² with A > 0. **Tap the asset every one of them prefers.**",
+      "a": { "txt": "μ = 0.16, σ² = 0.002", "ok": true },
+      "b": { "txt": "μ = 0.11, σ² = 0.006", "ok": false },
+      "expl": "Higher mean AND lower variance: the first asset wins at every positive A — no coefficient can rescue the other. When one asset dominates on both inputs, the utility function is a formality. The 2024-Sep opener has exactly this shape."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q224"],
+      "q": "Robert has mean-variance preferences U = μ − 20σ², where μ is the expected rate of return and σ the standard deviation. Asset A pays **10%** with probability **0.25** and **20%** with probability **0.75**; asset B pays **25%** with probability **0.50** and **5%** with probability **0.50**. Which asset would Robert prefer?",
+      "opts": ["Asset A", "Asset B", "Robert is indifferent between the two assets", "Information is not sufficient."],
+      "ans": 0,
+      "hints": ["Derive each σ² with p(1−p)(high − low)², then score"],
+      "expl": "μ_A = 0.175, σ²_A = 0.25 × 0.75 × (0.10)² = 0.001875 → U_A = 0.175 − 0.0375 = 0.1375; μ_B = 0.15, σ²_B = 0.25 × (0.20)² = 0.01 → U_B = 0.15 − 0.20 = −0.05: **Asset A**. A even dominates — higher mean AND lower variance — so no coefficient could flip it. 'Information is not sufficient' is bait: probabilities, payoffs and the utility function are all supplied."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q248"],
+      "q": "Sarah has mean-variance preferences U = 2μ − 10σ², where μ is the expected rate of return and σ the standard deviation. Asset A pays **12%** with probability **0.40** and **18%** with probability **0.60**; asset B pays **28%** with probability **0.50** and **8%** with probability **0.50**. Sarah must invest in asset A only or asset B only. Which would she prefer?",
+      "opts": ["Asset A", "Asset B", "Sarah is indifferent between the two assets", "Information is not sufficient."],
+      "ans": 0,
+      "hints": ["B's mean is higher — so the whole fight is in the σ² penalty"],
+      "expl": "Percent units: μ_A = 15.6, σ²_A = 0.4 × 0.6 × 6² = 8.64 → U_A = 31.2 − 86.4 = −55.2; μ_B = 18, σ²_B = 0.25 × 20² = 100 → U_B = 36 − 1000 = −964: **Asset A**. B's higher mean is the bait — its variance is nearly 12× A's, and −10σ² buries it. Both scores negative changes nothing; ranking is unit-independent and order is all that counts."
+    },
+    {
+      "t": "story",
+      "title": "Read what the stem hands you",
+      "text": "Before any algebra, check what the stem HANDS you for risk. Sometimes it gives probabilities and payoffs — you derive σ² with the shortcut. Sometimes σ² is printed, ready to use. Sometimes only σ is printed — square it before it touches the score.\n\nThis is not pedantry. One sitting made students derive an asset's variance from its coin-flip payoffs; a later sitting re-used the SAME expected returns under the SAME utility function but printed its own risk numbers — and the winning asset flipped. Identical μ's, opposite verdict, all in the fine print.\n\nSo: use exactly what is printed. Derive only when probabilities are all you have. And never square an already-squared σ²."
+    },
+    {
+      "t": "classify",
+      "hint": "Three habits, one first question: **what does the stem hand you for risk?**",
+      "buckets": ["σ² printed — use it", "probabilities — derive σ²", "σ printed — square it first"],
+      "items": [
+        { "txt": "asset returns 10% or 20%, with probabilities 0.25 / 0.75", "k": 1 },
+        { "txt": "asset has μ = 0.09 and σ² = 0.003", "k": 0 },
+        { "txt": "risky fund: E(r) = 11%, σ = 9%", "k": 2 },
+        { "txt": "a coin decides: 24% on heads, 4% on tails", "k": 1 },
+        { "txt": "fund factsheet reports σ² = 0.05 directly", "k": 0 },
+        { "txt": "returns 7% or 19%, each equally likely", "k": 1 }
+      ],
+      "expl": "One glance sorts every stem: σ² ready → plug in; only probabilities → σ² = p(1−p)(high − low)²; only σ → square it before it enters U. The papers rotate all three costumes over the same μ's — the risk line is where the verdict lives."
+    },
+    {
+      "t": "contrast",
+      "hint": "The stem prints 'σ = 0.3' and the score is U = μ − Aσ². **Tap what enters the formula.**",
+      "a": { "txt": "0.09", "ok": true },
+      "b": { "txt": "0.3, as printed", "ok": false },
+      "expl": "The formula charges for VARIANCE: σ² = (0.3)² = 0.09. Feeding the raw σ under-penalises spread and mis-ranks assets — while squaring an already-given σ² does the same damage in reverse. Read the exponent on the symbol before anything else."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q235"],
+      "q": "An investor with mean-variance preferences U = μ − 20σ² is comparing Asset A (**μ = 0.175**, **σ² = 0.02**) and Asset B (**μ = 0.15**, **σ² = 0.01**). Which asset would the investor prefer?",
+      "opts": ["Asset A", "Asset B", "Indifferent", "Depends on initial wealth"],
+      "ans": 1,
+      "hints": ["σ² is handed to you — no deriving, no squaring"],
+      "expl": "U_A = 0.175 − 20(0.02) = −0.225 against U_B = 0.15 − 20(0.01) = −0.05: **Asset B**. These are Robert's exact μ's under Robert's exact utility function — but 2024-Sep made you DERIVE a tiny σ²_A and A won; here σ²_A = 0.02 is printed and the verdict flips. 'Depends on initial wealth' is bait — a fixed-A score ranks assets at any wealth, and negative scores still order cleanly.",
+      "why": {
+        "q": "Quick why-check — B wins here though A won for Robert because:",
+        "opts": ["the printed σ²_A is over ten times the variance Robert derived — the risk input changed", "this investor's utility function is different from Robert's"],
+        "ans": 0,
+        "txt": "exactly — same μ's, same U = μ − 20σ²; only the risk fine-print moved, and the verdict moved with it."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Indifference names your price",
+      "text": "Run the score backwards and it reveals the investor. 'I am INDIFFERENT between a safe 5% and this risky fund' is an equation in disguise: the two utilities are EQUAL, and the only unknown left is A. Set U_safe = U_risky, solve.\n\nTwo pieces of fine print decide the marks. The ½: in U = μ − ½Aσ² the half stays in the algebra — dropping it halves your A. And units: enter returns as DECIMALS (0.14, not 14). Ranking questions forgive percent units; SOLVING for A does not — percent units shrink A a hundredfold, and that nonsense scale is itself the signal to convert.\n\nRemember the [[risk-free asset]]: σ² = 0, so its utility score is simply its return."
+    },
+    {
+      "t": "worked",
+      "h": "What indifference confesses",
+      "intro": "Fresh investor, U = μ − ½Aσ²: indifferent between a safe **2%** and a risky fund with **μ = 11%**, **σ = 30%**.",
+      "steps": [
+        {
+          "prompt": "The safe side's utility: σ² = 0, so U_safe = —",
+          "opts": ["0.02", "0.02 − ½A"],
+          "ans": 0,
+          "reveal": "No spread, no penalty — a risk-free return IS its own score."
+        },
+        {
+          "prompt": "Square the σ first: the risky side is 0.11 − ½A × —",
+          "opts": ["0.09", "0.3"],
+          "ans": 0,
+          "reveal": "(0.30)² = 0.09 — the formula charges for variance, never raw σ."
+        },
+        {
+          "prompt": "0.02 = 0.11 − 0.045A, so A = 0.09/0.045 = —",
+          "opts": ["2", "4.5"],
+          "ans": 0,
+          "reveal": "½ × 0.09 = 0.045 stays put; the 0.09 excess is worth exactly the risk at A = 2."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student solves the same indifference. **Tap the wrong line.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "indifference: 0.02 = 0.11 − ½A(0.09)", "ok": false },
+        { "txt": "so 0.09 = A × 0.09, giving A = 1", "ok": true },
+        { "txt": "any investor with a larger A would strictly prefer the safe 2%", "ok": false }
+      ],
+      "expl": "Line 2 silently dropped the ½: the risky penalty is ½A(0.09) = 0.045A, so 0.09 = 0.045A gives A = **2**, not 1. Dropping the half always halves A — and neither paper even offers the halved value, so landing off the option list is your signal to recheck the ½. The last line is sound: bigger A, safer choice."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q227"],
+      "q": "A person's utility function is U(r) = E(r) − ½Aσ². The person is indifferent between a risk-free asset (X) yielding **5%** and a risky asset (Y) with **E(r) = 14%** and **σ = 12%**. What is the coefficient of risk aversion (A)?",
+      "opts": ["10.0", "12.5", "15.0", "18.0"],
+      "ans": 1,
+      "hints": ["Decimals: 0.05 = 0.14 − ½A(0.12)²", "σ = 0.12 must be squared: 0.0144"],
+      "expl": "0.05 = 0.14 − ½A(0.12)² → 0.09 = 0.0072A → A = **12.5**. Work in percent units and you get A = 0.125 — a hundred times too small and absent from the options, which is the paper's own signal to convert to decimals. Every other option fails the plug-back test: A = 10, 15 and 18 give U(Y) = 0.068, 0.032 and 0.0104 — none of them the 0.05 that indifference demands."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q20"],
+      "q": "An investor with mean-variance preferences U = μ − ½Aσ² is indifferent between Asset A (**μ = 0.175**, **σ² = 0.02**) and Asset B (**μ = 0.15**, **σ² = 0.01**). What is the investor's coefficient of risk aversion (A)? (Note: μ is the expected rate of return and σ² the variance of the rate of return.)",
+      "opts": ["12.5", "10", "7.5", "5"],
+      "ans": 3,
+      "hints": ["Set U_A = U_B; the μ gap pays for the σ² gap", "0.025 = ½A(0.02 − 0.01)"],
+      "expl": "0.175 − ½A(0.02) = 0.15 − ½A(0.01) → 0.025 = ½A(0.01) = 0.005A → A = **5** (check: both sides score 0.125). Dropping the ½ gives 2.5 — not even offered — while **12.5** is the previous sitting's A-answer (its risk-free-versus-risky version), recycled into this option list; **10** is the ½ hitting twice: 0.025 = ¼A(0.01). σ² here is already the variance: don't square it again."
+    },
+    {
+      "t": "story",
+      "title": "The best mix — and the old tangency",
+      "text": "So far the menu had two dishes. Now give the investor a MIX: a fraction w in the risky asset, the rest at the risk-free rate. Utility becomes a function of w, and calculus finds the top:\n\nw* = (E[r] − r_f) / (A σ²).\n\nRead it like economics: reward per unit of priced risk. The numerator is the [[excess return]] — never the raw return. And the ½ in the utility has ALREADY cancelled in the derivative — never divide by 2 again.\n\nBehind the formula sits an old picture: an optimum is where the preference contour just KISSES the constraint — the [[budget line]] tangent to the [[indifference curve]], slopes equal, [[marginal utility]] per rupee equalised across goods. The exam asks that picture verbatim, twice."
+    },
+    {
+      "t": "worked",
+      "h": "How much in the risky asset?",
+      "intro": "Fresh mix: risk-free rate **2%**, risky asset **E(r) = 14%** with **σ² = 0.10**, investor's **A = 2**, preferences U = E(r) − ½Aσ².",
+      "steps": [
+        {
+          "prompt": "The numerator of w*: —",
+          "opts": ["0.14 − 0.02 = 0.12", "0.14"],
+          "ans": 0,
+          "reveal": "Only the EXCESS return pays for risk — the first 2% is free from the bank."
+        },
+        {
+          "prompt": "The denominator: A × σ² = 2 × 0.10 = —",
+          "opts": ["0.20", "0.10 — then halve it"],
+          "ans": 0,
+          "reveal": "The ½ cancelled when the derivative was taken. Halving again is the classic double-punishment."
+        },
+        {
+          "prompt": "w* = 0.12 / 0.20 = —",
+          "opts": ["60% in the risky asset", "6%"],
+          "ans": 0,
+          "reveal": "0.6: sixty paise of every rupee to the risky asset, forty lent risk-free. Higher A or fatter σ² would shrink it."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "In the formula w* = (E[r] − r_f)/(Aσ²), the utility's ½ is — **tap the truth.**",
+      "a": { "txt": "already cancelled by the differentiation — use the formula as printed", "ok": true },
+      "b": { "txt": "still pending — divide the result by 2 at the end", "ok": false },
+      "expl": "Maximising r_f + w(E[r] − r_f) − ½Aw²σ² brings the 2 down from w², killing the ½ in the first-order condition. Dividing by 2 again halves the true weight — exactly the planted wrong option on the exam's mix question."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q16"],
+      "q": "An investor's risk-aversion coefficient is **A = 4**, the risk-free rate is **0.05**, and the risky asset has an expected rate of return **E(r) = 0.13** with variance **σ² = 0.04**. Assuming mean-variance preferences U = E(r) − ½Aσ², what is the optimal weight (w*) in the risky asset?",
+      "opts": ["25%", "50%", "75%", "100%"],
+      "ans": 1,
+      "hints": ["Excess return over A × σ² — the ½ is already gone"],
+      "expl": "w* = (0.13 − 0.05)/(4 × 0.04) = 0.08/0.16 = **50%**. **25%** is the divide-by-2-again error (0.08/0.32, treating A as 8); **100%** is the mirror slip (A halved to 2 gives 0.08/0.08); **75%** reconciles with no clean slip — the raw-0.13 numerator gives 81%, itself off the list. Half her wealth in the risky asset, half lent at 5% — she is a lender, not a borrower."
+    },
+    {
+      "t": "taps",
+      "hint": "A consumer sits at the optimal consumption point. **Tap every statement that is TRUE there.**",
+      "items": [
+        { "txt": "the budget line is tangent to the indifference curve", "ok": true },
+        { "txt": "the two curves share the same slope at that point", "ok": true },
+        { "txt": "some income is left unspent", "ok": false },
+        { "txt": "the marginal utility of every good is equal", "ok": false },
+        { "txt": "marginal utility PER RUPEE is equal across goods", "ok": true }
+      ],
+      "expl": "Tangency and equal slopes are the same fact: [[MRS]] = price ratio. Unspent income is wasted utility when more is better — the optimum sits ON the [[budget line]]. And raw [[marginal utility]]s equalise only when prices happen to be equal; the true condition is MU per rupee."
+    },
+    {
+      "t": "contrast",
+      "hint": "Which equality holds at the optimum for ANY pair of prices? **Tap it.**",
+      "a": { "txt": "MU_x / p_x = MU_y / p_y", "ok": true },
+      "b": { "txt": "MU_x = MU_y", "ok": false },
+      "expl": "The last rupee spent on each good must buy the same utility — that's MU per RUPEE. Raw MUs coincide only in the special case p_x = p_y, and the exam plants that special case as a general claim."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark", "2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q237", "corporate-finance-quiz-2-2025-jan-q243"],
+      "q": "At the optimal consumption point",
+      "opts": [
+        "The slope of the budget line is more than the marginal rate of substitution.",
+        "The consumer does not consume his whole income.",
+        "The budget line is tangent to the indifference curve.",
+        "The marginal utility of the goods is the same."
+      ],
+      "ans": 2,
+      "hints": ["The highest reachable indifference curve just touches the constraint"],
+      "expl": "At the optimum the highest attainable [[indifference curve]] just touches the [[budget line]] — **tangency**, so [[MRS]] = price ratio and [[marginal utility]] per rupee is equalised. 'MU of the goods is the same' is the classic trap — true only at equal prices. A slope gap means the consumer should still reallocate, and unspent income is free utility thrown away. Asked word-for-word in two sittings."
+    }
+  ]
+}

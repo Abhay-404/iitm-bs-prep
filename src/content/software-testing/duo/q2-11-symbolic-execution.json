@@ -1,0 +1,413 @@
+{
+  "id": "st-q2-symbolic-execution",
+  "title": "Running on symbols",
+  "sub": "path conditions · forks · loop PCs · symbolic state",
+  "marks": "5–6 marks/Q · asked in all 5 papers",
+  "glyph": "⋀",
+  "appearances": 10,
+  "terms": [
+    "symbolic execution",
+    "path condition",
+    "fork",
+    "instance",
+    "feasible path",
+    "fresh symbol",
+    "symbolic state"
+  ],
+  "gloss": {
+    "symbolic execution": [
+      "SYMBOLIC EXECUTION — running code on symbols instead of numbers",
+      "Feed letters like a₀ in place of values; one symbolic run then stands for every input that takes the same branches."
+    ],
+    "path condition": [
+      "PATH CONDITION (PC) — the AND of every branch choice made so far",
+      "The growing list of conditions a real input must satisfy to walk exactly this path."
+    ],
+    "fork": [
+      "FORK — at an if, one symbolic run splits into two",
+      "One side assumes the condition true, the other false — each ANDs its assumption onto the PC it already carries."
+    ],
+    "instance": [
+      "INSTANCE — one copy of the symbolic run",
+      "Each fork spawns one instance per branch outcome; each instance carries its own path condition."
+    ],
+    "feasible path": [
+      "FEASIBLE PATH — a route through the code some real input can actually take",
+      "If no input can satisfy a path's PC, that path is infeasible and needs no test."
+    ],
+    "fresh symbol": [
+      "FRESH SYMBOL — a brand-new letter for every input the program reads",
+      "Each sym_input() call yields the next unused symbol: r₀ first, then r₁, r₂, …"
+    ],
+    "symbolic state": [
+      "SYMBOLIC STATE — what each variable holds, written as a formula in symbols",
+      "A map like p ↦ r₀·r₁ — separate from the PC, which only records branch choices."
+    ],
+    "concolic testing": [
+      "CONCOLIC TESTING (DART) — concrete + symbolic execution together",
+      "Run real inputs while tracking symbolic PCs alongside; flip a branch condition to steer the next run onto a new path."
+    ]
+  },
+  "scenarios": {
+    "CHECK": "`int check(int p, int q) {`\n`    int t = p + 2;`\n`    if (t > 10) {`\n`        if (q * q < t) {   // LINE-A`\n`            abort;         // LINE-B`\n`        }`\n`    }`\n`    return q;`\n`}`",
+    "FXY": "`public int g(int n) { return 3 * n; }`\n`public int h(int n) { return n * n; }`\n`public int f(int x, int y) {`\n`    if (x != y) {`\n`        return -1;`\n`    } else {`\n`        if (g(x) + 10 < h(y)) {`\n`            abort(x);      // LINE-2`\n`        } else {`\n`            // do something`\n`            return 0;`\n`        }`\n`    }`\n`}`",
+    "PROD": "`int Product(int n) {`\n`    int p = 1;`\n`    int r;`\n`    do {`\n`        r = sym_input();`\n`        if (r == 0)`\n`            return p;`\n`        p *= r;`\n`    } while (true);`\n`}`",
+    "SERIES": "`// sum of positive integers; return on any negative input`\n`int series(int a) {`\n`    int sum = a;`\n`    int i = 0;`\n`    while (true) {`\n`        r = sym_input();`\n`        if (r < 0) { break; }`\n`        sum = sum + r;`\n`        i++;`\n`    }`\n`    return sum;`\n`}`",
+    "SUMZ": "`// add positive inputs until a zero or negative integer is read`\n`int sumUntilZero(int a) {`\n`    int sum = a;`\n`    while (true) {`\n`        x = sym_input();`\n`        if (x <= 0) {`\n`            break;`\n`        }`\n`        sum = sum + x;`\n`    }`\n`    return sum;`\n`}`",
+    "DICE": "`int game(int k) {`\n`    int score = k;`\n`    while (true) {`\n`        d = sym_input();`\n`        if (d > 9) {`\n`            break;`\n`        }`\n`        score = score + d;`\n`    }`\n`    return score;`\n`}`",
+    "ANLZ": "`int mul(int n)  { return 3 * n; }`\n`int cube(int n) { return n * n * n; }`\n`int analyze(int x, int y, int z) {`\n`    int t1 = cube(y);`\n`    int t2 = x * mul(z);`\n`    if (x > z) {`\n`        if (t1 - t2 < 0) {   // LINE-1`\n`            abort();         // LINE-2`\n`        }`\n`        // ... other statements`\n`    }`\n`    return z;`\n`}`"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Run it on letters",
+      "text": "You tested a function with a = 5. One input down, four billion to go.\n\n[[symbolic execution]] runs the code ONCE on letters: feed $a_0, b_0, c_0$ instead of numbers. Assignments become algebra — `t = a + 2` just records $t = a_0+2$. But an `if` can't decide between letters. So the run [[fork]]s: one [[instance]] assumes the condition true, the other assumes it false, and each writes its assumption into its [[path condition]] — the growing AND-list of every branch choice it has made.\n\nOne symbolic path then stands for **every** input that would make the same choices. That's the whole trade: infinite inputs, a handful of paths."
+    },
+    {
+      "t": "contrast",
+      "scenario": "CHECK",
+      "hint": "Symbolic run on `check`, symbols $p_0, q_0$. **Which fact must already hold when control arrives at LINE-A?**",
+      "a": { "txt": "$p_0 + 2 > 10$", "ok": true },
+      "b": { "txt": "$q_0 \\cdot q_0 < p_0 + 2$", "ok": false },
+      "expl": "To stand at LINE-A, the outer `if (t > 10)` was already taken with $t = p_0+2$ — that choice is history. The inner test $q_0 q_0 < p_0+2$ is what LINE-A is *about to* decide, not part of the record yet. The [[path condition]] on arrival is exactly the choices already made."
+    },
+    {
+      "t": "worked",
+      "h": "The fork at LINE-A",
+      "scenario": "CHECK",
+      "render": "math",
+      "intro": "A symbolic [[instance]] stands at LINE-A carrying $PC = (p_0+2 > 10)$. Watch it fork.",
+      "steps": [
+        {
+          "prompt": "reaching the `if` at LINE-A, the run splits into —",
+          "opts": ["2 instances — one per outcome", "1 instance — the condition decides which"],
+          "ans": 0,
+          "reveal": "An `if` on symbols can't choose. Both outcomes spawn, each as its own instance."
+        },
+        {
+          "prompt": "the TRUE instance's new PC is —",
+          "opts": ["$(p_0+2>10) \\land (q_0 q_0 < p_0+2)$", "$(q_0 q_0 < p_0+2)$ alone"],
+          "ans": 0,
+          "reveal": "Conjoin, never replace: the new condition is ANDed onto the history the instance already carries."
+        },
+        {
+          "prompt": "the FALSE instance keeps the outer conjunct $(p_0+2>10)$ —",
+          "opts": ["yes — same history, then $\\land\\,(q_0 q_0 \\ge p_0+2)$", "no — it flips to $(p_0+2 \\le 10)$"],
+          "ans": 0,
+          "reveal": "Both children inherit the SAME history. Only the condition at the fork flips."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "scenario": "CHECK",
+      "hint": "One pair below is the two LINE-A [[instance]]s. **Tap the correct pair.**",
+      "a": { "txt": "$(p_0{+}2>10) \\land (q_0q_0 < p_0{+}2)$ ; $(p_0{+}2>10) \\land (q_0q_0 \\ge p_0{+}2)$", "ok": true },
+      "b": { "txt": "$(p_0{+}2>10) \\land (q_0q_0 < p_0{+}2)$ ; $(p_0{+}2 \\le 10) \\land (q_0q_0 \\ge p_0{+}2)$", "ok": false },
+      "expl": "The second pair flips the **outer** conjunct — but with $p_0+2 \\le 10$ control never reaches LINE-A, so that PC describes no LINE-A instance at all. The fork splits only the condition AT the fork; the shared history stays identical. The exam plants exactly this flipped-outer pair."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 6 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q35"],
+      "q": "The code (figure) runs on symbols $a_0, b_0, c_0$, so `t1` $= a_0+1$ and `t2` $= b_0-1$. At **LINE-1**, two instances of symbolic execution are created. Identify the path constraints applicable to those.",
+      "opts": [
+        "$(c_0 c_0 \\ge (a_0{+}1)(b_0{-}1))$ and $(c_0 c_0 < (a_0{+}1)(b_0{-}1))$",
+        "$((a_0{+}1) < c_0) \\land (c_0 c_0 \\ge (a_0{+}1)(b_0{-}1))$ and $((a_0{+}1) \\ge c_0) \\land (c_0 c_0 \\ge (a_0{+}1)(b_0{-}1))$",
+        "$((a_0{+}1) < c_0) \\land (c_0 c_0 \\ge (a_0{+}1)(b_0{-}1))$ and $((a_0{+}1) < c_0) \\land (c_0 c_0 < (a_0{+}1)(b_0{-}1))$",
+        "$((a_0{+}1) < c_0) \\land (c_0 c_0 \\ge (a_0{+}1)(b_0{-}1))$ and $((a_0{+}1) \\ge c_0) \\land (c_0 c_0 < (a_0{+}1)(b_0{-}1))$"
+      ],
+      "ans": 2,
+      "expl": "Both instances inherit the outer conjunct $((a_0{+}1) < c_0)$ — the fork splits only LINE-1's condition into $\\ge$ and $<$. Any pair flipping the outer to $((a_0{+}1) \\ge c_0)$ describes a run that never reaches LINE-1 at all. The pair with no outer conjunct forgets the history entirely."
+    },
+    {
+      "t": "story",
+      "title": "Three roads, three tickets",
+      "text": "Count the roads through `check`: skip the outer if (road 1), enter it and hit the abort (road 2), enter it and slide past the abort (road 3). Two nested ifs, yet only **three** [[feasible path]]s — \"outer false, inner true\" doesn't exist, because you can't face the inner test without entering the outer block.\n\nThe exam's favourite ask: *pick concrete test inputs that execute all instances of symbolic execution*. Translation: one real input per feasible path — one ticket per road. Check candidate sets by plugging numbers in; the wrong options always double-book one road and leave another empty. The rarest road is the discriminator."
+    },
+    {
+      "t": "worked",
+      "h": "One ticket per road",
+      "scenario": "CHECK",
+      "render": "math",
+      "intro": "For `check`: P1 = outer false, P2 = abort, P3 = inner false. Classify each candidate input.",
+      "steps": [
+        {
+          "prompt": "$(p{=}4,\\ q{=}1)$: is $4+2 > 10$?",
+          "opts": ["false → road P1, skip everything", "true → heads inside"],
+          "ans": 0,
+          "reveal": "$6 > 10$ fails — the outer if never opens. Road P1, whatever q is."
+        },
+        {
+          "prompt": "$(p{=}9,\\ q{=}3)$: outer $11>10$ ✓; inner is $9 < 11$ —",
+          "opts": ["true → abort, road P2", "false → road P3"],
+          "ans": 0,
+          "reveal": "Both conditions true: this ticket rides the abort road P2."
+        },
+        {
+          "prompt": "$(p{=}9,\\ q{=}5)$: outer ✓; inner is $25 < 11$ —",
+          "opts": ["false → road P3, the rare one", "true → road P2 again"],
+          "ans": 0,
+          "reveal": "Outer true, inner false. The rare road usually needs one variable pushed big — here q."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "scenario": "CHECK",
+      "hint": "Same code. Sort each input by the road it takes — **plug in: outer first, then inner.**",
+      "buckets": ["P1 · outer false", "P2 · abort", "P3 · inner false"],
+      "items": [
+        { "txt": "p = 8, q = 2", "k": 0 },
+        { "txt": "p = 10, q = 3", "k": 1 },
+        { "txt": "p = 10, q = 4", "k": 2 },
+        { "txt": "p = 3, q = 9", "k": 0 },
+        { "txt": "p = 12, q = 1", "k": 1 },
+        { "txt": "p = 9, q = 4", "k": 2 }
+      ],
+      "expl": "The trap: p = 8 gives t = 10, and **10 > 10 is false** — the boundary stays outside, road P1. And p = 3 never enters however big q gets: the inner test is unreachable without the outer. The rest: (10,3) → 9 < 12 aborts; (10,4) → 16 < 12 fails; (12,1) → 1 < 14 aborts; (9,4) → 16 < 11 fails."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q29"],
+      "scenario": "FXY",
+      "q": "Identify the set of concrete test inputs that execute **all** the instances of symbolic execution of `f`. ($g(x) = 3x$, $h(y) = y^2$.)",
+      "opts": [
+        "{x = 3, y = 6}, {x = 5, y = 5}",
+        "{x = 3, y = 6}, {x = 3, y = 3}, {x = 6, y = 6}",
+        "{x = 3, y = 3}, {x = 5, y = 5}, {x = 6, y = 6}",
+        "{x = 3, y = 6}, {x = 3, y = 3}, {x = 5, y = 5}"
+      ],
+      "ans": 1,
+      "expl": "Three roads: $x \\ne y$ (return −1), $x = y \\land 3x+10 < y^2$ (abort), $x = y \\land 3x+10 \\ge y^2$ (return 0). {3,6} → road 1; {6,6}: $28 < 36$ → abort; {3,3}: $19 < 9$ false → road 3 — all covered. The all-equal set never tests $x \\ne y$; the other two wrong sets bank on {5,5} for the abort, but $25 < 25$ is **false** — road 3 again, so they never abort."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q33"],
+      "q": "[[concolic testing]] (DART) is used to test `process` (figure); $a_0, b_0, c_0$ are the symbols for a, b, c. Which of the following sets of concrete test inputs execute **all instances** of symbolic execution for the method `process`?",
+      "opts": [
+        "{a = 4, b = 8, c = 2}, {a = 4, b = 4, c = 2}",
+        "{a = 4, b = 8, c = 2}, {a = 4, b = 4, c = 2}, {a = 2, b = 8, c = 4}",
+        "{a = 4, b = 8, c = 2}, {a = 4, b = 6, c = 2}, {a = 2, b = 8, c = 4}",
+        "{a = 4, b = 8, c = 2}, {a = 4, b = 4, c = 2}, {a = 8, b = 4, c = 3}"
+      ],
+      "ans": 1,
+      "expl": "Roads: $a \\le c$; $a > c \\land b^2 - 4ac > 0$ (skip abort); $a > c \\land b^2 - 4ac \\le 0$ (abort). (4,8,2): $64-32 = 32 > 0$; (4,4,2): $16-32 \\le 0$ → abort; (2,8,4): $2 > 4$ false — all three. (4,6,2) gives $36-32 = 4 > 0$, a duplicate skip-path, and (8,4,3) gives $16-96 \\le 0$, a duplicate abort — each doubles one road and strands another. The two-input set never tests $a \\le c$ — both its inputs enter the block."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q21"],
+      "scenario": "ANLZ",
+      "q": "[[concolic testing]] (DART) is used to test `analyze`; $x_0, y_0, z_0$ are the symbolic values of `x`, `y`, `z`. Which of the following sets of concrete test inputs execute **all instances** of symbolic execution for the method `analyze`?",
+      "opts": [
+        "{x = 5, y = 2, z = 3}, {x = 4, y = 8, z = 2}",
+        "{x = 5, y = 2, z = 3}, {x = 4, y = 8, z = 2}, {x = 5, y = 8, z = 10}",
+        "{x = 5, y = 3, z = 5}, {x = 4, y = 8, z = 2}, {x = 5, y = 8, z = 10}",
+        "{x = 5, y = 2, z = 3}, {x = 4, y = 8, z = 2}, {x = 5, y = 8, z = 4}"
+      ],
+      "ans": 1,
+      "expl": "Roads: $x \\le z$; $x > z \\land y^3 - 3xz < 0$ (abort); $x > z \\land y^3 - 3xz \\ge 0$. (5,2,3): $8 - 45 < 0$ → abort; (4,8,2): $512 - 24 \\ge 0$; (5,8,10): $5 > 10$ false — all three. The trap set swaps in (5,3,5): $5 > 5$ is **false**, so an equal pair never enters the block and that set aborts nowhere. (5,8,4): $512 - 60 \\ge 0$ just duplicates the third road."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 6 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q37"],
+      "q": "Back to `evaluate` (figure): `t1` $= a_0+1$, `t2` $= b_0-1$. Identify the set of concrete test inputs that execute **all** the instances of symbolic execution.",
+      "opts": [
+        "{(a = 1, b = 2, c = 3), (a = 3, b = 3, c = 3), (a = 1, b = 3, c = 3)}",
+        "{(a = 1, b = 2, c = 3), (a = 3, b = 2, c = 1), (a = 1, b = 6, c = 3)}",
+        "{(a = 3, b = 2, c = 2), (a = 3, b = 2, c = 3), (a = 1, b = 6, c = 3)}",
+        "{(a = 3, b = 2, c = 2), (a = 1, b = 4, c = 3), (a = 1, b = 2, c = 3)}"
+      ],
+      "ans": 1,
+      "expl": "(1,2,3): $2 < 3$ and $9 \\ge 2 \\cdot 1$ → abort; (3,2,1): $4 < 1$ false → outer skipped; (1,6,3): $9 \\ge 2 \\cdot 5 = 10$ fails → the rare inner-false road. That third road needs $c^2 < (a{+}1)(b{-}1)$, i.e. **b pushed big** — only b = 6 manages it. Every wrong set doubles one road: two aborts, two skips, or no abort at all."
+    },
+    {
+      "t": "story",
+      "title": "The loop that lies",
+      "text": "`while (true)` looks infinite — and as a loop test it's a lie. The real decision is the guarded exit inside: `if (r < 0) break;`. So the loop's \"true\" outcome (go around again) is the break NOT firing: $r \\ge 0$. Mind the strictness: with `r < 0` breaking, **zero continues**; with `x <= 0` breaking, zero exits.\n\nEach lap reads a [[fresh symbol]]: $r_0$ first, then $r_1, r_2, \\dots$ — never the parameter's name. So n continuing laps consume $r_0 \\dots r_{n-1}$, and the exit reads the next one, $r_n$. The loop's [[path condition]] is just those n+1 choices ANDed together."
+    },
+    {
+      "t": "classify",
+      "hint": "For each guard and the value it reads: **does this lap continue or exit?**",
+      "buckets": ["continues the loop", "exits the loop"],
+      "items": [
+        { "txt": "`if (r < 0) break;` · reads r = 0", "k": 0 },
+        { "txt": "`if (x <= 0) break;` · reads x = 0", "k": 1 },
+        { "txt": "`if (r == 0) return p;` · reads r = 0", "k": 1 },
+        { "txt": "`if (r < 0) break;` · reads r = −2", "k": 1 },
+        { "txt": "`if (x <= 0) break;` · reads x = 1", "k": 0 },
+        { "txt": "`if (r == 0) return p;` · reads r = −7", "k": 0 }
+      ],
+      "expl": "The continue condition is the guard's exact negation: `r < 0` breaks ⇒ $r \\ge 0$ continues, so **zero continues** there. But `x <= 0` breaks ⇒ only $x > 0$ continues — zero exits; and `r == 0` returns ⇒ $r \\ne 0$ continues, so even −7 keeps looping. One `=` of strictness flips the answer, and the papers swap it every sitting."
+    },
+    {
+      "t": "worked",
+      "h": "Counting the laps",
+      "scenario": "DICE",
+      "render": "math",
+      "intro": "Symbolic run of `game` — trace **3** trues (continues) followed by a false (break).",
+      "steps": [
+        {
+          "prompt": "lap 1 continues — its constraint is",
+          "opts": ["$d_0 \\le 9$", "$d_1 \\le 9$"],
+          "ans": 0,
+          "reveal": "Reads index from 0: the first fresh symbol is $d_0$, and continue = NOT$(d > 9)$ = $d \\le 9$."
+        },
+        {
+          "prompt": "3 trues consume the symbols —",
+          "opts": ["$d_0, d_1, d_2$", "$d_1, d_2, d_3$"],
+          "ans": 0,
+          "reveal": "n trues use indices $0 \\dots n{-}1$ — here 0…2. Three trues, three conjuncts."
+        },
+        {
+          "prompt": "the false (break) reads —",
+          "opts": ["$d_3$, with $d_3 > 9$", "$d_2$, with $d_2 > 9$"],
+          "ans": 0,
+          "reveal": "The exit is a FRESH read, index n = 3. PC $= (\\bigwedge_{i \\in [0,2]} d_i \\le 9) \\land (d_3 > 9)$."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "scenario": "DICE",
+      "hint": "Generalise the trace: **n trues, then a false** — tap that PC.",
+      "a": { "txt": "$(\\bigwedge_{i \\in [0,\\,n-1]} d_i \\le 9) \\land (d_n > 9)$", "ok": true },
+      "b": { "txt": "$(\\bigwedge_{i \\in [0,\\,n]} d_i \\le 9) \\land (d_{n+1} > 9)$", "ok": false },
+      "expl": "Running the conjunction to $[0, n]$ is $n{+}1$ conjuncts — one lap too many; it is the exam's standing off-by-one option. n trues stop at index $n{-}1$; the exit then reads $d_n$. And any index built from the program's parameter (like $d_{k+n}$) is planted nonsense — parameters are not read counters."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q23"],
+      "q": "Choose the appropriate path constraint (PC) for the `while` loop in `factorial` (figure) with a sequence of **n** true outcomes followed by a false. Each $r_i$ is a fresh symbolic value.",
+      "opts": [
+        "$(\\bigwedge_{i \\in [0,\\,n]} r_i \\ge 0) \\land (r_{a+n} < 0)$",
+        "$(\\bigwedge_{i \\in [0,\\,n-1]} r_i \\ge 0) \\land (r_n < 0)$",
+        "$(\\bigwedge_{i \\in [0,\\,n]} r_i \\ge 0) \\land (r_{n+1} < 0)$",
+        "$(\\bigwedge_{i \\in [a,\\,n-1]} r_i \\ge 0) \\land (r_{a+n} < 0)$"
+      ],
+      "ans": 1,
+      "expl": "`while(true)` lies — the real test is `if (r < 0) break`, so continue = $r \\ge 0$ (zero keeps looping). n trues consume $r_0 \\dots r_{n-1}$; the break reads the fresh $r_n$. The $[0, n]$ options smuggle in an $(n{+}1)$-th true lap, and any index containing the parameter $a$ is planted nonsense.",
+      "why": {
+        "q": "Quick why-check — the conjunction stops at $n-1$ because:",
+        "opts": [
+          "n trues = n conjuncts, and indexing starts at 0",
+          "the loop counter i starts at 1"
+        ],
+        "ans": 0,
+        "txt": "exactly — start at 0, count n reads, land on n−1; the exit then takes r_n."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q35"],
+      "scenario": "SERIES",
+      "q": "Choose the appropriate path constraint (PC) for the `while` loop with a sequence of **n** true outcomes followed by a false. Each $r_i$ is a fresh symbolic value.",
+      "opts": [
+        "$(\\bigwedge_{i \\in [0,\\,n]} r_i \\ge 0) \\land (r_{a+n} < 0)$",
+        "$(\\bigwedge_{i \\in [0,\\,n-1]} r_i \\ge 0) \\land (r_n < 0)$",
+        "$(\\bigwedge_{i \\in [0,\\,n]} r_i \\ge 0) \\land (r_{n+1} < 0)$",
+        "$(\\bigwedge_{i \\in [a,\\,n-1]} r_i \\ge 0) \\land (r_{a+n} < 0)$"
+      ],
+      "ans": 1,
+      "expl": "Same recipe, new digits: sum instead of product, same guard `r < 0` — continue is $r_i \\ge 0$ over $[0, n-1]$, exit reads $r_n < 0$. $[0, n]$ is one lap too many; $a$ inside an index is the parameter-nonsense plant."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q9"],
+      "scenario": "SUMZ",
+      "q": "Choose the appropriate path constraint (PC) for the `while` loop with a sequence of **n** true outcomes followed by a false. Each $r_i$ is a fresh symbolic value.",
+      "opts": [
+        "$(\\bigwedge_{i \\in [0,\\,n-1]} r_i > 0) \\land (r_n \\le 0)$",
+        "$(\\bigwedge_{i \\in [a,\\,n-1]} r_i \\ge 0) \\land (r_{a+n} \\le 0)$",
+        "$(\\bigwedge_{i \\in [0,\\,n]} r_i > 0) \\land (r_{n+1} \\le 0)$",
+        "$(\\bigwedge_{i \\in [0,\\,n]} r_i \\ge 0) \\land (r_{a+n} < 0)$"
+      ],
+      "ans": 0,
+      "expl": "This guard is `x <= 0` — so continue is strictly $x > 0$: **zero breaks** in this code. Indices are unchanged: $r_0 \\dots r_{n-1}$ continue, $r_n$ exits. The $\\ge 0$ options resurrect the other paper's strictness — here $r_i = 0$ must exit, not continue."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q30"],
+      "scenario": "PROD",
+      "q": "Identify the appropriate program condition (PC) for the `do … while` loop with a sequence of **m** trues followed by a false. Each $r_i$ is a fresh symbolic value.",
+      "opts": [
+        "$(\\bigwedge_{i \\in [0,\\,m-1]} r_i \\ne 0) \\land (r_m = 0)$",
+        "$(\\bigwedge_{i \\in [1,\\,m]} r_i = 0) \\land (r_{m+1} \\ne 0)$",
+        "$(\\bigwedge_{i \\in [0,\\,n-1]} r_i \\ne 0) \\land (r_n = 0)$",
+        "$(\\bigwedge_{i \\in [0,\\,n]} r_i \\ne 0) \\land (r_{n+1} = 0)$"
+      ],
+      "ans": 0,
+      "expl": "The guard `r == 0` returns, so continue = $r \\ne 0$: m trues give $\\bigwedge_{i \\in [0,\\,m-1]} r_i \\ne 0$, and the exit reads $r_m = 0$. The right-shaped option written in $n$ answers a question nobody asked — this trace is **m** trues. The $[1, m]$ option asserts zero-valued continue-reads — but any zero read fires the return at once, so no run continues past a zero."
+    },
+    {
+      "t": "story",
+      "title": "Two ledgers",
+      "text": "A symbolic run keeps two separate ledgers. The [[path condition]] records *which way it turned* — branch choices only. The [[symbolic state]] records *what each variable holds*, as formulas: two trues into `Product`, the state maps $p \\mapsto r_0 \\cdot r_1$ — two continue-reads, two factors.\n\nRead the exit lap carefully: a read fires the guard, and `return p` executes **before** any multiply. So the exit read lands in $r$'s ledger but never becomes a factor of $p$. An option that folds the exit symbol into the product describes a program that multiplied first and asked questions later. Trace $p$'s ledger lap by lap and see."
+    },
+    {
+      "t": "worked",
+      "h": "The p ledger, lap by lap",
+      "scenario": "PROD",
+      "render": "math",
+      "intro": "Trace `p` through **3** trues then a false — write its ledger after each lap.",
+      "steps": [
+        {
+          "prompt": "start $p = 1$; lap 1 reads $r_0 \\ne 0$, then `p *= r` gives —",
+          "opts": ["$p = r_0$", "$p = 1 + r_0$"],
+          "ans": 0,
+          "reveal": "$1 \\cdot r_0 = r_0$ — the initial 1 is multiplication's identity, invisible in the product."
+        },
+        {
+          "prompt": "after lap 3 (trues $r_0, r_1, r_2$), $p$ holds —",
+          "opts": ["$r_0 \\cdot r_1 \\cdot r_2$", "$r_0 \\cdot r_1 \\cdot r_2 \\cdot r_3$"],
+          "ans": 0,
+          "reveal": "Three trues, three factors — indices 0…2. Nothing else has been read yet."
+        },
+        {
+          "prompt": "lap 4 reads $r_3 = 0$ — now $p$ becomes",
+          "opts": ["unchanged — `return p` fires before `p *= r`", "$0$ — everything times $r_3$"],
+          "ans": 0,
+          "reveal": "The return sits ABOVE the multiply. The exit symbol lands in $r$'s ledger, never in $p$'s."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "scenario": "PROD",
+      "render": "math",
+      "multi": false,
+      "hint": "m trues, then a false. **Tap the read that is NOT a factor of p.**",
+      "pre": "reads, in order:",
+      "chunks": [
+        { "txt": "r_0", "ok": false },
+        { "txt": "r_1", "ok": false },
+        { "txt": "r_{m-1}", "ok": false },
+        { "txt": "r_m", "ok": true }
+      ],
+      "expl": "$p$ collects exactly the m continue-reads $r_0 \\dots r_{m-1}$. $r_m$ triggered the return — it lives in $r$'s ledger only. Giveaway: $r_m = 0$ here, so if it were a factor, $p$ would collapse to 0 — that's how you spot the wrong option instantly."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-jan-q31"],
+      "scenario": "PROD",
+      "q": "Identify the [[symbolic state]] of `p` at the end of the symbolic execution of the `do … while` loop with a sequence of **m** trues followed by a false. Each $r_i$ is a fresh symbolic value.",
+      "opts": [
+        "$\\{\\,r \\mapsto r_n,\\ p \\mapsto \\prod_{i \\in [0,\\,m-1]} r_i\\,\\}$",
+        "$\\{\\,r \\mapsto r_{m+1},\\ p \\mapsto \\prod_{i \\in [1,\\,m]} r_i\\,\\}$",
+        "$\\{\\,r \\mapsto r_m,\\ p \\mapsto \\prod_{i \\in [0,\\,m-1]} r_i\\,\\}$",
+        "$\\{\\,r \\mapsto r_{m+n},\\ p \\mapsto \\prod_{i \\in [1,\\,m+n]} r_i\\,\\}$"
+      ],
+      "ans": 2,
+      "expl": "$r \\mapsto r_m$ (the read that fired the return) and $p \\mapsto \\prod_{i \\in [0,\\,m-1]} r_i$ — m factors, exit symbol excluded because `return p` runs **before** the multiply. $r_{m+1}$ was never read; $[1, m]$ shifts the ledger off by one and would make $p = 0$ via $r_m$. Any $n$ is a foreign index — same off-by-one family as the PC options."
+    }
+  ]
+}

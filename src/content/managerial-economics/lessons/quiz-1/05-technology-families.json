@@ -1,0 +1,337 @@
+{
+  "id": "q1-l5-technology-families",
+  "title": "Linear, Leontief, Cobb-Douglas",
+  "exam": "Quiz-1",
+  "week": 5,
+  "order": 5,
+  "marksPerSitting": 1.8,
+  "recurs": "4/5",
+  "concept": "technology-families",
+  "prereqs": ["q1-l4-marginal-product"],
+  "glossary": [
+    {
+      "term": "production function",
+      "gloss": "The formula turning amounts of inputs into an amount of output."
+    },
+    {
+      "term": "isoquant",
+      "gloss": "A line joining every input combination that makes the same output."
+    },
+    {
+      "term": "perfect substitutes",
+      "gloss": "Inputs you can always swap for each other at a fixed rate, output unchanged."
+    },
+    {
+      "term": "perfect complements",
+      "gloss": "Inputs that only work in a fixed recipe; extra of one alone adds nothing."
+    },
+    {
+      "term": "Leontief",
+      "gloss": "The fixed-recipe technology, written with a min of the two inputs."
+    },
+    {
+      "term": "Cobb-Douglas",
+      "gloss": "The technology where inputs are multiplied together with exponents."
+    },
+    {
+      "term": "exponent",
+      "gloss": "The little raised number: the power an input is raised to."
+    },
+    {
+      "term": "returns to scale",
+      "gloss": "What happens to output when you scale every input up by the same factor."
+    },
+    {
+      "term": "marginal product",
+      "gloss": "The extra output from one more unit of an input, everything else unchanged."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "teach",
+      "big": "3",
+      "visual": "technology-shapes",
+      "text": "Only **three** [production function](g) families are examined. Each is fixed by one question: how easily can one input stand in for the other? Always, never, or somewhat."
+    },
+    {
+      "kind": "formula",
+      "lead": "**Family 1 — linear.** The two inputs are simply added up.",
+      "tex": "q = aL + bK",
+      "where": [
+        {
+          "sym": "q",
+          "say": "output",
+          "means": "how much the firm makes in total"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "the people input: workers, or hours of work"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "the machine input: machines, ovens, hours of equipment"
+        },
+        {
+          "sym": "a",
+          "say": "output per worker",
+          "means": "how much each extra worker adds — the same amount every time"
+        },
+        {
+          "sym": "b",
+          "say": "output per machine",
+          "means": "how much each extra machine adds — the same amount every time"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "In $q = aL + bK$, which letter counts the machines?",
+      "options": ["$L$", "$K$"],
+      "answer": 1,
+      "why": "$K$ is capital — machines and equipment. $L$ is labour — workers and hours. $q$ is the output they make."
+    },
+    {
+      "kind": "teach",
+      "visual": "technology-shapes",
+      "text": "Linear inputs are [perfect substitutes](g). One always trades for the other at a fixed rate, whatever you already have, so the [isoquant](g) is a **straight line**."
+    },
+    {
+      "kind": "formula",
+      "lead": "**Family 2 — [Leontief](g).** A `min` in the formula means a fixed recipe.",
+      "tex": "q = \\min(aL, bK)",
+      "where": [
+        {
+          "sym": "min",
+          "say": "take the smaller",
+          "means": "output is set by whichever of the two runs out first"
+        },
+        {
+          "sym": "q",
+          "say": "output",
+          "means": "how much the firm makes in total"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "workers — but only useful in the fixed recipe"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "machines — but only useful in the fixed recipe"
+        },
+        {
+          "sym": "a",
+          "say": "labour's rate",
+          "means": "output the workers could support if machines were unlimited"
+        },
+        {
+          "sym": "b",
+          "say": "capital's rate",
+          "means": "output the machines could support if workers were unlimited"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "Fixed recipe, one worker per machine. You add a worker, no machine. Output rises by:",
+      "options": ["Nothing", "One more unit"],
+      "answer": 0,
+      "why": "In a fixed recipe the extra worker has no machine to work with. Output waits for the input that ran out."
+    },
+    {
+      "kind": "teach",
+      "visual": "technology-shapes",
+      "text": "So [Leontief](g) inputs are [perfect complements](g) — a left shoe and a right shoe. The [isoquant](g) is an **L-shape**, and only the corner wastes nothing."
+    },
+    {
+      "kind": "formula",
+      "lead": "**Family 3 — [Cobb-Douglas](g).** The inputs are multiplied, each carrying an [exponent](g).",
+      "tex": "q = L^{a}K^{b}",
+      "where": [
+        {
+          "sym": "q",
+          "say": "output",
+          "means": "how much the firm makes in total"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "workers, raised to some power written above it"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "machines, raised to some power written above it"
+        },
+        {
+          "sym": "a",
+          "say": "labour's exponent",
+          "means": "the power on labour; below 1 means each extra worker adds less"
+        },
+        {
+          "sym": "b",
+          "say": "capital's exponent",
+          "means": "the power on capital; below 1 means each extra machine adds less"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "$q = 5L^{0.5}K^{0.5}$. Which family?",
+      "options": ["Linear", "Leontief", "Cobb-Douglas"],
+      "answer": 2,
+      "why": "The inputs are multiplied together and each carries an exponent. That is the Cobb-Douglas signature."
+    },
+    {
+      "kind": "teach",
+      "visual": "technology-shapes",
+      "text": "Cobb-Douglas sits in between: you **can** swap the inputs, but the more you already have of one, the worse the deal. That bends the [isoquant](g) into a smooth bow."
+    },
+    {
+      "kind": "recipe",
+      "title": "Naming the technology in ten seconds",
+      "visual": "technology-shapes",
+      "lines": [
+        "**Added up** — $q = aL + bK$ — is **linear**. Straight [isoquant](g)s.",
+        "**A `min`** — $q = \\min(aL, bK)$ — is [Leontief](g). L-shaped isoquants.",
+        "**Multiplied, with powers** — $q = L^{a}K^{b}$ — is [Cobb-Douglas](g). Smooth bowed isoquants.",
+        "Linear inputs are [perfect substitutes](g); Leontief inputs are [perfect complements](g)."
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "$q = \\min(L, 2K)$. Which family?",
+      "options": ["Linear", "Leontief", "Cobb-Douglas"],
+      "answer": 1,
+      "why": "The `min` gives it away: output is set by whichever input runs out first, so the isoquants are L-shaped."
+    },
+    {
+      "kind": "teach",
+      "text": "A stem written in plain English gives itself away with the **verb**. \"Can always trade at a rate\" means substitution is allowed. \"Requires exactly\" means it is not."
+    },
+    {
+      "kind": "trap",
+      "text": "Both stems in the pair contain a fixed ratio, and \"fixed ratio\" is the phrase students attach to [Leontief](g). But one of them still allows trading, so it is linear. The discriminator is the verb — **can trade** versus **requires exactly** — never the ratio."
+    },
+    {
+      "kind": "check",
+      "prompt": "\"Can always trade three labour for one capital, output unchanged.\" Which family?",
+      "options": ["Linear", "Leontief"],
+      "answer": 0,
+      "why": "Trading is allowed, so the fixed number is an exchange rate, not a recipe — and the isoquant is a straight line."
+    },
+    {
+      "kind": "check",
+      "prompt": "\"Requires exactly two workers per machine.\" Which formula?",
+      "options": ["$q = \\min(L, 2K)$", "$q = L + 2K$"],
+      "answer": 0,
+      "why": "\"Requires exactly\" forbids substitution, so the technology takes a `min`. A third worker on one machine adds nothing."
+    },
+    {
+      "kind": "formula",
+      "lead": "One reminder from the last lesson, because the next questions mix families. The $\\partial$ sign just means \"change in\".",
+      "tex": "MP_L = \\frac{\\partial q}{\\partial L}",
+      "where": [
+        {
+          "sym": "MP",
+          "say": "marginal product",
+          "means": "the extra output one more unit of that input brings in"
+        },
+        {
+          "sym": "q",
+          "say": "output",
+          "means": "how much the firm makes in total"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "workers — the input being differentiated here"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "machines; do the same with K and you get MPK"
+        }
+      ]
+    },
+    {
+      "kind": "teach",
+      "text": "Some formulas mix the families. Judge **each input on its own exponent**: a power of 1 gives a constant [marginal product](g); anything between 0 and 1 — a square root counts — gives a falling one."
+    },
+    {
+      "kind": "check",
+      "prompt": "$q = 4K^{1/2} + 4L$. Which statement is right?",
+      "options": ["$MP_K$ falls, $MP_L$ stays constant", "$MP_L$ falls, $MP_K$ stays constant"],
+      "answer": 0,
+      "why": "Capital wears the square root, so its marginal product falls away. Labour enters linearly, so $MP_L = 4$ forever."
+    },
+    {
+      "kind": "teach",
+      "text": "The 2024-May figure prints $q = 4L^{1/2} + 4K$ — the same two pieces swapped over — under the **same four statements**. Anything memorised as a fixed answer is wrong half the time."
+    },
+    {
+      "kind": "check",
+      "prompt": "So for $q = 4L^{1/2} + 4K$, which statement?",
+      "options": ["$MP_K$ falls, $MP_L$ stays constant", "$MP_L$ falls, $MP_K$ stays constant"],
+      "answer": 1,
+      "why": "Labour wears the square root this time. Same option list, mirrored key — always check which input carries the power."
+    },
+    {
+      "kind": "formula",
+      "lead": "The exam writes Cobb-Douglas this way. Careful: here $q$ is an **exponent**, not output.",
+      "tex": "F(K,L) = K^{p}L^{q}",
+      "where": [
+        {
+          "sym": "F",
+          "say": "the production function",
+          "means": "the name for the rule turning capital and labour into output"
+        },
+        {
+          "sym": "K",
+          "say": "capital",
+          "means": "machines — the first input, raised to the power p"
+        },
+        {
+          "sym": "L",
+          "say": "labour",
+          "means": "workers — the second input, raised to the power q"
+        },
+        {
+          "sym": "p",
+          "say": "capital's exponent",
+          "means": "how strongly output responds when you add more capital"
+        },
+        {
+          "sym": "q",
+          "say": "labour's exponent",
+          "means": "a power in this question, not the output symbol — the exam's wording"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "prompt": "$F(K,L) = K^pL^q$ has constant [returns to scale](g) when:",
+      "options": ["$p+q=1$", "$p+q>1$"],
+      "answer": 0,
+      "why": "Add the two exponents: equal to 1 is constant, above 1 increasing, below 1 decreasing. The bait keeps the words and flips them."
+    },
+    {
+      "kind": "reveal",
+      "front": "In the figure version, why is \"MAY exhibit constant returns to scale\" the right statement?",
+      "back": "Because the two exponents are never given numbers, so only the hedged statement is safe. The confident rival names the wrong word for that sum, and \"never exhibits decreasing returns\" is a sweeping quantifier.",
+      "visual": "technology-shapes"
+    },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2026-jan-q3" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2026-jan-q4" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2024-may-q167" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2024-may-q168" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2026-jan-q2" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2024-may-q166" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2026-may-q2" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2026-may-q3" },
+    { "kind": "question", "qid": "managerial-economics-quiz-1-2025-jan-q226" }
+  ]
+}

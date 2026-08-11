@@ -1,0 +1,362 @@
+{
+  "id": "st-et-oo-testing",
+  "title": "Objects: who runs, and who's hidden",
+  "sub": "access modifiers · dynamic dispatch · SDA vs SDIA",
+  "marks": "~11 marks/sitting · asked in all 5 papers",
+  "glyph": "🧬",
+  "appearances": 11,
+  "terms": ["dynamic dispatch", "hiding", "SDA", "SDIA", "SVA", "ITU"],
+  "gloss": {
+    "private": ["PRIVATE — visible only inside the same class body", "Not even a subclass can touch it. The tightest lock."],
+    "protected": ["PROTECTED — visible to the class and its subclasses", "The family key: children can read and write it. This is what makes inheritance bugs reachable."],
+    "public": ["PUBLIC — visible to all classes", "No lock at all — any class, anywhere."],
+    "declared type": ["DECLARED TYPE — the type written on the variable", "Just the label on the box. It never picks which method body runs."],
+    "runtime type": ["RUNTIME TYPE — the class named in new ...()", "What the object actually IS. Method lookup starts here."],
+    "dynamic dispatch": ["DYNAMIC DISPATCH — the runtime type picks which method body runs", "Java starts at the object's real class and searches UP the family tree; the first class declaring the method wins."],
+    "override": ["OVERRIDE — a child re-declares a METHOD with the same signature", "The child's version replaces the parent's for objects of the child."],
+    "hiding": ["HIDING — a child re-declares a FIELD the parent already has", "Fields don't override: the object now holds TWO copies under one name."],
+    "super": ["super — the keyword that runs the parent's version of a method", "super.setY(v) executes the parent's setY; skipping that call is how definitions go missing."],
+    "SDA": ["SDA — STATE DEFINITION ANOMALY: an overriding method fails to define an inherited state variable", "The child's method forgot to set the parent's field (often a skipped super call) — inherited code later reads a stale 0."],
+    "SDIA": ["SDIA — STATE DEFINITION INCONSISTENCY ANOMALY: a re-declared field hides the parent's copy", "Two same-named fields drift apart — the child writes its copy, the parent's code reads the other."],
+    "SVA": ["SVA — STATE VISIBILITY ANOMALY: a PRIVATE parent field the child cannot even see", "Only possible when the field is private — the child physically cannot define it."],
+    "ITU": ["ITU — INCONSISTENT TYPE USE: a child used through the parent's interface, its extensions never called", "No overriding involved at all — the object drifts because its extra methods were skipped."]
+  },
+  "scenarios": {
+    "ABC": "`class A { public void u(){}  public void v(){}  public void w(){} }`\n`class B extends A { public void v(){}  public void x(){} }`\n`class C extends B { public void u(){}  public void x(){} }`",
+    "XYZ": "`class X { public void c(){}  public void d(){}  public void e(){} }`\n`class Y extends X { public void d(){}  public void f(){} }`\n`class Z extends Y { public void c(){}  public void f(){} }`\nEach method prints its own name and class.",
+    "AUX": "`class A { public void u(){}  public void x(){} }`\n`class B extends A { public void u(){}  public void v(){}  public void w(){} }`\n`class C extends B { public void v(){}  public void x(){} }`"
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: `class B extends A` re-declares a variable `y` that `A` already has. One `B` object — how many `y` fields does it hold?",
+      "opts": ["One — the child's y replaces the parent's", "Two — both live inside the same object"],
+      "ans": 1,
+      "expl": "Fields never override — the child's `y` merely HIDES the parent's, and both sit inside the object. Methods replace; variables duplicate. Half this chapter's marks hang on that one asymmetry, and this lesson walks you into every version of it."
+    },
+    {
+      "t": "story",
+      "title": "Who can see what",
+      "text": "Object-oriented programs lock their data, and there are exactly three locks. [[private]] — code in the same class only. [[protected]] — the class AND its subclasses. [[public]] — everyone.\n\nTesters memorise this table for two reasons. A test class sitting outside cannot even read a private field, so some faults are unreachable. And protected is the dangerous middle: a child class can write its parent's state directly — which is precisely how every inheritance bug later in this lesson becomes possible.\n\nThe papers open this chapter with the table itself: match each modifier to its scope. Anchor line: protected → 'the class and its subclasses'."
+    },
+    {
+      "t": "classify",
+      "hint": "Three locks on a field. **Sort each description to its modifier.**",
+      "buckets": ["private", "protected", "public"],
+      "items": [
+        { "txt": "readable only by code inside the same class body", "k": 0 },
+        { "txt": "a subclass in a different file can assign it", "k": 1 },
+        { "txt": "any class anywhere can call it", "k": 2 },
+        { "txt": "a test class elsewhere cannot reach it — and neither can a subclass", "k": 0 },
+        { "txt": "the class itself and its children, nobody else", "k": 1 }
+      ],
+      "expl": "The ladder is private → protected → public, each step widening by one circle. The exam's favourite swap is [[protected]] vs [[public]]: 'all classes' belongs to public alone, while protected stops at the subclasses. Private shuts out even the children."
+    },
+    {
+      "t": "taps",
+      "hint": "A subclass sits in another file. **Tap every member its methods can access.**",
+      "items": [
+        { "txt": "`private int pin`", "ok": false },
+        { "txt": "`protected int balance`", "ok": true },
+        { "txt": "`public void show()`", "ok": true },
+        { "txt": "`private void audit()`", "ok": false },
+        { "txt": "`protected void update()`", "ok": true }
+      ],
+      "expl": "Subclasses reach [[protected]] and [[public]] members; both `private` ones stay sealed — even a child counts as 'another class'. That reach is why every anomaly program in this lesson marks its state `protected`: the child CAN write the parent's field, and the bugs come from how it does."
+    },
+    {
+      "t": "match",
+      "badges": ["2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q7"],
+      "q": "Match each visibility scope with the appropriate access modifier.",
+      "left": ["Protected", "Private", "Public"],
+      "right": ["visible to the class and its subclasses", "visible only within the same class", "visible to all classes"],
+      "expl": "Private is the tightest — same class only; protected adds exactly the subclasses; public is everyone. On the paper this reads 1-A, 2-C, 3-B. The planted swap pairs protected with 'visible to all classes' — that scope belongs to public alone."
+    },
+    {
+      "t": "story",
+      "title": "The runtime type decides",
+      "text": "`P obj = new Q();` — two types in one line. The [[declared type]] `P` is only the label on the variable. The [[runtime type]] `Q` — whatever follows `new` — is what the object actually is.\n\nCall `obj.m()` and Java performs [[dynamic dispatch]]: start at the runtime type and walk UP the family tree, parent by parent; the FIRST class that declares `m()` wins.\n\nTwo consequences carry all the marks. The search never steps DOWN — a subclass that was never instantiated can never run. And the search stops at the first hit — a method declared in the middle class beats the same name at the top.",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 2, "y": 0, "h": "m(), n()" },
+          { "id": "Q", "x": 2, "y": 2, "h": "n(), p()" },
+          { "id": "R", "x": 2, "y": 4, "h": "m()" }
+        ],
+        "edges": ["R>Q", "Q>P"]
+      }
+    },
+    {
+      "t": "chunks",
+      "hint": "Two type names, one line. **Tap the piece that decides which n() runs.**",
+      "pre": "P obj = new Q();  obj.n();",
+      "render": "code",
+      "chunks": [
+        { "txt": "P obj", "ok": false },
+        { "txt": "new Q()", "ok": true },
+        { "txt": "obj.n()", "ok": false }
+      ],
+      "expl": "Dispatch reads the [[runtime type]] — `new Q()` — never the label `P obj`. Whatever the variable is declared as, this object IS a Q, so the method search starts at Q. That single read opens every dispatch question on these papers."
+    },
+    {
+      "t": "worked",
+      "h": "Walk up, first hit wins",
+      "intro": "Fresh tree, from no paper: `P { m(), n() }` ← `Q extends P { n(), p() }` ← `R extends Q { m() }`, and Main runs `Q obj = new Q();`.",
+      "render": "code",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 2, "y": 0, "h": "m(), n()" },
+          { "id": "Q", "x": 2, "y": 2, "h": "n(), p()" },
+          { "id": "R", "x": 2, "y": 4, "h": "m()" }
+        ],
+        "edges": ["R>Q", "Q>P"],
+        "start": "Q"
+      },
+      "steps": [
+        {
+          "prompt": "obj.m() — Q declares no m(). The search moves to —",
+          "opts": ["P — one step UP", "R — the child below"],
+          "ans": 0,
+          "reveal": "Up, never down. R was never instantiated, so R::m() can never run here — P::m() is invoked."
+        },
+        {
+          "prompt": "obj.n() — both P and Q declare n(). Which runs?",
+          "opts": ["Q::n — the first declaration found going up", "P::n — the original at the top"],
+          "ans": 0,
+          "reveal": "The search stops at the FIRST hit. Q's n() overrides P's, so P::n() is dead for this object."
+        },
+        {
+          "prompt": "So the invoked set for m(), n(), p() is —",
+          "opts": ["{ P::m(), Q::n(), Q::p() }", "{ R::m(), Q::n(), Q::p() }"],
+          "ans": 0,
+          "reveal": "Any set containing a class BELOW the runtime type is auto-wrong — the exam plants exactly that."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same tree, now `R obj = new R()`. **Fill what each call runs** — start at R, walk up.",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 2, "y": 0, "h": "m(), n()" },
+          { "id": "Q", "x": 2, "y": 2, "h": "n(), p()" },
+          { "id": "R", "x": 2, "y": 4, "h": "m()" }
+        ],
+        "edges": ["R>Q", "Q>P"],
+        "start": "R"
+      },
+      "cols": ["call", "runs"],
+      "rows": [
+        ["m()", { "ans": "R::m" }],
+        ["n()", { "ans": "Q::n" }],
+        ["p()", { "ans": "Q::p" }]
+      ],
+      "bank": ["R::m", "Q::n", "Q::p", "P::m", "P::n"],
+      "expl": "m() is found immediately in R; p() lives only in Q. The decider is n(): declared in BOTH P and Q, it stops at Q — the first class going up, not the topmost. P::n is the middle-class trap the papers key against."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q10"],
+      "scenario": "XYZ",
+      "q": "Main runs: `Z obj = new Z(); obj.c(); obj.d(); obj.e(); obj.f();` — which of the following sets of methods will be invoked?",
+      "graph": {
+        "nodes": [
+          { "id": "X", "x": 2, "y": 0, "h": "c(), d(), e()" },
+          { "id": "Y", "x": 2, "y": 2, "h": "d(), f()" },
+          { "id": "Z", "x": 2, "y": 4, "h": "c(), f()" }
+        ],
+        "edges": ["Z>Y", "Y>X"],
+        "start": "Z"
+      },
+      "opts": [
+        "{ X::c(), Y::d(), X::e(), Y::f() }",
+        "{ X::c(), X::d(), X::e(), Z::f() }",
+        "{ Z::c(), Y::d(), X::e(), Z::f() }",
+        "{ Z::c(), X::d(), X::e(), Z::f() }"
+      ],
+      "ans": 2,
+      "expl": "Walk up from runtime type Z: c→Z::c, d→Y::d, e→X::e, f→Z::f. The planted near-miss is `{Z::c, X::d, X::e, Z::f}` — d must stop at Y, the FIRST declaration going up, never the topmost X. Same middle-class rule as n()→Q::n in the drill."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q67"],
+      "scenario": "ABC",
+      "q": "Main runs: `B obj = new B(); obj.u(); obj.v(); obj.w(); obj.x();` — which of the following sets of methods will be invoked?",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 2, "y": 0, "h": "u(), v(), w()" },
+          { "id": "B", "x": 2, "y": 2, "h": "v(), x()" },
+          { "id": "C", "x": 2, "y": 4, "h": "u(), x()" }
+        ],
+        "edges": ["C>B", "B>A"],
+        "start": "B"
+      },
+      "opts": [
+        "{ C::u(), B::v(), A::w(), C::x() }",
+        "{ C::u(), A::v(), A::w(), C::x() }",
+        "{ A::u(), A::v(), A::w(), C::x() }",
+        "{ A::u(), B::v(), A::w(), B::x() }"
+      ],
+      "ans": 3,
+      "expl": "The object is `new B()`, so the search starts at B and only walks UP: u→A::u, v→B::v, w→A::w, x→B::x. Every option containing `C::` is the planted trap — C sits BELOW the runtime type and was never instantiated, so its methods are unreachable here."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-fn-q57"],
+      "scenario": "ABC",
+      "q": "Same classes, new Main: `C obj = new C(); obj.u(); obj.v(); obj.w(); obj.x();` — which of the following sets of methods will be invoked?",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 2, "y": 0, "h": "u(), v(), w()" },
+          { "id": "B", "x": 2, "y": 2, "h": "v(), x()" },
+          { "id": "C", "x": 2, "y": 4, "h": "u(), x()" }
+        ],
+        "edges": ["C>B", "B>A"],
+        "start": "C"
+      },
+      "opts": [
+        "{ C::u(), B::v(), A::w(), C::x() }",
+        "{ C::u(), A::v(), A::w(), C::x() }",
+        "{ A::u(), A::v(), A::w(), C::x() }",
+        "{ A::u(), B::v(), A::w(), B::x() }"
+      ],
+      "ans": 0,
+      "expl": "Same board, new [[runtime type]]: start at C. u→C::u, v→B::v (C has no v), w→A::w, x→C::x — C's own x() overrides B's. The previous question's correct answer `{A::u, B::v, A::w, B::x}` is now the distractor: that is the `new B()` set."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 5 marks", "2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q12", "software-testing-end-term-2026-jan-fn-q12"],
+      "scenario": "AUX",
+      "q": "Main runs: `C obj = new C(); obj.u(); obj.v(); obj.w(); obj.x();` — which of the following sets of methods will be invoked?",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 2, "y": 0, "h": "u(), x()" },
+          { "id": "B", "x": 2, "y": 2, "h": "u(), v(), w()" },
+          { "id": "C", "x": 2, "y": 4, "h": "v(), x()" }
+        ],
+        "edges": ["C>B", "B>A"],
+        "start": "C"
+      },
+      "opts": [
+        "{ A::u(), C::v(), B::w(), A::x() }",
+        "{ A::u(), B::v(), B::w(), A::x() }",
+        "{ B::u(), B::v(), B::w(), A::x() }",
+        "{ B::u(), C::v(), B::w(), C::x() }"
+      ],
+      "ans": 3,
+      "expl": "From C: u climbs one step and stops at B::u — B's override beats A's original, killing every `A::u` option; v and x are declared in C itself; w lives only in B. Set: {B::u, C::v, B::w, C::x}. This exact question appeared in BOTH 2026-Jan sittings — the same walk earns the marks twice."
+    },
+    {
+      "t": "story",
+      "title": "When inheritance corrupts state",
+      "text": "A child class can break its parent's state in ways the compiler never flags. The exam names four anomalies and separates them with two questions.\n\nQuestion one: does the child RE-DECLARE a field the parent already has? Fields don't [[override]] — they hide. The object then holds two copies with one name; the child writes one, inherited code reads the other, and the print shows a stale 0. That is [[SDIA]].\n\nQuestion two: if nothing is re-declared, does the overriding method FAIL to define the inherited field — often a skipped [[super]] call? That is [[SDA]].\n\nThe other two names are decoys here: [[SVA]] needs a private field, [[ITU]] needs no overriding at all. Exam programs use protected and override — so it's always one of the first two."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these programs ends up holding TWO fields named y. **Tap it.**",
+      "a": { "txt": "`class B extends A { protected int y;  void setY(int v){ y = v; } }` — and A also declares `protected int y`", "ok": true },
+      "b": { "txt": "`class C extends B { void setY(int v){ int z = v*5; } }` — declares no field of its own", "ok": false },
+      "expl": "Re-declaring `y` duplicates it: that object now carries A::y AND B::y — the [[hiding]] setup behind every [[SDIA]] question. The second program has one y but never assigns it; that missing definition is [[SDA]] territory. Two different diseases, one question apart on every paper."
+    },
+    {
+      "t": "classify",
+      "hint": "Five children, one parent field. Sort by the tree's first question: **is a same-named field re-declared?**",
+      "buckets": ["SDIA — hiding", "SDA — missing definition"],
+      "items": [
+        { "txt": "child re-declares `protected int speed`; the parent already declares `speed`", "k": 0 },
+        { "txt": "child's override computes `int tmp = v*2;` and assigns no field at all", "k": 1 },
+        { "txt": "child's override skips the `super` call that used to set the parent's field", "k": 1 },
+        { "txt": "child adds `protected int speedUnits` — a NEW name — and writes only that", "k": 1 },
+        { "txt": "one object, two fields called `voltage`; the write lands on the child's copy", "k": 0 }
+      ],
+      "expl": "The trap is `speedUnits`: a NEW name hides nothing, so the inherited field is simply never defined — [[SDA]], not [[SDIA]]. Hiding needs the SAME name re-declared. Both diseases share one symptom — the inherited print reads a stale 0 — so diagnose by the declaration, never the output."
+    },
+    {
+      "t": "contrast",
+      "hint": "[[SVA]] blames invisibility. **Tap the parent where SVA is even possible.**",
+      "a": { "txt": "parent declares `private int balance`", "ok": true },
+      "b": { "txt": "parent declares `protected int balance`", "ok": false },
+      "expl": "SVA exists only when the child CANNOT see the field — that needs [[private]]. Every program on these papers declares its state `protected`, so SVA is a permanent distractor; [[ITU]] likewise needs a child that overrides nothing, and these programs all override. Kill both on sight, then run the two-question tree."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-end-term-2025-sep-an-q9"],
+      "q": "`Item` declares `protected int stockQuantity`; `displayStockInfo()` prints it. `Product extends Item` overrides `setStockQuantity(q)` as `super.setStockQuantity(q)`. `Laptop extends Product` declares `protected int stockQuantityUnits` and overrides `setStockQuantity(q){ stockQuantityUnits = q + 10; }` — no `super` call. Main, on a `new Laptop()`, calls `setStockQuantity(25)` then `displayStockInfo()`. Output: `Laptop 11, 0 units` instead of `Laptop 11, 35 units`, because `Laptop::setStockQuantity` never defines `stockQuantity` in `Item`. Which anomaly is present?",
+      "opts": [
+        "State Visibility Anomaly (SVA)",
+        "State Definition Anomaly (SDA)",
+        "State Definition Inconsistency Anomaly (SDIA)",
+        "Inconsistent Type Use (ITU)"
+      ],
+      "ans": 1,
+      "expl": "The override writes only the NEW name `stockQuantityUnits`; the inherited `stockQuantity` is never assigned — a missing definition: [[SDA]]. A new name hides nothing, so SDIA is the walked-into trap (same as the `speedUnits` sort item). `protected` kills SVA on sight, and overriding exists, so ITU dies too."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-an-q66"],
+      "q": "`A` declares `protected int x, y` with `setX`, `setY` and `print()`. `B extends A` overrides `setY(val)` as `super.setY(val)`. `C extends B` overrides `setX(val){ x = val + 10; }` and `setY(val){ int z = val * 3; }`. Main: `new C()`, `setX(8)`, `setY(10)`, `print()` → outputs `x = 18, y = 0` instead of `x = 18, y = 30`, because `C::setY` does not call `B::setY` and therefore does not define `y` in `A`. Which anomaly is present?",
+      "opts": [
+        "State Definition Anomaly (SDA)",
+        "State Definition Inconsistency Anomaly (SDIA)",
+        "Inconsistent Type Use (ITU)",
+        "State Visibility Anomaly (SVA)"
+      ],
+      "ans": 0,
+      "expl": "`C::setY` computes a local `z` and assigns no field — the inherited `y` is never defined: [[SDA]]. Grep B and C: no re-declared `y`, so nothing is hidden and SDIA fails. `protected` rules out SVA; there IS overriding, so ITU is out — the tree's second question decides it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 5 marks"],
+      "qids": ["software-testing-end-term-2025-may-fn-q56"],
+      "q": "Almost the same program, but B and C are rewired: `B extends A` now declares its own `protected int y` and overrides `setY(val){ y = val; }`; `C extends B` overrides `setY(val){ y = val * 3; }`. Main: `new C()`, `setX(8)`, `setY(10)`, `print()` → again `x = 18, y = 0` instead of `x = 18, y = 30`, because the inherited variable `A::y` is re-declared in the descendant `B` and therefore hides `y` in `A`. Which anomaly is present?",
+      "opts": [
+        "State Definition Anomaly (SDA)",
+        "State Definition Inconsistency Anomaly (SDIA)",
+        "Inconsistent Type Use (ITU)",
+        "State Visibility Anomaly (SVA)"
+      ],
+      "ans": 1,
+      "expl": "B DECLARES `protected int y` — two y fields now exist; `C::setY` writes B's copy (y = 30) while `A::print` reads A's stale 0: [[SDIA]]. The stem's own word 'hides' is the trigger. SDA would need a MISSING definition; here the definition happened, on the wrong copy.",
+      "why": {
+        "q": "Why SDIA and not SDA here?",
+        "opts": ["B re-declares y — a second copy exists, and the write hit the wrong one", "C::setY failed to assign any field"],
+        "ans": 0,
+        "txt": "exactly — duplicated variable = SDIA; a genuinely missing definition would be SDA."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-an-q11"],
+      "q": "`SmartBulb` declares `protected int brightness`; `powerOn()` sets `brightness = 50`; `showStatus()` prints it. `DimmerBulb extends SmartBulb` declares `protected int brightness` AGAIN and overrides `powerOn()` to set `brightness = 100`. Main: `new DimmerBulb()`, `powerOn()`, `showStatus()` → prints `Status: ON, Brightness: 0` instead of `Brightness: 100`, because `DimmerBulb::brightness` hides `brightness` in `SmartBulb`. Which anomaly is present?",
+      "opts": [
+        "State Definition Anomaly (SDA)",
+        "State Definition Inconsistency Anomaly (SDIA)",
+        "Inconsistent Type Use (ITU)",
+        "State Visibility Anomaly (SVA)"
+      ],
+      "ans": 1,
+      "expl": "`DimmerBulb` re-declares `brightness`: powerOn writes the child's copy (100) while the inherited showStatus reads SmartBulb's 0 — [[hiding]] → [[SDIA]]. Nothing is left undefined, so SDA fails. Same recipe as the y-board: re-declared field, stale print."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 5 marks"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q11"],
+      "q": "`MasterController` declares `protected int deviceId, temperature`; `displayLogs()` prints both. `ZoneController extends MasterController` declares `protected int temperature` AGAIN and overrides `updateReading`. `HighPrecisionSensor extends ZoneController` overrides `updateReading(val){ temperature = 2*val + 30; }`. Main: `new HighPrecisionSensor()`, `configureId(8)`, `updateReading(30)`, `displayLogs()` → prints `Temp = 0` instead of `Temp = 90`, because `ZoneController::temperature` hides `temperature` in `MasterController`. Which anomaly is present?",
+      "opts": [
+        "State Definition Anomaly (SDA)",
+        "State Definition Inconsistency Anomaly (SDIA)",
+        "Inconsistent Type Use (ITU)",
+        "State Visibility Anomaly (SVA)"
+      ],
+      "ans": 1,
+      "expl": "Third board, same two-copy signature: the sensor's override writes 2(30) + 30 = 90 into `ZoneController::temperature`, while the inherited `displayLogs` reads MasterController's stale 0 — [[SDIA]]. The hiding declaration can sit in the MIDDLE class; the diagnosis doesn't change. Exam-intel: the paper's own output `Device = 8` contradicts its code — `configureId(8)` dispatches to the sensor's `deviceId = id + 10`, which gives 18 — so don't let the deviceId sideshow shake you; the key grades only the temperature hiding. All three hiding questions share one trigger word: 'hides'."
+    }
+  ]
+}

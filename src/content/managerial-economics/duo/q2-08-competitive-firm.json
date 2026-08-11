@@ -1,0 +1,233 @@
+{
+  "id": "me-q2-competitive-firm",
+  "title": "The price you must take",
+  "sub": "P = MC → q* · PS triangle · profit = PS − FC",
+  "marks": "8 marks · asked in 3 of 5 sittings",
+  "glyph": "🥤",
+  "appearances": 8,
+  "terms": ["price-taker", "MR", "producer surplus", "FC"],
+  "gloss": {
+    "price-taker": ["PRICE-TAKER — a firm too small to move the market price; it can sell any amount at P", "Charge more, customers walk to the next stall; charge less, you throw money away. The market sets your price for you."],
+    "MR": ["MR — MARGINAL REVENUE: the revenue from selling one more unit", "For a price-taker every extra unit fetches exactly P, so MR = P."],
+    "MC": ["MC — MARGINAL COST: the cost of producing the next unit", "Quiz-1's slope of total cost; here it rises as output grows."],
+    "producer surplus": ["PRODUCER SURPLUS (PS) — the area between the price line and the MC curve up to q*; equals TR − VC", "Every unit before q* costs less than P — PS stacks up all those gaps. Fixed cost is NOT subtracted."],
+    "FC": ["FC — FIXED COST: the bill that exists even at zero output", "Rent, licences — it never enters MC or PS, but profit must pay it."],
+    "VC": ["VC — VARIABLE COST: the output-dependent cost; the area UNDER the MC curve", "Integrate MC (reverse Quiz-1's derivative): 10 + 2q becomes 10q + q²."],
+    "TR": ["TR — TOTAL REVENUE = P × q", "Price times units sold."],
+    "ATC": ["ATC — AVERAGE TOTAL COST = TC ÷ q", "The whole bill per unit; profit is positive exactly when P > ATC at q*."],
+    "AVC": ["AVC — AVERAGE VARIABLE COST = VC ÷ q", "Variable cost per unit — the shutdown yardstick: operate only if P covers it."]
+  },
+  "scenarios": {
+    "CF1": "A competitive firm's marginal cost of producing output q is **MC(q) = 3 + 2q**. The market price of the firm's product is **₹9**. (2025-Jan and 2026-Jan board; data restated from the paper.)",
+    "CF2": "A competitive firm's marginal cost of producing output q is **MC(q) = 6 + 4q**. The market price of the firm's product is **₹18**. (2025-May board.)"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The stall that can't set a price",
+      "text": "At the college fest, thirty stalls sell the same mango lassi at the going ₹32. Charge ₹35 and buyers walk two steps left; charge ₹30 and you've thrown money away. Meera's stall is a [[price-taker]] — the market hands her P, and every extra glass sells at exactly P.\n\nSo her [[MR]] — the money from one more glass — is simply the price. The universal profit rule MR = MC then collapses to one line: **make glasses until P = MC**. Her [[MC]] rises as she rushes (ice runs low, help gets hired), so the rising MC climbs up to meet the flat price from below — and where they meet is the stopping glass, q*.\n\nFind q* on Meera's stall first; the exam's boards run the identical line."
+    },
+    {
+      "t": "worked",
+      "h": "Find the stopping glass",
+      "intro": "Meera's lassi stand: fest price ₹32 a glass, and the cost of the NEXT glass rises as she rushes: MC(q) = 10 + 2q.",
+      "steps": [
+        {
+          "prompt": "Her MR, glass after glass —",
+          "opts": ["₹32, for every glass", "falls as she sells more"],
+          "ans": 0,
+          "reveal": "Price-taker: every glass fetches the going ₹32, so MR = P. Only a firm that must cut its price to sell more has MR below P."
+        },
+        {
+          "prompt": "Set P = MC: 32 = 10 + 2q →",
+          "opts": ["q* = 11", "q* = 16"],
+          "ans": 0,
+          "reveal": "2q = 32 − 10 = 22 → q* = 11. Getting 16 means solving 32 = 2q — the dropped-intercept slip the papers fish for."
+        },
+        {
+          "prompt": "The 12th glass: MC(12) = 34. Make it?",
+          "opts": ["no — it costs more than it earns", "yes — more glasses, more profit"],
+          "ans": 0,
+          "reveal": "34 > 32: past q* every glass loses money. Rising MC cutting the flat price FROM BELOW is exactly what makes q* a maximum, not a minimum."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "Fest price ₹32 everywhere. **One glass at a time: make it only if it earns more than it costs.**",
+      "buckets": ["make it", "stop before it", "this is exactly q*"],
+      "items": [
+        { "txt": "🥤 next glass's MC = ₹30", "k": 0 },
+        { "txt": "🥤 next glass's MC = ₹34", "k": 1 },
+        { "txt": "🥤 next glass's MC = ₹32", "k": 2 },
+        { "txt": "🥤 next glass's MC = ₹14", "k": 0 },
+        { "txt": "🥤 next glass's MC = ₹44", "k": 1 }
+      ],
+      "expl": "One test, every time: MC below P → make it, above → don't, equal → you've found q*. That's all P = MC means — the algebra just finds the equal point in one step instead of glass by glass."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark", "2026-Jan · 1 mark"],
+      "qids": [
+        "managerial-economics-quiz-2-2025-jan-q225",
+        "managerial-economics-quiz-2-2026-jan-q25"
+      ],
+      "scenario": "CF1",
+      "q": "What level of output (q) will the firm produce?",
+      "opts": ["2", "3", "4", "5"],
+      "ans": 1,
+      "hints": ["MR = P for a price-taker — set P = MC"],
+      "expl": "P = MC: 9 = 3 + 2q → 2q = 6 → q = **3**. Flank check: at q = 2 the next unit costs 7 but sells for 9 (keep going); at q = 4 it costs 11 (too far). Solving 9 = 2q by dropping the intercept lands near 4 and 5 — the planted slips. Word-identical in 2025-Jan and 2026-Jan."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q55"],
+      "scenario": "CF2",
+      "q": "What level of output (q) will the firm produce?",
+      "opts": ["2", "3", "4", "5"],
+      "ans": 1,
+      "expl": "Same recipe, doubled board: 18 = 6 + 4q → 4q = 12 → q = **3** again. Flanks: MC(2) = 14 < 18 (produce), MC(4) = 22 > 18 (stop). Doubling P and MC together leaves the crossing point untouched."
+    },
+    {
+      "t": "story",
+      "title": "The gap you pocket",
+      "text": "Meera's 11th glass costs ₹32 — the last one worth making. But her FIRST glass cost only ₹12 to make and still sold for ₹32. Every glass before q* earns a gap between the price and its marginal cost.\n\nStack those gaps and you get [[producer surplus]] — the area between the flat price line and the rising MC curve, from zero to q*. With a straight MC that region is a triangle: ½ × base × height, where the base is q* and the height is P − MC(0) — the gap at the START, because by q* the gap has shrunk to nothing.\n\nSame number three ways: the triangle, the integral of (P − MC), or [[TR]] − [[VC]] (VC being the area UNDER the MC line). The papers accept one; you'll own all three."
+    },
+    {
+      "t": "worked",
+      "h": "The gap triangle",
+      "graph": {
+        "nodes": [
+          { "id": "P0", "x": 0, "y": 1, "h": "P = 32" },
+          { "id": "P1", "x": 5, "y": 1 },
+          { "id": "M0", "x": 0, "y": 4, "h": "MC(0) = 10" },
+          { "id": "Q", "x": 4, "y": 1, "h": "q* = 11" }
+        ],
+        "edges": ["P0-P1", "M0-Q", "P0-M0"]
+      },
+      "intro": "Drawn: the flat ₹32 price line, Meera's rising MC climbing from 10 to meet it at q* = 11. The wedge between the two lines is her surplus — measure it.",
+      "steps": [
+        {
+          "prompt": "The gap at q = 0 —",
+          "opts": ["32 − 10 = 22", "32"],
+          "ans": 0,
+          "reveal": "Height = P − MC(0). Using the full price as the height is the wrong-height slip this family plants in its options."
+        },
+        {
+          "prompt": "The gap at q* = 11 —",
+          "opts": ["0 — MC has climbed up to P", "still 22"],
+          "ans": 0,
+          "reveal": "At the stopping glass MC equals P, so the gap is zero. Multiplying that final gap by q gives 0 — not even on this family's option lists, the instant tell that you measured at the wrong end."
+        },
+        {
+          "prompt": "PS = ½ × 11 × 22 =",
+          "opts": ["121", "242"],
+          "ans": 0,
+          "reveal": "The gaps shrink linearly, so the region is a TRIANGLE: ½ × base × height = 121. The rectangle 242 double-counts."
+        },
+        {
+          "prompt": "Cross-check: VC = area under MC = 10q + q², so TR − VC =",
+          "opts": ["352 − 231 = 121 ✓", "352 − 110"],
+          "ans": 0,
+          "reveal": "Integrate MC to get [[VC]] — reverse the derivative: 10 → 10q, 2q → q². 352 − 110 forgot the q² pile. Three routes, one number: 121."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Any flat-price, straight-MC board. **Tap the producer-surplus formula.**",
+      "a": { "txt": "½ × q* × (P − MC(0))", "ok": true },
+      "b": { "txt": "q* × (P − MC(q*))", "ok": false },
+      "expl": "The height lives at the START, where the gap is widest; by q* the gap is zero — so b multiplies by 0 and returns 0, an answer that never even appears on this family's option lists. And the ½ matters: the gaps shrink linearly, making a triangle, never a rectangle."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark", "2026-Jan · 1 mark"],
+      "qids": [
+        "managerial-economics-quiz-2-2025-jan-q226",
+        "managerial-economics-quiz-2-2026-jan-q26"
+      ],
+      "scenario": "CF1",
+      "q": "Producer surplus of the firm is",
+      "opts": ["7", "8", "9", "6"],
+      "ans": 2,
+      "hints": ["height = P − MC(0), base = q*"],
+      "expl": "Height 9 − 3 = 6 at q = 0, base q* = 3: ½ × 3 × 6 = **9** — or [[TR]] − [[VC]] = 27 − 18. The **6** option subtracts the fixed cost — that's profit's job, a different question; [[producer surplus]] keeps FC out. Multiplying the FINAL gap (9 − 9 = 0) by q is the other classic dead end — its 0 isn't even on the list.",
+      "why": {
+        "q": "Quick why-check — 6 is wrong here because:",
+        "opts": ["PS deliberately ignores fixed cost; subtracting it builds profit, a different number", "6 is smaller than the triangle's height"],
+        "ans": 0,
+        "txt": "exactly — PS = TR − VC, full stop. Charging the fixed bill is the NEXT act's job."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q56"],
+      "scenario": "CF2",
+      "q": "Producer surplus of the firm is",
+      "opts": ["17", "18", "19", "20"],
+      "ans": 1,
+      "expl": "Height = 18 − 6 = **12**, not 18 — then ½ × 3 × 12 = **18** (or [[TR]] − [[VC]] = 54 − 36). The 17/19/20 cluster catches small slips: taking the full price as the height, or dropping MC's constant when integrating. Height is always P minus the MC INTERCEPT."
+    },
+    {
+      "t": "story",
+      "title": "Surplus is not the verdict",
+      "text": "Is Meera actually profitable? [[producer surplus]] ignored one bill: the ₹46 table rent — the [[FC]] that exists even at zero glasses. Profit charges it: **profit = PS − FC**. Triangle beats the fixed bill → positive profit; equivalently [[TR]] beats total cost, or P beats [[ATC]] at q*.\n\nOne temptation the papers plant: \"competitive firms earn zero profit\". That's the LONG-RUN benchmark — free entry flooding in until P falls to minimum ATC. The exam's numbers are a short-run snapshot where that stampede hasn't happened yet: compute the verdict, don't recite the slogan.\n\nRun the verdict machine on Meera's books, then deliver the exam's two verdicts."
+    },
+    {
+      "t": "worked",
+      "h": "The verdict machine",
+      "intro": "Meera's full books: P = ₹32, q* = 11, PS = ₹121 — and now [[AVC]](q) = 10 + q with the fest's table rent FC = ₹46.",
+      "steps": [
+        {
+          "prompt": "VC at q* —",
+          "opts": ["AVC(11) × 11 = 21 × 11 = 231", "10 × 11 = 110"],
+          "ans": 0,
+          "reveal": "AVC(11) = 10 + 11 = 21 per glass, times 11 glasses = 231 — matching the area under MC. The 110 froze AVC at its intercept."
+        },
+        {
+          "prompt": "Profit = TR − TC = 352 − (231 + 46) =",
+          "opts": ["75", "121"],
+          "ans": 0,
+          "reveal": "Charging the fixed ₹46 turns surplus into profit: 75. Stopping at 121 reports PS and calls it profit — the exam's favourite blur."
+        },
+        {
+          "prompt": "Shortcut check: PS − FC =",
+          "opts": ["121 − 46 = 75 ✓", "121 + 46 = 167"],
+          "ans": 0,
+          "reveal": "Profit = PS − FC, always. The verdict is positive exactly when the triangle beats the fixed bill."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Meera's ₹46 table rent. **Tap the measure that charges it.**",
+      "a": { "txt": "profit", "ok": true },
+      "b": { "txt": "producer surplus", "ok": false },
+      "expl": "PS stops at TR − VC; only profit goes on to subtract [[FC]]. The two live one subtraction apart, and a PS option list can hide the profit number inside it — so always answer the question that was ASKED."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q227"],
+      "scenario": "CF1",
+      "q": "Now also given: the firm's average variable cost is **AVC(q) = 3 + q** and its fixed costs are **₹3**. The firm is earning —",
+      "opts": ["Positive economic profit", "Negative economic profit", "Zero economic profit", "Cannot say"],
+      "ans": 0,
+      "hints": ["profit = PS − FC, or TR − TC"],
+      "expl": "q* = 3; VC = AVC(3) × 3 = 6 × 3 = 18, TC = 21, [[TR]] = 27 → profit is **positive** (instantly: PS 9 > FC 3). \"Zero\" is the long-run P = min [[ATC]] benchmark — free entry hasn't happened inside this question. \"Cannot say\" fails because price, MC, AVC and FC are all on the table."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q57"],
+      "scenario": "CF2",
+      "q": "Now also given: the firm's average variable cost is **AVC(q) = 3 + q** and its fixed costs are **₹3**. The firm will be earning —",
+      "opts": ["Positive economic profit", "Negative economic profit", "Zero economic profit", "Cannot say"],
+      "ans": 0,
+      "expl": "[[TR]] = 54; with the printed AVC: TC = 18 + 3 = 21 → profit +33; costing from MC instead ([[VC]] = 6q + 2q² = 36): TC = 39 → +15. The paper's data is internally inconsistent — AVC = 3 + q implies MC = 3 + 2q, not 6 + 4q — but EVERY reading gives **positive** profit, which is why the key stands. When printed data clashes, check whether the asked verdict survives both readings before panicking."
+    }
+  ]
+}

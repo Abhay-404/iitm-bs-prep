@@ -1,0 +1,250 @@
+{
+  "id": "cf-q2-short-selling-diversification",
+  "title": "Betting against, betting wide",
+  "sub": "short selling · capped gain, unbounded loss · σ/√n rule",
+  "marks": "30 marks · asked in all 4 sittings",
+  "glyph": "🎲",
+  "appearances": 9,
+  "terms": ["short selling", "margin", "uncorrelated", "square-root-of-n rule"],
+  "gloss": {
+    "short selling": ["SHORT SELLING — sell borrowed shares now at P₀, buy them back later at P₁: profit = n(P₀ − P₁)", "Sell first, buy later — the profitable order when you expect a FALL."],
+    "long position": ["LONG POSITION — buy first, sell later: the ordinary bet that prices rise", "Loss capped at what you paid; gains uncapped — the mirror image of a short."],
+    "margin": ["MARGIN — collateral a broker demands so a losing short seller can't walk away", "The deposit standing between your unbounded downside and the broker's money."],
+    "portfolio weight": ["PORTFOLIO WEIGHT (w) — the fraction of your money placed in one asset; a short makes it NEGATIVE", "Weights sum to 1; a −0.2 weight means you've shorted a fifth of your wealth's worth."],
+    "uncorrelated": ["UNCORRELATED (ρ = 0) — the assets' ups and downs bear no relation; every pairwise covariance is zero", "One bet's outcome says nothing about another's — the cross-terms die."],
+    "variance": ["VARIANCE (σ²) — the average squared distance of returns from their mean: risk in squared units", "Square-root it to get σ, risk in plain return units."],
+    "standard deviation": ["STANDARD DEVIATION (σ) — the square root of variance: the typical distance from the mean return", "The exam's unit of risk: σ = 20% means returns typically stray about 20 points."],
+    "square-root-of-n rule": ["SQUARE-ROOT-OF-N RULE — equal weights, uncorrelated assets: Var_p = σ²/n, so σ_p = σ/√n", "Variance shrinks by n; σ shrinks only by √n. Dividing σ by n itself is the planted trap."],
+    "expected return": ["EXPECTED RETURN (E[r]) — the probability-weighted average return", "Averages just average: diversification leaves the mean exactly where it was."]
+  },
+  "scenarios": {},
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: your friend is convinced a hyped stock will CRASH next month — but he doesn't own a single share of it. Can he still make money if he turns out right?",
+      "opts": ["Yes — there's a way to sell first and buy back later", "No — you can't sell what you don't own"],
+      "ans": 0,
+      "expl": "He can: borrow the shares, sell them today, buy them back after the crash, return them — pocketing the fall. Markets let you bet AGAINST as well as for, and this lesson prices that bet, exposes its hidden danger, then flips to the opposite instinct: betting wide instead of bold."
+    },
+    {
+      "t": "story",
+      "title": "Selling what you don't own",
+      "text": "Every trade so far bought first and sold later — a bet that prices rise. This lesson opens with the reverse bet. Convinced a stock will fall? BORROW the shares, sell them today at P₀, buy them back later at P₁, and hand them back. That is [[short selling]]. Profit per share = P₀ − P₁, times the n shares shorted: fall and you pocket the gap, rise and you pay it.\n\nIn portfolio language a short is simply a negative [[portfolio weight]] — the w ≥ 0 rule, relaxed.\n\nFour papers grade this act: one definition and three profit calculations. Then a darker question — how badly can the reverse bet go wrong?"
+    },
+    {
+      "t": "worked",
+      "h": "One short, run through",
+      "intro": "Fresh trade: you short **40 shares** at **₹150**. Watch the cash.",
+      "steps": [
+        {
+          "prompt": "Day 1: borrow 40 shares, sell at ₹150. You now hold —",
+          "opts": ["₹6,000 cash — but you OWE 40 shares back", "₹6,000, free and clear"],
+          "ans": 0,
+          "reveal": "The proceeds land instantly, but the debt is denominated in SHARES, not rupees: 40 of them must come back, whatever they cost by then."
+        },
+        {
+          "prompt": "A month on, the price is ₹120. You buy back: 40 × 120 = ₹4,800. Profit —",
+          "opts": ["6,000 − 4,800 = ₹1,200", "₹120 — the new price"],
+          "ans": 0,
+          "reveal": "Profit = n × (P₀ − P₁) = 40 × 30 = ₹1,200. A price is never a profit — one sitting plants the bare prices themselves as options."
+        },
+        {
+          "prompt": "Rewind — the price instead RISES to ₹165. You —",
+          "opts": ["LOSE 40 × 15 = ₹600 — shorts bleed when prices rise", "still profit — shorting always pays"],
+          "ans": 0,
+          "reveal": "The bet has a direction: shorts win on falls and lose on rises. Hold that thought — the next act asks how bad the loss can get."
+        }
+      ]
+    },
+    {
+      "t": "build",
+      "hint": "The short seller's ledger, per share. **Build the profit.**",
+      "pre": "\\text{profit per share} =",
+      "slots": 2,
+      "sep": "\\; - \\;",
+      "bank": ["P_0", "P_1", "n", "2P_0"],
+      "ans": ["P_0", "P_1"],
+      "render": "math",
+      "expl": "Sale price minus buy-back price: P₀ − P₁ — the ORDER is the whole trade, because you sold first and bought later. Flip it to P₁ − P₀ and you've priced an ordinary long. Multiply by the n shares afterwards for the total."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two sellers at the same counter. **Tap the SHORT seller.**",
+      "a": { "txt": "📉 sells 30 borrowed shares today, planning to buy them back cheaper next month", "ok": true },
+      "b": { "txt": "💰 sells 30 shares he bought last year, locking in his gain", "ok": false },
+      "expl": "The defining mark of a short is selling what you don't OWN — a 30-share debt that must be bought back. Selling shares you already hold just closes a [[long position]]: no borrowing, no buy-back, no bet on a fall. The definition question hides exactly this pair."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q230"],
+      "q": "Short selling refers to",
+      "opts": [
+        "Buying stock at a low price and selling them at a higher price.",
+        "Selling stocks you own for immediate profit.",
+        "Selling stocks, you don’t own in the hope of buying them back at a lower price.",
+        "Selling the stocks which are trading at minimum price."
+      ],
+      "ans": 2,
+      "expl": "Short selling = selling **borrowed** stock hoping to re-buy it cheaper — not owning it is the whole point. Buy-low-sell-high is an ordinary [[long position]]; selling stock you own merely closes one; and the current price LEVEL is irrelevant — the bet is on the direction of the move, not on 'minimum price'. In portfolio terms: a negative [[portfolio weight]]."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q257"],
+      "q": "Rakesh short sells **50 shares** of Wipro Inc at the current price of **Rs 200**. At the end of 1 year the share price drops to **Rs 190**. How much profit does Rakesh make by exercising the short on Wipro shares?",
+      "opts": ["Rs 190", "Rs 200", "Rs 500", "Rs 1000"],
+      "ans": 2,
+      "hints": ["profit = n × (P₀ − P₁)", "proceeds 50 × 200, cover 50 × 190"],
+      "expl": "50 × (200 − 190) = 50 × 10 = **Rs 500** — proceeds 10,000, buy-back 9,500. The Rs 190 and Rs 200 cards are bare PRICES copied into the answer box; a price is never a profit. Rs 1000 doubles the fall — it needs a drop to 180, not 190."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q237"],
+      "q": "An investor short sells **100 shares** of Tech Inc at the current price of **Rs 300**. At the end of 1 year the price drops to **Rs 275**. How much profit does the investor make from the short sale (assuming no additional costs for this trade)?",
+      "opts": ["Rs. 2500", "Rs. 2750", "Rs. 3000", "The investor incurs a loss."],
+      "ans": 0,
+      "expl": "100 × (300 − 275) = 100 × 25 = **₹2,500**, and the stem says to ignore extra costs, so that's the whole answer. ₹3,000 needs a ₹30 fall (to 270) and ₹2,750 a ₹27.50 fall — neither is this board's ₹25. 'Incurs a loss' points the bet backwards: the price FELL, which is exactly what a short wants."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q12"],
+      "q": "You short-sell **80 shares** of a stock at **Rs 60** per share. One year later, you buy them back at **Rs 55** per share. Ignoring interest and transaction costs, what is your total profit?",
+      "opts": ["Rs 480", "Rs 400", "Rs 320", "You do not make any profit."],
+      "ans": 1,
+      "expl": "80 × (60 − 55) = 80 × 5 = **Rs 400**. The 480 and 320 cards need per-share falls of ₹6 and ₹4 — this board's fall is ₹5, and the stem explicitly ignores costs, so nothing shaves it. 'No profit' is the shorts-always-lose reflex; the price fell, the short won. Third board, same one-liner: n × (P₀ − P₁)."
+    },
+    {
+      "t": "story",
+      "title": "The mirror with a missing floor",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 0, "y": 0, "h": "price → 0: profit caps at +P₀" },
+          { "id": "B", "x": 2, "y": 2, "h": "price = P₀: breakeven" },
+          { "id": "C", "x": 4, "y": 4, "h": "price ↑↑: loss, no floor" }
+        ],
+        "edges": ["A-B", "B-C"]
+      },
+      "text": "Plot a [[long position]]'s profit against the final price: you lose at most your stake, and gains run without limit. A short is that picture MIRRORED — drawn above — and the mirror has a missing floor.\n\nBest case: the stock dies. Zero is a hard floor for a price, so your profit CAPS at the sale price P₀. Worst case: there is no ceiling on a price. At triple P₀ you've lost double your maximum possible gain; at ten times, you're ruined. Capped upside, unbounded downside.\n\nThat asymmetry is the exam's 'potential risk of short selling' — and the reason brokers demand [[margin]] and can force a short closed mid-squeeze."
+    },
+    {
+      "t": "tablefill",
+      "hint": "You shorted 1 share at **₹100**. **Fill the profit cells** for each final price.",
+      "cols": ["final price P₁", "profit = 100 − P₁"],
+      "rows": [
+        ["0 (company busts)", { "ans": 100 }],
+        ["240", { "ans": -140 }],
+        ["700", "−600"]
+      ],
+      "expl": "The best row is the FIRST: prices stop at zero, so profit caps at the ₹100 you sold for. The loss column has no such stop — 240 costs you 140, 700 costs you 600, and nothing prevents worse. Capped gain, unbounded loss: memorise the shape, not the numbers."
+    },
+    {
+      "t": "compare",
+      "q": "For that short at ₹100, compare the sizes:",
+      "a": "the biggest profit the short can ever deliver",
+      "b": "the biggest loss it can ever deliver",
+      "ans": "<",
+      "expl": "Profit caps at ₹100 — the price's floor is zero. The loss has no cap, because the price has no ceiling. A [[long position]] is the exact mirror: capped loss, unbounded gain — keep the two shapes straight and the risk question answers itself."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q244"],
+      "q": "What is the potential risk of [[short selling]]?",
+      "opts": ["Limited loss potential", "Unlimited profit potential", "Unlimited loss potential", "No financial risk"],
+      "ans": 2,
+      "expl": "The buy-back price has NO ceiling, so the loss is **unlimited** — while the best case is capped at P₀, since prices stop at zero. 'Unlimited profit' belongs to the long side of the mirror, and 'limited loss' is exactly backwards. This asymmetry is why brokers demand [[margin]] from short sellers."
+    },
+    {
+      "t": "story",
+      "title": "Betting wide",
+      "text": "Now the opposite instinct: instead of one bold bet, spread the money over MANY unrelated ones. Equal weights 1/n across n [[uncorrelated]] assets: in the portfolio [[variance]], every cross-term carries a zero covariance and dies; what survives is n copies of (1/n)²σ². So Var_p = σ²/n — and square-rooting gives the [[square-root-of-n rule]]: **σ_p = σ/√n**. The variance divides by n; the [[standard deviation]] divides only by √n. One square root, two exam options apart.\n\nAnd the lunch is free: the portfolio's [[expected return]] is a plain average of identical means — untouched. Risk falls, return doesn't.\n\nWith ρ = 0, risk washes toward zero as n grows. Real assets are correlated — that is where the washing stops, two lessons from now."
+    },
+    {
+      "t": "worked",
+      "h": "The washing machine",
+      "intro": "Fresh basket: **36** [[uncorrelated]] assets, each with σ = **18%**, equal weights 1/36.",
+      "steps": [
+        {
+          "prompt": "Uncorrelated ⇒ every cross-term dies. Var_p = 36 × (1/36)² × 0.18² = —",
+          "opts": ["0.18²/36 — variance divides by n", "0.18² — variance doesn't change"],
+          "ans": 0,
+          "reveal": "n copies of w²σ² with w = 1/n collapse to σ²/n. An unchanged σ is the ρ = 1 world — perfectly correlated assets, no washing at all."
+        },
+        {
+          "prompt": "So σ_p = —",
+          "opts": ["18%/√36 = 3%", "18%/36 = 0.5%"],
+          "ans": 0,
+          "reveal": "The VARIANCE divides by n, so σ divides by √n = 6. Dividing σ by n itself double-shrinks — it is the exam's favourite wrong door in this family."
+        },
+        {
+          "prompt": "And the portfolio's expected return —",
+          "opts": ["unchanged — means average, they don't diversify", "also falls by √36"],
+          "ans": 0,
+          "reveal": "E[r] is a weighted average of identical means: exactly what one asset offered. Risk fell from 18% to 3% for free — that free lunch is the whole point."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "A stem hands you: 49 uncorrelated assets, σ = 14% each, expected return 11%, equal weights. **Tap every given the σ_p calculation actually uses.**",
+      "items": [
+        { "txt": "n = 49 assets", "ok": true },
+        { "txt": "σ = 14% per asset", "ok": true },
+        { "txt": "uncorrelated (ρ = 0)", "ok": true },
+        { "txt": "expected return 11%", "ok": false },
+        { "txt": "equal weights 1/49", "ok": true }
+      ],
+      "expl": "The mean is the planted spectator — it reappears untouched as the portfolio's return but never enters σ_p = 14%/√49 = 2%. Everything else is load-bearing: n sets the divisor √49 = 7, ρ = 0 kills the cross-terms, and equal weights are what collapse the formula to σ/√n."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["corporate-finance-quiz-2-2024-sep-q231"],
+      "q": "You create a portfolio of **16 identical assets** that have an expected return of **20%** and a standard deviation of **20%**. These 16 assets are [[uncorrelated]] with each other. What is the standard deviation of your portfolio?",
+      "opts": ["20%", "10%", "5%", "1.25%"],
+      "ans": 2,
+      "hints": ["σ_p = σ/√n — what is √16?", "check via variance: 0.04/16 = 0.0025"],
+      "expl": "σ_p = 20%/√16 = **5%** (variance route: 0.04/16 = 0.0025 → √ = 5%). The 20% card is the ρ = 1 no-diversification answer — these assets are uncorrelated; 1.25% divides σ by n = 16, the double-shrink — only the VARIANCE scales by 1/n. The 20% expected return is the spectator you just tapped around.",
+      "why": {
+        "q": "Quick why-check — divide by √16, not 16, because:",
+        "opts": ["the 1/n shrink happens in VARIANCE units, and σ is its square root", "16 assets pair up into 4 groups"],
+        "ans": 0,
+        "txt": "exactly — Var_p = σ²/n, and taking the square root turns the n into √n."
+      }
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-jan-q254"],
+      "q": "You create a portfolio of **9 identical assets** with an expected return of **22%** and a standard deviation of **12%**. The 9 assets are uncorrelated with each other. What is the standard deviation of your portfolio?",
+      "opts": ["32%", "12%", "8%", "4%"],
+      "ans": 3,
+      "speed": true,
+      "expl": "12%/√9 = **4%** — and the 22% mean is a spectator again. The 12% card is ρ = 1's no-benefit answer, and 32% EXCEEDS every asset's own risk, which diversification can never do. Same recipe, new digits."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2025-sep-q231"],
+      "q": "An equally weighted portfolio is formed from **25 uncorrelated assets**. Each asset has a standard deviation of **25%**. What is the standard deviation of the portfolio?",
+      "opts": ["1%", "5%", "10%", "25%"],
+      "ans": 1,
+      "speed": true,
+      "expl": "25%/√25 = **5%**. The 1% card is σ/n — the double-shrink door; 25% is the ρ = 1 card; and 10% fits no route on this board (it would need n ≈ 6.25). Variance check: 0.0625/25 = 0.0025 → 5%."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-2-2026-jan-q3"],
+      "q": "An equally weighted portfolio of **100 uncorrelated assets**, each with a standard deviation of return of **25%**, has a portfolio standard deviation of",
+      "opts": ["250%", "25%", "2.5%", "0.25%"],
+      "ans": 2,
+      "speed": true,
+      "expl": "25%/√100 = **2.5%**. The 0.25% card divides by 100 — the σ/n door again; 25% is ρ = 1; and 250% MULTIPLIES by 10, though diversifying uncorrelated bets can never raise risk above the assets' own. Fourth board, same one-liner: σ/√n."
+    }
+  ]
+}

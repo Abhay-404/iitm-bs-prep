@@ -1,0 +1,256 @@
+{
+  "id": "cf-q1-npv-payback",
+  "title": "Two rulers: value and speed",
+  "sub": "NPV rule · three-project showdown · payback clock · liquidity",
+  "marks": "28 marks over 4 sittings · asked in all 4 papers",
+  "glyph": "⚖️",
+  "appearances": 7,
+  "terms": ["NPV", "payback period", "mutually exclusive", "IRR", "profitability index"],
+  "gloss": {
+    "NPV": ["NPV — NET PRESENT VALUE: PV of all inflows minus the initial cost", "The project's value creation in today's rupees. Positive = worth doing; among rivals, highest positive wins."],
+    "PV": ["PV — PRESENT VALUE: a future amount divided by (1+r)^t", "What a future rupee is worth today — L1's FV = PV(1+r)^t, run backwards."],
+    "discount rate": ["DISCOUNT RATE (r) — the required return used to shrink future cash to today's value", "The opportunity cost of money: what your rupees could earn elsewhere instead."],
+    "mutually exclusive": ["MUTUALLY EXCLUSIVE — at most ONE of the candidate projects can be chosen", "Taking one closes the others, so rank them and take the single best."],
+    "annuity": ["ANNUITY — equal payments at regular intervals: PV = C × [1 − (1+r)^(−n)]/r", "L5's tool: one factor prices a whole stream of equal payments."],
+    "payback period": ["PAYBACK PERIOD — time until UNDISCOUNTED cumulative inflows equal the outlay", "How fast the money comes back, in raw rupees — a speed gauge, not a value gauge."],
+    "IRR": ["IRR — the discount rate at which a project's NPV equals exactly zero", "A return percentage over the project's whole life — a rate, not a speed."],
+    "profitability index": ["PROFITABILITY INDEX (PI) — PV of inflows ÷ initial cost", "Value created per rupee invested — a rationing ratio, still silent about speed."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: your **₹10,000** can take one of two offers. Offer 1: **₹16,000** back after 6 years. Offer 2: **₹12,000** back next year. Money around you earns 10%/yr. Which offer is worth more today?",
+      "opts": ["The quick ₹12,000 — six years of 10% eats the big number", "The ₹16,000 — it's simply more money"],
+      "ans": 0,
+      "expl": "At 10%, ₹16,000 six years away is worth 16,000/1.771561 ≈ ₹9,031 today — it actually LOSES you money, while the quick ₹12,000 is worth ₹10,909. Big-but-late loses to modest-but-soon more often than instinct expects. This lesson builds the two rulers that settle it: one measures value, one measures speed."
+    },
+    {
+      "t": "story",
+      "title": "One ruler in today's rupees",
+      "text": "Week 3's question sounds simple: a project costs money today and pays money later — take it or not? And with several on the table, WHICH one?\n\nEverything you've built so far — discounting, [[PV]], annuities — collapses into one ruler: [[NPV]], the present value of everything the project pays, minus what it costs today. Because both sides are in today's rupees, the difference means something absolute: an NPV of +₹300 says this project makes you ₹300 richer, now.\n\nThe rule: take any project whose NPV is positive; among [[mutually exclusive]] rivals, take the HIGHEST positive one. Rupees of value created — not gross cash returned, not cheapness of entry — make the decision."
+    },
+    {
+      "t": "build",
+      "hint": "One ruler, two pieces. **Assemble the NPV.**",
+      "pre": "\\mathrm{NPV} =",
+      "slots": 2,
+      "sep": "\\; - \\;",
+      "bank": ["PV(\\text{inflows})", "\\text{initial cost}", "FV(\\text{inflows})", "\\text{total raw inflows}"],
+      "ans": ["PV(\\text{inflows})", "\\text{initial cost}"],
+      "render": "math",
+      "expl": "Present value of what it pays, MINUS what it costs today — both in today's rupees, so the difference is real wealth created. Raw totals and future values both break the ruler: cash sitting at different dates can only be added AFTER discounting. The cost is subtracted once, at the end."
+    },
+    {
+      "t": "worked",
+      "h": "Two projects, one choice",
+      "intro": "Mutually exclusive pair, money costs **10%**/yr. Project P: costs **₹900**, pays **₹550** next year and **₹605** the year after. Project Q: costs **₹550**, pays **₹726** two years from now.",
+      "steps": [
+        {
+          "prompt": "P's inflows in today's rupees: 550/1.1 + 605/1.21 =",
+          "opts": ["500 + 500 = ₹1,000", "550 + 605 = ₹1,155"],
+          "ans": 0,
+          "reveal": "Each flow is divided by (1+r)^t first — rupees at different dates can never be added raw."
+        },
+        {
+          "prompt": "NPV of P = 1,000 − 900 =",
+          "opts": ["+₹100", "+₹1,000 — the PV is the value"],
+          "ans": 0,
+          "reveal": "NET present value: the outlay comes off. P makes you ₹100 richer in today's money."
+        },
+        {
+          "prompt": "Q: PV = 726/1.21 = 600, so NPV = +50. Choose —",
+          "opts": ["P — the higher NPV: +100 beats +50", "Q — it ties up less cash upfront"],
+          "ans": 0,
+          "reveal": "The outlay is already inside the NPV, so cheapness earns no extra credit. Highest positive NPV wins, full stop."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q135"],
+      "q": "Sahitya Inc. can invest in at most ONE of two projects; its required rate of return is **5%**. Project A costs **₹12,000** and generates **₹5,000** in year one and **₹10,000** in year two. Project B costs **₹10,000** and generates **₹5,000**, **₹4,000**, **₹3,000** and **₹2,000** in years one to four. Which of the following is true?",
+      "opts": [
+        "Sahitya Inc. should prefer Project B as it has a higher net present value than Project A.",
+        "Sahitya Inc. should prefer Project A as it has a higher net present value than Project B.",
+        "Sahitya Inc. is indifferent between Project A and Project B as both have the same net present value.",
+        "Sahitya Inc. should not invest in either projects A or B as both have a negative net present value."
+      ],
+      "ans": 0,
+      "hints": ["Discount every flow at 5%, then subtract each project's own cost", "Factors: 0.9524, 0.9070, 0.8638, 0.8227"],
+      "expl": "A: 4,761.90 + 9,070.29 − 12,000 = **+1,832**; B: 4,761.90 + 3,628.12 + 2,591.51 + 1,645.40 − 10,000 = **+2,627** → prefer B. 'Prefer A' baits the gross-inflow glance — A's ₹15,000 tops B's ₹14,000 — but [[NPV]] discounts the flows AND nets off the different outlays. Both NPVs are positive (killing 'neither') and differ by about 795 (killing 'indifferent')."
+    },
+    {
+      "t": "story",
+      "title": "The showdown board",
+      "text": "The exam's favourite board: three projects, SAME cost, wildly different timing. One pays soon, one pays steadily, one dangles a huge lump years away.\n\nHeadline totals are the bait. Every year of waiting divides a flow by (1+r) once more, so a big number far out can shrink below the cost line while a modest early stream sails over it. The safe procedure is mechanical: discount every flow, subtract the cost, compare the [[NPV]]s.\n\nAnd never memorise the winner. Two sittings ran this SAME template with different digits — and crowned DIFFERENT projects. The template repeats; the verdict doesn't."
+    },
+    {
+      "t": "worked",
+      "h": "A fresh showdown",
+      "intro": "Three rivals, each costing **₹20 lakh** today; required return **10%**. X: **₹13.2L** at year 1 + **₹13.31L** at year 2 · Y: **₹7L** a year for 4 years · Z: **₹36L** at year 8.",
+      "steps": [
+        {
+          "prompt": "Z's ₹36L headline, 8 years out: PV = 36/1.1⁸ = 36/2.1436 =",
+          "opts": ["₹16.79L → NPV −3.21: it destroys value", "₹36L — a rupee is a rupee"],
+          "ans": 0,
+          "reveal": "Eight years of 10% discounting cuts it by more than half. The biggest number on the board just finished last."
+        },
+        {
+          "prompt": "X: 13.2/1.1 + 13.31/1.21 =",
+          "opts": ["12 + 11 = ₹23L → NPV +3", "13.2 + 13.31 = ₹26.5L"],
+          "ans": 0,
+          "reveal": "Discount FIRST, then add. Raw sums across different years are the template's core trap."
+        },
+        {
+          "prompt": "Y is an [[annuity]]: 7 × 3.16987 = ₹22.19L → NPV +2.19. Verdict:",
+          "opts": ["X wins — +3 > +2.19 > −3.21, recomputed", "Y wins — steady money always beats lumps"],
+          "ans": 0,
+          "reveal": "No slogan survives the arithmetic: the exam ran this same template in two sittings and crowned two DIFFERENT shapes. Recompute, every time."
+        }
+      ]
+    },
+    {
+      "t": "order",
+      "hint": "**Put the showdown recipe in order.**",
+      "items": [
+        "List every project's cash flows with their dates",
+        "Discount each flow at the required rate",
+        "Subtract the common cost to get each NPV",
+        "Choose the highest positive NPV — recomputed, never remembered"
+      ],
+      "expl": "Discount before you compare — adding raw totals across different dates is exactly the trap the board is built on. And the final step is a computation, not a memory: this same board crowned different projects in 2025-Sep and 2026-Jan."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q58"],
+      "q": "ABC Corporation will invest in ONE new project; each option costs **₹40 lakh** today and the required rate of return is **10%**. Project-A: **₹30 lakh** after two years and **₹40 lakh** after 5 years. Project-B: **₹10 lakh** each year for 6 years (beginning next year). Project-C: **₹100 lakh** after 10 years. Which project should ABC choose according to the NPV criterion?",
+      "opts": ["Project-A", "Project-B", "Project-C", "None of these"],
+      "ans": 0,
+      "hints": ["Discount each flow at 10%, subtract 40, compare"],
+      "expl": "A: 30/1.21 + 40/1.61051 = 49.63 → **+9.63**; B: 10 × 4.35526 = 43.55 → +3.55; C: 100/2.59374 = 38.55 → **−1.45** — A wins. C's ₹100L headline shrinks below its own cost: ten years at 10% is a 61% haircut, so the board's biggest number destroys value. 'None of these' dies because two NPVs are strictly positive."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q25"],
+      "q": "You will invest in ONE new project; each option costs **₹25 lakh** today and the required rate of return is **10%**. Project-A: **₹10 lakh** after two years and **₹20 lakh** after 5 years. Project-B: **₹6 lakh** each year for 6 years (beginning next year). Project-C: **₹40 lakh** after 6 years. Which project should you choose according to the NPV criterion?",
+      "opts": ["Project-A", "Project-B", "Project-C", "All three projects have the same NPV"],
+      "ans": 1,
+      "hints": ["Same template as the last one — but recompute from zero"],
+      "expl": "A: 8.26 + 12.42 − 25 = **−4.32**; B: 6 × 4.35526 = 26.13 → **+1.13**; C: 40/1.77156 = 22.58 → −2.42 — only B creates value. Same template as 2025-Sep, where the early-pair project won with +9.63; here that shape finishes LAST. Gross totals rank C(40) > B(36) > A(30), NPV ranks B > C > A — nothing here can be memorised.",
+      "why": {
+        "q": "Why did B win here when A's twin won in 2025-Sep?",
+        "opts": ["new numbers — NPV verdicts never transfer between sittings", "annuities always beat lumps from 2026 onward"],
+        "ans": 0,
+        "txt": "exactly — the template is reusable, the answer never is: discount, subtract, compare, fresh every time."
+      }
+    },
+    {
+      "t": "story",
+      "title": "The stopwatch",
+      "text": "Ruler number two measures no value at all — it measures TIME. The [[payback period]]: how long until the project's cumulative cash, added up RAW, covers the outlay?\n\nTwo house rules the papers grade. First, NO discounting — the interest rate printed in every payback stem is a decoy, planted for students who reach for the [[PV]] machinery. Second, recovery can land mid-year: when a year's inflow is larger than what's still missing, divide — missing amount ÷ that year's inflow — and add the fraction. One sitting even makes the cumulative total hit the outlay exactly on a year boundary.\n\nRun the cumulative column, stop at the outlay, read the clock."
+    },
+    {
+      "t": "tablefill",
+      "hint": "A project costs ₹6,000 today; the stem quotes a 9% interest rate. **Fill the cumulative inflow column.**",
+      "cols": ["year", "cash in", "cumulative"],
+      "rows": [
+        ["1", "1,500", { "ans": 1500 }],
+        ["2", "2,500", { "ans": 4000 }],
+        ["3", "2,000", { "ans": 6000 }]
+      ],
+      "bank": ["1500", "4000", "6000", "4500"],
+      "expl": "Raw running total: 1,500 → 4,000 → 6,000 — the outlay is covered exactly at the end of year 3, so payback = 3 years. The 9% rate never appeared: [[payback period]] maths is deliberately undiscounted, and every paper prints a rate anyway as bait. When the hit lands mid-year instead, a fraction finishes the job — next screen."
+    },
+    {
+      "t": "worked",
+      "h": "The fractional year",
+      "intro": "Fresh project: costs **₹2,000** today, pays **₹900**, **₹800**, **₹700** over years 1–3. The stem quotes 12% — ignore it and watch why.",
+      "steps": [
+        {
+          "prompt": "After year 2 the project has returned 900 + 800 =",
+          "opts": ["₹1,700 — still ₹300 short", "₹1,808 — grown at the quoted 12%"],
+          "ans": 0,
+          "reveal": "Payback adds RAW rupees; the quoted rate never enters. That crudeness is the rule's defining choice."
+        },
+        {
+          "prompt": "Year 3 brings ₹700 and only ₹300 is missing, so —",
+          "opts": ["payback = 2 + 300/700 ≈ 2.43 years", "payback = 3 years — whole years only"],
+          "ans": 0,
+          "reveal": "Fraction = still-needed ÷ that year's inflow, assuming cash arrives evenly through the year."
+        },
+        {
+          "prompt": "A rival pays one ₹9,000 lump at year 8, nothing before. Its payback:",
+          "opts": ["8 years — nothing recovers any earlier", "under 2.43 — it pays far more in total"],
+          "ans": 0,
+          "reveal": "One late lump means waiting the whole way. The stopwatch rewards speed and is blind to size."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q286"],
+      "q": "Three projects each have an initial cost of **₹1,000** today. Project 1: pays **₹500** next year and **₹1,000** two years from today. Project 2: pays **₹100** starting next year and the same amount for 50 years. Project 3: pays **₹4,000** five years from today, with no interim payments. The prevailing interest rate is **5%**. Which project has the least payback period?",
+      "opts": ["Project 1", "Project 2", "Project 3", "All three projects have same payback period."],
+      "ans": 0,
+      "hints": ["Cumulate raw cash to 1,000 — the 5% is a decoy"],
+      "expl": "P1 recovers mid-year 2: 1 + 500/1,000 = **1.5 years**; P2's drip needs 1,000/100 = 10 years; P3 waits 5. The 5% never entered — payback is undiscounted and the printed rate is bait. Sting in the tail: P3 repays the most and has the highest [[NPV]] of the three, yet the stopwatch ranks it far behind — hold that thought for the last act."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q120"],
+      "q": "Three projects each have an initial cost of **₹5,000** today. Project 1: pays **₹200** starting next year and the same amount for 50 years. Project 2: pays **₹8,000** after five years from today, with no interim payments. Project 3: pays **₹2,000** next year and **₹4,000** two years from today. The prevailing interest rate is **4%**. Which of the projects has the least payback period?",
+      "opts": ["All three projects have the same payback period.", "Project 1", "Project 2", "Project 3"],
+      "ans": 3,
+      "hints": ["After year 1, how much is still missing — and what does year 2 bring?"],
+      "expl": "P3: year 1 leaves ₹3,000 missing and year 2 brings 4,000 → 1 + 3,000/4,000 = **1.75 years**; P2's lump waits 5 years; P1's drip needs 5,000/200 = 25. Same template as 2024-Sep with the roles shuffled — and the [[annuity]] is the sucker both times: it pays the biggest total (₹10,000) yet finishes last on the stopwatch. The 4% rate: decoy, again."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q17"],
+      "q": "A project has the following cash flows — Year 0: **−10,000**; Year 1: **500**; Year 2: **1,000**; Year 3: **1,500**; Year 4: **2,000**; Year 5: **2,500**; Year 6: **2,500**; Year 7: **2,500**. What is the payback period?",
+      "opts": ["2 years", "4 years", "6 years", "7 years"],
+      "ans": 2,
+      "hints": ["Run the cumulative sum year by year — no discounting"],
+      "expl": "Cumulative: 500, 1,500, 3,000, 5,000, 7,500, **10,000** — the outlay is hit EXACTLY at the end of year 6, no fraction needed. '4 years' is the halfway seduction: 5,000 is precisely half the money back. '7 years' confuses the project's LIFE with its payback — the clock stopped a year before the cash did."
+    },
+    {
+      "t": "story",
+      "title": "Why keep a crude rule?",
+      "text": "If [[NPV]] is the correct ruler, why does the crude stopwatch survive on every exam and in every boardroom?\n\nLiquidity. An entrepreneur whose capital is scarce and borrowed at punishing rates cares first about getting the money BACK — every rupee stuck in a project is a rupee she cannot redeploy and is paying interest on. The [[payback period]] is the rule built exactly for that need: it ranks projects by speed of recovery, in years.\n\nIts price: it ignores every rupee after recovery and all time value. Two cousins round out the option lists — [[IRR]], the rate at which NPV hits zero, and the [[profitability index]], value per rupee invested. A rate and a ratio: neither is a stopwatch."
+    },
+    {
+      "t": "taps",
+      "hint": "The payback rule, on trial. **Tap every statement that is TRUE of it.**",
+      "items": [
+        { "txt": "⏱️ it ranks projects by how quickly the outlay comes back", "ok": true },
+        { "txt": "🧮 the interest rate quoted in the stem enters the calculation", "ok": false },
+        { "txt": "🙈 cash arriving after recovery is ignored completely", "ok": true },
+        { "txt": "🤝 it always crowns the same project as NPV", "ok": false },
+        { "txt": "💰 it suits a firm whose capital is scarce and expensive", "ok": true }
+      ],
+      "expl": "Payback is a stopwatch: raw cumulative cash against the outlay — so the quoted rate is a decoy, and everything after recovery is invisible. You watched the disagreement yourself: 2024-Sep's payback winner was NOT its NPV champion. Speed is the product; capital-starved firms are the customer."
+    },
+    {
+      "t": "contrast",
+      "hint": "A founder borrows at 24%/yr and must redeploy cash fast. **Tap the rule built for her need.**",
+      "a": { "txt": "⏱️ payback — its answer comes in years", "ok": true },
+      "b": { "txt": "📈 NPV — its answer comes in rupees created", "ok": false },
+      "expl": "Her binding constraint is WHEN the cash returns, and [[payback period]] is the only rule whose output is a time. [[NPV]] would tell her how much richer the project eventually makes her — true, but not the question her lenders are asking. That judgment call is the exam's next question, almost word for word."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q48"],
+      "q": "Which rule helps an entrepreneur with limited capital get back invested money fastest in high interest environments?",
+      "opts": ["NPV", "Payback", "IRR", "Profitability Index"],
+      "ans": 1,
+      "expl": "Only [[payback period]] is DEFINED in units of time — it literally ranks projects by speed of capital recovery, the exact concern of a capital-starved founder facing costly financing. [[NPV]] totals value over the whole life; [[IRR]] is a lifetime rate; the [[profitability index]] is value per rupee — a rationing ratio. Rates, rupees and ratios all ignore WHEN the money returns; the stopwatch is the answer."
+    }
+  ]
+}

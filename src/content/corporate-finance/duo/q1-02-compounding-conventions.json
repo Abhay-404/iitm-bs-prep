@@ -1,0 +1,263 @@
+{
+  "id": "cf-q1-compounding-conventions",
+  "title": "Same rate, different money",
+  "sub": "nominal vs EAR · continuous e^rt · the ladder · chained returns",
+  "marks": "32 marks summed · asked in all 4 sittings",
+  "glyph": "🧾",
+  "appearances": 8,
+  "terms": ["nominal rate", "compounding frequency", "EAR", "continuous compounding", "growth factor"],
+  "gloss": {
+    "nominal rate": ["NOMINAL RATE — the headline yearly rate a bank quotes, before the fine print", "The advertised '12% a year'. Meaningless until you know how often interest is credited."],
+    "compounding frequency": ["COMPOUNDING FREQUENCY (m) — how many times a year interest is credited", "Every crediting lets the interest start earning interest of its own. Bigger m, bigger year-end balance."],
+    "EAR": ["EAR — EFFECTIVE ANNUAL RATE: (1 + r/m)^m − 1, what money truly grows by in a year", "The truth behind the headline. Credited once, EAR = the quote; credited often, EAR creeps higher."],
+    "continuous compounding": ["CONTINUOUS COMPOUNDING — the m → ∞ limit: FV = PV·e^{rt}", "Interest credited every instant. The ceiling of the ladder — the largest value any frequency can reach."],
+    "e": ["e ≈ 2.71828 — the natural growth constant", "What ₹1 becomes after one year at a 100% nominal rate credited every instant."],
+    "simple interest": ["SIMPLE INTEREST — interest only ever on the original deposit: PV(1 + rt)", "Interest never earns interest. The bottom rung of the ladder."],
+    "growth factor": ["GROWTH FACTOR — 1 + return: the number a rupee multiplies by", "A 15% return means ×1.15. Chain periods by MULTIPLYING factors, never by adding returns."],
+    "PV": ["PV — PRESENT VALUE, the amount you put in today", "The starting rupees that all the growth factors multiply (from L1)."],
+    "FV": ["FV — FUTURE VALUE, what the investment becomes", "L1's compounding target: deposit PV today, collect FV after t years."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: two banks both advertise **12% a year**. Bank M credits interest every **month**; Bank A credits **once**, at year-end. You park **₹400** for one year — who hands back more?",
+      "opts": ["Same — 12% is 12%", "Bank M — monthly crediting pays extra"],
+      "ans": 1,
+      "expl": "Bank M: ₹400 × (1.01)¹² = ₹450.73 against Bank A's ₹448 — the same headline pays differently once you read HOW OFTEN interest lands. Each monthly credit starts earning interest immediately. That fine print is this lesson's 32 marks, spread across all four sittings."
+    },
+    {
+      "t": "story",
+      "title": "The headline is not the deal",
+      "text": "'12% a year' is not yet a deal — it's a headline. The [[nominal rate]] gives the year's quoted total; the fine print — the [[compounding frequency]] m — says how often interest actually lands in the account. Every landing matters, because credited interest immediately starts earning interest of its own.\n\nSo one headline hides many outcomes. Credited once, 12% means exactly 12%. Credited monthly, each 1% instalment compounds, and the year ends higher. The honest number is the [[EAR]] — the effective annual rate, (1 + r/m)^m − 1: what the money truly grows by in one year.\n\nFixed headline, rising m ⇒ rising EAR. That single fact is a full 4-mark question, and the ladder it builds runs through this whole lesson."
+    },
+    {
+      "t": "worked",
+      "h": "Slice the year",
+      "intro": "One deposit, one headline: **₹400** at a [[nominal rate]] of **12%**, for one year. Only the crediting schedule changes.",
+      "steps": [
+        {
+          "prompt": "Credited once, at year-end: 400 × 1.12 = —",
+          "opts": ["448", "400"],
+          "ans": 0,
+          "reveal": "One credit: the nominal rate IS the effective rate — EAR = 12.00%."
+        },
+        {
+          "prompt": "Credited every 6 months at 12/2 = 6%: 400 × 1.06 × 1.06 = —",
+          "opts": ["449.44", "448 — the total rate is the same"],
+          "ans": 0,
+          "reveal": "The mid-year interest earns 6% in the second half: 1.06² = 1.1236, EAR = 12.36%."
+        },
+        {
+          "prompt": "Credited monthly at 1%: 400 × 1.01¹² = —",
+          "opts": ["450.73", "less than 449.44"],
+          "ans": 0,
+          "reveal": "1.01¹² = 1.126825 → EAR = 12.68%. Every extra slice lifts the year-end balance."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "₹400 for one year at a 12% [[nominal rate]]. The final balance —",
+      "a": "credited quarterly",
+      "b": "credited monthly",
+      "ans": "<",
+      "expl": "Quarterly: 400 × 1.03⁴ = ₹450.20; monthly: ₹450.73 — more slices always finish higher for the same headline. But notice the gains shrinking as m climbs: the ladder is squeezing toward a ceiling."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q22"],
+      "q": "Which of the following yields the highest return on Rs 100 invested for 1 year?",
+      "opts": [
+        "10% compounded annually",
+        "10% compounded semi-annually",
+        "10% compounded quarterly",
+        "10% compounded monthly"
+      ],
+      "ans": 3,
+      "hints": ["Same headline — so the most frequent crediting wins"],
+      "expl": "[[EAR]] = (1 + r/m)^m − 1 climbs with m: the four options finish at 110.00, 110.25, 110.38, **110.47** — monthly wins. Annual is weakest: with one credit, nominal = effective at exactly 10%. Watch the gaps shrink (25 paise, then 13, then 9): the sequence is converging to a ceiling — the next act meets it."
+    },
+    {
+      "t": "story",
+      "title": "Slice forever: meet e",
+      "text": "Keep slicing the year finer and the balance keeps climbing — but toward a ceiling, not to infinity. On the last question's Rs 100 at 10%: annual 110.00, monthly 110.47, and crediting every INSTANT tops out at 110.52. That limit is [[continuous compounding]], with its own clean formula:\n\nFV = PV · e^{rt}, where [[e]] ≈ 2.71828. The recipe: multiply r × t, exponentiate, multiply by [[PV]]. This convention appears in ALL FOUR sittings — same recipe, new digits every time.\n\nAnd the frequency ladder is a free answer-check: [[simple interest]] < annual < monthly < continuous, always. The option lists print a lower rung or two; your answer perches just ABOVE the highest rung you can compute — 'grab the biggest' is NOT the rule: most papers float a wilder decoy above the answer."
+    },
+    {
+      "t": "build",
+      "hint": "The ceiling's formula. **Build the continuous-compounding future value.**",
+      "pre": "FV =",
+      "slots": 2,
+      "sep": " × ",
+      "bank": ["PV", "e^{rt}", "(1 + rt)", "e^{r/t}", "rt"],
+      "ans": ["PV", "e^{rt}"],
+      "render": "math",
+      "expl": "[[FV]] = PV × e^{rt} — the exponent is r TIMES t, rate times years. Swapping in (1 + rt) builds [[simple interest]], the bottom rung; e^{r/t} divides where it should multiply. One formula, four sittings."
+    },
+    {
+      "t": "worked",
+      "h": "₹400 at the ceiling",
+      "intro": "Fresh run: **₹400** at **12%**, [[continuous compounding]], **2 years**.",
+      "steps": [
+        {
+          "prompt": "The exponent: rt = 0.12 × 2 = —",
+          "opts": ["0.24", "0.12"],
+          "ans": 0,
+          "reveal": "Rate × years, always. Forgetting t (or halving the exponent) is the classic slip."
+        },
+        {
+          "prompt": "e^{0.24} = 1.2712, so FV = 400 × 1.2712 = —",
+          "opts": ["508.50", "448"],
+          "ans": 0,
+          "reveal": "₹508.50. Exponentiate first, then scale by the deposit."
+        },
+        {
+          "prompt": "Annual compounding gives 400 × 1.12² = 501.76. The continuous figure had to land —",
+          "opts": ["above 501.76", "below it"],
+          "ans": 0,
+          "reveal": "The ladder: simple 496 < annual 501.76 < continuous 508.50. Rank the rungs and the answer identifies itself."
+        }
+      ]
+    },
+    {
+      "t": "order",
+      "hint": "Same [[nominal rate]], same deposit, same years. **Order by final value, smallest first.**",
+      "items": [
+        "annual — credited once a year",
+        "semi-annual — credited twice a year",
+        "quarterly — credited four times",
+        "monthly — credited twelve times",
+        "continuous — credited every instant"
+      ],
+      "render": "text",
+      "expl": "More slices mean more moments when interest starts earning interest, so the final value climbs with frequency and converges to the continuous ceiling. This single ordering polices a whole exam family: in any option list, the rungs identify themselves."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q278"],
+      "q": "Suppose an asset earns an annual interest rate of 8% which is continuously compounded. If the asset sells for 100 units today, what will be its value after 2 years?",
+      "opts": ["108.34", "116.64", "117.35", "121.65"],
+      "ans": 2,
+      "hints": ["Exponent = r × t = 0.16, then e, then × 100"],
+      "expl": "rt = 0.16; e^{0.16} = 1.17351 → 100 × 1.17351 = **117.35**. **116.64** is annual compounding (1.08²) — the rung just below, which the continuous answer must edge past; **108.34** uses e^{0.08}, only one year's exponent; **121.65** follows from no correct route. Ladder check done, no calculator needed.",
+      "why": {
+        "q": "Quick why-check — the answer must beat 116.64 because:",
+        "opts": ["continuous crediting lets interest earn interest sooner than annual crediting", "e-based formulas always use a higher quoted rate"],
+        "ans": 0,
+        "txt": "exactly — same headline, more frequent crediting, strictly bigger future value."
+      }
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q114"],
+      "speed": true,
+      "q": "Suppose an asset earns an annual interest rate of 9% which is continuously compounded. If the asset sells for Rs 500 today, what will be its value after 3 years (Rounded off to nearest integer)?",
+      "opts": ["Rs 382", "Rs 500", "Rs 635", "Rs 655"],
+      "ans": 3,
+      "expl": "rt = 0.27; e^{0.27} = 1.30996 → 500 × 1.31 = 654.98 → **Rs 655**. **635** is [[simple interest]] (500 × 1.27); **382** discounts instead of compounding (500 × e^{−0.27}); annual would give 647.51 — the continuous figure always tops the ladder. Same recipe, new digits."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q47"],
+      "speed": true,
+      "q": "You purchased an asset today for Rs 1,000. Suppose the asset earns an annual interest rate of 7% which is continuously compounded. What will be the value of the asset after 5 years (Rounded off to nearest integer)?",
+      "opts": ["Rs 1350", "Rs 1402", "Rs 1419", "Rs 1500"],
+      "ans": 2,
+      "expl": "rt = 0.35; e^{0.35} = 1.41907 → **Rs 1,419**. This paper prints the whole ladder: **1,350** is simple (1 + 0.35), **1,402** is annual (1.07⁵), and the continuous answer perches just above the annual rung — **1,500** is the decoy floating above it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q6"],
+      "speed": true,
+      "q": "An asset earns an annual interest rate of 6% compounded continuously. If you invest Rs 2,000 today, what will be the value of the investment after 5 years? (Rounded off to nearest integer)",
+      "opts": ["Rs 2,600", "Rs 2,700", "Rs 2,550", "Rs 2,880"],
+      "ans": 1,
+      "expl": "rt = 0.30; e^{0.30} = 1.34986 → 2,000 × 1.35 = 2,699.72 → **Rs 2,700**. **2,600** is simple interest (2,000 × 1.30); **2,550** sits below even the simple rung; **2,880** matches no route. Annual would give 2,676 — continuous finishes on top, as always."
+    },
+    {
+      "t": "story",
+      "title": "The same law, run backwards",
+      "text": "One more reading of the multiplicative law — in reverse. A rupee that grows 30% and then 15% becomes 1.30 × 1.15 of itself: [[growth factor]]s MULTIPLY. So when a paper hands you the two-year TOTAL and year 1, year 2 hides in a DIVISION: 1 + r₂ = total factor ÷ year-1 factor.\n\nThe reflex the exam hunts is subtraction — 50% total minus 30% surely leaves 20%? No: year 2's percentage acts on a base already grown by year 1, so the true answer is always SMALLER than the difference.\n\nThree sittings run this recipe, and the subtraction number sits in every one of their option lists. Work in factors; convert back to a percentage only at the very end."
+    },
+    {
+      "t": "worked",
+      "h": "Two tens make twenty-one",
+      "intro": "Fresh numbers: a fund returns **21% in total over two years**, and year 1 alone gave **10%**.",
+      "steps": [
+        {
+          "prompt": "As growth factors, the total and year 1 are —",
+          "opts": ["1.21 and 1.10", "0.21 and 0.10"],
+          "ans": 0,
+          "reveal": "Always work with 1 + r — the number a rupee actually multiplies by."
+        },
+        {
+          "prompt": "Year 2's factor = 1.21 ÷ 1.10 = —",
+          "opts": ["1.10 — year 2 was also 10%", "1.11 — the leftover 11%"],
+          "ans": 0,
+          "reveal": "Exactly 1.10: two 10% years compound to 21%, not 20%. Subtraction (21 − 10 = 11) overshoots."
+        },
+        {
+          "prompt": "Money check: ₹100 → after year 1 → after year 2 = —",
+          "opts": ["110 → 121", "110 → 122"],
+          "ans": 0,
+          "reveal": "100 × 1.10 = 110, × 1.10 = 121 — a 21% total. The extra ₹1 is interest on interest."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student chains returns. **Tap the wrong line.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "growth factors: two-year total 27% → 1.27; year 1 at 8% → 1.08", "ok": false },
+        { "txt": "year 2 = 27% − 8% = 19%", "ok": true },
+        { "txt": "so ₹100 ends the two years at 100 × 1.27 = ₹127", "ok": false }
+      ],
+      "expl": "Line 2 subtracts percentages — but year 2 rides on the grown base of ₹108, so the truth is 1.27 ÷ 1.08 = 1.1759 → **17.6%**, less than 19%. Check: 108 × 1.1759 = 127 ✓. Factors divide; percentages never subtract."
+    },
+    {
+      "t": "compare",
+      "q": "Two-year total return 27%; year-1 return 8%. Compare —",
+      "a": "the true year-2 return",
+      "b": "27% − 8% = 19%",
+      "ans": "<",
+      "expl": "True year 2 = 1.27/1.08 − 1 = 17.6% < 19% — the bigger base does part of the work, so a smaller percentage suffices. Whenever year 1 is positive, the subtraction number overshoots — and the papers plant it anyway."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q287"],
+      "q": "A project earns a total of 50% return in two years. If annual return in the first year is 30%, then what is the annual return in the second year? (Round off to nearest integer)",
+      "opts": ["30%", "25%", "20%", "15%"],
+      "ans": 3,
+      "hints": ["Work in growth factors — total 1.50, year 1 1.30"],
+      "expl": "(1.30)(1 + r₂) = 1.50 → r₂ = 1.50/1.30 − 1 = 15.38% → **15%** to the nearest integer. **20%** is the subtraction plant (50 − 30): check 130 × 1.20 = 156, a 56% total — far too much. Mind the mandated rounding: 15.38 goes DOWN to 15."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q121"],
+      "q": "A project earns a total of 30% return in two years. If the annual return in the first year is 12%, then what is the annual return in the second year? (Round off to nearest integer)",
+      "opts": ["16%", "18%", "20%", "30%"],
+      "ans": 0,
+      "hints": ["Divide the factors, then round"],
+      "expl": "1.30/1.12 = 1.16071 → 16.07% → **16%**. **18%** is the subtraction plant (30 − 12): 1.12 × 1.18 = 1.3216 overshoots the 30% total. **30%** confuses the cumulative return with a single year. Same recipe as 2024-Sep, new digits."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q23"],
+      "q": "A project earns a total return of 34% over two years. If the return in the first year was 16%, what was the annual return in the second year?",
+      "opts": ["18.0%", "16.5%", "15.5%", "14.0%"],
+      "ans": 2,
+      "hints": ["1.34 ÷ 1.16, then convert back to a percentage"],
+      "expl": "1.34/1.16 = 1.155172 → **15.5%**. **18.0%** is the subtraction plant (34 − 16): 1.16 × 1.18 = 1.3688 overshoots; **14.0%** undershoots (1.16 × 1.14 = 1.3224). Verify: 116 × 1.15517 = 134.00 — exactly the 34% total. Third sitting, same division."
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "id": "cf-q1-securitization-bubbles",
+  "title": "Slices, spreads and bubbles",
+  "sub": "credit spread · waterfall · γ = 1 two-state world · bubbles",
+  "marks": "28 marks bank-wide · asked in all 4 sittings",
+  "glyph": "🫧",
+  "appearances": 7,
+  "terms": ["credit rating", "credit spread", "securitization", "tranche", "perfect correlation", "bubble", "momentum trading"],
+  "gloss": {
+    "credit rating": ["CREDIT RATING — a grade (AAA … BBB …) for a borrower's default risk", "AAA = extremely likely to repay; BBB = adequate but more vulnerable. The grade prices the loan."],
+    "credit spread": ["CREDIT SPREAD — the extra yield charged above the risk-free rate", "yield = risk-free + spread: the riskier the borrower, the fatter the spread."],
+    "default": ["DEFAULT — the borrower fails to pay what was promised", "The bond's owner gets less than the face value — possibly nothing."],
+    "risk-free rate": ["RISK-FREE RATE — the yield on a borrower who cannot default", "The floor that every other yield is built on."],
+    "yield": ["YIELD — the interest rate a bond effectively pays its buyer", "For the issuer it is the cost of borrowing; for the investor, the reward for bearing risk."],
+    "securitization": ["SECURITIZATION — pool many bonds, then sell ranked slices of the pool's cash", "The pool's collections are re-divided by rank in a queue, not bond by bond."],
+    "tranche": ["TRANCHE — one slice of a securitised pool", "French for 'slice': each tranche has a fixed place in the payout queue."],
+    "senior bond": ["SENIOR BOND — the tranche paid FIRST from whatever the pool collects", "It fails only when the pool collects too little to cover even the first claim."],
+    "junior bond": ["JUNIOR BOND — the tranche paid LAST; it absorbs the first loss", "Any shortfall hits it before the senior loses anything."],
+    "perfect correlation": ["PERFECT CORRELATION (γ = 1) — the bonds move as one", "All survive together or all default together: the in-between states have probability ZERO."],
+    "expected payoff": ["EXPECTED PAYOFF — the probability-weighted average of what a claim pays", "Multiply each state's payoff by that state's probability and add."],
+    "fundamental value": ["FUNDAMENTAL VALUE — what the asset's real future cash flows are worth", "The anchor a bubble price abandons."],
+    "bubble": ["BUBBLE — a market price far above fundamental value, feeding on itself", "Buyers pay up only to resell higher — the greater-fool game."],
+    "momentum trading": ["MOMENTUM TRADING — buy whatever rose, sell whatever fell", "Positive feedback: rises cause buying, which causes more rises. Bubble fuel."]
+  },
+  "scenarios": {
+    "BLUE24": "**2024-Sep, restated from the paper's figure:** your portfolio holds two 'blue' bonds, face value **100** units each, each with default probability **p_b = 20%**, and the blues are **perfectly correlated (γ = 1)**. [[securitization]] creates two new bonds: if NEITHER blue defaults, both new bonds are paid **100**; if exactly ONE blue defaults, the **senior** bond is paid 100 while the **junior** suffers the loss and is paid 0; if BOTH default, neither new bond pays.",
+    "BLUE25": "**2025-Jan, restated from the paper's figure:** two 'blue' bonds, face value **100** each, default probability **p_b = 15%** each, **perfectly correlated (γ = 1)**. Same waterfall: if one blue defaults the **senior** is still paid 100 and the **junior** is paid 0; if both default, neither new bond pays.",
+    "POOL3": "**2025-Sep, restated from the paper's figure:** a pool of **three** bonds, each with a **20%** default probability, and the bonds are **perfectly correlated (ρ = 1)**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: two neighbours each want to borrow ₹1 lakh from you. One has repaid every loan in their life; the other has skipped payments before. Who must offer you the HIGHER interest rate to get your money?",
+      "opts": ["the shaky borrower — I want paying for the risk", "the reliable one — quality commands a premium"],
+      "ans": 0,
+      "expl": "Risk demands compensation: the shaky borrower pays up or finds no lender. Hold that instinct tight — the exam will try to sell you the reverse, dressed up in AAA/BBB language."
+    },
+    {
+      "t": "story",
+      "title": "The price of distrust",
+      "text": "Lenders have one big fear: [[default]] — the borrower simply not paying. So every bond's [[yield]] is built in two layers: the [[risk-free rate]] everyone pays, plus a [[credit spread]] that prices the fear.\n\nA [[credit rating]] is that fear, graded: AAA at the trustworthy top, sliding through AA and A down to BBB and below. The safer the borrower, the THINNER the spread — so the best-rated company borrows CHEAPEST.\n\nHold the direction firmly. From the investor's side, a BBB bond's higher yield is not a prize; it is compensation for the real chance of being paid nothing. 'Better rating' never means 'higher everything'."
+    },
+    {
+      "t": "classify",
+      "hint": "Same market, different borrowers. **Sort: who borrows cheap, who pays up?**",
+      "buckets": ["borrows cheaper", "pays a higher rate"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🏆 issuer rated AAA", "k": 0 },
+        { "txt": "📉 issuer rated BBB", "k": 1 },
+        { "txt": "🧾 borrower with a spotless repayment record", "k": 0 },
+        { "txt": "🆕 startup with no history and shaky cash", "k": 1 }
+      ],
+      "expl": "The rate prices the FEAR of default: safer borrower → thinner [[credit spread]] → cheaper loan. The BBB bond's higher yield is the investor's compensation, never a reward for quality. Rating up, rate down — keep the arrow inverted."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two readings of the same BBB bond's high yield. **Tap the correct one.**",
+      "a": { "txt": "💰 'It pays more because it might pay nothing — I'm being compensated for risk.'", "ok": true },
+      "b": { "txt": "🏢 'It pays more because BBB firms are the better investment.'", "ok": false },
+      "expl": "The extra yield is hazard pay — the price of a real chance of [[default]], not a mark of quality. Run the wrong reading backwards and you would conclude AAA firms must pay the most of all; a True/False just ahead sells exactly that inversion."
+    },
+    {
+      "t": "tf",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q269"],
+      "q": "A company with a AAA bond rating will command a higher interest rate on its bonds than a company with lesser BBB bond rating.",
+      "ans": false,
+      "expl": "**False** — AAA means the smallest default fear, the thinnest [[credit spread]], the LOWEST borrowing rate; it is the BBB issuer who pays up. From the issuer's side the interest rate is a cost, and a better rating cuts that cost. 'Better = higher everything' is exactly the reflex this statement sells."
+    },
+    {
+      "t": "story",
+      "title": "Slicing the river",
+      "text": "Now pool several risky bonds and sell claims on the pool's cash — that is [[securitization]]. The claims are ranked slices, [[tranche]]s: the [[senior bond]] stands FIRST in the payout queue; the [[junior bond]] stands last and eats the FIRST loss (the waterfall below).\n\nThe hope: even if some bonds in the pool die, the survivors' cash still covers the senior slice — so the senior should be SAFER than any single bond, and the junior riskier.\n\nOne law survives any slicing: the slices' [[expected payoff]]s must add up to the pool's own. Reslicing a river moves water between channels; it never creates water.",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 2, "y": 0, "h": "pool collects the cash" },
+          { "id": "S", "x": 2, "y": 2, "h": "senior — paid first" },
+          { "id": "J", "x": 2, "y": 4, "h": "junior — paid last, first loss" }
+        ],
+        "edges": ["P>S", "S>J"]
+      }
+    },
+    {
+      "t": "tablefill",
+      "hint": "Two GREEN bonds, face 100 each, pooled and sliced. **Fill the waterfall's payouts.**",
+      "cols": ["state", "pool collects", "senior gets", "junior gets"],
+      "rows": [
+        ["both green bonds pay", "200", "100", "100"],
+        ["exactly one pays", "100", "100", { "ans": 0 }],
+        ["neither pays", "0", { "ans": 0 }, "0"]
+      ],
+      "bank": ["0", "0", "50", "100"],
+      "expl": "The pool's 100 goes to whoever stands first: senior takes its full 100, junior gets the nothing that remains — the first loss is all junior's. Only when the pool collects zero does the senior finally fail. Memorise the queue; every number follows from it."
+    },
+    {
+      "t": "story",
+      "title": "One coin for the whole pool",
+      "text": "Whether slicing helps hangs on one question: do the bonds fail TOGETHER or separately? Correlation measures that — and the exam always sets it to the extreme: [[perfect correlation]], γ = 1.\n\nAt γ = 1 the whole pool obeys ONE coin (below): with probability p every bond defaults; otherwise every bond survives. The in-between rows of the payoff table — 'exactly one fails' — get probability exactly ZERO. Audit the marginal: each bond still defaults with 0 + p = p.\n\nMultiplying probabilities (p × p) is the INDEPENDENT-world move, γ = 0 — and it sits in every option list of this family. In 2008, AAA senior slices were priced on low correlation; in the crash, correlation went to 1. That story is this act.",
+      "graph": {
+        "nodes": [
+          { "id": "C", "x": 2, "y": 0, "h": "one coin (γ = 1)" },
+          { "id": "G", "x": 0, "y": 2, "h": "ALL survive — prob 1 − p" },
+          { "id": "B", "x": 4, "y": 2, "h": "ALL default — prob p" }
+        ],
+        "edges": ["C>G", "C>B"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "The two-state world",
+      "intro": "Fresh pool: two GREEN bonds, face 100, each with default probability **p = 35%**, and **γ = 1**. Work the states:",
+      "steps": [
+        {
+          "prompt": "P(exactly one green bond defaults) =",
+          "opts": ["0 — γ = 1 deletes the middle row", "0.455 = 2 × 0.35 × 0.65"],
+          "ans": 0,
+          "reveal": "They move as one, so 'one fails, one survives' cannot happen. The 0.455 is independence branching — a different universe."
+        },
+        {
+          "prompt": "P(both default) =",
+          "opts": ["0.35 — the single bad state", "0.1225 = 0.35²"],
+          "ans": 0,
+          "reveal": "One coin decides both bonds. Marginal audit: each bond's own default chance is 0 + 0.35 = 0.35 ✓. Squaring is the γ = 0 move."
+        },
+        {
+          "prompt": "The senior fails only when the pool collects nothing. P(senior defaults) =",
+          "opts": ["0.35 — no safer than one green bond", "0.1225 — the slice made it safe"],
+          "ans": 0,
+          "reveal": "At γ = 1 tranching buys nothing: senior risk = single-bond risk. Priced on low correlation, sunk when correlation hit 1 — that is 2008 in one line."
+        },
+        {
+          "prompt": "Junior's expected payoff = 0.65 × 100 + 0.35 × 0 =",
+          "opts": ["65", "42.25 = 0.65² × 100"],
+          "ans": 0,
+          "reveal": "The junior pays in full only in the good state. The 0.65² version quietly re-assumes independence."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same green pool (p = 35%, γ = 1). **Fill the state probabilities.**",
+      "cols": ["state", "probability"],
+      "rows": [
+        ["both survive", { "ans": 0.65 }],
+        ["exactly one defaults", { "ans": 0 }],
+        ["both default", { "ans": 0.35 }]
+      ],
+      "bank": ["0.65", "0", "0.35", "0.1225"],
+      "expl": "The middle row is the whole trick: [[perfect correlation]] sets it to 0, and the two ends carry everything (0.65 + 0 + 0.35 = 1). The 0.1225 chip is 0.35² — independence arithmetic, the wrong game."
+    },
+    {
+      "t": "compare",
+      "q": "Green pool, p = 35%, γ = 1. Compare:",
+      "a": "P(junior bond defaults)",
+      "b": "P(senior bond defaults)",
+      "ans": "=",
+      "expl": "The junior dies on 'at least one default', the senior on 'pool collects nothing' — under γ = 1 those are the SAME single bad state, probability 0.35 each. Tranching moved no risk at all. The two only split apart when correlation is imperfect."
+    },
+    {
+      "t": "compare",
+      "q": "Same green pool. Compare:",
+      "a": "junior's expected payoff",
+      "b": "senior's expected payoff",
+      "ans": "=",
+      "expl": "Each slice pays 100 only in the good state: 0.65 × 100 = 65 for both, and 65 + 65 = 130 = 0.65 × 200 — the pool's own expectation. Slicing conserves expected cash; an answer set that breaks this audit is wrong before you check any algebra."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q270"],
+      "scenario": "BLUE24",
+      "q": "What is the probability that the **senior** bond results in default?",
+      "opts": ["25%", "20%", "16%", "4%"],
+      "ans": 1,
+      "hints": ["γ = 1: write the two-state table first — which states survive?", "The senior fails only when the pool collects nothing"],
+      "expl": "Two states only, so the senior sinks exactly when both blues sink: probability **20%**, the same as one blue bond alone. **4%** is 0.2² — the independence multiplication that γ = 1 forbids; **16%** is a 0.8 × 0.2-style slip; 25% matches no state in this table. Tranching protects nobody without imperfect correlation.",
+      "why": {
+        "q": "Why-check — the senior carries the FULL 20% because:",
+        "opts": ["γ = 1 leaves two states, and the bad one sinks every tranche at once", "a senior tranche always carries the pool's average risk"],
+        "ans": 0,
+        "txt": "exactly — the middle rows died with γ = 1, so the junior shield never gets a state in which to absorb a loss."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q271"],
+      "scenario": "BLUE24",
+      "q": "What is the **expected payoff** of the junior bond?",
+      "opts": ["20 units", "64 units", "80 units", "96 units"],
+      "ans": 2,
+      "hints": ["The junior is paid 100 only when NEITHER blue defaults — and that state has probability 0.8"],
+      "expl": "E = 0.8 × 100 + 0.2 × 0 = **80 units**. **64** is 0.8² × 100 (independence), **96** is (1 − 0.2²) × 100 — the independence SENIOR profile pasted onto the junior — and 20 merely repeats the default probability. Audit: junior 80 + senior 80 = 160 = 0.8 × 200, the pool's expectation, conserved."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q127"],
+      "scenario": "BLUE25",
+      "q": "What is the probability that the **junior** bond will result in default?",
+      "opts": ["30%", "22.5%", "15%", "2.25%"],
+      "ans": 2,
+      "hints": ["Junior defaults on 'at least one blue defaults' — how many states can produce that under γ = 1?"],
+      "expl": "The junior dies on 'at least one default', but γ = 1 leaves only ONE dying state — both together — so **15%**, exactly a single blue bond's risk. **30%** adds the two probabilities and double-counts their total overlap; **2.25%** = 0.15² both assumes independence AND answers the senior's question; 22.5% belongs to some in-between correlation, not γ = 1."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q20"],
+      "q": "Your portfolio consists of two 'Red' bonds, each with a face value of **100** and a probability of default p = **10%**. The bonds are **perfectly correlated**. Through securitization, you create a Senior Bond (paid first) and a Junior Bond (paid last). What is the probability that the Junior Bond defaults?",
+      "opts": ["1%", "10%", "15%", "20%"],
+      "ans": 1,
+      "hints": ["Junior fails whenever the pool collects less than 200 — which states do that?"],
+      "expl": "The pool falls short of 200 only in the both-default state: **10%**. **1%** is 0.1² — independence again; **20%** doubles it (or approximates the independent at-least-one figure, 1 − 0.9² = 19%); 15% follows from no valid calculation on these numbers. Note the γ = 1 symmetry: the senior would ALSO fail with 10% — the slicing changed nothing."
+    },
+    {
+      "t": "compare",
+      "q": "Now THREE green bonds (p = 35% each, γ = 1). Compare:",
+      "a": "P(all three default)",
+      "b": "P(both default) in the two-bond green pool",
+      "ans": "=",
+      "expl": "One coin still decides everyone: 0.35 either way — at γ = 1 the COUNT of bonds is irrelevant. Independence would cube it (0.35³ ≈ 0.043) and make a bigger pool look ever safer; perfect correlation never multiplies. The exam's three-bond version tests exactly this irrelevance."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q52"],
+      "scenario": "POOL3",
+      "q": "What is the probability that **all three** bonds default together (for a senior tranche)?",
+      "opts": ["0.008", "0.128", "0.200", "0.512"],
+      "ans": 2,
+      "hints": ["ρ = 1: how many states of the world exist for this pool?"],
+      "expl": "One coin for the whole pool: all three default together with the bad state's full **0.200**. **0.008** = 0.2³ is the independence cube — the planted trap; **0.512** = 0.8³ is the wrong event (none default) under the same wrong assumption; **0.128** = 0.2 × 0.8² is a stray one-defaults-two-survive term, also independence arithmetic. At ρ = 1 the number of bonds changes nothing."
+    },
+    {
+      "t": "story",
+      "title": "When price forgets value",
+      "text": "2008's slices died of one wrong number; a whole price can abandon reality too.\n\nA share's [[fundamental value]] is what its real future cash flows are worth. A [[bubble]] is a price that has left that anchor: people buy only because they expect to resell to someone later at more — the greater-fool game.\n\nThe engine is positive feedback (below): [[momentum trading]] buys whatever rose yesterday, the buying lifts the price, and the lift recruits more buyers. Fundamentals never get a vote.\n\nThe real brake is pessimist pressure: investors who can bet AGAINST the price (short-sell) drag it back toward the anchor; muzzle them and only optimists set the price. Mere easy in-and-out trading is NOT that brake — liquidity feeds the flippers too, and frantic turnover is usually a bubble's SYMPTOM.",
+      "graph": {
+        "nodes": [
+          { "id": "U", "x": 0, "y": 1, "h": "price rises" },
+          { "id": "M", "x": 4, "y": 1, "h": "momentum buys more" }
+        ],
+        "edges": ["U>M", "M>U"]
+      }
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each market feature. **Bubble fuel or bubble brake?**",
+      "buckets": ["bubble fuel", "bubble brake"],
+      "mode": "tap",
+      "items": [
+        { "txt": "📈 traders buying whatever rose yesterday", "k": 0 },
+        { "txt": "🚫 rules that make short-selling difficult", "k": 0 },
+        { "txt": "🩳 pessimists free to bet against the price (short-sell)", "k": 1 },
+        { "txt": "🧮 investors valuing shares from future cash flows", "k": 1 }
+      ],
+      "expl": "Feedback buying and muzzled pessimists let the price run from its anchor; short-sellers and cash-flow discipline drag it back. Keep 'pessimists can SHORT' distinct from mere easy buying-and-selling — liquidity alone brakes nothing; it serves the flippers just as well. One printed option ahead lives entirely on that distinction."
+    },
+    {
+      "t": "contrast",
+      "hint": "Only one of these is a [[bubble]]. **Tap it.**",
+      "a": { "txt": "🏭 profits doubled, and the share price doubled", "ok": false },
+      "b": { "txt": "📊 the price tripled while expected profits stayed flat", "ok": true },
+      "expl": "A bubble is the GAP between price and [[fundamental value]] — a justified rise is just growth. 'The fundamentals rose too quickly' is a printed distractor built on exactly this confusion."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q277"],
+      "q": "Which of the following statements about bubbles is correct?",
+      "opts": [
+        "A bubble occurs when the fundamental value of a share rises too quickly.",
+        "A bubble is less likely to occur in a market where people can easily switch from buying to selling.",
+        "Momentum trading strategies make bubbles more likely to occur.",
+        "A bubble can never occur in financial markets as trades take place very frequently."
+      ],
+      "ans": 2,
+      "hints": ["Which statement describes positive feedback — a rise that CAUSES more buying?"],
+      "expl": "Momentum buying is positive feedback — a rise causes buying, which causes a bigger rise — widening the price-fundamentals gap: bubbles become MORE likely. The easy-switching line is the tempting near-miss the paper keys false: quick in-and-out trading is mere liquidity, which feeds the flippers as much as the sellers — history's biggest bubbles lived in the most liquid markets. Fast-rising FUNDAMENTALS are justified growth, not a bubble; and frequent trading is a bubble's symptom (dot-com turnover), never a vaccine."
+    }
+  ]
+}

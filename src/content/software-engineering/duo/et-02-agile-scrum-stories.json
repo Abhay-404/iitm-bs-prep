@@ -1,0 +1,291 @@
+{
+  "id": "se-et-agile-scrum-stories",
+  "title": "The sprint closes twice",
+  "sub": "scrum events · backlog · velocity · SMART",
+  "marks": "29 marks · asked in all 5 papers",
+  "glyph": "🏃",
+  "appearances": 8,
+  "terms": ["sprint review", "sprint retrospective", "product backlog", "velocity", "story point", "SMART"],
+  "gloss": {
+    "sprint": ["SPRINT — a fixed-length iteration, usually 2 weeks", "One loop of work: the team commits, builds, and ends with something demo-able."],
+    "sprint planning": ["SPRINT PLANNING — the sprint's opening meeting", "Team + Product Owner pick backlog items for this sprint and set its goal."],
+    "daily scrum": ["DAILY SCRUM (stand-up) — 15-minute daily sync", "Each day the developers sync on progress and blockers. Runs only while a sprint is live."],
+    "sprint review": ["SPRINT REVIEW — end-of-sprint demo of the product", "Team shows the working increment to stakeholders and collects feedback. Inspects the PRODUCT."],
+    "sprint retrospective": ["SPRINT RETROSPECTIVE — end-of-sprint look at the process", "Team only, no demo: what went well, what to change next sprint. Inspects the PROCESS."],
+    "stakeholder": ["STAKEHOLDER — anyone with a stake in the product", "Customers, users, sponsors — the people the demo is for."],
+    "product backlog": ["PRODUCT BACKLOG — the ordered, living wish-list", "Everything the product might need, prioritised by value, owned by the Product Owner."],
+    "user story": ["USER STORY — one requirement in user language", "'As a <role>, I want <feature>, so that <benefit>.'"],
+    "Product Owner": ["PRODUCT OWNER (PO) — owns WHAT gets built", "Voice of the stakeholders: owns and orders the backlog, accepts finished work."],
+    "Scrum Master": ["SCRUM MASTER — owns HOW the team works", "Coaches the team, facilitates ceremonies, removes blockers. Does NOT own the backlog."],
+    "story point": ["STORY POINT — a relative effort score for one story", "Bigger story, more points. Sized by the team so unequal stories can still be compared."],
+    "velocity": ["VELOCITY — story points completed per sprint", "The team's measured pace: add up the points of DONE stories in one sprint."],
+    "SMART": ["SMART — Specific · Measurable · Achievable · Relevant · Timeboxed", "Five quality checks a user story must pass before it deserves a sprint slot."]
+  },
+  "scenarios": {
+    "BITES": "Your team builds **CampusBites**, a canteen-ordering app for the campus canteen owner, in **2-week** [[sprint]]s."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The sprint closes twice",
+      "text": "Agile teams don't build the whole app and pray. They work in [[sprint]]s — fixed two-week loops, each ending with something you can demo.\n\nScrum hangs four meetings on that loop, and the exam grades you on *position*. [[sprint planning]] opens the loop. The [[daily scrum]] runs every day inside it. Then the sprint closes **twice**: first the [[sprint review]] — show the working product to [[stakeholder]]s — then the [[sprint retrospective]] — the team alone asks how *they* worked.\n\nThree different papers hinge on that final split. Demo + stakeholders = review. Process + team only = retrospective. Own the positions and this act is free marks.",
+      "graph": {
+        "nodes": [
+          { "id": "Plan", "x": 0, "y": 1, "h": "opens" },
+          { "id": "Daily", "x": 2, "y": 1, "h": "every day" },
+          { "id": "Review", "x": 4, "y": 1, "h": "product" },
+          { "id": "Retro", "x": 6, "y": 1, "h": "process" }
+        ],
+        "edges": ["Plan>Daily", "Daily>Review", "Review>Retro"]
+      }
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange the four Scrum meetings** from sprint start to sprint end.",
+      "items": [
+        "Sprint planning",
+        "Daily scrum",
+        "Sprint review",
+        "Sprint retrospective"
+      ],
+      "expl": "Planning opens, stand-ups run daily, then the sprint closes twice: [[sprint review]] first, [[sprint retrospective]] last. You inspect what you *built* before you inspect how you *worked*."
+    },
+    {
+      "t": "contrast",
+      "scenario": "BITES",
+      "hint": "Sprint just ended — two meetings. One is the [[sprint retrospective]]. **Tap it.**",
+      "a": { "txt": "🖥️ demo of the new order-tracking screen; the canteen owner reacts and suggests changes", "ok": false },
+      "b": { "txt": "🧑‍🤝‍🧑 team-only huddle: \"our code reviews dragged this loop — let's change that\"", "ok": true },
+      "expl": "A [[stakeholder]] watching a demo is the [[sprint review]] — it inspects the **product**. A team-only huddle tuning how they work is the retrospective — it inspects the **process**. Every event question in this chapter rides on that split."
+    },
+    {
+      "t": "classify",
+      "hint": "Same closing hour, two meetings. **Sort each fact: review or retrospective?**",
+      "buckets": ["sprint review", "sprint retrospective"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "🗣️ stakeholders are in the room", "k": 0 },
+        { "txt": "🔒 team members only, nobody else invited", "k": 1 },
+        { "txt": "📱 the working product increment is demonstrated", "k": 0 },
+        { "txt": "🔧 agenda: what should we do differently next time?", "k": 1 },
+        { "txt": "💬 feedback gathered here changes what gets built next", "k": 0 },
+        { "txt": "✅ ends with process-improvement actions for the next sprint", "k": 1 }
+      ],
+      "expl": "Review = product + stakeholders + feedback on what to build next; retrospective = process + team only. Both sit at sprint end, so timing never separates them — audience and subject do."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 3 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q40"],
+      "q": "During a software development project, the team completes a sprint and demonstrates the work done to stakeholders. Which Agile event is this?",
+      "opts": ["Sprint Planning", "Sprint Retrospective", "Sprint Review", "Backlog Analysis"],
+      "ans": 2,
+      "expl": "End of sprint + stakeholders watching a demo = **Sprint Review**. The retrospective is the planted twin — same closing hour, but team-only, about process, nothing demonstrated. 'Backlog Analysis' isn't a defined Scrum event; the real ongoing activity is backlog refinement.",
+      "why": {
+        "q": "Quick why-check — it's the review because:",
+        "opts": ["stakeholders are shown the working product", "it happens at the end of the sprint"],
+        "ans": 0,
+        "txt": "exactly — both closers share the timing, so audience and subject decide, never the clock."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q19"],
+      "q": "At the end of a sprint, the team demonstrates completed features to stakeholders. This activity is called:",
+      "opts": ["Sprint Planning", "Sprint Review", "Sprint Retrospective", "Daily Scrum"],
+      "ans": 1,
+      "expl": "Same recipe, new sitting: demo + stakeholders = [[sprint review]]. A retrospective shows no features to anyone — the team inspects its own process. Daily Scrum runs during the sprint, never at its end."
+    },
+    {
+      "t": "taps",
+      "scenario": "BITES",
+      "hint": "Sprint 4 ended Friday. **Tap every meeting that belongs to closing Sprint 4.**",
+      "items": [
+        { "txt": "📋 planning session choosing Sprint 5's work", "ok": false },
+        { "txt": "🖥️ demo of Sprint 4's build to the canteen owner", "ok": true },
+        { "txt": "🧑‍🤝‍🧑 team-only look-back at how Sprint 4 went", "ok": true },
+        { "txt": "⏱️ Monday's 15-minute stand-up", "ok": false },
+        { "txt": "🔍 a \"backlog analysis\" workshop", "ok": false }
+      ],
+      "expl": "A sprint closes with exactly two events — review, then retrospective. Planning is chronologically next, but it *opens* Sprint 5 rather than closing Sprint 4 — that's the exam's planted pick. Stand-ups only run while a sprint is live, and 'backlog analysis' isn't a Scrum event at all."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q11"],
+      "q": "Which of the following activities occur after a sprint is completed? (select all)",
+      "opts": ["Sprint planning", "Sprint review", "Daily stand-up", "Sprint retrospective"],
+      "ans": [1, 3],
+      "expl": "Open with planning, run with stand-ups, close with **review + retrospective**. Planning is the next sprint's opener — chronologically adjacent, which is exactly why it's planted. Stand-ups only run while a sprint is live. Partial marking: a missed right or an extra wrong both cost — pick exactly the two closers."
+    },
+    {
+      "t": "story",
+      "title": "The list that never freezes",
+      "text": "Where does a sprint's work come from? One place: the [[product backlog]] — an ordered wish-list of everything the product might need, each item a [[user story]], the most valuable on top.\n\nTwo facts about it carry the marks. It is **living**: every [[sprint review]] produces feedback that adds, deletes and re-orders items, and at each [[sprint planning]] the Product Owner and developers refine the top items *together*. A backlog frozen at kickoff is the waterfall mindset Scrum was built to kill.\n\nAnd it has exactly one owner: the [[Product Owner]], the voice of the stakeholders. Not the [[Scrum Master]], who coaches the team and clears blockers — the exam swaps those two roles on purpose."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every statement that is true of the [[product backlog]].**",
+      "items": [
+        { "txt": "🧊 frozen once the project starts", "ok": false },
+        { "txt": "📋 ordered so the most valuable items sit on top", "ok": true },
+        { "txt": "🤝 top items refined together at sprint planning", "ok": true },
+        { "txt": "🧑‍💼 curated and maintained by the Scrum Master", "ok": false },
+        { "txt": "♻️ reshaped by feedback from every sprint review", "ok": true }
+      ],
+      "expl": "The backlog is living, value-ordered, and refined **collaboratively** at planning. 'Frozen at kickoff' is waterfall thinking — reviews exist precisely to reshape it. And it is the [[Product Owner]]'s list, never the Scrum Master's — the exam's favourite role swap."
+    },
+    {
+      "t": "classify",
+      "hint": "**Whose job is each duty?** Sort: Product Owner or Scrum Master.",
+      "buckets": ["Product Owner", "Scrum Master"],
+      "items": [
+        { "txt": "📋 owns and re-orders the product backlog", "k": 0 },
+        { "txt": "🚧 removes impediments blocking the team", "k": 1 },
+        { "txt": "💎 decides which feature is most valuable next", "k": 0 },
+        { "txt": "🧭 coaches the team on running Scrum properly", "k": 1 },
+        { "txt": "✅ accepts or rejects finished stories", "k": 0 },
+        { "txt": "🗓️ facilitates the ceremonies", "k": 1 }
+      ],
+      "expl": "The [[Product Owner]] owns *what* gets built: the backlog, its order, acceptance of finished work. The [[Scrum Master]] owns *how* the team works: coaching, ceremonies, impediments. 'Backlog maintained by the Scrum Master' is the exam's standard role swap — it is always the PO's list."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q9"],
+      "q": "Which of the following statements about the product backlog are correct? (select all)",
+      "opts": [
+        "It is a prioritized list of tasks derived from user stories",
+        "It is fixed at the start of the project and cannot be changed",
+        "It is collaboratively refined during sprint planning",
+        "It is maintained by the Scrum Master"
+      ],
+      "ans": [0, 2],
+      "expl": "True: a prioritised list derived from user stories, refined collaboratively at sprint planning. 'Fixed at the start' is the waterfall trap — the backlog is living. 'Maintained by the Scrum Master' is the role trap: the **Product Owner** owns it. Partial marking — a stray third pick costs as much as a miss."
+    },
+    {
+      "t": "story",
+      "title": "Counting points, not stories",
+      "text": "The backlog says *what* to build. The manager's next question: how much of it can this team deliver per sprint? You can't count stories — stories are deliberately unequal. \"Fix the login typo\" and \"build the payment gateway\" are both one story; counting them as equals is meaningless.\n\nSo the team sizes each [[user story]] in [[story point]]s — a relative effort score agreed together. Then [[velocity]] is simple: the story points actually *finished* in one sprint. Points per sprint — a rate.\n\nA rate, because velocity exists to forecast the next sprint's commitment. A career total across all sprints can't forecast anything, and half-done stories count zero — only *done* earns points."
+    },
+    {
+      "t": "compare",
+      "q": "Team A finished three 1-point stories this sprint. Team B finished one 13-point story. Comparing velocities:",
+      "a": "Team A's velocity",
+      "b": "Team B's velocity",
+      "ans": "<",
+      "expl": "Velocity sums the **points** of done stories: A banked 3, B banked 13 — B is far ahead. By story-count A looks three times faster; that is exactly the distractor the paper prints as 'number of user stories completed per sprint'."
+    },
+    {
+      "t": "build",
+      "hint": "Build the definition. **Tap chips to fill both blanks.**",
+      "pre": "[[velocity]] =",
+      "slots": 2,
+      "sep": " per ",
+      "bank": ["story points completed", "user stories completed", "one sprint", "the whole project", "hours worked"],
+      "ans": ["story points completed", "one sprint"],
+      "render": "text",
+      "expl": "Points per sprint. Both wrong chips are the paper's distractors: 'user stories completed' ignores unequal sizes, and 'the whole project' turns a forecasting *rate* into a career total. Only stories that reach *done* count — half-finished work adds zero points."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep AN · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q14"],
+      "q": "In the Scrum framework, what does velocity mean?",
+      "opts": [
+        "Number of user stories completed per iteration/sprint",
+        "Number of user stories completed for all the sprints",
+        "Number of points per iteration/sprint",
+        "Amount of effort for each user story"
+      ],
+      "ans": 2,
+      "expl": "Velocity = **points per sprint**. Story-count fails because stories are unequal — the 3-vs-13 teams you just compared. 'For all the sprints' is a career total, not a rate, so it forecasts nothing. 'Effort for each user story' is the [[story point]] *estimate* — velocity's input, not velocity."
+    },
+    {
+      "t": "story",
+      "title": "Five checks for one story",
+      "text": "Everything so far assumed every [[user story]] is good — but one bad story poisons a sprint. So stories are quality-checked against [[SMART]]: **S**pecific (unambiguous), **M**easurable (a tester can verify it's done), **A**chievable (fits the team's capacity — one sprint), **R**elevant (at least one [[stakeholder]] gains value), **T**imeboxed (the effort has a time bound).\n\nThe exam never asks you to recite the list. It shows a story being *fixed* — or failing — and asks which letter is involved. The skill is diagnosis: vague → S, unverifiable → M, too big → A, valueless → R. Three papers, three different letters.",
+      "todo": "wants flow (symptom → letter decision tree); match + classify used instead"
+    },
+    {
+      "t": "worked",
+      "h": "SMART triage",
+      "intro": "Run four broken stories through the [[SMART]] check. **Pick the letter each one fails.**",
+      "steps": [
+        {
+          "prompt": "\"Make the app better\" — nobody can say what to build. Failing letter —",
+          "opts": ["Specific", "Relevant"],
+          "ans": 0,
+          "reveal": "Vague scope fails S. Specific = unambiguous about WHAT to build."
+        },
+        {
+          "prompt": "\"Migrate the whole database\" — three sprints of work, minimum. Failing letter —",
+          "opts": ["Achievable", "Measurable"],
+          "ans": 0,
+          "reveal": "Too big to fit one sprint fails A — a capacity problem, not a clarity problem."
+        },
+        {
+          "prompt": "\"Add a settings page\" — no stakeholder ever asked for it. Failing letter —",
+          "opts": ["Relevant", "Timeboxed"],
+          "ans": 0,
+          "reveal": "No named beneficiary fails R — value to at least one stakeholder is the R test."
+        },
+        {
+          "prompt": "\"Report downloads as a CSV\" — can a tester objectively verify it is done?",
+          "opts": ["yes — that makes it Measurable", "no — it still needs a deadline"],
+          "ans": 0,
+          "reveal": "A concrete, checkable output = an objective done-test = M. Deadlines belong to T, and none is needed for M."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Two edits to a story. One addresses **Timeboxed**. Tap it.",
+      "a": { "txt": "🗓️ added: \"this story must be delivered within the current sprint\"", "ok": true },
+      "b": { "txt": "📨 added: \"the summary email goes out daily at 9 am\"", "ok": false },
+      "expl": "'Daily at 9 am' is the *report's* cadence — a concrete, checkable output detail, so that edit improves **Measurable**. Timeboxed needs a bound on the work's delivery, not on the product's behaviour. A 2025 paper plants exactly this: the word 'daily' whispering Timeboxed."
+    },
+    {
+      "t": "classify",
+      "hint": "Six story fixes. **Which SMART letter got repaired?** Sort them.",
+      "buckets": ["Measurable", "Achievable", "Relevant"],
+      "items": [
+        { "txt": "✍️ added: output is a downloadable CSV listing each login", "k": 0 },
+        { "txt": "✂️ story split in two — it overflowed the 2-week sprint", "k": 1 },
+        { "txt": "🗑️ story dropped — nobody could name who benefits", "k": 2 },
+        { "txt": "🧪 added acceptance criterion: search answers in under 2 s", "k": 0 },
+        { "txt": "⏳ story deferred — the team lacks the payment-API skills", "k": 1 },
+        { "txt": "💡 added a \"so that the owner can spot slow days\" clause", "k": 2 }
+      ],
+      "expl": "Checkable output detail → Measurable. Size or capacity problem → Achievable. Naming who benefits → Relevant — a story's 'so that' clause IS its relevance test."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep AN · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q15"],
+      "q": "Which SMART characteristic specifies that a user story should provide business value to at least one stakeholder?",
+      "opts": ["Measurable", "Achievable", "Relevant", "Timeboxed"],
+      "ans": 2,
+      "expl": "Value to at least one stakeholder = **Relevant** — the 'so that' clause of the story template. Measurable is verification and Achievable is feasibility: a story can be both and still benefit nobody. Timeboxed is pure effort-sizing, with no reference to value."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q55"],
+      "q": "The development team updates a user story as follows:\nBefore: \"As an admin, I want to generate reports on user activity.\"\nAfter: \"As an admin, I want to generate a daily report of user logins and purchases, formatted as a downloadable CSV file.\"\nWhich SMART characteristic is best addressed in this improvement?",
+      "opts": ["Achievable", "Measurable", "Timeboxed", "Relevant"],
+      "ans": 1,
+      "expl": "The rewrite adds checkable acceptance criteria — a tester can verify CSV, logins, purchases, one day's data — so it is **Measurable**. 'Daily' is the planted Timeboxed bait: it is the report's cadence, a functional attribute, not a delivery time-box. Feasibility (Achievable) and value (Relevant) did not change."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q15"],
+      "q": "A development team realizes that a user story cannot be completed within a single 2-week sprint. They divide it into smaller stories. Which SMART characteristic does this decision address?",
+      "opts": ["Specific", "Measurable", "Relevant", "Achievable"],
+      "ans": 3,
+      "expl": "'Cannot fit one sprint' is a **capacity** defect — splitting makes each piece deliverable inside a sprint, which is Achievable. Specific would need vagueness and Measurable would need missing acceptance criteria; neither is the stated problem. Splitting helps time-bounds too, but the defect here is that the work does not *fit*, not that a deadline is absent."
+    }
+  ]
+}

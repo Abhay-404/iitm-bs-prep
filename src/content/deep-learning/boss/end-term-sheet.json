@@ -1,0 +1,117 @@
+{
+  "title": "DL End-Term — Night-Before Boss Sheet",
+  "sub": "One screen per lesson — formulas, recipes, and traps with the exact wrong numbers.",
+  "sections": [
+    {
+      "h": "Revision under exam pressure (weeks 1–4)",
+      "items": [
+        { "k": "formula", "txt": "MP neuron: $\\hat{y}=1$ if $x_1+x_2 \\ge \\theta$ — **equality fires**. For OR: θ=1 → NCC 4; θ=2 → NCC 2; θ=0 → NCC 3, θ=3 → NCC 1." },
+        { "k": "trap", "txt": "XOR net scaled to $W^{(2)}=[\\alpha\\;\\alpha]$: answer **α ≥ 0.5** — ŷ = 0.5 still fires class 1; the strict $\\alpha > 0.5$ is the planted bait." },
+        { "k": "recipe", "txt": "GD bowl $f=3(x^2+y^2)$, η=0.1: ∇ doubles the 3, step factor $1-0.6=0.4$, two steps **α = 0.16**. Missed-6 trap: 0.81; one-step: 0.40." },
+        { "k": "trap", "txt": "Adagrad's first move is a fixed **sign step** $x_0-\\eta\\,\\mathrm{sign}(x_0)$ — no scalar α exists, enter **0**. GD multiplies; Adagrad adds." },
+        { "k": "recipe", "txt": "Step decay counts **updates, never epochs**: 2 epochs = 200 updates, ⌊200/150⌋ = 1 halving → **0.05**. Batch size 64 is a decoy." },
+        { "k": "convention", "txt": "Regularizers: dropout, early stopping, L2, input noise. **Maxout & extra depth ADD capacity**; Adam/ReLU only fit faster — bait in both 2026-Jan MSQs." }
+      ]
+    },
+    {
+      "h": "The zero factories (gradient pathologies)",
+      "items": [
+        { "k": "anchor", "txt": "All-ones net, inputs all −1: pre-activations −4, ReLU kills them → ŷ = σ(0) = 0.5, **L = 0.125**; forget ReLU → ≈0.5; drop the ½ → 0.250." },
+        { "k": "anchor", "txt": "ReLU′(−4) = 0 → **0 of 12** weights in $W^{(1)}$ update (12 = shape-count trap). Swap hidden to sigmoid: σ′(−4) = 0.0177 ≠ 0 → **all 12** move." },
+        { "k": "anchor", "txt": "Zero init: every pre-activation 0 → **σ(0) = 0.5** at every layer, whatever x, m, k. A LINEAR head instead outputs **0**." },
+        { "k": "trap", "txt": "JF-q9 exam-intel: the math says $W^{(1)}$ stays **unchanged & all-zero** after one SGD step; the official key ('all positive or all negative') contradicts it — know both." },
+        { "k": "formula", "txt": "Sigmoid dials: centre $x^*=-b/w$ (bigger b with w>0 → slides **left**); max slope $w/4$." },
+        { "k": "recipe", "txt": "Vanishing cures: **leaky ReLU, Xavier/He init, layerwise pretraining** (= better initialization). More data/epochs/depth never fix it; tanh only *mitigates*, never 'solves'." }
+      ]
+    },
+    {
+      "h": "Conv arithmetic & gradients",
+      "items": [
+        { "k": "formula", "txt": "Output = $\\lfloor(n+2p-k)/s\\rfloor+1$ per axis, each axis its **own k**; 'same' padding $P=(F-1)/2$ — $(F+1)/2$ is the sign-slip." },
+        { "k": "formula", "txt": "Conv params = $k_h k_w C_{in} C_{out}$ + one bias per filter; image size, stride, padding **never enter**; **pooling = 0 params**." },
+        { "k": "anchor", "txt": "Avg-pool spreads **¼**: M-q107 gives 2·1·¼·3 = **1.50** (drop the ¼ → 6); the SF twin gives (−3)·1·¼·2 = **−1.50**." },
+        { "k": "trap", "txt": "Max-pool routes ALL gradient to the **argmax**: JF-q11's winner is Z₁₂ = 9, but W₁₂ sits on X₁₃ = 0 → answer **0**." },
+        { "k": "anchor", "txt": "The **centre tap** multiplies $X_{i+1,j+1}$ of each patch, never $X_{i,j}$." },
+        { "k": "anchor", "txt": "Skip block $f = x + \\max(0, wx)$: dead branch → identity. M-q121: z₁ = 2, w₂z₁ = −10 → **f(1) = 2** (0 = the no-skip trap)." }
+      ]
+    },
+    {
+      "h": "Count vectors, PMI, SVD",
+      "items": [
+        { "k": "recipe", "txt": "Vocabulary = distinct **types after stop-word removal, without lemmatization**: ML corpus |V| = **14** (20 = token-count trap, 13 = lemma-merged)." },
+        { "k": "convention", "txt": "Co-occurrence matrix: rows **exactly |V|**, columns any chosen subset 1…|V| — 14×14, 14×13, 14×7 legal; 12×15 and 20×20 never." },
+        { "k": "recipe", "txt": "Sweep stop words **first**, then slide window 1: X[read, books] = **2** — raw text gives 0; each sentence counts independently." },
+        { "k": "formula", "txt": "PMI = $\\ln(X[w,c]\\cdot N/(\\text{row}\\cdot\\text{col}))$: ln(2·20/(4·4)) = **ln 2.5 ≈ 0.92 > 0**. Sign compares observed vs expected, never count vs zero." },
+        { "k": "trap", "txt": "SVD keyed benefits: **sparsity, latent semantic similarity, dense low-dim embeddings** — leave 'high dimensional representation' unticked; the key treats it as redundant." }
+      ]
+    },
+    {
+      "h": "word2vec",
+      "items": [
+        { "k": "recipe", "txt": "One-hot × table = **selection** — shapes decide row vs column (2×8 table → column, 8×2 → row). Never grind the multiplication." },
+        { "k": "trap", "txt": "Input word → **input table**; scored words → **output table**. May's W↔C swap gives 0.106 instead of the keyed **0.665**." },
+        { "k": "anchor", "txt": "argmax(softmax) = argmax(**logits**) — 'which word' questions need zero exponentials (May's 3-cycle: good → bad → ugly → good)." },
+        { "k": "anchor", "txt": "$\\partial L/\\partial u = p - y$: **dense** into the whole output table, **sparse** into selected input rows — SA 16+8 = **24**, SF 2+16 = **18**." },
+        { "k": "formula", "txt": "$L = -\\ln \\hat{p}(\\text{correct})$: −ln 0.2 = **1.61**. Vocab 20,000 and index 150 are decoys; log₁₀ gives 0.70." },
+        { "k": "trap", "txt": "Pairs = $2mn - m(m+1)$ with boundary truncation — **key 30** in both papers (n=7, m=3 and n=9, m=2); unordered counting gives 15, no truncation 42/36." }
+      ]
+    },
+    {
+      "h": "RNN, BPTT, LSTM/GRU",
+      "items": [
+        { "k": "recipe", "txt": "Trace: s₀ = 0 kills step-1 memory; σ(−ln 3) = **0.25**; engineered cancellation → s₂ = σ(0) = **0.5**; LINEAR output ŷ = v·s₂ = **1** — don't squash it." },
+        { "k": "anchor", "txt": "BPTT: $\\partial L/\\partial w = (\\hat{y}-y)\\,v\\,\\sigma'(a_2)\\,s_1$ = 1·2·0.25·0.25 = **0.125**; s₀ = 0 truncates the through-time term. Drop σ′ → 0.5; drop the ½ → 0.25." },
+        { "k": "trap", "txt": "Param counts **never see T**: LSTM = **143** not 715 (3-gates 111, no-bias 124); char-RNN = **68** not 340. Computation DOES scale: 5 characters → 5 hidden states." },
+        { "k": "anchor", "txt": "LSTM = **4 affine blocks** (3 gates + candidate), each with own W, U, b → 4× a vanilla RNN; the ⊙ lines own nothing." },
+        { "k": "convention", "txt": "GRU merges forget+input → one **update gate** and cell+hidden → one state; the **reset gate is GRU-only**; gating fights *vanishing*, clipping fixes *exploding*." },
+        { "k": "trap", "txt": "Cross-entropy reads the **target's slot**: y₂ = [0,1] → L = −ln 0.181 = **1.71** (reading [1,0] gives 0.20; log₁₀ gives 0.74)." }
+      ]
+    },
+    {
+      "h": "Bahdanau attention",
+      "items": [
+        { "k": "formula", "txt": "score = $V^\\top\\tanh(U s_{t-1} + W h_j)$ — tanh **elementwise**, then dot: (2,2) → 0.964+0.964 = **1.93**; tanh-of-sum gives **1.00**, the planted trap." },
+        { "k": "recipe", "txt": "Softmax the **exponentials**, never raw scores: May α₁ = 6.876/19.762 = **0.35**; then $c_t=\\sum\\alpha_j h_j$ → sum(c) = **1.36**." },
+        { "k": "anchor", "txt": "Shortcut & bound: sum(c) = $\\sum \\alpha_j\\,\\mathrm{sum}(h_j)$ — a **convex blend** stays between the smallest and largest h-sums (May: inside [1, 2])." },
+        { "k": "trap", "txt": "**2025-Sep FN exam-intel**: the official Bahdanau bands were misprinted — the printed-data answers are **1.76 / 0.29 / 2.73**." },
+        { "k": "anchor", "txt": "The two sanity laws that prove it: smallest score's **α < 1/3** (key band 0.39–0.47 impossible); sum(c) ∈ **[2, 4]** since h-sums are 2, 2, 4 (key 1.68–1.76 impossible)." },
+        { "k": "formula", "txt": "Captioner params: conv 2·(3×3×1) = 18 + RNN U,W,b = 14 + head 9 = **41**; global-avg-pool = 0 params; **filter count = hidden size**." }
+      ]
+    },
+    {
+      "h": "Transformer concepts",
+      "items": [
+        { "k": "anchor", "txt": "Advantage over RNNs = **parallel training** (no $s_{t-1}$ dependency) — and statement I *explains* II on assertion–reason. Memory is WORSE: the score table is T×T." },
+        { "k": "formula", "txt": "Q/K/V params = $h\\cdot 3d\\cdot(d/h) = 3d^2$ — **h-independent**; identical projections collapse multi-head to single-head." },
+        { "k": "anchor", "txt": "$\\div\\sqrt{d_k}$: $\\mathrm{Var}(q^\\top k)=d_k$, so scaling keeps logit variance 1 and softmax **unsaturated** — weights sum to 1 regardless." },
+        { "k": "trap", "txt": "**Additive mask**: 0 on diagonal & past, −∞ strictly above → $\\sum M_{ii} = 0$ for any t (**t** = the multiplicative 0/1 trap)." },
+        { "k": "convention", "txt": "Cross-attention: **Q from decoder, K/V from encoder**; masking blocks the future; FFN is position-wise. JF-q6 match: **P→3, Q→2, R→1, S→4**." }
+      ]
+    },
+    {
+      "h": "Transformer numbers",
+      "items": [
+        { "k": "convention", "txt": "Rows-are-tokens: $H\\in\\mathbb{R}^{t\\times d}$, $Q=HW^Q$, scores $QK^\\top$. Columns-are-tokens: $X\\in\\mathbb{R}^{d\\times t}$, $Q=W_QX$, scores $Q^\\top K$. **Read the stem first**." },
+        { "k": "anchor", "txt": "Single-head output = $t\\times d_v$ = 32×16 = **512** elements (1024 = stopped at the score square; 2048 = used d_model)." },
+        { "k": "anchor", "txt": "Attention scores per forward pass = $B\\cdot h\\cdot T^2$ = 4·2·144 = **1152** (288 forgot the batch, 576 forgot the heads); the d's never count scores." },
+        { "k": "trap", "txt": "MHA params: per head 2048+2048+1024, ×2 heads, + $W_O$ 64×32 = 2048 → **12288**. d_v = 16 ≠ d/h kills 4d² = **16384**; 10240 forgot W_O." },
+        { "k": "formula", "txt": "FFN = $2\\,d\\,d_{ff} + d_{ff} + d$ = 32768 + 320 = **33088** including biases (b₁ copies d_ff = 256); the FFN ≈ 3× the MHA block." },
+        { "k": "trap", "txt": "Parameters **never see t or B** — multiplying by t = 32 is the standing trap; this triple repeated word-for-word in 2025-May AN and 2026-Jan FN." }
+      ]
+    },
+    {
+      "h": "Convention flips — read the stem first",
+      "items": [
+        { "k": "convention", "txt": "Rows-are-tokens vs columns-are-tokens: same machine, **every shape transposed** — check $H\\in\\mathbb{R}^{t\\times d}$ vs $X\\in\\mathbb{R}^{d\\times t}$ before any product." },
+        { "k": "trap", "txt": "$d_v \\ne d_{model}/h$ kills the 4d² shortcut: MHA = **12288**, not 16384." },
+        { "k": "trap", "txt": "Param counts **never see sequence length**: LSTM **143** not 715; char-RNN **68** not 340." },
+        { "k": "convention", "txt": "Variance divides by **n, never n−1** (course rule): keyed **0.67**; ÷(n−1) gives 1.00, outside the accepted band." },
+        { "k": "convention", "txt": "**α ≥ 0.5 inclusive**: score = threshold counts as class 1 — equality fires, on MP neurons too." },
+        { "k": "convention", "txt": "Vocabulary is counted **after stop-word removal, without lemmatization**: **14**, not 20 tokens or 13 lemmas." },
+        { "k": "trap", "txt": "tanh **elementwise** then dot — tanh-of-sum saturates to **1.00**; the real score is **1.93**." },
+        { "k": "convention", "txt": "Avg-pool spreads **¼** to each cell; max-pool routes everything to the **argmax** — losers get exactly 0." },
+        { "k": "convention", "txt": "The mask is **additive**: 0 = allowed (diagonal included), −∞ = future; diagonal sum **0**, never t." }
+      ]
+    }
+  ]
+}

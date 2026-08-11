@@ -1,0 +1,391 @@
+{
+  "id": "se-q2-cocomo-estimation-and-risk",
+  "title": "Numbers on the plan",
+  "sub": "COCOMO modes · effort → cost · EAF · risk exposure · mitigation",
+  "marks": "49 marks total · asked in all 5 papers",
+  "glyph": "🧮",
+  "appearances": 11,
+  "terms": ["COCOMO", "KLOC", "person-month", "organic", "semi-detached", "embedded", "EAF", "risk exposure", "mitigation"],
+  "gloss": {
+    "COCOMO": ["COCOMO — COnstructive COst MOdel, Boehm's effort-estimation model", "A formula that turns code size into an effort estimate: Effort = a × (KLOC)^b."],
+    "Delphi": ["DELPHI TECHNIQUE — structured expert-judgement estimation", "Several experts estimate independently, compare notes, and re-estimate in rounds until they converge."],
+    "KLOC": ["KLOC — kilo lines of code (thousands of lines)", "Code size in thousands of lines: 1,00,000 lines = 100 KLOC."],
+    "person-month": ["PERSON-MONTH (PM) — one person working for one month", "The unit of effort: 30 PM = one person for 30 months, or six people for five."],
+    "organic": ["ORGANIC MODE — a = 2.4, b = 1.05", "Small, familiar project, experienced team, almost no hardware contact."],
+    "semi-detached": ["SEMI-DETACHED MODE — a = 3.0, b = 1.12", "Medium project, a MIX of experienced and new people, partly familiar territory."],
+    "embedded": ["EMBEDDED MODE — a = 3.6, b = 1.20", "Software welded to hardware or hard real-time/safety/security rules — the costliest mode."],
+    "EAF": ["EAF — Effort Adjustment Factor (Intermediate COCOMO)", "The product of all cost-driver multipliers; Adjusted effort = Nominal effort × EAF."],
+    "cost driver": ["COST DRIVER — a project attribute that scales effort", "Things like required reliability or team capability; each contributes one multiplier to the EAF."],
+    "risk exposure": ["RISK EXPOSURE — Probability × Impact", "One number scoring a risk: how likely it is, times how much it would hurt."],
+    "technical risk": ["TECHNICAL RISK — a threat to the product itself", "Design flaws, defective components, failing integrations — the software may not work."],
+    "project risk": ["PROJECT RISK — a threat to the plan", "Schedule slips, budget overruns, staff leaving — cost and timeline suffer."],
+    "business risk": ["BUSINESS RISK — a threat to the product's value", "Nobody wants it, sponsors walk away, the market moves on."],
+    "mitigation": ["MITIGATION — acting in advance to shrink a risk", "Reduce the probability or the impact BEFORE the risk strikes."],
+    "contingency": ["CONTINGENCY — a fallback for after the risk strikes", "Reserves and plan-Bs that absorb damage; they don't prevent it."]
+  },
+  "scenarios": {
+    "TABLE": "COCOMO constants — [[organic]]: a = **2.4**, b = **1.05** · [[semi-detached]]: a = **3.0**, b = **1.12** · [[embedded]]: a = **3.6**, b = **1.20**.",
+    "GATEWAY": "A module in your project depends on a **third-party payment gateway**. During testing you discover it is not functioning properly due to a **known bug in the vendor's code**."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call before we start: a project's codebase doubles from 50,000 to 1,00,000 lines. The effort needed —",
+      "opts": ["doubles — twice the code, twice the work", "more than doubles — big projects breed extra coordination"],
+      "ans": 1,
+      "expl": "Effort grows FASTER than size — more code means more people, more meetings, more integration, more rework. COCOMO bakes this into an exponent above 1, and this lesson turns that instinct into marks."
+    },
+    {
+      "t": "story",
+      "title": "A number before day one",
+      "text": "Before a single line of code exists, someone must answer: how many people, for how long, at what price?\n\nTwo schools of estimation exist. One gathers senior engineers and refines their gut feel through voting rounds — expert judgement, the [[Delphi]] way. The other fits a **mathematical model** to data from hundreds of finished projects and computes effort straight from the project's **size** — the *heuristic (model-based)* family, whose archetype is [[COCOMO]].\n\nThis chapter lives in the second school: pick the model's settings from the project's story, turn size into effort, effort into rupees — and then put a price on everything that could go wrong."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is **model-based** estimation. Tap it.",
+      "a": { "txt": "🗳️ five senior architects each write an estimate, discuss, and re-vote until they converge", "ok": false },
+      "b": { "txt": "📐 effort = 2.4 × (size in KLOC)^1.05, fitted to data from 63 finished projects", "ok": true },
+      "expl": "The formula computes effort from **size**, calibrated on finished projects — that is model-based. The voting room is [[Delphi]]: however structured, it still runs on expert intuition."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every property of the model-based family.**",
+      "items": [
+        { "txt": "🧮 computes effort from an equation", "ok": true },
+        { "txt": "📏 takes the project's size as input", "ok": true },
+        { "txt": "🔮 depends solely on expert intuition", "ok": false },
+        { "txt": "🗂️ calibrated on data from past projects", "ok": true },
+        { "txt": "🤝 needs a panel of experts to converge", "ok": false }
+      ],
+      "expl": "Equation + size + historical data — that is the model-based family, and [[COCOMO]] is its poster child. 'Depends **solely** on intuition' is Delphi's side of the fence. Exam intel: absolute words — solely, always, only — mark false options in every MSQ this course sets."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q26"],
+      "q": "Which of the following are characteristics of heuristic (model-based) estimation techniques? (Select all that apply)",
+      "opts": ["Use mathematical models", "Relate effort to project size", "Depend solely on expert intuition", "Include models like COCOMO"],
+      "ans": [0, 1, 3],
+      "hints": ["The word 'solely' is doing a lot of work"],
+      "expl": "Mathematical model, effort-from-size, COCOMO — the family's three-line definition. 'Depends **solely** on expert intuition' is the Delphi family, and the word *solely* alone convicts it. **Partial marking**: a missed correct or one extra wrong both cost, so tick exactly the three."
+    },
+    {
+      "t": "story",
+      "title": "One formula, three personalities",
+      "text": "Basic COCOMO is one line: **Effort = a × (KLOC)^b** [[person-month]]s — size in, effort out.\n\nBut a and b are not fixed. The exam prints a table of three modes, and the real question always hides in the prose: *which row is this project?*\n\n[[organic]] (2.4, 1.05) — small, familiar territory, experienced team, barely touches hardware. [[semi-detached]] (3.0, 1.12) — medium size, a **mix** of experienced and new people, partial familiarity. [[embedded]] (3.6, 1.20) — welded to hardware: sensors, real-time deadlines, strict safety or security.\n\nPick the wrong row and every digit after it is confidently wrong — which is exactly what the wrong options are built from."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each project. The test: **how rigid are the constraints and hardware coupling?**",
+      "buckets": ["organic", "semi-detached", "embedded"],
+      "items": [
+        { "txt": "🧾 payroll app for your own HR team — the firm has built three like it, all-veteran team", "k": 0 },
+        { "txt": "🚦 signal controller reading roadside sensors under hard real-time deadlines", "k": 2 },
+        { "txt": "🏢 mid-size inventory system; half the team is fresh out of college", "k": 1 },
+        { "txt": "✈️ flight-safety software under strict certification rules", "k": 2 },
+        { "txt": "📊 internal reporting tool, some developers new to the domain, firm has done a few similar builds", "k": 1 },
+        { "txt": "⚙️ a highly skilled team, but the app drives motors and valves in real time", "k": 2 }
+      ],
+      "expl": "The motors-and-valves item is the trap: a brilliant team never softens hard real-time hardware — expertise is a cost driver, not a mode selector. Welded to hardware → [[embedded]]; mixed team, medium size → [[semi-detached]]; small, familiar, all-expert → [[organic]]."
+    },
+    {
+      "t": "chunks",
+      "hint": "A fresh stem. **Tap the phrase that decides the COCOMO mode.**",
+      "multi": false,
+      "chunks": [
+        { "txt": "Build software to run", "ok": false },
+        { "txt": "irrigation pumps, synchronised in real time with soil sensors,", "ok": true },
+        { "txt": "staffed by a team of", "ok": false },
+        { "txt": "veteran developers.", "ok": false }
+      ],
+      "expl": "Real-time synchronisation with sensors is the [[embedded]] signature — a = 3.6, b = 1.20 are fixed by that phrase alone. 'Veteran developers' is the decoy whispering organic; the hardware clause outranks it."
+    },
+    {
+      "t": "build",
+      "hint": "**Assemble Basic COCOMO.** Size travels in thousands.",
+      "pre": "Effort = a × (",
+      "slots": 2,
+      "sep": " )^",
+      "bank": ["KLOC", "LOC", "b", "a", "EAF", "salary"],
+      "ans": ["KLOC", "b"],
+      "render": "text",
+      "expl": "Effort = a × (KLOC)^b, in [[person-month]]s. Feed the size in THOUSANDS: 1,00,000 lines is **100 KLOC**, and typing 100000 into the power is the classic meltdown. And b > 1 is your opening gut call made law: doubling size more than doubles effort."
+    },
+    {
+      "t": "worked",
+      "h": "The estimate, end to end",
+      "intro": "A college club builds a **10,000-line** canteen-ordering app — familiar problem, all-experienced team, no hardware control. Run the machine:",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "Mode?",
+          "opts": ["organic — small, familiar, expert team", "embedded — it runs on phones, and phones are hardware"],
+          "ans": 0,
+          "reveal": "Running ON a phone is not being WELDED to hardware — organic, so a = 2.4, b = 1.05."
+        },
+        {
+          "prompt": "10,000 lines enter the formula as —",
+          "opts": ["10", "10,000"],
+          "ans": 0,
+          "reveal": "The K in [[KLOC]] eats the thousands: the formula sees 10."
+        },
+        {
+          "prompt": "10^1.05 ≈ 11.22. Effort = ?",
+          "opts": ["2.4 × 11.22 ≈ 27 PM", "2.4 + 11.22 ≈ 13.6 PM"],
+          "ans": 0,
+          "reveal": "a MULTIPLIES the power: 2.4 × 11.22 ≈ 27 person-months — one person for 27 months, or three people for nine."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q115"],
+      "scenario": "TABLE",
+      "q": "You are estimating an **internal business dashboard** for a mid-sized company — analytics, reporting and user-access modules. The team has a **mix of experienced and relatively new developers**, and the organisation has built **a few similar systems before**. Estimated size: **6 KLOC**. What is the estimated initial effort for the dashboard system?",
+      "opts": ["18.6 person-months", "22.3 person-months", "23.5 person-months", "25.0 person-months"],
+      "ans": 1,
+      "hints": ["A **mix** of experienced and new people — which row?", "3.0 × 6^1.12, and 6^1.12 is a bit above 7"],
+      "expl": "'A **mix** of experienced and relatively new developers' is the [[semi-detached]] signature: 3.0 × 6^1.12 = 3.0 × 7.44 ≈ **22.3 PM**. Organic would give 15.75 and embedded 30.9 — neither is printed, which quietly confirms the mode. Mode first, arithmetic second."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q63"],
+      "scenario": "TABLE",
+      "q": "A software company is developing a mobile app for a government agency to **monitor and control traffic in real time**. The app requires **integration with multiple hardware devices**, **real-time processing** and **strict security protocols**. The team consists of **highly skilled professionals**. Source code: **1,00,000 lines**. What is the initial estimated effort for the project?",
+      "opts": ["303 person-months", "426 person-months", "522 person-months", "905 person-months"],
+      "ans": 3,
+      "hints": ["Hardware + real-time + strict security — which mode?", "100^1.20 = 10^2.4 ≈ 251"],
+      "expl": "Hardware devices + real-time + strict security = [[embedded]]; the highly skilled team is the decoy again — expertise never picks the mode. Effort = 3.6 × 100^1.20 = 3.6 × 251.19 ≈ **905 PM** (100^1.20 = 10^2.4). The wrong options ARE the wrong modes: organic gives 303, semi-detached 522.",
+      "why": {
+        "q": "Quick why-check — embedded because:",
+        "opts": ["the software is tied to hardware under strict real-time constraints", "the developers are highly skilled professionals"],
+        "ans": 0,
+        "txt": "exactly — constraints pick the mode; team quality is only a cost driver."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Same table, three asks",
+      "text": "Every sitting prints the same constants table — what changes is the **ask**.\n\nAsk one: **effort**, straight from a × (KLOC)^b. Ask two: **cost** — the client wants rupees, and every [[person-month]] is one salary cheque, so Cost = Effort × monthly salary. Ask three: Intermediate COCOMO admits the basic answer is only *nominal* — fifteen [[cost driver]]s (required reliability, tool support, team capability…) each contribute a multiplier, and their product is the [[EAF]]: Adjusted effort = Nominal effort × EAF. Above 1 the drivers make life harder; below 1, easier.\n\nRead the question's last line before computing — the marks sit in the final multiplication."
+    },
+    {
+      "t": "classify",
+      "hint": "Read only the last line of each stem. **Which multiplication finishes the job?**",
+      "buckets": ["effort only", "× salary", "× EAF"],
+      "items": [
+        { "txt": "…semi-detached, 6 KLOC. What is the initial estimated effort?", "k": 0 },
+        { "txt": "…estimated effort 300 PM; each developer earns ₹40,000/month. What is the estimated cost?", "k": 1 },
+        { "txt": "…nominal estimate 24 PM; cost drivers give EAF = 1.25. What is the final effort?", "k": 2 },
+        { "txt": "…each developer is paid ₹55,000 monthly. What is the initial budget for the project?", "k": 1 },
+        { "txt": "…required reliability pushes the multipliers' product to 1.4. What is the adjusted effort?", "k": 2 },
+        { "txt": "…monthly salary ₹50,000 is quoted, but the ask: initial estimated effort in person-months?", "k": 0 }
+      ],
+      "expl": "Effort is the raw formula; rupees mean × salary; 'EAF', 'cost drivers' or 'final effort' mean × EAF. The last item quoted a salary but asked for effort — stray givens are bait, the last line is the contract."
+    },
+    {
+      "t": "worked",
+      "h": "Two finishing moves",
+      "intro": "A delivery-app project's nominal effort comes out at **40 PM**. Finish it two different ways:",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "The client asks the cost; each developer earns **₹60,000/month**.",
+          "opts": ["40 × 60,000 = ₹24,00,000", "40 + 60,000 = ₹60,040"],
+          "ans": 0,
+          "reveal": "Cost = Effort × monthly salary — 40 person-months is 40 salary cheques."
+        },
+        {
+          "prompt": "Different ask: cost drivers rate the project harder than nominal, **EAF = 1.5**.",
+          "opts": ["40 × 1.5 = 60 PM", "40 + 1.5 = 41.5 PM"],
+          "ans": 0,
+          "reveal": "Adjusted = Nominal × EAF — one multiplication, applied once."
+        },
+        {
+          "prompt": "Friendlier drivers instead: **EAF = 0.9**. The adjusted effort —",
+          "opts": ["drops to 36 PM", "rises to 44 PM — the EAF always adds"],
+          "ans": 0,
+          "reveal": "EAF below 1 means favourable drivers: effort falls. The factor scales; it never adds."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 6 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q16"],
+      "scenario": "TABLE",
+      "q": "A software company has to develop an **automated gardening system** to control soil moisture and other chemical components in soil. The developed software should be **strongly coupled with the hardware** — sensors, controllers, motors. Source code: **1,00,000 lines**; developer's monthly salary: **Rs. 50,000**. What is the initial estimated cost for the project?",
+      "opts": ["Rs. 2,61,50,000/-", "Rs. 1,51,50,000/-", "Rs. 5,67,00,000/-", "Rs. 4,52,50,000/-"],
+      "ans": 3,
+      "hints": ["Two steps: mode → effort, then effort → rupees", "905 PM × ₹50,000"],
+      "expl": "'Strongly coupled with the hardware' → [[embedded]]: 3.6 × 100^1.20 ≈ 905 PM — the same 905 as the traffic app. The ask is COST, so finish it: 905 × ₹50,000 = **₹4,52,50,000**. The organic route prices at 303 × ₹50,000 = ₹1,51,50,000 exactly, and ₹2,61,50,000 is the semi-detached route a rounding person-month adrift (522 × ₹50,000 = ₹2,61,00,000) — both printed, both wrong-mode traps."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q11"],
+      "q": "A project has an initial COCOMO effort estimate of **20 person-months**. After considering cost drivers, the Effort Adjustment Factor ([[EAF]]) is **1.5**. What is the final estimated effort?",
+      "opts": ["20 PM", "25 PM", "30 PM", "35 PM"],
+      "ans": 2,
+      "hints": ["Adjusted = Nominal × EAF"],
+      "expl": "Adjusted = Nominal × EAF = 20 × 1.5 = **30 PM**. The printed **20 PM** is the ignore-the-EAF trap; 35 would need EAF 1.75. The factor multiplies exactly once — it never adds."
+    },
+    {
+      "t": "story",
+      "title": "Pricing the storm",
+      "text": "Estimation prices the work; risk management prices **what could wreck it**.\n\nEvery threat gets one number: [[risk exposure]] = Probability × Impact — how likely, times how much it hurts. The formula runs in every direction the exam can ask: multiply to score a risk, divide the exposure by the probability when the impact is hidden, rank a whole table by the product.\n\nThen comes the response. First name where the threat *lives* — in the product ([[technical risk]]), the plan ([[project risk]]) or the product's value ([[business risk]]). Then act **before** the hit: [[mitigation]] attacks the cause in advance; padding budgets or trimming scope is [[contingency]] — it only absorbs the damage afterwards."
+    },
+    {
+      "t": "build",
+      "hint": "The exposure is printed but the impact is missing. **Rearrange the formula.**",
+      "pre": "Impact =",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["Risk exposure", "Probability", "Impact", "Salary", "EAF"],
+      "ans": ["Risk exposure", "Probability"],
+      "render": "text",
+      "expl": "Exposure = Probability × Impact, so Impact = Exposure ÷ Probability. The exam's favourite wrong turn multiplies the two givens instead — that manufactures a brand-new exposure and answers a question nobody asked."
+    },
+    {
+      "t": "worked",
+      "h": "One formula, both directions",
+      "intro": "Your team lists risks for a **hostel-mess app**. Two rows, two directions:",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "Server crash: P = **0.4**, Impact = **5**. Exposure?",
+          "opts": ["0.4 × 5 = 2.0", "5 − 0.4 = 4.6"],
+          "ans": 0,
+          "reveal": "Score a risk: Exposure = Probability × Impact."
+        },
+        {
+          "prompt": "Data leak: Exposure = **2.4**, P = **0.8**. Impact?",
+          "opts": ["2.4 ÷ 0.8 = 3", "2.4 × 0.8 = 1.92"],
+          "ans": 0,
+          "reveal": "Impact missing → DIVIDE. Multiplying gives 1.92 — a fresh exposure, not an impact."
+        },
+        {
+          "prompt": "No arithmetic: P = 0.8 sits below 1, so the impact must be —",
+          "opts": ["above the exposure 2.4", "below 2.4"],
+          "ans": 0,
+          "reveal": "Dividing by a number under 1 makes things bigger — options below the exposure die on sight."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q51"],
+      "q": "Suppose the risk assessed for **budget slippage** is **1.8**, and the probability of budget slippage occurring during project development is **0.9**. What is the impact of budget slippage on project development?",
+      "opts": ["16.6", "2", "3", "0.17"],
+      "ans": 1,
+      "hints": ["Impact = Exposure ÷ Probability"],
+      "expl": "Impact = 1.8 ÷ 0.9 = **2**; check by multiplying back: 0.9 × 2 = 1.8. With P below 1 the impact must beat the exposure, so 0.17 and 16.6 die on sight. The printed 3 fails the multiply-back check — 0.9 × 3 = 2.7, not the 1.8 this stem states."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q8"],
+      "q": "Suppose the risk assessed for **personnel shortfall** in a software project is **1.8**. The probability that personnel shortage will occur during project development is **0.6**. What is the impact of personnel shortage on the given project?",
+      "opts": ["1.08", "2", "3", "0.33"],
+      "ans": 2,
+      "hints": ["P < 1, so the impact must exceed 1.8"],
+      "expl": "Same exposure 1.8, new probability: Impact = 1.8 ÷ 0.6 = **3**. **1.08** is the multiply trap (1.8 × 0.6 — a fresh exposure, not an impact), and 2 is the twin paper's answer for P = 0.9; both option lists carry both. Sanity rule: P < 1 means every option below 1.8 is impossible."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Score each row: **exposure = P × I**. Then spot which risk tops the table.",
+      "cols": ["Risk", "P", "I", "P × I"],
+      "rows": [
+        ["🖥️ server outage", "0.3", "5", { "ans": 1.5 }],
+        ["🚪 key developer leaves", "0.6", "2", { "ans": 1.2 }],
+        ["📝 requirements keep changing", "0.8", "3", { "ans": 2.4 }]
+      ],
+      "bank": ["1.5", "1.2", "2.4", "4.0"],
+      "expl": "The only impact-5 row finishes LAST: 0.3 × 5 = 1.5, while humble 0.8 × 3 = 2.4 tops the table. Ranking by impact alone is the planted trap — the product decides priority."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q24"],
+      "q": "A project manager has identified the following risks:\n\n| Risk | Probability (P) | Impact (I) |\n|---|---|---|\n| R1: Team member leaving | **0.3** | **4** |\n| R2: Third-party module failure | **0.5** | **3** |\n| R3: Ambiguous requirements | **0.7** | **3** |\n\nWhich risk should be prioritised based on risk score?",
+      "opts": ["R1", "R2", "R3", "All equally"],
+      "ans": 2,
+      "hints": ["Multiply each row: P × I, then rank"],
+      "expl": "Multiply every row: R1 = 0.3 × 4 = 1.2, R2 = 0.5 × 3 = 1.5, R3 = 0.7 × 3 = **2.1 → R3**. R1 is the impact-alone trap: it owns the table's only 4 but also its smallest probability. The product ranks, never a single column."
+    },
+    {
+      "t": "contrast",
+      "hint": "A vendor's buggy library will delay your release. **Tap what decides the risk's category.**",
+      "a": { "txt": "🐛 the defect lives in the vendor's code", "ok": true },
+      "b": { "txt": "📅 the release date will slip", "ok": false },
+      "expl": "Categories follow the **source** of the threat, never its downstream bill — classify by consequence and every risk collapses into 'project risk'. Defective vendor code threatens the product's correctness."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort by **where the threat lives**: the product, the plan, or the payoff.",
+      "buckets": ["technical", "project", "business"],
+      "items": [
+        { "txt": "🔌 the open-source library you depend on leaks memory", "k": 0 },
+        { "txt": "🧑‍💻 two developers resign mid-sprint", "k": 1 },
+        { "txt": "🛒 a rival ships the same product first", "k": 2 },
+        { "txt": "🧾 the project is drifting 20% over budget", "k": 1 },
+        { "txt": "🧪 two finished modules fail when integrated", "k": 0 },
+        { "txt": "📉 management is losing interest in funding the product", "k": 2 }
+      ],
+      "expl": "The leaking library WILL delay you — but the delay is the consequence; the source is defective technology, so it stays [[technical risk]]. Threat to the product → technical, to the plan → [[project risk]], to the payoff → [[business risk]]."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q113"],
+      "scenario": "GATEWAY",
+      "q": "Based on the scenario, which category does this risk most appropriately fall under?",
+      "opts": ["Business risk", "Technical risk", "Project risk", "Legal risk"],
+      "ans": 1,
+      "hints": ["Where does the threat live — product, plan, or payoff?"],
+      "expl": "The threat's source is defective vendor technology — the product may simply not work: **[[technical risk]]**. Project risk is the walk-in trap: the delay is real, but it is the consequence, and categories follow the source. Nothing here threatens market value (business) or a contract (legal)."
+    },
+    {
+      "t": "taps",
+      "hint": "A star developer might quit. **Tap every action that attacks the risk before it strikes.**",
+      "items": [
+        { "txt": "🎓 cross-train two juniors on her module", "ok": true },
+        { "txt": "💰 keep a cash reserve to absorb the delay", "ok": false },
+        { "txt": "✂️ plan to cut features if she leaves", "ok": false },
+        { "txt": "🧑‍🤝‍🧑 pair-program so her knowledge is shared", "ok": true },
+        { "txt": "🤞 hope the appraisal keeps her happy", "ok": false }
+      ],
+      "expl": "Cross-training and pairing shrink the risk BEFORE any resignation — that is [[mitigation]]. Reserves and feature cuts only absorb damage afterwards: [[contingency]], the exam's standing decoys."
+    },
+    {
+      "t": "contrast",
+      "hint": "Only one is [[mitigation]]. **Tap it.**",
+      "a": { "txt": "🔍 run your own test suite against every vendor release", "ok": true },
+      "b": { "txt": "💸 pad the budget to cover a possible slip", "ok": false },
+      "expl": "Testing each release catches the vendor's defects before they reach production — proactive [[mitigation]]. Budget padding is [[contingency]]: it cushions the fallout and prevents nothing."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q114"],
+      "scenario": "GATEWAY",
+      "q": "What is the most suitable way to mitigate the risk described in the scenario?",
+      "opts": ["Conduct user feedback surveys", "Increase the project budget to cover delays", "Benchmark and conduct regular inspections of third-party components", "Ask developers to avoid using third-party modules altogether"],
+      "ans": 2,
+      "hints": ["Mitigation acts before the hit; padding money absorbs it after"],
+      "expl": "Benchmarking plus regular inspection attacks the mechanism: vendor defects surface in YOUR test pipeline, early — proactive [[mitigation]]. The budget increase is the planted trap — that is [[contingency]], money that absorbs damage after the hit. A blanket ban on third-party code trades one risk for several bigger ones."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q14"],
+      "q": "Several developers with **critical expertise** leave the organization midway through a project, causing delays. Which mitigation strategy BEST addresses this risk?",
+      "opts": ["Reducing scope", "Cross-training team members", "Using third-party components", "Increasing automation"],
+      "ans": 1,
+      "hints": ["Attack the cause: knowledge locked in too few heads"],
+      "expl": "Critical knowledge lives in a few heads — **cross-training** spreads it, removing the single point of failure before anyone resigns. Reducing scope is the fallback trap: it rescues the schedule after the damage by delivering less. Match the [[mitigation]] to the risk's root cause."
+    }
+  ]
+}

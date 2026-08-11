@@ -1,0 +1,319 @@
+{
+  "id": "dl-q2-adagrad-rmsprop",
+  "title": "The step that tunes itself",
+  "sub": "AdaGrad trace · first step ±η · EWMA · RMSProp · line search",
+  "marks": "14 marks over 3 sittings · 8 in 2025-Jan alone",
+  "glyph": "🎚️",
+  "appearances": 9,
+  "terms": ["AdaGrad", "accumulator", "EWMA", "β", "RMSProp", "line search"],
+  "gloss": {
+    "AdaGrad": ["ADAGRAD — ADAptive GRADient descent: each parameter divides η by √(its own summed squared gradients)", "Every knob gets its own step size: loud gradient history → tiny steps; quiet history → big steps."],
+    "accumulator": ["ACCUMULATOR (v) — AdaGrad's running sum of squared gradients: v_t = v_{t−1} + (∇w_t)²", "The ledger. Every gradient's square gets added, nothing is ever removed — so it only grows."],
+    "EWMA": ["EWMA — EXPONENTIALLY WEIGHTED MOVING AVERAGE: v_t = βv_{t−1} + (1−β)∇w_t", "A running average that slowly forgets: keep β of yesterday's summary, mix in 1−β of today's number."],
+    "β": ["β (BETA) — the EWMA decay factor, 0 ≤ β < 1: the fraction of history kept each step", "β = 0.9 keeps 90% of the old average and lets today's value in at only 10% — long, smooth memory."],
+    "RMSProp": ["RMSPROP — AdaGrad with the sum replaced by an EWMA of squared gradients", "Same per-parameter division, but old gradients fade instead of piling up — the step never strangles to zero."],
+    "line search": ["BACKTRACKING LINE SEARCH — audition candidate step sizes; keep the largest whose actual cost drop meets the promised sufficient decrease", "Try several η's, demand each proves the cost fell by enough, then take the biggest one that passed."],
+    "gradient": ["GRADIENT (∇) — the slope of the loss at the current w", "How steep the ground is under your feet right now; gradient descent steps against it."],
+    "learning rate": ["LEARNING RATE (η) — the global step-size knob in gradient descent", "How big a stride each update takes. This whole chapter is about η being too crude on its own."],
+    "momentum": ["MOMENTUM — gradient descent plus a velocity that remembers past gradients (last chapter)", "The ball with memory: consistent pushes pile up. It fixed the step's DIRECTION, not its size."],
+    "ε": ["ε (EPSILON) — a tiny constant added to √v so we never divide by zero", "A safety crumb in the denominator. These papers set ε = 0, so it changes nothing."],
+    "bias correction": ["BIAS CORRECTION — dividing an EWMA by 1 − βᵗ to undo the zero-start drag", "Early EWMA values run low because they started from 0; this division re-inflates them. Next lesson's tool."]
+  },
+  "scenarios": {
+    "S24": "AdaGrad run on **L(w) = w²** with **η = 1**, **w₀ = 2**, **v₋₁ = 0**, **ε = 0**. Rules: $v_t = v_{t-1} + (\\nabla w_t)^2$, then $w_{t+1} = w_t - \\frac{\\eta}{\\sqrt{v_t}+\\epsilon}\\,\\nabla w_t$.",
+    "J25": "AdaGrad run on **L(w) = w³ + 2w** with **η = 0.5**, **w₀ = 2**, **v₋₁ = 0**, **ε = 0**. Rules: $v_t = v_{t-1} + (\\nabla w_t)^2$, then $w_{t+1} = w_t - \\frac{\\eta}{\\sqrt{v_t}+\\epsilon}\\,\\nabla w_t$."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Two taps on one shower: HOT is hair-trigger — a tiny turn scalds; COLD is sluggish — you crank it and little changes. To fix the mix, do you turn both by the same amount?",
+      "opts": ["Yes — equal turns, stay consistent", "No — tiny turns on the touchy tap, big turns on the sluggish one"],
+      "ans": 1,
+      "expl": "Your gut just invented adaptive step sizes: touchy knob → small nudges, sluggish knob → big ones. Gradient descent turns every knob with one global η — this chapter gives each parameter its own."
+    },
+    {
+      "t": "story",
+      "title": "One knob, millions of wheels",
+      "text": "[[momentum]] (last chapter) fixed the step's *direction* — but it still moves every parameter with one global [[learning rate]] η.\n\nA real network holds millions of parameters. Some sit in steep ravines where big [[gradient]]s keep hammering; others on flat plateaus where gradients barely whisper. One η cannot serve both: small enough to be safe in the ravine, it starves the plateau.\n\n[[AdaGrad]]'s move: give every parameter its OWN step size, automatically. Each keeps a personal ledger v — the running sum of its squared gradients — and divides: $v_t = v_{t-1} + (\\nabla w_t)^2$, then $w_{t+1} = w_t - \\frac{\\eta}{\\sqrt{v_t}+\\epsilon}\\nabla w_t$.\n\nLoud history → big v → tiny step. Quiet history → the step stays near full η."
+    },
+    {
+      "t": "contrast",
+      "hint": "[[AdaGrad]] divides η by √(each parameter's own squared-gradient history). **Tap the parameter that gets the BIGGER step now.**",
+      "a": { "txt": "⛰️ parameter A — gradients so far: 12, 9, 14", "ok": false },
+      "b": { "txt": "🏜️ parameter B — gradients so far: 0.2, 0.1, 0.3", "ok": true },
+      "expl": "A's pile of squared gradients is huge → √v big → η/√v tiny. B's ledger is nearly empty, so its step stays close to full η. Rarely-hit, quiet parameters keep big steps — that is the whole point of per-parameter adaptation."
+    },
+    {
+      "t": "chunks",
+      "hint": "AdaGrad's update. **Tap the piece where the history ledger v lives** — the part that shrinks as squares pile up.",
+      "pre": "w_{t+1} = w_t \\; -",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "\\frac{\\eta}{\\sqrt{v_t}+\\epsilon}", "ok": true },
+        { "txt": "\\times\\; \\nabla w_t", "ok": false }
+      ],
+      "expl": "η/(√vₜ + ε) is the personal step size: v only ever grows, so this fraction only shrinks. ∇wₜ is today's slope, exactly as in vanilla gradient descent. [[ε]] is a tiny anti-divide-by-zero guard — these papers set it to 0, so ignore it."
+    },
+    {
+      "t": "worked",
+      "h": "First AdaGrad step, by hand",
+      "intro": "Fresh run: **L(w) = w³ + w**, **η = 0.2**, **w₀ = 1**, **v₋₁ = 0**, **ε = 0**. Predict each move:",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "Gradient function first. d/dw of (w³ + w) = ?",
+          "opts": ["3w² + 1", "w² + 1"],
+          "ans": 0,
+          "reveal": "Power rule: wⁿ → n·wⁿ⁻¹. So w³ → 3w², and plain w → 1. The exponent jumps down in front."
+        },
+        {
+          "prompt": "At w₀ = 1: ∇w₀ = 3(1)² + 1 = 4. Ledger: v₀ = v₋₁ + (∇w₀)² = ?",
+          "opts": ["0 + 4² = 16", "0 + 4 = 4"],
+          "ans": 0,
+          "reveal": "v collects SQUARED gradients — 16. Adding raw gradients (4) is the classic slip."
+        },
+        {
+          "prompt": "Update: w₁ = 1 − (0.2/√16) × 4 = ?",
+          "opts": ["1 − 0.2 = 0.8", "1 − 0.8 = 0.2"],
+          "ans": 0,
+          "reveal": "(0.2/4)×4 = 0.2 — a step of exactly η. 0.2 would be plain gradient descent (1 − 0.2×4), no denominator."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Two fresh [[AdaGrad]] runs, both **η = 0.5, v₋₁ = 0, ε = 0**. Compare the SIZE of the very first step, |w₁ − w₀|:",
+      "a": "run where ∇w₀ = 14",
+      "b": "run where ∇w₀ = 14 000",
+      "ans": "=",
+      "expl": "Both steps are exactly 0.5. On the first step v₀ = (∇w₀)², so (η/√v₀)·∇w₀ = η·sign(∇w₀) — the magnitude cancels completely. First AdaGrad step = ±η, always; papers bank on you not knowing this."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q70"],
+      "scenario": "S24",
+      "q": "What is the parameter after the first iteration, i.e. **w₁** at t = 1? (correct up to **3 decimals**)",
+      "ans": 1,
+      "hints": ["d/dw of w² = 2w — evaluate it at w₀ = 2", "the first AdaGrad step is exactly ±η, and η = 1 here"],
+      "expl": "∇w₀ = 2×2 = 4, v₀ = 0 + 4² = 16, w₁ = 2 − (1/√16)×4 = 2 − 1 = **1.000**. The step was exactly η = 1, as promised. **−2** is the plain-gradient-descent trap (2 − 1×4) — no AdaGrad denominator."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q78"],
+      "scenario": "J25",
+      "q": "Same recipe, new loss. What is **w₁**, the parameter after the first iteration? (2 decimals)",
+      "ans": 1.5,
+      "range": [1.4, 1.6],
+      "hints": ["power rule: w³ → 3w², 2w → 2", "you know the step size before computing anything — it is ±η"],
+      "expl": "∇w₀ = 3(2)² + 2 = 14, v₀ = 14² = 196, w₁ = 2 − (0.5/14)×14 = 2 − 0.5 = **1.5**. The gradient magnitude cancelled again — first step exactly η = 0.5. **−5** is plain gradient descent (2 − 0.5×14), the standing distractor."
+    },
+    {
+      "t": "story",
+      "title": "The ledger never shrinks",
+      "text": "One step in, the trace gets sneaky.\n\nAfter the step lands on w₁, the gradient is measured AGAIN — at w₁ — and its square joins the [[accumulator]] BEFORE the next move. So when a paper asks for v₁, it means the ledger *including* that fresh gradient: v₁ = v₀ + (∇w₁)². Grab the old v₀ instead and you hand over the exam's planted wrong answer.\n\nNotice something darker, too: squares are never negative, so v can only climb, and the effective step η/√v can only shrink. Polite self-braking at first — a stranglehold on long runs. Hold that flaw; it births the next idea."
+    },
+    {
+      "t": "order",
+      "hint": "**Put iteration two in order** — from landing on w₁ to producing w₂.",
+      "items": [
+        "measure the gradient again, at the new point: ∇w₁",
+        "add its square to the ledger: v₁ = v₀ + (∇w₁)²",
+        "form the step: (η/√v₁) × ∇w₁",
+        "move: w₂ = w₁ − step"
+      ],
+      "render": "text",
+      "expl": "The ledger updates BEFORE the move: v₁ already holds the fresh (∇w₁)². Reaching back for the stale v₀ at the divide is the classic second-iteration slip."
+    },
+    {
+      "t": "worked",
+      "h": "Second step — where the marks hide",
+      "intro": "Same fresh run: **L = w³ + w**, **η = 0.2**, we reached **w₁ = 0.8** with **v₀ = 16**. Iteration two:",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "The gradient to use now is ∇w₁ = ?",
+          "opts": ["3(0.8)² + 1 = 2.92", "4 — same as before"],
+          "ans": 0,
+          "reveal": "Re-measure at the NEW point: 3×0.64 + 1 = 2.92. Reusing 4 (the gradient at w₀) is trap one."
+        },
+        {
+          "prompt": "The ledger for this step: v₁ = ?",
+          "opts": ["16 + 2.92² = 24.53", "still 16"],
+          "ans": 0,
+          "reveal": "v₁ includes the fresh square: 16 + 8.53 = 24.53. 'Find v₁' on the exam means AFTER this add."
+        },
+        {
+          "prompt": "w₂ = 0.8 − (0.2/√24.53) × 2.92 = ?",
+          "opts": ["0.8 − 0.118 = 0.682", "0.8 − 0.146 = 0.654"],
+          "ans": 0,
+          "reveal": "√24.53 ≈ 4.95, so the step is (0.2/4.95)×2.92 ≈ 0.118 — smaller than the first step 0.2. 0.654 divides by the STALE √16."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q71"],
+      "scenario": "S24",
+      "q": "From the first iteration: **w₁ = 1**, **v₀ = 16**. What is the accumulated sum of squared gradients **v₁** at t = 1? (3 decimals)",
+      "ans": 20,
+      "hints": ["re-measure the gradient at w₁ = 1 first", "v₁ = v₀ + (fresh gradient)²"],
+      "expl": "∇w₁ = 2×1 = 2, so v₁ = 16 + 2² = **20.000**. **16** is the off-by-one trap — that is v₀, the ledger BEFORE the fresh gradient joins. **6** adds raw gradients (4 + 2) instead of their squares."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2024-Sep · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2024-sep-q72"],
+      "scenario": "S24",
+      "q": "Continue the run: **w₁ = 1**, **v₁ = 20**. What is the parameter after the second iteration, **w₂**? (3 decimals)",
+      "ans": 0.553,
+      "range": [0.549, 0.556],
+      "hints": ["∇w₁ = 2×1 = 2, and the denominator is √20, not √16", "w₂ = 1 − (1/√20)×2"],
+      "expl": "w₂ = 1 − (1/√20)×2 = 1 − 2/4.472 = **0.553**. **0.5** is the stale-ledger trap — it divides by √16 instead of √20. The step shrank 1.0 → 0.447 while the gradient halved: the ledger grows, the step decays."
+    },
+    {
+      "t": "compare",
+      "q": "Any [[AdaGrad]] run where gradients never hit exactly zero. Compare the effective step factor η/√v:",
+      "a": "at iteration 1",
+      "b": "at iteration 5",
+      "ans": ">",
+      "expl": "v only gains squares, so √v grows and η/√v shrinks — monotonically, forever. On a long run the step decays toward zero and learning stalls even far from the minimum. That flaw is exactly what [[RMSProp]] will fix."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q80"],
+      "scenario": "J25",
+      "q": "Back to the cubic run — the first iteration gave **w₁ = 1.5**. What is the gradient **∇w₁**, evaluated at w₁? (2 decimals)",
+      "ans": 8.75,
+      "range": [8.6, 8.9],
+      "hints": ["∇L = 3w² + 2 — plug in the NEW w", "3 × (1.5)² = 6.75"],
+      "expl": "∇w₁ = 3(1.5)² + 2 = 6.75 + 2 = **8.75**. **14** is ∇w₀ — the gradient before the update, not after. And 1.5³ + 2(1.5) = 6.375 is the LOSS at w₁, not its gradient."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 1 mark"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q79"],
+      "scenario": "J25",
+      "q": "With **v₀ = 196** and the parameter now at **w₁ = 1.5**: what is the accumulator **v₁**? (2 decimals)",
+      "ans": 272.5625,
+      "range": [272.46, 272.66],
+      "hints": ["same off-by-one as before: v₁ already contains the fresh gradient", "196 + (8.75)²"],
+      "expl": "∇w₁ = 8.75, so v₁ = 196 + 8.75² = 196 + 76.5625 = **272.56**. **196** is the off-by-one trap again — that is v₀. **76.56** forgets that v accumulates: it overwrites instead of adds."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q81"],
+      "scenario": "J25",
+      "q": "The 2-mark finish: with **w₁ = 1.5** and **v₁ = 272.5625**, what is the parameter after the second iteration, **w₂**? (2 decimals)",
+      "ans": 1.235,
+      "range": [1.08, 1.38],
+      "hints": ["√272.5625 ≈ 16.509 — that is your denominator, not 14", "step = (0.5/16.509) × 8.75 ≈ 0.265"],
+      "expl": "w₂ = 1.5 − (0.5/16.509)×8.75 = 1.5 − 0.265 = **1.235**, i.e. 1.24 to two decimals. **1.19** is the stale-ledger trap: 1.5 − (0.5/14)×8.75 divides by √v₀ = 14. Steps so far: 0.5 → 0.265 — the sum-only ledger is already strangling the run."
+    },
+    {
+      "t": "story",
+      "title": "Memory that fades",
+      "text": "The fix for a sum that never forgets: an average that decays.\n\nThe [[EWMA]] — exponentially weighted moving average — keeps fraction [[β]] of the old summary and mixes in (1−β) of the news: $v_t = \\beta v_{t-1} + (1-\\beta)\\nabla w_t$. β = 0.9 means 90% history, 10% news — a long, smooth memory.\n\nSwap AdaGrad's sum for an EWMA of *squared* gradients and you get [[RMSProp]]: same per-parameter division, but old gradients fade, so the step can breathe again.\n\nOne wrinkle: the average starts at v₋₁ = 0, and that zero drags every early estimate below the truth. Remember the drag — [[bias correction]], next lesson, exists to undo exactly it."
+    },
+    {
+      "t": "contrast",
+      "hint": "β = 0.9 means a LONG memory. **Tap the rule where the old average keeps 90%.**",
+      "a": { "txt": "vₜ = 0.9·vₜ₋₁ + 0.1·∇wₜ", "ok": true },
+      "b": { "txt": "vₜ = 0.1·vₜ₋₁ + 0.9·∇wₜ", "ok": false },
+      "expl": "β multiplies the HISTORY vₜ₋₁; the news gets only 1−β. Swapped, the tracker mostly echoes today's gradient — jumpy, not smooth, and the exam's favourite wrong turn on this formula. Attach β to the history, every time."
+    },
+    {
+      "t": "worked",
+      "h": "Run the moving average",
+      "intro": "Fresh numbers: **β = 0.8**, **v₋₁ = 0**, gradients **∇w₀ = 2**, **∇w₁ = 6**. Rule: vₜ = 0.8·vₜ₋₁ + 0.2·∇wₜ.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "v₀ = 0.8×0 + 0.2×2 = ?",
+          "opts": ["0.4", "2"],
+          "ans": 0,
+          "reveal": "0.4 — not 2. The zero start owns 80% of the first estimate and drags it far below the signal."
+        },
+        {
+          "prompt": "v₁ = 0.8×0.4 + 0.2×6 = ?",
+          "opts": ["0.32 + 1.2 = 1.52", "(2 + 6)/2 = 4"],
+          "ans": 0,
+          "reveal": "1.52 — still well under any honest average of {2, 6}. That is the zero-initialisation drag; report the RAW value unless asked to correct it."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "**Fill the missing averages.** β = 0.5, v₋₁ = 0: vₜ = 0.5·vₜ₋₁ + 0.5·∇wₜ.",
+      "cols": ["t", "∇wₜ", "vₜ"],
+      "rows": [
+        ["0", "4", "2"],
+        ["1", "2", { "ans": 2 }],
+        ["2", "8", { "ans": 5 }]
+      ],
+      "bank": ["2", "5", "3", "8"],
+      "expl": "v₁ = 0.5×2 + 0.5×2 = 2; v₂ = 0.5×2 + 0.5×8 = **5**. Picking 8 forgets the history term entirely — the EWMA only moves halfway toward each new gradient."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these accumulators can never forget. **Tap the one that lets old gradients fade** — that one is [[RMSProp]]'s.",
+      "a": { "txt": "vₜ = vₜ₋₁ + (∇wₜ)²", "ok": false },
+      "b": { "txt": "vₜ = β·vₜ₋₁ + (1−β)·(∇wₜ)²", "ok": true },
+      "expl": "The plain sum (AdaGrad) only climbs, so η/√v decays to nothing. RMSProp multiplies the history by β < 1 each step — old squares fade, the step stays alive. Same EWMA you just ran, applied to SQUARED gradients."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2025-jan-q74"],
+      "q": "Weighted moving average with **β = 0.9**, **v₋₁ = 0**, rule vₜ = β·vₜ₋₁ + (1−β)·∇wₜ. Gradient values: **∇w₀ = 5**, **∇w₁ = 3**, **∇w₂ = 4**. Compute **v₂**. (3 decimal places)",
+      "ans": 1.075,
+      "range": [1.065, 1.085],
+      "hints": ["three passes: v₀ = 0.1×5 = 0.5, then keep 90% + 10% of the news", "v₁ = 0.9×0.5 + 0.1×3 = 0.75"],
+      "expl": "v₀ = 0.1(5) = 0.5; v₁ = 0.9(0.5) + 0.1(3) = 0.75; v₂ = 0.9(0.75) + 0.1(4) = 0.675 + 0.4 = **1.075**. It sits far below the gradients {5, 3, 4} — that is the zero-start drag, and the question wants the RAW value. Dividing by 1 − β³ = 0.271 gives 3.97 — a correct Adam-style correction, wrong answer here. Swapping β onto the news gives 3.915 — β belongs to the history."
+    },
+    {
+      "t": "story",
+      "title": "But who picks η at all?",
+      "text": "Every trick so far reshapes η — divides it, decays it, personalises it. None of them chose η in the first place.\n\n[[line search]] chooses it by audition. Propose candidate step sizes; for each, check a sufficient-decrease promise: the cost after the step must fall by at least a stated amount that scales with η — in this paper, $J(w_{t+1}) \\le J(w_t) - 10\\eta$. Bigger step, bigger promised drop.\n\nAmong all candidates that keep the promise, take the LARGEST — the biggest safe stride. A big step that raises the cost fails instantly; a big step with a mediocre drop also fails, because its promise was proportionally bigger."
+    },
+    {
+      "t": "chunks",
+      "hint": "The acceptance test for a candidate η. **Tap the promised discount** — the minimum drop the step must earn.",
+      "pre": "J(w_{t+1}) \\; \\le",
+      "render": "math",
+      "multi": false,
+      "chunks": [
+        { "txt": "J(w_t)", "ok": false },
+        { "txt": "-\\ 10\\eta", "ok": true }
+      ],
+      "expl": "The new cost must undercut the old one by at least 10η — a bigger candidate step promises a bigger drop. Merely 'the cost went down' is not enough; it must go down by the promised amount."
+    },
+    {
+      "t": "classify",
+      "hint": "Current cost **J(wₜ) = 50**, condition J(wₜ₊₁) ≤ J(wₜ) − 20η. **Sort each candidate: promise kept or broken?**",
+      "buckets": ["kept ✓", "broken ✗"],
+      "mode": "tap",
+      "items": [
+        { "txt": "η = 1.0 → new cost 56", "k": 1 },
+        { "txt": "η = 0.5 → new cost 42", "k": 1 },
+        { "txt": "η = 0.2 → new cost 44", "k": 0 },
+        { "txt": "η = 0.1 → new cost 47.5", "k": 0 }
+      ],
+      "expl": "η = 0.5 drops the cost by 8 — decent, but its promise was 20×0.5 = 10, so it fails. η = 0.2 needed 4 and dropped 6 ✓; η = 0.1 needed 2 and dropped 2.5 ✓. Two keepers → backtracking returns the LARGEST: 0.2."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan · 3 marks"],
+      "qids": ["deep-learning-quiz-2-2026-jan-q8"],
+      "q": "Backtracking [[line search]] on a convex cost J(w): accept η only if **J(wₜ₊₁) ≤ J(wₜ) − 10η**; pick the **largest** acceptable η. Evaluated outcomes: η = **1.0** → J(wₜ) + 5.0; η = **0.8** → J(wₜ) − 4.0; η = **0.4** → J(wₜ) − 6.0; η = **0.1** → J(wₜ) − 0.5. Most appropriate η? (one decimal place)",
+      "ans": 0.4,
+      "hints": ["required drop = 10η per row — compare it with the actual drop", "only one row keeps its promise"],
+      "expl": "Only **0.4** keeps its promise: drop 6.0 ≥ required 10×0.4 = 4.0. η = 1.0 RAISES the cost by 5.0; η = 0.8 drops 4.0 against a promised 8.0; η = 0.1 drops 0.5 against 1.0. 'Largest passing' is here also the only passing — 0.4."
+    }
+  ]
+}

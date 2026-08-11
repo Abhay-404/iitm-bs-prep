@@ -1,0 +1,346 @@
+{
+  "id": "se-q2-clients-stakeholders-and-elicitation",
+  "title": "Who you build for, how you find out",
+  "sub": "client types · user classes · elicitation techniques",
+  "marks": "51 marks · asked in all 5 sittings",
+  "glyph": "🗣️",
+  "appearances": 13,
+  "terms": ["external user", "internal user", "software client", "primary user", "secondary user", "tertiary user", "elicitation", "questionnaire", "interview", "focus group", "documentation", "observation"],
+  "gloss": {
+    "client": ["CLIENT — the party the software is built for", "Whoever's needs the product must satisfy — a person, or even another program."],
+    "external user": ["EXTERNAL USER — a person outside the developing organisation", "Someone who doesn't work for the company building the software — a customer, the public, another firm's staff."],
+    "internal user": ["INTERNAL USER — an employee of the developing organisation", "Someone inside the same company that is building the tool — your own colleagues."],
+    "software client": ["SOFTWARE CLIENT — the consumer is another program", "No human at the keyboard: a gateway, API or module talks to your system directly."],
+    "primary user": ["PRIMARY USER — hands on the system, routinely", "Operates the software directly and often — sits at the keyboard to do their job."],
+    "secondary user": ["SECONDARY USER — uses the system's outputs via an intermediary", "Doesn't operate it, but reads its reports or is served through someone who does."],
+    "tertiary user": ["TERTIARY USER — never uses it, but is affected by it", "Regulators, partners, funders — the system changes their world without them ever logging in."],
+    "stakeholder": ["STAKEHOLDER — anyone with a stake in the system", "Any person or group affected by the software, or with influence over it."],
+    "elicitation": ["REQUIREMENTS ELICITATION — extracting what stakeholders need", "The detective work of finding out what the software must do, before building anything."],
+    "questionnaire": ["QUESTIONNAIRE — fixed written questions sent to many people", "A form for a large, scattered crowd when you already know exactly what to ask."],
+    "interview": ["INTERVIEW — a question-and-answer talk with a stakeholder", "For a few key people when questions are still vague; you can probe and follow up."],
+    "focus group": ["FOCUS GROUP — a moderated small-group discussion", "6–12 mixed stakeholders in one room; the value is them reacting to each other."],
+    "documentation": ["DOCUMENTATION STUDY — reading what is already written down", "Regulations, manuals, competitor FAQs — the answer exists on paper before you ask anyone."],
+    "observation": ["OBSERVATION — watching people do their real work", "Sit with users and see what they actually do, not what they say they do."],
+    "requirements analysis": ["REQUIREMENTS ANALYSIS — the phase that decides WHAT to build", "Everything done before design and code, to learn what the product must do."],
+    "unstructured interview": ["UNSTRUCTURED INTERVIEW — no predefined question list at all", "An open conversation: each answer decides the next question."]
+  },
+  "scenarios": {
+    "GIFT": "An **online gift shop**: customers pick from a range of gifts and place orders to send them to friends in the **same city**. After an order, the **store manager phones the courier service provider** to collect the item from the physical store and schedule delivery."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Whose needs count?",
+      "text": "Before anyone writes a line of code, one question decides everything downstream: **who is this software for?**\n\nThe course gives [[client]] exactly three slots. An [[external user]] — a person outside the organisation building it. An [[internal user]] — an employee of that same organisation. Or a [[software client]] — the consumer is another *program*: a payment gateway, an API, a module.\n\nThe sorting procedure is two questions, asked in order: **human or program?** If program → software client, done. If human → **inside or outside** the developing organisation?",
+      "graph": {
+        "nodes": [
+          { "id": "client", "x": 2, "y": 0, "h": "ask: human or program?" },
+          { "id": "program", "x": 4, "y": 1, "h": "→ software client" },
+          { "id": "human", "x": 1, "y": 1, "h": "ask: inside or outside?" },
+          { "id": "inside", "x": 0, "y": 2, "h": "→ internal user" },
+          { "id": "outside", "x": 2, "y": 2, "h": "→ external user" }
+        ],
+        "edges": ["client>program", "client>human", "human>inside", "human>outside"]
+      }
+    },
+    {
+      "t": "contrast",
+      "hint": "A food-delivery platform serves many clients. One of these is a **program, not a person** — tap it.",
+      "a": { "txt": "💳 the payment gateway that processes each order's payment", "ok": true },
+      "b": { "txt": "🛵 the delivery rider who taps 'picked up' in the app", "ok": false },
+      "expl": "The rider is a human at a screen — a user, so question two comes next for them. The gateway is software calling software: a [[software client]], no matter whose company owns it. Always ask **human or program?** before anything else."
+    },
+    {
+      "t": "classify",
+      "hint": "SwiftCart, an online shopping platform. Sort each client — ask in order: **human or program? then inside or outside?**",
+      "buckets": ["external user", "internal user", "software client"],
+      "items": [
+        { "txt": "🛍️ a shopper hunting deals on the public app", "k": 0 },
+        { "txt": "🧑‍💻 SwiftCart's own warehouse staff on the stock screen", "k": 1 },
+        { "txt": "💳 the bank's payment gateway called at checkout", "k": 2 },
+        { "txt": "📦 the courier firm's tracking system pushing status over an API", "k": 2 },
+        { "txt": "🧾 SwiftCart's accounts team pulling monthly sales numbers", "k": 1 },
+        { "txt": "🚶 a passer-by who installed the app yesterday to compare prices", "k": 0 }
+      ],
+      "expl": "Question one first: the gateway and the tracking system are programs, so both are [[software client]]s — even though the courier firm sits outside the company. Only humans reach question two: SwiftCart's own staff are internal, shoppers and passers-by are external. Outside-ness never turns a program into an 'external user'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q2"],
+      "q": "A software organization plans a mobile app that can be used by **any other organization** for its employees to manage their leaves and holidays. It interviewed **employees from different organizations** to collect requirements. Which type of client is the software organization dealing with?",
+      "opts": ["external user", "internal user", "a software or a software component", "none of these"],
+      "ans": 0,
+      "expl": "The app is for **any other organisation's** employees — the people whose needs count sit outside the developing company: [[external user]]. 'Internal' would need the app to be for the builder's own staff, which is why they had to go outside to interview at all. The users are humans on a mobile UI, so 'software component' dies at question one."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q53"],
+      "q": "A company is building a tool for **its own developers** to streamline the software development lifecycle — managing version control, tracking bugs, and automating deployment pipelines. Which type of clients are we dealing with?",
+      "opts": ["External users", "Internal users", "Software or software components", "None of these"],
+      "ans": 1,
+      "expl": "'For **its own developers**' — the client sits inside the building: [[internal user]]. 'Software or software components' is the planted trap: the tool *integrates* with pipelines, but the party whose needs it serves is the human dev team, not a calling program. Ask whose requirements are satisfied, not what the tool touches."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q93"],
+      "q": "Match the type of client with the corresponding example in a **university** software ecosystem.\n\nA. External User · B. Internal to your Company · C. Another Software\n\n1. Faculty dashboard to manage course materials\n2. Library system syncing with a third-party digital archive\n3. Online application portal used by prospective students",
+      "opts": ["A–1, B–2, C–3", "A–3, B–1, C–2", "A–2, B–3, C–1", "A–1, B–3, C–2"],
+      "ans": 1,
+      "expl": "Prospective students are not yet part of the university — outside humans → A–3. Faculty are the university's own staff → B–1. The library syncing with a third-party archive is program-to-program → C–2. Any option that pairs humans with 'another software' fails question one: human or program?"
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q2"],
+      "q": "A company is developing an Online Food Delivery System (OFDS). Identify the type of client in each case:\n\n1. A customer orders food from a restaurant using the OFDS mobile app.\n2. The restaurant staff updates menu items and prices through the OFDS portal.\n3. The payment gateway processes the customer's payment for the order.\n4. The delivery tracking module communicates with the restaurant's order-management system to update order status.\n\nWhich option correctly matches the type of client for each case?",
+      "opts": [
+        "1 → External user, 2 → Internal user, 3 → Software client, 4 → Software client",
+        "1 → Internal user, 2 → External user, 3 → Software client, 4 → Internal user",
+        "1 → External user, 2 → Software client, 3 → Internal user, 4 → Software client",
+        "1 → Software client, 2 → External user, 3 → Internal user, 4 → Internal user"
+      ],
+      "ans": 0,
+      "expl": "Programs first: the payment gateway and the tracking-module integration are software talking to software — both [[software client]]s. The customer is a member of the public → external. The restaurant staff aren't the developer's employees, but the course counts **business-side operators** of the platform as internal — 'inside' stretches to the partners who run the system's operation, not just the builder's payroll. Options that hand a program a human label ('internal user' for the gateway) are the standing trap in every client-match set."
+    },
+    {
+      "t": "story",
+      "title": "Three distances from the keyboard",
+      "text": "Sorted by *who they are*, humans still differ by **how they touch the system** — a second, independent axis.\n\nA [[primary user]] operates it hands-on, routinely — they sit at the keyboard to do their job. A [[secondary user]] never operates it, but consumes its output through an intermediary — a manager reading a report a clerk printed. A [[tertiary user]] never uses it at all, yet is affected by its existence — the partner whose workload it changes, the regulator, the boss who paid for it.\n\nEvery one of them is a [[stakeholder]], and the exam lives on the boundary cases."
+    },
+    {
+      "t": "classify",
+      "hint": "A hospital's appointment system. Sort each person by **how they touch the system**.",
+      "buckets": ["primary", "secondary", "tertiary"],
+      "items": [
+        { "txt": "⌨️ receptionist booking slots on the system all day", "k": 0 },
+        { "txt": "🩺 doctor who opens tomorrow's appointment list herself each morning", "k": 0 },
+        { "txt": "🧑‍💼 hospital director handed a printed utilisation report by an assistant", "k": 1 },
+        { "txt": "👩‍⚕️ ward nurse who asks the receptionist to pull up her schedule and reads it off the screen", "k": 1 },
+        { "txt": "🏥 the pharmacy next door, busier since online booking launched — it never logs in", "k": 2 },
+        { "txt": "📞 lab technician told his day's sample pickups over the phone by the receptionist", "k": 2 }
+      ],
+      "expl": "Receptionist and doctor both operate it hands-on — two primary classes at once. The director and the nurse consume the system's output (a printed report, a pulled-up screen) via an intermediary: secondary. The phone call is the trap: a spoken relay carries no system output at all, so the lab technician, like the pharmacy, is tertiary — affected but never touching it."
+    },
+    {
+      "t": "taps",
+      "hint": "The campus learning platform. **Tap every primary user** — hands on the system, routinely.",
+      "items": [
+        { "txt": "👩‍🏫 professor uploading lecture notes each week", "ok": true },
+        { "txt": "🧑‍🎓 student downloading those notes daily", "ok": true },
+        { "txt": "🧾 dean who receives a semester usage summary from the office clerk", "ok": false },
+        { "txt": "🖨️ print shop nearby that gets more orders whenever notes go up", "ok": false },
+        { "txt": "🧑‍💻 TA entering marks every Friday", "ok": true }
+      ],
+      "expl": "Professor, student AND TA all sit at the keyboard routinely — a system usually has **several** primary user classes; 'primary' never means 'the single main one'. The dean consumes a system output through the clerk: secondary. The print shop never touches it but feels its effects: tertiary."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q19"],
+      "scenario": "GIFT",
+      "q": "Identify the most appropriate user type for the **courier service provider**.",
+      "opts": ["Primary users", "Secondary users", "Tertiary users", "Not a valid user"],
+      "ans": 2,
+      "expl": "The courier never touches the software — reached only by a **phone call**, a wholly offline channel, so like the lab technician they are a [[tertiary user]]. 'Secondary' is the planted near-miss: a [[secondary user]] still consumes system output (a report, a screen) via an intermediary, and a spoken call carries none. 'Not a valid user' fails because being affected is exactly what makes the courier a genuine [[stakeholder]]."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q95"],
+      "q": "You are developing an online education platform. **Professors** use the system to upload materials, **students** access the content, and the university's **accreditation body** occasionally reviews course reports generated from the system. Which option correctly categorizes the stakeholders?",
+      "opts": [
+        "Professors – Primary users; Students – Secondary users; Accreditation body – Tertiary users",
+        "Professors – Secondary users; Students – Primary users; Accreditation body – Tertiary users",
+        "Professors – Primary users; Students – Primary users; Accreditation body – Tertiary users",
+        "Professors – Tertiary users; Students – Secondary users; Accreditation body – Primary users"
+      ],
+      "ans": 2,
+      "expl": "Professors and students BOTH log in hands-on — a system can have several primary classes, exactly like the campus platform you just tapped. The accreditation body only reviews generated reports and never operates it: [[tertiary user]]. Demoting students (or professors) to secondary assumes only one group can be primary — that assumption is the trap."
+    },
+    {
+      "t": "story",
+      "title": "Now make them talk",
+      "text": "You know who counts. Next you must pull out of their heads — or off their shelves — what the system must do: [[elicitation]]. Each technique is defined by its **source**.\n\nMany scattered people, questions already well-defined → a [[questionnaire]]. A few key stakeholders, questions still vague → an [[interview]], graded by how much of the script is fixed. A small mixed group in one room, where the value is the *interaction* → a [[focus group]]. Answer already written down — regulations, manuals, a rival's FAQ → [[documentation]]. Need to see what people actually *do* → [[observation]].\n\nMatch source to technique, and every question in this act falls."
+    },
+    {
+      "t": "classify",
+      "hint": "Pick the technique by its **source of information**.",
+      "buckets": ["questionnaire", "interview", "documentation"],
+      "items": [
+        { "txt": "🌍 five fixed questions for 3,000 sellers spread across India", "k": 0 },
+        { "txt": "🗣️ the one warehouse manager — his needs are still vague", "k": 1 },
+        { "txt": "📜 an RBI circular on refund timelines", "k": 2 },
+        { "txt": "📋 a 10-question web form mailed to every canteen user", "k": 0 },
+        { "txt": "☕ a probing chat with the hostel warden, follow-ups on the fly", "k": 1 },
+        { "txt": "📖 the legacy system's user manual", "k": 2 }
+      ],
+      "expl": "Source decides everything: fixed questions to a big scattered crowd → [[questionnaire]]; one person with vague needs → [[interview]], where you can probe; already written down → [[documentation]]. A questionnaire scales but cannot follow up; an interview follows up but cannot scale."
+    },
+    {
+      "t": "chunks",
+      "hint": "This stem forces one technique. **Tap the two phrases that decide it.**",
+      "render": "text",
+      "multi": true,
+      "chunks": [
+        { "txt": "We need answers", "ok": false },
+        { "txt": "to five specific questions", "ok": true },
+        { "txt": "from 3,000 scattered sellers", "ok": true },
+        { "txt": "about delivery slots", "ok": false }
+      ],
+      "expl": "'Five specific questions' plus '3,000 scattered sellers' — well-defined questions and a huge dispersed crowd force a [[questionnaire]] every time. The topic ('delivery slots') decides nothing. If the questions were still vague, no form could probe them."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q20"],
+      "scenario": "GIFT",
+      "q": "The developers want to explore the types of gift items to keep in the catalog, so they want to gather responses for **some specific questions** from a **large group of people**. Which requirement-gathering technique would be the most effective?",
+      "opts": ["Questionnaires", "Interviews", "Focus groups and workshops", "Documentation"],
+      "ans": 0,
+      "expl": "Well-defined questions + a large crowd = [[questionnaire]] — the only technique that scales and aggregates cleanly. Interviews probe vague needs from a few people; focus groups need 6–12 in one room; and no document about future customers' gift tastes exists yet."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q6"],
+      "q": "A software team wants to collect answers to **specific, well-defined questions** from **thousands** of **geographically distributed** sellers. Which requirement-gathering technique is most appropriate?",
+      "opts": ["Interviews", "Focus groups", "Observation", "Questionnaires"],
+      "ans": 3,
+      "expl": "Same recipe, new nouns: fixed questions × a huge dispersed crowd → [[questionnaire]]. Thousands of interviews cannot scale, a focus group cannot hold thousands in one room, and [[observation]] needs the analyst physically beside each user — the least scalable of all.",
+      "why": {
+        "q": "Quick why-check — questionnaire wins because:",
+        "opts": ["the questions are fixed and the crowd is huge and scattered", "sellers prefer writing to talking"],
+        "ans": 0,
+        "txt": "exactly — source decides technique: well-defined questions × dispersed thousands."
+      }
+    },
+    {
+      "t": "classify",
+      "hint": "Sort again: **where does the information live** — a room, real work, or paper?",
+      "buckets": ["focus group", "observation", "documentation"],
+      "items": [
+        { "txt": "🪑 8 sales managers from rival industries argue over defaults in one room", "k": 0 },
+        { "txt": "👀 sit beside a cashier for a shift, noting every workaround", "k": 1 },
+        { "txt": "🌐 a competitor portal's FAQ pages", "k": 2 },
+        { "txt": "🏛️ the ministry's food-safety rulebook", "k": 2 },
+        { "txt": "🎥 watch students navigate the portal, saying nothing", "k": 1 },
+        { "txt": "🧑‍🤝‍🧑 moderated session where hostel reps hash out a common mess menu", "k": 0 }
+      ],
+      "expl": "The FAQ page is the exam's planted 'observation' — but [[observation]] means watching a **person doing a task**, and a web page has no user and no task, so it is [[documentation]]. Focus groups need a room and live interaction; rulebooks and FAQ pages are paper."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 3 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q62"],
+      "q": "Which requirement collection technique involves gathering detailed information from **recorded procedures, rules, steps, and regulations** pertaining to a specific task or activity?",
+      "opts": ["Questionnaires", "Interviews", "Focus group", "Documentations"],
+      "ans": 3,
+      "expl": "'Recorded' is the deciding word — the source is written artefacts, not people: [[documentation]] study of manuals, regulations and legacy specs. Questionnaires create NEW answers from respondents; interviews and focus groups draw from people speaking. Map the source to the technique and the label falls out."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q98"],
+      "q": "While designing the seller portal's financial features, your team must comply with local banking regulations on fund transfers. You refer to **official banking policies** and **competitor portal FAQs**. Which requirement-gathering technique does this illustrate?",
+      "opts": ["Focus group", "Observation", "Documentation", "Interview"],
+      "ans": 2,
+      "expl": "Both sources already exist in writing — nobody was questioned, watched or convened: [[documentation]]. 'Observation' is the trap you met in the sort: [[observation]] means watching a person at work, and a FAQ page has no user and no task. Consulting the bank's compliance officer instead would have been an [[interview]]."
+    },
+    {
+      "t": "contrast",
+      "hint": "Mobile teams want launch-day numbers; furniture teams want 30-day trends. **Tap the fastest way to surface that conflict.**",
+      "a": { "txt": "🪑 put managers from both industries in one room and let them react to each other", "ok": true },
+      "b": { "txt": "🏢 visit each manager's office separately and watch a day's work", "ok": false },
+      "expl": "A [[focus group]]'s value is the interaction itself: the group converges on the common core AND the disagreement surfaces in minutes. Separate office visits ([[observation]]) capture tacit habits, but the two sides never meet, so the conflict stays hidden. Note the group is dragged OUT of its natural setting into a room."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q6"],
+      "q": "You are developing the sales summary module of a seller portal. Different industries have different priorities: mobile sales teams care about **launch-day sales**, whereas furniture sales teams care about **30-day sales trends**. Why might you conduct focus groups with sales managers from different industries? (More than one answer may be correct)",
+      "opts": [
+        "To gain consensus on common requirements across industries.",
+        "To highlight conflicts or differences between stakeholder needs.",
+        "To observe how users perform tasks in their natural setting.",
+        "To get detailed regulatory information from banks."
+      ],
+      "ans": [0, 1],
+      "expl": "Consensus on the common core AND exposed conflicts — the interaction is the whole point, exactly what you tapped. 'Natural setting' is the trap: a [[focus group]] takes people OUT of their setting into a room; watching real work is [[observation]], and regulatory fine print comes from [[documentation]]. **Partial marking**: a missed correct or an extra wrong both cost — pick exactly these two."
+    },
+    {
+      "t": "classify",
+      "hint": "Three interviewers. Grade each by **how much of the script is fixed**.",
+      "buckets": ["structured", "semi-structured", "unstructured"],
+      "items": [
+        { "txt": "📋 same 12 printed questions, same order, every candidate", "k": 0 },
+        { "txt": "🗒️ a prepared topic list, but she detours whenever an answer is interesting", "k": 1 },
+        { "txt": "💬 no list at all — each answer decides the next question", "k": 2 },
+        { "txt": "🧾 HR reads a fixed checklist and records yes/no only", "k": 0 },
+        { "txt": "🎯 core questions written down in advance, plus free follow-ups", "k": 1 },
+        { "txt": "🌊 opens with 'tell me about your day' and just follows the conversation", "k": 2 }
+      ],
+      "expl": "Everything fixed → structured; a prepared core list plus free detours → semi-structured; no list at all → [[unstructured interview]]. The semi/unstructured boundary is the LIST: semi-structured still *starts from* one."
+    },
+    {
+      "t": "chunks",
+      "hint": "A student answered 'semi-structured' here. One phrase **rules semi-structured out** — tap it.",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "Instead of following a predefined set of questions,", "ok": true },
+        { "txt": "the manager asks open-ended questions", "ok": false },
+        { "txt": "and adapts follow-ups to each response,", "ok": false },
+        { "txt": "allowing a free-flowing conversation.", "ok": false }
+      ],
+      "expl": "Open questions and adaptive follow-ups fit BOTH semi-structured and unstructured — they decide nothing. 'Instead of following a predefined set of questions' removes the prepared list, and the list is exactly what semi-structured keeps."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q46"],
+      "q": "A hiring manager is conducting an interview with a candidate. **Instead of following a predefined set of questions**, the manager asks open-ended questions and adapts the follow-up questions based on the candidate's responses, allowing for a free-flowing conversation. Which type of interview is the manager conducting?",
+      "opts": ["Structured interview", "Semistructured interview", "Unstructured interview", "Questionnaires"],
+      "ans": 2,
+      "expl": "No question list exists at all → [[unstructured interview]]. Semi-structured is the trap: it also allows adaptive follow-ups, but it still *starts from* a prepared list — the phrase you just tapped removes it. A [[questionnaire]] is not an interview at all: a written form with zero probing."
+    },
+    {
+      "t": "story",
+      "title": "Peeking at Paytm isn't testing",
+      "text": "One last boundary. Your team opens **Paytm and PhonePe** to see how a wallet should behave. Feels like you are testing another app?\n\nTesting judges an artefact **you built** against expected results — it cannot exist before your code does. An activity whose output is *knowledge about what to build* belongs to [[requirements analysis]], whatever it looks like. Studying competing products — competitor analysis — is a legitimate elicitation technique alongside interviews and questionnaires, and pointing it at someone else's running app does not turn it into testing."
+    },
+    {
+      "t": "contrast",
+      "hint": "The wallet team again. One of these activities is **testing** — tap it.",
+      "a": { "txt": "🔍 open PhonePe and note every screen its wallet flow shows", "ok": false },
+      "b": { "txt": "🧪 run your own wallet build and check the balance updates correctly", "ok": true },
+      "expl": "Running **your own build** against expected results is testing — it needs your artefact to exist. Cataloguing PhonePe's screens produces knowledge about what to build: requirements work, not a test of anything."
+    },
+    {
+      "t": "classify",
+      "hint": "Swipe each activity: does it discover **what to build**, or judge a build?",
+      "buckets": ["requirements work", "testing"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "📱 cataloguing how Paytm handles failed top-ups", "k": 0 },
+        { "txt": "🏠 in-house staff try the near-final build before release", "k": 1 },
+        { "txt": "📊 survey 2,000 users on which wallet features they'd want", "k": 0 },
+        { "txt": "✅ check the refund module returns the right amount", "k": 1 },
+        { "txt": "📖 reading a competitor's help pages", "k": 0 },
+        { "txt": "🐞 re-running a failing case after a fix", "k": 1 }
+      ],
+      "expl": "One test: does the output say WHAT to build, or judge an artefact already built? Competitor screens, surveys and help pages all feed [[requirements analysis]]; the other three exercise your own code. The in-house near-final trial is alpha testing — validation of YOUR product, never a study of a rival's."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q94"],
+      "q": "You're tasked with building a **digital wallet** feature for an e-commerce platform. Your team suggests directly looking into how similar apps like **Paytm and PhonePe** work. Which of the following best describes the activity being performed?",
+      "opts": ["Software Testing", "Requirements Analysis", "Code Optimization", "Alpha Testing"],
+      "ans": 1,
+      "expl": "The output is knowledge about WHAT to build, and none of your code exists yet → [[requirements analysis]]; competitor study is a standard [[elicitation]] technique. Testing, alpha testing and optimisation all need YOUR artefact to exercise or improve — alpha is in-house validation of a near-final build. Looking at a rival's running app tests nothing."
+    }
+  ]
+}

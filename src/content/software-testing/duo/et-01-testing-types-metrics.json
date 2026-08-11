@@ -1,0 +1,451 @@
+{
+  "id": "st-et-testing-types-metrics",
+  "title": "Name the test, file the metric",
+  "sub": "testing types · levels · load shapes · Kan metrics",
+  "marks": "10–15 marks/sitting · in all 5 papers",
+  "glyph": "🧪",
+  "appearances": 14,
+  "terms": [
+    "functional testing",
+    "regression testing",
+    "integration testing",
+    "beta testing",
+    "performance testing",
+    "usability testing",
+    "spike testing",
+    "soak testing",
+    "scalability testing",
+    "DRE",
+    "BMI",
+    "Polymorphism Factor"
+  ],
+  "gloss": {
+    "functional testing": [
+      "FUNCTIONAL TESTING — checks WHAT the software computes",
+      "Feed an input, compare the output with what the spec promised."
+    ],
+    "non-functional testing": [
+      "NON-FUNCTIONAL TESTING — checks how WELL it behaves",
+      "Speed, ease of use, security — qualities of behaviour, not computed answers."
+    ],
+    "regression testing": [
+      "REGRESSION TESTING — re-run old tests after a change",
+      "Something was modified — make sure previously working features still work."
+    ],
+    "integration testing": [
+      "INTEGRATION TESTING — test modules TOGETHER",
+      "Units already pass alone; now check their connections and data hand-offs."
+    ],
+    "unit testing": [
+      "UNIT TESTING — one method/class in isolation",
+      "Test the smallest piece alone, with stubs standing in for its collaborators."
+    ],
+    "system testing": [
+      "SYSTEM TESTING — whole assembled product vs the spec",
+      "The in-house QA team runs the complete system against the requirements."
+    ],
+    "acceptance testing": [
+      "ACCEPTANCE TESTING — customer sign-off",
+      "The paying customer checks contract criteria and decides to accept delivery."
+    ],
+    "beta testing": [
+      "BETA TESTING — outside end users, their own environment",
+      "A near-finished build given to real users who are NOT on the dev team."
+    ],
+    "alpha testing": [
+      "ALPHA TESTING — real users, but at the developer's site",
+      "The in-house cousin of beta: users test under the developer's roof."
+    ],
+    "performance testing": [
+      "PERFORMANCE TESTING — speed, response time, throughput",
+      "Does the system meet the timing numbers written in the spec?"
+    ],
+    "usability testing": [
+      "USABILITY TESTING — a representative user tries real goals",
+      "Watch a real person use it: how easily do they get things done?"
+    ],
+    "load testing": [
+      "LOAD TESTING — expected load, short window",
+      "Ramp up to the traffic you expect and measure response times."
+    ],
+    "stress testing": [
+      "STRESS TESTING — push GRADUALLY beyond capacity",
+      "Climb past the limits to find the breaking point and check graceful recovery."
+    ],
+    "spike testing": [
+      "SPIKE TESTING — a SUDDEN huge jump in load",
+      "Flash-sale burst: traffic leaps at once, then drops back."
+    ],
+    "soak testing": [
+      "SOAK TESTING — expected load held for hours or days",
+      "A long run at normal load to catch memory leaks; also called endurance testing."
+    ],
+    "scalability testing": [
+      "SCALABILITY TESTING — load up to the engineering limits",
+      "Grow the load to the documented capacity — does it still meet its targets?"
+    ],
+    "product metrics": [
+      "PRODUCT QUALITY METRICS — measure the shipped artefact",
+      "MTTF, defect density, customer problems per user-month — the product's own quality."
+    ],
+    "in-process metrics": [
+      "IN-PROCESS QUALITY METRICS — measure development WHILE it runs",
+      "Defect arrivals during testing, removal effectiveness — numbers used to steer the project."
+    ],
+    "maintenance metrics": [
+      "MAINTENANCE QUALITY METRICS — after release, while only fixing",
+      "Fix backlog, BMI, fix response time — is the fix team keeping up?"
+    ],
+    "DRE": [
+      "DRE — Defect Removal Effectiveness",
+      "Defects caught before release ÷ all defects (before + after). Measured during development → in-process."
+    ],
+    "BMI": [
+      "BMI — Backlog Management Index",
+      "Problems closed ÷ problems arriving from the field each month, × 100%."
+    ],
+    "MTTF": [
+      "MTTF — Mean Time To Failure",
+      "Average running time before the product fails — a product metric."
+    ],
+    "MOOD": [
+      "MOOD — Metrics for Object-Oriented Design",
+      "Ratio metrics on class structure: hiding, inheritance, polymorphism and coupling factors."
+    ],
+    "Polymorphism Factor": [
+      "POLYMORPHISM FACTOR (PF) — overrides used ÷ overrides possible",
+      "A MOOD ratio computed from inheritance and overriding — an OO metric."
+    ],
+    "fix backlog": [
+      "FIX BACKLOG — the reported-but-unfixed problem queue",
+      "The pile of field defect reports still waiting for a fix."
+    ]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "One skill: read the trigger words",
+      "text": "Every End-Term carries 2–3 pure-definition questions on testing types — free marks, in all five papers. You don't memorise essays; each type has trigger words, and your job is keyword → name.\n\nFirst split the world in two. [[functional testing]] asks WHAT the software computes — does the transfer move the right money? [[non-functional testing]] asks how WELL it behaves — how fast, how usable.\n\nThen some types are named after WHEN you test: after a change → [[regression testing]]; when modules meet → [[integration testing]]; when outside end users get a near-finished build → [[beta testing]]. This act trains the mapping."
+    },
+    {
+      "t": "taps",
+      "hint": "MelaKart, a shopping app, has a test plan. **Tap every check functional testing owns** — what the app computes.",
+      "items": [
+        { "txt": "💸 sending ₹500 deducts exactly ₹500", "ok": true },
+        { "txt": "⚡ search results return within 2 seconds", "ok": false },
+        { "txt": "🔐 a wrong password is rejected", "ok": true },
+        { "txt": "🧭 a first-time user finds refunds in three taps", "ok": false },
+        { "txt": "🏋️ site stays up with 10,000 simultaneous shoppers", "ok": false }
+      ],
+      "expl": "Deduction and rejection are outputs the spec promises — [[functional testing]]. Seconds, taps-to-find and simultaneous shoppers measure how WELL it behaves — [[non-functional testing]]. The 2-second item is the bait: it names a feature (search) but grades speed."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each job by its trigger words. **Ask: requirements, change, or connection?**",
+      "buckets": ["functional", "regression", "integration"],
+      "items": [
+        { "txt": "verify fund transfer produces the results the spec promises", "k": 0 },
+        { "txt": "login was refactored — confirm previously working features still work", "k": 1 },
+        { "txt": "payment and orders modules combined — check their data hand-off", "k": 2 },
+        { "txt": "a bug-fix shipped; re-run the whole old suite", "k": 1 },
+        { "txt": "each report option produces its expected output", "k": 0 },
+        { "txt": "do the assembled modules' interfaces agree on units and order?", "k": 2 }
+      ],
+      "expl": "'Spec promises / expected output' → [[functional testing]]. 'Refactored, previously working, bug-fix shipped' → [[regression testing]]. 'Combined, hand-off, interfaces' → [[integration testing]]. The papers reuse these exact trigger words."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these needs [[regression testing]], not plain functional. **Tap it.**",
+      "a": { "txt": "🆕 a brand-new invoice feature must match its requirements", "ok": false },
+      "b": { "txt": "🔧 checkout was refactored — nothing that worked before may break", "ok": true },
+      "expl": "'Refactored + worked before' — the CHANGE makes it regression. The new feature has no past to protect, so it gets [[functional testing]]. Every paper plants functional as the wrong answer on regression stems."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q2"],
+      "q": "A software application allows users to create accounts, log in, transfer funds between accounts, and generate transaction reports. Which type of testing verifies that each of these features works **according to the specified requirements** and produces the **expected results**?",
+      "opts": ["Performance Testing", "Regression Testing", "Functional Testing", "Usability Testing"],
+      "ans": 2,
+      "expl": "'According to the specified requirements … expected results' — [[functional testing]]. Regression is the planted trap: it re-uses functional tests but only exists AFTER a change, and no change is mentioned. Performance is speed; usability is ease of use.",
+      "hints": ["Is any **change or modification** mentioned?", "First-time verification against requirements — **what-it-computes** testing."]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN"],
+      "qids": ["software-testing-end-term-2025-may-fn-q47"],
+      "q": "Some modules are **modified or added** in an existing software program. Which type of testing ensures that **all existing and new** modules are working correctly?",
+      "opts": ["Functional Testing", "Performance Testing", "Regression Testing", "Usability Testing"],
+      "ans": 2,
+      "expl": "'Modified or added … existing … working correctly' — [[regression testing]]: after a change, re-run the old suite plus new tests. Functional is the trap — the tests are functional in content, but the question keys on the CHANGE. Same recipe returns in 2026-Jan wearing a checkout refactor.",
+      "hints": ["Modules were **modified** — which type is defined by change?"]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN"],
+      "qids": ["software-testing-end-term-2026-jan-an-q2"],
+      "q": "An e-commerce release **refactored the checkout flow** and **updated the payment gateway integration**. Which type of testing ensures these existing features still function correctly and **no previously working behavior** was broken?",
+      "opts": ["Performance Testing", "Regression Testing", "Functional Testing", "Usability Testing"],
+      "ans": 1,
+      "expl": "Same recipe, new story: 'refactored … previously working … broken' → [[regression testing]]. Functional testing is again the near-miss — it verifies requirements, not 'did the change break the past'. Refactoring may not touch the UI at all, so usability is irrelevant.",
+      "hints": ["Circle the words **'previously working'** — whose trigger is that?"]
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange the testing levels** from smallest scope to widest.",
+      "items": [
+        "Unit — one class alone, stubs for its collaborators",
+        "Integration — combined modules and their interfaces",
+        "System — the whole product vs the spec, in-house",
+        "Acceptance — customer sign-off against the contract"
+      ],
+      "expl": "Scope grows: one unit → connections → whole system → the customer's verdict. [[beta testing]] also sits near the end — outside end users on a near-final build, after the in-house levels."
+    },
+    {
+      "t": "contrast",
+      "hint": "A near-finished build goes out. One of these is [[beta testing]]. **Tap it.**",
+      "a": { "txt": "🏢 the paying client checks contract criteria and signs off delivery", "ok": false },
+      "b": { "txt": "🌍 volunteer end users outside the dev team try it at home", "ok": true },
+      "expl": "Outside end users in their own environment — beta. The client's formal sign-off is [[acceptance testing]], the exam's favourite decoy. The in-house cousin, real users at the developer's site, is [[alpha testing]]."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q3"],
+      "q": "Which of the following options best describes the main objective of [[integration testing]]?",
+      "opts": [
+        "To verify that individual code units work correctly in isolation.",
+        "To verify that different modules and components work together correctly after being combined.",
+        "To verify that the entire system meets all user requirements and business specifications.",
+        "To verify that the application performs well under high load and stress conditions."
+      ],
+      "ans": 1,
+      "expl": "'Together … after being combined' — integration hunts interface faults between modules. 'Units in isolation' is [[unit testing]], one level below; 'entire system vs requirements' is [[system testing]], one level above. Load is performance — a different axis entirely.",
+      "hints": ["Integration assumes units already pass **alone** — what's left to check?"]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-testing-end-term-2025-sep-an-q2"],
+      "q": "Which type of testing of a **near-finished** software product is done by a set of **end users outside the development team**?",
+      "opts": ["System Testing", "Acceptance Testing", "Beta Testing", "Integration Testing"],
+      "ans": 2,
+      "expl": "Outside end users + near-finished build = [[beta testing]]. [[acceptance testing]] is the trap — also user-driven, but it is the CUSTOMER's formal sign-off in a controlled setting. System testing is the in-house QA team; integration happens far earlier.",
+      "hints": ["A broad set of **outside end users**, not the paying customer."]
+    },
+    {
+      "t": "story",
+      "title": "Load has a shape",
+      "text": "Inside non-functional land, [[performance testing]] is the umbrella: speed, response time, throughput — the numbers written in the spec. Its sub-types all apply load, but differ in the SHAPE of that load over time.\n\nExpected load, short run → [[load testing]]. Climb gradually beyond capacity → [[stress testing]]. One sudden huge jump → [[spike testing]]. Expected load held for hours to catch memory leaks → [[soak testing]]. Grow up to the documented engineering limits → [[scalability testing]].\n\nOne neighbour has nothing to do with load: [[usability testing]] watches a representative user chase a real goal. The exam only ever asks you to name the curve."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort the checks. **Which property is being measured?**",
+      "buckets": ["performance", "usability", "functional"],
+      "items": [
+        { "txt": "⏱ 95% of searches must answer within 2 seconds", "k": 0 },
+        { "txt": "🧑 watch a representative shopper try to complete a return", "k": 1 },
+        { "txt": "🧮 GST of 18% is added correctly to every bill", "k": 2 },
+        { "txt": "📈 the site must sustain 500 orders per minute", "k": 0 },
+        { "txt": "🔢 count the taps a new user needs to reach settings", "k": 1 }
+      ],
+      "expl": "Seconds and throughput → [[performance testing]]. A representative user chasing a goal → [[usability testing]]. A computed value checked against the spec → [[functional testing]]. The paper's usability stem always names the USER and the GOAL."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is [[performance testing]]'s job. **Tap it.**",
+      "a": { "txt": "⚡ response time stays within the numbers written in the spec", "ok": true },
+      "b": { "txt": "😊 shoppers report that checkout feels quick and easy", "ok": false },
+      "expl": "Milliseconds measured against spec numbers — performance. 'Feels quick' is a human's experience: [[usability testing]] measures people, performance measures the machine. The papers plant usability under speed stems exactly this way."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN"],
+      "qids": ["software-testing-end-term-2025-may-an-q57"],
+      "q": "An organization is building a large-scale software application. Which type of testing is done to ensure the **speed and response time** of the system conform to the specifications?",
+      "opts": ["Performance Testing", "Usability Testing", "Functional Testing", "Regression Testing"],
+      "ans": 0,
+      "expl": "Speed and response time are the umbrella job of [[performance testing]]. Usability measures a human's ease, not milliseconds; functional checks outputs; regression only exists after a change. This definition block shows up in every sitting — bank the 5 marks.",
+      "hints": ["Speed is a **non-functional** quality — which umbrella owns timing?"]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN"],
+      "qids": ["software-testing-end-term-2026-jan-an-q3"],
+      "q": "Which of the following options best describes the main objective of [[usability testing]]?",
+      "opts": [
+        "To ensure that the software code is free of syntax errors and logical bugs.",
+        "To verify that the software installs correctly across different operating systems and hardware configurations.",
+        "To evaluate how easily and intuitively a representative user can interact with the product to achieve their goals.",
+        "To confirm that the application's database can handle a high volume of concurrent transactions."
+      ],
+      "ans": 2,
+      "expl": "The three ingredients: representative USER + ease + GOALS. Syntax and logic bugs belong to functional territory; installing across OSes is compatibility testing; concurrent transactions is performance. Usability asks 'can a real person use this?', never 'is the code right?'.",
+      "hints": ["Find the option with a **person in it**."]
+    },
+    {
+      "t": "classify",
+      "hint": "Same app, different traffic curves. **Sort by the shape of the load over time.**",
+      "buckets": ["load", "spike", "soak"],
+      "items": [
+        { "txt": "ramp to the expected 1,000 users, measure responses for 10 minutes", "k": 0 },
+        { "txt": "flash sale: users leap from 1,000 to 50,000 in one minute", "k": 1 },
+        { "txt": "expected load held for 72 hours while RAM usage is graphed", "k": 2 },
+        { "txt": "normal weekday traffic replayed for a short benchmark run", "k": 0 },
+        { "txt": "a news mention triggers an instant tenfold burst, then it fades", "k": 1 },
+        { "txt": "the system runs at expected load all weekend, hunting a slow leak", "k": 2 }
+      ],
+      "expl": "Expected + short → [[load testing]]. Sudden huge jump → [[spike testing]]. Expected + held for hours → [[soak testing]] — a leak of a few KB per request only crashes after millions of requests. Duration and suddenness decide, never the app."
+    },
+    {
+      "t": "contrast",
+      "hint": "Both exceed normal traffic. One is [[spike testing]]. **Tap it.**",
+      "a": { "txt": "📈 load climbs steadily past capacity until the system breaks", "ok": false },
+      "b": { "txt": "⚡ load jumps hugely within seconds, then drops back", "ok": true },
+      "expl": "SUDDENNESS is spike's whole identity; the steady climb to the breaking point is [[stress testing]]. The 2025-May paper keys exactly this split, with stress as the planted answer on a 'suddenly increased' stem. Gradual-beyond vs sudden — one word decides."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is [[scalability testing]]. **Tap it.**",
+      "a": { "txt": "🎯 grow load up to the documented engineering limit — targets still met?", "ok": true },
+      "b": { "txt": "💥 push past every limit to watch how it fails and recovers", "ok": false },
+      "expl": "Up TO the engineering limits = scalability; BEYOND them to study the failure = [[stress testing]]. Scalability stretches load within the design; soak stretches TIME instead. The Sep paper words it 'handle load upto its engineering limits'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN"],
+      "qids": ["software-testing-end-term-2025-may-fn-q48"],
+      "q": "For testing a web application, the number of concurrent users was **suddenly increased by a very large amount**, and the performance of the application was measured. Which type of testing does this scenario represent?",
+      "opts": ["Stress Testing", "Spike Testing", "Soak Testing", "Load Testing"],
+      "ans": 1,
+      "expl": "'Suddenly + very large amount' is the spike signature — [[spike testing]]. Stress is the trap you just dodged: it also exceeds capacity, but by a steady climb, not a jump. No long duration → not soak; beyond expected level → not load.",
+      "hints": ["**How fast** did the load rise?"]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN"],
+      "qids": ["software-testing-end-term-2025-may-an-q58"],
+      "q": "Which test monitors system parameters, such as **memory utilization**, to detect **memory leaks** or other performance issues under the **continuous expected load**?",
+      "opts": ["Load Testing", "Stress Testing", "Spike Testing", "Soak Testing"],
+      "ans": 3,
+      "expl": "The two give-away words: 'continuous' (hours, not minutes) + 'expected load' (not excessive) → [[soak testing]], a.k.a. endurance testing. Load testing is the trap — right load level, wrong duration. Stress contradicts 'expected'; spike contradicts 'continuous'.",
+      "hints": ["Memory leaks only show up over **long durations**."]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-testing-end-term-2025-sep-an-q3"],
+      "q": "Which of the following options best describes the purpose of **scalability tests**?",
+      "opts": [
+        "To determine if a system protects data and maintains security related functionality.",
+        "To measure the ability of system to keep operating over specified periods of time.",
+        "To verify that a system can handle load upto its engineering limits.",
+        "To determine whether the system can interoperate with other third-party products."
+      ],
+      "ans": 2,
+      "expl": "'Load up to its engineering limits' — [[scalability testing]] stretches LOAD within design capacity. 'Keep operating over specified periods' is reliability — it stretches TIME, and it's the trap. Protecting data is security testing; talking to third-party products is interoperability.",
+      "hints": ["Scalability stretches **load, not time**."]
+    },
+    {
+      "t": "story",
+      "title": "Now measure the quality",
+      "text": "Testing finds bugs; managers need numbers. Kan's taxonomy files every quality metric into three families by WHEN it is measured and on WHAT.\n\n[[product metrics]] describe the shipped artefact — [[MTTF]], defect density. [[in-process metrics]] watch development while it runs — [[DRE]]. [[maintenance metrics]] start after release, when the team only fixes — [[fix backlog]] and [[BMI]].\n\nA fourth option always lurks on the paper: object-oriented metrics, the [[MOOD]] ratios like the [[Polymorphism Factor]], computed from classes and inheritance. All the metric questions across the papers use the identical option set, shuffled. Your move: ask when it's measured and from what — never how often it's tracked."
+    },
+    {
+      "t": "classify",
+      "hint": "Six metrics. Sort by **the phase where each is measured.**",
+      "buckets": ["product", "in-process", "maintenance"],
+      "items": [
+        { "txt": "mean time to failure of the shipped release", "k": 0 },
+        { "txt": "defect density of the delivered product", "k": 0 },
+        { "txt": "defect arrival rate during system testing", "k": 1 },
+        { "txt": "phase-based defect removal pattern", "k": 1 },
+        { "txt": "fix response time for field-reported problems", "k": 2 },
+        { "txt": "percent delinquent fixes", "k": 2 }
+      ],
+      "expl": "The shipped artefact's own quality → [[product metrics]]. Collected during development to steer it → [[in-process metrics]]. After release, when the team only fixes → [[maintenance metrics]]. Always ask WHEN it's measured and on WHAT."
+    },
+    {
+      "t": "chunks",
+      "hint": "**Tap the piece that fixes BMI's family.**",
+      "pre": "[[BMI]] compares",
+      "multi": false,
+      "chunks": [
+        { "txt": "problems closed", "ok": false },
+        { "txt": "against arrivals,", "ok": false },
+        { "txt": "month after month,", "ok": false },
+        { "txt": "from customers after release", "ok": true }
+      ],
+      "expl": "'Month after month' is the trap — continuous tracking FEELS in-process, and 'In-Process' is a recorded wrong answer on this exact question. But the inputs are field reports arriving AFTER release, so BMI manages the [[fix backlog]] → [[maintenance metrics]]. The family follows the inputs, not the tracking rhythm."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May FN"],
+      "qids": ["software-testing-end-term-2025-may-fn-q50"],
+      "q": "**Defect Removal Effectiveness (DRE)** belongs to which of the following categories of software metrics?",
+      "opts": [
+        "Product Quality Metrics",
+        "Object-Oriented Software Metrics",
+        "Maintenance Quality Metrics",
+        "In-Process Quality Metrics"
+      ],
+      "ans": 3,
+      "expl": "[[DRE]] = defects caught before release ÷ all defects — computed DURING development to judge how well each test phase catches bugs → [[in-process metrics]]. [[product metrics]] describe the shipped artefact, not the process; maintenance starts only after release. The same four options return, shuffled, on every metrics question.",
+      "hints": ["DRE judges the **test phases while they run**."]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May AN", "2026-Jan AN"],
+      "qids": [
+        "software-testing-end-term-2025-may-an-q60",
+        "software-testing-end-term-2026-jan-an-q5"
+      ],
+      "q": "**Backlog Management Index (BMI)** belongs to which of the following categories of software metrics?",
+      "opts": [
+        "In-Process Quality Metrics",
+        "Product Quality Metrics",
+        "Object-Oriented Software Metrics",
+        "Maintainance Quality Metrics"
+      ],
+      "ans": 3,
+      "expl": "[[BMI]] = problems closed ÷ problem arrivals × 100%, computed on post-release field reports → [[maintenance metrics]]. In-Process is the planted trap you already stepped around — monthly tracking is not the test, the inputs are. Asked word-for-word in two sittings with the options shuffled, so match by meaning, never by letter.",
+      "hints": ["**Where do BMI's inputs come from** — before or after release?"],
+      "why": {
+        "q": "Quick why-check — BMI is a maintenance metric because:",
+        "opts": [
+          "its inputs arrive from the field after release",
+          "it is tracked month after month"
+        ],
+        "ans": 0,
+        "txt": "exactly — the family follows where the data comes from, not how often you look at it."
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every metric that can only exist for object-oriented code.**",
+      "items": [
+        { "txt": "Polymorphism Factor", "ok": true },
+        { "txt": "Depth of Inheritance Tree", "ok": true },
+        { "txt": "mean time to failure", "ok": false },
+        { "txt": "defect removal effectiveness", "ok": false },
+        { "txt": "fix backlog", "ok": false }
+      ],
+      "expl": "[[Polymorphism Factor]] and Depth of Inheritance Tree are computed from classes, inheritance and overriding — meaningless without OO. [[MTTF]] is product, [[DRE]] is in-process, [[fix backlog]] is maintenance. [[MOOD]]'s ratios — hiding, inheritance, polymorphism, coupling factors — all live in the OO bucket."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN"],
+      "qids": ["software-testing-end-term-2026-jan-fn-q5"],
+      "q": "**Polymorphism factor** belongs to which of the following categories of software metrics?",
+      "opts": [
+        "Product Quality Metrics",
+        "Object-Oriented Software Metrics",
+        "Maintainance Quality Metrics",
+        "In-Process Quality Metrics"
+      ],
+      "ans": 1,
+      "expl": "[[Polymorphism Factor]] is a [[MOOD]] ratio — overriding methods over possible overrides, computed from class hierarchies → Object-Oriented metrics. It is USED as a quality indicator, which baits product/in-process — but the category follows what it is measured FROM. Fourth outing of the identical option set: know all four homes cold.",
+      "hints": ["PF is computed from **classes and inheritance** — nothing else."]
+    }
+  ]
+}

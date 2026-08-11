@@ -1,0 +1,414 @@
+{
+  "id": "st-q2-cfg-cyclomatic-min-paths",
+  "title": "Reading the program's skeleton",
+  "sub": "CFG↔code · V(G)=E−N+2P · min test paths",
+  "marks": "53 marks · asked in 4 of 5 papers",
+  "glyph": "🗺️",
+  "appearances": 10,
+  "terms": ["cyclomatic complexity", "linearly independent paths", "decision node", "back edge", "FSM"],
+  "gloss": {
+    "CFG": ["CFG — Control Flow Graph", "A map of a program: circles are chunks of straight-line code, arrows show where the run can go next."],
+    "decision node": ["DECISION NODE — a node with 2 or more outgoing edges", "A fork in the road: an if or a loop test, where the run must pick one of two arrows."],
+    "back edge": ["BACK EDGE — an edge pointing to an earlier node", "The arrow that goes backwards — it is what a while/for loop draws on the map."],
+    "FSM": ["FSM — Finite State Machine", "A model of a system as states (circles) and transitions (arrows) between them."],
+    "cyclomatic complexity": ["CYCLOMATIC COMPLEXITY — V(G) = E − N + 2P", "One number for how tangled a program is: edges minus nodes plus 2 (for one connected piece)."],
+    "linearly independent paths": ["LINEARLY INDEPENDENT PATHS — a basis set of paths", "A set of paths where each new path uses at least one edge no earlier path in the set used."],
+    "test path": ["TEST PATH — a complete path from the initial node to a final node", "One full run through the map: it must begin at the entry and finish at the exit."],
+    "node coverage": ["NODE COVERAGE — visit every node at least once", "Your test runs, together, must step on every circle in the graph."],
+    "edge coverage": ["EDGE COVERAGE — traverse every edge at least once", "Your test runs, together, must walk every arrow in the graph."],
+    "prime path": ["PRIME PATH — a maximal simple path", "A longest possible path that never repeats a node (except possibly looping back to its own start)."]
+  },
+  "scenarios": {
+    "G7": "**CFG G = (V, E)**: V = **{1, 2, 3, 4, 5, 6, 7}**, E = **{(1,2), (2,3), (2,7), (3,4), (4,5), (5,3), (5,6), (6,7)}**, initial vertex **1**, final vertex **7**.",
+    "G6S": "**CFG G = (V, E)**: V = **{1, 2, 3, 4, 5, 6}**, E = **{(1,2), (2,3), (2,6), (3,4), (4,5), (5,3), (5,6)}**, initial vertex **1**, final vertex **6**.",
+    "G6J": "**CFG G = (V, E)**: V = **{1, 2, 3, 4, 5, 6}**, E = **{(1,2), (2,3), (2,6), (3,4), (4,5), (5,4), (5,6)}**, initial vertex **1**, final vertex **6**.",
+    "G40": "**CFG**: V = **{1, 2, 3, 4, 5, 6}**, E = **{(1,2), (1,3), (2,3), (3,4), (3,6), (4,5), (4,6), (5,4)}**, entry **1**, exit **6**."
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "The program's X-ray",
+      "text": "Before testing a program, testers draw its skeleton: a [[CFG]] — circles for chunks of straight-line code, arrows for where the run can go next.\n\nCode shapes become graph shapes. An if/else draws a [[decision node]]: one circle, two arrows out, and the two arms meet again at a merge circle. A while draws a [[back edge]] — an arrow pointing back to an earlier circle.\n\nThe exam plays this in reverse: it shows you the graph and asks which code drew it. The same glasses read state machines too — in an [[FSM]], every state becomes a node and every transition an edge.\n\nFirst skill: look at a picture and see the code."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every decision node** — a node with more than one arrow leaving it.",
+      "graph": {
+        "nodes": [
+          { "id": "S", "x": 2, "y": 0 },
+          { "id": "A", "x": 2, "y": 1 },
+          { "id": "B", "x": 0.6, "y": 2 },
+          { "id": "C", "x": 3.4, "y": 2 },
+          { "id": "D", "x": 4.8, "y": 1.3 },
+          { "id": "E", "x": 4.8, "y": 2.7 },
+          { "id": "M", "x": 2, "y": 3.2 },
+          { "id": "F", "x": 2, "y": 4.2 }
+        ],
+        "edges": ["S>A", "A>B", "A>C", "C>D", "D>E", "E>C", "B>M", "C>M", "M>F"],
+        "start": "S",
+        "goal": "F"
+      },
+      "items": [
+        { "txt": "A", "ok": true },
+        { "txt": "B", "ok": false },
+        { "txt": "C", "ok": true },
+        { "txt": "D", "ok": false },
+        { "txt": "E", "ok": false },
+        { "txt": "M", "ok": false }
+      ],
+      "expl": "Only A and C fork — two arrows OUT (A picks B or C; C picks the loop or the merge). E carries the [[back edge]] but still has only one way out, and M collects two arrows IN — incoming arrows never make a decision. Count exits, not entrances."
+    },
+    {
+      "t": "contrast",
+      "hint": "Same map as before. **Tap the code that draws it.**",
+      "graph": {
+        "nodes": [
+          { "id": "S", "x": 2, "y": 0 },
+          { "id": "A", "x": 2, "y": 1 },
+          { "id": "B", "x": 0.6, "y": 2 },
+          { "id": "C", "x": 3.4, "y": 2 },
+          { "id": "D", "x": 4.8, "y": 1.3 },
+          { "id": "E", "x": 4.8, "y": 2.7 },
+          { "id": "M", "x": 2, "y": 3.2 },
+          { "id": "F", "x": 2, "y": 4.2 }
+        ],
+        "edges": ["S>A", "A>B", "A>C", "C>D", "D>E", "E>C", "B>M", "C>M", "M>F"],
+        "start": "S",
+        "goal": "F"
+      },
+      "a": { "txt": "`int k = 0; if (n % 2 == 0) { while (n > 6) { n = n - 2; k++; } } else { n = n + 1; } print(n + k);`", "ok": true },
+      "b": { "txt": "`int k = 0; if (n % 2 == 0) { n = n / 2; } else { n = n + 1; } while (n > 6) { n = n - 2; k++; } print(n + k);`", "ok": false },
+      "expl": "In the first, the while lives INSIDE the even arm — exactly the map: the loop (C→D→E→C) hangs off one branch and B never loops. In the second, the loop comes after the merge, so BOTH arms would pour into the while node and give it three incoming arrows. Merge-then-loop is the exam's favourite wrong option."
+    },
+    {
+      "t": "classify",
+      "hint": "Where does the loop sit? **Sort each snippet by its skeleton.**",
+      "buckets": ["loop inside one arm", "loop after the merge", "branch inside the loop"],
+      "mode": "tap",
+      "items": [
+        { "txt": "`if (p) { while (q) s(); } else { t(); } u();`", "k": 0 },
+        { "txt": "`if (p) { s(); } else { t(); } while (q) u();`", "k": 1 },
+        { "txt": "`while (q) { if (p) s(); else t(); } u();`", "k": 2 },
+        { "txt": "`if (p) { s(); } else { while (q) t(); } u();`", "k": 0 }
+      ],
+      "expl": "Ask two things: what is outermost, and which arm owns the [[back edge]]? The last snippet loops in the ELSE arm — still 'inside one arm'; the side never matters. Loop-after-merge pours both arms into the while node; branch-inside-loop puts the fork under the back edge. These three skeletons are the exam's wrong options in disguise."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 6 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q34"],
+      "q": "Identify the code segment that is correctly represented by the given CFG.",
+      "opts": [
+        "`int x = a, j = 0, n = 5; if (x < 0) { while (j < n) j++; } j = j + 10; System.out.println(j);`",
+        "`int x = a, j = 0, n = 5; if (x < 0) { while (j < n) j++; } else { j = a; } j = j + 10; System.out.println(j);`",
+        "`int x = a, j = 0, n = 5; if (x < 0) { j = a; } else { j = -a; } while (j < n) j++; j = j + 10; System.out.println(j);`",
+        "`int x = a, j = 0, n = 5; while (j < n) { if (x < 0) { x++; j = x; } else { x--; j = x; } } j = j + 10; System.out.println(j);`"
+      ],
+      "ans": 1,
+      "hints": ["Find the back edge 4↔5 first — which arm owns it?", "Node 3 exists as its own circle, so the else arm is populated."],
+      "expl": "Node 2 must be an if with BOTH arms populated (3 and 4 are separate targets), and the loop 4↔5 hangs strictly inside one arm. Only the version with `else { j = a; }` and the while inside the if-arm draws that. Dropping the else deletes node 3; looping after the merge would pour both arms into the while node; while-outside-if inverts the nesting."
+    },
+    {
+      "t": "classify",
+      "hint": "An [[FSM]] turns into a graph. **Sort each testing demand to its graph twin.**",
+      "buckets": ["node coverage", "edge coverage"],
+      "mode": "tap",
+      "items": [
+        { "txt": "every state of the machine gets visited", "k": 0 },
+        { "txt": "every transition of the machine gets taken", "k": 1 },
+        { "txt": "an app's tests reach each of its screens", "k": 0 },
+        { "txt": "every button press from every screen is exercised", "k": 1 }
+      ],
+      "expl": "State → node, transition → edge: visiting things is [[node coverage]], taking arrows is [[edge coverage]]. Screens are states; a button press is a transition between them. So state coverage's graph twin is node coverage — word for word."
+    },
+    {
+      "t": "compare",
+      "q": "This 3-state [[FSM]] becomes a graph. Which demands more test work?",
+      "graph": {
+        "nodes": [
+          { "id": "S1", "x": 1, "y": 0 },
+          { "id": "S2", "x": 3, "y": 0 },
+          { "id": "S3", "x": 2, "y": 1.6 }
+        ],
+        "edges": ["S1>S2", "S2>S3", "S3>S1"]
+      },
+      "a": "covering every transition (edge coverage)",
+      "b": "covering every state (node coverage)",
+      "ans": ">",
+      "expl": "The single run S1→S2→S3 already visits every state, yet the arrow S3→S1 stays untaken. Walking every arrow forces you through every circle on the way, never the reverse — [[edge coverage]] subsumes [[node coverage]]. Keep that one-way street; a later question offers the reverse as an option."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q15"],
+      "q": "Which of the following graph coverage criteria is equivalent to state coverage on a finite state machine ([[FSM]])?",
+      "opts": ["Node coverage", "Prime path coverage", "Edge coverage", "Edge-pair coverage"],
+      "ans": 0,
+      "expl": "State → node, so 'visit every state' is exactly [[node coverage]]. Edge coverage is transition coverage's twin — strictly stronger, and the planted near-miss. Prime path and edge-pair coverage are stronger still."
+    },
+    {
+      "t": "story",
+      "title": "One number for the tangle",
+      "text": "A 6-mark question hands you a bare edge list and asks: how many linearly independent paths does this graph have?\n\nMcCabe's [[cyclomatic complexity]] answers with one number: V(G) = E − N + 2P — edges minus nodes, plus 2 (P = 1 for one connected function). Cross-check: count the [[decision node]]s and add 1. Both roads must land on the same number.\n\nWhat the number MEANS: it is the size of a basis — a set of [[linearly independent paths]], where each new path uses at least one edge no earlier path touched. Every possible run through the program is a combination of those few.\n\nIt is NOT the loop count, the prime-path count, or the number of test paths — the exam offers all three."
+    },
+    {
+      "t": "build",
+      "hint": "McCabe's formula. **Build V(G) from the chips.**",
+      "pre": "V(G) = E −",
+      "slots": 2,
+      "sep": " ",
+      "bank": ["N", "+ 2P", "E", "+ P", "+ 2E", "2N"],
+      "ans": ["N", "+ 2P"],
+      "expl": "V(G) = E − N + 2P: edges minus nodes, plus 2 per connected piece — one function means P = 1, so E − N + 2. The +P version is the off-by-one the options always plant. Sanity check: N − E would go negative on any real [[CFG]]."
+    },
+    {
+      "t": "taps",
+      "hint": "Some CFG has V(G) = 4. **Tap the one thing that 4 counts.**",
+      "items": [
+        { "txt": "loops in the graph", "ok": false },
+        { "txt": "prime paths", "ok": false },
+        { "txt": "all possible test paths", "ok": false },
+        { "txt": "linearly independent paths", "ok": true }
+      ],
+      "expl": "V(G) is the size of a basis — 4 [[linearly independent paths]], each adding an edge no earlier one used. Loops: a one-if, no-loop program has V(G) = 2 but zero loops, so that dies. Test paths turn infinite the moment a loop exists; a [[prime path]] census is a different count entirely."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q7"],
+      "q": "Cyclomatic complexity represents the number of _____________ in the control flow graph of a program.",
+      "opts": ["prime paths", "loops", "test paths", "linearly independent paths"],
+      "ans": 3,
+      "hints": ["A basis, in the vector sense — each path adds an unused edge."],
+      "expl": "V(G) is the dimension of the path space: a basis of [[linearly independent paths]] that every run is a combination of. Loops fail — an if-only program has V(G) = 2 and zero loops. Test paths are unbounded once a loop exists, while V(G) stays a small finite number."
+    },
+    {
+      "t": "worked",
+      "h": "Two roads, one number",
+      "intro": "Fresh board below — count it, then cross-check.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 2, "y": 1.2 },
+          { "id": "3", "x": 0.7, "y": 2.2 },
+          { "id": "4", "x": 3.3, "y": 2.2 },
+          { "id": "5", "x": 2, "y": 3.4 },
+          { "id": "6", "x": 4.2, "y": 3.8 }
+        ],
+        "edges": ["1>2", "2>3", "2>4", "3>5", "4>5", "4>6", "5>2", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "steps": [
+        {
+          "prompt": "Count the board: N and E are —",
+          "opts": ["N = 6 nodes, E = 8 edges", "N = 8 nodes, E = 6 edges"],
+          "ans": 0,
+          "reveal": "Six circles, eight arrows. Count arrows first, circles second — E before N in the formula."
+        },
+        {
+          "prompt": "One connected piece, so P = 1. V(G) = E − N + 2P = —",
+          "opts": ["8 − 6 + 2 = 4", "8 − 6 + 1 = 3"],
+          "ans": 0,
+          "reveal": "2P with P = 1 is +2, always, for a single function's CFG. Adding only +1 is the classic off-by-one slip — write the +2 down first."
+        },
+        {
+          "prompt": "Cross-check: the nodes with two or more arrows OUT are —",
+          "opts": ["2, 4 and 5 → three decisions → 3 + 1 = 4", "only 2 and 5 → 2 + 1 = 3"],
+          "ans": 0,
+          "reveal": "Node 4 also forks (to 5 or 6). decisions + 1 must equal E − N + 2 — if the two roads disagree, recount your edges."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "Three fresh boards, P = 1. **Fill in V(G) = E − N + 2** for each row.",
+      "cols": ["E", "N", "V(G)"],
+      "rows": [
+        ["9", "7", { "ans": 4 }],
+        ["6", "6", { "ans": 2 }],
+        ["11", "8", { "ans": 5 }]
+      ],
+      "expl": "9 − 7 + 2 = 4; 6 − 6 + 2 = 2; 11 − 8 + 2 = 5. Forget the +2 and you land one short — 3, 1 and 4 here — so write E − N + 2 down before you count anything."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 6 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q28"],
+      "scenario": "G7",
+      "q": "How many linearly independent paths are there in G?",
+      "opts": ["6", "3", "4", "5"],
+      "ans": 1,
+      "hints": ["E − N + 2 with P = 1.", "Cross-check: forks at nodes 2 and 5 only → 2 + 1."],
+      "expl": "Count the sets: E = 8, N = 7 → V(G) = 8 − 7 + 2 = 3. Cross-check: only nodes 2 and 5 have two arrows out, so 2 + 1 = 3. 4 comes from counting a phantom third fork (3 + 1); 6 from enumerating simple paths instead of a basis."
+    },
+    {
+      "t": "story",
+      "title": "A basis is not a shopping list",
+      "text": "Same edge list, next subquestion: the MINIMUM number of [[test path]]s for coverage. New game.\n\nA test path is one complete run, entry to exit. [[node coverage]] only wants every circle stepped on — one grand tour that rides the loop can often do it alone.\n\n[[edge coverage]] is harsher. Watch the branch node near the entry: nothing ever points back into it, so each run passes it exactly once and takes ONE of its two out-arrows. Two arrows, one choice per run — no single run covers both.\n\nAnd the exam's favourite confusion: a minimum cover is not a basis. Covering runs may repeat edges freely, so they can be squeezed harder than independent ones."
+    },
+    {
+      "t": "compare",
+      "q": "Same board as the V(G) drill. Minimum complete runs (entry 1 → exit 6):",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 2, "y": 0 },
+          { "id": "2", "x": 2, "y": 1.2 },
+          { "id": "3", "x": 0.7, "y": 2.2 },
+          { "id": "4", "x": 3.3, "y": 2.2 },
+          { "id": "5", "x": 2, "y": 3.4 },
+          { "id": "6", "x": 4.2, "y": 3.8 }
+        ],
+        "edges": ["1>2", "2>3", "2>4", "3>5", "4>5", "4>6", "5>2", "5>6"],
+        "start": "1",
+        "goal": "6"
+      },
+      "a": "for node coverage",
+      "b": "for edge coverage",
+      "ans": "<",
+      "expl": "The tour 1→2→3→5→2→4→6 steps on all six circles — [[node coverage]] in ONE run. But node 6 has no arrows out, so a run enters it exactly once: (4,6) and (5,6) can never share a run, and [[edge coverage]] needs 2. Every arrow covered forces every circle covered, so edges can never be the cheaper side."
+    },
+    {
+      "t": "worked",
+      "h": "The once-per-run argument",
+      "intro": "Fresh board below: entry 1, exit 7, 8 arrows. The exam's double question: minimum runs for node coverage, then for edge coverage.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0 },
+          { "id": "2", "x": 1.3, "y": 0.8 },
+          { "id": "3", "x": 2.6, "y": 0 },
+          { "id": "4", "x": 3.9, "y": 0 },
+          { "id": "5", "x": 5.2, "y": 0.8 },
+          { "id": "6", "x": 3.9, "y": 1.6 },
+          { "id": "7", "x": 1.9, "y": 2.2 }
+        ],
+        "edges": ["1>2", "2>3", "2>7", "3>4", "4>5", "5>6", "6>4", "6>7"],
+        "start": "1",
+        "goal": "7"
+      },
+      "steps": [
+        {
+          "prompt": "Node coverage: the single run [1,2,3,4,5,6,4,5,6,7] visits —",
+          "opts": ["all 7 nodes — done in 1 run", "only 6 nodes — one circle is missed"],
+          "ans": 0,
+          "reveal": "A run may repeat nodes (4, 5, 6 come twice). Every circle stepped on at least once is all node coverage asks — minimum 1."
+        },
+        {
+          "prompt": "Edge coverage: can ONE run use both arrows out of node 2?",
+          "opts": ["no — 2 is entered only from 1, and nothing re-enters 1", "yes — ride the loop 6→4 back around"],
+          "ans": 0,
+          "reveal": "The loop returns to 4, never to 2. Every run passes node 2 exactly once and picks ONE of (2,3)/(2,7) — so edge coverage needs at least 2 runs."
+        },
+        {
+          "prompt": "The grand tour already took (2,3) and covers 7 of 8 arrows. The cheapest second run is —",
+          "opts": ["[1,2,7] — it supplies the missing (2,7)", "[1,2,3,4,5,6,7] — a fresh independent path"],
+          "ans": 0,
+          "reveal": "Only (2,7) is missing, and the 3-hop run delivers it. Two runs, 8/8 edges — minimum exactly 2. No rule says the runs must be independent."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A topper's three lines, same board as above. **Tap the wrong line.**",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0 },
+          { "id": "2", "x": 1.3, "y": 0.8 },
+          { "id": "3", "x": 2.6, "y": 0 },
+          { "id": "4", "x": 3.9, "y": 0 },
+          { "id": "5", "x": 5.2, "y": 0.8 },
+          { "id": "6", "x": 3.9, "y": 1.6 },
+          { "id": "7", "x": 1.9, "y": 2.2 }
+        ],
+        "edges": ["1>2", "2>3", "2>7", "3>4", "4>5", "5>6", "6>4", "6>7"],
+        "start": "1",
+        "goal": "7"
+      },
+      "multi": false,
+      "chunks": [
+        { "txt": "V(G) = E − N + 2 = 8 − 7 + 2 = 3", "ok": false },
+        { "txt": "so a basis of 3 linearly independent paths exists", "ok": false },
+        { "txt": "so edge coverage needs a minimum of 3 test paths", "ok": true }
+      ],
+      "expl": "The jump to the last line smuggles in independence — but a covering run may repeat edges. The grand tour [1,2,3,4,5,6,4,5,6,7] plus [1,2,7] covers all 8 arrows: the minimum is 2, not 3. V(G) sizes the basis; the minimum cover can be squeezed below it because the long tour swallows the middle path."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 6 marks"],
+      "qids": ["software-testing-quiz-2-2024-sep-q40"],
+      "scenario": "G40",
+      "q": "What are the minimum numbers of test paths required for node coverage and edge coverage of the given CFG?",
+      "opts": [
+        "One test path for both node coverage and edge coverage.",
+        "One test path for node coverage and two test paths for edge coverage.",
+        "Two test paths for node coverage and one test path for edge coverage.",
+        "Two test paths for both node coverage and edge coverage."
+      ],
+      "ans": 1,
+      "hints": ["Can one tour that rides the loop 4→5→4 step on all six circles?", "Entry 1 itself forks — how many runs can leave node 1?"],
+      "expl": "The tour [1,2,3,4,5,4,6] steps on all six nodes — node coverage in one run. Here the ENTRY forks: a run leaves node 1 exactly once, so (1,2) and (1,3) can never share a run — edge coverage needs 2 (that tour plus [1,3,6] covers all 8 edges). 'Two for node, one for edge' is impossible in any graph: [[edge coverage]] subsumes [[node coverage]], so edges can never need fewer runs."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-may-q30"],
+      "scenario": "G7",
+      "q": "What is the minimum number of test paths to achieve edge coverage on G?",
+      "opts": ["1", "2", "3", "4"],
+      "ans": 1,
+      "hints": ["How many times can a run pass node 2?", "Squeeze the loop into the long run; a short run takes (2,7)."],
+      "expl": "Node 2's only in-arrow comes from 1, which is never re-entered — so (2,3) and (2,7) can't share a run: minimum ≥ 2. The tour [1,2,3,4,5,3,4,5,6,7] rides the loop and covers 7 edges; [1,2,7] adds the last. 3 is the cyclomatic basis size, not the minimum — the long tour subsumes the middle basis path.",
+      "why": {
+        "q": "Quick why-check — the minimum is 2, not V(G) = 3, because:",
+        "opts": ["a covering run may repeat edges — it needn't be independent", "the loop counts as half a path"],
+        "ans": 0,
+        "txt": "exactly — independence is the basis's burden, never the cover's."
+      }
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q39"],
+      "scenario": "G6S",
+      "q": "What is the cyclomatic complexity of G?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 0,
+      "speed": true,
+      "expl": "E = 7, N = 6 → V(G) = 7 − 6 + 2 = 3. Cross-check: only nodes 2 and 5 have two arrows out → 2 + 1 = 3. Reaching 4 needs an eighth edge or a third fork — this board has neither."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-2-2025-sep-q41"],
+      "scenario": "G6S",
+      "q": "What is the minimum number of test paths needed to achieve edge coverage on G?",
+      "opts": ["1", "2", "3", "4"],
+      "ans": 1,
+      "speed": true,
+      "expl": "Nothing re-enters node 2, so (2,3) and (2,6) can never share a run: minimum ≥ 2. [1,2,3,4,5,3,4,5,6] takes the loop and 6 of the 7 edges; [1,2,6] adds (2,6). The basis answer 3 is not minimal — the long run subsumes the straight one."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q13"],
+      "scenario": "G6J",
+      "q": "What is the cyclomatic complexity of G?",
+      "opts": ["5", "6", "3", "4"],
+      "ans": 2,
+      "speed": true,
+      "expl": "New board, same recipe: E = 7, N = 6 → 7 − 6 + 2 = 3; the loop back edge is 5→4 this sitting, and only 2 and 5 fork. Reaching 4 needs an eighth edge or a third fork — neither exists; 6 is the node count, not V(G)."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-2-2026-jan-q15"],
+      "scenario": "G6J",
+      "q": "What is the minimum number of test paths needed to achieve edge coverage on G?",
+      "opts": ["3", "2", "1", "4"],
+      "ans": 1,
+      "speed": true,
+      "expl": "(2,3) and (2,6) can never share a run — nothing points back into node 2: minimum ≥ 2. [1,2,3,4,5,4,5,6] rides the 5→4 loop and covers 6 edges; [1,2,6] adds (2,6) — all 7 done. Same recipe, new loop: 3 stays the planted basis trap."
+    }
+  ]
+}

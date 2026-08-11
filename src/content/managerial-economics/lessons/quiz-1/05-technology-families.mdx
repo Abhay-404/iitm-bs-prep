@@ -1,0 +1,129 @@
+---
+id: q1-l5-technology-families
+title: Linear, Leontief, Cobb-Douglas
+exam: Quiz-1
+week: 5
+order: 5
+marksPerSitting: 1.8
+recurs: "4/5"
+concept: technology-families
+prereqs: [q1-l4-marginal-product]
+questionIds:
+  - managerial-economics-quiz-1-2026-jan-q3
+  - managerial-economics-quiz-1-2026-jan-q4
+  - managerial-economics-quiz-1-2024-may-q167
+  - managerial-economics-quiz-1-2024-may-q168
+  - managerial-economics-quiz-1-2026-jan-q2
+  - managerial-economics-quiz-1-2024-may-q166
+  - managerial-economics-quiz-1-2026-may-q2
+  - managerial-economics-quiz-1-2026-may-q3
+  - managerial-economics-quiz-1-2025-jan-q226
+glossary:
+  - term: production function
+    gloss: The formula turning amounts of inputs into an amount of output.
+  - term: isoquant
+    gloss: A line joining every input combination that makes the same output.
+  - term: perfect substitutes
+    gloss: Inputs you can always swap for each other at a fixed rate, output unchanged.
+  - term: perfect complements
+    gloss: Inputs that only work in a fixed recipe; extra of one alone adds nothing.
+  - term: Leontief
+    gloss: The fixed-recipe technology, written with a min of the two inputs.
+  - term: Cobb-Douglas
+    gloss: The technology where inputs are multiplied together with exponents.
+  - term: returns to scale
+    gloss: What happens to output when you scale every input up by the same factor.
+  - term: marginal product
+    gloss: The extra output from one more unit of an input, everything else unchanged.
+---
+
+<Hook>
+Three things on a chai stall. Sugar and jaggery — swap one for the other, the
+chai still sells. A cup and a saucer — one each, a spare saucer is worthless.
+Milk and tea leaves — more of either helps, but the tenth spoon of leaves does
+less than the first. That is the entire menu of production technologies on this
+course.
+</Hook>
+
+<Idea>
+There are only three <T>production function</T> families examined here, and you
+are asked to name one from a formula, from a figure, or from a single English
+sentence. Each family is fixed by one question: *how easily does one input stand
+in for the other?* Always, at a fixed rate, is **linear**. Never, they come in a
+recipe, is **Leontief**. Somewhat, and it gets harder as you go, is
+**Cobb-Douglas**.
+</Idea>
+
+<Recipe title="Naming the technology in ten seconds">
+1. **Inputs added, each to the power one** — $q = \alpha L + \beta K$ — is
+   **linear**. Inputs are <T>perfect substitutes</T>, <T>isoquant</T>s are
+   straight lines, both marginal products are constant.
+2. **A `min` in the formula** — $q = \min(\alpha L, \beta K)$ — is
+   <T>Leontief</T>. Inputs are <T>perfect complements</T>, isoquants are
+   L-shaped, extra of one input alone adds nothing.
+3. **Inputs multiplied with exponents** — $F(K,L) = K^{p}L^{q}$, exactly as the
+   paper writes it — is <T>Cobb-Douglas</T>. Smooth bowed isoquants, both
+   marginal products diminishing.
+4. **From English, use the verb.** "Can always trade / can substitute at a rate"
+   means linear. "Requires exactly / must be used together / needs two workers
+   per machine" means Leontief.
+5. **Cobb-Douglas <T>returns to scale</T> comes from $p+q$ only.** $p+q=1$
+   constant, $p+q>1$ increasing, $p+q<1$ decreasing.
+6. **Mixed forms: judge each input on its own exponent.** Exponent $1$ gives a
+   constant <T>marginal product</T>; an exponent between $0$ and $1$ (a square
+   root counts) gives a diminishing one.
+</Recipe>
+
+<Worked qid="managerial-economics-quiz-1-2026-jan-q2">
+The stem is just the function: $q = 4K^{1/2} + 4L$. Apply step 6 to one input at
+a time.
+
+**Capital** carries the exponent $\tfrac12$, so
+$$MP_K = \frac{\partial q}{\partial K} = 4 \cdot \tfrac12 K^{-1/2} = \frac{2}{\sqrt{K}}$$
+Put numbers in: at $K=1$ it is $2$, at $K=4$ it is $1$, at $K=16$ it is $0.5$.
+**MPK is decreasing.**
+
+**Labour** enters linearly, so $MP_L = 4$ — no $L$ left in the expression, so it
+never changes. **MPL is constant.**
+
+The statement to choose is the one saying MPK is decreasing but MPL is constant.
+
+Now look at the 2024-May figure question (qid
+`managerial-economics-quiz-1-2024-may-q166`). Its function is $q = 4L^{1/2} + 4K$
+— the same two pieces, swapped — and the *same four statements* are printed. This
+time labour wears the square root, so the correct statement is the mirror one,
+MPL decreasing and MPK constant. And in 2026-May (qid
+`managerial-economics-quiz-1-2026-may-q2`) the figure gives
+$q = 5L^{1/2}K^{1/2}$, a Cobb-Douglas, where *both* products diminish.
+</Worked>
+
+<Trap>
+**The fixed-ratio confusion, and it is deliberate.** "A firm can always trade
+three units of labour for one unit of capital and still keep output constant" is
+**linear**, yet the Leontief option is sitting right there in the list, and the
+very next question — "a firm finds that it requires exactly two full-time workers
+to operate each piece of machinery" — really is Leontief. Both stems contain a
+fixed ratio, which is the phrase students attach to Leontief. The discriminator
+is the verb, not the ratio: *can trade* means you may substitute, so the fixed
+number is an exchange rate and the isoquant is a straight line; *requires
+exactly* means you may not substitute at all.
+
+**The mirror statement.** For $q = 4K^{1/2}+4L$ the bait is "MPL is decreasing
+and MPK is constant" — chosen by anyone who lost track of which input wears the
+square root. It is not a nonsense option: it is the *correct answer to the other
+sitting's version of the same question*. Anything you remember as a fixed answer
+here will be wrong half the time.
+
+**The inverted inequality.** On the Cobb-Douglas question the planted distractor
+reads "Shows increasing returns to scale if $p+q<1$" — right vocabulary, flipped
+sign. "Never exhibits decreasing returns to scale" is the sweeping-quantifier
+bait, and "Has constant marginal product of capital" is true only in the special
+case $p=1$, which nobody told you.
+
+**Read the hedge.** On the figure version of the same idea, the correct statement
+is "May exhibit constant returns to scale" — correct *because* of the word "may",
+since $p$ and $q$ are unrestricted. The confident-sounding rival, "Shows
+increasing returns to scale if $p+q=1$", is simply the wrong word for that sum.
+</Trap>
+
+<Practice />

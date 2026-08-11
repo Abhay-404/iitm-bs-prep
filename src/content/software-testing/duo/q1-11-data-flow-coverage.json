@@ -1,0 +1,450 @@
+{
+  "id": "st-q1-data-flow-coverage",
+  "title": "One graph, three counts",
+  "sub": "all-defs · all-uses · unique du-paths · kill rule · subsumption",
+  "marks": "50 marks · all 5 sittings · the 2026 papers' closer",
+  "glyph": "🔀",
+  "appearances": 10,
+  "terms": ["All-Defs", "All-Uses", "all-du-paths", "du-path", "kill rule", "subsumption"],
+  "gloss": {
+    "def": ["DEF — a statement that WRITES a variable", "The left side of `=`: `x = 5` defines x — a new value is stored."],
+    "use": ["USE — a place that READS a variable", "`print(x)` or a branch test `x < y` reads x without changing it."],
+    "p-use": ["P-USE — predicate use: a read inside a branch condition", "It lives on the EDGES leaving the decision — one separate use per out-edge."],
+    "c-use": ["C-USE — computation use: a read inside an assignment or output", "`y = x` and `print(x)` are c-uses of x; a c-use sits on a node."],
+    "du-pair": ["DU-PAIR — a (def, use) pair the def can reach with no rewrite in between", "A write matched to a read it actually feeds."],
+    "def-clear": ["DEF-CLEAR PATH — no OTHER write to the variable strictly between def and use", "The value survives the whole trip."],
+    "kill rule": ["KILL — an interior redefinition wipes the old value", "An `x = z` in the middle of a path kills the earlier def of x — the pair is dead."],
+    "All-Defs": ["ALL-DEFS COVERAGE — every def must reach at least ONE use", "One test requirement per (live) def. Count the writes."],
+    "All-Uses": ["ALL-USES COVERAGE — every du-pair exercised at least once", "One test requirement per pair. Count the pairs."],
+    "all-du-paths": ["ALL-DU-PATHS COVERAGE — every simple def-clear route of every pair is toured", "One requirement per ROUTE — count the paths, keep prefixes."],
+    "du-path": ["DU-PATH — a simple, def-clear path from a def to a use", "One specific route the value travels; for a p-use it ends with both edge nodes."],
+    "test requirement": ["TEST REQUIREMENT (TR) — one thing your test set must touch", "Each criterion turns the graph into a to-do list; TRs are its items."],
+    "test path": ["TEST PATH — a path from the initial node to the final node", "What one test actually drives, start to finish."],
+    "simple path": ["SIMPLE PATH — no node repeats (the two ends may match)", "A route that never revisits anywhere in the middle."],
+    "prime path": ["PRIME PATH — a maximal simple path, not inside any longer one", "The longest simple runs; touring them all tours every simple path."],
+    "edge coverage": ["EDGE COVERAGE — every edge of the graph executed", "Same as branch coverage on a control flow graph."],
+    "subsumption": ["SUBSUMPTION — X subsumes Y if satisfying X always satisfies Y", "The stronger criterion's tests cover the weaker one for free."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Follow the cargo",
+      "text": "Earlier chapters walked the roads of a graph — nodes, edges, paths. Data flow testing follows the cargo: values. `x = a` WRITES x — a [[def]]. A place that READS x — `print(x)`, or a branch test like `x < y` — is a [[use]]. If a write is never checked at any read, a wrong value ships silently; that is the bug this family hunts.\n\nEvery 2026 paper closes with the same 15-mark ritual: one data-flow graph, three counts on it. All counting starts with spotting — every def, every use, including the ones hiding on branch edges and on the second line of a node."
+    },
+    {
+      "t": "taps",
+      "img": "/duo-assets/software-testing/Sw-Testing_p10_86f6bc7fe7.png",
+      "hint": "This graph ends the 2026-Jan paper. **Tap every line that WRITES x.**",
+      "items": [
+        { "txt": "node 1: x = a", "ok": true },
+        { "txt": "edge 2→3: x >= y", "ok": false },
+        { "txt": "node 4, line 1: y = x", "ok": false },
+        { "txt": "node 4, line 2: x = z", "ok": true },
+        { "txt": "node 6: print(x)", "ok": false }
+      ],
+      "expl": "Left of `=` writes: `x = a` and `x = z` — node 4 hides its [[def]] on the second line, the single most-missed write in this family. `y = x` reads x in order to write y. The edge label `x >= y` also only reads x — that is a [[p-use]], and it lives on the edge, not on a node."
+    },
+    {
+      "t": "chunks",
+      "img": "/duo-assets/software-testing/Sw-Testing_p10_86f6bc7fe7.png",
+      "hint": "Node 4 of the same graph runs two lines, top to bottom. **Tap the line that still READS the old x.**",
+      "pre": "node 4:",
+      "render": "code",
+      "multi": false,
+      "chunks": [
+        { "txt": "y = x", "ok": true },
+        { "txt": "x = z", "ok": false }
+      ],
+      "expl": "`y = x` runs first and reads the x that arrived — a [[use]] of x BEFORE the def below it. Only then does `x = z` write a brand-new x that flows onward to node 6. Right side reads, left side writes — line by line, top to bottom."
+    },
+    {
+      "t": "story",
+      "title": "Does the write survive the trip?",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0, "h": "n = 4" },
+          { "id": "2", "x": 4, "y": 0, "h": "n > 0 ?" },
+          { "id": "3", "x": 4, "y": 3 },
+          { "id": "4", "x": 2, "y": 2, "h": "n = 9" },
+          { "id": "5", "x": 0, "y": 3, "h": "print(n)" }
+        ],
+        "edges": ["1>2", "1>5", "2>3", "2>4", "3>5", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "text": "Now pair each write to the reads it feeds. A [[du-pair]] is (def of v, use of v) where some path connects them with **no other write to v strictly in between** — a [[def-clear]] path. One interior `n = ...` and the old value is gone: the [[kill rule]]. Missing a kill is the most common over-count in this family.\n\nMeet the practice graph: n is written at node 1, re-written at node 4, tested at node 2 (that test rides both out-edges), printed at node 5. Every question from here on starts the same way — does the write survive the trip?"
+    },
+    {
+      "t": "classify",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0, "h": "n = 4" },
+          { "id": "2", "x": 4, "y": 0, "h": "n > 0 ?" },
+          { "id": "3", "x": 4, "y": 3 },
+          { "id": "4", "x": 2, "y": 2, "h": "n = 9" },
+          { "id": "5", "x": 0, "y": 3, "h": "print(n)" }
+        ],
+        "edges": ["1>2", "1>5", "2>3", "2>4", "3>5", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "hint": "Each path runs def → print(n). **Killed = n re-written strictly BETWEEN the two ends.**",
+      "buckets": ["def-clear", "killed"],
+      "items": [
+        { "txt": "[1, 5]", "k": 0 },
+        { "txt": "[1, 2, 3, 5]", "k": 0 },
+        { "txt": "[1, 2, 4, 5]", "k": 1 },
+        { "txt": "[4, 5]", "k": 0 }
+      ],
+      "expl": "[1,2,4,5] dies: `n = 9` at node 4 overwrites node 1's def before print ever sees it. [4,5] is fine — node 4 is the STARTING def there, not an interior kill. This one check is worth 5 marks on every 2026 paper."
+    },
+    {
+      "t": "contrast",
+      "img": "/duo-assets/software-testing/Sw-Testing_p10_86f6bc7fe7.png",
+      "hint": "2026-Jan graph, variable x. **Tap the def-clear path.**",
+      "a": { "txt": "[1, 2, 3, 4] — def at 1 → the read `y = x` at 4", "ok": true },
+      "b": { "txt": "[1, 2, 3, 4, 5, 6] — def at 1 → print(x) at 6", "ok": false },
+      "expl": "Both cross node 4, but [1,2,3,4] ENDS there — `y = x` reads x before `x = z` kills it, so no kill sits strictly between the ends. In [1,2,3,4,5,6] the kill at node 4 is interior: node 1's def never reaches print. Rejecting that exact path is where the 2026-Jan closer hides its marks."
+    },
+    {
+      "t": "story",
+      "title": "Three counts, rising ambition",
+      "text": "Three criteria now read that graph, each turning it into a different to-do list of [[test requirement]]s.\n\n[[All-Defs]]: every def reaches SOME use — one TR per def. [[All-Uses]]: every [[du-pair]] is exercised — one TR per pair. [[all-du-paths]]: every [[du-path]] — every simple, def-clear route — is toured by some test path, one TR per ROUTE, keeping short routes even when they sit inside longer ones (the papers say 'do not consider [[subsumption]]').\n\nSame graph, three rising numbers — on the 2026-Jan graph they land 2, 5, 6, asked as three consecutive 5-mark questions. The discipline: count defs, then pairs, then routes — and never count uses when it asked for defs."
+    },
+    {
+      "t": "worked",
+      "h": "Count like the paper: All-Defs",
+      "intro": "Practice graph, variable n — [[All-Defs]] first. One [[test requirement]] per def that reaches some use.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0, "h": "n = 4" },
+          { "id": "2", "x": 4, "y": 0, "h": "n > 0 ?" },
+          { "id": "3", "x": 4, "y": 3 },
+          { "id": "4", "x": 2, "y": 2, "h": "n = 9" },
+          { "id": "5", "x": 0, "y": 3, "h": "print(n)" }
+        ],
+        "edges": ["1>2", "1>5", "2>3", "2>4", "3>5", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "steps": [
+        {
+          "prompt": "How many defs of n on this graph?",
+          "opts": ["1 — node 1 only", "2 — nodes 1 and 4"],
+          "ans": 1,
+          "reveal": "Every write is its own def: `n = 9` at node 4 is a second def of n, not an update of the first."
+        },
+        {
+          "prompt": "def at node 1 — does it reach a use, def-clear?",
+          "opts": ["yes — [1,5] reaches print(n) untouched", "no — node 4 blocks every route"],
+          "ans": 0,
+          "reveal": "One def-clear route to ONE use is enough for All-Defs; [1,5] never meets the kill at node 4."
+        },
+        {
+          "prompt": "So All-Defs test requirements =",
+          "opts": ["2", "3"],
+          "ans": 0,
+          "reveal": "One TR per live def: 2. The 3 would be the number of USES (two branch edges + print) — the wrong quantity."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "One graph: 3 defs of v, 8 uses, 12 du-pairs. **Tap the All-Defs TR count.**",
+      "a": { "txt": "3", "ok": true },
+      "b": { "txt": "8", "ok": false },
+      "expl": "[[All-Defs]] = one TR per def — 3, however many uses each def reaches. The 8 is the use count and 12 the pair count: picking those is exactly how this family loses its 5 marks."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q208"],
+      "q": "How many [[test requirement]]s are there for [[All-Defs]] coverage for variable **x**?",
+      "opts": ["1", "2", "3", "4"],
+      "ans": 1,
+      "hints": ["Count the WRITES to x — reads are irrelevant here."],
+      "expl": "x is written at node 1 (`x = a`) and node 3 (`x = y`) — two defs, each reaching a use ([1,2] hits the edge test `x < y`; [3,5] reaches print(x)) → **2**. The 3 and 4 come from counting uses or du-pairs — that is All-Uses' quantity, not All-Defs.",
+      "why": {
+        "q": "Quick why — it's 2 because:",
+        "opts": ["one TR per def; each def just needs to reach some use", "one TR per use; x has two uses"],
+        "ans": 0,
+        "txt": "count the writes — All-Defs never counts reads."
+      }
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q19"],
+      "q": "How many [[test requirement]]s are there for [[All-Defs]] coverage for variable **x**?",
+      "opts": ["1", "2", "3", "4"],
+      "ans": 1,
+      "hints": ["Node 4 has two lines — read both."],
+      "expl": "Node 4's second line `x = z` is the def everyone misses: defs of x are node 1 and node 4, both reaching uses → **2**. Answer 1 forgot node 4; 3 and 4 count the uses ((2,3), (2,5), node 4, node 6) — the wrong quantity. Same recipe as the Sep paper, new graph."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q19"],
+      "q": "How many [[test requirement]]s are there for [[All-Defs]] coverage for variable **x**?",
+      "opts": ["4", "2", "3", "1"],
+      "ans": 1,
+      "hints": ["Only writes to x count — not writes to y or z."],
+      "expl": "Defs of x: node 1 (`x = a`) and node 4 (`x = z`), both live → **2**. The 3 trap counts all three assignments at node 1 — but only `x = a` writes x; the 4 is the number of uses. Third paper, same rule: All-Defs = number of defs."
+    },
+    {
+      "t": "worked",
+      "h": "Count like the paper: All-Uses",
+      "intro": "Same graph, variable n — now [[All-Uses]]. Enumerate the [[du-pair]]s def by def.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0, "h": "n = 4" },
+          { "id": "2", "x": 4, "y": 0, "h": "n > 0 ?" },
+          { "id": "3", "x": 4, "y": 3 },
+          { "id": "4", "x": 2, "y": 2, "h": "n = 9" },
+          { "id": "5", "x": 0, "y": 3, "h": "print(n)" }
+        ],
+        "edges": ["1>2", "1>5", "2>3", "2>4", "3>5", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "steps": [
+        {
+          "prompt": "The branch test n > 0 at node 2 counts as —",
+          "opts": ["one use, at node 2", "two uses — one per out-edge"],
+          "ans": 1,
+          "reveal": "A [[p-use]] rides the EDGES: (2,3) and (2,4) are separate uses. Folding them into one 'node 2 use' is the planted wrong answer across these papers."
+        },
+        {
+          "prompt": "du-pairs from the def at node 1:",
+          "opts": ["3 — edge (2,3), edge (2,4), print at 5", "4 — those three plus node 4"],
+          "ans": 0,
+          "reveal": "Node 4 only WRITES n — no use there, so no pair lands on it. All three uses are reachable def-clear ([1,5] dodges the kill)."
+        },
+        {
+          "prompt": "du-pairs from the def at node 4, and the total:",
+          "opts": ["+1 → 4 total", "+2 → 5 total"],
+          "ans": 0,
+          "reveal": "From node 4 the only reachable use is print at 5, via [4,5]. All-Uses = 4 — one TR per pair, no matter how many routes a pair has."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "img": "/duo-assets/software-testing/Sw-Testing_p10_86f6bc7fe7.png",
+      "hint": "2026-Jan graph, def of x at node 1. **Tap every use that def reaches def-clear.**",
+      "items": [
+        { "txt": "edge (2,3): x >= y", "ok": true },
+        { "txt": "edge (2,5): x < y", "ok": true },
+        { "txt": "node 4: y = x", "ok": true },
+        { "txt": "node 6: print(x)", "ok": true },
+        { "txt": "node 4: x = z", "ok": false }
+      ],
+      "expl": "Four uses, all reachable from node 1 def-clear — [1,2,3], [1,2,5], [1,2,3,4] and [1,6] — so def@1 alone makes 4 [[du-pair]]s; `x = z` is a write, not a read. The two edges are two SEPARATE p-uses — merging them into 'node 2' is how the paper sells the under-count. The def at node 4 will add its own pair next."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q20"],
+      "q": "How many [[test requirement]]s are there for [[All-Uses]] coverage for variable **x**?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 2,
+      "hints": ["Enumerate def by def.", "The branch test counts once per out-edge."],
+      "expl": "From def@1: p-uses on (2,3) and (2,5), the read `y = x` at node 4, print at node 6 — 4 pairs; from def@4 (`x = z`): print at 6 via [4,5,6] — 1 more → **5**. The tempting 4 merges the two edge p-uses into one node use; 6 over-counts by pairing def@4 with its own node or counting both routes to node 6. Pairs, not paths."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q20"],
+      "q": "How many [[test requirement]]s are there for [[All-Uses]] coverage for variable **y**?",
+      "opts": ["4", "6", "5", "7"],
+      "ans": 2,
+      "hints": ["y is written only once — every read of y pairs with it."],
+      "expl": "y is written only at node 1, so no path can ever kill it — every reachable use pairs with that one def. Five reads of y: p-uses on (2,3), (2,6), (3,5), (3,4), plus print at node 6 → **5** TRs. Exam-intel: for x this same graph gives 6 — the key (5) pins the variable as y, so read the stem's variable carefully."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 5 marks"],
+      "qids": ["software-testing-quiz-1-2025-sep-q201"],
+      "q": "A data flow graph has **k** distinct [[du-pair]]s for a variable z. Which of the following is correct regarding the [[test requirement]]s for [[All-Uses]] coverage for variable z on this graph?",
+      "opts": [
+        "There are exactly k test requirements for All-Uses Coverage.",
+        "There are at least k test requirements for All-Uses Coverage.",
+        "There are k-1 test requirements for All-Uses Coverage.",
+        "There are at most k test requirements for All-Uses Coverage."
+      ],
+      "ans": 3,
+      "hints": ["All-Uses issues one TR per du-pair — then ask what infeasibility can do."],
+      "expl": "All-Uses issues one TR per du-pair, so the count tracks k — and pairs whose paths turn out infeasible can only REMOVE requirements, giving the recorded key: **at most k**. Heads-up: this key is disputed — the bank's own derivation argued 'at least k' (a p-use can expand into one TR per out-edge). Own the one-TR-per-pair rule, and quote the recorded key on this exact wording."
+    },
+    {
+      "t": "worked",
+      "h": "Count like the paper: du-paths",
+      "intro": "Same graph, last criterion: [[all-du-paths]]. List every simple, def-clear route per pair — and keep prefixes.",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0, "h": "n = 4" },
+          { "id": "2", "x": 4, "y": 0, "h": "n > 0 ?" },
+          { "id": "3", "x": 4, "y": 3 },
+          { "id": "4", "x": 2, "y": 2, "h": "n = 9" },
+          { "id": "5", "x": 0, "y": 3, "h": "print(n)" }
+        ],
+        "edges": ["1>2", "1>5", "2>3", "2>4", "3>5", "4>5"],
+        "start": "1",
+        "goal": "5"
+      },
+      "steps": [
+        {
+          "prompt": "Routes for the pair (def@1 → print@5):",
+          "opts": ["[1,5] and [1,2,3,5]", "[1,5], [1,2,3,5] and [1,2,4,5]"],
+          "ans": 0,
+          "reveal": "[1,2,4,5] is killed — `n = 9` sits between def and print. All-Uses took ONE surviving route for this pair; all-du-paths takes BOTH."
+        },
+        {
+          "prompt": "[1,2,3] ends at the p-use on (2,3) but sits inside [1,2,3,5]. Keep it?",
+          "opts": ["keep — no subsumption", "drop — the longer path covers it"],
+          "ans": 0,
+          "reveal": "'Do not consider subsumption' means every du-path stays, prefix or not. Dropping prefixes is the classic under-count."
+        },
+        {
+          "prompt": "Unique du-paths for n, total:",
+          "opts": ["5", "6"],
+          "ans": 0,
+          "reveal": "[1,2,3], [1,2,4], [1,5], [1,2,3,5], [4,5] → 5; the killed [1,2,4,5] stays out. Ladder check: All-Defs 2 < All-Uses 4 < du-paths 5."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "img": "/duo-assets/software-testing/Sw-Testing_p9_38c923c0e5.jpeg",
+      "hint": "2026-May graph, variable y: [1,2,6] ends at the p-use on edge (2,6) AND at print at node 6. **How many du-paths is it?**",
+      "a": { "txt": "one", "ok": true },
+      "b": { "txt": "two", "ok": false },
+      "expl": "A [[du-path]] is a PATH — [1,2,6] is one object even though it cashes two different uses (the p-use on (2,6) and the print at 6). Enumerate per use, then strike duplicate paths before counting. For a p-use, the route ends with both edge nodes — 2 then 6."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-jan-q21"],
+      "q": "How many unique [[du-path]]s are there for variable **x**? Note: do not consider [[subsumption]] for the du-paths.",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 3,
+      "hints": ["List routes per pair, keep prefixes.", "Test every path through node 4 against the kill."],
+      "expl": "From def@1: [1,2,3], [1,2,5], [1,2,3,4], [1,6], [1,2,5,6]; from def@4: [4,5,6] → **6**. [1,2,3,4,5,6] is rejected — `x = z` at node 4 kills node 1's def before print. The 4 trap applies subsumption and drops the prefixes [1,2,3] and [1,2,5]; the 5 merges the two p-use edges into one."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May · 5 marks"],
+      "qids": ["software-testing-quiz-1-2026-may-q21"],
+      "q": "How many unique [[du-path]]s are there for variable **y**? Note: do not consider [[subsumption]] for the du-paths.",
+      "opts": ["7", "6", "9", "8"],
+      "ans": 0,
+      "hints": ["Only one def of y exists — nothing can kill it.", "List per use, then remove duplicate paths."],
+      "expl": "One def of y (node 1), so every simple route to a use counts: [1,2,3], [1,2,6], [1,2,3,4], [1,2,3,5], [1,6], [1,2,3,5,6], [1,2,3,4,5,6] → **7**. The 8 trap lists [1,2,6] twice — once for the p-use on (2,6), once for print at 6 — but it is ONE path. The 6 is the x-count: the key pins the variable as y."
+    },
+    {
+      "t": "taps",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0, "h": "x=a; y=b; z=c" },
+          { "id": "2", "x": 2, "y": 0, "h": "y = z" },
+          { "id": "3", "x": 2, "y": 2, "h": "z = x" },
+          { "id": "4", "x": 0, "y": 3, "h": "print(z)" }
+        ],
+        "edges": ["1>2", "1>3", "1>4", "2>3", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "hint": "This graph ends the 2025-Jan paper — variable z. **Tap every du-path for z** (def → use, simple, def-clear).",
+      "items": [
+        { "txt": "[1, 2]", "ok": true },
+        { "txt": "[1, 4]", "ok": true },
+        { "txt": "[3, 4]", "ok": true },
+        { "txt": "[1, 3, 4]", "ok": false },
+        { "txt": "[1, 2, 3, 4]", "ok": false }
+      ],
+      "expl": "z's du-paths are [1,2], [1,4] and [3,4] — node 3's `z = x` kills anything passing THROUGH it, so [1,3,4] and [1,2,3,4] fail for the def at node 1. [1,4] survives because the edge 1→4 skips node 3 entirely. Hold onto this three-path set — the exam grades a test set against it next."
+    },
+    {
+      "t": "contrast",
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0, "h": "x=a; y=b; z=c" },
+          { "id": "2", "x": 2, "y": 0, "h": "y = z" },
+          { "id": "3", "x": 2, "y": 2, "h": "z = x" },
+          { "id": "4", "x": 0, "y": 3, "h": "print(z)" }
+        ],
+        "edges": ["1>2", "1>3", "1>4", "2>3", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "hint": "Your only test path is [1,2,3,4]. **Tap the du-path it fails to tour.**",
+      "a": { "txt": "[1, 2]", "ok": false },
+      "b": { "txt": "[1, 4]", "ok": true },
+      "expl": "Touring means appearing as a CONSECUTIVE run inside the test path: [1,2] sits right at its start, but [1,4] needs the edge 1→4, which [1,2,3,4] never drives. A set can exercise both defs and both uses and still fail — [[all-du-paths]] demands each specific route."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 6 marks"],
+      "qids": ["software-testing-quiz-1-2025-jan-q38"],
+      "graph": {
+        "nodes": [
+          { "id": "1", "x": 0, "y": 0, "h": "x=a; y=b; z=c" },
+          { "id": "2", "x": 2, "y": 0, "h": "y = z" },
+          { "id": "3", "x": 2, "y": 2, "h": "z = x" },
+          { "id": "4", "x": 0, "y": 3, "h": "print(z)" }
+        ],
+        "edges": ["1>2", "1>3", "1>4", "2>3", "3>4"],
+        "start": "1",
+        "goal": "4"
+      },
+      "q": "Which of the following sets of [[test path]]s satisfies the [[all-du-paths]] coverage criteria for variable **z**? (Test paths run from node 1 to node 4; the branch conditions on node 1's out-edges involve only x and y.)",
+      "opts": [
+        "{[1, 3, 4]}",
+        "{[2, 2, 3, 4]}",
+        "{[1, 3, 4], [1, 2, 3, 4]}",
+        "{[1, 4], [1, 3, 4], [1, 2, 3, 4]}"
+      ],
+      "ans": 3,
+      "hints": ["First list z's du-paths, then check each appears inside some test path."],
+      "expl": "z's du-paths are [1,2], [1,4], [3,4]; the winning set tours all three — [1,2] inside [1,2,3,4], [3,4] inside [1,3,4], and [1,4] as its own test path. {[1,3,4], [1,2,3,4]} is the trap: both defs and both uses run, yet the edge 1→4 is never driven, so du-path [1,4] stays untoured. {[2,2,3,4]} is not even a test path — it starts off the initial node and no edge 2→2 exists."
+    },
+    {
+      "t": "story",
+      "title": "The map of strength",
+      "text": "Last, the map. [[subsumption]] orders criteria: X subsumes Y when every test set satisfying X automatically satisfies Y.\n\nTwo facts pin data flow to that map. Upward: every [[du-path]] is a [[simple path]], and every simple path sits inside some [[prime path]] — so prime path coverage subsumes all-du-paths. Downward: a branch's [[p-use]] sits on EACH out-edge of the decision, so exercising all uses forces every branch — All-Uses subsumes [[edge coverage]].\n\nThe chain, strongest first: prime paths, all-du-paths, All-Uses, All-Defs — with edge coverage hanging below All-Uses. One 4-mark question per year lives entirely on this picture."
+    },
+    {
+      "t": "order",
+      "hint": "**Strongest first** — each level's tests automatically satisfy the one below.",
+      "items": [
+        "prime path coverage",
+        "all-du-paths coverage",
+        "All-Uses coverage",
+        "edge coverage"
+      ],
+      "expl": "Prime paths tour every simple path, du-paths included; touring every du-path exercises every [[du-pair]]; p-uses on each out-edge force every branch. Downhill all the way — this chain is the whole answer to the subsumption questions."
+    },
+    {
+      "t": "contrast",
+      "hint": "**Tap the true statement.**",
+      "a": { "txt": "all-du-paths coverage subsumes edge coverage", "ok": true },
+      "b": { "txt": "edge coverage subsumes all-du-paths coverage", "ok": false },
+      "expl": "Strength flows downward: all-du-paths covers all uses, and [[All-Uses]] forces both out-edges of every decision, so every edge runs. Walking every edge, by contrast, pairs no def with any use. Papers sell the false direction as 'does not subsume edge coverage'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-testing-quiz-1-2025-may-q23"],
+      "q": "Consider the statements and choose the appropriate option.\ni) Each du-path is a simple path, so prime path coverage subsumes all-du-paths coverage.\nii) All-du-paths coverage does not subsume edge coverage.",
+      "opts": [
+        "Statement i) is correct and Statement ii) is incorrect.",
+        "Statement ii) is correct and Statement i) is incorrect.",
+        "Both statements are incorrect.",
+        "Both statements are correct."
+      ],
+      "ans": 0,
+      "hints": ["The chain runs downward: prime paths → du-paths → all-uses → edges."],
+      "expl": "i) is the textbook argument: every [[du-path]] is simple, and [[prime path]] coverage tours every simple path, so it subsumes all-du-paths. ii) is backwards: all-du-paths ⊇ All-Uses ⊇ [[edge coverage]] — the p-use on each out-edge drags every branch in, so it DOES subsume edge coverage. So i) correct, ii) incorrect."
+    }
+  ]
+}

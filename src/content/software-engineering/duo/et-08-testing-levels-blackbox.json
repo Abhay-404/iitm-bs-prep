@@ -1,0 +1,414 @@
+{
+  "id": "se-et-testing-levels-blackbox",
+  "title": "Who tests what, and how many classes",
+  "sub": "testing levels · integration order · black-box · class counting",
+  "marks": "≈10 marks/sitting · asked in all 5 papers",
+  "glyph": "🧪",
+  "appearances": 13,
+  "terms": ["system testing", "alpha testing", "acceptance testing", "smoke testing", "big-bang integration", "top-down integration", "stub", "black-box testing", "equivalence class"],
+  "gloss": {
+    "unit testing": ["UNIT TESTING — one module/function tested in isolation", "The smallest scope: one piece, alone, usually by its own developer."],
+    "integration testing": ["INTEGRATION TESTING — testing the interfaces between modules", "Do the joined pieces pass data to each other correctly?"],
+    "system testing": ["SYSTEM TESTING — the fully integrated product tested against requirements", "Everything assembled, tested end to end as one system."],
+    "alpha testing": ["ALPHA TESTING — in-house test team, developer's site, full product", "Your own testers exercise the finished build before any outsider sees it."],
+    "beta testing": ["BETA TESTING — real external users, their own environment, pre-release", "Outsiders use a pre-release copy in the wild and report back."],
+    "acceptance testing": ["ACCEPTANCE TESTING — the customer's approve-or-reject check", "The client tries the delivery and decides whether to sign off and pay."],
+    "smoke testing": ["SMOKE TESTING — a small, shallow suite gating deeper testing", "Quick, wide check of core functions on a new build: worth testing further?"],
+    "big-bang integration": ["BIG-BANG INTEGRATION — join every module at once, then test", "No order, no scaffolding — and no clue which module broke."],
+    "top-down integration": ["TOP-DOWN INTEGRATION — start at the main module, stub the missing children", "Main logic tested early; stubs stand in for unwritten lower modules."],
+    "bottom-up integration": ["BOTTOM-UP INTEGRATION — start at the leaves, drive them with dummy callers", "Low-level modules proven first; drivers stand in for missing parents."],
+    "stub": ["STUB — a dummy stand-in for a missing LOWER module", "A fake child: when called from above, it returns a canned answer."],
+    "driver": ["DRIVER — a dummy caller for a module whose parent isn't written", "A fake parent: it calls the real lower module to exercise it."],
+    "black-box testing": ["BLACK-BOX TESTING — tests designed from the specification: inputs vs outputs only", "The box stays shut: no source code, no structure — only what goes in and what should come out."],
+    "white-box testing": ["WHITE-BOX TESTING — tests designed from the code's structure", "Open the box: read the code, cover its branches and paths."],
+    "equivalence partitioning": ["EQUIVALENCE PARTITIONING — splitting the input domain into equivalence classes", "One class per distinct specified behaviour; test one representative from each."],
+    "equivalence class": ["EQUIVALENCE CLASS — a group of inputs the program treats identically", "Test one member and you have tested them all — same path, same output."]
+  },
+  "scenarios": {
+    "MOVIE": "`def rate_movie(stars):`\n`    if not isinstance(stars, int):`\n`        return \"error\"`\n`    if stars < 1 or stars > 5:`\n`        return \"error\"`\n`    elif stars >= 4:`\n`        return \"hit\"`\n`    else:`\n`        return \"flop\"`",
+    "FINE": "`def speed_fine(kmph):`\n`    if not isinstance(kmph, int):`\n`        return \"bad input\"`\n`    if kmph < 0:`\n`        return \"bad input\"`\n`    elif kmph <= 60:`\n`        return \"no fine\"`\n`    else:`\n`        return \"fine\"`",
+    "CHECK": "`def check(n):`\n`    if n % 2 == 0:`\n`        return \"Even\"`\n`    else:`\n`        return \"Odd\"`"
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Two clues: scope and tester",
+      "text": "Exam week for the code too: testing has levels, and every scenario question hides the same two clues — how MUCH of the product is under test (scope), and WHO is testing it.\n\nScope climbs a ladder: [[unit testing]] checks one module alone; [[integration testing]] checks the wiring between modules; [[system testing]] puts the fully assembled product on the bench against its requirements.\n\nAround the finished system live the flavours the papers adore: [[alpha testing]] — your own test team, in-house; [[beta testing]] — real users, outside; [[acceptance testing]] — the customer deciding whether to sign off; [[smoke testing]] — a fast, shallow check that a new build is even worth testing. Read scope, read tester, name the level."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two test sessions on the same app. **Tap the integration-scope one.**",
+      "a": { "txt": "🔧 computeBill() is fed sample carts and its return value checked, nothing else running", "ok": false },
+      "b": { "txt": "🔌 testers watch the cart module hand its total to the payment module", "ok": true },
+      "expl": "Scope is the sorter: one function alone is [[unit testing]]; the handoff BETWEEN modules is [[integration testing]]. Neither has seen the whole assembled product yet — that scope belongs to [[system testing]]."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort by scope. One question every time: **how much of the product is under test?**",
+      "buckets": ["unit", "integration", "system"],
+      "items": [
+        { "txt": "🧮 loginCheck() is called alone with a list of fake passwords", "k": 0 },
+        { "txt": "🚚 the order module hands the address to the delivery module — testers watch the handoff", "k": 1 },
+        { "txt": "📱 the assembled app, login to delivery, is run against the full requirement list", "k": 2 },
+        { "txt": "🔍 one developer checks only the functions she wrote this week", "k": 0 },
+        { "txt": "🧩 two freshly joined modules exchange data for the first time", "k": 1 },
+        { "txt": "🌐 every module joined; testers walk complete end-to-end user journeys", "k": 2 }
+      ],
+      "expl": "Scope alone decides: one module → unit, module-to-module wiring → integration, the whole assembled product → system. 'One developer's own code' is the plant — personal scope is still unit-level, and it returns as a wrong option on a real paper."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q8"],
+      "q": "Which of the following best describes system testing?",
+      "opts": [
+        "Testing individual modules",
+        "Testing interfaces between modules",
+        "Testing code written by one developer",
+        "Testing the fully integrated software system"
+      ],
+      "ans": 3,
+      "expl": "System testing's definition is pure scope: the WHOLE assembled product against its requirements. 'Individual modules' is unit testing, 'interfaces between modules' is integration testing, and 'code written by one developer' is the unit-scope plant you just sorted."
+    },
+    {
+      "t": "contrast",
+      "hint": "The full product is built. **Tap the alpha-testing session.**",
+      "a": { "txt": "🏢 the company's own test team exercises the build at the developer's site", "ok": true },
+      "b": { "txt": "🌍 volunteers across the country try a pre-release copy on their own phones", "ok": false },
+      "expl": "'Test team WITHIN the organization' means [[alpha testing]] — one phrase that kills beta and acceptance at once. Outsiders in their own environment is [[beta testing]]."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort the sessions. Two questions: **who is testing, and why?**",
+      "buckets": ["alpha", "acceptance", "smoke"],
+      "items": [
+        { "txt": "🏢 in-house QA runs the assembled product at the developer's office", "k": 0 },
+        { "txt": "🤝 the client works through the contract checklist to decide approve-or-reject", "k": 1 },
+        { "txt": "🚦 a 10-minute wide pass on the fresh build: login opens, pages load, checkout starts", "k": 2 },
+        { "txt": "✍️ the customer signs off the delivery before payment is released", "k": 1 },
+        { "txt": "🔥 if it fails, the build is thrown back before deeper testing begins", "k": 2 },
+        { "txt": "🧪 the organisation's own testers hunt bugs before any outsider sees the product", "k": 0 }
+      ],
+      "expl": "Ask WHO and WHY: the inside team → alpha; the customer's approval → acceptance; a shallow, wide build-gate → smoke. Depth is the smoke giveaway — a handful of basic checks, never the full suite."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q2"],
+      "q": "In which of the following types of testing is the fully integrated system tested by the test team **within the organization**?",
+      "opts": [
+        "Integration testing",
+        "Acceptance testing",
+        "Alpha testing",
+        "Beta testing"
+      ],
+      "ans": 2,
+      "expl": "'Fully integrated system' rules out integration testing; 'test team within the organization' kills beta (outside users) and acceptance (the customer) in one phrase. Only alpha satisfies both clues at once."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q3"],
+      "q": "Which type of testing is carried out by the customer to decide whether to approve the product?",
+      "opts": [
+        "Alpha testing",
+        "Acceptance testing",
+        "Smoke testing",
+        "System testing"
+      ],
+      "ans": 1,
+      "expl": "The deciding authority is the CUSTOMER and the outcome is approval — that is acceptance testing by definition. Alpha is the in-house team, smoke is a build gate for testers, and system testing is the vendor's own verification before the customer ever decides."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q45"],
+      "q": "A test engineer runs a **small set of basic test cases** to verify that the **core functionalities** of a newly deployed application are working **before conducting further testing**. What type of testing is this?",
+      "opts": [
+        "Performance Testing",
+        "Beta Testing",
+        "Smoke Testing",
+        "Acceptance Testing"
+      ],
+      "ans": 2,
+      "expl": "Three markers: a SMALL basic suite, CORE functionalities, run BEFORE further testing — a shallow wide gate, so smoke. Acceptance is the plant: that gate sits at the END, with the customer. Beta needs outside users; performance testing measures speed under load, not basic function."
+    },
+    {
+      "t": "story",
+      "title": "In what order do you glue?",
+      "text": "Before the full system exists, modules finish on different days — so the ORDER of gluing them is a strategy choice.\n\n[[big-bang integration]] waits for everything and joins it in one shot. Cheap — no scaffolding — but when the assembled pile fails, the fault could sit in any module or any interface.\n\nIncremental orders add one piece at a time, so a new failure points at the newcomer. Testing a half-built tree needs stand-ins: [[top-down integration]] starts at Main and fakes the missing children with [[stub]]s, so the main logic runs early; [[bottom-up integration]] proves the leaves first, with fake callers called [[driver]]s. The tree above is this act's board.",
+      "graph": {
+        "nodes": [
+          { "id": "Main", "x": 2, "y": 0 },
+          { "id": "Cart", "x": 1, "y": 1 },
+          { "id": "Pay", "x": 3, "y": 1 },
+          { "id": "Tax", "x": 0, "y": 2 },
+          { "id": "DB", "x": 2, "y": 2 }
+        ],
+        "edges": ["Main>Cart", "Main>Pay", "Cart>Tax", "Cart>DB"],
+        "start": "Main"
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "Top-down round one: **Main and Cart are real; the rest are unwritten.** Tap every stand-in the team must write.",
+      "graph": {
+        "nodes": [
+          { "id": "Main", "x": 2, "y": 0 },
+          { "id": "Cart", "x": 1, "y": 1 },
+          { "id": "Pay", "x": 3, "y": 1 },
+          { "id": "Tax", "x": 0, "y": 2 },
+          { "id": "DB", "x": 2, "y": 2 }
+        ],
+        "edges": ["Main>Cart", "Main>Pay", "Cart>Tax", "Cart>DB"],
+        "start": "Main"
+      },
+      "items": [
+        { "txt": "💳 a fake Pay that answers 'payment ok' when Main calls it", "ok": true },
+        { "txt": "🧾 a fake Tax that returns a canned ₹0 when Cart calls it", "ok": true },
+        { "txt": "🗄️ a fake DB that pretends to save the order", "ok": true },
+        { "txt": "🎮 a fake caller that invokes Cart from above", "ok": false },
+        { "txt": "🧠 a stand-in for Main itself", "ok": false }
+      ],
+      "expl": "Stubs impersonate missing CALLEES — fake Pay, Tax and DB answer with canned values so Main and Cart can run today. A fake CALLER is a [[driver]], bottom-up's tool; and Main is real, so nothing stands in for it."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort the integration stories. **Which gluing order is at work?**",
+      "buckets": ["big-bang", "top-down", "bottom-up"],
+      "items": [
+        { "txt": "🎆 all modules joined in one shot, then tested as a whole", "k": 0 },
+        { "txt": "🪜 Main goes first; unwritten children are replaced by canned stand-ins", "k": 1 },
+        { "txt": "🧱 leaf utilities proven first, invoked by dummy callers", "k": 2 },
+        { "txt": "🕵️ a failure appears and it could live in any module or any interface", "k": 0 },
+        { "txt": "🧠 the control logic runs before any low-level module exists", "k": 1 },
+        { "txt": "⬆️ the main logic is the LAST thing to be validated", "k": 2 }
+      ],
+      "expl": "Big-bang's one genuine advantage: no stubs, no drivers — everything real is already present. Charging scaffolding costs to big-bang is the papers' planted option. Its true bill is fault localisation — a failure could be anywhere."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q44"],
+      "q": "Which of the following is a problem with the Big Bang approach of integration technique?",
+      "opts": [
+        "Requires drivers and stubs",
+        "Difficult to localize errors",
+        "Can only be used for large systems",
+        "Requires bottom-up testing first"
+      ],
+      "ans": 1,
+      "expl": "Everything is wired at once, so a failure could live in any module or interface — errors are hard to localize. 'Requires drivers and stubs' is the trap you just sorted: that is the incremental strategies' bill; big-bang's one advantage is needing neither. And big-bang is tolerable only for SMALL systems — the 'large systems' claim is reversed."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q9"],
+      "q": "A banking application has **five** modules. Each module has already passed unit testing. The team integrates all five modules **at once** and then starts testing the full system. When a failure occurs, it is very difficult to find which module caused it. Which integration testing approach was used?",
+      "opts": ["Top-down", "Bottom-up", "Big-bang", "Mixed"],
+      "ans": 2,
+      "expl": "'Integrated all five at once' plus 'cannot find which module' is big-bang's signature symptom. The incremental orders — top-down, bottom-up, mixed — add one module at a time, so a new failure points at the newcomer; good localisation contradicts the scenario."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q4"],
+      "q": "Which testing approach allows early testing of the main logic, even if the low-level modules are not yet implemented?",
+      "opts": ["Bottom-up", "Top-down", "Big bang", "Mixed"],
+      "ans": 1,
+      "expl": "Missing LOW-level modules means stand-in children — [[stub]]s — which is exactly top-down. Bottom-up needs the leaves to exist first; big-bang tests nothing until everything exists; mixed still waits on the lower half. Hook: stubs point down, drivers point up."
+    },
+    {
+      "t": "story",
+      "title": "Never open the box",
+      "text": "Levels say WHO tests; now, how are the test cases DESIGNED? The papers' favourite answer: [[black-box testing]] — the box stays shut. Only the specification is read; you choose inputs and compare outputs against what the spec promises. Reading source code or analysing the program's structure is the other family, [[white-box testing]].\n\nBut possible inputs are infinite. The escape is [[equivalence partitioning]]: cut the input domain into [[equivalence class]]es — groups the program treats identically — and test ONE representative from each.\n\nThe mark-earning rule: one class per behaviour the spec STATES. Three stated outcomes → three classes. The spec is silent on empty or invalid input? Then no such class exists. Invent nothing."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two testers, same program. **Tap the black-box one.**",
+      "a": { "txt": "📦 writes tests from the requirements sheet before the code even exists", "ok": true },
+      "b": { "txt": "🔬 draws the code's flow graph and picks paths to cover every branch", "ok": false },
+      "expl": "Black-box tests come from the specification alone — they can be written before the code exists, by a team that never sees it. Drawing flow graphs and covering branches is [[white-box testing]]."
+    },
+    {
+      "t": "taps",
+      "hint": "Designing black-box test cases. **Tap everything the tester may touch.**",
+      "items": [
+        { "txt": "📋 the requirement specification", "ok": true },
+        { "txt": "⌨️ input values and the outputs they should produce", "ok": true },
+        { "txt": "🧬 the source code", "ok": false },
+        { "txt": "🗺️ the program's structure, analysed with heuristics", "ok": false },
+        { "txt": "📮 the customer-visible list of promised behaviours", "ok": true }
+      ],
+      "expl": "Inputs, outputs and specified behaviour — that is the whole black-box toolkit. Source-code access and structure analysis are the [[white-box testing]] halves."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q25"],
+      "q": "Which of the following is/are true about designing test cases for black-box testing?",
+      "opts": [
+        "Test cases are designed to examine only the input and output values.",
+        "Designing test cases necessitates access to the source code.",
+        "No knowledge of the underlying design or code required",
+        "The structure of the program needs to be analyzed using some heuristics."
+      ],
+      "ans": [0, 2],
+      "expl": "Input/output only, and no knowledge of design or code — the two true halves of black-box's definition. Needing source code and analysing structure are white-box statements. **Partial marking**: a missed correct or an extra wrong both cost — tick exactly these two."
+    },
+    {
+      "t": "worked",
+      "h": "Counting classes from a spec",
+      "intro": "Fresh spec — a metro counter charges by age: **below 5** free · **5 to 60** full fare · **above 60** half fare.",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "The spec names how many distinct behaviours?",
+          "opts": ["3 — free, full, half", "4 — don't forget invalid ages"],
+          "ans": 0,
+          "reveal": "One [[equivalence class]] per STATED behaviour. This spec states three; it never mentions invalid input, so no fourth class exists."
+        },
+        {
+          "prompt": "'below 5' as an inequality —",
+          "opts": ["age < 5", "age ≤ 5"],
+          "ans": 0,
+          "reveal": "'Below' excludes the endpoint: a 5-year-old pays full fare. The boundary words — below, to, above — fix every ≤ vs < choice."
+        },
+        {
+          "prompt": "So the partition is —",
+          "opts": ["age < 5 · 5 ≤ age ≤ 60 · age > 60", "age < 5 · 5 < age < 60 · age > 60"],
+          "ans": 0,
+          "reveal": "Every age lands in exactly ONE class (disjoint) and no age is left out (exhaustive). The other version strands 5 and 60 with no class at all."
+        }
+      ]
+    },
+    {
+      "t": "contrast",
+      "hint": "Spec: below 2 km free · 2 to 8 km ₹30 · above 8 km ₹60. **Tap the correct partition.**",
+      "a": { "txt": "(d < 2) · (2 ≤ d ≤ 8) · (d > 8)", "ok": true },
+      "b": { "txt": "(0 to 2) · (2 to 8) · (8 to ∞)", "ok": false },
+      "expl": "Bare endpoints double-book the distance 2 — it sits in two classes at once, breaking disjointness — and they hide the spec's below/to/above decisions. Explicit inequalities give every distance exactly one home: disjoint, exhaustive, boundary-faithful."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 3 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q3"],
+      "q": "A function takes **two strings** and compares their lengths. Equal lengths → it returns **0**. First string longer → a **positive** integer. First string shorter → a **negative** integer. Identify the number of equivalence classes for black-box testing of this program.",
+      "opts": ["2", "3", "4", "5"],
+      "ans": 1,
+      "expl": "The spec states exactly three behaviours — equal, first longer, first shorter — so **3** classes. The answer 2 lumps longer and shorter together though they return different signs. 4 and 5 invent empty-string or invalid-input classes the spec never mentions — an empty string is just length 0, already inside a class."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q43"],
+      "q": "A function `temperatureCategory(int temp)` categorizes the given temperature: **Cold** — below **15°C** · **Moderate** — **15°C to 30°C** · **Hot** — above **30°C**. Using equivalence class partitioning, which of the following represents the correct equivalence classes?",
+      "opts": [
+        "(−∞ to 15), (15 to 30), (30 to ∞)",
+        "(temp < 15), (15 ≤ temp ≤ 30), (temp > 30)",
+        "(−∞ to 14), (15 to 29), (30 to ∞)",
+        "(Cold values only), (Hot values only)"
+      ],
+      "ans": 1,
+      "hints": ["Where do 15 and 30 themselves live?", "Only one option gives them exactly one home each."],
+      "expl": "Only the explicit inequalities give 15 and 30 exactly one home each — both land in Moderate. Bare endpoints double-book 15 and 30, breaking disjointness. The 14/29 version pushes 30 into Hot against the spec and leaves a gap between 14 and 15. Two classes lose Moderate entirely — not exhaustive."
+    },
+    {
+      "t": "story",
+      "title": "When the code is the spec",
+      "text": "The papers' final twist: they hand you Python, not prose. The code IS the specification now — and its checks create classes the prose never named.\n\nThe convention that separates the key from the near-miss: split invalid inputs by CAUSE and by SIDE. A wrong type ('abc') and a bad value (−5) may print the same word, but they trip different checks — different classes. Below the range and above the range are two different invalid regions, never one.\n\nMerging the two sides is the most-picked wrong answer across papers. Walk the checks top to bottom, give every distinct treatment one class, and remember: members of one class are inputs the code cannot tell apart."
+    },
+    {
+      "t": "worked",
+      "h": "Count the classes in code",
+      "scenario": "MOVIE",
+      "intro": "Fresh code above — the checks, not a spec, define the behaviour. Walk them outside in:",
+      "render": "text",
+      "steps": [
+        {
+          "prompt": "'five' and 9 both return \"error\". Same class?",
+          "opts": ["no — different check tripped, different class", "yes — same output, same class"],
+          "ans": 0,
+          "reveal": "Split invalids by CAUSE: a suite that only feeds 9 would never learn that a string also breaks the function."
+        },
+        {
+          "prompt": "stars < 1 or stars > 5 — how many classes hide in this line?",
+          "opts": ["2 — below and above are separate regions", "1 — both are just 'out of range'"],
+          "ans": 0,
+          "reveal": "Split by SIDE: −3 and 9 trip different halves of the `or`. Two invalid regions, two classes."
+        },
+        {
+          "prompt": "Total classes for rate_movie —",
+          "opts": ["5", "4"],
+          "ans": 0,
+          "reveal": "Non-int · below 1 · above 5 · 4–5 → hit · 1–3 → flop. The merged-sides count of 4 is the exam's favourite near-miss."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student partitioned `speed_fine` into 3 classes. **Tap the wrong step.**",
+      "scenario": "FINE",
+      "render": "code",
+      "multi": false,
+      "chunks": [
+        { "txt": "non-integer input  -> class 1", "ok": false },
+        { "txt": "negative integers  -> class 1 (same output)", "ok": true },
+        { "txt": "0 <= kmph <= 60    -> class 2", "ok": false },
+        { "txt": "kmph > 60          -> class 3", "ok": false }
+      ],
+      "expl": "The second line merges two causes because the OUTPUT matches — but 'abc' trips the type check and −20 trips the range check: different classes. Correct count: **4**, not 3."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q6"],
+      "q": "Consider the following Python function. From a black-box testing perspective, how many input equivalence classes are appropriate for testing this function?",
+      "opts": ["3", "4", "5", "6"],
+      "ans": 2,
+      "hints": ["Walk the checks: how many ways can an input be 'invalid'?", "Wrong type and negative value trip **different** checks."],
+      "expl": "Three valid bands — child, adult, senior — plus TWO invalid causes: wrong type and negative value, giving **5**. The trap is 4: it counts the four output words, merging the two different ways of being 'invalid'. A 4-class suite would feed −5 and never learn that a string also returns 'invalid'."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q4"],
+      "q": "Consider the following Python function. From a black-box testing perspective, how many input equivalence classes are appropriate for testing this function?",
+      "opts": ["5", "6", "7", "8"],
+      "ans": 2,
+      "hints": ["score < 0 or score > 100 — one class or two?", "Same recipe as categorize_age, one more grade band and a two-sided range."],
+      "expl": "Non-numeric · below 0 · above 100 · A · B · C · F — **7** classes. The near-miss 6 merges below-range and above-range, which are distinct regions reached by different halves of the `or`. 8 overcounts by promoting a boundary such as 100 to its own class — boundaries live inside classes; they belong to boundary value analysis.",
+      "why": {
+        "q": "Quick why-check — 7, not 6, because:",
+        "opts": ["below 0 and above 100 are different invalid regions", "the boundaries 0 and 100 each add a class"],
+        "ans": 0,
+        "txt": "exactly — invalids split by side; boundaries never add classes, they just pick sharp representatives."
+      }
+    },
+    {
+      "t": "classify",
+      "hint": "Pairs of inputs to `rate_movie`. **Does the code treat both identically?**",
+      "scenario": "MOVIE",
+      "buckets": ["same class", "different classes"],
+      "items": [
+        { "txt": "🎬 4 and 5", "k": 0 },
+        { "txt": "🎬 1 and 3", "k": 0 },
+        { "txt": "🎬 3 and 4", "k": 1 },
+        { "txt": "🎬 0 and 9", "k": 1 },
+        { "txt": "🎬 'five' and 2.5", "k": 0 },
+        { "txt": "🎬 2 and 0", "k": 1 }
+      ],
+      "expl": "Same class means the code cannot tell them apart: 4 and 5 both return 'hit'; 'five' and 2.5 both fail the int check. 0 and 9 both print 'error' — but from opposite SIDES of the range, so different classes."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q11"],
+      "scenario": "CHECK",
+      "q": "Consider the Python function above. Which inputs belong to the same equivalence class?",
+      "opts": ["{2, 4, 6}", "{2, 3, 4}", "{1, 2, 3}", "{0, 1}"],
+      "ans": 0,
+      "expl": "Two classes only: evens → 'Even', odds → 'Odd'. {2, 4, 6} all take the same branch, so one class. {0, 1} is the plant — 0 % 2 == 0, so 0 is not a special case, it is simply even, while 1 is odd."
+    }
+  ]
+}

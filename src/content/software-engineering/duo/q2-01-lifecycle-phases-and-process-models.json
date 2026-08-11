@@ -1,0 +1,303 @@
+{
+  "id": "se-q2-lifecycle-phases-and-process-models",
+  "title": "Which phase, which model, which test?",
+  "sub": "SDLC phases · process models · prototype · alpha/beta",
+  "marks": "42 marks · asked in all 5 sittings",
+  "glyph": "🪜",
+  "appearances": 10,
+  "terms": ["SDLC", "process model", "Waterfall", "build-and-fix", "prototype", "unit testing", "alpha testing", "beta testing"],
+  "gloss": {
+    "SDLC": ["SDLC — Software Development Life Cycle", "The ordered activities software goes through: requirements → design → development → testing → deployment → maintenance."],
+    "requirement": ["REQUIREMENT — what the software must do", "A statement of what the customer needs the software to do, written down before building starts."],
+    "testing phase": ["TESTING PHASE — the pre-release bug hunt", "The SDLC phase where the built product is deliberately checked for defects before it is released."],
+    "deployment": ["DEPLOYMENT — the release", "Putting the finished product into live use for its real users."],
+    "maintenance": ["MAINTENANCE — all work after release", "Every fix, patch or tweak made after the product has been released to its users."],
+    "process model": ["PROCESS MODEL — how the phases are arranged", "A plan for arranging the SDLC phases: once in strict order, in loops, or not at all."],
+    "Waterfall": ["WATERFALL — one strict pass through the phases", "Each phase finishes and is signed off before the next begins; the customer is seen only at the start and at delivery."],
+    "build-and-fix": ["BUILD-AND-FIX — code first, patch forever", "No requirements, no design, no plan: write the code, then keep fixing it until users stop complaining."],
+    "prototype": ["PROTOTYPE MODEL — a quick throwaway version first", "Build a fast, partial version to clarify requirements and test technical risks, then engineer the real system."],
+    "unit testing": ["UNIT TESTING — one function, in isolation", "Testing the smallest piece (a single function) on its own, with everything around it faked out."],
+    "integration testing": ["INTEGRATION TESTING — do the modules talk?", "Combining already-tested modules and checking that their connections work together."],
+    "system testing": ["SYSTEM TESTING — the whole product vs its spec", "The development team tests the complete, assembled product against the specification."],
+    "acceptance testing": ["ACCEPTANCE TESTING — the customer's verdict", "Checking with users whether the finished product is what they actually wanted; it splits into alpha then beta."],
+    "alpha testing": ["ALPHA TESTING — in-house, developer's site, simulated data", "Acceptance testing done first, by the company's own testers at the developer's site."],
+    "beta testing": ["BETA TESTING — real users, their own environment", "A pre-release build given to a selected group of real external users who use it in their own environment."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: an app you use shipped a year ago. Last night it updated itself — 'minor bug fixes'. Is the team still *building* the app?",
+      "opts": ["Yes — building never really ends", "No — building ended at release; this is upkeep"],
+      "ans": 1,
+      "expl": "Work after release has its own name — [[maintenance]] — and it is usually the longest, costliest phase of a product's life. Everything before release has different names too. This lesson is about drawing those lines: the exam asks for them every single sitting."
+    },
+    {
+      "t": "story",
+      "title": "Software has a timetable",
+      "text": "Nobody writes real software in one sitting. The [[SDLC]] names the ordered activities: find out what to build ([[requirement]] gathering), plan it (design), code it (development), check it ([[testing phase]]), release it ([[deployment]]), and keep it alive afterwards ([[maintenance]]).\n\nThe exam's single favourite question sounds innocent: *a user reported a bug — which phase?* The answer never depends on what the bug is. It depends on one thing only: **has the product been released?** Before release, bug-hunting is testing. After release, every fix — however small — is maintenance.",
+      "graph": {
+        "nodes": [
+          { "id": "REQ", "x": 0, "y": 0 },
+          { "id": "DES", "x": 1, "y": 0 },
+          { "id": "DEV", "x": 2, "y": 0 },
+          { "id": "TEST", "x": 3, "y": 0 },
+          { "id": "DEP", "x": 4, "y": 0 },
+          { "id": "MAINT", "x": 5, "y": 0 }
+        ],
+        "edges": ["REQ>DES", "DES>DEV", "DEV>TEST", "TEST>DEP", "DEP>MAINT"]
+      }
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange the six SDLC phases** — first activity on top.",
+      "items": ["Requirement gathering", "Design", "Development", "Testing", "Deployment", "Maintenance"],
+      "expl": "Testing comes *before* [[deployment]] — you hunt bugs, then release. And [[maintenance]] only exists after release: it is everything that happens once real users have the product. Those two boundaries are where the exam lives."
+    },
+    {
+      "t": "contrast",
+      "hint": "Two bug reports. One belongs to [[maintenance]]. **Tap it.**",
+      "a": { "txt": "📸 photo app given to 50 invited users before launch — they report crashes", "ok": false },
+      "b": { "txt": "🛒 shopping app live on the store for a year — a patch fixes a checkout glitch", "ok": true },
+      "expl": "The photo app's 50 invited users are a pre-release group, so that bug report is [[testing phase]] work. The shopping app has been live for a year, so even a small patch is [[maintenance]]. **Release is the line** — the bug itself never matters."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each bug report. Same test every time: **released to everyone yet?**",
+      "buckets": ["testing phase", "maintenance"],
+      "items": [
+        { "txt": "🏦 banking app not yet launched — invited testers hit a login crash", "k": 0 },
+        { "txt": "🎬 streaming app live for a year — subtitle lag reported, fix shipped", "k": 1 },
+        { "txt": "🎮 game with a pilot group of 30 students — the whole app crashes on save", "k": 0 },
+        { "txt": "📧 mail app on every phone since March — a one-letter menu typo gets patched", "k": 1 },
+        { "txt": "🚕 cab app demoed to the client to verify requirements — fares compute wrong", "k": 0 }
+      ],
+      "expl": "The save-game crash feels like an emergency patch — but a pilot group of 30 means pre-release, so it is testing. The one-letter typo feels trivial — but that product is released, so it is maintenance. Severity is the exam's bait; **release status** is the only test."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q3"],
+      "q": "A software company implemented a website for a school. The site is given to faculty members to verify it meets the school's requirements. When they upload results of more than **1000** students, the website crashes. Which phase of the [[SDLC]] is the software currently in?",
+      "opts": ["Requirement gathering", "Development phase", "Design phase", "Testing phase", "Maintenance phase"],
+      "ans": 3,
+      "expl": "Handed to the customer to verify against requirements = [[acceptance testing]], which lives inside the [[testing phase]]. **Maintenance phase** is the planted trap — it needs a released product, and this build is still being verified. The crash's size changes nothing; release status decides."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q55"],
+      "q": "A food delivery app is shared with a **predefined set of customers**. They report that the delivery tracking feature displays incorrect driver locations, causing confusion about estimated delivery times. This activity is part of which phase of the software development lifecycle?",
+      "opts": ["Requirement gathering", "Development phase", "Design phase", "Testing phase", "Maintenance phase"],
+      "ans": 3,
+      "expl": "A **predefined set of customers** is a hand-picked pre-release group — that is [[beta testing]], and beta lives inside the [[testing phase]]. Maintenance fails for the same reason it failed on the school portal: the product is not generally released yet. Same recipe — read the release status, ignore the bug."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q2"],
+      "q": "A software feature has **already been released**. Developers observe that users are struggling with the interface on one specific browser, and they release a patch to fix it. This activity belongs to which phase?",
+      "opts": ["Design", "Development", "Testing", "Maintenance"],
+      "ans": 3,
+      "expl": "Released first, patched after — every post-release fix is [[maintenance]], whatever its size. **Testing** is the trap this time: testing is the pre-release hunt, and this bug was found in the field. Development tempts too — the patch is code — but post-release coding is maintenance by definition.",
+      "why": {
+        "q": "Quick why-check — it's maintenance because:",
+        "opts": ["the product had already been released", "fixing a browser issue needs new code"],
+        "ans": 0,
+        "txt": "exactly — release status decides the phase, never the kind of bug."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Same phases, different arrangements",
+      "text": "The phases tell you *when* an activity happens. A [[process model]] tells you *how the phases are arranged*.\n\n[[Waterfall]] runs them exactly once, in strict order — each phase signed off before the next begins. The customer appears at the two ends only: stating requirements at the start, receiving the product at delivery. Whatever was misunderstood in month one surfaces in month twelve, when it is most expensive to fix.\n\nAt the other extreme sits [[build-and-fix]]: no phases at all. Chat with the users, start coding, then patch the finished code forever. The exam hands you a team's habits — or its failure — and asks you to name the model.",
+      "graph": {
+        "nodes": [
+          { "id": "REQ", "x": 0, "y": 0 },
+          { "id": "DES", "x": 1, "y": 1 },
+          { "id": "DEV", "x": 2, "y": 2 },
+          { "id": "TEST", "x": 3, "y": 3 },
+          { "id": "DEP", "x": 4, "y": 4 }
+        ],
+        "edges": ["REQ>DES", "DES>DEV", "DEV>TEST", "TEST>DEP"]
+      }
+    },
+    {
+      "t": "taps",
+      "hint": "Auditors list what they saw at a failed project. **Tap every clue that points to [[Waterfall]].**",
+      "items": [
+        { "txt": "📋 every phase signed off before the next begins", "ok": true },
+        { "txt": "🤝 client saw a working demo every two weeks", "ok": false },
+        { "txt": "📦 the first working build appeared at month 12", "ok": true },
+        { "txt": "🧊 requirements frozen at the start, never revisited", "ok": true },
+        { "txt": "🔧 no requirements document was ever written", "ok": false }
+      ],
+      "expl": "One pass, phase-locked, first build at the very end — that is [[Waterfall]]'s fingerprint. Fortnightly demos are iteration, Waterfall's opposite. And a team with no requirements document at all is [[build-and-fix]] — Waterfall has *all* the documents, it just shows the customer nothing until delivery."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort the team habits. One question: **did phases exist at all?**",
+      "buckets": ["Waterfall", "build-and-fix"],
+      "items": [
+        { "txt": "🧾 a thick specification written and signed before any code", "k": 0 },
+        { "txt": "💬 an informal chat with users, then straight to coding", "k": 1 },
+        { "txt": "🩹 finished code patched over and over until users stop complaining", "k": 1 },
+        { "txt": "🚪 the customer is invited back only at final delivery", "k": 0 },
+        { "txt": "🧱 design documents handed to coders as a contract", "k": 0 },
+        { "txt": "🎲 nobody can say when the project will be 'done'", "k": 1 }
+      ],
+      "expl": "[[Waterfall]] has every phase, run once, signed off like a contract. [[build-and-fix]] has none — 'nobody knows when it's done' is its signature, because nothing was ever specified. Both end with unhappy customers, for opposite reasons: one froze the requirements too early, the other never captured them."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q5"],
+      "q": "A student team begins coding a project **immediately after an informal discussion** with users. After completion, they **repeatedly modify** the code to fix mismatches with user expectations. This approach is best described as:",
+      "opts": ["Build-and-fix programming", "Waterfall model", "Spiral model", "Prototype model"],
+      "ans": 0,
+      "expl": "No requirements document, no design, no planned iteration — code, then patch forever, is [[build-and-fix]]. **Prototype model** is the trap: a prototype iterates *on purpose* to clarify requirements before the real build, but this team hacked the delivered code after the fact. Iterating by plan is engineering; iterating because you never captured requirements is build-and-fix."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2025-may-q108"],
+      "q": "Your team developed a system over **12 months** using a **strict sequential** process. After the final release, the client expresses dissatisfaction due to **misunderstood requirements**. What was the likely development model?",
+      "opts": ["Agile", "Spiral", "Waterfall", "Prototype"],
+      "ans": 2,
+      "expl": "Strict sequential + feedback only at final delivery = [[Waterfall]] — misunderstood requirements discovered post-release is its **signature failure**. Every other option has an intermediate customer check: Agile demos working software every few weeks, Spiral evaluates every loop, Prototype exists precisely to catch this early. Diagnose the model from where the customer appears."
+    },
+    {
+      "t": "story",
+      "title": "Buying back the feedback loop",
+      "text": "Waterfall's fatal gap was feedback. The [[prototype]] model buys it back: build a quick, partial, often throwaway version *first*, put it in the customer's hands, and let them react to something concrete instead of a paper document. Fuzzy requirements sharpen. Technical unknowns — will this algorithm even work? — get answered by experiment instead of guesswork.\n\nBut be precise about what prototyping does *not* promise. The prototype is extra work, and in its classic form it is thrown away — so the overall bill usually **rises**, not falls. And no process model can guarantee bug-free software. The exam offers both fake promises as options, in two different papers."
+    },
+    {
+      "t": "taps",
+      "hint": "A vendor pitches the [[prototype]] model. **Tap every claim it can honestly keep.**",
+      "items": [
+        { "txt": "🧪 answers 'will this algorithm even work?' by experiment", "ok": true },
+        { "txt": "👀 gives the client something concrete to react to", "ok": true },
+        { "txt": "💸 makes the whole project cheaper", "ok": false },
+        { "txt": "🐞 catches every bug before the real build starts", "ok": false },
+        { "txt": "📃 sharpens fuzzy requirements before the expensive build", "ok": true }
+      ],
+      "expl": "A prototype honestly buys three things: experiments answer technical unknowns, customers react to something concrete, and fuzzy requirements sharpen. It does **not** cut the bill — it is extra, usually discarded, work — and nothing catches every bug. Those two fake claims are printed options in two papers of this exam."
+    },
+    {
+      "t": "chunks",
+      "hint": "A student marked this statement TRUE. **Tap the words that make it false.**",
+      "multi": true,
+      "chunks": [
+        { "txt": "A prototype", "ok": false },
+        { "txt": "ensures", "ok": true },
+        { "txt": "all bugs", "ok": true },
+        { "txt": "are found", "ok": false },
+        { "txt": "before the final build", "ok": false }
+      ],
+      "expl": "'Ensures' and 'all' are guarantee words, and no process model can guarantee anything about bugs. In this subject, an option containing *always, all, ensures, never, only* is almost always the false one. Train the reflex: spot the absolute word, suspect the option, then verify."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q5"],
+      "q": "A team building a mobile banking app finds the exact requirements are **unclear**, so they build a prototype with limited functionality and share it with the client for feedback before building the full system. Which of the following are advantages of using a prototype model? (select all)",
+      "opts": [
+        "Helps clients understand what they actually need",
+        "Reduces development cost because prototypes are always used in production",
+        "Helps developers identify technical issues and improve design before full development",
+        "Ensures all bugs are caught before the final system is built"
+      ],
+      "ans": [0, 2],
+      "expl": "'**Always** used in production' and 'ensures **all** bugs' — the absolute words mark both false: throwaway prototypes are deliberately discarded, and no process catches every bug. The two keepers are the model's real job: clients learn what they need, developers surface technical risk early. Partial marking applies — a missed correct or an extra wrong both cost, so pick exactly the two honest claims."
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Sep · 5 marks"],
+      "qids": ["software-engineering-quiz-2-2024-sep-q17"],
+      "q": "Which of the following is/are the main advantage(s) of the prototype model for software development? (select all)",
+      "opts": [
+        "It is very effective when the exact form of solution and technical issues are unclear about the software to be developed",
+        "It is useful to get feedback from customers",
+        "It reduces the overall development costs",
+        "It ensures that no bugs will appear later in the development cycle"
+      ],
+      "ans": [0, 1],
+      "expl": "The honest advantages again: unclear solutions get resolved by experiment, and customers react far better to a working thing than to a document. 'Reduces the overall development costs' is false — the prototype is **extra, often discarded, work** — and 'ensures no bugs' dies on its absolute word. Partial marking: never spray; keep exactly the two honest claims."
+    },
+    {
+      "t": "story",
+      "title": "Inside testing: a ladder",
+      "text": "Every model we have met ends at the same gate: before anyone ships, the build must survive the [[testing phase]]. Zoom in and it has its own ladder, climbing from smallest to widest. [[unit testing]] checks one function in complete isolation. [[integration testing]] checks that modules talk to each other. [[system testing]] runs the whole product against its specification. Finally [[acceptance testing]] asks the customer's question — is this what we wanted? — and it splits in two: [[alpha testing]] first (the developer's own people, at the developer's site, on simulated data), then [[beta testing]] (real external users, in their own environment, on their own data).\n\nEvery exam question on this ladder reduces to two words: **who** is testing, and **where**.",
+      "graph": {
+        "nodes": [
+          { "id": "UNIT", "x": 0, "y": 0 },
+          { "id": "INTEG", "x": 2, "y": 0 },
+          { "id": "SYS", "x": 4, "y": 0 },
+          { "id": "ACC", "x": 6, "y": 0 },
+          { "id": "ALPHA", "x": 3.5, "y": 2 },
+          { "id": "BETA", "x": 5.5, "y": 2 }
+        ],
+        "edges": ["UNIT>INTEG", "INTEG>SYS", "SYS>ACC", "ACC>ALPHA", "ALPHA>BETA"]
+      }
+    },
+    {
+      "t": "order",
+      "hint": "**Arrange the testing ladder** — smallest scope first.",
+      "items": [
+        "Unit — one function, everything else faked out",
+        "Integration — do the modules talk to each other?",
+        "System — the whole product against its spec",
+        "Alpha — the developer's own testers, at the developer's site",
+        "Beta — real users, in their own environment"
+      ],
+      "expl": "Smallest to widest: one function → connected modules → whole system → customer acceptance. Inside acceptance, **alpha before beta** — your own testers vet the build before any outsider sees it. If you placed beta first, that exact reversal is a printed option in this exam."
+    },
+    {
+      "t": "classify",
+      "hint": "Sort each scene. Two questions only: **who tests, and where?**",
+      "buckets": ["unit", "alpha", "beta"],
+      "items": [
+        { "txt": "🔬 `transfer_money()` tested alone, everything around it faked", "k": 0 },
+        { "txt": "🏢 the company's own testing team simulates trips at the office", "k": 1 },
+        { "txt": "🏠 fifty invited customers use the app on their own phones", "k": 2 },
+        { "txt": "🔑 one login function checked by itself before anything is combined", "k": 0 },
+        { "txt": "👩‍💻 staff testers at the developer's site, developers watching", "k": 1 },
+        { "txt": "🌍 a pre-release build given to real users in their own environment", "k": 2 }
+      ],
+      "expl": "One function alone = [[unit testing]]. In-house people, developer's site, simulated data = [[alpha testing]]. Real external users, their own devices and data = [[beta testing]]. **Who and where** decide it — never how severe the bug is."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is [[beta testing]]. **Tap it.**",
+      "a": { "txt": "🏭 near-final build tried by the company's own staff on simulated data", "ok": false },
+      "b": { "txt": "📱 near-final build given to selected outside users on their own devices", "ok": true },
+      "expl": "Same near-final build — the difference is who and where. Company staff on simulated data is [[alpha testing]]; selected outside users on their own devices is [[beta testing]]. **Real-world feedback** can only come from beta."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2026-jan-q4"],
+      "q": "Before releasing a banking application, the development team tests individual functions such as `check balance` and `transfer money` in **complete isolation**. What type of testing is being performed?",
+      "opts": ["Integration testing", "Acceptance testing", "Unit testing", "Beta testing"],
+      "ans": 2,
+      "expl": "'Individual functions' plus 'complete isolation' = [[unit testing]], the ladder's first rung. **Integration testing** is the planted opposite — it exists to combine modules, which 'isolation' rules out. Beta involves real outside users and whole builds, not lone functions."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-jan-q54"],
+      "q": "Software organisation X has developed a **complete** software product and wants to ensure it works well in **real-world scenarios** by getting feedback from **actual users** before the final release. Identify the type of testing X wants to perform.",
+      "opts": ["System testing", "Integration testing", "Alpha testing", "Beta testing"],
+      "ans": 3,
+      "expl": "Complete product + actual users + real-world scenarios + before final release = [[beta testing]]. **Alpha testing** is the strong trap: it is also acceptance testing, but done in-house at the developer's site, so it cannot produce real-world feedback. System testing is the team's own lab check — no customers involved."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["software-engineering-quiz-2-2025-sep-q3"],
+      "q": "A ride-hailing company has completed a fare-estimation feature. **Internal testers simulate trips** and detect issues before release. Later, the company releases the feature to **selected users** to get real-world feedback. Which testing phases do these correspond to?",
+      "opts": ["Integration testing → Beta testing", "Alpha testing → Beta testing", "Unit testing → Integration testing", "Beta testing → Alpha testing"],
+      "ans": 1,
+      "expl": "In-house testers on simulated trips = [[alpha testing]]; selected real users afterwards = [[beta testing]] — so Alpha → Beta. 'Beta → Alpha' is the reversal trap: **alpha always comes first**, because you never hand a build to outsiders before your own testers vet it."
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "id": "cf-q1-bond-pricing-duration",
+  "title": "Two clocks on one bond",
+  "sub": "zero-coupon · yield on price paid · maturity vs duration",
+  "marks": "28 marks bank-wide · asked in all 4 sittings",
+  "glyph": "⏳",
+  "appearances": 7,
+  "terms": ["bond", "zero-coupon bond", "face value", "yield", "maturity", "duration"],
+  "gloss": {
+    "bond": ["BOND — an IOU with a printed payment schedule", "You lend today; the paper promises exact amounts on exact dates. No board meetings, no surprises."],
+    "zero-coupon bond": ["ZERO-COUPON BOND — a bond that pays exactly ONCE, at maturity", "No interim payments: buy at a discount today, collect the face value at the end. T-bills work this way."],
+    "face value": ["FACE VALUE (F) — the amount printed on the bond, paid at maturity", "What you will RECEIVE at the end — not what you pay today."],
+    "yield": ["YIELD (y) — the annual return locked in by the price you PAID", "For a one-year zero: Price × (1 + y) = Face. Gain divided by money in — never by the face."],
+    "maturity": ["MATURITY — the calendar date of the bond's LAST promised payment", "When the final rupee lands and the contract dies. A fact you read, not compute."],
+    "duration": ["DURATION — the value-weighted average arrival date of the cash flows", "The timeline's balance point: D = Σ t·CF ÷ Σ CF when no discount rate is given. Strictly before maturity unless the bond is a zero."],
+    "fixed income": ["FIXED INCOME — securities whose payments are promised in advance by contract", "Bonds, debentures, T-bills. Shares are NOT fixed income — dividends are discretionary."],
+    "present value": ["PRESENT VALUE (PV) — today's worth of a future amount: PV = FV ÷ (1+r)ⁿ (from L1)", "Money later is worth less today, and a higher rate shrinks it more."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "A promise on a calendar",
+      "text": "Weeks of compounding taught you to move money through time. Now meet the paper that game was built for: a [[bond]] — an IOU with a printed schedule of promised payments. Nothing is discretionary: amounts and dates are fixed on the day it is issued. That is what makes bonds [[fixed income]] — and shares the opposite: dividends are whatever the board declares, and equity never ends.\n\nThe simplest bond of all, the [[zero-coupon bond]], pays exactly once — the [[face value]], at [[maturity]]. You buy it cheaper than face, and that discount IS your return.\n\nOne inheritance from L1 does the pricing: a bond's price is the [[present value]] of its promised flows — so when interest rates rise, the price must fall."
+    },
+    {
+      "t": "taps",
+      "hint": "**Tap every fixed-income promise** — a contract naming amounts and dates in advance.",
+      "items": [
+        { "txt": "🏦 a bond: ₹800 every year for 4 years, then ₹10,000 back", "ok": true },
+        { "txt": "📈 a share of TCS — dividends are whatever the board declares", "ok": false },
+        { "txt": "🧾 a T-bill: pay ₹9,000 today, receive ₹10,000 in 91 days", "ok": true },
+        { "txt": "🏢 startup equity — no schedule, no end date, sell whenever", "ok": false },
+        { "txt": "📜 a debenture promising ₹500 every six months", "ok": true }
+      ],
+      "expl": "The test is a written schedule: the bond, the T-bill and the debenture name exact amounts on exact dates — [[fixed income]]. The T-bill is a [[zero-coupon bond]]: one payment, bought at a discount. Shares promise nothing and never mature — the exam plants 'stocks are fixed income' as a false statement."
+    },
+    {
+      "t": "contrast",
+      "hint": "RBI hikes rates; fresh bonds now pay more. **Tap what happens to an OLD bond's price.**",
+      "a": { "txt": "📉 it falls — its fixed flows get discounted harder", "ok": true },
+      "b": { "txt": "📈 it rises — bonds earn more when rates rise", "ok": false },
+      "expl": "The old bond's payments are FROZEN on paper, so its price is their [[present value]] — a bigger discount rate shrinks every term. Price and interest rate always move in opposite directions, and the papers print the 'price rises' version as a planted false statement."
+    },
+    {
+      "t": "classify",
+      "hint": "Bond or share? **Sort each fact by the paper it describes.**",
+      "buckets": ["bond (debt)", "share (equity)"],
+      "mode": "tap",
+      "items": [
+        { "txt": "payments fixed by contract on the day of issue", "k": 0 },
+        { "txt": "payout decided afresh each year, can be zero", "k": 1 },
+        { "txt": "has a maturity date — the contract ends", "k": 0 },
+        { "txt": "no end date — lives as long as the company", "k": 1 },
+        { "txt": "its holder is a lender", "k": 0 },
+        { "txt": "its holder is a part-owner", "k": 1 }
+      ],
+      "expl": "Debt promises and expires; equity shares whatever is left and never matures. The exam's favourite false lines — 'shares have a maximum maturity of 5 years', 'stocks are fixed income' — both die on this sort. Lender versus owner is the fastest tiebreak."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q134"],
+      "q": "Which of the following statements is correct?",
+      "opts": [
+        "Stocks of a company are an example of fixed income security.",
+        "The price of a bond increases if the interest rate offered on that bond increases.",
+        "Shares of a company have a maximum maturity of 5 years.",
+        "A zero-coupon bond pays only at maturity. There are no interim payments."
+      ],
+      "ans": 3,
+      "hints": ["Which paper PROMISES its payments — and which one has an end date?"],
+      "expl": "A [[zero-coupon bond]] pays once, at maturity — the definition, and the only true line. Stocks promise nothing, so they are not [[fixed income]]; a rate RISE shrinks the present value of fixed flows, so the price FALLS; and equity has no maturity at all — shares live as long as the company."
+    },
+    {
+      "t": "story",
+      "title": "The yield hides in the discount",
+      "text": "Price a one-year zero and you are re-reading L1's equation in bond clothing: Price × (1 + y) = Face. The [[yield]] y is the return the discount locks in for whoever pays today's price.\n\nThe exam's entire trap is the denominator. The gain is Face − Price. The yield divides that gain by the PRICE — the money you actually invested — never by the [[face value]]. Dividing by the face gives a smaller, wrong number — and the paper prints exactly that smaller number among the options.\n\nDrill the equation on a fresh bond first; then the 2025 paper's zero."
+    },
+    {
+      "t": "worked",
+      "h": "One year, one discount",
+      "intro": "Fresh [[zero-coupon bond]]: [[face value]] ₹**6,000**, matures in **1 year**, selling today at ₹**4,800**.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "The pricing line — L1's equation dressed as a bond:",
+          "opts": ["4{,}800 \\times (1+y) = 6{,}000", "6{,}000 \\times (1+y) = 4{,}800"],
+          "ans": 0,
+          "reveal": "You pay 4,800 now and it must GROW into the 6,000 face. Price grows to face — never the reverse."
+        },
+        {
+          "prompt": "Solve: $1 + y = 6{,}000 / 4{,}800$ =",
+          "opts": ["1.25 \\Rightarrow y = 25\\%", "0.80 \\Rightarrow y = -20\\%"],
+          "ans": 0,
+          "reveal": "Face over price: 1.25, so 25%. Flipping the ratio prices a loan you never took."
+        },
+        {
+          "prompt": "The gain is ₹1,200. A friend reports y = 1,200/6,000 = 20%. He measured against —",
+          "opts": ["\\text{the face — money he'll RECEIVE}", "\\text{the price — the correct base}"],
+          "ans": 0,
+          "reveal": "Return = gain ÷ what you PUT IN (4,800). Dividing by the face understates the yield — and the exam prints that smaller number as an option."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Same fresh zero (face ₹6,000, price ₹4,800, one year). Compare:",
+      "a": "gain ÷ price paid",
+      "b": "gain ÷ face value",
+      "ans": ">",
+      "expl": "1,200/4,800 = 25% beats 1,200/6,000 = 20% — same rupees, but the smaller base (your actual investment) gives the bigger ratio, and only that one is the [[yield]]. The face-value version — always a shade smaller than the true yield — sits right there in the option list. Base = money in, always."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q45"],
+      "q": "A zero-coupon bond with face value of Rs 5,000 matures in one year. Its price is Rs 4,500. What is the yield of the bond?",
+      "opts": ["8.42%", "10.00%", "11.11%", "9.00%"],
+      "ans": 2,
+      "hints": ["Price × (1 + y) = Face — the gain is measured on the PRICE paid"],
+      "expl": "4,500(1 + y) = 5,000 → y = 500/4,500 = **11.11%** — the gain on the money you invested. 10% is 500/5,000, the face-base slip you just drilled. 9% fails the equation outright (4,500 × 1.09 = 4,905), and 8.42% comes from no consistent computation."
+    },
+    {
+      "t": "story",
+      "title": "Two clocks on one bond",
+      "text": "Give a bond several payments and two different clocks start ticking. [[maturity]] is a calendar fact: the date of the LAST payment, read straight off the schedule. [[duration]] is an arithmetic fact: the value-weighted AVERAGE arrival date — the balance point of the timeline drawn below.\n\nThe weighting convention matters: these papers never print a discount rate, so the weights are the raw cash flows themselves — one sitting even calls it '(simple) duration'. Recipe: D = Σ t·CF ÷ Σ CF.\n\nThree guardrails before computing: duration lies strictly BETWEEN the first and last payment dates; it is pulled toward the bigger flow; and it equals maturity only for a [[zero-coupon bond]] — any earlier rupee drags it down. All four sittings pay for this.",
+      "graph": {
+        "nodes": [
+          { "id": "t0", "x": 0, "y": 3, "h": "today" },
+          { "id": "300", "x": 1.7, "y": 3, "h": "₹300 · year 2" },
+          { "id": "⚖", "x": 4.9, "y": 3, "h": "the balance point" },
+          { "id": "900", "x": 6, "y": 3, "h": "₹900 · year 7" }
+        ],
+        "edges": ["t0-300", "300-⚖", "⚖-900"]
+      }
+    },
+    {
+      "t": "worked",
+      "h": "Read both clocks",
+      "intro": "The timeline's bond: ₹**300** in year **2**, ₹**900** in year **7**. Read both clocks.",
+      "render": "math",
+      "steps": [
+        {
+          "prompt": "Maturity —",
+          "opts": ["7 \\text{ — the LAST payment's date}", "2 \\text{ — when payments start}"],
+          "ans": 0,
+          "reveal": "Maturity ignores sizes and counts: it is when the final rupee lands and the contract dies."
+        },
+        {
+          "prompt": "Duration weights each date by its share of the ₹1,200 total:",
+          "opts": ["\\tfrac{300}{1200} = \\tfrac{1}{4} \\text{ on yr 2},\\; \\tfrac{900}{1200} = \\tfrac{3}{4} \\text{ on yr 7}", "\\text{half and half — two payments, two halves}"],
+          "ans": 0,
+          "reveal": "No discount rate printed ⇒ weight by the RAW cash flows. Shares of the total, summing to 1."
+        },
+        {
+          "prompt": "$D = \\tfrac{1}{4}(2) + \\tfrac{3}{4}(7)$ =",
+          "opts": ["0.5 + 5.25 = 5.75 \\text{ years}", "(2+7)/2 = 4.5 \\text{ years}"],
+          "ans": 0,
+          "reveal": "5.75 sits between 2 and 7, dragged toward the ₹900 — matching the balance point you saw drawn. The plain average 4.5 ignores the sizes; it is right only when the flows are EQUAL."
+        }
+      ]
+    },
+    {
+      "t": "tablefill",
+      "hint": "New bond: ₹600 in year 2 and ₹600 in year 9. **Fill the duration table.**",
+      "cols": ["t (years)", "CF (₹)", "t × CF"],
+      "rows": [
+        ["2", "600", "1200"],
+        ["9", "600", { "ans": 5400 }],
+        ["total", "1200", { "ans": 6600 }],
+        ["duration = total(t × CF) ÷ total CF", "—", { "ans": 5.5 }]
+      ],
+      "bank": ["5400", "6600", "5.5", "6.5"],
+      "expl": "9 × 600 = 5,400; totals 1,200 and 6,600; D = 6,600/1,200 = 5.5 years. Because the two flows are EQUAL, that is just the plain average (2 + 9)/2 — the shortcut only unlocks when sizes match. One sitting's '(simple) duration' question is built exactly on it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q51"],
+      "q": "A bond pays 200 units in 1 year and 200 units in 5 years. What is the (simple) duration of the bond?",
+      "opts": ["5 years", "3 years", "2.5 years", "1 year"],
+      "ans": 1,
+      "hints": ["Equal flows — the balance point is the plain average of the two dates"],
+      "expl": "Equal flows unlock the shortcut: D = (1 + 5)/2 = **3 years** — in full, (200 + 1,000)/400 = 1,200/400. '5 years' is the maturity, '1 year' the first payment; 2.5 averages a pair of dates this bond doesn't have."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q11"],
+      "q": "Calculate the duration of a bond that pays Rs 500 in 2 years and Rs 1,500 in 4 years.",
+      "opts": ["3.0 years", "3.5 years", "4.0 years", "2.5 years"],
+      "ans": 1,
+      "hints": ["Weights 500/2,000 and 1,500/2,000 — the bigger flow drags the average its way"],
+      "expl": "Weights 0.25 and 0.75, so D = 0.25(2) + 0.75(4) = 0.5 + 3.0 = **3.5 years**. 3.0 is the unweighted average — but the ₹1,500 must drag the balance point toward year 4; 4.0 is the maturity; 2.5 puts the weights on the wrong dates."
+    },
+    {
+      "t": "classify",
+      "hint": "Two clocks. **Sort each fact by the clock it describes.**",
+      "buckets": ["maturity", "duration"],
+      "mode": "tap",
+      "items": [
+        { "txt": "the date the LAST payment arrives", "k": 0 },
+        { "txt": "a value-weighted average arrival date", "k": 1 },
+        { "txt": "read off the schedule — no arithmetic at all", "k": 0 },
+        { "txt": "pulled toward the bigger cash flow", "k": 1 },
+        { "txt": "unchanged if the early payment doubles", "k": 0 },
+        { "txt": "drops when more money arrives early", "k": 1 }
+      ],
+      "expl": "[[maturity]] is deaf to amounts — only the last date matters; [[duration]] hears every rupee and shifts with the weights. The pair-questions ask for both 'respectively' — and since duration can never exceed maturity, any option with the bigger number second is dead on arrival."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q265"],
+      "q": "Consider a bond which pays 500 units in 5 years and 1000 units in 10 years. What is the maturity and duration of the bond, respectively?",
+      "opts": ["10 years, 10 years", "5 years, 5 years", "10 years, 8.33 years", "5 years, 8.33 years"],
+      "ans": 2,
+      "hints": ["Maturity = last date; then weight 5 and 10 by 500/1500 and 1000/1500"],
+      "expl": "Maturity = the last date, **10**; duration = 5(1/3) + 10(2/3) = **8.33** — between 5 and 10, pulled toward the ₹1,000. '10, 10' is true only for a zero-coupon bond, and the two 5-first options misread maturity as the FIRST payment date."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q123"],
+      "q": "Consider a bond that pays Rs 400 in 3 years and Rs 600 in 5 years. What are the maturity and duration of the bond, respectively?",
+      "opts": ["5 years, 4.2 years", "4.2 years, 5 years", "5 years, 5 years", "5 years, 3 years"],
+      "ans": 0,
+      "hints": ["'Respectively' fixes the order — and duration can never exceed maturity"],
+      "expl": "Maturity **5**; duration 0.4(3) + 0.6(5) = **4.2** — 60% of the value lands at year 5, so the average leans that way. The swapped '4.2, 5' dies twice: 'respectively' fixes the order AND duration can never exceed maturity. '5, 3' pays everything at the first date; '5, 5' is the zero-coupon case."
+    },
+    {
+      "t": "story",
+      "title": "Answer the question asked",
+      "text": "The 2026 paper's last trick costs nothing to defuse. It lists five payments, asks for the MATURITY — a number you READ — and plants the bond's duration, a number you COMPUTE, among the options. The compute-reflex kicks in, the weighted average comes out beautifully… and it answers a different question.\n\nSo underline the ask before touching the numbers. If it says maturity: find the last date and stop. If it says duration: start the balance-point machine. The two clocks agree only on a [[zero-coupon bond]] — everywhere else they must differ, and the option list is built on students who forget which one was requested."
+    },
+    {
+      "t": "compare",
+      "q": "Fresh bond: ₹100 in year 2, ₹200 in year 4, ₹300 in year 6. Compare:",
+      "a": "its maturity",
+      "b": "its duration",
+      "ans": ">",
+      "expl": "Maturity is 6; duration is (200 + 800 + 1,800)/600 = 4.67 — strictly less, because the ₹100 and ₹200 arrive early and drag the average forward. The two are equal only for a zero-coupon bond. That inequality is a free option-killer on every pair question."
+    },
+    {
+      "t": "chunks",
+      "hint": "A student answers: 'What is the MATURITY of that ₹100/₹200/₹300 bond?' **Tap the wrong line.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "asked: the bond's maturity", "ok": false },
+        { "txt": "compute (200 + 800 + 1800) ÷ 600 = 4.67", "ok": true },
+        { "txt": "answer: 4.67 years", "ok": false }
+      ],
+      "expl": "Maturity needs NO arithmetic — read the last date: 6 years, done. The weighted-average machine is the right tool for a DIFFERENT question (duration), and starting it here is exactly the bait the 2026 paper sets. The final line follows honestly from the wrong line above it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q26"],
+      "q": "Consider a bond that pays Rs 200 in 3 years, Rs 400 in 6 years, Rs 600 in 9 years, Rs 800 in 12 years and Rs 1000 in 15 years. What is the maturity of the bond?",
+      "opts": ["3 years", "9 years", "11 years", "15 years"],
+      "ans": 3,
+      "hints": ["Underline the ask — maturity is READ, not computed", "The last promised rupee lands when?"],
+      "expl": "The last payment lands in year **15** — maturity is a calendar read, no computation. 11 is exactly this bond's duration (33,000 ÷ 3,000) — a correct number answering the WRONG question; 3 is the first payment and 9 the schedule's midpoint. Consistency check: duration 11 < maturity 15, as any coupon-paying bond demands.",
+      "why": {
+        "q": "Quick why-check — 11 years was planted because:",
+        "opts": ["it is the bond's duration — a real number answering a different ask", "it is a rounding of the midpoint 9"],
+        "ans": 0,
+        "txt": "exactly — both clocks are real; underline which one the paper requested before computing anything."
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "dl-et-boss",
+  "title": "Boss run — End-Term",
+  "sub": "one marquee trap from each of the nine lessons — no hints, no mercy",
+  "marks": "26 marks of marquee traps · one boss question per lesson",
+  "glyph": "🏆",
+  "appearances": 10,
+  "terms": [],
+  "gloss": {
+    "XOR": ["XOR — exclusive OR: outputs 1 exactly when the two inputs differ", "(1,0) and (0,1) are class 1; (0,0) and (1,1) are class 0. No single straight line separates them."],
+    "ReLU": ["ReLU — Rectified Linear Unit: max(0, a)", "Passes positives through unchanged; crushes every negative to exactly 0."],
+    "sigmoid": ["SIGMOID — σ(z) = 1/(1+e⁻ᶻ)", "An S-shaped ramp squashing any number into (0,1); σ(0) = 0.5, and its slope is never exactly 0."],
+    "squared loss": ["SQUARED LOSS — L = ½(y − ŷ)²", "Zero when the prediction is perfect; don't drop the ½."],
+    "SGD": ["SGD — Stochastic Gradient Descent: w ← w − η·∂L/∂w, one sample at a time", "Nudge each weight against its gradient after every sample; gradient 0 means no nudge."],
+    "bias": ["BIAS — the +b constant added per output channel or neuron", "A conv layer with 10 filters has 10 biases — unless the paper says to ignore them."],
+    "vocabulary": ["VOCABULARY (V) — the SET of distinct word types in the corpus", "Every different word listed once, however many times it repeats."],
+    "window": ["WINDOW (m or d) — how many neighbours on EACH side count as context", "m = 2 means up to 2 words left and 2 right — fewer at the sentence's edges."],
+    "LSTM": ["LSTM — LONG SHORT-TERM MEMORY", "A gated RNN cell: a cell-state conveyor plus forget, input and output gates decide what to keep, write and show."],
+    "softmax": ["SOFTMAX — exponentiate each score, divide each by the sum of the exponentials", "Turns any list of numbers into positive weights that sum to 1, keeping their order."]
+  },
+  "scenarios": {
+    "XORNET": "The [[XOR]] net: $h = \\mathrm{ReLU}(W^{(1)}x)$, $\\hat{y} = W^{(2)}h$, no biases, with $W^{(1)} = \\begin{bmatrix}1 & -1\\\\ -1 & 1\\end{bmatrix}$, $W^{(2)} = [1\\;\\;1]$. Class 1: **(1,0), (0,1)** · Class 0: **(0,0), (1,1)**. Decision: $\\hat{y} \\ge$ **0.5** → class 1.",
+    "NET": "One hidden layer of **3** [[ReLU]] neurons, then **1** [[sigmoid]] output neuron. Input $x = [-1,-1,-1,-1]^T$, true label $y = 1$. Every weight is **1** ($W^{(1)}$ is **3×4** all-ones, $W^{(2)} = [1\\; 1\\; 1]$); all biases **0**. [[squared loss]] $L = \\frac{1}{2}(y-\\hat{y})^2$.",
+    "TOY": "Binary classification: an image X of size **5×5** passes through a toy conv net — Conv layer (filter **3×3**, **1** filter, stride **1**, no padding) → [[ReLU]] → Max-pool (**2×2**, stride **2**, no padding) → the pooled output IS ŷ. Ignore [[bias]].",
+    "MLCORPUS": "A corpus of two sentences:\n1. *Machine learning models learn patterns from data and improve with experience.*\n2. *Deep learning models learn complex patterns from large data.*",
+    "SFDATA": "**2025-Sep FN attention group.** Encoder states **h₁ = (2, 0)**, **h₂ = (0, 2)**, **h₃ = (1, 3)**; previous decoder state $s_{t-1}$ = **(2, 1)**. Same score function $V_{att}^{\\top}\\tanh(U_{att}s_{t-1} + W_{att}h_j)$ with **V = (1, 1)**, **U = W = I**.",
+    "MJF": "A transformer attention setup: sequence length **t = 32**, number of heads **h = 2**, embedding dimension **d_model = 64**, **d_v = 16**, and $d_k = d_q = d_{model}/h$. Input $X \\in \\mathbb{R}^{d_{model}\\times t}$, with $W_Q \\in \\mathbb{R}^{d_q\\times d_{model}}$, $W_K \\in \\mathbb{R}^{d_k\\times d_{model}}$, $W_V \\in \\mathbb{R}^{d_v\\times d_{model}}$, $W_O \\in \\mathbb{R}^{d_{model}\\times(h\\cdot d_v)}$."
+  },
+  "slides": [
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q10"],
+      "scenario": "XORNET",
+      "q": "Scale the second layer to $W^{(2)} = [\\alpha\\;\\alpha]$. Find the range of α for which the network correctly classifies all four points using threshold **0.5**.",
+      "opts": ["$\\alpha \\ge 0.5$", "$\\alpha > 0.5$", "$\\alpha \\le 0.5$", "$\\alpha < 0.5$"],
+      "ans": 0,
+      "expl": "Class-1 points score ŷ = α, so you need α ≥ 0.5. The bait is the strict $\\alpha > 0.5$: at α = 0.5, ŷ = 0.5 still counts as class 1 under ŷ ≥ 0.5, so the boundary belongs IN the range. The ≤ and < options would let α = 0.1 misclassify both class-1 points."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q6"],
+      "scenario": "NET",
+      "q": "Perform backpropagation with [[SGD]]. How many of the **12** weights in $W^{(1)}$ will get updated?",
+      "ans": 0,
+      "expl": "Every gradient into $W^{(1)}$ carries the factor ReLU′(−4) = 0, so all 12 gradients are exactly 0 and **0** weights move. **12** is the shape-counting trap — counting entries instead of gradients. The other factors are alive ((ŷ − y) = −0.5, σ′(0) = 0.25); the ReLU gate alone kills the product."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 3 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-fn-q11"],
+      "scenario": "TOY",
+      "q": "The loss is $L = \\tfrac12(\\hat{y}-y)^2$. If **y = 1**, compute $\\partial L/\\partial W_{12}$.",
+      "eq": "$X=\\begin{bmatrix}2&1&0&1&2\\\\3&2&1&0&1\\\\0&1&2&3&2\\\\1&0&1&2&1\\\\2&1&0&1&0\\end{bmatrix},\\quad W=\\begin{bmatrix}1&-3&0\\\\0&1&-2\\\\1&0&2\\end{bmatrix}$",
+      "ans": 0,
+      "expl": "Z₁₂ = 9 wins the single max window, so gradient flows through that cell alone; ∂L/∂ŷ = 9 − 1 = 8 and ReLU passes it (9 > 0). But W₁₂ sits on X₁₃ = 0 in the winning patch, so 8 × 1 × 1 × 0 = **0**. Zero not because ReLU died or the loss was flat — the aligned pixel happens to be 0. Summing over all nine conv positions is the trap that yields a nonzero wrong answer."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 2 marks"],
+      "qids": ["deep-learning-end-term-2026-jan-an-q13"],
+      "scenario": "MLCORPUS",
+      "q": "Build a [[vocabulary]] from this corpus and enter its size.",
+      "ans": 14,
+      "expl": "Sentence 1 gives 11 distinct types; sentence 2 adds only *deep, complex, large* → 11 + 3 = **14**. **20** is the token-count trap (corpus length, not vocabulary); **13** merges learn/learning — lemmatization was never asked. No stop-word list is printed here, so nothing gets deleted."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q11"],
+      "q": "Skip-gram with a [[window]] of size **3 on each side**: how many unique input and output pairs are generated for the sentence '**deep neural networks learn complex data patterns**'?",
+      "ans": 30,
+      "expl": "n = 7, m = 3: 2(3)(7) − 3(4) = 42 − 12 = **30**. Hand check: 3 + 4 + 5 + 6 + 5 + 4 + 3 = 30. 42 forgets boundary truncation, 15 counts unordered pairs, 21 takes one side only."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep FN · 3 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q9"],
+      "q": "The figure's [[LSTM]] encodes time series with **xₜ ∈ R³**, hidden **hₜ ∈ R⁴**, output **ŷₜ = V·hₜ + c ∈ R³**, applied to sequences of length **T = 5**. Compute the total number of trainable parameters in the entire network (all weight matrices and biases).",
+      "ans": 143,
+      "expl": "4 × (12 + 16 + 4) = 128, plus the head V(3×4) = 12 and c = 3 → **143**. Multiplying by T = 5 gives 715 — the planted trap; counting only 3 gates gives 111; dropping the biases gives 124. The ⊙ lines add nothing."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-fn-q17"],
+      "scenario": "SFDATA",
+      "q": "Normalize the attention scores with [[softmax]] to get weights $\\alpha_t$. Submit **α₁** — the first element of the α vector — to two decimal places.",
+      "ans": 0.29,
+      "range": [0.25, 0.33],
+      "expl": "Scores 1.761, 1.959, 1.994 → exponentials 5.818, 7.093, 7.348, sum 20.258; α₁ = 5.818 / 20.258 = **0.29**. Sanity check: h₁'s score is the smallest, so α₁ MUST sit under 1/3. Exam-intel: the official band 0.39–0.47 lies entirely above 1/3 — impossible from any softmax on these scores — so the graded band is re-centred on 0.29."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 3 marks"],
+      "qids": ["deep-learning-end-term-2025-sep-an-q4"],
+      "q": "Masked self-attention in the Transformer decoder: let $M \\in \\mathbb{R}^{t\\times t}$ be the ADDITIVE mask applied to the scaled dot-product scores (logits) before the softmax. If the sequence length is **t**, what is $\\sum_{i=1}^{t} M_{ii}$, the summation of all diagonal elements of $M$?",
+      "opts": ["$-\\infty$", "$\\infty$", "0", "$t$", "Indeterminate"],
+      "ans": 2,
+      "expl": "j = i satisfies j ≤ i, so every $M_{ii}=0$ and the sum is **0** for any t. **t** is the multiplicative 0/1 trap — 1s on the diagonal belong to a mask that MULTIPLIES, not adds. −∞ is the sum strictly ABOVE the diagonal, not on it."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 2 marks", "2026-Jan FN · 2 marks"],
+      "qids": ["deep-learning-end-term-2025-may-an-q112", "deep-learning-end-term-2026-jan-fn-q18"],
+      "scenario": "MJF",
+      "q": "What will be the number of parameters in the Multi-Head Attention? (**ignore the bias**)",
+      "ans": 12288,
+      "expl": "Per head $2048+2048+1024 = 5120$; two heads give $10240$; add $W_O$ ($64\\times32$) $= 2048$ → $\\mathbf{12288}$. **10240** forgot $W_O$; **16384** is the dead $4d^2$ shortcut. Multiplying by the sequence length is the shared-weights trap — and both papers printed this word for word."
+    }
+  ]
+}

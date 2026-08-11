@@ -1,0 +1,328 @@
+{
+  "id": "se-et-coverage-cyclomatic",
+  "title": "Inside the code: coverage & V(G)",
+  "sub": "branch coverage · multiple condition · V(G) = P + 1",
+  "marks": "4–8 marks/sitting · asked in all 5 papers",
+  "glyph": "🔀",
+  "appearances": 9,
+  "terms": ["branch coverage", "multiple condition coverage", "atomic condition", "cyclomatic complexity", "predicate", "path coverage"],
+  "gloss": {
+    "decision": ["DECISION — a point where running code picks between two ways forward", "Every `if`, every `elif`, every loop header asks one yes/no question at runtime."],
+    "branch coverage": ["BRANCH COVERAGE — every decision evaluated True at least once AND False at least once", "Each fork in the code has two roads out; your tests must drive down both."],
+    "monotone": ["MONOTONE — adding tests never removes coverage", "A superset of a covering set is still a covering set; extra tests are wasteful, never harmful."],
+    "atomic condition": ["ATOMIC CONDITION — one single comparison inside a decision", "In `a < 0 or a > 100` there are two atoms: `a < 0`, and `a > 100`."],
+    "multiple condition coverage": ["MULTIPLE CONDITION COVERAGE — every feasible True/False combination of each decision's atomic conditions", "Stronger than branch coverage: it looks inside the `or`/`and`, atom by atom."],
+    "infeasible combination": ["INFEASIBLE COMBINATION — a True/False combo no input can ever produce", "A length can't be < 3 and > 8 at once — exclude it from the checklist, don't chase it."],
+    "cyclomatic complexity": ["CYCLOMATIC COMPLEXITY V(G) — number of linearly independent paths = predicates + 1", "Count the yes/no forks, add 1; cross-check with V(G) = E − N + 2 on the flow graph."],
+    "predicate": ["PREDICATE — a yes/no test that forks the flow: every if, elif, and loop header", "`else` is never one — it is just the No road of a test already counted."],
+    "path coverage": ["PATH COVERAGE — test every linearly independent route through the code", "The number of routes needed is exactly V(G), the cyclomatic complexity."],
+    "control-flow graph": ["CONTROL-FLOW GRAPH (CFG) — the code drawn as boxes (statements) and arrows (possible next steps)", "Forks send out two arrows; loop bodies arrow back to the loop header."]
+  },
+  "slides": [
+    {
+      "t": "story",
+      "title": "Two roads out of every if",
+      "text": "Your code passed all ten tests — then crashed in production, on a line no test ever reached. Passing tests mean little if half the code never ran.\n\nCoverage criteria measure what your tests actually exercised. Start here: every [[decision]] — every `if`, every loop header — is a fork with two roads out, True and False. [[branch coverage]] demands the test set drive **both roads of every fork** at least once.\n\nOne run follows one road. So even a single if/else needs two tests: one input that makes the condition True, one that makes it False. This chapter: branch coverage, its stronger sibling, and the formula that counts the roads.",
+      "graph": {
+        "nodes": [
+          { "id": "IF", "x": 2, "y": 0, "h": "condition?" },
+          { "id": "T", "x": 0, "y": 1, "h": "True road" },
+          { "id": "F", "x": 4, "y": 1, "h": "False road" },
+          { "id": "END", "x": 2, "y": 2 }
+        ],
+        "edges": ["IF>T", "IF>F", "T>END", "F>END"]
+      }
+    },
+    {
+      "t": "classify",
+      "hint": "A delivery app flags odd speeds: `if kmph < 20 or kmph > 80`. **Sort each reading by the road it takes.**",
+      "buckets": ["True — flagged", "False — passes"],
+      "mode": "swipe",
+      "items": [
+        { "txt": "🛵 10 kmph", "k": 0 },
+        { "txt": "🛵 90 kmph", "k": 0 },
+        { "txt": "🛵 50 kmph", "k": 1 },
+        { "txt": "🛵 20 kmph", "k": 1 },
+        { "txt": "🛵 80 kmph", "k": 1 },
+        { "txt": "🛵 100 kmph", "k": 0 }
+      ],
+      "expl": "20 and 80 both land **False** — 20 < 20 and 80 > 80 are lies. Boundary readings sit inside the range, so the flag road never runs from them. Two comparisons, one [[decision]] — coverage watches the fork's single verdict. The exam builds a whole trap on exactly this."
+    },
+    {
+      "t": "taps",
+      "hint": "One test drives one road. **Tap every set that covers both roads** of the flag decision `kmph < 20 or kmph > 80`.",
+      "items": [
+        { "txt": "{10, 90}", "ok": false },
+        { "txt": "{20, 80}", "ok": false },
+        { "txt": "{10, 50}", "ok": true },
+        { "txt": "{90, 20}", "ok": true },
+        { "txt": "{40, 60}", "ok": false }
+      ],
+      "expl": "{10, 90} feels thorough — two bad speeds — but both take the True road, so the False road never runs. {20, 80} is the boundary bait: both land False. A covering set pairs **one value each side**: {10, 50} and {90, 20} do it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q2"],
+      "q": "Which of the following test cases ensures [[branch coverage]] for the code below? `if x < y:` sets `min = x`; `else:` sets `min = y`.",
+      "opts": ["x = 5, y = 10", "x = 15, y = 10", "Both x = 5, y = 10 and x = 15, y = 10", "Only when x = y"],
+      "ans": 2,
+      "expl": "One run follows one road: 5 < 10 drives True, 15 < 10 drives False — you need both. Either single case alone is 50% coverage. And x = y makes `x < y` False, so it is stuck on the else road too."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q2"],
+      "q": "Which of the following test cases ensures [[branch coverage]] for `categorize(value)` below? It returns \"Out of range\" when `value < 0 or value > 100`, else \"Valid range\".",
+      "opts": ["{-10, 110}", "{50, 90}", "{0, 100}", "{-10, 50}"],
+      "ans": 3,
+      "expl": "-10 drives the decision True, 50 drives it False — 100% branch coverage. {-10, 110} are two invalids: both True, the valid branch never runs. {0, 100} is the boundary bait — 0 < 0 and 100 > 100 are both False, so only the valid branch runs; boundary value analysis and branch coverage are **different criteria**."
+    },
+    {
+      "t": "story",
+      "title": "When decisions nest",
+      "text": "Real code nests. Put a second `if` inside the `else` and there are two decisions — four outcomes to witness: D1 True, D1 False, D2 True, D2 False.\n\nThe recipe doesn't change, it just gets longer: for every [[decision]], at least one input making it True and one making it False. Three well-chosen inputs can cover a two-decision nest.\n\nOne comfort: coverage is [[monotone]] — adding tests never un-covers anything, so any superset of a covering set still covers. The exam offers a fat five-value set hoping its size makes you suspicious. Size is never the problem; a missing witness is."
+    },
+    {
+      "t": "classify",
+      "hint": "A pump alarm: danger outside 10–90 psi, then low vs high. **Trace each pressure — which word does it print?**",
+      "buckets": ["danger", "low", "high"],
+      "mode": "tap",
+      "graph": {
+        "nodes": [
+          { "id": "D1", "x": 2, "y": 0, "h": "psi<10 or psi>90" },
+          { "id": "danger", "x": 0, "y": 1 },
+          { "id": "D2", "x": 3, "y": 1, "h": "psi<=40" },
+          { "id": "low", "x": 2, "y": 2 },
+          { "id": "high", "x": 4, "y": 2 },
+          { "id": "END", "x": 2, "y": 3 }
+        ],
+        "edges": ["D1>danger", "D1>D2", "D2>low", "D2>high", "danger>END", "low>END", "high>END"]
+      },
+      "items": [
+        { "txt": "5 psi", "k": 0 },
+        { "txt": "95 psi", "k": 0 },
+        { "txt": "25 psi", "k": 1 },
+        { "txt": "70 psi", "k": 2 },
+        { "txt": "40 psi", "k": 1 },
+        { "txt": "90 psi", "k": 2 }
+      ],
+      "expl": "90 is the sly one: 90 > 90 is False, so it survives D1, fails psi ≤ 40, and prints high. Covering all four outcomes needs one danger value, one low, one high. The last two both witness D1 False for free."
+    },
+    {
+      "t": "worked",
+      "h": "Three tests, four outcomes",
+      "intro": "Same pump code: danger outside 10–90, then low ≤ 40, else high. Build the smallest branch-covering set:",
+      "graph": {
+        "nodes": [
+          { "id": "D1", "x": 2, "y": 0, "h": "psi<10 or psi>90" },
+          { "id": "danger", "x": 0, "y": 1 },
+          { "id": "D2", "x": 3, "y": 1, "h": "psi<=40" },
+          { "id": "low", "x": 2, "y": 2 },
+          { "id": "high", "x": 4, "y": 2 },
+          { "id": "END", "x": 2, "y": 3 }
+        ],
+        "edges": ["D1>danger", "D1>D2", "D2>low", "D2>high", "danger>END", "low>END", "high>END"]
+      },
+      "steps": [
+        {
+          "prompt": "D1 True needs a witness —",
+          "opts": ["psi = 5", "psi = 90"],
+          "ans": 0,
+          "reveal": "5 < 10 → the danger road. 90 fails both checks — boundaries stay inside the range."
+        },
+        {
+          "prompt": "D2 True (low) needs —",
+          "opts": ["psi = 25", "psi = 95"],
+          "ans": 0,
+          "reveal": "25 survives D1, then 25 ≤ 40 → low. 95 takes the danger road and never reaches D2."
+        },
+        {
+          "prompt": "D2 False (high) needs —",
+          "opts": ["psi = 70", "psi = 40"],
+          "ans": 0,
+          "reveal": "70: D1 False, D2 False → high. {5, 25, 70} covers all four outcomes — and any superset still does."
+        }
+      ]
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q60"],
+      "q": "The code below prints \"Extreme temperature\" when `temperature < 0 or temperature > 100`; otherwise \"Cold\" when `temperature >= 0 and temperature <= 30`, else \"Hot\". Identify the set(s) of valid test cases for [[branch coverage]]. (Select all that apply.)",
+      "opts": [
+        "{temperature = 0, temperature = 100}",
+        "{temperature = -5, temperature = 20, temperature = 50}",
+        "{temperature = -5, temperature = 20, temperature = 50, temperature = 105}",
+        "{temperature = -5, temperature = 20, temperature = 100, temperature = 50, temperature = 0}"
+      ],
+      "ans": [1, 2, 3],
+      "expl": "{-5, 20, 50} covers all four outcomes with three witnesses: -5 (Extreme), 20 (Cold), 50 (Hot). The four- and five-value sets are its supersets — coverage is [[monotone]], so they stay valid too. {0, 100} never leaves 0–100 (0 < 0 and 100 > 100 are both False), so Extreme never prints. **Partial marking**: skipping a valid superset costs as much as ticking the boundary set."
+    },
+    {
+      "t": "story",
+      "title": "Open the decision's box",
+      "text": "Branch coverage only watched each decision's final verdict. But `psi < 10 or psi > 90` hides two separate comparisons — two [[atomic condition]]s — and an `or` can keep going True without the second atom ever being True by itself.\n\n[[multiple condition coverage]] opens the box: every **feasible** True/False combination of each decision's atoms must be exercised. For `c1 or c2` that means T/F, F/T and F/F — while T/T may be an [[infeasible combination]]: no number is below 10 and above 90 at once. Infeasible combos are excluded, never chased.\n\nThis criterion is strictly stronger: a set can pass branch coverage and still fail here."
+    },
+    {
+      "t": "tablefill",
+      "hint": "[[multiple condition coverage]] on D1: `psi < 10 or psi > 90`. **Tap a chip witness for each blank combo.**",
+      "cols": ["psi < 10", "psi > 90", "witness"],
+      "rows": [
+        ["T", "T", "impossible — excluded"],
+        ["T", "F", { "ans": "5" }],
+        ["F", "T", { "ans": "95" }],
+        ["F", "F", "50"]
+      ],
+      "bank": ["5", "95", "10", "90"],
+      "expl": "T/T is infeasible — nothing sits below 10 and above 90 at once — so exclude it, never chase it. The decoy chips fail: 10 < 10 and 90 > 90 are both False, witnessing only F/F. The new demand over branch coverage: some value **above 90** must now exist."
+    },
+    {
+      "t": "contrast",
+      "hint": "Both sets drive D1 True and False. **Tap the one achieving [[multiple condition coverage]].**",
+      "graph": {
+        "nodes": [
+          { "id": "D1", "x": 2, "y": 0, "h": "psi<10 or psi>90" },
+          { "id": "danger", "x": 0, "y": 1 },
+          { "id": "D2", "x": 3, "y": 1, "h": "psi<=40" },
+          { "id": "low", "x": 2, "y": 2 },
+          { "id": "high", "x": 4, "y": 2 }
+        ],
+        "edges": ["D1>danger", "D1>D2", "D2>low", "D2>high"]
+      },
+      "a": { "txt": "{5, 25, 70}", "ok": false },
+      "b": { "txt": "{5, 25, 70, 95}", "ok": true },
+      "expl": "{5, 25, 70} drove D1 both ways — branch coverage passed — yet `psi > 90` was never True on its own, so the F/T combo is missing. Adding 95 completes every feasible combo of both decisions. Strictly stronger means exactly this: a branch-covering set can still fail."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-may-fn-q61"],
+      "q": "Same temperature code: \"Extreme\" when `temperature < 0 or temperature > 100`, else \"Cold\" when `temperature >= 0 and temperature <= 30`, else \"Hot\". Identify the set(s) of valid test cases for [[multiple condition coverage]]. (Select all that apply.)",
+      "opts": [
+        "{temperature = 0, temperature = 100}",
+        "{temperature = -5, temperature = 20, temperature = 50}",
+        "{temperature = -5, temperature = 20, temperature = 50, temperature = 105}",
+        "{temperature = -5, temperature = 20, temperature = 100, temperature = 50, temperature = 0}"
+      ],
+      "ans": [2],
+      "expl": "F/T of D1 needs a value **above 100** — only the set with 105 has one. The five-value set is the size bait: 100 > 100 is False, so `temp > 100` is never True alone. {-5, 20, 50} stops at branch coverage; {0, 100} misses both extremes. **Partial marking**: one right tick here — a sprayed extra tick costs."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q17"],
+      "q": "The password code below prints \"invalid password\" when `len(password) < 3 or len(password) > 8`; otherwise \"strong password\" when `len(password) > 5`, else \"weak password\". Identify the set of valid test cases that provides [[multiple condition coverage]].",
+      "opts": [
+        "{password = \"ab\", password = \"abcd\", password = \"abcdef\"}",
+        "{password = \"ab\", password = \"abcdefghi\", password = \"abcdef\"}",
+        "{password = \"ab\", password = \"abcdefghi\", password = \"\", password = \"abcd\"}",
+        "{password = \"ab\", password = \"abcdefghi\", password = \"abcdef\", password = \"abcd\"}"
+      ],
+      "ans": 3,
+      "expl": "Witnesses needed: T/F (\"ab\", len 2), F/T (\"abcdefghi\", len 9), then both outcomes of `len > 5` in the nest — \"abcdef\" (6) and \"abcd\" (4); T/T is an [[infeasible combination]], excluded. The set without \"abcdefghi\" never exceeds len 8, and the three-string set with it never lands in 3–5. The one with \"\" wastes it — len 0 repeats T/F while lengths 6–8 stay unvisited."
+    },
+    {
+      "t": "story",
+      "title": "Counting the roads before you travel",
+      "text": "Quiz 2 met [[cyclomatic complexity]]; the end-term asks it through real code and through [[path coverage]] — how many linearly independent routes must be tested? Exactly V(G).\n\nFast route: V(G) = P + 1, where P counts the [[predicate]]s — the yes/no forks. The rule that separates scores: **a loop header is a predicate**. Every `for` and `while` asks \"go around again?\" — that is a fork. Every `if` and every `elif` is a fork. `else` never is: it is the No road of a fork already counted.\n\nCross-check on the drawn [[control-flow graph]]: V(G) = E − N + 2 — edges minus nodes plus two. When both counts agree, the mark is safe."
+    },
+    {
+      "t": "chunks",
+      "hint": "V(G) = P + 1. **Tap every line that holds a [[predicate]]** — a fork in the flow.",
+      "render": "code",
+      "multi": true,
+      "chunks": [
+        { "txt": "def grade(marks):", "ok": false },
+        { "txt": "    for m in marks:", "ok": true },
+        { "txt": "        if m >= 80: print(\"A\")", "ok": true },
+        { "txt": "        elif m >= 50: print(\"B\")", "ok": true },
+        { "txt": "        else:", "ok": false },
+        { "txt": "            print(\"C\")", "ok": false }
+      ],
+      "expl": "Three forks: the `for` (go around again?), the `if`, the `elif` — so V(G) = 3 + 1 = 4. `else` is the No road of a fork already counted; `def` and a bare `print` never fork. Forgetting the loop — answering 3 — is the exam's #1 planted error."
+    },
+    {
+      "t": "worked",
+      "h": "The cross-check: E − N + 2",
+      "intro": "The same grade() function, drawn as a [[control-flow graph]]. Count V(G) the second way:",
+      "graph": {
+        "nodes": [
+          { "id": "FOR", "x": 2, "y": 0, "h": "loop?" },
+          { "id": "EXIT", "x": 5, "y": 1 },
+          { "id": "IF80", "x": 2, "y": 1, "h": "m>=80" },
+          { "id": "A", "x": 0, "y": 2 },
+          { "id": "IF50", "x": 3, "y": 2, "h": "m>=50" },
+          { "id": "B", "x": 2, "y": 3 },
+          { "id": "C", "x": 4, "y": 3 }
+        ],
+        "edges": ["FOR>IF80", "FOR>EXIT", "IF80>A", "IF80>IF50", "IF50>B", "IF50>C", "A>FOR", "B>FOR", "C>FOR"]
+      },
+      "steps": [
+        {
+          "prompt": "Count the boxes: N =",
+          "opts": ["7", "9"],
+          "ans": 0,
+          "reveal": "The loop header, two tests, three prints, exit — 7 nodes."
+        },
+        {
+          "prompt": "Count the arrows: E =",
+          "opts": ["9", "7"],
+          "ans": 0,
+          "reveal": "Each of the 3 forks sends out 2 arrows (6), and each print loops back to the for (3) — 9 edges."
+        },
+        {
+          "prompt": "V(G) = E − N + 2 =",
+          "opts": ["4", "3"],
+          "ans": 0,
+          "reveal": "9 − 7 + 2 = 4 — same as P + 1. And path coverage needs exactly 4 linearly independent paths."
+        }
+      ]
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["software-engineering-end-term-2026-jan-an-q10"],
+      "q": "What is the [[cyclomatic complexity]] of the Python function below? `if x > 0:` holds a nested `if x % 2 == 0:` print \"A\" / `else:` print \"B\"; the outer `else:` prints \"C\".",
+      "opts": ["2", "3", "4", "5"],
+      "ans": 1,
+      "expl": "Two predicates — `x > 0` and `x % 2 == 0` — so V(G) = 2 + 1 = 3; no loop here. Counting the two `else` lines gives the 4 and 5 traps: an else is an edge, never a fork. Cross-check: E = 7, N = 6, so 7 − 6 + 2 = 3."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["software-engineering-end-term-2024-sep-an-q16"],
+      "q": "`countDivisorsInRange` below runs a `for num in range(lower, upper + 1)`, a nested `for i in range(1, num + 1)`, and an `if num % i == 0` inside. Identify the number of linearly independent paths to be tested for [[path coverage]].",
+      "opts": ["2", "3", "4", "5"],
+      "ans": 2,
+      "expl": "Linearly independent paths = V(G). Predicates: outer `for`, inner `for`, the `if` — 3 + 1 = 4. The planted 3 is either forgetting the + 1 or dropping a loop; 5 counts the if's else edge as a fourth fork. Cross-check: E = 9, N = 7, so 9 − 7 + 2 = 4.",
+      "why": {
+        "q": "Quick why-check — each `for` line counts because:",
+        "opts": ["a loop header decides: go around again, or exit", "loops repeat code, so they multiply the paths"],
+        "ans": 0,
+        "txt": "exactly — a loop header is one two-way fork, worth exactly one predicate."
+      }
+    },
+    { "t": "speedintro" },
+    {
+      "t": "mcq",
+      "speed": true,
+      "badges": ["2025-Sep AN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-an-q3"],
+      "q": "What is the [[cyclomatic complexity]] of `process_numbers` below? A `for n in numbers` wraps `if not isinstance(n, int)` / `elif n < 0` / `else`.",
+      "opts": ["2", "3", "4", "5"],
+      "ans": 2,
+      "expl": "for + if + elif = 3 predicates, so V(G) = 4. The planted 3 forgets the `for`; the planted 5 counts the `else`. Cross-check: E = 10, N = 8, so 10 − 8 + 2 = 4."
+    },
+    {
+      "t": "mcq",
+      "speed": true,
+      "badges": ["2025-Sep FN · 4 marks"],
+      "qids": ["software-engineering-end-term-2025-sep-fn-q5"],
+      "q": "What is the [[cyclomatic complexity]] of `classify_scores` below? A `for score in scores` wraps `if score >= 90` / `elif score >= 75` / `elif score >= 50` / `else`.",
+      "opts": ["2", "3", "4", "5"],
+      "ans": 3,
+      "expl": "for + if + elif + elif = 4 predicates, so V(G) = 5. Forget the loop and you land exactly on the planted 4. The final `else` is the fall-through edge of the last `elif`, never a predicate. Cross-check: E = 13, N = 10, so 13 − 10 + 2 = 5."
+    }
+  ]
+}

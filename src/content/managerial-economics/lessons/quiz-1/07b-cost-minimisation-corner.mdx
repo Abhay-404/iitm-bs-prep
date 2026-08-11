@@ -1,0 +1,152 @@
+---
+id: q1-l7b-cost-minimisation-corner
+title: "Cost minimisation: corners"
+exam: Quiz-1
+week: 5
+order: 7.5
+marksPerSitting: 3.8
+recurs: "5/5"
+concept: cost-minimisation
+prereqs: [q1-l7-cost-minimisation]
+questionIds:
+  - managerial-economics-quiz-1-2026-may-q19
+  - managerial-economics-quiz-1-2026-may-q20
+  - managerial-economics-quiz-1-2026-jan-q11
+  - managerial-economics-quiz-1-2026-jan-q12
+  - managerial-economics-quiz-1-2026-jan-q13
+  - managerial-economics-quiz-1-2024-may-q181
+  - managerial-economics-quiz-1-2025-jan-q220
+  - managerial-economics-quiz-1-2025-jan-q221
+  - managerial-economics-quiz-1-2025-jan-q222
+  - managerial-economics-quiz-1-2025-may-q271
+  - managerial-economics-quiz-1-2025-may-q272
+  - managerial-economics-quiz-1-2025-may-q273
+glossary:
+  - term: perfect substitutes
+    gloss: Two inputs that trade off at a fixed rate — one always does the same job as a fixed amount of the other. The production function adds them.
+  - term: corner solution
+    gloss: An answer that uses all of one input and exactly zero of the other. The optimum sits at the end of the isoquant, not in the middle.
+  - term: fixed proportions
+    gloss: A technology where inputs must be used in one unchangeable recipe, like two workers per machine. Also called Leontief.
+  - term: bang per buck
+    gloss: Extra output bought by one more rupee spent on an input. MPL/w for labour, MPK/r for capital.
+  - term: isoquant
+    gloss: A line joining every input combination that makes the same output.
+---
+
+<Hook>
+A chair takes 5 hours of work. A person charges $20 an hour. A machine charges
+$30 an hour and does exactly the same job. How many machine-hours should you
+rent? **Zero.** Not "a few". Zero — and the paper has asked for that zero, as its
+own separately marked question, in every sitting.
+</Hook>
+
+<Idea>
+When the two inputs are <T>perfect substitutes</T> — added in the function, or
+described as so many hours "of labour or machinery in any combination" — one of
+them is simply the better buy per unit of output, at every quantity. There is no
+reason to ever touch the other. The answer is a <T>corner solution</T>: all of
+the winner, exactly zero of the loser. The tangency recipe cannot help you,
+because a straight <T>isoquant</T> and a straight isocost line never touch at one
+tidy point.
+</Idea>
+
+<Recipe title="Corner and fixed-proportion technologies">
+
+**Confirm the technology first.** Inputs added ($q = 10L + 2K$), or constant
+marginal products, or the phrase "in any combination" — that is perfect
+substitutes. Then:
+
+1. Compute <T>bang per buck</T> for each input: $MP_L/w$ and $MP_K/r$.
+   (Equivalently compare cost per unit of output, $w/MP_L$ against $r/MP_K$, and
+   take the *smaller*. Same decision, either way round.)
+2. Whichever is larger, that input wins **completely**.
+   Labour wins $\Rightarrow K^* = 0$. Capital wins $\Rightarrow L^* = 0$.
+3. Make the winner carry the whole output on its own:
+   $MP_L \cdot L^* = q \Rightarrow L^* = q/MP_L$. When the stem is written in
+   hours per unit ("5 hours of labour or machinery"), the winner just absorbs all
+   the hours: $L^* = 5$.
+4. Total cost is then one multiplication: $TC = wL^*$ (or $rK^*$). The exam
+   charges a separate mark for it.
+5. **Tie-break.** If $MP_L/w = MP_K/r$ exactly, every mix on the isoquant costs
+   the same. The mix is not pinned down, but the total cost still is — so answer
+   the total-cost question with confidence even when you are unsure of the pair.
+6. **"Is the firm currently minimising its costs?"** If the current mix uses any
+   positive amount of the losing input, the answer is **No**. There is no
+   "mostly right" mix here.
+
+**Leontief, or <T>fixed proportions</T>.** If the stem says the firm "requires
+exactly two full-time workers to operate each piece of machinery", or the
+function is $q = \min(\alpha L, \beta K)$, none of the above applies. The ratio is
+welded in by the technology: you buy inputs in that recipe and **prices do not
+change the mix at all**. Set $\alpha L = \beta K = q$ and read both quantities off.
+Wages could triple and you would still hire two workers per machine.
+
+</Recipe>
+
+<Worked qid="managerial-economics-quiz-1-2025-jan-q220">
+
+The figure gives the linear production function $q = 10L + 2K$, with $w = \$5$
+and $r = \$2$. Produce 200 units.
+
+**Step 1 — read the marginal products straight off.** No calculus: a linear
+function's coefficients *are* its marginal products. $MP_L = 10$, $MP_K = 2$.
+(The paper asks for these as their own one-mark questions first.)
+
+**Step 2 — bang per buck.**
+
+| Input | MP | Price | Output per dollar |
+|---|---|---|---|
+| Labour | 10 | $5 | $10/5 = 2$ |
+| Capital | 2 | $2 | $2/2 = 1$ |
+
+A dollar spent on labour buys twice the output. **Labour wins outright.**
+
+**Step 3 — the corner.** $K^* = \mathbf{0}$. That is the separately marked half
+of the block (`managerial-economics-quiz-1-2025-jan-q221`), worth the same two
+marks as the $L^*$ half.
+
+**Step 4 — labour carries all 200 units.** $10L = 200 \Rightarrow \mathbf{L^* = 20}$.
+
+**Step 5 — total cost.** $TC = 5(20) + 2(0) = \mathbf{\$100}$
+(`managerial-economics-quiz-1-2025-jan-q222`).
+
+**Notice what just happened.** Capital is the *cheaper* input — $2 an hour
+against $5 — and it still gets nothing, because labour is five times as
+productive. Price alone never decides. Only the ratio does.
+
+</Worked>
+
+<Trap>
+
+**1. Writing $K^*$ equal to $L^*$.** The single most wasted mark in the paper.
+The student answers $L^* = 5$ correctly, sees the next blank asking for $K^*$,
+and writes **5** again. The key is **0**. The two blanks are worth the same;
+half the block is thrown away on autopilot.
+
+**2. "Is it minimising its costs?" — the option saying "Yes".** It has been asked
+twice and keyed **No** both times, and the two sittings have the prices
+*swapped*, so remembering the story from one paper gets the other backwards.
+In `managerial-economics-quiz-1-2024-may-q181` labour costs $30 and machinery
+$15, and the firm is using 3 hours of labour per machine-hour. In
+`managerial-economics-quiz-1-2026-jan-q11` labour costs $15 and machinery $30,
+and the firm is using 3 hours of *machine* time per labour-hour. Different
+stories, same answer: the firm is loading up on the expensive input, and even one
+hour of it would be too many.
+
+**3. Assuming the answer never changes.** `managerial-economics-quiz-1-2025-may-q271`
+has *word-for-word* the stem of the worked example above, and its key is
+$L^* = 0$, $K^* = 100$ — the exact opposite corner. The function there is
+$q = 5L + 2K$ with the same $w = \$5$, $r = \$2$, so $MP_L/w = 5/5 = 1$ and
+$MP_K/r = 2/2 = 1$: a dead tie. Every mix costs $200, which is why the
+total-cost question still has one clean answer. Recompute the ratios every single
+time; never recall the number.
+
+**4. Choosing on price alone, or on productivity alone.** In the worked example
+the cheap input loses. In the chair questions both inputs do identical work, so
+the productivities tie and the cheap one wins. Only $MP/\text{price}$ handles
+both cases.
+
+</Trap>
+
+<Practice />

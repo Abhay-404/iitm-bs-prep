@@ -1,0 +1,1057 @@
+{
+ "id": "dl-et-rnn",
+ "title": "Networks that remember",
+ "sub": "RNN trace · BPTT · param counting · LSTM/GRU",
+ "marks": "30 marks bank-wide · asked in all 5 papers",
+ "glyph": "🔁",
+ "appearances": 14,
+ "terms": [
+  "RNN",
+  "hidden state",
+  "recurrent weight",
+  "unrolling",
+  "BPTT",
+  "weight sharing",
+  "LSTM",
+  "GRU",
+  "gate",
+  "update gate",
+  "cell state"
+ ],
+ "gloss": {
+  "RNN": [
+   "RNN — RECURRENT NEURAL NETWORK",
+   "A network with a loop: each step's hidden state feeds the next step, so the past influences the present."
+  ],
+  "hidden state": [
+   "HIDDEN STATE sₜ — the running memory",
+   "One number (or vector) summarising everything the network has seen up to step t."
+  ],
+  "recurrent weight": [
+   "RECURRENT WEIGHT w — the memory wire's strength",
+   "The weight on the state→state connection; the SAME w is reused at every time step."
+  ],
+  "unrolling": [
+   "UNROLLING — drawing the loop as a chain",
+   "Copy the cell once per time step and let the state flow left to right; same weights in every copy."
+  ],
+  "BPTT": [
+   "BPTT — BACKPROPAGATION THROUGH TIME",
+   "Backprop on the unrolled chain: a recurrent weight collects gradient from EVERY step it acted in, summed over paths."
+  ],
+  "weight sharing": [
+   "WEIGHT SHARING — one stamp, many steps",
+   "The same U, W, V are reused at every time step, so the parameter count never grows with sequence length."
+  ],
+  "LSTM": [
+   "LSTM — LONG SHORT-TERM MEMORY",
+   "A gated RNN cell: a cell-state conveyor plus forget, input and output gates decide what to keep, write and show."
+  ],
+  "GRU": [
+   "GRU — GATED RECURRENT UNIT",
+   "The slimmer gated cell: one update gate replaces forget+input, and the cell state is merged into the hidden state."
+  ],
+  "gate": [
+   "GATE — a 0-to-1 valve",
+   "A sigmoid layer whose output multiplies a signal element-wise: 0 blocks it, 1 lets it through."
+  ],
+  "update gate": [
+   "UPDATE GATE zₜ — GRU's two-in-one valve",
+   "Decides how much old state to keep AND how much new candidate to write: (1−z)·old + z·new."
+  ],
+  "reset gate": [
+   "RESET GATE rₜ — GRU's second valve",
+   "Controls how much past state enters the new candidate; GRU-only — LSTMs have none."
+  ],
+  "cell state": [
+   "CELL STATE cₜ — the LSTM's conveyor belt",
+   "The long-term memory line that gates edit additively; separate from the hidden state hₜ."
+  ],
+  "vanishing gradient": [
+   "VANISHING GRADIENT — the signal that fades backwards",
+   "Long chains multiply many small slopes; the product shrinks towards zero, so early steps stop learning."
+  ],
+  "sigmoid": [
+   "SIGMOID σ — the 0-to-1 squasher",
+   "σ(z) = 1/(1+e⁻ᶻ): any number becomes something strictly between 0 and 1; σ(0) = 0.5."
+  ],
+  "sigmoid derivative": [
+   "SIGMOID DERIVATIVE — s(1−s)",
+   "The sigmoid's slope, read off its own output s; at most 0.25, reached at s = 0.5."
+  ],
+  "softmax": [
+   "SOFTMAX — scores → probabilities",
+   "Exponentiate each output score and divide by their total: positive numbers that sum to 1."
+  ],
+  "cross-entropy": [
+   "CROSS-ENTROPY LOSS — −ln(probability of the true class)",
+   "Zero when the net is 100% sure and right; explodes as confidence in the truth drops."
+  ],
+  "one-hot": [
+   "ONE-HOT LABEL — 1 at the true class, 0 elsewhere",
+   "The target vector y: a single 1 marking the right answer, zeros everywhere else."
+  ],
+  "gradient descent": [
+   "GRADIENT DESCENT — w ← w − η × gradient",
+   "Nudge the weight a small step AGAINST its gradient; η is the learning rate."
+  ],
+  "chain rule": [
+   "CHAIN RULE — effects through a chain multiply",
+   "When a change passes through several steps, multiply each step's local slope to get the total effect."
+  ]
+ },
+ "scenarios": {
+  "MTOY": "The 2025-May toy [[RNN]] (figure): one [[sigmoid]] hidden neuron, **linear** output neuron, sₜ = σ(w·sₜ₋₁ + u·xₜ), ŷ = v·s₂, no biases. Givens: **w = 1**, **u = 1**, **v = 2**, **s₀ = 0**, **x₁ = −ln 3**, **x₂ = −¼**, target **y = 0**, loss **L = ½(ŷ − y)²**.",
+  "SATOY": "The 2025-Sep [[RNN]], unrolled two steps (figure): sₜ = σ(U·xₜ + W·sₜ₋₁), oₜ = [[softmax]](V·sₜ), no biases, everything scalar except V. **V = [1, −1]ᵀ** turns the scalar sₜ into two logits **[sₜ, −sₜ]**. Givens: **x₁ = 1.0**, **x₂ = 2.0**, **s₀ = 0**, **U = 0.5**, **W = 0.2**, targets **y₁ = [1, 0]**, **y₂ = [0, 1]**.",
+  "PASSRNN": "A character-level [[RNN]] generates passwords from **8** possible characters, each a [[one-hot]] vector of length 8. Cell: sₜ = tanh(U·xₜ + W·sₜ₋₁ + b), ŷₜ = [[softmax]](V·sₜ + c), with hidden **sₜ ∈ R³** and output **ŷₜ ∈ R⁸**. The special end-of-sequence (EOS) token is never generated."
+ },
+ "slides": [
+  {
+   "t": "story",
+   "title": "Networks with amnesia",
+   "text": "Every network so far ate one fixed-size snapshot — photo in, label out. But a sentence, a share price, a voice note arrive **piece by piece**, and the order is the meaning: 'not good' is not 'good'.\n\nThe fix is one idea: keep a running summary. At each step the [[RNN]] mixes the new input with a copy of yesterday's summary:\n\nsₜ = σ(u·xₜ + w·sₜ₋₁)\n\nThat number sₜ is the [[hidden state]] — the network's memory. The same few weights act at every single step.\n\nFirst job: learn to spot which tasks need this memory, then trace the recurrence by hand — two papers grade exactly that."
+  },
+  {
+   "t": "taps",
+   "hint": "Six product pitches. **Tap every task where the model must remember earlier inputs** to answer.",
+   "items": [
+    {
+     "txt": "📱 suggest the next word from the words typed so far",
+     "ok": true
+    },
+    {
+     "txt": "🐱 label a single photo as cat or dog",
+     "ok": false
+    },
+    {
+     "txt": "📈 predict tomorrow's Nifty from the past month of prices",
+     "ok": true
+    },
+    {
+     "txt": "🎤 turn a voice recording into text",
+     "ok": true
+    },
+    {
+     "txt": "✍️ read one scanned digit off a cheque",
+     "ok": false
+    },
+    {
+     "txt": "🎬 guess the next frame of a video clip",
+     "ok": true
+    }
+   ],
+   "expl": "Words, prices, audio and frames arrive in order — the past changes the answer, so they need a [[hidden state]]: [[RNN]] territory. A single photo or digit is one frozen snapshot — CNN territory, no time axis. That exact split is a 4-mark exam question, next."
+  },
+  {
+   "t": "msq",
+   "badges": [
+    "2026-Jan AN · 4 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2026-jan-an-q17"
+   ],
+   "q": "Which of the following tasks are appropriate examples of sequence learning problems typically solved using [[RNN]]s? Choose all correct options.",
+   "opts": [
+    "Predicting the next word in a sentence using previous words",
+    "Sentiment analysis of a movie review using the sequence of words",
+    "Classifying whether an image contains a cat or dog from a single image",
+    "Machine translation from English to French",
+    "Predicting tomorrow's stock price using past daily prices",
+    "Detecting edges in an image",
+    "Speech recognition from an audio signal over time",
+    "Identifying handwritten digits from static images",
+    "Generating captions for a video using the sequence of frames",
+    "Predicting the next frame in a video sequence"
+   ],
+   "ans": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    8,
+    9
+   ],
+   "expl": "Same test you just ran: is the data an ordered stream? Words, translations, audio, past stock prices and video frames all flow in order — sequence tasks. The cat/dog photo, edge detection and static digits are one frozen image each — CNN territory, no time axis. **Partial marking**: a missed correct or an extra wrong both cost, so test every option, never spray."
+  },
+  {
+   "t": "chunks",
+   "hint": "The loop, unrolled (drawn above). **Tap the piece that carries yesterday's state** into today's.",
+   "render": "math",
+   "graph": {
+    "nodes": [
+     {
+      "id": "s0",
+      "x": 0,
+      "y": 2,
+      "h": "given"
+     },
+     {
+      "id": "s1",
+      "x": 2,
+      "y": 2,
+      "h": "σ"
+     },
+     {
+      "id": "s2",
+      "x": 4,
+      "y": 2,
+      "h": "σ"
+     },
+     {
+      "id": "out",
+      "x": 4,
+      "y": 0,
+      "h": "ŷ"
+     },
+     {
+      "id": "x1",
+      "x": 2,
+      "y": 4
+     },
+     {
+      "id": "x2",
+      "x": 4,
+      "y": 4
+     }
+    ],
+    "edges": [
+     "s0>s1",
+     "s1>s2",
+     "x1>s1",
+     "x2>s2",
+     "s2>out"
+    ]
+   },
+   "pre": "s_2 = \\sigma(u\\,x_2 + w\\,s_1), \\qquad \\hat{y} = v\\,s_2",
+   "multi": false,
+   "chunks": [
+    {
+     "txt": "u\\,x_2",
+     "ok": false
+    },
+    {
+     "txt": "w\\,s_1",
+     "ok": true
+    },
+    {
+     "txt": "v\\,s_2",
+     "ok": false
+    }
+   ],
+   "expl": "w·s₁ is the memory wire: s₁ summarises everything before, and the [[recurrent weight]] w decides how loudly it speaks. u·x₂ carries only the fresh input; v just reads the final state out. This drawing is [[unrolling]] — the loop copied once per step, the SAME u, w, v in every copy."
+  },
+  {
+   "t": "worked",
+   "h": "The log key",
+   "intro": "[[sigmoid]] refresher on fresh numbers — exam logs exist to cancel. Evaluate σ(−ln 2) exactly.",
+   "render": "math",
+   "steps": [
+    {
+     "prompt": "$\\sigma(z) = 1/(1+e^{-z})$. For $z = -\\ln 2$, the $e^{-z}$ part equals $e^{\\ln 2}$ =",
+     "opts": [
+      "exactly 2 — e undoes ln",
+      "about 0.69"
+     ],
+     "ans": 0,
+     "reveal": "e^(ln a) = a, exactly. When a paper feeds a log into a sigmoid, the exponential cancels it to a clean integer."
+    },
+    {
+     "prompt": "so $\\sigma(-\\ln 2) = 1/(1+2)$ =",
+     "opts": [
+      "1/3",
+      "2/3"
+     ],
+     "ans": 0,
+     "reveal": "Minus in, small out: σ(−ln a) = 1/(1+a). With +ln 2 you would get 1/(1+½) = 2/3 — the sign matters."
+    },
+    {
+     "prompt": "and $\\sigma(0)$ =",
+     "opts": [
+      "0.5 — the midpoint",
+      "0"
+     ],
+     "ans": 0,
+     "reveal": "σ(0) = ½ always. Keep it handy — RNN traces are engineered to land on 0."
+    }
+   ]
+  },
+  {
+   "t": "worked",
+   "h": "One state, two steps",
+   "intro": "Fresh toy [[RNN]] (drawn above): w = 1, u = 1, v = 4, s₀ = 0, inputs x₁ = −ln 2, x₂ = −⅓, linear output. Trace it forward.",
+   "render": "math",
+   "graph": {
+    "nodes": [
+     {
+      "id": "s0",
+      "x": 0,
+      "y": 2,
+      "h": "= 0"
+     },
+     {
+      "id": "s1",
+      "x": 2,
+      "y": 2,
+      "h": "σ"
+     },
+     {
+      "id": "s2",
+      "x": 4,
+      "y": 2,
+      "h": "σ"
+     },
+     {
+      "id": "out",
+      "x": 4,
+      "y": 0,
+      "h": "ŷ linear"
+     },
+     {
+      "id": "x1",
+      "x": 2,
+      "y": 4,
+      "h": "−ln 2"
+     },
+     {
+      "id": "x2",
+      "x": 4,
+      "y": 4,
+      "h": "−⅓"
+     }
+    ],
+    "edges": [
+     "s0>s1",
+     "s1>s2",
+     "x1>s1",
+     "x2>s2",
+     "s2>out"
+    ]
+   },
+   "steps": [
+    {
+     "prompt": "$a_1 = w\\,s_0 + u\\,x_1$ =",
+     "opts": [
+      "−ln 2 — the s₀ term is zero",
+      "1 − ln 2"
+     ],
+     "ans": 0,
+     "reveal": "s₀ = 0 kills the memory term at step 1 — only the input speaks."
+    },
+    {
+     "prompt": "$s_1 = \\sigma(-\\ln 2)$ =",
+     "opts": [
+      "1/3",
+      "2/3"
+     ],
+     "ans": 0,
+     "reveal": "The log key: e^(ln 2) = 2, so 1/(1+2) = ⅓."
+    },
+    {
+     "prompt": "$a_2 = 1\\cdot\\tfrac{1}{3} + 1\\cdot(-\\tfrac{1}{3})$ =",
+     "opts": [
+      "0 — memory and input cancel",
+      "2/3"
+     ],
+     "ans": 0,
+     "reveal": "So s₂ = σ(0) = ½. Papers engineer this cancellation on purpose — expect it."
+    },
+    {
+     "prompt": "$\\hat{y} = v\\,s_2 = 4 \\times \\tfrac{1}{2}$ =",
+     "opts": [
+      "2 — linear means no squash",
+      "σ(2) = 0.88"
+     ],
+     "ans": 0,
+     "reveal": "The output neuron is LINEAR: multiply and stop. Squashing it anyway is the classic slip."
+    }
+   ]
+  },
+  {
+   "t": "numeric",
+   "badges": [
+    "2025-May · 1 mark"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-may-an-q117"
+   ],
+   "scenario": "MTOY",
+   "q": "Find **s₁**.",
+   "eq": "sₜ = σ(w·sₜ₋₁ + u·xₜ)",
+   "ans": 0.25,
+   "hints": [
+    "s₀ = 0 — only u·x₁ survives the first step",
+    "σ(−ln 3): the log key puts e^(ln 3) = 3 downstairs"
+   ],
+   "expl": "a₁ = 1·0 + 1·(−ln 3) = −ln 3, so s₁ = 1/(1+e^(ln 3)) = 1/(1+3) = **0.25**. Dropping the minus sign gives σ(+ln 3) = 3/4 = 0.75 — the sign trap. Same log key as the drill, new base."
+  },
+  {
+   "t": "numeric",
+   "badges": [
+    "2025-May · 2 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-may-an-q118"
+   ],
+   "scenario": "MTOY",
+   "q": "Find **s₂**.",
+   "eq": "sₜ = σ(w·sₜ₋₁ + u·xₜ)",
+   "ans": 0.5,
+   "hints": [
+    "s₁ = 0.25 now feeds the second step through w",
+    "w·s₁ + u·x₂ = 0.25 − 0.25"
+   ],
+   "expl": "a₂ = w·s₁ + u·x₂ = 0.25 − 0.25 = 0, so s₂ = σ(0) = **0.5**. Forgetting the memory term w·s₁ gives σ(−0.25) = 0.44 — the whole point of an [[RNN]] is that s₁ enters step 2. The engineered cancellation also parks σ′ at its maximum, 0.25 — the gradient question will collect it."
+  },
+  {
+   "t": "numeric",
+   "badges": [
+    "2025-May · 1 mark"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-may-an-q119"
+   ],
+   "scenario": "MTOY",
+   "q": "Find **ŷ**.",
+   "eq": "ŷ = v·s₂ (output neuron is linear)",
+   "ans": 1,
+   "hints": [
+    "the straight-line symbol on the output = identity, no sigmoid"
+   ],
+   "expl": "Linear output: ŷ = v·s₂ = 2 × 0.5 = **1**. Squashing it — σ(1) = 0.73 — is the planted slip; the straight-line symbol in the figure means identity. With y = 0 the loss is L = ½(1−0)² = 0.5; hold that for the next act."
+  },
+  {
+   "t": "worked",
+   "h": "A classifier head",
+   "intro": "May's toy ended linear; September's ends in a [[softmax]] over two classes. Fresh head: logits z = [ln 2, −ln 2], [[one-hot]] target y = [0, 1].",
+   "render": "math",
+   "steps": [
+    {
+     "prompt": "$e^{\\ln 2} = 2$ and $e^{-\\ln 2} = \\tfrac{1}{2}$, so $o_1 = \\frac{2}{2 + 1/2}$ =",
+     "opts": [
+      "0.8",
+      "0.5"
+     ],
+     "ans": 0,
+     "reveal": "o = [0.8, 0.2]: exponentiate each logit, divide by the sum — a softmax always sums to 1."
+    },
+    {
+     "prompt": "shortcut for mirrored logits [z, −z]: $o_1 = \\sigma(2z)$. Check: $\\sigma(2\\ln 2) = 1/(1+e^{-\\ln 4})$ =",
+     "opts": [
+      "1/(1+¼) = 0.8 — matches",
+      "½"
+     ],
+     "ans": 0,
+     "reveal": "Two mirrored logits collapse softmax into one sigmoid of the gap 2z — your fast lane for the Sep trace."
+    },
+    {
+     "prompt": "the target's 1 sits in slot 2, so [[cross-entropy]] $L = -\\ln(o_2) = -\\ln(0.2)$ =",
+     "opts": [
+      "1.61",
+      "0.22 — that's −ln(0.8)"
+     ],
+     "ans": 0,
+     "reveal": "Read the TARGET's position, not the model's favourite: −ln 0.2 ≈ 1.61, painful because 80% of the mass went to the wrong class."
+    }
+   ]
+  },
+  {
+   "t": "mcq",
+   "badges": [
+    "2025-Sep AN · 1 mark"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-sep-an-q14"
+   ],
+   "scenario": "SATOY",
+   "q": "Compute the output **o₁** at the first timestep (i = 1). Choose the closest option.",
+   "opts": [
+    "[0.78, 0.22]",
+    "[0.82, 0.18]",
+    "[0.64, 0.36]",
+    "[0.25, 0.75]"
+   ],
+   "ans": 0,
+   "expl": "s₁ = σ(0.5·1.0 + 0.2·0) = σ(0.5) = 0.622, logits [0.622, −0.622], and the mirrored-logit shortcut gives o₁ = σ(2×0.622) = σ(1.245) = 0.776. Closest: **[0.78, 0.22]**. [0.82, 0.18] is the SECOND timestep's answer — don't grab it early."
+  },
+  {
+   "t": "mcq",
+   "badges": [
+    "2025-Sep AN · 1 mark"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-sep-an-q15"
+   ],
+   "scenario": "SATOY",
+   "q": "Compute the output **o₂** at the second timestep (i = 2). Choose the closest option.",
+   "opts": [
+    "[0.78, 0.22]",
+    "[0.22, 0.36]",
+    "[0.82, 0.18]",
+    "[0.25, 0.75]"
+   ],
+   "ans": 2,
+   "expl": "a₂ = 0.5·2.0 + 0.2·0.622 = 1.124, s₂ = σ(1.124) = 0.755, o₂ = σ(2×0.755) → **[0.82, 0.18]**. [0.78, 0.22] is the frozen-state trap — forgetting that s₁ now rides in through W. [0.22, 0.36] doesn't even sum to 1, so no softmax can produce it."
+  },
+  {
+   "t": "contrast",
+   "hint": "September's head at t = 2: o₂ = [0.82, 0.18], target y₂ = [0, 1]. **Tap the probability cross-entropy reads.**",
+   "a": {
+    "txt": "0.82 — slot 1",
+    "ok": false
+   },
+   "b": {
+    "txt": "0.18 — slot 2",
+    "ok": true
+   },
+   "expl": "The 1 in y₂ = [0, 1] marks slot 2 as the true class, so L = −ln(0.18) — the model's confident 0.82 sits on the WRONG class. Grabbing 0.82 gives −ln(0.82) = 0.20, the exam's favourite wrong answer on the next question."
+  },
+  {
+   "t": "numeric",
+   "badges": [
+    "2025-Sep AN · 1 mark"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-sep-an-q16"
+   ],
+   "scenario": "SATOY",
+   "q": "The network does email spam detection. Compute the [[cross-entropy]] loss at the final time step (t = 2), correct to two decimal places.",
+   "ans": 1.71,
+   "range": [
+    1.65,
+    1.76
+   ],
+   "hints": [
+    "y₂ = [0, 1]: the TRUE class is slot 2, probability 0.181",
+    "natural log, not log₁₀"
+   ],
+   "expl": "L = −ln(o₂ at the true slot) = −ln(0.181) = **1.71**. Reading the target as [1, 0] gives −ln(0.819) = 0.20; using log₁₀ gives 0.74 — natural log is the convention. 1.71 is worse than the coin-flip loss ln 2 = 0.69, fitting for a model that put 82% on the wrong class."
+  },
+  {
+   "t": "story",
+   "title": "Blame that travels through time",
+   "text": "Training means [[gradient descent]]: nudge w against $\\partial L/\\partial w$. But w is the [[recurrent weight]] — it acted at *every* step. Change w and s₁ changes, which changes s₂ *again through w*. So [[BPTT]] must **sum over every path** back through time: the direct path, the one-step-back path, and so on.\n\nThe exam is merciful: it sets s₀ = 0, so the deep path multiplies into zero and dies. What survives is one clean [[chain rule]] product of four local slopes — loss, output weight, sigmoid slope, then s₁.\n\nWalk it on fresh numbers first; then the two 3-mark paper questions."
+  },
+  {
+   "t": "worked",
+   "h": "Backwards through the fresh net",
+   "intro": "Same fresh net as before (w = 1, u = 1, v = 4, s₀ = 0, s₁ = ⅓, s₂ = ½, ŷ = 2, y = 0, L = ½(ŷ−y)²). Walk $\\partial L/\\partial w$ link by link.",
+   "render": "math",
+   "graph": {
+    "nodes": [
+     {
+      "id": "s0",
+      "x": 0,
+      "y": 2,
+      "h": "= 0"
+     },
+     {
+      "id": "s1",
+      "x": 2,
+      "y": 2,
+      "h": "= ⅓"
+     },
+     {
+      "id": "s2",
+      "x": 4,
+      "y": 2,
+      "h": "= ½"
+     },
+     {
+      "id": "out",
+      "x": 4,
+      "y": 0,
+      "h": "ŷ = 2"
+     },
+     {
+      "id": "x1",
+      "x": 2,
+      "y": 4,
+      "h": "−ln 2"
+     },
+     {
+      "id": "x2",
+      "x": 4,
+      "y": 4,
+      "h": "−⅓"
+     }
+    ],
+    "edges": [
+     "s0>s1",
+     "s1>s2",
+     "x1>s1",
+     "x2>s2",
+     "s2>out"
+    ]
+   },
+   "steps": [
+    {
+     "prompt": "link 1 — $\\partial L/\\partial\\hat{y}$ for $L = \\tfrac{1}{2}(\\hat{y}-y)^2$:",
+     "opts": [
+      "ŷ − y = 2 — the ½ eats the square's 2",
+      "(ŷ − y)² = 4"
+     ],
+     "ans": 0,
+     "reveal": "The derivative of ½(ŷ−y)² is exactly (ŷ−y). Lose the ½ from the loss and every gradient doubles."
+    },
+    {
+     "prompt": "link 2 — through the linear output, $\\partial\\hat{y}/\\partial s_2$ =",
+     "opts": [
+      "v = 4",
+      "s₂ = ½"
+     ],
+     "ans": 0,
+     "reveal": "ŷ = v·s₂, so its slope with respect to s₂ is just v."
+    },
+    {
+     "prompt": "link 3 — through the sigmoid, $\\partial s_2/\\partial a_2 = s_2(1-s_2)$ =",
+     "opts": [
+      "½ × ½ = ¼",
+      "1 — gradients pass through whole"
+     ],
+     "ans": 0,
+     "reveal": "The [[sigmoid derivative]] is read off its own output: s(1−s), at most ¼."
+    },
+    {
+     "prompt": "link 4 — $\\partial a_2/\\partial w = s_1 + w\\,\\sigma'(a_1)\\,s_0$, and $s_0 = 0$, so:",
+     "opts": [
+      "just s₁ = ⅓ → total 2×4×¼×⅓ = ⅔",
+      "s₁ + w = 4/3"
+     ],
+     "ans": 0,
+     "reveal": "s₀ = 0 kills the through-time path — [[BPTT]]'s sum truncates to one term. Product: 2/3 ≈ 0.67."
+    }
+   ]
+  },
+  {
+   "t": "chunks",
+   "hint": "A student redid that gradient on the same fresh net. **Tap the step where it first goes wrong.**",
+   "render": "math",
+   "multi": false,
+   "chunks": [
+    {
+     "txt": "\\partial L/\\partial\\hat{y} = \\hat{y} - y = 2",
+     "ok": false
+    },
+    {
+     "txt": "\\partial\\hat{y}/\\partial s_2 = v = 4",
+     "ok": false
+    },
+    {
+     "txt": "\\partial s_2/\\partial a_2 = 1",
+     "ok": true
+    },
+    {
+     "txt": "\\partial a_2/\\partial w = s_1 = \\tfrac{1}{3}",
+     "ok": false
+    },
+    {
+     "txt": "\\partial L/\\partial w = 2\\times 4\\times 1\\times\\tfrac{1}{3} = \\tfrac{8}{3}",
+     "ok": false
+    }
+   ],
+   "expl": "Line 3: a sigmoid is not a plain wire — its slope s₂(1−s₂) = ¼ must be multiplied in, making the true answer ⅔, not 8/3. Dropping the [[sigmoid derivative]] is THE trap on the May paper: there it turns 0.125 into 0.5. Line 4 is fine — s₀ = 0 already truncated the time path."
+  },
+  {
+   "t": "numeric",
+   "badges": [
+    "2025-May · 3 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-may-an-q120"
+   ],
+   "scenario": "MTOY",
+   "q": "Find **∂L/∂w** after one [[BPTT]] pass. (Your earlier answers: s₁ = 0.25, s₂ = 0.5, ŷ = 1.)",
+   "ans": 0.125,
+   "hints": [
+    "four links: (ŷ−y) × v × σ′(a₂) × s₁",
+    "σ′(a₂) = 0.5 × 0.5 = 0.25 — don't skip it"
+   ],
+   "expl": "∂L/∂w = (ŷ−y) × v × σ′(a₂) × s₁ = 1 × 2 × 0.25 × 0.25 = **0.125**. Dropping σ′(0) = 0.25 gives 0.5; using L = (ŷ−y)² without the ½ doubles it to 0.25. The through-time term w·σ′(a₁)·s₀ died because s₀ = 0 — the same truncation you just walked."
+  },
+  {
+   "t": "worked",
+   "h": "One descent step, classifier edition",
+   "intro": "Fresh plumbing drill — a September-style net reached s₁ = 0.5 and s₂ = 0.8, so V = [1, −1]ᵀ makes logits [0.8, −0.8] and o₂ = σ(1.6) = [0.83, 0.17], against target y₂ = [0, 1]; also s₀ = 0, W = 0.5, η = 0.2.",
+   "render": "math",
+   "steps": [
+    {
+     "prompt": "softmax + cross-entropy shortcut: $\\partial L/\\partial z_2 = o_2 - y_2$ =",
+     "opts": [
+      "[0.83, −0.83]",
+      "[−0.83, 0.83]"
+     ],
+     "ans": 0,
+     "reveal": "Prediction minus target, slot by slot — one line replaces the whole softmax derivative."
+    },
+    {
+     "prompt": "through $V = [1, -1]^T$: $\\partial L/\\partial s_2 = 0.83(1) + (-0.83)(-1)$ =",
+     "opts": [
+      "1.66 — the two rows push the same way",
+      "0 — they cancel"
+     ],
+     "ans": 0,
+     "reveal": "Each logit feeds back through its own V entry; here the signs align and the push doubles."
+    },
+    {
+     "prompt": "now × $\\sigma'(a_2) = 0.8\\times 0.2 = 0.16$, then × $\\partial a_2/\\partial W = s_1$ (since $s_0=0$) $= 0.5$:",
+     "opts": [
+      "gradient = 1.66 × 0.16 × 0.5 ≈ 0.133",
+      "gradient = 1.66"
+     ],
+     "ans": 0,
+     "reveal": "Same four-link chain as the regression net, softmax head or not; s₀ = 0 truncates the time path again."
+    },
+    {
+     "prompt": "update: $W \\leftarrow W - \\eta\\,g = 0.5 - 0.2\\times 0.133$ =",
+     "opts": [
+      "0.4734",
+      "0.5266"
+     ],
+     "ans": 0,
+     "reveal": "[[gradient descent]] SUBTRACTS — a positive gradient pushes the weight down."
+    }
+   ]
+  },
+  {
+   "t": "contrast",
+   "hint": "W = 0.6, η = 0.1, gradient = +0.3. **Tap W after one descent step.**",
+   "a": {
+    "txt": "0.63",
+    "ok": false
+   },
+   "b": {
+    "txt": "0.57",
+    "ok": true
+   },
+   "expl": "Descent moves AGAINST the gradient: 0.6 − 0.1×0.3 = **0.57**. Adding it gives 0.63 — gradient *ascent*, the sign trap planted on every update question in these papers."
+  },
+  {
+   "t": "numeric",
+   "badges": [
+    "2025-Sep AN · 3 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-sep-an-q17"
+   ],
+   "scenario": "SATOY",
+   "q": "Using the [[cross-entropy]] loss at t = 2 and learning rate **η = 0.1**, update the recurrent weight **W** once with [[gradient descent]] and [[BPTT]]. Give the updated W to two decimal places. (Your earlier answers: s₁ = 0.622, s₂ = 0.755, o₂ = [0.819, 0.181].)",
+   "ans": 0.18,
+   "range": [
+    0.13,
+    0.23
+   ],
+   "hints": [
+    "start at o₂ − y₂, then through V, then σ′(a₂) = s₂(1−s₂), then s₁",
+    "gradient ≈ 0.189, and descent subtracts"
+   ],
+   "expl": "g = [(o₂−y₂)·V] × σ′(a₂) × s₁ = 1.638 × 0.185 × 0.622 = 0.189, so W = 0.2 − 0.1×0.189 = **0.18**. Careful: adding gives 0.22, which the paper's wide band [0.13, 0.23] still accepts — a green tick here does not prove your sign was right, so check you SUBTRACTED. Dropping σ′(a₂) inflates the gradient about 5×; the through-time path died again — s₀ = 0."
+  },
+  {
+   "t": "story",
+   "title": "T layers deep, one set of weights",
+   "text": "After [[unrolling]] — the loop drawn as a chain, one copy per step — an [[RNN]] *looks* T layers deep. But it isn't T times the machinery: every copy is the **same cell**, the same U, W, V stamped again. That is [[weight sharing]], the defining property of recurrence: the parameter count never sees the sequence length T.\n\nWhat DOES grow with length is the *computation*: a 5-character password needs the hidden state computed 5 times.\n\nThe papers bait both directions — a ×T on the parameter count, an off-by-one on the computation count. Count stamps for parameters; count steps for computation."
+  },
+  {
+   "t": "worked",
+   "h": "Count the stamps, not the steps",
+   "intro": "Fresh char-[[RNN]]: 4 characters [[one-hot]] (x ∈ R⁴), hidden s ∈ R², output ŷ ∈ R⁴; cell sₜ = tanh(U·xₜ + W·sₜ₋₁ + b), ŷₜ = softmax(V·sₜ + c). Count every trainable number.",
+   "render": "math",
+   "steps": [
+    {
+     "prompt": "$U$ maps $R^4 \\to R^2$, so $U$ is $2\\times 4$ =",
+     "opts": [
+      "8 weights",
+      "16 weights"
+     ],
+     "ans": 0,
+     "reveal": "Shape rule: (where it lands) × (where it comes from) — 2 rows, 4 columns."
+    },
+    {
+     "prompt": "$W$ ($2\\times 2$) plus the hidden bias $b$ ($2$) =",
+     "opts": [
+      "4 + 2 = 6",
+      "8"
+     ],
+     "ans": 0,
+     "reveal": "W is hidden→hidden, always square in the hidden size; one bias per hidden unit."
+    },
+    {
+     "prompt": "$V$ ($4\\times 2$) $+ c$ ($4$) $= 12$, so the total is $8 + 6 + 12$ =",
+     "opts": [
+      "26",
+      "26 per timestep"
+     ],
+     "ans": 0,
+     "reveal": "tanh and softmax own nothing trainable — matrices and biases only."
+    },
+    {
+     "prompt": "trained on sequences of length T = 3, the count becomes",
+     "opts": [
+      "still 26 — same stamps every step",
+      "26 × 3 = 78"
+     ],
+     "ans": 0,
+     "reveal": "[[weight sharing]]: unrolling copies the computation, never the parameters."
+    }
+   ]
+  },
+  {
+   "t": "tablefill",
+   "hint": "Same recipe, new dims: x ∈ R⁵ one-hot, s ∈ R³, ŷ ∈ R⁵. **Fill the three cells.**",
+   "cols": [
+    "block",
+    "shape",
+    "count"
+   ],
+   "rows": [
+    [
+     "U",
+     "3×5",
+     "15"
+    ],
+    [
+     "W",
+     "3×3",
+     {
+      "ans": 9
+     }
+    ],
+    [
+     "b",
+     "3×1",
+     "3"
+    ],
+    [
+     "V",
+     "5×3",
+     {
+      "ans": 15
+     }
+    ],
+    [
+     "c",
+     "5×1",
+     "5"
+    ],
+    [
+     "TOTAL",
+     "—",
+     {
+      "ans": 47
+     }
+    ]
+   ],
+   "expl": "W is square in the hidden size (3×3 = 9); V mirrors U with the roles of rows and columns swapped (5×3 = 15); total 15+9+3+15+5 = **47**. Notice nothing asked about T — sequence length never enters a parameter count."
+  },
+  {
+   "t": "numeric",
+   "badges": [
+    "2026-Jan AN · 3 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2026-jan-an-q15"
+   ],
+   "scenario": "PASSRNN",
+   "q": "What is the total number of trainable parameters in the network (including bias terms)?",
+   "ans": 68,
+   "hints": [
+    "U is 3×8, W is 3×3, V is 8×3 — then add b and c",
+    "24 + 9 + 3 + 24 + 8"
+   ],
+   "expl": "U(3×8) = 24, W(3×3) = 9, b = 3, V(8×3) = 24, c = 8 → **68**. Multiplying by the password length 5 gives 340 — the [[weight sharing]] trap that misses the whole point of recurrence. Forgetting the biases gives 57; forgetting the recurrent W gives 59."
+  },
+  {
+   "t": "contrast",
+   "hint": "The password grows from 5 to 10 characters. **Tap the quantity that doubles.**",
+   "a": {
+    "txt": "🧮 how many times sₜ is computed",
+    "ok": true
+   },
+   "b": {
+    "txt": "⚖️ how many trainable parameters exist",
+    "ok": false
+   },
+   "expl": "Each emitted character needs its own hidden-state computation, so 5 → 10 doubles the sₜ count. The parameters are the SAME stamps reused — 68 either way. Fixed weights, variable-length computation: that is recurrence in one line."
+  },
+  {
+   "t": "numeric",
+   "badges": [
+    "2026-Jan AN · 2 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2026-jan-an-q16"
+   ],
+   "scenario": "PASSRNN",
+   "q": "If the network generates a password of length **5** during inference, how many times is the hidden state vector sₜ computed?",
+   "ans": 5,
+   "hints": [
+    "one emitted character = one hidden-state computation",
+    "s₀ is given, not computed; no EOS means no extra step"
+   ],
+   "expl": "One character out needs one hidden state: s₁ … s₅ → **5**. s₀ is an initialisation, not a computation, and the missing EOS token removes the would-be sixth step. Contrast with the previous answer: parameters stayed at 68 while computation scales with length."
+  },
+  {
+   "t": "story",
+   "title": "Cells that forget, gates that choose",
+   "text": "A vanilla cell overwrites its state every step, so information from many steps ago fades — the [[vanishing gradient]] problem, now in the time direction.\n\nThe [[LSTM]] answers with a [[cell state]] conveyor belt edited by [[gate]]s: **forget** (keep how much old?), **input** (write how much new?), **output** (show how much?), plus a candidate write — **four affine blocks**, each with its own W, U and b. Four blocks means 4× a vanilla cell's parameters.\n\nThe [[GRU]] slims it down: forget and input collapse into one [[update gate]], and the cell state merges into the hidden state. Two gates, one state, fewer parameters — same additive escape from vanishing gradients."
+  },
+  {
+   "t": "chunks",
+   "hint": "An [[LSTM]] cell, line by line. **Tap every line that owns its own weights** — a W, U and b of its own.",
+   "render": "math",
+   "multi": true,
+   "chunks": [
+    {
+     "txt": "i_t = \\sigma(W_i x_t + U_i h_{t-1} + b_i)",
+     "ok": true
+    },
+    {
+     "txt": "f_t = \\sigma(W_f x_t + U_f h_{t-1} + b_f)",
+     "ok": true
+    },
+    {
+     "txt": "o_t = \\sigma(W_o x_t + U_o h_{t-1} + b_o)",
+     "ok": true
+    },
+    {
+     "txt": "\\tilde{s}_t = \\tanh(W_s x_t + U_s h_{t-1} + b_s)",
+     "ok": true
+    },
+    {
+     "txt": "s_t = f_t \\odot s_{t-1} + i_t \\odot \\tilde{s}_t",
+     "ok": false
+    },
+    {
+     "txt": "h_t = o_t \\odot \\sigma(s_t)",
+     "ok": false
+    }
+   ],
+   "expl": "Exactly **four affine blocks** carry parameters: the input, forget and output [[gate]]s plus the candidate s̃ₜ. The [[cell state]] update and hₜ lines are free — element-wise ⊙ products own nothing trainable. Four blocks is where the LSTM's 4× parameter bill comes from."
+  },
+  {
+   "t": "worked",
+   "h": "Four blocks, one bill",
+   "intro": "Fresh [[LSTM]]: x ∈ R², h ∈ R³, output ŷ = V·h + c ∈ R². Count everything trainable.",
+   "render": "math",
+   "steps": [
+    {
+     "prompt": "one block: $W$ ($3\\times 2$) $+ U$ ($3\\times 3$) $+ b$ ($3$) =",
+     "opts": [
+      "6 + 9 + 3 = 18",
+      "6 + 9 = 15"
+     ],
+     "ans": 0,
+     "reveal": "Every block reads the input AND the previous hidden state, and carries its own bias."
+    },
+    {
+     "prompt": "how many blocks pay that 18?",
+     "opts": [
+      "4 — three gates + the candidate",
+      "3 — the gates only"
+     ],
+     "ans": 0,
+     "reveal": "The candidate s̃ₜ is the block students forget. 4 × 18 = 72."
+    },
+    {
+     "prompt": "head: $V$ ($2\\times 3$) $+ c$ ($2$) $= 8$. Total =",
+     "opts": [
+      "72 + 8 = 80",
+      "(72 + 8) × T"
+     ],
+     "ans": 0,
+     "reveal": "T never touches a parameter count — [[weight sharing]] holds for gated cells too."
+    }
+   ]
+  },
+  {
+   "t": "numeric",
+   "badges": [
+    "2025-Sep FN · 3 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-sep-fn-q9"
+   ],
+   "q": "The figure's [[LSTM]] encodes time series with **xₜ ∈ R³**, hidden **hₜ ∈ R⁴**, output **ŷₜ = V·hₜ + c ∈ R³**, applied to sequences of length **T = 5**. Compute the total number of trainable parameters in the entire network (all weight matrices and biases).",
+   "ans": 143,
+   "hints": [
+    "per block: W(4×3) + U(4×4) + b(4) = 32, and there are 4 blocks",
+    "head: V(3×4) = 12, c = 3"
+   ],
+   "expl": "4 × (12 + 16 + 4) = 128, plus the head V(3×4) = 12 and c = 3 → **143**. Multiplying by T = 5 gives 715 — the planted trap; counting only 3 gates gives 111; dropping the biases gives 124. The ⊙ lines add nothing."
+  },
+  {
+   "t": "mcq",
+   "badges": [
+    "2026-Jan FN · 2 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2026-jan-fn-q3"
+   ],
+   "q": "A vanilla [[RNN]] and an [[LSTM]] have the same input, hidden and output dimensions. **Statement 1:** the number of trainable parameters in the vanilla RNN is higher than in the LSTM. **Statement 2:** an LSTM has a higher number of parameters because it contains multiple gates (input, forget, output) and a candidate state, each having separate weight matrices and biases. Choose the correct option.",
+   "opts": [
+    "Statement 1 is true, and Statement 2 is the correct reason.",
+    "Statement 1 is true, but Statement 2 is false.",
+    "Statement 1 is false, but Statement 2 is true.",
+    "Statement 1 is false, and Statement 2 is false."
+   ],
+   "ans": 2,
+   "expl": "You counted it yourself: LSTM = 4×(nd + n² + n) against the RNN's one block, so Statement 1 is backwards while Statement 2 is a true fact. The catch: S2 correctly explains the OPPOSITE of S1 — which is why no 'true with correct reason' pairing is on offer."
+  },
+  {
+   "t": "classify",
+   "hint": "Sort each feature into its architecture. Same test each time: **who owns this part?**",
+   "buckets": [
+    "LSTM",
+    "GRU",
+    "both"
+   ],
+   "mode": "tap",
+   "items": [
+    {
+     "txt": "three gates: input, forget, output",
+     "k": 0
+    },
+    {
+     "txt": "a single update gate handles keep-vs-write",
+     "k": 1
+    },
+    {
+     "txt": "a separate cell state running beside the hidden state",
+     "k": 0
+    },
+    {
+     "txt": "has a reset gate",
+     "k": 1
+    },
+    {
+     "txt": "built to fight vanishing gradients over long gaps",
+     "k": 2
+    },
+    {
+     "txt": "cell state and hidden state merged into one",
+     "k": 1
+    }
+   ],
+   "expl": "'Has a reset gate' is the trap — it sounds LSTM-ish, but the [[reset gate]] is pure [[GRU]] (it throttles how much past enters the candidate). [[LSTM]] = 3 gates + separate [[cell state]]; [[GRU]] = update + reset gates, one merged state. Both exist for the same reason: an additive path that keeps gradients alive."
+  },
+  {
+   "t": "mcq",
+   "badges": [
+    "2025-Sep AN · 3 marks"
+   ],
+   "qids": [
+    "deep-learning-end-term-2025-sep-an-q6"
+   ],
+   "q": "Regarding the specific gating mechanisms used to control information flow and gradients in [[LSTM]]s and [[GRU]]s, which statement is correct?",
+   "opts": [
+    "GRUs use a three-gate architecture (Input, Forget, Output) similar to LSTMs but remove the cell state",
+    "LSTMs couple the input and forget gates into a single 'update' gate, whereas GRUs keep them separate.",
+    "GRUs simplify the architecture by combining the forget and input gates into a single 'update' gate and merging the cell state and hidden state.",
+    "Both LSTMs and GRUs require a separate 'reset' gate to handle the exploding gradient problem explicitly."
+   ],
+   "ans": 2,
+   "expl": "GRU's two merges, exactly as you sorted them: forget+input → one [[update gate]], cell+hidden → one state. The 'LSTMs couple the input and forget gates' claim swaps the two architectures; the three-gate GRU claim hands it gates it doesn't have. The reset-gate claim fails twice — LSTMs have no [[reset gate]], and reset gates don't fix *exploding* gradients (clipping does; gating targets *vanishing*)."
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+  "id": "ai-q1-crossover-populations",
+  "title": "Breeding tours: crossover & friends",
+  "sub": "PMX · cycle crossover · ordinal midpoint · GA/ACO",
+  "marks": "1.6 marks/sitting · 5 of 6 papers",
+  "glyph": "🧬",
+  "appearances": 6,
+  "terms": ["Cycle Crossover", "PMX", "midpoint crossover", "premature convergence", "pheromone"],
+  "gloss": {
+    "Cycle Crossover": ["CYCLE CROSSOVER (CX) — swap whole position-cycles between two parent tours", "Find the loops of positions the two tours share, then deal the loops alternately: loop 1 from parent 1, loop 2 from parent 2, loop 3 from parent 1…"],
+    "PMX": ["PMX — PARTIALLY MAPPED CROSSOVER — copy a segment, repair clashes via its mapping", "One parent's slice is pasted in; any outside city that clashes follows the slice's letter-pairs until it lands on a free city."],
+    "midpoint crossover": ["MIDPOINT CROSSOVER — cut both strings at the halfway point and swap tails", "Child 1 = parent 1's head + parent 2's tail; child 2 is the reverse mix."],
+    "ordinal representation": ["ORDINAL REPRESENTATION — each digit = the city's place in a shrinking reference list", "Write the city's current position in the leftover alphabet, then cross that city off."],
+    "path representation": ["PATH REPRESENTATION — the tour written as the plain visiting order", "J,G,F,… means visit J, then G, then F, in that order."],
+    "mapping segment": ["MAPPING SEGMENT — the slice of positions PMX swaps between the parents", "Pairing the two slices letter-by-letter gives PMX its repair mapping."],
+    "genetic algorithm": ["GENETIC ALGORITHM (GA) — evolve a population of solutions via selection, crossover, mutation", "Keep the fit ones, breed them, randomly tweak a few, repeat."],
+    "mutation": ["MUTATION — a random change to one individual's genes", "The only operator that invents brand-new material from nowhere."],
+    "selection pressure": ["SELECTION PRESSURE — how strongly the fittest hog the breeding slots", "Higher pressure = the current best take over the population faster."],
+    "premature convergence": ["PREMATURE CONVERGENCE — the population turns near-identical while still suboptimal", "Everyone is a clone of a mediocre answer, so crossover produces nothing new."],
+    "pheromone": ["PHEROMONE — scent ants deposit on trails; stronger trails attract more ants", "Good routes collect more scent; scent on unused routes evaporates."],
+    "ACO": ["ACO — ANT COLONY OPTIMISATION — many ants build tours; pheromone trails bias later ants", "Each ant works alone; the shared scent map is the only communication."],
+    "TSP": ["TSP — TRAVELLING SALESPERSON PROBLEM — visit every city once, return home, minimise distance", "The tour puzzle all these encodings and crossovers are built for."]
+  },
+  "slides": [
+    {
+      "t": "contrast",
+      "hint": "Two auto routes over stands C,A,B,D and A,B,D,C. Cut after stop 2, swap tails. **Tap the child you get.**",
+      "a": { "txt": "🛺 C,A → D,C", "ok": true },
+      "b": { "txt": "🛺 C,A → B,D", "ok": false },
+      "expl": "Head C,A + the other route's tail D,C = C,A,D,C — stand C twice, stand B never. Plain tail-swapping breaks tours. This lesson's three fixes: [[Cycle Crossover]], [[PMX]], and the [[ordinal representation]] trick."
+    },
+    {
+      "t": "chunks",
+      "hint": "P1: B,D,A,C · P2: C,A,D,B. Position 1: P2 holds C. **Tap where C sits in P1.**",
+      "pre": "P1 =",
+      "multi": false,
+      "chunks": [
+        { "txt": "B (pos 1)", "ok": false },
+        { "txt": "D (pos 2)", "ok": false },
+        { "txt": "A (pos 3)", "ok": false },
+        { "txt": "C (pos 4)", "ok": true }
+      ],
+      "expl": "That hop — read P2's city, find it in P1 — is one step of a **cycle**. Keep hopping: at position 4, P2 holds B, and B sits at position 1 — back where you started. Positions {1,4} close a cycle; [[Cycle Crossover]] deals whole cycles, never single cities."
+    },
+    {
+      "t": "worked",
+      "h": "Cycle Crossover, this course's way",
+      "intro": "Fresh parents — P1: Q,S,P,U,T,V,R and P2: P,Q,S,T,U,R,V. Trace the cycles, then deal them out.",
+      "steps": [
+        {
+          "prompt": "Same hop as before: from position 1, P2's P sits at P1 position 3; from 3, P2's S sits at position 2. From 2, P2 holds Q — so we land on —",
+          "opts": ["position 1 — the cycle closes", "position 4 — keep hopping"],
+          "ans": 0,
+          "reveal": "Cycle 1 = {1,2,3}. Then restart at the first unused position and re-run the same hops: 4→5→4 gives {4,5}, and 6→7→6 gives {6,7}."
+        },
+        {
+          "prompt": "Three cycles: {1,2,3}, {4,5}, {6,7}. Two rival recipes fill child 1 — which one does this course grade?",
+          "opts": ["cycles alternate: P1, then P2, then P1", "cycle 1 from P1, then everything else from P2"],
+          "ans": 0,
+          "reveal": "THIS COURSE ALTERNATES. The keep-cycle-1 recipe printed in many textbooks would end Q,S,P,T,U,R,V — same first five cities, last two wrong, because alternating hands cycle 3 back to P1."
+        },
+        {
+          "prompt": "Cycle 2 = positions {4,5} comes from P2 = P,Q,S,T,U,R,V. So —",
+          "opts": ["T at 4, U at 5 → Q,S,P,T,U,V,R", "U at 4, T at 5 → Q,S,P,U,T,V,R"],
+          "ans": 0,
+          "reveal": "Read P2 straight off at those positions — cities never move. Child 1 = Q,S,P,T,U,V,R and child 2 is the complement P,Q,S,U,T,R,V; either one scores."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["ai-search-quiz-1-2025-jan-q17"],
+      "q": "Two tours in [[path representation]]. Generate offspring using [[Cycle Crossover]]. Enter one of the child tours — comma separated, **no spaces**.",
+      "eq": "P1: J,G,F,I,L,M,E,D,H,K\nP2: I,L,G,D,F,H,J,E,K,M",
+      "render": "code",
+      "ans": "J,L,G,I,F,M,E,D,H,K",
+      "accept": ["I,G,F,D,L,H,J,E,K,M"],
+      "hints": ["Read P2's city, jump to where it sits in P1, repeat until you loop back", "Cycles {1,4,7,8}, {2,3,5}, {6,9,10} — deal P1, P2, P1"],
+      "expl": "Cycles: {1,4,7,8}, {2,3,5}, {6,9,10}; alternating gives child 1 = J,L,G,I,F,M,E,D,H,K and child 2 = I,G,F,D,L,H,J,E,K,M — either scores. The keep-cycle-1 textbook variant gives J,L,G,I,F,H,E,D,K,M — the graded-wrong trap."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q131"],
+      "q": "[[path representation]]s of two tours: P1: **I,D,L,E,J,A,C,K,F,B,H,G** · P2: **C,K,I,D,B,E,J,A,H,L,G,F**. Generate offspring using [[Cycle Crossover]]. Select the child tours.",
+      "opts": [
+        "I,K,L,D,J,E,C,A,F,B,H,G",
+        "C,D,I,E,B,A,J,K,H,L,G,F",
+        "I,D,L,K,B,A,E,H,C,J,F,G",
+        "A,L,I,E,J,D,C,K,H,F,G,B"
+      ],
+      "ans": [0, 1],
+      "expl": "Cycles {1,3,5,7,10}, {2,4,6,8}, {9,11,12}; alternating gives exactly the two keyed tours. Kill A,L,I,… in seconds: position 1 holds I (P1) or C (P2), never A — CX cannot invent a position. **Partial marking**: a missed correct or an extra wrong both cost."
+    },
+    {
+      "t": "contrast",
+      "hint": "One operator copies a **contiguous slice** and repairs clashes; the other deals scattered loops. Tap the slice-copier.",
+      "a": { "txt": "✂️ [[PMX]] — paste positions 5–8, then repair", "ok": true },
+      "b": { "txt": "🔁 [[Cycle Crossover]] — deal whole loops, no repair", "ok": false },
+      "expl": "PMX = segment + repair chain; CX = alternate cycles, cities never move position. Exams love swapping the names — check which operator the stem asks before tracing anything."
+    },
+    {
+      "t": "worked",
+      "h": "PMX: paste, then chase the mapping",
+      "intro": "Fresh parents — P1: U,P,S,Q,T,R and P2: R,S,Q,T,P,U, with the [[mapping segment]] at positions 3–4.",
+      "steps": [
+        {
+          "prompt": "Segments: P1 gives S,Q; P2 gives Q,T. Pairing them position-by-position, the mapping is —",
+          "opts": ["S↔Q and Q↔T", "S↔T and Q↔Q"],
+          "ans": 0,
+          "reveal": "Pair slot-by-slot: slot 3 pairs S with Q, slot 4 pairs Q with T. That mapping is PMX's repair kit."
+        },
+        {
+          "prompt": "This child keeps P2's segment Q,T at positions 3–4 and copies P1 outside. Position 5 wants P1's T — but T is already placed. So —",
+          "opts": ["follow T→Q; Q also placed, so Q→S: place S", "place T anyway — tours can repeat"],
+          "ans": 0,
+          "reveal": "Clash → chase the mapping until you land on a free city. Chains of 2+ hops are exactly what the exam sets."
+        },
+        {
+          "prompt": "Positions 1, 2, 6 copy straight from P1 (U, P, R — no clashes). The finished child is —",
+          "opts": ["U,P,Q,T,S,R", "U,P,Q,T,T,R"],
+          "ans": 0,
+          "reveal": "Every PMX child is a legal permutation — the mapping chain IS the repair. The mirror child keeps P1's segment instead: R,T,S,Q,P,U."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2024-Jan · 2 marks"],
+      "qids": ["ai-search-quiz-1-2024-jan-q36"],
+      "q": "Two tours in [[path representation]]. Generate offspring using [[PMX]], with locations **5 to 8** as the [[mapping segment]]. Enter one of the child tours — comma separated, no spaces.",
+      "eq": "P1: F,I,L,E,H,A,C,K,J,D,B,G\nP2: E,A,D,C,J,L,K,F,G,I,H,B",
+      "render": "code",
+      "ans": "E,L,D,F,H,A,C,K,G,I,J,B",
+      "accept": ["C,I,A,E,J,L,K,F,H,D,B,G"],
+      "hints": ["Keep one parent's segment, copy the other parent outside, chase every clash", "Mapping: H↔J, A↔L, C↔K, K↔F"],
+      "expl": "Keep P1's H,A,C,K and fill from P2: position 4 wants C → C→K, K taken → K→F: place F — the double-hop you just drilled. Child = E,L,D,F,H,A,C,K,G,I,J,B; the mirror C,I,A,E,J,L,K,F,H,D,B,G also scores."
+    },
+    {
+      "t": "worked",
+      "h": "Ordinal strings: crossover with zero repair",
+      "intro": "Reference list A,B,C,D. Fresh tours — P1: C,D,B,A and P2: B,A,C,D.",
+      "steps": [
+        {
+          "prompt": "Encode P1 = C,D,B,A: C is 3rd in A,B,C,D, so digit 1 is 3 — now cross C off. D is —",
+          "opts": ["3rd of A,B,D → digit 3", "4th — D keeps its original place"],
+          "ans": 0,
+          "reveal": "Deleting C pulled D forward: every digit is a place in the SHRINKING list. P1 → 3,3,2,1; the same way P2 → 2,1,1,1."
+        },
+        {
+          "prompt": "Midpoint crossover on 4 genes cuts after position 2. Child 1 = P1's head + P2's tail =",
+          "opts": ["3,3,1,1", "3,3,2,1"],
+          "ans": 0,
+          "reveal": "Children 3,3,1,1 and 2,1,2,1. Each digit only has to fit its own position's limit (4,3,2,1 here), so any mix is already a tour — there is no repair step because nothing needs repairing."
+        },
+        {
+          "prompt": "Child 3,3,1,1 decodes to the tour C,D,A,B. The exam asks for one child — what goes in the box?",
+          "opts": ["3,3,1,1 — the ordinal string", "C,D,A,B — the city tour"],
+          "ans": 0,
+          "reveal": "The stem says 'enter the ordinal representation', so digits are the answer — decoding back to letters is how this mark gets thrown away."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q82"],
+      "q": "Express the parent tours in [[ordinal representation]] (use **A,B,C,D,E,F** as the index sequence) and generate offspring using [[midpoint crossover]]. Enter the ordinal representation of one child — comma separated, no spaces.",
+      "eq": "P1: E,F,A,C,D,B\nP2: C,A,D,B,E,F",
+      "render": "code",
+      "ans": "3,1,2,2,2,1",
+      "accept": ["5,5,1,1,1,1"],
+      "hints": ["E is 5th in A,B,C,D,E,F — cross E off, then rank F", "P1 → 5,5,1,2,2,1 · P2 → 3,1,2,1,1,1; cut after position 3"],
+      "expl": "P1 → 5,5,1,2,2,1 and P2 → 3,1,2,1,1,1; swap tails after position 3: children 5,5,1,1,1,1 and 3,1,2,2,2,1 — either scores. The answer stays in DIGITS — decoding back to city letters is the throwaway-marks mistake here."
+    },
+    {
+      "t": "classify",
+      "hint": "Crossover only invents something new when the two parents differ. This population is turning into clones — **sort each knob: adds or kills diversity?**",
+      "buckets": ["adds diversity", "kills diversity"],
+      "mode": "tap",
+      "items": [
+        { "txt": "🎲 raise the [[mutation]] rate", "k": 0 },
+        { "txt": "🏆 raise [[selection pressure]] — the best breed far more", "k": 1 },
+        { "txt": "✂️ truncate low-rank parents before crossover", "k": 1 },
+        { "txt": "🆕 inject random new individuals", "k": 0 },
+        { "txt": "👯 fill the population with copies of the best", "k": 1 }
+      ],
+      "expl": "Only [[mutation]] and random newcomers invent brand-new genes. 'Truncate the weak' feels like progress — but the weak are the last carriers of unusual genes, so cutting them speeds up [[premature convergence]]."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q19"],
+      "q": "If a [[genetic algorithm]] prematurely converges to a homogeneous suboptimal population, then which modification will prevent such convergence?",
+      "opts": [
+        "Increasing the selection pressure.",
+        "Decreasing the mutation rate.",
+        "Increasing the mutation rate.",
+        "Truncating low rank parents before crossover."
+      ],
+      "ans": 2,
+      "notSure": true,
+      "expl": "You just sorted these knobs: only raising [[mutation]] re-injects diversity into a clone population. Raising [[selection pressure]] and truncating low-rank parents are the traps — both CAUSE [[premature convergence]], they don't cure it."
+    },
+    {
+      "t": "contrast",
+      "hint": "🐜 [[ACO]] also runs a population — but ants never breed. **Tap how one ant's good route reaches the others.**",
+      "a": { "txt": "🐜 scent it leaves on its edges, read by ants in LATER rounds", "ok": true },
+      "b": { "txt": "🐜 its tour gets spliced with another ant's tour to breed a child tour", "ok": false },
+      "expl": "No crossover here, and no leader: each ant builds a whole tour on its own. The only channel is [[pheromone]] — laid thicker on shorter tours, evaporating elsewhere. So one ant's success reaches the colony late and indirectly, through the trail map, never by copying a route."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan"],
+      "qids": ["ai-search-quiz-1-2024-jan-q23"],
+      "q": "In the [[ACO]] algorithm for solving the [[TSP]] __________.",
+      "opts": [
+        "all the ants in the colony start from the same start city and then go in different directions",
+        "all ants construct the solution using a collaborative filtering approach",
+        "each ant constructs a tour independently",
+        "each ant constructs a tour using follow the leader principle"
+      ],
+      "ans": 2,
+      "notSure": true,
+      "expl": "Within a round no ant reads another ant's tour — each builds its own, swayed only by [[pheromone]] left in earlier rounds. 'Follow the leader' would be direct imitation, which collapses diversity, and 'collaborative filtering' is recommender-system jargon. The same-start-city option is the real near-miss: colonies normally scatter their ants, and in a closed tour the starting city changes nothing. Independence is the defining property here, not where they start."
+    }
+  ]
+}

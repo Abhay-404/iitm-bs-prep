@@ -1,0 +1,302 @@
+{
+  "id": "me-q2-ordinal-utility-toolkit",
+  "title": "Relabel the scores, keep the choices",
+  "sub": "ordinal utility · monotonic transformations · MU vs MRS · quasi-linear",
+  "marks": "6.5 marks summed · asked in all 5 sittings",
+  "glyph": "🏷️",
+  "appearances": 11,
+  "terms": ["utility", "monotonic transformation", "indifference curve", "marginal utility", "MRS", "quasi-linear"],
+  "gloss": {
+    "utility": ["UTILITY (U) — the score a consumer's preferences assign to each bundle of goods", "A number for how much you like a combo; only the ORDER of the scores carries real information."],
+    "ordinal": ["ORDINAL — only the ranking is meaningful", "1st, 2nd, 3rd is real; the size of the gaps between scores is not."],
+    "cardinal": ["CARDINAL — the size of the number itself matters", "Treats a score of 8 as literally twice a 4. Utility theory does NOT claim this."],
+    "monotonic transformation": ["MONOTONIC TRANSFORMATION — any strictly increasing relabelling V = f(U)", "Re-score every bundle so bigger stays bigger: ×5, +10, squaring positives, taking logs. The ranking never moves."],
+    "indifference curve": ["INDIFFERENCE CURVE — all bundles the consumer scores exactly equally", "Join every combo you like the same; the family of these curves IS the preference, drawn."],
+    "marginal utility": ["MARGINAL UTILITY (MU_x) — the score jump from one more unit of x, other good fixed", "A gap-sized, cardinal number — so relabelling the scores changes it."],
+    "MRS": ["MRS — marginal rate of substitution = MU_x ÷ MU_y, the slope of the indifference curve", "How much y you would give up for one more x and stay equally happy. A ratio — relabelling cancels out of it."],
+    "quasi-linear": ["QUASI-LINEAR — U = v(x) + y: non-linear in x, linear in y", "'Quasi' = partly: exactly ONE good enters as a plain + y. Linear in both would be perfect substitutes."],
+    "perfect substitutes": ["PERFECT SUBSTITUTES — U = ax + by, linear in BOTH goods", "Straight-line indifference curves: one good trades for the other at a fixed rate."],
+    "marginal utility of income": ["MU OF INCOME — the utility gain from one more rupee of income", "With quasi-linear utility every extra rupee flows to the linear good and buys exactly 1 util — constant, rich or poor."]
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: two food apps score the same three cafés. Yours says 2, 5, 9; your friend's app squares every score — 4, 25, 81. You share identical tastes. Could the two apps ever disagree about which café is best?",
+      "opts": ["No — bigger stays bigger, the order can't flip", "Yes — squaring stretches the gaps, so ranks can shift"],
+      "ans": 0,
+      "expl": "Squaring wrecked the gaps — 5 and 9 were 4 apart, 25 and 81 are 56 apart — yet touched no ranking: 81 still beats 25 beats 4. Utility numbers work exactly like these app scores: only the order is real. Most of this chapter's 6.5 marks hang on knowing what such a re-scoring can and cannot change."
+    },
+    {
+      "t": "story",
+      "title": "Scores that only rank",
+      "text": "Economists give every bundle of goods a score — [[utility]] — and say: the consumer picks the highest-scored bundle she can afford. But nobody can measure happiness in units. The honest content of utility is the *ranking* — which bundle beats which. The numbers are labels: [[ordinal]], not [[cardinal]].\n\nSo take any strictly increasing re-scoring — multiply by 5, add 10, square (when scores are positive). Bigger stays bigger, ties stay ties. Such a relabelling is a [[monotonic transformation]], and since choices read only the ranking, choices cannot move.\n\nMost of this chapter's marks ask one question, five sittings in a row: after relabelling, what survives — and what breaks?"
+    },
+    {
+      "t": "taps",
+      "hint": "New scores from old — U is always positive here. **Tap every re-scoring that keeps bigger-stays-bigger.**",
+      "items": [
+        { "txt": "V = 5U", "ok": true },
+        { "txt": "V = U + 10", "ok": true },
+        { "txt": "V = U²", "ok": true },
+        { "txt": "V = −U", "ok": false },
+        { "txt": "V = 100 − U", "ok": false }
+      ],
+      "expl": "×5, +10 and squaring positives all preserve the order — each is a [[monotonic transformation]], however violently it stretches the gaps. V = −U and V = 100 − U flip the ranking: your best bundle becomes your worst. The only test: strictly increasing?"
+    },
+    {
+      "t": "compare",
+      "q": "Bundle A scores U = 7; bundle B scores U = 4. Re-score both with V = U². Compare —",
+      "a": "V(A)",
+      "b": "V(B)",
+      "ans": ">",
+      "expl": "49 > 16 — the winner is still the winner; a [[monotonic transformation]] cannot flip an order, that is its definition. The gap grew from 3 to 33, and gaps are exactly the thing utility never promised to measure."
+    },
+    {
+      "t": "story",
+      "title": "The map that can't move",
+      "text": "Draw every bundle the consumer scores equally and you get an [[indifference curve]]; the whole family of curves is her preference, made visible. Now relabel the scores with any monotonic transformation. Ties stay ties — bundles that scored equal still score equal — so every curve keeps exactly its members. Same curves, same positions, same shapes.\n\nThe only casualty is the number tag pinned to each curve: the curve labelled 6 might now read 36. The map does not move — only its labels get rewritten. Hold that picture; the exam probes it from three different directions."
+    },
+    {
+      "t": "tablefill",
+      "hint": "U = xy, re-scored to V = U². **Fill in the new scores.**",
+      "cols": ["bundle", "U = xy", "V = U²"],
+      "rows": [
+        ["(1, 8)", "8", { "ans": 64 }],
+        ["(2, 4)", "8", { "ans": 64 }],
+        ["(4, 3)", "12", { "ans": 144 }]
+      ],
+      "expl": "Both level-8 bundles land on 64 together — tied before, tied after, so they sit on the SAME [[indifference curve]] under either scoring. And 144 > 64 just as 12 > 8: the higher curve is still the higher curve. Curves keep their members; only the label on each curve changes."
+    },
+    {
+      "t": "taps",
+      "hint": "You re-scored a consumer's utility with V = 3U + 12. **Tap everything that actually changed.**",
+      "items": [
+        { "txt": "the number written on each indifference curve", "ok": true },
+        { "txt": "which bundles sit together on one curve", "ok": false },
+        { "txt": "the shape of each curve", "ok": false },
+        { "txt": "which of two curves is the higher one", "ok": false },
+        { "txt": "the bundle the consumer actually buys", "ok": false }
+      ],
+      "expl": "Only the labels move: the curve tagged 6 now reads 30, the one tagged 10 reads 42. Membership, shape, order and the chosen bundle are all rank-facts, and 3U + 12 is strictly increasing — rank-facts cannot move. That is what '[[utility]] is [[ordinal]]' buys you."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-May · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q68"],
+      "q": "A monotonic transformation can alter the shape of indifference curves",
+      "ans": false,
+      "expl": "**False** — a [[monotonic transformation]] preserves every tie and every ranking, so each curve keeps exactly its members: same shapes, same positions, new labels only. 'True' tempts because some things DO change under relabelling — but shape is a rank-fact, and rank-facts are untouchable."
+    },
+    {
+      "t": "story",
+      "title": "The casualty and the survivor",
+      "text": "Now zoom in. [[marginal utility]] — MU_x — is the score jump from one more unit of x. A jump is a gap, and gaps are exactly what relabelling stretches: multiply U by 5 and every jump is 5× too. In general a monotonic relabelling multiplies every MU by one common stretch factor (its slope, written f′(U)). So MU changes — it was never observable anyway.\n\nBut divide one marginal utility by the other and the stretch factor cancels: [[MRS]] = MU_x ÷ MU_y, the slope of the indifference curve — the rate you'd trade y for x. Same factor top and bottom; the ratio survives.\n\nTwo sittings ask them literally back to back: MU changes, MRS doesn't."
+    },
+    {
+      "t": "worked",
+      "h": "The ×5 stress test",
+      "intro": "A fresh consumer scores bundles by U = xy; at the bundle (4, 2), one more x adds y = 2 (so $MU_x$ = 2) and one more y adds x = 4 (so $MU_y$ = 4). Now relabel everything with V = 5U.",
+      "steps": [
+        {
+          "prompt": "Under V = 5xy, $MU_x$ at (4, 2) becomes —",
+          "opts": ["10 — five times the old 2", "still 2 — relabelling changes nothing"],
+          "ans": 0,
+          "reveal": "Every score jump is stretched ×5: $MU_x$ goes 2 → 10, a genuinely different number. Marginal utility is a gap-fact — it moves."
+        },
+        {
+          "prompt": "$MU_y$ was 4; under V it is —",
+          "opts": ["20", "still 4"],
+          "ans": 0,
+          "reveal": "The SAME stretch hits every marginal utility: 4 → 20. One common factor on both."
+        },
+        {
+          "prompt": "[[MRS]] = $MU_x$ ÷ $MU_y$ was 2/4. Now it is —",
+          "opts": ["10/20 — the same 1/2", "50/4 — it exploded"],
+          "ans": 0,
+          "reveal": "The ×5 sits on top AND bottom, so it cancels: 1/2 before, 1/2 after. Ratios shrug off relabelling — that cancellation is the whole exam trick."
+        }
+      ]
+    },
+    {
+      "t": "chunks",
+      "hint": "A student's reasoning, three lines. **Tap the wrong line.**",
+      "render": "text",
+      "multi": false,
+      "chunks": [
+        { "txt": "V = U² keeps every ranking (scores are positive), so it is monotonic", "ok": false },
+        { "txt": "so indifference curves, MRS and the chosen bundle are all unchanged", "ok": false },
+        { "txt": "so marginal utility is unchanged too", "ok": true }
+      ],
+      "expl": "Lines 1 and 2 are exactly right — rank-facts survive. The last line overreaches: [[marginal utility]] is a gap-fact, and squaring stretches gaps — every MU gets multiplied by the stretch factor f′(U). 'Ordinal, therefore NOTHING changes' is the exam's favourite overgeneralisation."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q212"],
+      "q": "Marginal utility changes for a monotonic transformation of the utility function",
+      "ans": true,
+      "expl": "**True** — every MU is scaled by the stretch factor f′(U), which is rarely 1: your ×5 test sent $MU_x$ from 2 to 10. Cardinal magnitudes get no protection; only rankings do."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q3"],
+      "q": "Marginal utility does not change for a monotonic transformation of the utility function",
+      "ans": false,
+      "expl": "**False** — this is the 2025 stem with a 'not' bolted on, so the key flips with it. MU still changes (2 → 10 in the ×5 test). Read every T/F for its negation; a remembered answer letter is worthless across sittings."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-May · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q69"],
+      "q": "Marginal utility is unaffected by monotonic transformations",
+      "ans": false,
+      "expl": "**False** — third wording of the same fact: MU is scaled by f′(U), so it IS affected. Whether the paper says 'changes', 'does not change' or 'is unaffected', anchor on the fact — MU moves — then match the wording."
+    },
+    {
+      "t": "classify",
+      "hint": "You relabel utility with any monotonic transformation. **Sort each object: survives unchanged, or changes?**",
+      "buckets": ["survives unchanged", "changes"],
+      "items": [
+        { "txt": "the ranking of any two bundles", "k": 0 },
+        { "txt": "the utility number of a bundle", "k": 1 },
+        { "txt": "the shape of each indifference curve", "k": 0 },
+        { "txt": "marginal utility MU_x", "k": 1 },
+        { "txt": "[[MRS]] at every bundle", "k": 0 },
+        { "txt": "the bundle the consumer buys", "k": 0 }
+      ],
+      "expl": "Rank-facts — order, curve shapes, MRS, the chosen bundle — survive any strictly increasing relabelling; gap-facts — utility levels and marginal utilities — do not. MRS survives even though it is BUILT from two things that change: the stretch factor cancels in the ratio. That one cancellation is what the next two questions grade."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q213"],
+      "q": "MRS changes for a monotonic transformation of utility function",
+      "ans": false,
+      "expl": "**False** — [[MRS]] = $MU_x$ ÷ $MU_y$, and the common stretch factor f′(U) cancels top and bottom: 10/20 = 2/4 = 1/2 in your ×5 test. The bait is carrying 'MU changes' one step too far; the ratio is precisely the thing that doesn't."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q4"],
+      "q": "MRS does not change for a monotonic transformation of utility function",
+      "ans": true,
+      "expl": "**True** — the 2025 stem negated, so the key flips: same fact, opposite letter. MRS is the slope of an indifference curve, and you already know the curves themselves don't move. Anchor on facts, never on remembered letters.",
+      "why": {
+        "q": "Quick why-check — MRS survives because:",
+        "opts": ["the stretch factor multiplies BOTH marginal utilities, so it cancels in the ratio", "MRS never involved utility in the first place"],
+        "ans": 0,
+        "txt": "Exactly — same factor top and bottom; divide, and it's gone."
+      }
+    },
+    {
+      "t": "story",
+      "title": "Quasi means partly",
+      "text": "One utility shape earns its own name because the rest of the course leans on it: [[quasi-linear]], U = v(x) + y — a curvy part v(x), plus one good entering as a plain + y. *Quasi* = partly: linear in exactly ONE good. Linear in both, like 2x + 3y, is a different animal — [[perfect substitutes]]. Non-linear in both is just an ordinary utility function, nothing quasi about it.\n\nThe + y term has a superpower: every extra rupee of income, spent on y, adds exactly the same utility. So the [[marginal utility of income]] stays constant, rich or poor — the reason consumer surplus can be measured in money later in this course."
+    },
+    {
+      "t": "contrast",
+      "hint": "One of these is [[quasi-linear]]. **Tap it.**",
+      "a": { "txt": "U = √x + y", "ok": true },
+      "b": { "txt": "U = 2x + 3y", "ok": false },
+      "expl": "√x + y has one curvy good and one plain linear good — quasi-linear. 2x + 3y is linear in BOTH: [[perfect substitutes]], straight-line indifference curves, a different family. The 'quasi' in the name is doing real work: partly, not fully, linear."
+    },
+    {
+      "t": "taps",
+      "hint": "Five candidate utility functions. **Tap every quasi-linear one.**",
+      "items": [
+        { "txt": "U = √x + y", "ok": true },
+        { "txt": "U = ln x + y", "ok": true },
+        { "txt": "U = 3x + 4y", "ok": false },
+        { "txt": "U = √x · y", "ok": false },
+        { "txt": "U = √x + √y", "ok": false }
+      ],
+      "expl": "The test is the FORM: something-curvy-in-x **plus** a plain y — √x + y and ln x + y (ln is the natural-log curve) both pass. 3x + 4y is linear in both: [[perfect substitutes]], not quasi. √x · y has no plain added good, and √x + √y is non-linear in BOTH — the exam's pet false description of quasi-linear."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-jan-q211"],
+      "q": "Quasi-linear preferences are non-linear in both the goods",
+      "ans": false,
+      "expl": "**False** — quasi-linear means non-linear in one good and LINEAR in the other: U = v(x) + y. Non-linear in both (like √x + √y) is just an ordinary utility function. If no good enters as a plain + term, the name doesn't apply."
+    },
+    {
+      "t": "tf",
+      "badges": ["2026-Jan · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2026-jan-q2"],
+      "q": "Quasi-linear preferences are linear in both the goods",
+      "ans": false,
+      "expl": "**False** again, from the opposite direction: linear in BOTH is [[perfect substitutes]] (ax + by), a different family. 2025 tried 'non-linear in both', 2026 tries 'linear in both' — both false, because the truth sits exactly in the middle: linear in one, non-linear in the other."
+    },
+    {
+      "t": "worked",
+      "h": "The rupee that never fades",
+      "intro": "A quasi-linear consumer: U = √x + y, the price of y is ₹1, and she is already buying some y. Watch what extra income does.",
+      "steps": [
+        {
+          "prompt": "A spare ₹1 arrives; she spends it on y (one more unit). U rises by —",
+          "opts": ["exactly 1 — y enters as a plain + y", "less than 1 — utility diminishes"],
+          "ans": 0,
+          "reveal": "The + y term has slope 1 forever: unit 7 of y adds 1, unit 700 adds 1."
+        },
+        {
+          "prompt": "Years later she is far richer; another spare ₹1 arrives. It adds —",
+          "opts": ["exactly 1 again", "much less — she's rich now"],
+          "ans": 0,
+          "reveal": "Extra income keeps flowing to the linear good, so every rupee buys exactly 1 util — the [[marginal utility of income]] is CONSTANT."
+        },
+        {
+          "prompt": "Would that still hold for U = √x + √y?",
+          "opts": ["no — with no linear good, extra rupees add less and less", "yes — it holds for any utility function"],
+          "ans": 0,
+          "reveal": "Constancy is a gift of the plain + y term. No linear good, no constant marginal utility of income."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "Quasi-linear consumer, U = √x + y (price of y ₹1, some y bought). Compare her [[marginal utility of income]] —",
+      "a": "at income ₹50",
+      "b": "at income ₹5,000",
+      "ans": "=",
+      "expl": "Equal — both are exactly 1: at any income, the next rupee goes to y and buys one util. This no-fading-value-of-money property is precisely why quasi-linear utility underwrites consumer-surplus arithmetic later in the course."
+    },
+    {
+      "t": "tf",
+      "badges": ["2025-May · 0.5 marks"],
+      "qids": ["managerial-economics-quiz-2-2025-may-q67"],
+      "q": "In quasi-linear utility functions, the marginal utility of income remains constant",
+      "ans": true,
+      "expl": "**True** — extra income is absorbed by the linear good, so utility rises by exactly 1 per rupee whether income is ₹50 or ₹5,000. 'False' tempts via the diminishing-marginal-utility reflex — but the + y term has constant slope by construction, and income inherits it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Jan · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-jan-q232"],
+      "q": "Choose the correct statement",
+      "opts": [
+        "Quasi linear preferences are linear in one good and non-linear in other good",
+        "Marginal utility changes for a monotonic transformation of the utility function",
+        "MRS does not change for a monotonic transformation of utility function",
+        "All of these"
+      ],
+      "ans": 3,
+      "expl": "All three are the facts you drilled: quasi = linear in exactly one; MU scales by f′(U); MRS's ratio cancels it. Each single statement is true but incomplete, so **All of these** is the only complete choice. The MU line and the MRS line sit together without contradiction — gap-facts change, rank-facts survive."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-May · 1 mark"],
+      "qids": ["managerial-economics-quiz-2-2024-may-q103"],
+      "q": "Choose the incorrect statement",
+      "opts": [
+        "Quasi linear preferences are linear in one good and non-linear in other good",
+        "Marginal utility does not change for a monotonic transformation of the utility function",
+        "MRS does not change for a monotonic transformation of utility function",
+        "All of these"
+      ],
+      "ans": 1,
+      "expl": "One word — 'not' — turns the MU statement false: marginal utility DOES change under a monotonic transformation, so that claim is the incorrect one. The quasi-linear and MRS statements stay true, which also kills 'All of these'. 2024-Jan asked for the correct statement, 2024-May for the incorrect — read the ask before touching the options."
+    }
+  ]
+}

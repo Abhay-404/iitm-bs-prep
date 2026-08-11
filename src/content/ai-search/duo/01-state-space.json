@@ -1,0 +1,786 @@
+{
+  "id": "ai-q1-state-space",
+  "title": "A state is a photograph",
+  "sub": "state · MoveGen · space properties · distance",
+  "marks": "~4.7 marks/sitting · asked in all 6 papers",
+  "glyph": "♞",
+  "appearances": 26,
+  "terms": ["state", "state space", "MoveGen", "neighbour", "reversible", "heuristic", "Euclidean distance", "knight's tour"],
+  "gloss": {
+    "state": ["STATE — one complete snapshot of the situation", "A photograph of where everything is right now — enough to resume play, nothing more."],
+    "state space": ["STATE SPACE — every possible state, joined by legal moves", "The map of all possible photographs, with a link wherever one move turns one photo into another."],
+    "MoveGen": ["MoveGen(x) — the function returning all states one legal move from x", "Feed it a state, it hands back the legal next photographs — the neighbours."],
+    "neighbour": ["NEIGHBOUR — a state exactly one legal move away", "Whatever MoveGen returns for a state: its direct next stops."],
+    "reversible": ["REVERSIBLE MOVE — a move that can legally be undone", "If x→y is a legal move and y→x is also legal, the move is reversible."],
+    "heuristic": ["HEURISTIC h(x) — a score attached to each state", "A number rating every state; some problems want it as big as possible, others as small."],
+    "Euclidean distance": ["EUCLIDEAN DISTANCE — straight-line length √(Δx² + Δy²)", "Ruler distance between two centres: square the two gaps, add them, take the square root."],
+    "knight's tour": ["KNIGHT'S TOUR — visit every position exactly once and return to the start", "A round trip through all cells using only knight moves — a cycle through every node."],
+    "valid move": ["VALID MOVE — a move that passes the domain's extra filter", "Some games add a rule: a generated move only counts if the rule accepts it."],
+    "dead end": ["DEAD END — a state with no outgoing moves", "MoveGen returns [] there: you can arrive, but you can never leave."]
+  },
+  "scenarios": {
+    "KNIGHT": "2026-Jan board: a **4×3** chessboard; the lettered squares A–J are allowable positions, the grey block is obstacles. A knight jumps corner-to-corner of a 2×3 rectangle, may fly OVER obstacles but never lands on them. MoveGen returns knight-moves in alphabetical order, e.g. MoveGen(B) = [F,G,I]; d(X,Y) = straight-line distance between the centres of the unit squares, e.g. d(A,B) = **1**, d(A,H) = √5.",
+    "HANOI": "Tower-of-Hanoi variant: pillars A, B, C and disks 1, 2, 3. A state (a,b,c) lists each pillar's disks TOP-FIRST; plain stacks — any disk may rest on any disk. One move = pop the top disk of one pillar, push it onto another. Start: **(123,NIL,NIL)**.",
+    "TOUCH": "N-Square-Touch on a **2×2** board of 0/1 cells, written Row1/Row2. Touching a cell toggles its north/south/east/west neighbours; the touched cell itself does NOT flip. Example from the paper: 01/01 —touch(2,2)→ 00/11. Start state: **00/00**.",
+    "PUZ3": "3-puzzle: a **2×2** board with tiles 1, 2, 3 and one blank. A tile slides horizontally or vertically into the adjacent blank (never diagonally). Start: 1 2 / 3 _ (blank bottom-right). The space built from it is **Graph-1230**.",
+    "PALLA": "Pallanguzhi: cups A, B, C; a state \"abc\" = shells in each cup. A move: pick a non-empty cup, empty it, deal the shells one-by-one round-robin starting at the NEXT cup. A move abc→xyz is a [[valid move]] only if x ≥ a. MoveGen returns valid neighbours in ASCENDING order, e.g. MoveGen(360) = [522]. Start **123**; the built space is **Graph-123**; h(abc) = **a + b**.",
+    "HEX": "2026-May board: **12** hexagonal tiles A–L with unit sides. A knight move: 2 steps in one of 6 directions (N, S, NE, NW, SE, SW), a 60° turn, then 1 step — **12** move choices in all. A move is valid if the start and landing tiles exist (gaps jumped over don't matter). MoveGen is alphabetical, e.g. MoveGen(A) = [E,L]; d = distance between hex centres, e.g. d(A,B) = **3**, d(A,F) = √3."
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Two chess games are played move-by-move completely differently, yet arrive at identical boards. For deciding the next move, is anything different between them?",
+      "opts": ["No — same board, same options ahead", "Yes — their histories differ"],
+      "ans": 0,
+      "expl": "The future depends only on the photograph of NOW — the road that produced it is history, not situation. This one idea is worth marks in every one of the 6 papers."
+    },
+    {
+      "t": "taps",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 0, "y": 0 }, { "id": "Q", "x": 1, "y": 0 }, { "id": "R", "x": 2, "y": 0 },
+          { "id": "S", "x": 0, "y": 1 }, { "id": "T", "x": 1, "y": 1 }, { "id": "U", "x": 2, "y": 1 }
+        ],
+        "edges": [],
+        "start": "T"
+      },
+      "hint": "Game paused, knight on T (ringed). The rules are printed on the box. **Tap what the save file must add** to resume exactly.",
+      "items": [
+        { "txt": "🐴 the cell the knight stands on", "ok": true },
+        { "txt": "📜 the exact sequence of moves so far", "ok": false },
+        { "txt": "⬛ the layout of the board's cells", "ok": false },
+        { "txt": "⏱️ how long the last move took", "ok": false }
+      ],
+      "expl": "One fact resumes the game: the knight's cell — that is the [[state]]. The move list is the road you travelled, not where you stand; the board never changes, so it lives in the rules, not the photo. All states linked by legal moves form the [[state space]]. 2026-May asked exactly this, and the full-mark key was two words: 'Gameboard position'."
+    },
+    {
+      "t": "taps",
+      "img": "/duo-assets/ai-search/AI_p4_42b610868b.png",
+      "hint": "2026-Jan's real board, above. **Tap the letters that sit in the middle row.**",
+      "items": [
+        { "txt": "B", "ok": false },
+        { "txt": "E", "ok": true },
+        { "txt": "F", "ok": true },
+        { "txt": "I", "ok": false }
+      ],
+      "expl": "E and F flank the grey block — those two grey squares are obstacles: a knight may fly over them but can never LAND on them. So an obstacle square is not a position at all. States here = the lettered squares only."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q3"],
+      "scenario": "KNIGHT",
+      "q": "The number of unique [[state]]s in the state space is ___ (enter an integer).",
+      "ans": 10,
+      "expl": "12 squares minus 2 obstacles = **10** lettered positions, and the knight's position IS the whole state. **12** is the trap (grey squares are not states); 8 is the over-prune — obstacles block landing, never passage."
+    },
+    {
+      "t": "worked",
+      "h": "The MoveGen machine",
+      "intro": "Fresh **3×3** practice board, letters P–X drawn above. A knight jump adds (±1,±2) or (±2,±1) to (column, row) — compute MoveGen(P) for corner P at (col 1, row 1).",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 0, "y": 0 }, { "id": "Q", "x": 1, "y": 0 }, { "id": "R", "x": 2, "y": 0 },
+          { "id": "S", "x": 0, "y": 1 }, { "id": "T", "x": 1, "y": 1 }, { "id": "U", "x": 2, "y": 1 },
+          { "id": "V", "x": 0, "y": 2 }, { "id": "W", "x": 1, "y": 2 }, { "id": "X", "x": 2, "y": 2 }
+        ],
+        "edges": [],
+        "start": "P"
+      },
+      "steps": [
+        {
+          "prompt": "Offset (+1,+2) from P lands on col 2, row 3 — the letter",
+          "opts": ["W", "U"],
+          "ans": 0,
+          "reveal": "Add the offset to column and row, then read the letter off the drawing."
+        },
+        {
+          "prompt": "Offset (+2,−1) from P goes to col 3, row 0 —",
+          "opts": ["off the board — drop it", "X"],
+          "ans": 0,
+          "reveal": "Any landing outside the grid is silently discarded — near an edge most of the 8 offsets die."
+        },
+        {
+          "prompt": "Only (+1,+2)→W and (+2,+1)→U survive all 8 checks. MoveGen(P) =",
+          "opts": ["[U, W]", "[W, U]"],
+          "ans": 0,
+          "reveal": "[[MoveGen]] returns [[neighbour]]s in ALPHABETICAL order — papers grade the ordering."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q4"],
+      "scenario": "KNIGHT",
+      "q": "MoveGen(C) is ___ . Enter a comma-separated list, NO spaces (answer format: A,B,C,D).",
+      "ans": "E,H,J",
+      "hints": ["C is on the **top row** — half the offsets die instantly.", "Survivors: (−2,+1), (−1,+2), (+1,+2). **Read their letters.**"],
+      "expl": "From C = (3,1): (−2,+1)→E, (−1,+2)→H, (+1,+2)→J; the other five offsets fall off this top-row cell. Answer **E,H,J** — writing J,H,E in generation order is the format trap, MoveGen is alphabetical (see MoveGen(B) = [F,G,I])."
+    },
+    {
+      "t": "worked",
+      "h": "The ruler between cells",
+      "intro": "Distance between positions = straight line between cell centres. Same 3×3 board: compute d(P,U).",
+      "graph": {
+        "nodes": [
+          { "id": "P", "x": 0, "y": 0 }, { "id": "Q", "x": 1, "y": 0 }, { "id": "R", "x": 2, "y": 0 },
+          { "id": "S", "x": 0, "y": 1 }, { "id": "T", "x": 1, "y": 1 }, { "id": "U", "x": 2, "y": 1 },
+          { "id": "V", "x": 0, "y": 2 }, { "id": "W", "x": 1, "y": 2 }, { "id": "X", "x": 2, "y": 2 }
+        ],
+        "edges": []
+      },
+      "steps": [
+        {
+          "prompt": "P is (col 1, row 1), U is (col 3, row 2). Δcol =",
+          "opts": ["2", "3"],
+          "ans": 0,
+          "reveal": "Subtract columns: 3 − 1 = 2; same for rows: Δrow = 2 − 1 = 1."
+        },
+        {
+          "prompt": "d(P,U) = √(2² + 1²) =",
+          "opts": ["√5 ≈ 2.24", "3"],
+          "ans": 0,
+          "reveal": "[[Euclidean distance]]: square each gap, add, square-root. Adding the gaps (2 + 1 = 3) is a DIFFERENT metric — never this one."
+        },
+        {
+          "prompt": "The paper demands one decimal place. You enter —",
+          "opts": ["2.2", "2.24"],
+          "ans": 0,
+          "reveal": "Round to exactly the demanded precision; extra digits are graded wrong."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q5"],
+      "scenario": "KNIGHT",
+      "q": "d(G,D) is ___ (a decimal number rounded to one decimal place).",
+      "ans": 3.6,
+      "expl": "G = (1,3), D = (4,1): √(3² + 2²) = √13 ≈ 3.606 → **3.6**. **5.0** is the Manhattan trap (3 + 2); 3.0 confuses ruler distance with knight-move count; 3.61 fails the one-decimal format."
+    },
+    {
+      "t": "classify",
+      "graph": {
+        "nodes": [
+          { "id": "M", "x": 0, "y": 0 }, { "id": "N", "x": 2, "y": 0 },
+          { "id": "O", "x": 1, "y": 2 }, { "id": "Z", "x": 3, "y": 1 }
+        ],
+        "edges": ["M-N", "N-O", "O-M"]
+      },
+      "hint": "Plain lines are two-way roads. Judge each claim **against the drawn map only** — check every node before you sort.",
+      "buckets": ["TRUE of this map", "FALSE of this map"],
+      "items": [
+        { "txt": "every move here is reversible", "k": 0 },
+        { "txt": "every state has a path to every other state", "k": 1 },
+        { "txt": "every state has at most two neighbours", "k": 0 },
+        { "txt": "at least one state has no neighbours at all", "k": 0 },
+        { "txt": "some state has three neighbours", "k": 1 }
+      ],
+      "expl": "Plain lines are two-way, so every move is [[reversible]]; but Z has no edge, so 'a path between every pair' dies — ONE stranded node kills connectivity. Degrees here are 2, 2, 2 and 0, so 'at most two' holds and 'three' never happens. Exam MSQs list claims exactly like these: marks go to whoever CHECKS each claim on the board instead of recalling last sitting's answer."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q6"],
+      "scenario": "KNIGHT",
+      "q": "Select the true statement about knight moves in the given state space.",
+      "opts": [
+        "Some knight-moves are reversible.",
+        "Some knight-moves are not reversible.",
+        "Every knight-move is reversible.",
+        "Every knight-move is not reversible."
+      ],
+      "ans": 2,
+      "why": {
+        "q": "Quick why-check — it's 'every' because:",
+        "opts": ["knight offsets come in ± pairs and the return cell is always an allowable square", "reversibility always holds on any board"],
+        "ans": 0,
+        "txt": "exactly — you checked the ± symmetry, not a memory."
+      },
+      "expl": "If (+1,+2) carried you X→Y, then (−1,−2) legally carries Y→X: the offset set is closed under negation, and the return landing X is a known-allowable square. So the strongest statement holds — 'some are reversible' is the classic under-committed distractor."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q7"],
+      "scenario": "KNIGHT",
+      "q": "Select the true statements about the given state space.",
+      "opts": [
+        "At least one state has no path from another state.",
+        "Every state has a path to every other state.",
+        "Every state has at most three neighbours.",
+        "Every state has eight neighbours."
+      ],
+      "ans": [1, 2],
+      "expl": "Walk it: A–H–C–{E, J}… all **10** cells get reached, so the space is connected — the grey block does NOT split it, knights fly over. Max degree is 3 (at B, C, H, I) while corners A, D, G, J have just one, so 'at most three' holds and 'eight neighbours' is the open-board fantasy. Partial marking: a stray extra tick costs as much as a miss."
+    },
+    {
+      "t": "taps",
+      "graph": {
+        "nodes": [
+          { "id": "R", "x": 0, "y": 0 }, { "id": "S", "x": 2, "y": 0 },
+          { "id": "T", "x": 2, "y": 2 }, { "id": "U", "x": 0, "y": 2 },
+          { "id": "W", "x": 3, "y": 1 }
+        ],
+        "edges": ["R-S", "S-T", "T-U", "U-R", "S-W"]
+      },
+      "hint": "A full round trip must enter and leave every node by different edges. **Tap the one node that makes it impossible.**",
+      "items": [
+        { "txt": "R", "ok": false },
+        { "txt": "S", "ok": false },
+        { "txt": "T", "ok": false },
+        { "txt": "U", "ok": false },
+        { "txt": "W", "ok": true }
+      ],
+      "expl": "W owns a single edge: any round trip would enter and leave on the same road, revisiting S — illegal. One degree-1 node kills any full round trip (a [[knight's tour]]); a node with ZERO edges kills it even faster, since you cannot even enter it."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan"],
+      "qids": ["ai-search-quiz-1-2026-jan-q8"],
+      "scenario": "KNIGHT",
+      "q": "Is it possible for a knight to start from a position, visit the remaining positions exactly once, and return to the starting position — a [[knight's tour]]?",
+      "opts": ["Yes", "No", "Cannot be determined"],
+      "ans": 1,
+      "expl": "Corners A, D, G, J each have exactly ONE neighbour, and a closed tour needs two distinct edges at every stop — so no tour exists. 'Cannot be determined' is bait: the graph is fully specified (10 nodes, 10 edges), so everything about it is decidable."
+    },
+    {
+      "t": "worked",
+      "h": "Exactly three moves",
+      "intro": "Fresh mini state space above: a 4-ring W–X–Y–Z. Count the states reachable from W in exactly **3** moves, repeating no state along the path.",
+      "graph": {
+        "nodes": [
+          { "id": "W", "x": 0, "y": 0 }, { "id": "X", "x": 2, "y": 0 },
+          { "id": "Y", "x": 2, "y": 2 }, { "id": "Z", "x": 0, "y": 2 }
+        ],
+        "edges": ["W-X", "X-Y", "Y-Z", "Z-W"],
+        "start": "W"
+      },
+      "steps": [
+        {
+          "prompt": "Move 1 from W can reach —",
+          "opts": ["X or Z", "X, Y or Z"],
+          "ans": 0,
+          "reveal": "Expand level by level: only direct neighbours are one move away."
+        },
+        {
+          "prompt": "Take W→X→Y. Move 3 must not repeat a state, so it goes to —",
+          "opts": ["Z", "back to X"],
+          "ans": 0,
+          "reveal": "Keep a seen-list; a path that revisits any state is disqualified."
+        },
+        {
+          "prompt": "The 3-move endpoints are Z and X — but check the drawing: each is ALSO a single move from W. An exam-safe solver —",
+          "opts": ["flags it: 'exactly 3' may be read as 'and no fewer'", "ignores the 1-move shortcut"],
+          "ans": 0,
+          "reveal": "When an option is reachable both in 3 moves and in fewer, the paper's reading decides — trust the options that are STRICTLY three away first."
+        }
+      ]
+    },
+    {
+      "t": "worked",
+      "h": "Reading stack states",
+      "intro": "Fresh two-disk warm-up: pillars A, B, C, state written top-first. Start (12,NIL,NIL): disk 1 sits on disk 2 on pillar A.",
+      "steps": [
+        {
+          "prompt": "In (12,NIL,NIL), the disk you can pick up from A is —",
+          "opts": ["1 — the first-written is the top", "2 — the bottom moves first"],
+          "ans": 0,
+          "reveal": "First-written = top of the stack, and only tops ever move."
+        },
+        {
+          "prompt": "Move 1 from A to B. New state:",
+          "opts": ["(2,1,NIL)", "(NIL,12,NIL)"],
+          "ans": 0,
+          "reveal": "Pop the top of A, push onto B — exactly one disk per move."
+        },
+        {
+          "prompt": "Now move 2 from A on top of disk 1 on B. Allowed?",
+          "opts": ["Yes → (NIL,21,NIL)", "No — a bigger disk cannot sit on a smaller one"],
+          "ans": 0,
+          "reveal": "This variant drops the size rule — plain stacks, any pop-push is legal; the 2024 paper's own example stacks disk 3 on disk 1."
+        }
+      ]
+    },
+    {
+      "t": "msq",
+      "badges": ["2024-Jan · 2 marks"],
+      "qids": ["ai-search-quiz-1-2024-jan-q24"],
+      "scenario": "HANOI",
+      "q": "Starting from **(123,NIL,NIL)**, which of the following states are reachable in **3** moves that do not repeat any state along the path? (select all)",
+      "opts": ["(13,NIL,2)", "(NIL,3,21)", "(1,3,2)", "(NIL,NIL,123)"],
+      "ans": [0, 1],
+      "hints": ["Only tops move. **Walk a 3-move path** for each option, states unrepeated.", "For each candidate: could disk 3 have escaped A **that fast**?"],
+      "expl": "(13,NIL,2): move 1→B, 2→C, 1 back onto A — three clean moves; (NIL,3,21): 1→C, 2→C, 3→B. (1,3,2) needs at least 4 moves — 1 and 2 must leave A, then 3, then 1 must come BACK. (NIL,NIL,123) is the order trap: disks popped 1, 2, 3 pile up on C as 321, reversed. Partial marking: every wrong tick bleeds."
+    },
+    {
+      "t": "chunks",
+      "img": "/duo-assets/ai-search/2025T1-Quiz1_p3_beedcbed84.jpeg",
+      "hint": "In the figure, touch(2,2) turns 01/01 into 00/11. **Tap every cell that flipped.**",
+      "multi": true,
+      "chunks": [
+        { "txt": "top-left", "ok": false },
+        { "txt": "top-right", "ok": true },
+        { "txt": "bottom-left", "ok": true },
+        { "txt": "bottom-right", "ok": false }
+      ],
+      "expl": "Top-right went 1→0 and bottom-left went 0→1 — the touched bottom-right cell itself stayed 1, because a touch flips only the N/S/E/W neighbours, never itself. On a 2×2 board every cell has exactly TWO orthogonal neighbours, so every touch flips exactly two cells."
+    },
+    {
+      "t": "worked",
+      "h": "The whole touch-space",
+      "intro": "Build everything reachable from **00/00** (the drawing writes states without the slash: 0110 = 01/10). Key fact: touch(1,1) and touch(2,2) both flip {top-right, bottom-left}, while touch(1,2) and touch(2,1) both flip {top-left, bottom-right}.",
+      "graph": {
+        "nodes": [
+          { "id": "0000", "x": 0, "y": 0 }, { "id": "0110", "x": 2, "y": 0 },
+          { "id": "1111", "x": 2, "y": 2 }, { "id": "1001", "x": 0, "y": 2 }
+        ],
+        "edges": ["0000-0110", "0110-1111", "1111-1001", "1001-0000"],
+        "start": "0000"
+      },
+      "steps": [
+        {
+          "prompt": "Four touches exist, but they produce only — distinct effects",
+          "opts": ["2", "4"],
+          "ans": 0,
+          "reveal": "Two diagonal flips, each its own undo — doing the same flip twice restores the state, so every move is reversible."
+        },
+        {
+          "prompt": "From 00/00 the two effects give —",
+          "opts": ["01/10 and 10/01", "11/00 and 00/11"],
+          "ans": 0,
+          "reveal": "Flip {TR, BL} in 0000 → 01/10; flip {TL, BR} → 10/01. Two neighbours, every time."
+        },
+        {
+          "prompt": "Keep expanding: the reachable space is exactly the 4 drawn states in a ring. A board like 10/10 is —",
+          "opts": ["unreachable — ever", "3 moves away"],
+          "ans": 0,
+          "reveal": "Each diagonal pair flips together, so its two cells stay EQUAL forever from 00/00 — an invariant that kills half the option list."
+        }
+      ]
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Jan"],
+      "qids": ["ai-search-quiz-1-2025-jan-q5"],
+      "scenario": "TOUCH",
+      "q": "Which of the following is true about the 2-Square-Touch state space that is **reachable from 00/00**? (select all)",
+      "opts": [
+        "Every move is reversible.",
+        "There is at least one move that is not reversible.",
+        "There is a path from every state to every other state.",
+        "Every state has two neighbours."
+      ],
+      "ans": [0, 2, 3],
+      "expl": "The reachable space is the 4-ring you just built: every touch is its own undo ([[reversible]]), a ring is fully connected, and every ring node has exactly 2 [[neighbour]]s. The load-bearing word is **reachable** — across all 16 boards connectivity would fail, but those boards are not in this space. Partial marking: three ticks, nothing else."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 2 marks"],
+      "qids": ["ai-search-quiz-1-2025-jan-q4"],
+      "scenario": "TOUCH",
+      "q": "Starting from the start state **00/00**, identify the state that can be reached in exactly **three** moves, **without duplicating** any state along the path.",
+      "opts": ["01/10", "10/10", "11/10", "None of these"],
+      "ans": 3,
+      "notSure": true,
+      "hints": ["Two options **break the diagonal-pair invariant** — kill them first.", "The survivor is also reachable in **1** move. Recall the exam-safe check."],
+      "expl": "10/10 and 11/10 split a diagonal pair — unreachable in ANY number of moves. 01/10 does end a clean 3-move ring walk, BUT it also sits just **1** move from start; the paper's recorded key **None of these** reads 'exactly three' as 'three and no fewer'. This key is disputed — open the full solution to see both readings before trusting it blindly."
+    },
+    {
+      "t": "chunks",
+      "img": "/duo-assets/ai-search/2025T3-Quiz1_p3_d6591d79d2.jpeg",
+      "hint": "2025-Sep's start state, blank at bottom-right. **Tap every tile that can slide right now.**",
+      "multi": true,
+      "chunks": [
+        { "txt": "1", "ok": false },
+        { "txt": "2", "ok": true },
+        { "txt": "3", "ok": true }
+      ],
+      "expl": "Tile 2 slides down and tile 3 slides right — each is an orthogonal neighbour of the blank. Tile 1 is diagonal, and diagonal slides are illegal. So from any state of this board exactly **2** moves exist."
+    },
+    {
+      "t": "worked",
+      "h": "The hidden ring",
+      "intro": "The 2×2 board's four cells form the drawn ring, and a slide = the blank stepping to a ring-neighbour cell. Watch what that forces.",
+      "graph": {
+        "nodes": [
+          { "id": "TL", "x": 0, "y": 0 }, { "id": "TR", "x": 2, "y": 0 },
+          { "id": "BR", "x": 2, "y": 2 }, { "id": "BL", "x": 0, "y": 2 }
+        ],
+        "edges": ["TL-TR", "TR-BR", "BR-BL", "BL-TL"]
+      },
+      "steps": [
+        {
+          "prompt": "From any state, the blank has — legal steps",
+          "opts": ["2", "3"],
+          "ans": 0,
+          "reveal": "Every cell of a 2×2 board touches exactly two others — there is no centre cell."
+        },
+        {
+          "prompt": "Sliding the blank around the ring changes the clockwise order of tiles 1, 2, 3 —",
+          "opts": ["never", "after 4 slides"],
+          "ans": 0,
+          "reveal": "Tiles shuffle along the ring but never pass each other — the cyclic order is frozen forever."
+        },
+        {
+          "prompt": "All arrangements: 4! = 24. With the cyclic order frozen, the reachable count is —",
+          "opts": ["12", "24"],
+          "ans": 0,
+          "reveal": "Half of the 24 carry the mirrored order (1,3,2) and are unreachable — Graph-1230 is a single 12-state ring."
+        }
+      ]
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q119"],
+      "scenario": "PUZ3",
+      "q": "Starting from the start state, which of the following states can be reached in exactly **three** moves? (select all; boards A–D shown in the figure)",
+      "opts": ["State A", "State B", "State C", "State D"],
+      "ans": [1, 2],
+      "hints": ["Walk the blank **3 steps each way** round the ring and write both boards.", "Scrambled-looking is not the test — **count the steps**."],
+      "expl": "Walk the ring both ways: three slides one way give 3 1 / _ 2 (State C), three slides the other way give 2 _ / 1 3 (State B). States A and D sit **4** moves out — looking scrambled is not the test, ring-distance is. Partial marking: B and C, nothing else."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q120"],
+      "scenario": "PUZ3",
+      "q": "Select the statements that are true about Graph-1230.",
+      "opts": [
+        "Every move is reversible.",
+        "Every state has a path to every other state.",
+        "Some states have more than two neighbours.",
+        "Every state has exactly two neighbours.",
+        "Every state has exactly one neighbour."
+      ],
+      "ans": [0, 1, 3],
+      "expl": "A slide undone is just the slide back — every move [[reversible]]; the 12-ring is one connected loop; and the blank always has exactly two escapes, so degree is exactly 2 everywhere. 'More than two neighbours' is 8-puzzle memory — a 3×3 centre has 4 moves, but a 2×2 board has no centre. Partial marking: three ticks."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep"],
+      "qids": ["ai-search-quiz-1-2025-sep-q121"],
+      "scenario": "PUZ3",
+      "q": "The number of unique states in Graph-1230 is ___.",
+      "opts": ["less than 8", "equal to 8", "more than 8"],
+      "ans": 2,
+      "expl": "24 arrangements ÷ 2 for the frozen cyclic order = **12** states, and 12 > 8. 'Equal to 8' baits the 2³ reflex; 'less than 8' comes from dropping the blank's position — but the blank's cell is part of the [[state]]."
+    },
+    {
+      "t": "worked",
+      "h": "One full deal",
+      "intro": "Fresh cup state **240** (A=2, B=4, C=0); the figure above shows the paper's own worked deal from 360. Keep a produced state only if its first digit ≥ **2**.",
+      "img": "/duo-assets/ai-search/2025T2-Quiz1_p3_f04204e898.jpeg",
+      "steps": [
+        {
+          "prompt": "Select A: empty it, deal 2 shells into B, C → 0 5 1. Valid?",
+          "opts": ["invalid — first digit fell 2 → 0", "valid"],
+          "ans": 0,
+          "reveal": "The filter x ≥ a means cup A never loses ground — strike the deal out, exactly like 171 in the figure."
+        },
+        {
+          "prompt": "Select B: empty it, deal 4 starting at the NEXT cup: C, A, B, C →",
+          "opts": ["312", "231"],
+          "ans": 0,
+          "reveal": "C=1, A=3, B=1, C=2 → 3 1 2; valid since 3 ≥ 2. Deals only relocate shells, so the total (6) never changes."
+        },
+        {
+          "prompt": "Cup C holds 0 and cannot be selected. MoveGen(240) =",
+          "opts": ["[312]", "[051, 312]"],
+          "ans": 0,
+          "reveal": "Only [[valid move]]s are returned, in ascending order — invalid deals never appear."
+        }
+      ]
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q67"],
+      "scenario": "PALLA",
+      "q": "Which of the following will be present in MoveGen(**411**)? (select all)",
+      "opts": ["132", "222", "402", "510"],
+      "ans": [2, 3],
+      "hints": ["Three cups → **at most three deals**. Run each, then apply the filter.", "One produced state has first digit **1 < 4** — strike it."],
+      "expl": "Select B (1 shell → C): **402**, valid since 4 ≥ 4; select C (1 shell → A): **510**, valid since 5 ≥ 4. Selecting A does produce **132** — the validity trap: 1 < 4, struck out. 222 sums to 6 but no single deal from 411 lands there. Partial marking applies."
+    },
+    {
+      "t": "chunks",
+      "hint": "The paper's rule: h(abc) = a + b. **Tap the digits h(042) actually uses.**",
+      "pre": "state 042 →",
+      "multi": true,
+      "chunks": [
+        { "txt": "0", "ok": true },
+        { "txt": "4", "ok": true },
+        { "txt": "2", "ok": false }
+      ],
+      "expl": "h(042) = 0 + 4 = 4 — the third digit never counts. Because every Graph-123 state sums to 6, h = 6 − c: the fuller cup C, the LOWER the score. The slip the key punishes: adding all three digits, which is always 6 here."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q68"],
+      "scenario": "PALLA",
+      "q": "h(**411**) is equal to ___ (enter an integer).",
+      "eq": "h(abc) = a + b",
+      "ans": 5,
+      "expl": "h(411) = 4 + 1 = **5** — the 1 shell in cup C is dead to the [[heuristic]]. **6** is the add-everything trap (a + b + c is always 6 in Graph-123)."
+    },
+    {
+      "t": "tablefill",
+      "hint": "Same recipe as MoveGen(240). **Fill the missing cells** of Graph-123's table.",
+      "cols": ["x", "h(x)", "MoveGen(x)"],
+      "rows": [
+        ["123", "3", "204, 231"],
+        ["204", { "ans": "2" }, "411"],
+        ["231", "5", "312, 330"],
+        ["330", { "ans": "6" }, "411"],
+        ["411", "5", { "ans": "402, 510" }]
+      ],
+      "bank": ["2", "6", "402, 510", "510, 402"],
+      "expl": "h(204) = 2 + 0 = 2; h(330) = 3 + 3 = 6; MoveGen(411) = [402, 510] — ascending, never [510, 402]. Keep expanding rows like these, adding only unseen states, until no new state appears: that closure is how the paper's counting questions are earned."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q69"],
+      "scenario": "PALLA",
+      "q": "For the state space Graph-123, the **lowest** value of h is ___ (enter an integer).",
+      "eq": "h(abc) = a + b",
+      "ans": 2,
+      "hints": ["h = 6 − c, so hunt the state where **cup C is fullest**.", "It appears **one move** after the start."],
+      "expl": "h = 6 − c bottoms out where cup C is fullest: state **204** → h = 2 + 0 = **2**. C can never reach 5 or 6 — cup A never shrinks and always holds shells — so nothing beats 204. **0** is the wish-answer; this h never reaches it."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q70"],
+      "scenario": "PALLA",
+      "q": "For the state space Graph-123, the **highest** value of h is ___ (enter an integer).",
+      "eq": "h(abc) = a + b",
+      "ans": 6,
+      "expl": "h = a + b can never exceed the shell total: **6**, hit exactly when cup C is empty — at 330, 420, 510 and the goal 600. Shells are only moved, never created, so 7+ is impossible."
+    },
+    {
+      "t": "compare",
+      "q": "In Graph-123 (goal state 600, start state 123):",
+      "a": "h(600)",
+      "b": "h(123)",
+      "ans": ">",
+      "expl": "h(600) = 6 + 0 = 6; h(123) = 1 + 2 = 3. The score RISES as play approaches the goal — remember which direction this h rewards."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q71"],
+      "scenario": "PALLA",
+      "q": "For the state space Graph-123, the heuristic function h defines a ___.",
+      "opts": ["maximization problem", "minimization problem"],
+      "ans": 0,
+      "expl": "The goal 600 carries the LARGEST h in the graph (6), so progress means pushing h up — **maximization**. 'Minimization' is the distance-heuristic reflex (drive h to 0); here that reflex would chase 204 (h = 2), directly AWAY from the goal."
+    },
+    {
+      "t": "classify",
+      "graph": {
+        "nodes": [
+          { "id": "S", "x": 0, "y": 1 }, { "id": "T", "x": 2, "y": 0 },
+          { "id": "U", "x": 2, "y": 2 }, { "id": "V", "x": 4, "y": 1 }
+        ],
+        "edges": ["S>T", "S>U", "T>U", "U>V"]
+      },
+      "hint": "These edges are one-way arrows. **Sort each drawn node** by its arrows.",
+      "buckets": ["no arrow IN", "no arrow OUT", "has both"],
+      "items": [
+        { "txt": "S", "k": 0 },
+        { "txt": "V", "k": 1 },
+        { "txt": "T", "k": 2 },
+        { "txt": "U", "k": 2 }
+      ],
+      "expl": "Nothing points at S — no move produces it, like a start state; V fires nothing out — a [[dead end]]. One-way arrows also mean a move need not be [[reversible]]: S→T exists but T→S does not. Spaces with a validity filter grow exactly this one-way shape."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q72"],
+      "scenario": "PALLA",
+      "q": "Select the statement that is true in the state space Graph-123.",
+      "opts": [
+        "Every state is connected to every other state.",
+        "Every move is reversible.",
+        "The number of shells in each state is the same (constant).",
+        "None of these."
+      ],
+      "ans": 2,
+      "expl": "A deal only relocates shells, so every state sums to **6** — the invariant survives every move. Reversibility dies here: 204→411 exists, but 411→204 would shrink cup A, which the filter forbids; and 600 reaches nothing, so full connectivity fails too."
+    },
+    {
+      "t": "msq",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q73"],
+      "scenario": "PALLA",
+      "q": "In the state space Graph-123, ___ (select all).",
+      "opts": [
+        "every state has exactly one incoming edge",
+        "every state has exactly one outgoing edge",
+        "there is at least one state which has no incoming edges",
+        "there is at least one state which has no outgoing edges"
+      ],
+      "ans": [2, 3],
+      "expl": "**123** has no incoming edge — no valid deal produces a first digit of 1 — and **600** has no outgoing edge: B and C are empty, and emptying A gives 222, invalid (2 < 6), a [[dead end]]. The 'exactly one' claims die fast: 123 fires two arrows out, 411 takes three in. Partial marking: two ticks."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May"],
+      "qids": ["ai-search-quiz-1-2025-may-q74"],
+      "scenario": "PALLA",
+      "q": "The number of unique states in the state space Graph-123 is ___ (enter an integer).",
+      "ans": 12,
+      "hints": ["Expand level by level with a **seen-list**; stop when nothing new appears.", "Levels: 123 → 2 new → 3 new → 4 new → 501 → 600."],
+      "expl": "Expand with a seen-list: 123 → 204, 231 → 411, 312, 330 → 402, 510, 303, 420 → 501 → 600, then nothing new: **12** states. **28** is the no-validity-filter blow-up (all ways to split 6 shells); 14 counts edges, not states."
+    },
+    {
+      "t": "taps",
+      "img": "/duo-assets/ai-search/AI_p3_6ab0537443.jpeg",
+      "hint": "2026-May's board: 12 hex tiles. **Tap every tile that shares an edge with tile I.**",
+      "items": [
+        { "txt": "D", "ok": true },
+        { "txt": "G", "ok": true },
+        { "txt": "K", "ok": true },
+        { "txt": "E", "ok": false },
+        { "txt": "B", "ok": false }
+      ],
+      "expl": "D (north), G, K (and also F, L) all press against I — but edge-touching is NOT a knight move: the knight leaps 2-steps-turn-1, landing about 3 tiles away. Keep 'touches' and 'reachable by a move' strictly separate on this board."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q3"],
+      "scenario": "HEX",
+      "q": "Design a state representation for the gameboard. (The paper asked this as free text — pick the description that earns the mark.)",
+      "opts": [
+        "The knight's gameboard position (one tile, A–L)",
+        "The full sequence of moves made since the start",
+        "The set of tiles the knight has not yet visited"
+      ],
+      "ans": 0,
+      "expl": "Only one thing ever changes: which tile the knight occupies — MoveGen's own signature takes a position, nothing more. Move history is the road, not the photo; 'unvisited tiles' smuggles history in through the back door. The paper's full-mark key was two words: **Gameboard position**."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q4"],
+      "scenario": "HEX",
+      "q": "The number of unique states in the gameboard state space is ___ (enter an integer).",
+      "ans": 12,
+      "expl": "One state per tile: A–L = **12**. A tile some search never reaches is still a legal placement — 'unreachable from a start' is a search fact, not a state-space fact. 144 counts (from, to) pairs, not states."
+    },
+    {
+      "t": "worked",
+      "h": "Twelve jumps, tiny board",
+      "intro": "The knight's rule — 2 steps, a 60° turn, 1 step — offers **12** landing choices on an open hex plain. On the 12-tile board above, check what survives.",
+      "img": "/duo-assets/ai-search/AI_p3_6ab0537443.jpeg",
+      "steps": [
+        {
+          "prompt": "The given example MoveGen(A) = [E,L]: both landings sit —",
+          "opts": ["about 3 tiles away from A", "edge-to-edge beside A"],
+          "ans": 0,
+          "reveal": "A hex-knight landing is never a touching neighbour — the jump travels roughly 3 tiles."
+        },
+        {
+          "prompt": "Now audit the mid-board tile D: of its 12 landing choices, the number that exist on the board is —",
+          "opts": ["0", "2"],
+          "ans": 0,
+          "reveal": "All 12 overshoot the edge: MoveGen(D) = [] — D is an isolated state, and tile I audits the same."
+        },
+        {
+          "prompt": "A state with no moves in or out can appear in a path —",
+          "opts": ["never — nothing enters or leaves it", "only after 3 moves"],
+          "ans": 0,
+          "reveal": "Isolated states strand: CHECK every board fresh — never recall another board's answer."
+        }
+      ]
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q5"],
+      "scenario": "HEX",
+      "q": "MoveGen(G) is ___ . Enter a comma-separated list, NO spaces (answer format: A,B,C,D).",
+      "ans": "C,H",
+      "hints": ["Trace 2-steps-turn-1 from G in every direction; **keep only landings that exist**.", "Both survivors lie on G's **west** side."],
+      "expl": "From G only two of the 12 jumps stay on the board: the long west jumps to **C** and **H** — the other ten overshoot this small board. Alphabetical order: **C,H**; H,C is the format trap."
+    },
+    {
+      "t": "worked",
+      "h": "Hex centres are a grid",
+      "intro": "Hex centres form a stretched grid: neighbouring columns sit **1.5** apart, each half-row step is √3/2 ≈ **0.87** — the sketch plots each tile at its (column, half-row), with E and J left off to keep it small. Compute d(A,I).",
+      "graph": {
+        "nodes": [
+          { "id": "A", "x": 1, "y": 0 }, { "id": "B", "x": 3, "y": 0 },
+          { "id": "C", "x": 0, "y": 1 }, { "id": "D", "x": 2, "y": 1 },
+          { "id": "F", "x": 1, "y": 2 }, { "id": "G", "x": 3, "y": 2 },
+          { "id": "H", "x": 0, "y": 3 }, { "id": "I", "x": 2, "y": 3 },
+          { "id": "K", "x": 1, "y": 4 }, { "id": "L", "x": 3, "y": 4 }
+        ],
+        "edges": []
+      },
+      "steps": [
+        {
+          "prompt": "A is (col 1, half-row 0); I is (col 2, half-row 3). Δy = 3 half-rows =",
+          "opts": ["3 × 0.87 ≈ 2.6", "3"],
+          "ans": 0,
+          "reveal": "Half-row steps measure 0.87 each, not 1 — hex rows interlock. Δx = 1 column = 1.5."
+        },
+        {
+          "prompt": "d(A,I) = √(1.5² + 2.6²) = √(2.25 + 6.75) =",
+          "opts": ["√9 = 3", "√4.1 ≈ 2"],
+          "ans": 0,
+          "reveal": "Same Pythagoras as square boards — only the grid spacing changed."
+        },
+        {
+          "prompt": "Sanity check against the paper: d(A,B) should equal 3. A→B is 2 columns, 0 half-rows: 2 × 1.5 =",
+          "opts": ["3 — model confirmed", "√3"],
+          "ans": 0,
+          "reveal": "Always verify your coordinate model against the paper's given examples before computing the asked value."
+        }
+      ]
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q6"],
+      "scenario": "HEX",
+      "q": "d(C,G) is ___ (a decimal number rounded to one decimal place).",
+      "ans": 4.6,
+      "hints": ["C is (col 0, half-row 1); G is (col 3, half-row 2). **Convert, then Pythagoras.**"],
+      "expl": "Δx = 3 columns × 1.5 = 4.5; Δy = 1 half-row × 0.87 = 0.87 → √(20.25 + 0.75) = √21 ≈ 4.583 → **4.6**. Not 2 (that counts knight moves, not distance), and √21 rounds UP to 4.6, never 4.5."
+    },
+    {
+      "t": "msq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q7"],
+      "scenario": "HEX",
+      "q": "What is true about the gameboard state space? (Note: a path is a sequence of one or more moves; select all.)",
+      "opts": [
+        "At least one state has no path from another state.",
+        "Every state has a path to every other state.",
+        "Every state has at most two neighbours.",
+        "Every state has at least 12 neighbours."
+      ],
+      "ans": [0, 2],
+      "expl": "Square-board memory burns here: D and I have MoveGen = [] — stranded — so 'a path between every pair' FAILS on this board even though it held on every square board before it. The ten live tiles form one ring with degree 2, so 'at most two neighbours' holds (0 counts as at most two). 12 is the count of move CHOICES, not neighbours. Partial marking: two ticks exactly."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-May"],
+      "qids": ["ai-search-quiz-1-2026-may-q8"],
+      "scenario": "HEX",
+      "q": "Can a knight complete a TSP tour on the gameboard, visiting all the positions?",
+      "opts": ["Yes", "No", "Cannot be determined"],
+      "ans": 1,
+      "expl": "A tour must pass through EVERY position, but D and I have zero edges — they cannot even be entered. The ten ring tiles do form a perfect cycle A–E–F–J–K–B–C–G–H–L, which is exactly why 'Yes' tempts: ten of twelve is not all twelve. Fully specified board → 'cannot be determined' is never the answer."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "me-et-boss",
+  "title": "Boss run — End-Term",
+  "sub": "one marquee trap from each of the twelve lessons — no hints, no mercy",
+  "marks": "22 marks of marquee traps · one boss question per lesson",
+  "glyph": "🏆",
+  "appearances": 18,
+  "terms": [],
+  "gloss": {
+    "economic cost": ["ECONOMIC COST — explicit costs + opportunity costs, each resource priced once at its best alternative", "The forgone salary and the forgone rent count; the cheque you write yourself is replaced, not added."],
+    "deadweight loss": ["DEADWEIGHT LOSS (DWL) — surplus destroyed that nobody collects", "The triangle over the units a wedge killed: ½ × t × lost quantity."],
+    "tariff": ["TARIFF t — a per-unit duty charged only on IMPORTED units", "While imports flow it lifts the internal price to exactly Pw + t; home-made units never pay it."],
+    "capacity constraint": ["CAPACITY CONSTRAINT — a hard ceiling on how much can be sold (stock, seats, flats)", "When the wall sits before the MR = 0 point, sell everything and price off demand."],
+    "monopolistic competition": ["MONOPOLISTIC COMPETITION — differentiated products PLUS free entry and exit", "Both halves are load-bearing: drop either and you are in a different market structure."],
+    "first-mover advantage": ["FIRST-MOVER ADVANTAGE — the profit gained by committing quantity before the rival", "The leader's gain is real — but smaller than the follower's loss, so joint profit shrinks."],
+    "expected value": ["EXPECTED VALUE — the probability-weighted average payoff: Σ p·x", "Weight every branch by its chance; costs belong inside the branch they burden."],
+    "signal": ["SIGNAL — a costly action that proves your type", "It separates only if imitating it costs the low type more than the price gain it buys."],
+    "externality": ["EXTERNALITY — a side-effect on someone outside the deal", "Unpaid benefits make markets do too little; uncharged harms make them do too much."]
+  },
+  "scenarios": {
+    "MOHAN": "**Mohan** quits his IT job earning ₹**700,000**/year to start a restaurant in a building he owns, which he was renting out for ₹**290,000**/year. First-year expenses: salary paid to himself ₹**500,000**; rent ₹**0**; other expenses ₹**340,000**.",
+    "PIZZA": "The market demand curve for pizzas is **P = 300 − Q** and the market supply curve is **P = 60 + 2Q**. A tax of **t = 15 INR** is imposed on each unit of pizza sold.",
+    "PENS": "Domestic ball-pen market: **Qd = 100 − P**, **Qs = P**, quantities in **thousands** of pens, P in ₹. Pens can be freely imported at the world price of **₹20**; the government is planning a [[tariff]] of **₹10** per imported pen.",
+    "APT": "A monopolist apartment owner has **60 apartments**, and the demand curve he faces is **D(p) = 100 − 2p**. The apartments are already built, so letting one more tenant in costs him nothing.",
+    "BA2": "**Bharat Airlines** flies Delhi–Chennai; the fixed cost per flight is **25,000** and the variable cost is **90 per passenger**. Two passenger types fly — business people with demand **QA = 520 − 0.8P** and students with demand **QB = 240 − 0.4P** — and BA charges the two types **different prices** (optimum: 224 business seats at 370, 102 student seats at 345).",
+    "MKT70": "Two firms, **AC = MC = 10** each, market demand **Q₁ + Q₂ = 70 − P**, competing as per Cournot — simultaneous quantity choice.",
+    "BOARD_A": "Two firms, each with constant **AC = MC = \\$5** (no fixed cost). Market demand: **Q₁ + Q₂ = 53 − P**. Under Cournot play each firm made **16** at price **\\$21**. Under Stackelberg play (Firm 1 commits first): leader **24**, follower **12**, price **\\$17**.",
+    "MBA": "**The MBA decision:** getting an MBA costs **10** (income lost while studying included). Future income value:\n\n— **strong** market (probability **p**): **32** with the MBA, **12** without\n\n— **average** market (probability **0.5**): **16** with, **8** without\n\n— **weak** market (probability **0.5 − p**): **12** with, **4** without",
+    "INS2": "A town has **40 low-risk** people (medical cost **\\$1,500**/yr, willingness to pay for insurance **\\$1,800**) and **60 high-risk** people (cost **\\$2,200**/yr, WTP **\\$2,600**). Insurers cannot tell who is who — one price for all.",
+    "CARS": "**Hamid's Cars** sells high quality: cost **\\$7,000** per car; informed buyers would pay **\\$9,000**. **Latif's Motors** sells low quality: cost **\\$4,000**; informed buyers would pay **\\$6,000**. Uninformed buyers assume 50-50 and pay the pooling price **\\$7,500** for any car. A **Y-year warranty** costs Hamid **\\$500Y** per car but costs Latif **\\$1,000Y**. Hamid offers a **one-year** warranty on all his cars.",
+    "MILL": "Paper market: **QD = 160,000 − 2000P**, **QS = 40,000 + 2000P**, Q in 100-pound lots, P per lot. Mills dump effluent into the rivers unregulated; the damage is **MEC = 0.0006·QS**."
+  },
+  "slides": [
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q31"],
+      "scenario": "MOHAN",
+      "q": "The economic cost associated with Mohan's restaurant business is ______",
+      "ans": 1330000,
+      "unit": "₹",
+      "expl": "Price each resource at its best alternative: his time 700,000 (this REPLACES the 500,000 self-cheque — one resource, one price) + forgone rent 290,000 + other expenses 340,000 = ₹**1,330,000**. Keeping both salaries gives 1,830,000, the classic double-count; 840,000 is the accountant's cheques-only total, a different blank's answer. [[economic cost]] counts every sacrifice exactly once."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 0.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q296", "managerial-economics-end-term-2025-may-an-q330"],
+      "scenario": "PIZZA",
+      "q": "The total tax revenue is",
+      "opts": ["INR 1255", "INR 1075", "INR 1535", "INR 1125"],
+      "ans": 3,
+      "expl": "Revenue = t × post-tax quantity: the wedge 300 − Q = (60 + 2Q) + 15 shrinks trade from 80 to 75, so 15 × 75 = **1,125** — the tax collects only on pizzas that still exist (15 × 80 = 1,200 isn't even offered). Ledger check: the two sides' losses 387.5 + 775 overshoot the take, and the overshoot is the [[deadweight loss]]."
+    },
+    {
+      "t": "shorttext",
+      "badges": ["2025-May AN · 1.5 marks", "2025-May FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q321", "managerial-economics-end-term-2025-may-fn-q323"],
+      "scenario": "PENS",
+      "q": "How much revenue would the domestic government collect from the imports of ball pens due to this import duty of ₹10? ______",
+      "ans": "400",
+      "accept": ["400000"],
+      "expl": "The [[tariff]] lifts the internal price to exactly 20 + 10 = ₹30; recount both feet: Qd = 70, Qs = 30, imports = 40 — and only those 40 thousand pens pay duty: 10 × 40 = **400** thousand (400000 accepted). 10 × 60 = 600 uses the free-trade gap the duty itself shrank; 10 × 70 = 700 taxes home-made pens, which never pay an import duty."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 1 mark", "2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q338", "managerial-economics-end-term-2025-may-fn-q330"],
+      "scenario": "APT",
+      "q": "What price would he set if he had 40 apartments? ______",
+      "ans": 30,
+      "expl": "The hilltop wants Q = 50 (where MR = 50 − Q hits zero) but only 40 flats exist — the [[capacity constraint]] binds, and MR at the wall is still +10, so he rents all 40 at the rent that clears them: 100 − 2p = 40 → **p = 30**. Carrying 25 over from the 60-flat case is the planted slip: a binding wall RAISES the rent (30 × 40 = 1,200 beats 25 × 40 = 1,000)."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q35"],
+      "q": "What is true about monopolistic competition?",
+      "opts": [
+        "Firms compete by selling differentiated products that are highly, but not perfectly, substitutable",
+        "Entry and exit are not free in the market",
+        "None of these",
+        "Both Firms compete by selling differentiated products that are highly, but not perfectly, substitutable and Entry and exit are not free in the market"
+      ],
+      "ans": 0,
+      "expl": "The entry limb reads NOT free — false, since free entry is a defining half of [[monopolistic competition]] — so every compound built on it dies and the differentiation limb stands **alone**. Three earlier sittings keyed 'Both' on the un-negated wording; matching by memory pays the examiner. One negated word is the entire question."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-fn-q15"],
+      "scenario": "BA2",
+      "q": "What is the total consumer surplus? CS_total = ______",
+      "ans": 44365,
+      "expl": "Two fares mean TWO triangles, each against its own market's choke price: ½ × 224 × (650 − 370) + ½ × 102 × (600 − 345) = 31,360 + 13,005 = **44,365**. Dropping the ½ doubles it to 88,730; using the quantity intercepts 520/240 as chokes poisons both triangles. Never merge the markets into one big triangle — there is no single price line to draw."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q8"],
+      "scenario": "MKT70",
+      "q": "Equilibrium price, P* = ______",
+      "ans": 30,
+      "unit": "\\$",
+      "expl": "Each twin makes (70 − 10)/3 = 20, and demand eats the TOTAL: P = 70 − 40 = **30**. 50 = 70 − 20 reads demand at one firm's output — one market has no private prices. Ladder check: 40 (monopoly) > 30 > 10 (P = MC), exactly the Cournot rung."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May FN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-may-fn-q340"],
+      "scenario": "BOARD_A",
+      "q": "$(\\pi_1 + \\pi_2)_{Cournot} - (\\pi_1 + \\pi_2)_{Stackelberg}$ = ___",
+      "ans": 80,
+      "expl": "Cournot twins earn 256 + 256 = 512; the leader–follower pair earns 288 + 144 = 432; subtracting in the paper's own order gives 512 − 432 = **+80**. The [[first-mover advantage]] (+32) is smaller than the follower's bleed (−112): sequencing shreds joint profit and consumers pocket the lower price. 32 and 112 answer different asks — this blank wants the joint shred."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2025-May AN · 2 marks", "2025-May FN · 2 marks"],
+      "qids": ["managerial-economics-end-term-2025-may-an-q335", "managerial-economics-end-term-2025-may-fn-q327"],
+      "scenario": "MBA",
+      "q": "If p = **0.4**, what is the highest price the university can charge for you to be willing to go ahead and get an MBA?",
+      "ans": 2.8,
+      "expl": "[[expected value]] of each branch, with the weak market keeping 0.5 − 0.4 = 0.1: E[MBA income] = 0.4(32) + 0.5(16) + 0.1(12) = 22 against E[stay] = 9.2; net of the standing cost, 22 − 10 = 12, so an add-on X obeys 12 − X ≥ 9.2 → **X ≤ 2.8**. The 12.8 answer lets the fee REPLACE the stated 10 — the 10 stands, and the university can only eat the surplus."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q33"],
+      "scenario": "INS2",
+      "q": "If the insurance company offered medical insurance at a price of **\\$2,400** —",
+      "opts": [
+        "Low-risk people would not be insured",
+        "Total surplus will be \\$12000, if the price is \\$2400",
+        "Both Low-risk people would not be insured and Total surplus will be \\$12000, if the price is \\$2400",
+        "None of these"
+      ],
+      "ans": 0,
+      "expl": "The filter: 1,800 < 2,400 exiles all 40 low-risk — the first limb holds. But this sitting grades surplus STRICTLY (WTP − cost): 60 × (2,600 − 2,200) = 24,000, so the offered 12,000 is only one half — the second limb dies, leaving the first limb **alone**. The 2025 twins graded the buyers'-side convention instead: compute both readings, then match the printed number."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan AN · 1 mark", "2025-May AN · 1 mark"],
+      "qids": ["managerial-economics-end-term-2025-jan-an-q286", "managerial-economics-end-term-2025-may-an-q312"],
+      "scenario": "CARS",
+      "q": "Is it a good idea for Hamid to offer a one-year warranty?",
+      "opts": ["Yes", "No"],
+      "ans": 1,
+      "expl": "Anticipate the reply first: matching pays Latif 7,500 − 5,000 = 2,500 against 2,000 for staying out, so he copies — and Hamid lands in the matched cell at 7,500 − (7,000 + 500) = 0, below the \\$500 he earns doing NOTHING (7,500 − 7,000): **No**. The separating 1,500 is the dream cell the game never reaches. Judge a [[signal]] at the cell the rival's answer selects, against the do-nothing baseline — never zero."
+    },
+    {
+      "t": "numeric",
+      "badges": ["2026-Jan AN · 1.5 marks", "2026-Jan FN · 1.5 marks"],
+      "qids": ["managerial-economics-end-term-2026-jan-an-q4", "managerial-economics-end-term-2026-jan-fn-q4"],
+      "scenario": "MILL",
+      "q": "Determine the socially efficient price of the paper. P = ______",
+      "ans": 48.75,
+      "range": [48.7, 48.8],
+      "expl": "Invert to price form and stack the harm on the COST side: 80 − 0.0005Q = (0.0005Q − 20) + 0.0006Q → Q = 62,500, and the price reads off DEMAND: 80 − 31.25 = **48.75** (the key is a band, 48.7–48.8). 11.25 is the MPC height — what mills keep under the matching tax; 30 is the unregulated market's price. A negative [[externality]] priced in: quantity DOWN, consumer price UP."
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "id": "cf-q1-cpi-gdp-deflator",
+  "title": "What a rupee buys",
+  "sub": "fixed basket · CPI · inflation sign · deflator · nominal vs real",
+  "marks": "36 marks bank-wide · all 4 sittings",
+  "glyph": "🛒",
+  "appearances": 9,
+  "terms": ["CPI", "market basket", "base year", "inflation rate", "nominal GDP", "real GDP", "GDP deflator"],
+  "gloss": {
+    "CPI": ["CPI — Consumer Price Index: (cost of the fixed basket in year t ÷ cost in the base year) × 100", "One number per year for what the same shopping trolley costs; the base year scores exactly 100."],
+    "market basket": ["MARKET BASKET — the typical consumer's fixed list of quantities", "Frozen at base-year quantities forever; only the prices are allowed to move."],
+    "base year": ["BASE YEAR — the reference year whose basket cost counts as 100", "Every other year's index is measured against it; annual inflation, though, compares consecutive years."],
+    "inflation rate": ["INFLATION RATE — the % change in the basket's cost (or the CPI) from LAST year", "(this year − last year) ÷ last year. Negative values are deflation, and the exam keys them."],
+    "deflation": ["DEFLATION — a negative inflation rate: the basket got cheaper", "Happens when heavyweight items in the basket fall harder than the rest rise."],
+    "nominal GDP": ["NOMINAL GDP — this year's output valued at THIS year's prices", "Quantities and price tags both current — so it mixes real growth with inflation."],
+    "real GDP": ["REAL GDP — this year's output valued at frozen BASE-year prices", "Moves only when actual quantities move: the economy's quantity gauge."],
+    "GDP deflator": ["GDP DEFLATOR — (nominal GDP ÷ real GDP) × 100, the economy-wide price index", "Above 100 = prices above the base year, so real < nominal; solve real = nominal ÷ deflator × 100."]
+  },
+  "scenarios": {
+    "ASHA": "Fresh thread: **Asha's** daily basket is fixed at **4 cups of chai + 2 vada pav**. Prices — **2022**: chai **₹10**, vada **₹15** · **2023**: chai **₹12**, vada **₹16** · **2024**: chai **₹10**, vada **₹13**. Base year **2022**.",
+    "PANGIA": "Pangia Island's typical consumer basket: **1 unit of clothes, 3 units of food, 2 units of fuel**. Prices per unit — **2022**: clothes **₹200**, food **₹50**, fuel **₹75** · **2023**: clothes **₹180**, food **₹70**, fuel **₹80** · **2024**: clothes **₹220**, food **₹80**, fuel **₹100**. Base year **2022** (CPI in base year = 100). (Stem restated from the paper.)",
+    "GALA25": "Galaland's typical market basket: **1 pair of clothes + 3 packets of food**. Prices — **2017**: clothes **₹400**, food **₹30** · **2018**: clothes **₹380**, food **₹50** · **2019**: clothes **₹390**, food **₹70**. Base year **2017**. (Image-only stem restated from the paper.)",
+    "GALA24": "Galaland's typical market basket: **2 clothes + 3 burgers**. Prices — **2017**: cloth **₹400**, burger **₹30** · **2018**: cloth **₹300**, burger **₹50** · **2019**: cloth **₹325**, burger **₹70**. Base year **2017**. (Image-only stem restated from the paper.)"
+  },
+  "slides": [
+    {
+      "t": "guess",
+      "q": "Gut call: in 1970 your grandfather earned ₹90 a month — and never went hungry. Was ₹90 a poverty wage?",
+      "opts": ["can't tell from the number alone — it depends what ₹90 BOUGHT in 1970", "yes — ₹90 can't feed anyone"],
+      "ans": 0,
+      "expl": "A rupee is only worth what it buys, and that changes every year. Before finance can compare money across time — this whole track's job — it needs a price gauge; the exam builds two, and mines 36 marks from them across all four sittings. This lesson is those two gauges: the CPI and the GDP deflator."
+    },
+    {
+      "t": "story",
+      "title": "Freeze the basket",
+      "text": "To compare rupees across years, first measure what rupees buy. The tool: take the typical consumer's [[market basket]] — say 4 chais and 2 vada pav — and FREEZE its quantities forever. Each year, re-price that exact basket at that year's prices. Quantities never move; only prices do.\n\nThen scale it: call the [[base year]]'s bill 100. Every other year's [[CPI]] is (that year's basket cost ÷ base-year cost) × 100. A CPI of 140 reads: the same trolley of goods costs 40% more than it did in the base year.\n\nEvery mark in this act is won or lost on one discipline: base-year QUANTITIES, current-year PRICES. Price Asha's basket first."
+    },
+    {
+      "t": "worked",
+      "h": "Price the frozen basket",
+      "scenario": "ASHA",
+      "intro": "Freeze the quantities, move the prices. Predict each bill.",
+      "steps": [
+        {
+          "prompt": "2022 bill: 4(10) + 2(15) = —",
+          "opts": ["₹70", "₹25 — just add the two price tags"],
+          "ans": 0,
+          "reveal": "Quantities × prices, summed: 40 + 30 = 70. A basket bill, not a price list."
+        },
+        {
+          "prompt": "2023, SAME basket: 4(12) + 2(16) = —",
+          "opts": ["₹80", "₹76"],
+          "ans": 0,
+          "reveal": "New prices, frozen quantities: 48 + 32 = 80. Nobody asks what Asha actually bought in 2023 — the basket is frozen at 2022's quantities."
+        },
+        {
+          "prompt": "So CPI for 2023 (base 2022 = 100) = 100 × 80/70 ≈ —",
+          "opts": ["114.3", "80"],
+          "ans": 0,
+          "reveal": "The index is the bill relative to the base bill: 80/70 = 1.143 → 114.3. The base year itself always reads exactly 100."
+        }
+      ]
+    },
+    {
+      "t": "taps",
+      "hint": "You're computing the 2024 CPI row. **Tap every number that gets updated for 2024.**",
+      "items": [
+        { "txt": "☕ the price of a chai", "ok": true },
+        { "txt": "🥟 the price of a vada pav", "ok": true },
+        { "txt": "4 — chais in the basket", "ok": false },
+        { "txt": "2 — vada pav in the basket", "ok": false },
+        { "txt": "₹70 — the base-year bill", "ok": false }
+      ],
+      "expl": "Only prices update — that is the whole design: holding quantities at base-year values makes the [[CPI]] a pure PRICE gauge. Update quantities too and you'd be measuring changed shopping habits, not changed prices. The base bill stays frozen with them."
+    },
+    {
+      "t": "tablefill",
+      "scenario": "ASHA",
+      "hint": "Asha's frozen basket at each year's prices. **Fill the missing bills.**",
+      "cols": ["year", "basket cost (₹)"],
+      "rows": [
+        ["2022 (base)", "70"],
+        ["2023", { "ans": 80 }],
+        ["2024", { "ans": 66 }]
+      ],
+      "bank": ["80", "66", "72", "92"],
+      "expl": "2023: 4(12) + 2(16) = 80. 2024: 4(10) + 2(13) = 40 + 26 = 66 — the basket got CHEAPER than in 2023. Hold that thought: a falling bill is perfectly legal, and the next act prices it."
+    },
+    {
+      "t": "build",
+      "hint": "**Build the index** from two basket bills.",
+      "pre": "[[CPI]] in year t = 100 ×",
+      "slots": 2,
+      "sep": " ÷ ",
+      "bank": ["basket cost in year t", "basket cost in base year", "basket cost last year", "quantity bought in year t"],
+      "ans": ["basket cost in year t", "basket cost in base year"],
+      "render": "text",
+      "expl": "Year-t bill over the BASE bill, times 100 — so the base year scores exactly 100 by construction. Dividing by last year builds an inflation rate, not the index; and quantities never enter separately — they are already frozen inside both bills."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q61"],
+      "scenario": "PANGIA",
+      "q": "Considering 2022 as base year, what was the [[CPI]] in 2024? (Note: CPI in base year = 100)",
+      "opts": ["100", "110", "120", "132"],
+      "ans": 3,
+      "hints": [
+        "Bill the frozen basket (1, 3, 2 units) at 2024 prices, then divide by 2022's bill."
+      ],
+      "expl": "Bills: 2022 = 200 + 150 + 150 = 500; 2024 = 220 + 240 + 200 = 660; CPI = 100 × 660/500 = **132**. **110** is 2023's CPI (550/500) — right method, wrong year; **100** is the base year's own score. And the +32% it shows is cumulative since base — a different number from 2024's annual inflation, which is exactly the next question."
+    },
+    {
+      "t": "story",
+      "title": "Speedometer, not odometer",
+      "text": "The [[inflation rate]] is a year-to-year speed: the percentage change in the basket's cost — or in the CPI, same thing — measured against the EARLIER year. Always the earlier year: (this year − last year) ÷ last year.\n\nDon't confuse it with the odometer. A CPI of 140 says prices are up 40% since the [[base year]] — total distance travelled, possibly over many years. The annual inflation of 2024 compares 2024 with 2023, nothing else.\n\nAnd the speed can be negative. When a heavyweight item in the basket gets cheaper, the whole basket can fall — [[deflation]] — and the exam keys minus signs without blinking. The sign belongs to the whole basket, never to your hunch about one price."
+    },
+    {
+      "t": "worked",
+      "h": "Asha's speedometer",
+      "scenario": "ASHA",
+      "intro": "Bills so far: 70 (2022), 80 (2023), 66 (2024). Read off the yearly speeds.",
+      "steps": [
+        {
+          "prompt": "2023 inflation = (80 − 70)/70 = —",
+          "opts": ["+14.3%", "+12.5%"],
+          "ans": 0,
+          "reveal": "Change ÷ the EARLIER year: 10/70 = 14.3%. Dividing by the new bill (10/80 = 12.5%) is the classic wrong-base slip."
+        },
+        {
+          "prompt": "For 2024's annual inflation, the bill to divide by is —",
+          "opts": ["80 — last year's", "70 — the base year's"],
+          "ans": 0,
+          "reveal": "Annual inflation is year-on-year. The base year only sets the INDEX's scale — it cancels out of every yearly rate."
+        },
+        {
+          "prompt": "2024 inflation = (66 − 80)/80 = —",
+          "opts": ["−17.5%", "+17.5%"],
+          "ans": 0,
+          "reveal": "−14/80 = −17.5%: the basket got cheaper — deflation. Negative answers are real answers."
+        }
+      ]
+    },
+    {
+      "t": "classify",
+      "hint": "C = basket cost, base-year CPI = 100. **Which lines compute 2024's annual inflation?**",
+      "buckets": ["2024's annual inflation", "something else"],
+      "mode": "tap",
+      "items": [
+        { "txt": "(C₂₀₂₄ − C₂₀₂₃) ÷ C₂₀₂₃", "k": 0 },
+        { "txt": "(CPI₂₀₂₄ − CPI₂₀₂₃) ÷ CPI₂₀₂₃", "k": 0 },
+        { "txt": "CPI₂₀₂₄ − 100", "k": 1 },
+        { "txt": "(C₂₀₂₄ − C₂₀₂₂) ÷ C₂₀₂₂, with 2022 the base", "k": 1 },
+        { "txt": "(C₂₀₂₄ − C₂₀₂₃) ÷ C₂₀₂₄", "k": 1 }
+      ],
+      "expl": "Two correct routes — rupee bills or index points, both divided by LAST year's value. 'CPI − 100' and 'change since base' are the odometer: cumulative inflation since the [[base year]], the exam's favourite bait. Dividing by the NEW year's value fails the definition of a percentage change."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q62"],
+      "scenario": "PANGIA",
+      "q": "Considering 2022 as base year, what was the annual [[inflation rate]] in 2024 with respect to 2023?",
+      "opts": ["10%", "16%", "20%", "32%"],
+      "ans": 2,
+      "hints": [
+        "Bill the basket in 2023 and 2024; divide the change by 2023's bill."
+      ],
+      "expl": "Bills: 2023 = 180 + 210 + 160 = 550 and 2024 = 660, so inflation = (660 − 550)/550 = **20%** (in index points: (132 − 110)/110, same thing). **32%** is the odometer — cumulative since the 2022 base; **10%** is 2023's rate (550/500), the wrong year; **16%** ≈ 22/132, dividing by the NEW index. Change ÷ the earlier year, always."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q12"],
+      "q": "A consumer basket consists of 2 apples and 4 bananas. 2023 (base): apple ₹10, banana ₹5. 2024: apple ₹12, banana ₹6. What is the [[inflation rate]] in 2024?",
+      "opts": ["10%", "15%", "20%", "25%"],
+      "ans": 2,
+      "expl": "Bills: 2(10) + 4(5) = 40 → 2(12) + 4(6) = 48, so (48 − 40)/40 = **20%**. Fast route: apples 12/10 and bananas 6/5 BOTH rose exactly 20% — when every price moves by the same fraction, weights cannot matter. **10%** is 8/80, the rise over a doubled base; **25%** is 8/32, division by the wrong base."
+    },
+    {
+      "t": "contrast",
+      "hint": "A basket holds 1 kite (₹360 → ₹340) and 3 kulfis (₹20 → ₹34 each). **Tap what happened to the basket.**",
+      "a": { "txt": "costlier", "ok": true },
+      "b": { "txt": "cheaper", "ok": false },
+      "expl": "Weigh the moves: kulfis +14 each × 3 units = +42; the kite gives back only 20. Net +22 — costlier, despite the headline price crash. One falling price never sets the sign; the weighted basket total does, and the exam banks on your eye catching the faller."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q124"],
+      "scenario": "GALA25",
+      "q": "If the base year is 2017, the economy's [[inflation rate]] (as measured by CPI) in 2018 is —",
+      "opts": ["8.16%", "22.45%", "-8.16%", "-22.45%"],
+      "ans": 0,
+      "hints": [
+        "Bill the basket (1 clothes, 3 food) in 2017 and 2018 before trusting any sign."
+      ],
+      "expl": "Bills: 2017 = 400 + 90 = 490; 2018 = 380 + 150 = 530 → (530 − 490)/490 = **+8.16%**. **−8.16%** is the eye-catcher: clothes DID fall ₹20, but food rose ₹20 × 3 units = +60, and the basket won. **22.45%** is 2019's cumulative figure against the base (600/490 − 1) — right recipe, wrong year."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2024-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2024-sep-q266"],
+      "scenario": "GALA24",
+      "q": "If the base year is 2017, the economy's [[inflation rate]] (as measured by CPI) in 2018 is —",
+      "opts": ["-15.73%", "-18.67%", "15.73%", "18.67%"],
+      "ans": 0,
+      "hints": [
+        "2 cloths carry ₹800 of the ₹890 basket — weigh the crash before the sign."
+      ],
+      "expl": "Bills: 2017 = 800 + 90 = 890; 2018 = 600 + 150 = 750 → (750 − 890)/890 = **−15.73%** — [[deflation]]: the ₹100 cloth crash carries 2 units, and burgers' +₹20 × 3 can't offset it. **−18.67%** divides the ₹140 fall by 750, the NEW bill; **+15.73%** flips the sign by treating 2018 as the base. Minus signs are keyed — trust the basket, not the flinch."
+    },
+    {
+      "t": "story",
+      "title": "The economy's own price tag",
+      "text": "The CPI watches one consumer's trolley. To strip prices out of a whole COUNTRY's output, use the economy's own price tag.\n\nTwo gauges of output: [[nominal GDP]] values this year's production at this year's prices — quantities × price tags, both current. [[real GDP]] values the SAME production at frozen base-year prices — so it moves only when actual quantities move. Their ratio is pure price: the [[GDP deflator]] = (nominal ÷ real) × 100.\n\nThe exam runs the definition backwards: given nominal and the deflator, real = nominal ÷ deflator × 100. DIVIDE. A deflator above 100 means prices rose, so real must come out SMALLER than nominal — multiply and you fail that sanity check instantly. Below 100, the same logic flips."
+    },
+    {
+      "t": "worked",
+      "h": "Strip the price tag",
+      "intro": "Fresh economy: nominal GDP **5,500** units, [[GDP deflator]] **125**. Find real GDP.",
+      "steps": [
+        {
+          "prompt": "Rearrange deflator = 100 × nominal/real. Real = —",
+          "opts": ["nominal ÷ deflator × 100", "nominal × deflator ÷ 100"],
+          "ans": 0,
+          "reveal": "Solve the ratio for its denominator: real = nominal ÷ (deflator/100). You divide the price rise OUT."
+        },
+        {
+          "prompt": "Real = 5,500 ÷ 1.25 = —",
+          "opts": ["4,400", "6,875"],
+          "ans": 0,
+          "reveal": "4,400 — and the direction check: deflator above 100 means real MUST land below nominal. 6,875 (multiplying) fails it instantly."
+        },
+        {
+          "prompt": "Verify: 4,400 × 1.25 = —",
+          "opts": ["5,500 ✓", "4,525"],
+          "ans": 0,
+          "reveal": "Real × price factor rebuilds nominal. Ten seconds, and it catches every divide-vs-multiply slip."
+        }
+      ]
+    },
+    {
+      "t": "compare",
+      "q": "An economy reports a [[GDP deflator]] of 80 — prices BELOW the base year. Compare:",
+      "a": "real GDP",
+      "b": "nominal GDP",
+      "ans": ">",
+      "expl": "Dividing by 0.80 scales nominal UP: nominal 4,000 → real 5,000. The direction rule works both ways: deflator above 100 → real < nominal; below 100 → real > nominal. Check the direction before touching the calculator."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-jan-q132"],
+      "q": "In 2024, the [[GDP deflator]] is 112 in the economy of Pangia. If the [[nominal GDP]] is accounted as 14,000 units in 2024, what is the value of [[real GDP]] in 2024 for Pangia?",
+      "opts": ["15,680 units", "14,000 units", "12,500 units", "10,000 units"],
+      "ans": 2,
+      "hints": [
+        "Deflator above 100: should real come out bigger or smaller than 14,000?"
+      ],
+      "expl": "Real = nominal ÷ (deflator/100) = 14,000 ÷ 1.12 = **12,500 units** — verify: 12,500 × 1.12 = 14,000. **15,680** multiplies by 1.12: with prices UP 12%, real must be SMALLER than nominal, so it dies on the direction check. **14,000** pretends 2024 is the base year, where the deflator would read 100."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q3"],
+      "q": "The [[GDP deflator]] in the economy of Arrakis is 120 in the year 2025. If the [[nominal GDP]] is reported as 24,000 units, what is the [[real GDP]]?",
+      "opts": ["28,800 units", "22,000 units", "20,000 units", "18,000 units"],
+      "ans": 2,
+      "expl": "Same recipe, new digits: 24,000 ÷ 1.20 = **20,000 units** (verify: 20,000 × 1.2 = 24,000). **28,800** multiplies — real above nominal with prices up 20% is backwards; **22,000** treats the deflator as 'subtract 2,000', but it is a ratio, never an additive tweak; **18,000** knocks 25% off, though dividing by 1.20 removes only 16.67% — the percentage-on vs percentage-off trap."
+    },
+    {
+      "t": "story",
+      "title": "Who moved — prices or stuff?",
+      "text": "One identity closes the chapter: [[nominal GDP]] = [[real GDP]] × (deflator ÷ 100). In growth terms, for small moves: %Δnominal ≈ %Δreal + %Δprices.\n\nReal GDP is the quantity gauge. So when a headline says nominal GDP jumped while real GDP sat still, the ENTIRE jump is prices — the country produced nothing extra; every unit just wears a bigger price tag. That is why economists never boast in nominal terms: a hyperinflation can send nominal GDP soaring while people grow poorer.\n\nSplit each move into its two parts, then take the exam's two versions of the same question."
+    },
+    {
+      "t": "classify",
+      "hint": "Two gauges move together or apart. **Who did it — prices, quantities, or both?**",
+      "buckets": ["only prices", "only quantities", "both"],
+      "mode": "tap",
+      "items": [
+        { "txt": "nominal +40%, real unchanged", "k": 0 },
+        { "txt": "nominal +12%, real +12%", "k": 1 },
+        { "txt": "nominal +9%, real +4%", "k": 2 },
+        { "txt": "nominal doubles, real doubles", "k": 1 },
+        { "txt": "nominal −6%, real unchanged", "k": 0 }
+      ],
+      "expl": "Real GDP is the quantity gauge: whatever it does, quantities did. The gap between the two growth rates is the price part — +40/0 and −6/0 are pure price moves (prices can fall), equal moves leave the deflator untouched, and +9/+4 splits roughly 5 points to prices. %Δnominal ≈ %Δreal + %Δprices."
+    },
+    {
+      "t": "contrast",
+      "hint": "This year: nominal GDP +18%, real GDP +18%. **Tap what the price level did.**",
+      "a": { "txt": "stayed flat — the deflator didn't move", "ok": true },
+      "b": { "txt": "rose 18% — nominal says so", "ok": false },
+      "expl": "The deflator is the RATIO of the two gauges, and both grew alike, so the ratio — the price level — sat still: that +18% is all real stuff. Nominal alone never testifies about prices; only the gap between nominal and real does."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2025-Sep · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2025-sep-q49"],
+      "q": "If [[nominal GDP]] doubles, but [[real GDP]] remains unchanged, this means —",
+      "opts": [
+        "Only prices increased.",
+        "Only quantity increased.",
+        "Both prices and quantity increased.",
+        "Neither prices nor quantity increased."
+      ],
+      "ans": 0,
+      "expl": "Real GDP is output at frozen prices — unchanged real means unchanged QUANTITY, so the whole doubling of nominal is carried by prices (the deflator itself doubled). 'Only quantity' and 'both' would each force real GDP upward; 'neither' couldn't move nominal at all. Headline growth without real growth is pure inflation."
+    },
+    {
+      "t": "mcq",
+      "badges": ["2026-Jan · 4 marks"],
+      "qids": ["corporate-finance-quiz-1-2026-jan-q18"],
+      "q": "In 2024, the [[nominal GDP]] of a country increased by 10%, while the [[real GDP]] remained constant. This implies:",
+      "opts": [
+        "Production increased by 10%.",
+        "Prices increased by 10%.",
+        "Both prices and production increased by 5%.",
+        "The GDP deflator decreased."
+      ],
+      "ans": 1,
+      "expl": "%Δnominal ≈ %Δreal + %Δprices: 10% = 0% + prices → **prices rose 10%** (the deflator rose 10% too — numerator up, denominator flat). 'Production +10%' IS real GDP rising, ruled out by the stem; 'both +5%' would also lift real; a decreasing deflator would mean deflation, the opposite. Same skeleton as 2025-Sep's 'doubles' version — one identity answers both.",
+      "why": {
+        "q": "Real GDP stayed flat — why does that pin the whole 10% on prices?",
+        "opts": [
+          "real GDP is output at frozen base prices, so flat real means the quantity didn't move",
+          "nominal GDP ignores prices"
+        ],
+        "ans": 0,
+        "txt": "Exactly — real is the quantity gauge; with quantity pinned, only the price tags could have moved the headline."
+      }
+    }
+  ]
+}

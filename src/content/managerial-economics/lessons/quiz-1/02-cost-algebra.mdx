@@ -1,0 +1,132 @@
+---
+id: q1-l2-cost-algebra
+title: Cost algebra from TC(q)
+exam: Quiz-1
+week: 5
+order: 2
+marksPerSitting: 2.8
+recurs: "5/5"
+concept: short-run-cost-curves
+prereqs: [q1-l1-cost-vocabulary]
+questionIds:
+  - managerial-economics-quiz-1-2026-jan-q20
+  - managerial-economics-quiz-1-2026-jan-q21
+  - managerial-economics-quiz-1-2026-may-q21
+  - managerial-economics-quiz-1-2026-may-q22
+  - managerial-economics-quiz-1-2026-may-q23
+  - managerial-economics-quiz-1-2025-jan-q223
+  - managerial-economics-quiz-1-2025-jan-q224
+  - managerial-economics-quiz-1-2025-jan-q225
+  - managerial-economics-quiz-1-2025-may-q266
+  - managerial-economics-quiz-1-2025-may-q267
+  - managerial-economics-quiz-1-2025-may-q268
+glossary:
+  - term: total cost
+    gloss: Everything the firm spends to make a given quantity, all of it together.
+  - term: fixed cost
+    gloss: The bill you pay even when you produce nothing at all.
+  - term: variable cost
+    gloss: The part of spending that only happens because you produced something.
+  - term: average fixed cost
+    gloss: Fixed cost shared out over the units you made.
+  - term: average variable cost
+    gloss: Variable cost shared out over the units you made.
+  - term: average total cost
+    gloss: Total cost shared out over the units you made.
+  - term: marginal cost
+    gloss: What the very next unit adds to total cost.
+  - term: short run
+    gloss: A stretch of time short enough that at least one input cannot be changed.
+---
+
+<Hook>
+The photocopy shop outside your hostel pays rent on the first of the month
+whether or not a single student walks in, and pays for paper only when someone
+does. One line of algebra hides both of those facts, and the exam pays you three
+or four separate marks for pulling them apart.
+</Hook>
+
+<Idea>
+A <T>short run</T> <T>total cost</T> formula already contains every other cost
+you will be asked for. Split it once into the piece that has no $Q$ in it and the
+piece that does, and then only two moves remain: **divide by $Q$** to get an
+average, or **differentiate** to get the margin.
+</Idea>
+
+<Recipe title="From a cost polynomial to AFC, AVC, ATC and MC">
+1. **Copy the polynomial out of the stem, character by character.** Write it as
+   $TC = F + aQ + bQ^2$ and note what $F$, $a$ and $b$ are in *this* paper. Do
+   not reuse a formula you remember from practice.
+2. **Split it.** The term with no $Q$ is the <T>fixed cost</T>: $FC = F$.
+   Everything containing $Q$ is the <T>variable cost</T>: $VC = aQ + bQ^2$.
+   Check by setting $Q = 0$; whatever survives is $FC$.
+3. For the <T>average fixed cost</T>, use $AFC = F/Q$. Put in the quantity the
+   stem names.
+4. For the <T>average variable cost</T>, divide $VC$ by $Q$ and cancel one $Q$
+   from every term: $AVC = a + bQ$.
+5. For the <T>marginal cost</T>, differentiate. The constant $F$ goes to zero,
+   $aQ$ goes to $a$, and $bQ^2$ goes to $2bQ$. So $MC = a + 2bQ$. **The squared
+   term doubles.**
+6. For the <T>average total cost</T>, $ATC = TC/Q = F/Q + a + bQ$. Use the
+   identity
+   $ATC = AFC + AVC$ to check your other two answers.
+7. **If there is no $Q^2$ term** (that is, $b = 0$), then $AVC = MC = a$ at
+   *every* output, and the quantity quoted in the stem is deliberate padding.
+</Recipe>
+
+<Worked qid="managerial-economics-quiz-1-2026-may-q22">
+The 2026-May sitting gives $TC = 300 + 25Q + 2Q^2$. So $F = 300$, $a = 25$,
+$b = 2$.
+
+**Split.** $FC = 300$; $VC = 25Q + 2Q^2$.
+
+**AFC at $Q = 100$.** $AFC = 300/100 = \mathbf{3}$ (qid
+`managerial-economics-quiz-1-2026-may-q21`).
+
+**MC at $Q = 25$.** $MC = a + 2bQ = 25 + 4Q$, so $MC = 25 + 4(25) = 25 + 100
+= \mathbf{125}$ (this question).
+
+**AVC at $Q = 25$.** $AVC = a + bQ = 25 + 2Q$, so $AVC = 25 + 2(25) = 25 + 50
+= \mathbf{75}$ (qid `managerial-economics-quiz-1-2026-may-q23`).
+
+**Check the long way.** $VC(25) = 25(25) + 2(25)^2 = 625 + 1250 = 1875$, and
+$1875/25 = 75$. Correct.
+
+Now the same three questions from **2025-Jan**, where the polynomial is
+$TC = 200 + 50q + q^2$: $AFC$ at $q = 100$ is $200/100 = \mathbf{2}$;
+$MC$ at $q = 25$ is $50 + 2(25) = \mathbf{100}$; $AVC$ at $q = 25$ is
+$50 + 25 = \mathbf{75}$. And from **2025-May**, where
+$TC = 300 + 50q + q^2$: $AFC$ at $q = 50$ is $\mathbf{6}$, $MC$ at $q = 50$ is
+$50 + 100 = \mathbf{150}$, $AVC$ at $q = 50$ is $50 + 50 = \mathbf{100}$.
+</Worked>
+
+<Trap>
+**The polynomial changes between sittings, so the answer does too. This is the
+single most important sentence in this lesson.** These are fill-in-the-blank
+questions, so there are no printed distractors — the distractor is the number you
+remember from another paper. *"What is marginal cost of company at q=25?"* is
+keyed **100** in 2025-Jan and **125** in 2026-May: identical wording, identical
+quantity, different cost function, different answer. *"What will be the average
+fixed cost..."* is keyed **2**, **6** and **3** across three sittings. Learn the
+recipe. A remembered number is worth zero.
+
+**MC and AVC are each other's bait.** The paper asks $MC$ and $AVC$ at the *same*
+quantity, back to back. In 2026-May, writing $a + bQ$ when the question wants
+$MC$ gives you $75$ — which is precisely the neighbouring question's correct
+answer, so it feels right when you check it against your own work. Drill the
+factor of 2 on the squared term: $MC = a + 2bQ$.
+
+**AFC is not ATC.** For $TC = 300 + 25Q + 2Q^2$ at $Q = 100$, total cost is
+$300 + 2500 + 20000 = 22{,}800$, so $ATC = 228$ while $AFC = 3$. A student who
+"averages the total cost" is off by a factor of 76. $AFC$ only ever divides the
+constant term.
+
+**The irrelevant quantity.** With the linear function $TC = 200 + 55q$, the stem
+asks for average variable cost *"if the company produced 100 units"*. The bait is
+$57$, which is $(200 + 5500)/100$ — average **total** cost. $AVC$ ignores the
+$200$ entirely and is $\mathbf{55}$ at any output. The "100 units" is there to
+make you feel you must use it. In the same block, fixed cost is **200**, full
+stop, with no substitution at all.
+</Trap>
+
+<Practice />
