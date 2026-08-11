@@ -1,16 +1,19 @@
-# IITM BS Prep — every past question, taught like a game
+# LessonLoom 🧶
 
-**Live app → [iit-bs-pyq-notes.vercel.app](https://iit-bs-pyq-notes.vercel.app)**
+**An AI lesson factory** — a multi-agent LLM pipeline that weaves a raw archive
+of past exam questions into Duolingo-style interactive lessons, with
+*adversarial review* as the quality gate. Generation is cheap; **verification
+is the product**.
 
-A mobile-first learning app for IIT Madras BS-degree students. It takes every
-past-year question (PYQ) from real exam papers and rebuilds them into
-Duolingo-style interactive lessons — so a student starting from zero, anxious,
-and on a phone can walk into the exam having *already solved every question the
-paper is likely to ask*.
+![demo](docs/demo.gif)
 
-<!-- demo recording coming: ![demo](docs/demo.gif) -->
+**Flagship build → [a live prep app for the IIT Madras BS degree](https://iit-bs-pyq-notes.vercel.app)**:
+150 lessons across 5 subjects, spun from 1,600+ real past-exam questions, each
+one taught before it's graded — so a student starting from zero, anxious, and
+on a phone walks into the exam having *already solved every question the paper
+is likely to ask*.
 
-## What's inside
+## What the factory ships
 
 - **150 interactive lessons** across 5 subjects — Managerial Economics, Deep
   Learning, Software Engineering, Software Testing, Corporate Finance — covering
