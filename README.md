@@ -7,29 +7,23 @@ is the product**.
 
 ![demo](docs/demo.gif)
 
-**Flagship build → [a live prep app for the IIT Madras BS degree](https://iit-bs-pyq-notes.vercel.app)**:
-150 lessons across 5 subjects, spun from 1,600+ real past-exam questions, each
-one taught before it's graded — so a student starting from zero, anxious, and
-on a phone walks into the exam having *already solved every question the paper
-is likely to ask*.
+**Flagship build → [a live exam-prep app](https://iit-bs-pyq-notes.vercel.app)**:
+every question taught before it's graded — so a student starting from zero,
+anxious, and on a phone walks into the exam having *already solved every
+question the paper is likely to ask*.
 
 ## What the factory ships
 
-- **150 interactive lessons** across 5 subjects — Managerial Economics, Deep
-  Learning, Software Engineering, Software Testing, Corporate Finance — covering
-  **1,600+ genuine past-exam questions** with their real option sets and keys.
-- **20 widget types**: stories, tap-to-select, classification, drag-order,
-  worked examples with decision points, table-fills, drawn graphs, speed runs,
-  and the PYQs themselves (MCQ / MSQ / numeric / true-false / short-text) badged
-  with the exact sitting they appeared in.
-- **Boss levels**: a night-before cheat sheet (every formula, recipe, trap and
-  convention distilled to one page) plus a no-mercy boss run over the track's
-  marquee questions.
-- **Diya**, a cheeky AI study buddy (Gemini): stuck on a slide, tap "ask" and
-  she explains it Socratically — grounded in the exact lesson and question you
-  are looking at, never generic.
-- Streaks, XP, spaced-repetition scaffolding — and a meme or two if you tap the
-  right thing.
+- **150 interactive lessons** spun from **1,600+ genuine past-exam questions**,
+  served with their verbatim option sets and keys.
+- **20 widget types**: stories, tap-to-select, worked examples with decision
+  points, table-fills, drawn graphs, speed runs — and the real exam questions
+  themselves, badged with the exact sitting they appeared in.
+- **Boss levels**: a night-before cheat sheet plus a no-mercy run over each
+  track's marquee questions.
+- **An AI study buddy on every slide**: tap "ask" and it explains Socratically,
+  grounded in the exact question on screen — never generic.
+- Streaks, XP, spaced repetition — and a meme or two if you tap the right thing.
 
 ## The lesson factory 🏭
 
@@ -88,7 +82,7 @@ product.**
 
 - **Next.js (App Router) + Tailwind** — all lessons are static JSON rendered by
   one player component; the whole site prerenders to ~150 static pages
-- **Gemini** (`gemini-3.6-flash`) powers Diya via a single API route
+- **Gemini** (`gemini-3.6-flash`) powers the AI study buddy via a single API route
 - Lessons, question banks and boss content live in `src/content/<subject>/` as
   plain JSON — the app has no database
 
@@ -96,11 +90,11 @@ product.**
 
 ```bash
 npm install
-echo "GEMINI_API_KEY=your-key-here" > .env.local   # only needed for the Ask/Diya feature
+echo "GEMINI_API_KEY=your-key-here" > .env.local   # only needed for the AI study buddy
 npm run dev
 ```
 
-Open http://localhost:3000. Everything except Diya works with no key at all.
+Open http://localhost:3000. Everything except the study buddy works with no key at all.
 
 ## Structure
 
